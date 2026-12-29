@@ -8027,8 +8027,8 @@ function Frame({ index, clean, big }) {
     el = useRef(null),
     inner = useRef(null);
   const base = [
-    0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 15, 18, 19, 38, 41, 42, 44, 52, 53, 54,
-    60, 68, 77, 79, 82, 96, 116, 121, 123, 150, 151, 163, 167,
+    0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 15, 18, 19, 31, 38, 41, 42, 44, 52, 53,
+    54, 60, 68, 77, 79, 82, 96, 116, 121, 123, 150, 151, 163, 167,
   ].includes(index)
     ? 894
     : screen
@@ -8155,6 +8155,7 @@ export function Preview({ i, clean = true }) {
   if (i === 79) return <LiveSession solo />;
   if ([32, 34, 36, 56, 57, 58, 105, 138].includes(i))
     return <Disclosure i={i} />;
+  if (i === 31) return <AgentGraph />;
   if (i === 37) return <Island />;
   if ([48, 59].includes(i)) return <Steps i={i} />;
   if (i === 2 || insightIds.includes(i)) return <AgentInsights i={i} />;
@@ -14583,6 +14584,688 @@ function Sheet({ i }) {
         </R>
       )}
     </Box>
+  );
+}
+
+const agLabels = [
+  "Orchestrator",
+  "Researcher",
+  "Analyst",
+  "Coder",
+  "Writer",
+  "Web search",
+  "Notion",
+  "HubSpot",
+  "Database",
+  "GitHub",
+  "Stripe",
+  "Slack",
+  "You",
+];
+const agModels = [
+  "Opus 5.5",
+  "Sonnet 5.5",
+  "Gemini 3.8 Pro",
+  "GPT-6 Sol",
+  "Sonnet 5.5",
+  "Search API",
+  "Launch workspace",
+  "CRM",
+  "Postgres, read-only",
+  "acme/web",
+  "Payments, test mode",
+  "#launch",
+  "",
+];
+const agUses = [
+  "Researcher",
+  "Researcher, Writer",
+  "Analyst",
+  "Analyst",
+  "Coder",
+  "Coder",
+  "Orchestrator, Writer",
+];
+const agGeometry = [
+  [447, 372],
+  [543, 301],
+  [543, 443],
+  [351, 443],
+  [351, 301],
+  [709, 301],
+  [543, 195],
+  [712, 443],
+  [543, 549],
+  [283, 525],
+  [193, 443],
+  [134, 301],
+  [279, 220],
+];
+const agShift = [
+  [701, 301],
+  [543, 197],
+  [737, 443],
+  [543, 537],
+  [351, 547],
+  [193, 443],
+  [157, 301],
+  [351, 207],
+];
+const agDelay = [
+  0, 400, 490, 580, 670, 950, 880, 1020, 1090, 1160, 0, 1230, 1300,
+];
+const agPhase = [
+  [
+    [0, "Working", "Splitting the launch into four jobs"],
+    [2200, "Working", "Waiting on four agents"],
+    [12600, "Done", "Sent you the summary"],
+  ],
+  [
+    [1240, "Working", "Reading the pricing pages of five competitors"],
+    [4930, "Working", "Saving the comparison to Notion"],
+    [6480, "Done", "The comparison is in Notion"],
+  ],
+  [
+    [1710, "Working", "Counting seats and upgrades per plan"],
+    [4180, "Working", "Reading lost deals in HubSpot"],
+    [7240, "Done", "Sent the usage summary to the Orchestrator"],
+  ],
+  [
+    [1510, "Working", "Building the pricing page on a new branch"],
+    [5200, "Working", "Setting up prices and a coupon in Stripe"],
+    [8070, "Working", "Running the checkout tests"],
+    [9220, "Error", "2 of 14 checkout tests fail – the coupon isn't applied"],
+    [10870, "Working", "Fixing the coupon and running the tests again"],
+    [12400, "Done", "Opened PR #482"],
+  ],
+  [
+    [2080, "Working", "Drafting the copy for the three plans"],
+    [7240, "Needs you", "Asks you: post the announcement to #launch?"],
+    [9430, "Working", "Posting the announcement"],
+    [11250, "Done", "The announcement is live in #launch"],
+  ],
+];
+const agRequests = [
+  [0, 12, 0, "Ship the new pricing page", 12200, 0],
+  [750, 0, 1, "Compare competitor pricing", 5600, 2],
+  [1030, 0, 3, "Build the page and checkout", 10400, 2],
+  [1290, 0, 2, "Pull plan usage numbers", 6000, 2],
+  [1420, 1, 5, "pricing linear.app", 900, 1],
+  [1600, 0, 4, "Write and announce the copy", 9500, 2],
+  [1710, 3, 9, "Create branch pricing-v2", 800, 1],
+  [1890, 2, 8, "Seats per plan", 900, 1],
+  [2090, 1, 5, "pricing notion.so", 800, 0],
+  [2270, 2, 7, "Deals lost on price", 900, 1],
+  [2640, 4, 6, "Read the brief", 700, 0.4],
+  [2820, 1, 5, "pricing vercel.com", 900, 0.5],
+  [2870, 2, 8, "Revenue per seat", 800, 0.5],
+  [3010, 3, 9, "Read PricingTable.tsx", 1000, 1],
+  [3500, 1, 5, "G2 reviews about price", 700, 0.5],
+  [3620, 2, 8, "Churn by plan", 1000, 0.5],
+  [3780, 4, 6, "Draft the plan copy", 800, 0.6],
+  [4100, 1, 5, "pricing figma.com", 800, 0.5],
+  [4160, 3, 9, "Commit the new layout", 900, 0.5],
+  [4360, 2, 7, "Top objections", 800, 0.5],
+  [4930, 2, 8, "Upgrades in 90 days", 800, 0.5],
+  [5040, 1, 6, "Save the comparison", 700, 1],
+  [5200, 4, 6, "Draft the announcement", 800, 1],
+  [5490, 3, 10, "Create three prices", 800, 0.5],
+  [5700, 1, 6, "Add the sources", 600, 0.5],
+  [6220, 3, 10, "Create coupon LAUNCH20", 700, 1],
+  [6280, 4, 6, "Add the Analyst's numbers", 700, 1],
+  [6480, 2, 7, "Tag the lost deals", 700, 1],
+  [7170, 3, 10, "Test a checkout session", 800, 0],
+  [7240, 4, 12, "Post the announcement to #launch?", 2200, 0],
+  [8200, 3, 9, "Run the checkout tests", 1020, 1],
+  [9830, 4, 11, "Post to #launch", 700, 1],
+  [10590, 4, 11, "Ping @design for the hero", 600, 1],
+  [10870, 3, 9, "Fix the coupon, run again", 800, 1],
+  [11730, 3, 9, "Open PR #482", 700, 1],
+  [12500, 0, 11, "Summary to #team", 600, 3],
+  [13050, 2, 8, "Refresh the dashboard", 800, 1],
+  [13440, 1, 5, "Check annual discounts", 700, 1],
+];
+function agFrame(total) {
+  const span = 14220,
+    round = Math.floor(total / span),
+    clock = total % span;
+  const stripe = clock >= 5040 && clock < 13650;
+  const entries = [];
+  for (let r = Math.max(0, round - 5); r <= round; r++) {
+    for (let [ms, from, to, label, length, price] of agRequests) {
+      const age = total - r * span - ms;
+      if (age < 0 || age > 60000) continue;
+      if (to === 10 && !stripe) continue;
+      entries.push({
+        age,
+        from,
+        to,
+        label,
+        length,
+        price,
+        active: age < length,
+        failed: ms === 8200 && age >= length,
+      });
+    }
+  }
+  const nodes = agLabels.map((title, j) => {
+    const [x, y] = stripe && j >= 5 ? agShift[j - 5] : agGeometry[j];
+    const [at, status, detail] =
+      j === 12
+        ? [0, "", "Asked for the pricing launch"]
+        : j < 5
+          ? agPhase[j].findLast((t) => clock >= t[0]) || [
+              0,
+              "Idle",
+              "Waiting for a job",
+            ]
+          : [0, "", "Used by " + agUses[j - 5]];
+    const mode = j === 12 ? "you" : j < 5 ? "agent" : "tool";
+    const log = entries.filter((e) => e.from === j || e.to === j);
+    const outgoing = log.filter((e) => e.from === j);
+    const rates = [
+      [0, 2, 4, 6, 8, 11],
+      [0, 1, 2, 2, 3, 3, 4, 5, 6],
+      [0, 1, 2, 2, 3, 3, 4, 5, 6],
+      [0, 1, 2, 2, 3, 3, 4, 5, 6, 7],
+      [0, 0.4, 1, 2, 3, 3, 4, 5],
+    ];
+    const spent =
+      j >= 5
+        ? 0
+        : round * rates[j].at(-1) +
+          rates[j][
+            agRequests.filter((e) => e[1] === j && e[0] <= clock).length
+          ];
+    const cost =
+      spent > 0 && spent < 0.5
+        ? "<$0.01"
+        : "$" + (Math.round(spent) / 100).toFixed(2);
+    const stats =
+      log.length +
+      " call" +
+      (log.length === 1 ? "" : "s") +
+      " in the last minute";
+    const summary =
+      title +
+      ", " +
+      mode +
+      (j < 5 ? ", " + status.toLowerCase() : "") +
+      (j < 5 || j === 12 ? ": " + detail : "") +
+      ". " +
+      stats;
+    const amounts = [...new Set(outgoing.map((e) => e.to))]
+      .map((n) => agLabels[n] + " " + outgoing.filter((e) => e.to === n).length)
+      .join(", ");
+    const description =
+      title +
+      " (" +
+      mode +
+      (j < 5 ? ", " + status.toLowerCase() : "") +
+      ")" +
+      (j < 5 || j === 12 ? ": " + detail : "") +
+      "." +
+      (amounts ? " Calls in the last minute: " + amounts + "." : "") +
+      (j < 5 ? " Cost " + cost + "." : "");
+    return {
+      title,
+      j,
+      x,
+      y,
+      mode,
+      status,
+      detail,
+      log,
+      cost,
+      stats,
+      summary,
+      description,
+      width: j === 0 ? 56 : j < 5 ? 46 : 34,
+    };
+  });
+  const subtotal = [
+    0, 0, 2, 4, 6, 7, 9, 10, 11, 11, 12, 13, 14, 14, 14, 15, 16, 16, 17, 17, 18,
+    19, 20, 21, 22, 22, 23, 24, 24, 25, 26, 26, 27, 28, 29, 30, 32, 32, 33,
+  ];
+  const calls = agRequests.filter((e) => e[0] <= clock).length;
+  const cents = round * 33 + subtotal[calls];
+  return {
+    stripe,
+    nodes,
+    entries,
+    round,
+    clock,
+    price: "$" + (Math.round(cents) / 100).toFixed(2),
+  };
+}
+
+function AgBadge({ j, size = 17 }) {
+  if ([0, 1, 4, 6, 9, 7, 10].includes(j))
+    return (
+      <Brand n={{ 0: 0, 1: 0, 4: 0, 6: 3, 7: 15, 9: 1, 10: 12 }[j]} z={size} />
+    );
+  if (j === 2) return <i className="agSpark" style={{ fontSize: size }} />;
+  if (j === 11)
+    return (
+      <i
+        className="agSlack"
+        style={{ width: size * 0.24, height: size * 0.24 }}
+      />
+    );
+  if (j === 12) return <i className="agHuman" />;
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width={size}
+      height={size}
+      fill="none"
+      stroke={j === 5 ? "#0b94ff" : j === 8 ? "#0dc5a8" : "#222"}
+      strokeWidth="1.65"
+    >
+      {j === 5 ? (
+        <>
+          <circle cx="10" cy="10" r="8" />
+          <path d="M16 16L22 22" />
+        </>
+      ) : j === 8 ? (
+        <>
+          <ellipse cx="12" cy="5" rx="7" ry="3" />
+          <path d="M5 5V19C5 23 19 23 19 19V5M5 12C5 16 19 16 19 12" />
+        </>
+      ) : (
+        Array.from({ length: 6 }, (_, k) => (
+          <path
+            key={k}
+            transform={"rotate(" + 60 * k + " 12 12)"}
+            d="M9 13V6C9 0 17 0 18 5L18 11L12 15"
+          />
+        ))
+      )}
+    </svg>
+  );
+}
+function agEdge(start, end, k) {
+  const { x, y } = start;
+  const endX = end.x,
+    endY = end.y;
+  if (k === 0) return "M" + x + " " + y + " H" + (endX - 8) + " V" + endY;
+  if (k >= 1 && k <= 4) {
+    const a = x + (endX > x ? 8 : -8),
+      dx = Math.sign(endX - x) * 8,
+      dy = Math.sign(endY - y) * 8;
+    return (
+      "M" +
+      a +
+      " " +
+      y +
+      " V" +
+      (endY - dy) +
+      " Q" +
+      a +
+      " " +
+      endY +
+      " " +
+      (a + dx) +
+      " " +
+      endY +
+      " H" +
+      endX
+    );
+  }
+  if (y === endY || x === endX)
+    return "M" + x + " " + y + " L" + endX + " " + endY;
+  const dx = Math.sign(endX - x) * 8,
+    dy = Math.sign(endY - y) * 8;
+  if (k === 11 || k === 4)
+    return (
+      "M" +
+      x +
+      " " +
+      y +
+      " V" +
+      (endY - dy) +
+      " Q" +
+      x +
+      " " +
+      endY +
+      " " +
+      (x + dx) +
+      " " +
+      endY +
+      " H" +
+      endX
+    );
+  return (
+    "M" +
+    x +
+    " " +
+    y +
+    " H" +
+    (endX - dx) +
+    " Q" +
+    endX +
+    " " +
+    y +
+    " " +
+    endX +
+    " " +
+    (y + dy) +
+    " V" +
+    endY
+  );
+}
+function AgentGraph() {
+  const [elapsed, setElapsed] = state(0),
+    [open, show] = state(null),
+    [over, highlight] = state(null);
+  const frame = useRef(null),
+    buttons = useRef([]),
+    uid = useId();
+  useEffect(() => {
+    const start = performance.now();
+    const timer = setInterval(
+      () => setElapsed(Math.max(0, performance.now() - start - 530)),
+      65,
+    );
+    return () => clearInterval(timer);
+  }, []);
+  const { stripe, nodes, entries, round, clock, price } = agFrame(elapsed);
+  const current = open !== null ? nodes[open] : null,
+    accent = open ?? over;
+  const alerts = [4, 3].filter((j) =>
+    ["Needs you", "Error"].includes(nodes[j].status),
+  );
+  const links = [
+    [12, 0],
+    [0, 1],
+    [0, 2],
+    [0, 3],
+    [0, 4],
+    [1, 5],
+    [1, 6],
+    [2, 7],
+    [2, 8],
+    [3, 9],
+    [4, 11],
+    [4, 6],
+    [4, 12],
+    [0, 11],
+    ...(stripe ? [[3, 10]] : []),
+  ];
+  const connected = (j) =>
+    accent === null ||
+    j === accent ||
+    links.some((pair) => pair.includes(accent) && pair.includes(j));
+  const click = (j) => show((k) => (k === j ? null : j));
+  useLayoutEffect(() => {
+    if (open === null) return;
+    frame.current?.querySelector(".agClose")?.focus({ preventScroll: true });
+    const outside = (e) => {
+      if (
+        !frame.current?.contains(e.target) ||
+        !e.target.closest?.(".agCard,.agButton,.agNotice")
+      )
+        show(null);
+    };
+    const esc = (e) => {
+      if (e.key === "Escape") {
+        e.stopPropagation();
+        e.preventDefault();
+        show(null);
+        highlight(null);
+        buttons.current[open]?.focus({ preventScroll: true });
+      }
+    };
+    document.addEventListener("pointerdown", outside, true);
+    window.addEventListener("keydown", esc, true);
+    return () => {
+      document.removeEventListener("pointerdown", outside, true);
+      window.removeEventListener("keydown", esc, true);
+    };
+  }, [open]);
+  useEffect(() => {
+    if (!stripe && open === 10) show(null);
+  }, [stripe]);
+  function popup(n) {
+    const { x, y, width, j, title, detail, log, status, stats, cost } = n;
+    const lines = log.slice(-4).reverse();
+    const height =
+      (j === 12 ? 100 : 102) +
+      ((j === 1 && detail.startsWith("Reading")) ||
+      (j === 3 && status === "Error") ||
+      (j === 2 && status === "Done") ||
+      detail.length > 42
+        ? 16
+        : 0) +
+      (lines.length ? lines.length * 28 + 12 : 0);
+    const left = x > 420 ? x - width / 2 - 278 : x + width / 2 + 18;
+    return (
+      <div
+        className="agCard"
+        role="dialog"
+        aria-label={title}
+        style={{
+          left,
+          top: Math.max(138, Math.min(607 - height, y - height / 2)),
+          height,
+        }}
+      >
+        <div className="agCardHead">
+          <div className="agBadge" data-v={j}>
+            <AgBadge j={j} size={14} />
+          </div>
+          <div>
+            {title}
+            {agModels[j] && <span>{agModels[j]}</span>}
+          </div>
+          {status && <b data-state={status}>{status}</b>}
+          <button
+            className="agClose"
+            onClick={() => show(null)}
+            aria-label="Close"
+          >
+            <i />
+          </button>
+        </div>
+        <div className="agDetail">{detail}</div>
+        {lines.length > 0 && (
+          <div className="agCalls">
+            {lines.map(
+              ({ age, from, to, label, length, failed, active }, k) => {
+                const id = from === j ? to : from;
+                return (
+                  <div key={k}>
+                    <i className="agDir" data-to={from === j}>
+                      {from === j ? "To" : "From"}
+                    </i>
+                    <div className="agTiny" aria-hidden="true" data-v={id}>
+                      <AgBadge j={id} size={13} />
+                    </div>
+                    <b>{agLabels[id]}</b>
+                    <span>· {label}</span>
+                    {active ? (
+                      <i className="agSpinner" />
+                    ) : (
+                      <em data-fail={failed}>
+                        {failed
+                          ? "Failed"
+                          : length >= 1000
+                            ? (length / 1000).toFixed(1) + "s"
+                            : length + "ms"}
+                      </em>
+                    )}
+                  </div>
+                );
+              },
+            )}
+          </div>
+        )}
+        <footer>
+          {j < 5 && <b>{cost}</b>} {stats}
+        </footer>
+      </div>
+    );
+  }
+  return (
+    <div className="agDesk" ref={frame}>
+      <header>
+        <i aria-hidden="true" />
+        Agent graph
+        {alerts.map((j) => (
+          <button
+            className="agNotice"
+            aria-label={j === 4 ? "Writer needs you" : "Coder failed"}
+            data-j={j}
+            key={j}
+            onClick={() => show(j)}
+            onPointerEnter={() => highlight(j)}
+            onPointerLeave={() => highlight(null)}
+          >
+            {j === 4 ? "Writer needs you" : "Coder failed"}
+          </button>
+        ))}
+        <div>
+          <b>5</b> agents　<b>{stripe ? 7 : 6}</b> tools　
+          <b>{entries.length}</b> calls/min <span>{price}</span>
+        </div>
+      </header>
+      <div className="agCanvas" />
+      <svg className="agConnect" viewBox="0 0 894 680" aria-hidden="true">
+        {links.map(([a, b], k) => {
+          const last = entries.findLast((e) => e.from === a && e.to === b);
+          const selected = accent === null || a === accent || b === accent;
+          const live = !!last && last.age < last.length + 600;
+          const color = live
+            ? last.failed
+              ? "#fe4747"
+              : last.age > last.length
+                ? "#17b76d"
+                : a === 4 && b === 12
+                  ? "#e8aa12"
+                  : "#4396ff"
+            : "#e6e6e6";
+          const d = agEdge(nodes[a], nodes[b], k);
+          return (
+            <g key={k} opacity={selected ? 1 : 0.18}>
+              <path
+                className={k >= 5 && k <= 11 ? "agDraw" : ""}
+                style={
+                  k >= 5 && k <= 11
+                    ? {
+                        animationDelay:
+                          [830, 760, 900, 690, 970, 1040, 620][k - 5] + "ms",
+                      }
+                    : undefined
+                }
+                id={uid + "p" + k}
+                d={d}
+                stroke={selected && accent !== null && live ? color : "#e5e5e5"}
+                fill="none"
+                strokeLinejoin="round"
+              />
+              {live && (
+                <path
+                  key={
+                    last.from +
+                    "-" +
+                    last.label +
+                    "-" +
+                    round +
+                    (last.active ? "out" : "back")
+                  }
+                  d={d}
+                  pathLength="100"
+                  stroke={color}
+                  strokeLinecap="round"
+                  strokeDasharray="12 110"
+                  className="agPulse"
+                  style={{
+                    animationDirection: last.active ? "normal" : "reverse",
+                  }}
+                  fill="none"
+                />
+              )}
+            </g>
+          );
+        })}
+      </svg>
+      {nodes.map(({ j, x, y, title, width, status, summary, log }) => {
+        if (j === 10 && !stripe) return null;
+        const attention = status === "Error" || status === "Needs you";
+        const selected = accent === j;
+        return (
+          <div
+            key={j}
+            className="agPosition"
+            data-pin={j === 6 || j === 12}
+            data-active={selected}
+            data-status={status}
+            style={{
+              left: x,
+              top: y,
+              width,
+              height: width,
+              opacity: connected(j) ? 1 : 0.29,
+            }}
+          >
+            <button
+              className="agButton"
+              data-v={j}
+              ref={(n) => (buttons.current[j] = n)}
+              aria-label={summary}
+              aria-expanded={j === open}
+              title={title + (agModels[j] ? " · " + agModels[j] : "")}
+              onPointerEnter={() => highlight(j)}
+              onPointerLeave={() => highlight(null)}
+              onClick={() => click(j)}
+              style={{ animationDelay: agDelay[j] + "ms" }}
+            >
+              <span
+                aria-hidden="true"
+                style={{ opacity: connected(j) ? 1 : 0.7 }}
+              >
+                <AgBadge j={j} size={j === 0 ? 24 : j < 5 ? 20 : 16} />
+              </span>
+              {(attention || status === "Done") && <i aria-hidden="true" />}
+            </button>
+            <div style={{ animationDelay: agDelay[j] + "ms" }}>
+              {title}
+              {j < 5 && <span>{attention ? status : agModels[j]}</span>}
+            </div>
+          </div>
+        );
+      })}
+      {clock >= 13650 && clock < 14130 && (
+        <div className="agExit">
+          <button
+            tabIndex={-1}
+            aria-expanded={false}
+            title="Stripe · Payments, test mode"
+            aria-label="Stripe, tool. 0 calls in the last minute"
+          >
+            <AgBadge j={10} />
+          </button>
+          Stripe
+        </div>
+      )}
+      {current && popup(current)}
+      <footer>
+        {["Call", "Answer", "Needs you", "Failed"].map((t, j) => (
+          <span key={t}>
+            <i
+              style={{ color: ["#3584ff", "#159c61", "#e7aa23", "#ef4747"][j] }}
+            />
+            {t}
+          </span>
+        ))}
+      </footer>
+      <div className="agHidden">
+        {nodes
+          .filter((n) => stripe || n.j !== 10)
+          .map((n) => n.description)
+          .join(" ")}
+      </div>
+    </div>
   );
 }
 

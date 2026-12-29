@@ -2284,8 +2284,57 @@ const cat = require("./catalog.json");
       assert.equal(await root.getByRole("tooltip").count(), 0);
     }
 
+    await go(31);
+    const graphNode = (n) =>
+      root.getByRole("button", { name: new RegExp("^" + n) }).first();
+    const graphPopup = (n) =>
+      root.getByRole("dialog", { name: n, exact: true });
+    await graphNode("Orchestrator,").click();
+    await graphPopup("Orchestrator").waitFor();
+    await button("Close").click();
+    assert.equal(await root.getByRole("dialog").count(), 0);
+    for (const name of [
+      "Researcher",
+      "Analyst",
+      "Coder",
+      "Writer",
+      "Web search",
+      "Notion",
+      "HubSpot",
+      "Database",
+      "GitHub",
+      "Slack",
+      "You",
+    ]) {
+      const node = graphNode(name + ",");
+      await node.press("Enter");
+      await graphPopup(name).waitFor();
+      await page.keyboard.press("Escape");
+      assert.equal(
+        await node.evaluate((n) => n === document.activeElement),
+        true,
+      );
+    }
+    await page.goto("about:blank");
+    await go(31);
+    const agStripe = graphNode("Stripe,");
+    await agStripe.press("Space");
+    await graphPopup("Stripe").waitFor();
+    await button("Close").press("Enter");
+    await graphNode("Writer needs you").press("Enter");
+    await graphPopup("Writer").waitFor();
+    await page.keyboard.press("Escape");
+    assert.equal(
+      await graphNode("Writer,").evaluate((n) => n === document.activeElement),
+      true,
+    );
+    await graphNode("Coder failed").click();
+    await graphPopup("Coder").waitFor();
+    await root.locator(".agCanvas").click({ position: { x: 48, y: 308 } });
+    assert.equal(await root.getByRole("dialog").count(), 0);
+
     assert.deepEqual(errors, []);
-    console.log("154 interaction scenarios passed");
+    console.log("159 interaction scenarios passed");
   } finally {
     await browser.close();
   }
