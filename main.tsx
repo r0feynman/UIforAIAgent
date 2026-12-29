@@ -307,6 +307,23 @@ function App() {
     );
     select(key);
   }
+  useEffect(() => {
+    function navigate(event) {
+      const next = pro[event.detail];
+      if (next?.cat !== "screens") return;
+      history.pushState({ from: location.hash.slice(1) }, "", "#" + next.key);
+      select(next.key);
+    }
+    const sync = () => select(location.hash.slice(1));
+    window.addEventListener("gallery:navigate", navigate);
+    window.addEventListener("popstate", sync);
+    window.addEventListener("hashchange", sync);
+    return () => {
+      window.removeEventListener("gallery:navigate", navigate);
+      window.removeEventListener("popstate", sync);
+      window.removeEventListener("hashchange", sync);
+    };
+  }, []);
   function step(n) {
     go(list[(index + list.length + n) % list.length].key);
   }

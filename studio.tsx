@@ -13334,7 +13334,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
       ? "Workflows|Runs|Templates|Integrations|Variables|Data tables|Knowledge|Settings"
       : i >= 256 && i <= 264
         ? "Profile|Preferences|Notifications|Privacy|General|Members|Models|Security|Billing"
-        : chat
+        : chat || i === 242 || i === 245
           ? "New chat|Folders|Integrations"
           : i === 197
             ? "Research agent|Accounts|People|Investors|Launches|Lists|Dashboards"
@@ -13405,6 +13405,12 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
     M("");
     P(x);
   };
+  function follow(x) {
+    if (x !== i && root.current?.closest(".detail")) {
+      window.dispatchEvent(new CustomEvent("gallery:navigate", { detail: x }));
+    } else go(x);
+  }
+  const pages = { ...destinations, Inbox: 244, Settings: 262, Runs: 215 };
   const entries = () => [
     ...(menuRef.current?.querySelectorAll(
       "[role^=menuitem],[role=option],.row:not([role]),[role=radio]",
@@ -13596,10 +13602,8 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
             key={s}
             aria-label={s}
             title={s}
-            c={"row " + (destinations[s] === page ? "sel" : "")}
-            act={() =>
-              go(i === 265 && s === "Workflows" ? 265 : destinations[s] || i)
-            }
+            c={"row " + (pages[s] === page ? "sel" : "")}
+            act={() => follow(pages[s] ?? i)}
           >
             <G
               n={
@@ -13950,7 +13954,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                   c="row"
                   act={() =>
                     j === 2 || j === 3 || j === 5
-                      ? go(j === 2 ? 245 : j === 3 ? 256 : 198)
+                      ? follow(j === 2 ? 245 : j === 3 ? 262 : 198)
                       : M(s)
                   }
                 >

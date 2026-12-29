@@ -24,3 +24,7 @@ npm run build로 index.html을 만든 후 npm install --no-save playwright 및 n
 ## 키보드와 메뉴 검사
 
 빌드 및 Playwright 설치 후 `node keyboard-audit.cjs`를 실행하면 266개 로컬 화면에서 Tab 순서와 메뉴 키 입력 결과를 keyboard-results.json에 저장합니다. `node keyboard-audit.cjs chat-composer workflow-builder`처럼 catalog.json의 key를 지정해 일부만 검사할 수 있습니다. 결과 파일은 실행할 때마다 교체합니다. 이 검사는 외부 네트워크를 차단합니다. 오류 0건은 검사 스크립트가 실행을 마쳤다는 뜻입니다. 각 메뉴의 선택 결과나 공식 예시와의 일치 여부는 별도로 확인해야 합니다.
+
+## 화면 이동 검사
+
+`node navigation.cjs`는 사이드바와 계정 메뉴의 61가지 경로를 클릭과 Enter로 각각 열고 주소와 렌더링된 화면을 대조합니다. 브라우저 뒤로 가기와 앞으로 가기도 검사합니다. `node navigation.cjs agent-chat settings-profile`로 출발 화면을 제한할 수 있습니다. 경로와 예상 도착 화면은 route-tests.json에 있습니다. 이 검사는 로컬 파일에서 실행됩니다.
