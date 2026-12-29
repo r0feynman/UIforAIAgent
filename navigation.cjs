@@ -57,6 +57,12 @@ const url = pathToFileURL(resolve(__dirname, "index.html")).href;
               if (method === "Enter") await button.press("Enter");
               else await button.click();
               await check(to);
+              if (to === "folder" && from.startsWith("app-shell"))
+                assert.ok(
+                  (await stage(to).innerText())
+                    .replace(/\s+/g, " ")
+                    .includes("Files / " + name),
+                );
               log[method] = new URL(p.url()).hash.slice(1);
               await p.goBack();
               await check(from);

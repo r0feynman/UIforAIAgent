@@ -8535,7 +8535,13 @@ function Pages({ i }) {
   if (i === 242 || i === 243)
     return (
       <V s={{ gap: 24 }}>
-        <Head a={i === 242 ? "Files" : "Files　 /　 Acme Studio"}>
+        <Head
+          a={
+            i === 242
+              ? "Files"
+              : "Files　 /　 " + (history.state?.folder || "Acme Studio")
+          }
+        >
           <B dark>＋ New</B>
         </Head>
         {inputs}
@@ -9708,6 +9714,593 @@ function ToastDemo() {
         ))}
       </div>
     </V>
+  );
+}
+
+const sheetCol = (n) => String.fromCharCode(65 + n);
+const cellName = (r, c) => sheetCol(c) + (r + 1);
+const sheetData = () =>
+  [
+    ["Channel", "Weekly", "Weeks", "Total"],
+    ["Search", "1,200", "6", "=B2*C2"],
+    ["Social", "800", "6", "=B3*C3"],
+    ["Newsletter", "300", "4", "=B4*C4"],
+    ["Events", "2,500", "1", "=B5*C5"],
+    ["Total", "=SUM(B2:B5)", "", "=SUM(D2:D5)"],
+    [],
+    [],
+    [],
+    [],
+  ].map((a, j) =>
+    Array.from({ length: 6 }, (_, k) => ({
+      text: a[k] || "",
+      bold: j === 0 || j === 5,
+      fmt: j && k === 3 ? "Currency" : "General",
+    })),
+  );
+function cellNumber(rows, r, c, seen = new Set()) {
+  const key = cellName(r, c);
+  if (seen.has(key) || !rows[r]?.[c]) return NaN;
+  const val = rows[r][c].text;
+  if (!val.startsWith("=")) return Number(val.replaceAll(",", ""));
+  const trail = new Set(seen);
+  trail.add(key);
+  const get = (l, k) =>
+    cellNumber(rows, Number(k) - 1, l.charCodeAt(0) - 65, trail);
+  const sum = val.toUpperCase().match(/^=SUM\(([A-Z])(\d+):([A-Z])(\d+)\)$/);
+  if (sum) {
+    let total = 0;
+    for (let j = +sum[2]; j <= Math.min(rows.length, +sum[4]); j++)
+      for (let col = sum[1].charCodeAt(0); col <= sum[3].charCodeAt(0); col++)
+        total += get(String.fromCharCode(col), j);
+    return total;
+  }
+  const pair = val
+    .toUpperCase()
+    .match(/^=([A-Z])(\d+)(?:([+*/-])([A-Z])(\d+))?$/);
+  if (!pair) return NaN;
+  const a = get(pair[1], pair[2]);
+  if (!pair[3]) return a;
+  const b = get(pair[4], pair[5]);
+  return { "+": a + b, "-": a - b, "*": a * b, "/": a / b }[pair[3]];
+}
+function shownCell(rows, r, c) {
+  const { text, fmt } = rows[r][c],
+    num = cellNumber(rows, r, c);
+  if (!text) return "";
+  if (!Number.isFinite(num)) return text.startsWith("=") ? "#REF!" : text;
+  if (fmt === "Currency")
+    return num.toLocaleString("en-US", { style: "currency", currency: "USD" });
+  if (fmt === "Percent") return Math.round(num * 100) + "%";
+  return fmt === "Number"
+    ? num.toLocaleString("en-US")
+    : text.startsWith("=")
+      ? num.toLocaleString("en-US")
+      : text;
+}
+function ToolEditor({ item, current, flat }) {
+  const uid = useId(),
+    [edited, Edited] = state(false),
+    [styleLabel, StyleLabel] = state("Text");
+  const sheet = item.type === 3,
+    title = toolPages[item.type];
+  const [history, Stack] = state(() => [sheetData()]),
+    [step, Step] = state(0),
+    [at, At] = state([1, 0]),
+    [address, Address] = state("A2"),
+    [draft, Draft] = state(null),
+    [announce, Say] = state("");
+  const [menu, Menu] = state(""),
+    [tool, Tool] = state(0),
+    [block, Block] = state(1),
+    [pressed, Press] = state(""),
+    [summary, Summary] = state("");
+  const rows = history[step],
+    [r, c] = at,
+    cell = rows[r][c],
+    col = sheetCol(c);
+  const buttons = useRef([]),
+    popup = useRef(),
+    editor = useRef(),
+    table = useRef(),
+    input = useRef(),
+    selected = useRef(null);
+  const controls = sheet
+    ? [
+        "Undo",
+        "Redo",
+        "Bold",
+        "Number format",
+        "Sort A to Z by " + col,
+        "Sort Z to A by " + col,
+        "Rows and columns",
+      ]
+    : [
+        "Undo",
+        "Redo",
+        "Block style",
+        "Bold",
+        "Italic",
+        "Underline",
+        "Link",
+        "More formatting",
+      ];
+  const icons = sheet
+    ? ["↶", "↷", "B", "Aa⌄", "A↓", "Z↓", "▦⌄"]
+    : ["↶", "↷", "T⌄", "B", "I", "U", "🔗", "···⌄"];
+  const opts = {
+    "Block style": ["Text", "Heading 1", "Heading 2", "Heading 3", "Quote"],
+    "More formatting": [
+      "Bulleted list Shift+Ctrl+8",
+      "Numbered list Shift+Ctrl+7",
+      "Checklist Shift+Ctrl+9",
+      "Strikethrough Shift+Ctrl+X",
+      "Inline code Ctrl+E",
+      "Clear formatting",
+    ],
+    "Number format": ["General", "Number", "Percent", "Currency"],
+    "Rows and columns": [
+      "Insert row above",
+      "Insert column left",
+      "Delete row",
+      "Delete column",
+    ],
+  };
+  const activeChoice =
+    menu === "Block style"
+      ? block
+      : menu === "Number format"
+        ? opts[menu].indexOf(cell.fmt)
+        : -1;
+  const radio = menu === "Block style" || menu === "Number format";
+  useEffect(() => {
+    if (!current && sheet) {
+      Stack([rows]);
+      Step(0);
+      Tool(0);
+      Say("");
+    }
+  }, [current]);
+  function back() {
+    Menu("");
+    buttons.current[tool]?.focus({ preventScroll: true });
+  }
+  useLayoutEffect(() => {
+    if (!menu) return;
+    const all = popup.current?.querySelectorAll("button,input");
+    all?.[Math.max(0, activeChoice)]?.focus({ preventScroll: true });
+    const outside = (e) => {
+      if (
+        !popup.current?.contains(e.target) &&
+        !buttons.current[tool]?.contains(e.target)
+      )
+        Menu("");
+    };
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, [menu]);
+  function navigate(y, x, focus = true) {
+    const v = [
+      Math.min(rows.length - 1, Math.max(0, y)),
+      Math.min(rows[0].length - 1, Math.max(0, x)),
+    ];
+    At(v);
+    Address(cellName(...v));
+    Draft(null);
+    if (focus) table.current?.focus({ preventScroll: true });
+  }
+  function save(change, notice) {
+    const next = rows.map((row) => row.map((v) => ({ ...v })));
+    change(next, next[r][c]);
+    Stack(history.slice(0, step + 1).concat([next]));
+    Step(step + 1);
+    Say(notice || "");
+  }
+  function editText(value) {
+    if (value !== cell.text) save((a, b) => (b.text = value), "");
+    Draft(null);
+  }
+  function gridKey(e) {
+    let k = e.key;
+    if ((e.ctrlKey || e.metaKey) && ["z", "y", "b"].includes(k.toLowerCase())) {
+      e.preventDefault();
+      run(k === "b" ? 2 : k === "y" || e.shiftKey ? 1 : 0);
+      return;
+    }
+    if (k === "Escape") {
+      e.preventDefault();
+      e.stopPropagation();
+      return;
+    }
+    const pos = {
+      ArrowLeft: [r, c - 1],
+      ArrowRight: [r, c + 1],
+      ArrowUp: [r - 1, c],
+      ArrowDown: [r + 1, c],
+      Tab: [r, c + (e.shiftKey ? -1 : 1)],
+      Enter: [r + (e.shiftKey ? -1 : 1), c],
+      Home: [r, 0],
+      End: [r, rows[0].length - 1],
+    }[k];
+    if (pos) {
+      e.preventDefault();
+      navigate(...pos);
+    } else if (k === "Delete" || k === "Backspace") editText("");
+    else if (k === "F2" || (k.length === 1 && !e.ctrlKey && !e.metaKey)) {
+      e.preventDefault();
+      Draft(k === "F2" ? cell.text : k);
+      input.current.focus();
+    }
+  }
+  function updateDoc() {
+    const text = editor.current?.innerText || "";
+    Summary(
+      text.trim().split(/\s+/).filter(Boolean).length +
+        " words · " +
+        text.length +
+        " characters",
+    );
+  }
+  useLayoutEffect(() => {
+    if (!sheet) updateDoc();
+  }, []);
+  function mark(action, value) {
+    const el = editor.current;
+    if (!el) return;
+    el.focus({ preventScroll: true });
+    const range = selected.current,
+      sel = window.getSelection();
+    if (range && el.contains(range.commonAncestorContainer)) {
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+    document.execCommand(action, false, value);
+    updateDoc();
+    Edited(true);
+    StyleLabel(opts["Block style"][block]);
+  }
+  function run(j) {
+    const name = controls[j];
+    Tool(j);
+    if (opts[name] || name === "Link") {
+      Menu(menu === name ? "" : name);
+      return;
+    }
+    if (!sheet) {
+      mark(name.toLowerCase());
+      Press(j >= 3 && j < 6 && pressed !== name ? name : "");
+      return;
+    }
+    if (j < 2) {
+      if ((j === 0 && !step) || (j === 1 && step === history.length - 1))
+        return;
+      Step(Math.max(0, Math.min(history.length - 1, step + (j ? 1 : -1))));
+      Say(j ? "Redone" : "Undone");
+      return;
+    }
+    if (j === 2) {
+      save((a, b) => (b.bold = !b.bold), cell.bold ? "Regular" : "Bold");
+      return;
+    }
+    save(
+      (a) => {
+        const sorted = a
+          .slice(1)
+          .filter((row) => row.some((x) => x.text))
+          .sort(
+            (u, v) =>
+              (j === 4 ? 1 : -1) *
+              u[c].text.localeCompare(v[c].text, "en", { numeric: true }),
+          );
+        a.splice(
+          1,
+          a.length - 1,
+          ...sorted,
+          ...a.slice(1).filter((row) => !row.some((x) => x.text)),
+        );
+      },
+      "Sorted by column " + col + ", " + (j === 4 ? "A to Z" : "Z to A"),
+    );
+  }
+  function choose(j) {
+    const label = opts[menu][j];
+    Menu("");
+    if (menu === "Block style") {
+      Block(j);
+      mark("formatBlock", ["p", "h1", "h2", "h3", "blockquote"][j]);
+      return;
+    }
+    if (menu === "More formatting") {
+      mark(
+        [
+          "insertUnorderedList",
+          "insertOrderedList",
+          "insertUnorderedList",
+          "strikeThrough",
+          "fontName",
+          "removeFormat",
+        ][j],
+        j === 4 ? "monospace" : undefined,
+      );
+      return;
+    }
+    if (menu === "Number format") save((a, b) => (b.fmt = label), label);
+    else {
+      const blank = () => ({ text: "", bold: false, fmt: "General" });
+      save((a) => {
+        if (j === 0) a.splice(r, 0, a[0].map(blank));
+        if (j === 1 && a[0].length < 26)
+          a.forEach((row) => row.splice(c, 0, blank()));
+        if (j === 2 && a.length > 1) a.splice(r, 1);
+        if (j === 3 && a[0].length > 1) a.forEach((row) => row.splice(c, 1));
+      }, label);
+      if (j === 2 && r === rows.length - 1) navigate(r - 1, c);
+      if (j === 3 && c === rows[0].length - 1) navigate(r, c - 1);
+    }
+    buttons.current[tool]?.focus();
+  }
+  function keys(e, j) {
+    const k = e.key;
+    if (k === "Escape") {
+      e.stopPropagation();
+      e.preventDefault();
+      back();
+      return;
+    }
+    if (menu === "Link") return;
+    const inMenu = !!menu && popup.current?.contains(e.target);
+    const nodes = inMenu
+      ? [...popup.current.querySelectorAll("button")]
+      : buttons.current;
+    const n = nodes.length,
+      idx = inMenu ? nodes.indexOf(document.activeElement) : j;
+    const dest = {
+      Home: 0,
+      End: n - 1,
+      [inMenu ? "ArrowUp" : "ArrowLeft"]: (idx + n - 1) % n,
+      [inMenu ? "ArrowDown" : "ArrowRight"]: (idx + 1) % n,
+    }[k];
+    if (dest != null) {
+      e.preventDefault();
+      e.stopPropagation();
+      nodes[dest]?.focus();
+    }
+    if (!sheet && k === "Tab" && !e.shiftKey && !menu) {
+      e.preventDefault();
+      Press("");
+      StyleLabel(opts["Block style"][block]);
+      editor.current?.focus();
+    }
+  }
+  return (
+    <>
+      <div className="wtBar" role="toolbar">
+        {controls.map((name, j) => (
+          <div key={name} onKeyDown={(e) => keys(e, j)}>
+            <button
+              ref={(el) => (buttons.current[j] = el)}
+              aria-label={
+                flat && name === "Block style" ? name + ": " + styleLabel : name
+              }
+              title={name}
+              aria-disabled={
+                sheet &&
+                ((j === 0 && !step) || (j === 1 && step === history.length - 1))
+              }
+              aria-pressed={
+                ["Bold", "Italic", "Underline", "Link"].includes(name)
+                  ? sheet
+                    ? cell.bold
+                    : pressed === name
+                  : undefined
+              }
+              aria-expanded={opts[name] ? name === menu : undefined}
+              aria-haspopup={opts[name] ? "menu" : undefined}
+              tabIndex={tool === j ? 0 : -1}
+              onFocus={() => Tool(j)}
+              onClick={() => run(j)}
+            >
+              {icons[j]}
+            </button>
+            {menu === name &&
+              (name === "Link" ? (
+                <form
+                  ref={popup}
+                  role="dialog"
+                  className="wtPop wtLink"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    const val = e.target.elements[0].value.trim();
+                    if (/^https?:\/\//i.test(val)) mark("createLink", val);
+                    Menu("");
+                  }}
+                >
+                  <input aria-label="Link address" placeholder="Paste link" />
+                  <button>Apply</button>
+                </form>
+              ) : (
+                <div ref={popup} className="wtPop" role="menu">
+                  {opts[menu].map((s, k) => (
+                    <button
+                      key={s}
+                      tabIndex={-1}
+                      role={radio ? "menuitemradio" : "menuitem"}
+                      aria-checked={radio ? k === activeChoice : undefined}
+                      onClick={() => choose(k)}
+                    >
+                      {s}
+                    </button>
+                  ))}
+                </div>
+              ))}
+          </div>
+        ))}
+      </div>
+      {sheet ? (
+        <>
+          <div className="wtAddress">
+            <input
+              aria-label="Cell reference – type one to go there"
+              value={address}
+              onChange={(e) => Address(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  const m = address.toUpperCase().match(/^([A-Z])(\d+)$/);
+                  if (m) navigate(Number(m[2]) - 1, m[1].charCodeAt(0) - 65);
+                }
+                if (e.key === "Escape") {
+                  e.stopPropagation();
+                  navigate(r, c);
+                }
+              }}
+            />
+            <i>fx</i>
+            <input
+              aria-label={"Contents of " + cellName(r, c)}
+              ref={input}
+              value={draft ?? cell.text}
+              onChange={(e) => Draft(e.target.value)}
+              onBlur={() => {
+                if (draft !== null) editText(draft);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "Escape") {
+                  e.stopPropagation();
+                  Draft(null);
+                  requestAnimationFrame(() => navigate(r, c));
+                }
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  navigate(r + 1, c);
+                }
+              }}
+            />
+          </div>
+          <div
+            className="wtGrid"
+            ref={table}
+            role="grid"
+            aria-activedescendant={uid + cellName(r, c)}
+            tabIndex={0}
+            aria-label={title + ", sheet"}
+            onKeyDown={gridKey}
+          >
+            <table>
+              <thead>
+                <tr>
+                  <th />
+                  {rows[0].map((_, x) => (
+                    <th key={x} data-sel={x === c}>
+                      {sheetCol(x)}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((row, y) => (
+                  <tr key={y}>
+                    <th data-sel={y === r}>{y + 1}</th>
+                    {row.map((v, x) => (
+                      <td
+                        key={x}
+                        id={uid + cellName(y, x)}
+                        aria-label={
+                          (shownCell(rows, y, x) || "Blank") +
+                          ", " +
+                          cellName(y, x)
+                        }
+                        aria-selected={r === y && c === x}
+                        style={{ fontWeight: v.bold ? 600 : 400 }}
+                        onClick={() => navigate(y, x)}
+                        onDoubleClick={() => input.current.focus()}
+                      >
+                        {shownCell(rows, y, x)}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      ) : (
+        <>
+          <div
+            className="wtDoc"
+            ref={editor}
+            role="textbox"
+            aria-label={title + ", document"}
+            aria-multiline="true"
+            contentEditable
+            suppressContentEditableWarning
+            onInput={() => {
+              Edited(true);
+              updateDoc();
+            }}
+            onPointerDown={() => {
+              StyleLabel("Text");
+              Block(0);
+              Press("");
+            }}
+            onPaste={(e) => {
+              e.preventDefault();
+              document.execCommand(
+                "insertText",
+                false,
+                e.clipboardData.getData("text/plain"),
+              );
+            }}
+            onBlur={() => {
+              const s = window.getSelection();
+              if (s.rangeCount && editor.current?.contains(s.anchorNode))
+                selected.current = s.getRangeAt(0).cloneRange();
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "Escape") e.stopPropagation();
+            }}
+          >
+            {item.type === 1 ? (
+              <>
+                <h2>Design tokens – naming guide</h2>
+                <p>
+                  Name tokens by their purpose. Start with the category, then
+                  describe the role and state. For example, use
+                  color-text-muted.
+                </p>
+                <ul>
+                  <li>Category · color, space, radius, shadow</li>
+                  <li>Role · text, surface, line</li>
+                  <li>State · hover, pressed, disabled</li>
+                </ul>
+              </>
+            ) : (
+              <>
+                <h2>Q3 launch checklist</h2>
+                <p>Check these items before the September 30 launch.</p>
+                <ul>
+                  {[
+                    "Pricing page copy final",
+                    "Changelog drafted",
+                    "Onboarding emails scheduled",
+                    "Support macros updated",
+                    "Launch post reviewed",
+                  ].map((s) => (
+                    <li key={s}>{s}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </div>
+          <small className="wtCount">
+            {summary}
+            {edited ? " · Edited" : ""}
+          </small>
+        </>
+      )}
+      <span className="draftAnnounce" role="status">
+        {announce}
+      </span>
+    </>
   );
 }
 
@@ -14450,6 +15043,35 @@ function Screen({ i }) {
     222, 225, 244,
   ].includes(page);
   if (i >= 248 && i <= 251) return <Welcome i={i} />;
+  if (shell && i === page)
+    return (
+      <R
+        c={
+          "xdesktop layout" +
+          i +
+          " wtLayout" +
+          (theme === 2 ? " insideDark" : theme === 1 ? " insideLight" : "")
+        }
+        onKeyDown={(e) => {
+          if (e.key === "Escape") e.stopPropagation();
+        }}
+      >
+        <PanelDemo
+          i={i}
+          rail={
+            <WorkspaceRail
+              i={i}
+              page={page}
+              narrow={narrow}
+              N={N}
+              theme={theme}
+              Theme={Theme}
+              P={P}
+            />
+          }
+        />
+      </R>
+    );
   if (i === 225 && page === i) {
     const visit = (x) => {
       if (document.querySelector(".detail .layout225"))
@@ -21719,11 +22341,14 @@ function ResizeHandle({
   );
 }
 function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
+  const demoShell = i >= 232 && i <= 235;
   const accountDelay = useRef(null),
-    fullAccount = [
-      202, 212, 214, 216, 218, 219, 220, 222, 223, 224, 226, 228, 229, 230, 232,
-      236, 239, 240, 242, 244, 253,
-    ].includes(i),
+    fullAccount =
+      demoShell ||
+      [
+        202, 212, 214, 216, 218, 219, 220, 222, 223, 224, 226, 228, 229, 230,
+        232, 236, 239, 240, 242, 244, 253,
+      ].includes(i),
     teamRail = i === 225,
     fromWorkspace = useRef(false),
     accountClick = useRef(false),
@@ -21815,8 +22440,8 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                     ? "Overview|Agents|Model usage|Runs|Tools"
                     : i >= 204 && i <= 225
                       ? "Overview|Agents|Executions|Runs|Workload|Guardrails|Workflows|Tools"
-                      : i >= 232 && i <= 235
-                        ? "New chat|Inbox|Projects|Files|Integrations|Settings"
+                      : demoShell
+                        ? "New chat|Folders|Integrations"
                         : "Overview|Inbox|Files|Mail|Calendar|Decisions|Analytics|Settings"),
   );
   const [archived, Archive] = state([]),
@@ -22622,8 +23247,24 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                 act={() => N(!narrow)}
               >
                 <G n={10} />
+                {demoShell && !narrow && <PanelHint />}
               </B>
             </R>
+            {i === 232 && (
+              <div
+                className="wtTop"
+                style={{ width: 1300 - w - (page === 232 ? 325 : 0), left: w }}
+              >
+                <button aria-label="New chat">
+                  New chat <G n={15} z={11} />
+                </button>
+                {space}
+                <button aria-label="Share">
+                  <G n={26} />
+                </button>
+                <button aria-label="More">···</button>
+              </div>
+            )}
             <B
               c="row"
               aria-label={narrow ? "Search" : "Search… ⌘K"}
@@ -22677,7 +23318,11 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                     (fixedLinks[i]?.includes(s) ? " stayOnPage" : "")
                   }
                   act={() => {
-                    if (!fixedLinks[i]?.includes(s)) follow(pages[s] ?? i);
+                    if (
+                      !fixedLinks[i]?.includes(s) &&
+                      !(i === 232 && s === "New chat")
+                    )
+                      follow(pages[s] ?? i);
                   }}
                 >
                   <G
@@ -22707,6 +23352,30 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                 </B>
               </React.Fragment>
             ))}
+            {demoShell && (
+              <>
+                {!narrow && <small className="wtProjects">Projects</small>}
+                {map("Q3 Campaign|Brand assets|Hiring|Research", (s) => (
+                  <B
+                    key={s}
+                    c="row"
+                    title={s}
+                    aria-label={s}
+                    act={() => {
+                      follow(243);
+                      if (location.hash === "#folder")
+                        history.replaceState(
+                          { ...history.state, folder: s },
+                          "",
+                        );
+                    }}
+                  >
+                    <G n={1} />
+                    {!narrow && s}
+                  </B>
+                ))}
+              </>
+            )}
             {chat &&
               narrow &&
               !analytics &&
@@ -22829,6 +23498,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
               </>
             )}
             {space}
+            {demoShell && !narrow && <ShellGuide />}
             {archived.length > 0 && !narrow && (
               <B c="row" act={() => Archive([])}>
                 Restore archived · {archived.length}
@@ -27486,5 +28156,468 @@ function GalleryPanels() {
         ))}
       </div>
     </div>
+  );
+}
+
+const toolPages = [
+  "New tab",
+  "design-tokens-naming.md",
+  "q3-launch-checklist.md",
+  "q3-launch-budget.csv",
+];
+const toolSuggestions = [
+  ["A", "GEO: Generative Engine Optimization", "arxiv.org"],
+  ["N", "Design tokens – naming guide", "notion.so"],
+  ["L", "Q3 launch checklist", "linear.app"],
+  ["S", "Q3 launch budget", "sheets.google.com"],
+];
+function ToolStart({ item, change }) {
+  return (
+    <div className="wtPage">
+      <label className="wtQuery">
+        <G n={0} z={13} />
+        <input
+          aria-label="Search or enter URL"
+          placeholder="Search or enter URL"
+          value={item.query}
+          onChange={(e) => change({ query: e.target.value })}
+        />
+      </label>
+      <small>Tools</small>
+      <div className="wtList">
+        {["Terminal", "Browser", "Notes"].map((s, j) => (
+          <div className="wtRow" key={s}>
+            <button aria-label={s + " " + ["⌃`", "⌘⇧B", "⌘⇧N"][j]}>
+              <i>
+                <G n={[22, 14, 23][j]} z={14} />
+              </i>
+              {s}
+              <span>{["⌃`", "⌘⇧B", "⌘⇧N"][j]}</span>
+            </button>
+            <button aria-label={"More for " + s}>···</button>
+          </div>
+        ))}
+      </div>
+      <small>Suggested</small>
+      <div className="wtList">
+        {toolSuggestions.map(([a, b, c], k) => (
+          <button
+            key={b}
+            aria-label={a + " " + b + " " + c}
+            onClick={() => k && change({ type: k })}
+          >
+            <i>{a}</i>
+            <div>
+              {b}
+              <small>{c}</small>
+            </div>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+function ToolPanel({ open, setOpen, width, W, i, back, toggle, tip, hover }) {
+  const count = useRef(1),
+    refs = useRef({}),
+    pending = useRef(null);
+  const [list, List] = state([{ id: 0, type: 0, query: "" }]),
+    [id, ID] = state(0);
+  const item = list.find((v) => v.id === id) || list[0];
+  const change = (patch) =>
+    List((arr) => arr.map((t) => (t.id === item.id ? { ...t, ...patch } : t)));
+  useLayoutEffect(() => {
+    const dest = pending.current;
+    pending.current = null;
+    if (dest === "back") back.current?.focus({ preventScroll: true });
+    else if (dest != null) refs.current[dest]?.focus({ preventScroll: true });
+  }, [list, id, open]);
+  function add(e) {
+    const next = count.current++;
+    if (e.detail === 0) pending.current = next;
+    List([...list, { id: next, type: 0, query: "" }]);
+    ID(next);
+  }
+  function remove(j, key) {
+    const left = list.filter((_, k) => k !== j);
+    if (!left.length) {
+      setOpen(false);
+      pending.current = "back";
+      const n = count.current++;
+      List([{ id: n, type: 0, query: "" }]);
+      ID(n);
+      return;
+    }
+    const selected =
+      id === list[j].id ? left[Math.min(j, left.length - 1)].id : id;
+    if (key) pending.current = selected;
+    List(left);
+    ID(selected);
+  }
+  function tabKey(e, j) {
+    const n = list.length;
+    const k = {
+      ArrowLeft: (j + n - 1) % n,
+      ArrowRight: (j + 1) % n,
+      Home: 0,
+      End: n - 1,
+    }[e.key];
+    if (k !== undefined) {
+      e.preventDefault();
+      ID(list[k].id);
+      refs.current[list[k].id]?.focus({ preventScroll: true });
+    }
+    if (e.key === "Delete") {
+      e.preventDefault();
+      remove(j, true);
+    }
+  }
+  return (
+    <div
+      className="wtDock"
+      data-open={open}
+      style={{ gridTemplateColumns: (open ? width : 0) + "px" }}
+    >
+      <div className="wtPanel" style={{ width }} inert={!open}>
+        <ResizeHandle
+          label="workspace"
+          side={-1}
+          size={width}
+          set={W}
+          lo={250}
+          hi={640}
+        />
+        <div className="wtHead" onKeyDownCapture={() => hover("")}>
+          <div className="wtStrip" role="tablist" aria-label="Workspace">
+            {list.map(({ id: key, type }, j) => {
+              const name = toolPages[type];
+              return (
+                <div
+                  className="wtSlot"
+                  key={key}
+                  style={{ width: type ? 141 : 103 }}
+                >
+                  <button
+                    role="tab"
+                    ref={(el) => (refs.current[key] = el)}
+                    tabIndex={id === key ? 0 : -1}
+                    aria-selected={id === key}
+                    aria-label={name}
+                    onKeyDown={(e) => tabKey(e, j)}
+                    onClick={() => ID(key)}
+                  >
+                    <G n={type ? 23 : 14} z={12} />
+                    <span>{name}</span>
+                  </button>
+                  <button
+                    tabIndex={-1}
+                    aria-label={"Close " + name}
+                    onMouseMove={() => hover("close-" + key)}
+                    onMouseLeave={() => hover("")}
+                    onClick={() => {
+                      hover("");
+                      remove(j, false);
+                    }}
+                  >
+                    ×
+                  </button>
+                  {tip === "close-" + key && (
+                    <span className="wtTip" role="tooltip">
+                      Close tab
+                    </span>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+          <button aria-label="New tab" onClick={add}>
+            +
+          </button>
+          {space}
+          <button
+            aria-label="Close workspace"
+            onMouseEnter={() => hover("Close workspace")}
+            onMouseLeave={() => hover("")}
+            onClick={(e) => toggle(e, false)}
+          >
+            <G n={10} z={15} />
+          </button>
+          {tip === "Close workspace" && open && (
+            <span role="tooltip" className="wtTip">
+              Close workspace
+            </span>
+          )}
+        </div>
+        {list.map((item) => (
+          <div
+            className="wtBody"
+            style={{ display: item.id === id ? "block" : "none" }}
+            key={item.id + "-" + item.type}
+          >
+            {item.type ? (
+              <>
+                <div className="wtFile">
+                  <i>
+                    <G n={23} z={13} />
+                  </i>
+                  <div>
+                    {toolPages[item.type]}
+                    <small>
+                      {toolSuggestions[item.type][2]} · Updated{" "}
+                      {["", "Mon", "2h ago", "yesterday"][item.type]}
+                    </small>
+                  </div>
+                </div>
+                <ToolEditor
+                  item={item}
+                  flat={i === 232}
+                  current={item.id === id}
+                />
+              </>
+            ) : (
+              <ToolStart item={item} change={change} />
+            )}
+          </div>
+        ))}{" "}
+      </div>
+    </div>
+  );
+}
+function ShellGuide() {
+  const [news, News] = state(2),
+    [show, Show] = state(false),
+    [section, Section] = state(0),
+    [done, Done] = state(["Name your workspace"]);
+  const close = useRef(null),
+    start = useRef(null),
+    panel = useRef(null);
+  const progress = Math.round(done.length * 12.5),
+    restore = useRef(false);
+  useLayoutEffect(() => {
+    if (restore.current && !show) {
+      restore.current = false;
+      start.current?.focus({ preventScroll: true });
+    }
+  }, [show, news]);
+  useLayoutEffect(() => {
+    if (!news && !show) start.current?.focus({ preventScroll: true });
+  }, [news, show]);
+  useLayoutEffect(() => {
+    if (show) close.current?.focus({ preventScroll: true });
+  }, [show]);
+  useEffect(() => {
+    if (!show) return;
+    function outside(e) {
+      if (!panel.current?.contains(e.target)) Show(false);
+    }
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, [show]);
+  const titles = ["Set up your workspace", "Start working", "Make it yours"];
+  const steps = [
+    ["Name your workspace", "Invite your teammates", "Connect your first app"],
+    ["Create a folder", "Start your first chat", "Upload a file"],
+    ["Add a profile picture", "Choose your notifications"],
+  ];
+  return (
+    <div
+      className="wtWelcome"
+      ref={panel}
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && show) e.stopPropagation();
+      }}
+    >
+      {news > 0 && (
+        <div className="wtNews">
+          {news === 2 && <small>New in affectui</small>}
+          <div>
+            <small>New in affectui</small>
+            {news === 2 ? "Shared folders" : "Scheduled chats"}
+            <button
+              aria-label="Dismiss"
+              onClick={(e) => {
+                News(news - 1);
+                if (show || news === 1) {
+                  restore.current = true;
+                  Show(false);
+                }
+              }}
+            >
+              ×
+            </button>
+            <button aria-label="Full changelog">Full changelog {space}›</button>
+          </div>
+        </div>
+      )}
+      {!show ? (
+        <button
+          ref={start}
+          aria-label={"Getting started " + progress + "% done · Great start!"}
+          className="wtIntro"
+          aria-expanded="false"
+          onClick={() => Show(true)}
+        >
+          Getting started
+          <small>
+            {progress}% done · <span>Great start!</span>
+          </small>
+          <i style={{ "--progress": progress + "%" }} />
+        </button>
+      ) : (
+        <div className="wtGuide">
+          <div>
+            Getting started{space}
+            <button
+              aria-label="Close setup guide"
+              ref={close}
+              onClick={() => {
+                restore.current = true;
+                Show(false);
+              }}
+            >
+              <G n={12} z={11} />
+            </button>
+          </div>
+          <div>
+            <i style={{ "--progress": progress + "%" }} />
+            {done.length}/8
+          </div>
+          {titles.map((name, j) => (
+            <section key={name}>
+              <button
+                aria-expanded={section === j}
+                onClick={() => Section(section === j ? -1 : j)}
+              >
+                {name}
+                <G n={15} z={11} />
+              </button>
+              {j === section &&
+                steps[j].map((s) => (
+                  <button
+                    key={s}
+                    disabled={
+                      steps[j].indexOf(s) > 0 &&
+                      !done.includes(steps[j][steps[j].indexOf(s) - 1])
+                    }
+                    aria-pressed={done.includes(s)}
+                    onClick={() =>
+                      Done(
+                        done.includes(s)
+                          ? done.filter((n) => n !== s)
+                          : [...done, s],
+                      )
+                    }
+                  >
+                    {s}
+                  </button>
+                ))}
+            </section>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+function PanelDemo({ i, rail }) {
+  const [open, SetOpen] = state(true),
+    [width, W] = state(i === 232 ? 325 : 322);
+  const [tip, Tip] = state(""),
+    back = useRef(null),
+    delay = useRef(null),
+    swapped = useRef(0);
+  useEffect(() => () => clearTimeout(delay.current), []);
+  function hover(name) {
+    if (performance.now() < swapped.current && !name) return;
+    clearTimeout(delay.current);
+    if (!name) return Tip("");
+    delay.current = setTimeout(() => Tip(name), 400);
+  }
+  function toggle(e, next) {
+    clearTimeout(delay.current);
+    SetOpen(next);
+    if (e.detail > 0) {
+      swapped.current = performance.now() + 250;
+      Tip(next ? "Close workspace" : "Open workspace");
+    } else Tip("");
+  }
+  return (
+    <>
+      <button
+        ref={back}
+        className="wtReopen"
+        data-open={open}
+        aria-label="Open workspace"
+        inert={open}
+        onMouseEnter={() => hover("Open workspace")}
+        onMouseLeave={() => hover("")}
+        onClick={(e) => toggle(e, true)}
+      >
+        <G n={10} />
+      </button>
+      {!open && tip === "Open workspace" && (
+        <span role="tooltip" className="wtTip">
+          Open workspace
+        </span>
+      )}
+      {rail}
+      <div className="wtMain">
+        {i === 232 && <div style={{ height: 43 }} />}
+        <div className="wtCenter">
+          <i>
+            <G n={23} />
+          </i>
+          <b>Your page goes here</b>
+          <small>
+            Use the sidebars to organize your work and open tools alongside this
+            page.
+          </small>
+        </div>
+      </div>
+      <ToolPanel
+        back={back}
+        toggle={toggle}
+        tip={tip}
+        hover={hover}
+        i={i}
+        open={open}
+        setOpen={SetOpen}
+        width={width}
+        W={W}
+      />
+    </>
+  );
+}
+
+function PanelHint() {
+  const ref = useRef(null);
+  const [show, Show] = state(false);
+  useEffect(() => {
+    const el = ref.current?.parentElement;
+    if (!el) return;
+    let timer;
+    const start = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => Show(true), 400);
+    };
+    const cancel = () => {
+      clearTimeout(timer);
+      Show(false);
+    };
+    el.addEventListener("pointerenter", start);
+    el.addEventListener("pointerleave", cancel);
+    return () => {
+      clearTimeout(timer);
+      el.removeEventListener("pointerenter", start);
+      el.removeEventListener("pointerleave", cancel);
+    };
+  }, []);
+  return (
+    <span ref={ref}>
+      {show && (
+        <span role="tooltip" className="wtTip">
+          Collapse sidebar
+        </span>
+      )}
+    </span>
   );
 }

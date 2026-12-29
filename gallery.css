@@ -11594,6 +11594,983 @@ main.wrap > footer {
   opacity: 0;
 }
 
+.xu .wtLayout {
+  display: flex;
+  background: #fff;
+  gap: 0;
+  color: #202020;
+  font:
+    12px/17px Inter,
+    sans-serif;
+  letter-spacing: -0.01em;
+  align-items: stretch;
+}
+.xu .wtLayout.layout233,
+.xu .wtLayout.layout235 {
+  background: #f8f8f8;
+}
+:where(
+    .wtLayout .wtTop,
+    .wtLayout .wtPanel,
+    .wtLayout .wtDock,
+    .wtLayout .wtWelcome
+  )
+  button {
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  padding: 0;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
+}
+.wtLayout :is(.wtTop, .wtPanel, .wtDock, .wtWelcome) button:hover {
+  background: #0000000a;
+  color: #111;
+}
+.wtLayout :is(.wtTop, .wtPanel, .wtDock, .wtWelcome) button:focus-visible {
+  outline: 2px solid #1b94ff;
+  outline-offset: -1px;
+}
+.wtLayout :is(.wtTop, .wtPanel, .wtDock, .wtWelcome) button:disabled {
+  cursor: default;
+  color: #adadad;
+}
+.wtMain {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.wtTop {
+  height: 43px;
+  display: flex;
+  padding: 7px 12px;
+  align-items: center;
+}
+.wtTop button {
+  min-width: 28px;
+  padding: 6px 8px;
+  gap: 8px;
+  border-radius: 6px;
+}
+.wtCenter {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  gap: 7px;
+}
+.wtCenter i {
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  color: #666;
+  background: #0001;
+  margin-bottom: 9px;
+}
+.wtCenter small {
+  width: 240px;
+  color: #888;
+  font-size: 12px;
+}
+.wtCenter b {
+  font-weight: 500;
+}
+.layout235 .wtMain {
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 11px;
+  margin: 7px 4px 7px 0;
+}
+.wtDock {
+  position: relative;
+  display: grid;
+  flex: none;
+  transition: grid-template-columns 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.wtPanel {
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  position: relative;
+  transition:
+    opacity 260ms ease,
+    translate 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  background: #fff;
+  border-left: 1px solid #eee;
+  z-index: 2;
+}
+.wtDock[data-open="false"] .wtPanel {
+  opacity: 0;
+  visibility: hidden;
+  translate: 24px 0;
+  transition:
+    opacity 200ms ease,
+    translate 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s 420ms;
+}
+.wtLayout .wtReopen {
+  position: absolute;
+  right: 16px;
+  top: 14px;
+  width: 28px;
+  height: 28px;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.2s,
+    visibility 0s 0.2s;
+  color: #777;
+  border-radius: 7px;
+}
+.wtLayout .wtReopen[data-open="false"] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 260ms 160ms;
+}
+.layout232 .wtPanel {
+  position: relative;
+}
+.layout232 .wtHead,
+.layout235 .wtHead {
+  background: #fafafa;
+  border-bottom: 1px solid #eee;
+}
+.wtLayout:not(.layout232) .wtPanel {
+  margin: 7px 7px 7px 0;
+  width: calc(100% - 7px) !important;
+  height: calc(100% - 14px);
+  border-radius: 12px;
+  border: 1px solid #eee;
+}
+.layout234 .wtPanel {
+  background: #f8f8f8;
+}
+.layout233 .wtPanel {
+  box-shadow: 0 1px 3px #0001;
+}
+.wtHead,
+.wtStrip,
+.wtSlot {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+.wtHead {
+  padding: 8px 5px;
+  height: 43px;
+  gap: 4px;
+}
+.wtHead > button,
+.wtBar > div > button {
+  width: 25px;
+  height: 25px;
+  border-radius: 6px;
+  flex: none;
+  font-size: 16px;
+  color: #777;
+}
+.wtStrip {
+  flex: 0 1 auto;
+  overflow: auto;
+  scrollbar-width: none;
+}
+.wtSlot {
+  position: relative;
+  flex: 0 1 auto;
+  min-width: 45px;
+}
+.wtSlot [role="tab"] {
+  gap: 5px;
+  justify-content: flex-start;
+  width: 100%;
+  height: 25px;
+  padding: 0 22px 0 8px;
+  color: #737373;
+  border-radius: 7px;
+}
+.wtSlot [role="tab"][aria-selected="true"] {
+  background: white;
+  color: #222;
+  box-shadow:
+    inset 0 0 0 1px #0001,
+    0 1px 4px #0001;
+}
+.wtSlot span {
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.wtSlot button:last-of-type {
+  position: absolute;
+  right: 4px;
+  width: 15px;
+  height: 15px;
+  color: #999;
+  background: transparent;
+  transition: background-color 0.12s;
+  border-radius: 4px;
+}
+.wtSlot button:last-of-type:hover {
+  background: #ddd;
+  color: #999;
+}
+.wtBody {
+  height: calc(100% - 43px);
+  overflow: auto;
+  scrollbar-width: none;
+  animation: wtIn 0.36s linear both;
+}
+@keyframes wtIn {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+  55% {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+.wtPage {
+  padding: 14px;
+}
+.wtPage > small {
+  display: block;
+  font-size: 11px;
+  color: #888;
+  margin: 18px 4px 6px;
+}
+.wtList,
+.wtQuery,
+.wtNews > div,
+.wtWelcome .wtIntro,
+.wtGuide {
+  background: white;
+  box-shadow:
+    0 0 0 0.7px #0001,
+    0 1px 2px #0001;
+  border-radius: 10px;
+}
+.wtQuery {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 11px;
+  height: 31px;
+  color: #aaa;
+}
+.xu .wtQuery input,
+.xu .wtAddress input {
+  height: 100%;
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  outline: none;
+  box-shadow: none;
+  color: #222;
+}
+.wtQuery input::placeholder {
+  color: #aaa;
+}
+.wtQuery:focus-within {
+  box-shadow: 0 0 0 1.5px #80c2ff;
+}
+.wtList {
+  padding: 4px;
+}
+.wtRow {
+  position: relative;
+}
+.wtList > button,
+.wtRow > button:first-child {
+  width: 100%;
+  height: 36px;
+  gap: 10px;
+  justify-content: flex-start;
+  text-align: left;
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+.wtList > button {
+  height: 43px;
+}
+.wtList > button + button {
+  border-top: 1px solid #f1f1f1;
+}
+.wtList small,
+.wtFile small {
+  display: block;
+  font-size: 11px;
+  line-height: 14px;
+  color: #777;
+}
+.wtList i,
+.wtRow span,
+.wtFile i {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  border-radius: 6px;
+  background: #00000009;
+  display: grid;
+  place-items: center;
+  font:
+    11px Inter,
+    sans-serif;
+  color: #777;
+}
+.wtRow span {
+  margin-left: auto;
+  width: auto;
+  padding: 2px 5px;
+  height: 18px;
+}
+.wtRow > button:last-child {
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  width: 25px;
+  height: 25px;
+  opacity: 0;
+  border-radius: 6px;
+}
+.wtRow:hover > button:first-child,
+.wtRow:focus-within > button:first-child {
+  background: #f7f7f7;
+}
+.wtRow:hover > button:last-child,
+.wtRow > button:last-child:focus {
+  opacity: 1;
+}
+.wtRow:hover span,
+.wtRow:focus-within span {
+  opacity: 0;
+}
+.xu .wtLayout .xnav {
+  padding: 8px !important;
+  gap: 0 !important;
+  font-size: 12px;
+}
+.xu .wtLayout:not(.layout232, .layout235) .xnav {
+  margin: 7px;
+  width: calc(100% - 7px) !important;
+  height: calc(100% - 14px) !important;
+  border: 1px solid #eee;
+  border-radius: 12px;
+}
+.xu .wtLayout .xnav .xbtn {
+  font-size: 12px;
+  min-height: 27px;
+  height: 27px;
+  border-radius: 6px;
+  gap: 8px;
+  padding: 4px 7px;
+}
+.xu .wtLayout .xnav .xbtn[aria-label="Search… ⌘K"] {
+  margin: 9px 0;
+  background: white;
+  border: 1px solid #ededed;
+  box-shadow: 0 1px 2px #0001;
+  color: #999;
+}
+.xu .wtLayout .xnav [title="New chat"] {
+  background: #0000000c;
+}
+.wtProjects {
+  font-size: 11px;
+  color: #999;
+  margin: 12px 7px 4px;
+}
+.wtWelcome {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 9px 0;
+  position: relative;
+}
+.wtNews,
+.wtGuide {
+  position: relative;
+}
+.wtNews > div {
+  padding: 8px 9px 0;
+  font-size: 12px;
+  position: relative;
+}
+.wtNews small {
+  display: block;
+  color: #0085ff;
+  font-size: 11px;
+}
+.wtNews > small {
+  background: white;
+  padding: 6px 8px 15px;
+  border: 1px solid #eee;
+  border-radius: 9px;
+  margin: 0 8px -12px;
+}
+.wtNews button:first-of-type {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 16px;
+  height: 16px;
+  color: #aaa;
+}
+.wtNews button:last-of-type {
+  border-top: 1px solid #eee;
+  margin-top: 10px;
+  width: 100%;
+  height: 30px;
+  font-size: 11px;
+  color: #777;
+}
+.wtWelcome .wtIntro {
+  padding: 9px;
+  display: block;
+  text-align: left;
+}
+.wtIntro small {
+  display: block;
+  color: #888;
+  font-size: 11px;
+}
+.wtIntro span {
+  color: #008aff;
+}
+.wtIntro i,
+.wtGuide i {
+  display: block;
+  flex: 1;
+  height: 3px;
+  background: linear-gradient(
+    to right,
+    #008aff var(--progress),
+    #eee var(--progress)
+  );
+  border-radius: 3px;
+  margin-top: 8px;
+}
+.wtGuide {
+  padding: 8px;
+  box-shadow: 0 8px 24px #0001;
+}
+.wtGuide > div {
+  display: flex;
+  align-items: center;
+  padding: 7px 3px;
+  gap: 8px;
+}
+.wtGuide section {
+  border-radius: 7px;
+  margin: 2px 0;
+}
+.wtGuide section:has([aria-expanded="true"]) {
+  background: #f7f7f7;
+}
+.wtGuide section button {
+  width: 100%;
+  padding: 4px 7px;
+  height: 26px;
+  justify-content: space-between;
+  font-size: 11px;
+}
+.wtGuide section button[aria-pressed] {
+  justify-content: flex-start;
+  gap: 8px;
+}
+.wtGuide section button[aria-pressed]:before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid #ccc;
+}
+.wtGuide section button[aria-pressed="true"] {
+  text-decoration: line-through;
+  color: #888;
+}
+.wtGuide section button[aria-pressed="true"]:before {
+  background: #008aff;
+}
+.wtFile {
+  height: 57px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 16px;
+}
+.wtFile i {
+  color: #008aff;
+}
+.wtBar {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  position: relative;
+  padding: 4px 8px;
+  background: #fff;
+  border-block: 1px solid #eee;
+  z-index: 5;
+}
+.wtBar > div > button {
+  font-size: 14px;
+  min-width: 24px;
+  width: auto;
+  padding-inline: 5px;
+}
+.wtBar > div > button[aria-pressed="true"] {
+  background: #008aff15;
+  color: #008aff;
+}
+.wtBar > div > button[aria-expanded="true"] {
+  background: #eee;
+}
+.wtPop {
+  position: absolute;
+  right: 6px;
+  top: 34px;
+  padding: 5px;
+  background: white;
+  box-shadow:
+    0 0 0 1px #0001,
+    0 6px 20px #0002;
+  border-radius: 9px;
+  min-width: 175px;
+}
+.wtPop button {
+  justify-content: flex-start;
+  width: 100%;
+  text-align: left;
+  height: 28px;
+  border-radius: 6px;
+  padding: 0 9px;
+}
+.wtPop button:focus {
+  background: #eee;
+  outline: none !important;
+}
+.wtLink {
+  display: flex;
+  gap: 5px;
+}
+.wtLink button {
+  width: 55px;
+}
+.xu .wtLink input {
+  width: 175px;
+  height: 30px;
+  font: inherit;
+  padding: 6px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+.wtDoc {
+  padding: 15px 17px 27px;
+  font-size: 12px;
+  line-height: 1.55;
+  outline: none;
+  min-height: 195px;
+}
+.wtDoc h2,
+.wtDoc h1 {
+  font-size: 16px;
+  margin: 0 0 8px;
+  font-weight: 550;
+}
+.wtDoc ul,
+.wtDoc ol {
+  padding-left: 20px;
+}
+.wtDoc li {
+  margin: 2px 0;
+}
+.wtCount {
+  border-top: 1px solid #eee;
+  color: #999;
+  font-size: 11px;
+  padding: 10px 16px;
+  display: block;
+}
+.wtAddress {
+  display: flex;
+  height: 26px;
+  border: 1px solid #eee;
+  border-radius: 6px;
+  margin: 8px 15px;
+  font-size: 11px;
+}
+.xu .wtAddress input:first-child {
+  width: 55px;
+  flex: none;
+  text-align: center;
+  border-right: 1px solid #eee;
+}
+.wtAddress i {
+  padding: 3px 8px;
+  color: #999;
+}
+.wtGrid {
+  width: 100%;
+  overflow: auto;
+  scrollbar-width: none;
+  outline: none;
+  font-size: 11px;
+}
+.wtGrid table {
+  width: max-content;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: inherit;
+}
+.wtGrid :is(th, td) {
+  border: 1px solid #eee;
+  min-width: 72px;
+  height: 23px;
+  font-weight: 400;
+  padding: 3px 6px;
+  text-align: right;
+  background: white;
+}
+.wtGrid th {
+  background: #fafafa;
+  text-align: center;
+}
+.wtGrid th:first-child {
+  min-width: 26px;
+}
+.wtGrid td:first-of-type {
+  text-align: left;
+}
+.wtGrid td[aria-selected="true"] {
+  outline: 1px solid #555;
+  outline-offset: -1px;
+}
+.wtGrid th[data-sel="true"] {
+  background: #e6f1ff;
+}
+
+.xu .wtLayout:not(.layout232) {
+  padding: 0;
+  gap: 0;
+}
+.xu .wtLayout:not(.layout232) .wtDock {
+  width: auto;
+}
+.xu .wtLayout:not(.layout232) .wtPanel {
+  width: calc(100% - 7px) !important;
+}
+.xu .wtLayout .xnav {
+  background: #f8f8f8 !important;
+}
+.xu .wtLayout.layout233 .xnav {
+  background: white !important;
+}
+.wtLayout .wtSlot button:last-of-type {
+  transition: background-color 0.12s ease;
+}
+.wtLayout .wtSlot button:last-of-type:hover {
+  color: #999;
+  background: #e3e3e3;
+}
+.wtLayout .wtWelcome .wtIntro {
+  display: block;
+  padding: 10px;
+  height: 63px;
+  background: white;
+}
+.wtLayout .wtWelcome .wtIntro:hover {
+  background: #fcfcfc;
+}
+.wtLayout .wtWelcome .wtGuide {
+  background: white;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  z-index: 4;
+}
+.wtLayout .wtGuide > div button {
+  min-width: 20px;
+}
+.wtLayout .wtPanel .wtHead > button {
+  background: transparent;
+  color: #999;
+}
+.wtLayout .wtPanel .wtHead > button:hover {
+  background: #eaeaea;
+  color: #111;
+}
+.wtLayout .wtHead {
+  padding-inline: 6px;
+}
+.wtLayout .wtPanel .wtSlot button[role="tab"] {
+  font-size: 12px;
+}
+.wtLayout .wtList > button {
+  justify-content: flex-start;
+}
+.wtLayout .wtList i {
+  margin-left: 0;
+}
+
+.xu .wtLayout:not(.layout232) .wtPanel {
+  margin-top: 6px;
+}
+.wtLayout .wtHead {
+  gap: 5px;
+}
+.wtLayout .wtPanel .wtSlot button:last-of-type {
+  right: 3px;
+}
+.xu .wtLayout .xnav .xbtn[aria-label="Collapse sidebar"] {
+  width: 25px;
+  padding: 1px 4px;
+  min-height: 25px;
+  height: 25px;
+}
+
+.xu .wtLayout .xnav .xbtn[title="New chat"],
+.xu .wtLayout .xnav .xbtn[title="New chat"]:hover {
+  transition: none;
+  background: #0000000c;
+  color: #181818;
+}
+.wtLayout .wtBar button[aria-disabled="true"] {
+  color: #aaa;
+  opacity: 0.5;
+}
+
+.wtLayout.layout232 .wtTop {
+  position: absolute;
+  top: 0;
+  z-index: 10;
+}
+.wtLayout.layout232 .wtTop button {
+  padding: 3px 6px;
+  height: 26px;
+}
+.wtLayout.layout232 .xnav {
+  position: static;
+}
+.wtLayout .wtGuide > div:first-child button svg {
+  transform: rotate(45deg);
+}
+
+.xu .wtLayout {
+  position: relative;
+}
+.wtLayout .wtReopen {
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  width: 25px;
+  height: 25px;
+  z-index: 5;
+  padding: 0;
+  color: #555;
+  right: 15px;
+  top: 16px;
+}
+.layout232 .wtReopen {
+  right: 10px;
+  top: 8px;
+}
+.wtTip {
+  position: absolute;
+  top: 44px;
+  right: 3px;
+  background: #262626;
+  color: white;
+  font:
+    11px/16px Inter,
+    sans-serif;
+  padding: 5px 9px;
+  white-space: nowrap;
+  border-radius: 6px;
+  pointer-events: none;
+  z-index: 15;
+  box-shadow: 0 4px 8px #0001;
+}
+.wtLayout .wtSlot .wtTip {
+  top: 24px;
+  right: 0;
+  position: fixed;
+  transform: translate(-12px, 20px);
+}
+.wtLayout .wtStrip {
+  overflow: visible;
+}
+.wtLayout .wtSlot .wtTip {
+  position: absolute;
+  transform: none;
+  top: 32px;
+  right: 0;
+}
+.wtLayout .wtSlot button[role="tab"] + button {
+  opacity: 0.18;
+  transition:
+    opacity 120ms ease,
+    background-color 120ms ease;
+}
+.wtLayout .wtSlot button[aria-selected="true"] + button,
+.wtLayout .wtSlot:hover button:last-of-type {
+  opacity: 1;
+}
+.wtLayout .wtSlot button[role="tab"] > svg {
+  opacity: 0.55;
+  transition: opacity 140ms ease;
+}
+.wtLayout .wtSlot button[aria-selected="true"] > svg {
+  opacity: 1;
+}
+.xu .wtLayout .xnav .xbtn .wtTip {
+  visibility: hidden;
+  transition: visibility 0s;
+}
+.xu .wtLayout .xnav .xbtn:hover .wtTip {
+  visibility: visible;
+  transition-delay: 400ms;
+}
+.xu .wtLayout .xnav .xbtn[title],
+.xu .wtLayout .xnav .xbtn[aria-label$="sidebar"] {
+  color: #585858;
+  transition:
+    background-color 0.14s ease,
+    color 0.14s ease;
+}
+.xu .wtLayout .xnav .xbtn[title]:hover,
+.xu .wtLayout .xnav .xbtn[aria-label$="sidebar"]:hover {
+  color: #151515;
+  background-color: #eee;
+}
+.xu .wtLayout .xnav .xbtn[title="New chat"],
+.xu .wtLayout .xnav .xbtn[title="New chat"]:hover {
+  background: #0000000c;
+  color: #181818;
+  transition: none;
+}
+.xu .wtLayout .xnav .xbtn[aria-label="Search… ⌘K"] {
+  transition:
+    box-shadow 0.14s ease,
+    color 0.14s ease;
+}
+.xu .wtLayout .xnav .xbtn[aria-label="Search… ⌘K"]:hover {
+  box-shadow: 0 1px 5px #0002;
+  color: #222;
+}
+.xu .wtLayout .xnav .xbtn[aria-label="AM Alex Morgan"],
+.xu .wtLayout .xnav .xbtn[aria-label="affectui"],
+.xu .wtLayout .wtWelcome button {
+  transition: none;
+}
+.wtLayout .wtBar button {
+  transition:
+    background-color 0.12s ease,
+    color 0.12s ease;
+}
+.wtLayout .wtBar button[aria-disabled="true"] {
+  transition: none;
+}
+.wtLayout .wtRow button:first-child {
+  transition: none;
+}
+.wtLayout .wtRow button:last-child {
+  transition:
+    opacity 0.14s ease,
+    background-color 0.14s ease;
+}
+.wtLayout .wtRow button:last-child:hover {
+  background: #eee;
+}
+.wtLayout .wtRow span {
+  transition: opacity 0.14s ease;
+}
+.wtLayout .wtList > button {
+  transition: background-color 0.14s ease;
+}
+.wtLayout .wtList > button > i {
+  transition:
+    opacity 0.14s ease,
+    translate 0.2s ease;
+}
+.wtLayout .wtList > button:hover > i {
+  opacity: 0.7;
+  translate: 2px 0;
+}
+.xu .wtLayout .railGrip {
+  background: #008aff40;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+.xu .wtLayout .railGrip:is(:hover, :active, :focus-visible) {
+  opacity: 1;
+  transition-delay: 0.1s;
+}
+.wtLayout .wtTop button[aria-label="New chat"] {
+  transition: none;
+}
+.wtLayout .wtTop button:not(:first-child) {
+  color: #777;
+}
+.wtLayout .wtTop button:not(:first-child):hover {
+  color: #222;
+}
+
+.xu .wtLayout .xnav .xbtn .wtTip {
+  transition: none;
+  visibility: visible;
+}
+.wtLayout .wtPanel .wtSlot button[role="tab"][aria-selected="true"]:hover {
+  background: white;
+  color: #222;
+}
+.wtLayout .wtIntro:hover i {
+  animation: wtProgress 0.36s linear;
+}
+.wtLayout .wtIntro:not(:hover) i {
+  animation: wtSettle 0.36s linear;
+}
+@keyframes wtProgress {
+  from {
+    scale: 1;
+  }
+  60% {
+    scale: 1 1.45;
+  }
+  to {
+    scale: 1;
+  }
+}
+@keyframes wtSettle {
+  from {
+    opacity: 0.65;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.wtLayout .wtStrip:has(.wtSlot:nth-child(5)) {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
 .xu {
   --in: 160ms;
   --out: 160ms;

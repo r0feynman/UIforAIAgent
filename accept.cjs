@@ -276,6 +276,98 @@ const cat = require("./catalog.json");
         .waitFor();
       assert.match(await root.locator(".revTurn").last().innerText(), /22\.9K/);
     }
+    for (const screen of [232, 233, 234, 235]) {
+      await go(screen);
+      const tabs = root.getByRole("tab");
+      const focused = async (n) =>
+        assert.ok(await n.evaluate((el) => el === document.activeElement));
+      await tap("New tab");
+      await focused(button("New tab"));
+      await button("New tab").press("Enter");
+      assert.equal(await tabs.count(), 3);
+      await focused(tabs.nth(2));
+      for (const [key, position] of [
+        ["ArrowRight", 0],
+        ["ArrowLeft", 2],
+        ["Home", 0],
+        ["End", 2],
+        ["Delete", 1],
+      ]) {
+        await page.keyboard.press(key);
+        await focused(tabs.nth(position));
+        assert.equal(
+          await tabs.nth(position).getAttribute("aria-selected"),
+          "true",
+        );
+      }
+      await button("Close New tab").press("Enter");
+      await button("Close New tab").press("Enter");
+      await focused(button("Open workspace"));
+      await button("Open workspace").press("Enter");
+      await button("Search or enter URL")
+        .or(root.getByLabel("Search or enter URL"))
+        .first()
+        .waitFor();
+      await root
+        .getByRole("button", { name: /notion.so/ })
+        .first()
+        .press("Enter");
+      const editor = root.getByRole("textbox", { name: /document/ });
+      const styles = root.getByRole("button", { name: /^Block style/ }).first();
+      await styles.press("Enter");
+      await page.keyboard.press("End");
+      await focused(
+        root.getByRole("menuitemradio", { name: "Quote", exact: true }),
+      );
+      await page.keyboard.press("Escape");
+      await focused(styles);
+      await editor.press("Control+End");
+      await page.keyboard.type(" XYZ");
+      await button("New tab").press("Enter");
+      await root
+        .getByRole("button", { name: /sheets.google.com/ })
+        .first()
+        .press("Enter");
+      await button("Bold").press("Enter");
+      await button("Undo").press("Enter");
+      await button("Redo").press("Enter");
+      await button("Sort A to Z by A").press("Enter");
+      await button("Sort Z to A by A").press("Enter");
+      const reference = root.getByLabel(/Cell reference/);
+      await reference.fill("B3");
+      await reference.press("Enter");
+      for (const key of ["ArrowDown", "ArrowRight", "Tab"])
+        await page.keyboard.press(key);
+      assert.equal(await reference.inputValue(), "D4");
+      assert.equal(
+        await root.getByLabel("Contents of D4").inputValue(),
+        "=B2*C2",
+      );
+      const grid = root.getByRole("grid");
+      assert.equal(
+        await grid.evaluate(
+          (g) =>
+            document.getElementById(g.getAttribute("aria-activedescendant"))
+              .innerText,
+        ),
+        "#REF!",
+      );
+      await tabs.first().press("Enter");
+      await button("Close workspace").press("Enter");
+      await button("Open workspace").press("Enter");
+      assert.ok((await editor.innerText()).includes("XYZ"));
+      await root
+        .getByRole("button", { name: /^Getting started/ })
+        .first()
+        .press("Enter");
+      await focused(button("Close setup guide"));
+      await button("Start working").press("Enter");
+      assert.equal(await button("Start your first chat").isDisabled(), true);
+      await button("Create a folder").press("Enter");
+      assert.equal(await button("Start your first chat").isDisabled(), false);
+      await button("Close setup guide").press("Enter");
+      await focused(root.getByRole("button", { name: /^Getting started 25%/ }));
+    }
     await go(0);
     await tap("Next agent");
     await root.getByRole("group", { name: /Agents, 5 of 7/ }).waitFor();
@@ -463,7 +555,7 @@ const cat = require("./catalog.json");
     await tap("Expand sidebar");
     await tap("New tab");
     await tap("Close workspace");
-    await tap("Toggle tools");
+    await tap("Open workspace");
     await page.keyboard.press("Control+k");
     await root.getByLabel("Command", { exact: true }).fill("Permissions");
     await root.getByLabel("Command", { exact: true }).press("Enter");
@@ -1415,7 +1507,7 @@ const cat = require("./catalog.json");
     assert.ok(leftNode.x + leftNode.width < rightNode.x);
 
     assert.deepEqual(errors, []);
-    console.log("100 interaction scenarios passed");
+    console.log("104 interaction scenarios passed");
   } finally {
     await browser.close();
   }
