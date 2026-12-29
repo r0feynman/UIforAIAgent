@@ -1,0 +1,10975 @@
+function Mist({ i }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const ctx = ref.current.getContext("2d"),
+      w = 190,
+      h = 120,
+      pixels = ctx.createImageData(w, h),
+      arr = pixels.data,
+      colors = {
+        190: [
+          [255, 248, 240],
+          [255, 199, 146],
+          [250, 133, 96],
+        ],
+        194: [
+          [249, 246, 255],
+          [188, 173, 244],
+          [136, 114, 220],
+        ],
+        195: [
+          [237, 250, 248],
+          [122, 202, 205],
+          [52, 168, 184],
+        ],
+        192: [
+          [251, 250, 252],
+          [253, 144, 188],
+          [114, 134, 253],
+        ],
+      }[i];
+    function draw() {
+      const t = performance.now() / 4100;
+      for (let y = 0; y < h; y++)
+        for (let x = 0; x < w; x++) {
+          const u = x / w,
+            v = y / h,
+            m = Math.sin(u * 6 - t) + 0.6 * Math.cos(7 * v + t),
+            a =
+              u * 6 +
+              m * 0.47 +
+              (i === 190 ? 0.8 : i === 195 ? 1.35 : 0.46) *
+                Math.cos(v * 5 - t + i) +
+              0.5 * Math.sin(v * 4 + u * 4 + t * 0.7),
+            b = v * 6 + 0.9 * Math.sin(a + t),
+            f =
+              Math.sin(2 * a + b + t) +
+              0.7 * Math.sin(3 * b - m + t) +
+              0.37 * Math.cos(2.5 * a + b * 1.5) +
+              Math.cos((u * 7 + v * 1.4) * 1.25 + i + t) * 0.95;
+          const p =
+            i === 192
+              ? Math.min(
+                  1.99,
+                  1.7 *
+                    Math.exp(
+                      -Math.pow(
+                        (v - 0.91 - 0.045 * Math.cos(6 * u + 2 * t)) * 8,
+                        2,
+                      ),
+                    ) *
+                    (0.69 + 0.25 * Math.sin(9 * u + t)),
+                )
+              : Math.max(
+                  0,
+                  Math.min(
+                    1.96,
+                    ((v - 0.44) * 1.3 +
+                      0.36 * f +
+                      0.16 * Math.sin(4 * a + b + f) +
+                      0.15 * Math.sin(5 * a - b) +
+                      0.12 * Math.sin(b * 3 + m) +
+                      0.09) *
+                      Math.min(1, Math.max(0, v * 2.1 - 0.31)),
+                  ),
+                );
+          const j = (y * w + x) * 4,
+            k = Math.floor(p);
+          for (let c = 0; c < 3; c++)
+            arr[j + c] =
+              colors[k][c] + (colors[k + 1][c] - colors[k][c]) * (p - k);
+          arr[j + 3] = 255;
+        }
+      ctx.putImageData(pixels, 0, 0);
+    }
+    draw();
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const hdl = setInterval(draw, 72);
+    return () => clearInterval(hdl);
+  }, [i]);
+  return (
+    <canvas
+      width="190"
+      height="120"
+      ref={ref}
+      style={{
+        width: "105%",
+        height: "105%",
+        filter: "blur(7px)",
+        position: "absolute",
+      }}
+    />
+  );
+}
+function Orb({ v }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const c = ref.current.getContext("2d");
+    function draw() {
+      let t = performance.now() / 1000,
+        m = [0.025, 0.14, 0.22, 0.045][v];
+      c.clearRect(0, 0, 500, 500);
+      for (let i = 0; i < 2600; i++) {
+        let a = i * 2.39996 + t * 0.33,
+          z = i / 1300 - 1,
+          r = Math.sqrt(1 - z * z),
+          x = Math.cos(a) * r,
+          y = Math.sin(a) * r,
+          e = y * 0.79 - z * 0.613,
+          l = z * 0.79 + y * 0.613,
+          w =
+            171 *
+            (1 +
+              m * Math.sin(x * 6 + t * 2) * Math.cos(z * 5 + t) +
+              0.055 * Math.cos(t * 2));
+        if (v === 0) {
+          x = Math.sin(a) * (0.83 + z * 0.15);
+          e = Math.cos(a) * (0.83 + z * 0.15);
+        }
+        c.fillStyle =
+          "hsla(223," +
+          (x > 0.62 ? 84 : 12) +
+          "%," +
+          (46 + e * 33) +
+          "%," +
+          (0.48 + l * 0.4) +
+          ")";
+        c.beginPath();
+        c.arc(250 + x * w, 250 + e * w, 2.3 + l * 0.8, 0, 6.29);
+        c.fill();
+      }
+    }
+    draw();
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const h = setInterval(draw, 48);
+    return () => clearInterval(h);
+  }, [v]);
+  return (
+    <canvas
+      width="500"
+      height="500"
+      ref={ref}
+      style={{ width: 220, cursor: "pointer" }}
+    />
+  );
+}
+function Art({ i }) {
+  const [val, set] = state(0),
+    [hover, enter] = state(false),
+    [tilt, turn] = state([0, 0]);
+  const t = useClock(
+    hover || [177, 188, 189, 190, 191, 192, 193, 194, 195, 196].includes(i)
+      ? 0
+      : {
+          176: 3000,
+          178: 130,
+          179: 1100,
+          180: 1100,
+          181: 1600,
+          182: 1650,
+          183: 1400,
+          184: 429,
+          185: 1550,
+          186: 9000,
+          187: 1000,
+        }[i] || 1850,
+  );
+  const n = t + val,
+    k = n % 3,
+    txt = "Summarize my new messages",
+    key = txt[(n % (txt.length + 6)) - 1]?.toUpperCase();
+  let a;
+  if ([190, 192, 194, 195].includes(i)) a = <Mist i={i} />;
+  if (i === 193)
+    a = (
+      <b
+        style={{
+          fontSize: 47,
+          lineHeight: 1.04,
+          letterSpacing: "-.052em",
+          textAlign: "center",
+        }}
+      >
+        Interfaces people
+        <br />
+        actually <span className="xrain">feel.</span>
+      </b>
+    );
+  if (i === 196)
+    a = (
+      <>
+        <small style={{ position: "absolute", bottom: 61 }}>
+          Move your pointer over the card
+        </small>
+        <div
+          className="xcredit"
+          onPointerMove={(e) => {
+            const b = e.currentTarget.getBoundingClientRect();
+            turn([
+              (e.clientX - b.x) / b.width - 0.5,
+              (e.clientY - b.y) / b.height - 0.5,
+            ]);
+          }}
+          onPointerLeave={() => turn([0, 0])}
+          style={{
+            transform:
+              "perspective(800px) rotateX(" +
+              -tilt[1] * 39 +
+              "deg) rotateY(" +
+              tilt[0] * 43 +
+              "deg)",
+            backgroundImage:
+              "radial-gradient(circle at " +
+              (50 + tilt[0] * 110) +
+              "% " +
+              (50 + tilt[1] * 110) +
+              "%,#ffffff44,transparent 64%),linear-gradient(140deg,#226bff,#7f42fe)",
+          }}
+        >
+          <R>
+            <b>affectUI Pro</b>
+            {space})))
+          </R>
+          {space}
+          <i
+            style={{
+              width: 36,
+              height: 27,
+              borderRadius: 6,
+              background: "linear-gradient(110deg,#d8a963,#fff0b6,#dfa357)",
+            }}
+          />
+          <b style={{ letterSpacing: 2 }}>•••• •••• •••• 4821</b>
+          <R>Alex Morgan{space}12/28</R>
+        </div>
+      </>
+    );
+  if (i === 191)
+    a = (
+      <Box s={{ width: 332 }}>
+        <Head a="Release 2.4" b="3 changes · draft">
+          <B dark act={() => toast("발행 예시입니다")}>
+            Publish
+          </B>
+        </Head>
+        <V key={k} c="soft blurSwap">
+          <R>
+            <Tag n={[1, 0, 5][k]}>{["Shipped", "Improved", "New"][k]}</Tag>
+          </R>
+          <b>
+            {
+              [
+                "Dark mode is live for everyone.",
+                "Faster search across projects.",
+                "Share a workspace in one click.",
+              ][k]
+            }
+          </b>
+          <small>
+            {
+              [
+                "Switch themes in Preferences.",
+                "Find agents, files and messages with one shortcut.",
+                "Invite your whole team.",
+              ][k]
+            }
+          </small>
+        </V>
+        <R>
+          {series(3, (j) => (
+            <i
+              key={j}
+              style={{
+                transition: "width 420ms,background 300ms",
+                background: j === k ? ink : line,
+                width: j === k ? 17 : 5,
+                height: 5,
+                borderRadius: 6,
+              }}
+            />
+          ))}
+          {space}
+          <B act={() => set(val + 1)}>Next</B>
+        </R>
+      </Box>
+    );
+  if (i === 189)
+    a = (
+      <div style={{ width: 590 }}>
+        <World />
+      </div>
+    );
+  if (i === 188)
+    a = (
+      <>
+        <button aria-label="Tap to speak" className="orbButton">
+          <Orb key={val} v={val} />
+        </button>
+        <small style={{ position: "absolute", bottom: 42 }}>
+          {["Thinking …", "Listening …", "Speaking …", "Ready"][val]}
+        </small>
+      </>
+    );
+  if (i === 177)
+    a = (
+      <div className="xglass">
+        {series(3, (j) => (
+          <div
+            key={j}
+            style={{ rotate: (j - 1) * 5 + "deg", top: (j % 2) * 8 - 7 }}
+          >
+            {series(4, (k) => (
+              <hr key={k} />
+            ))}
+          </div>
+        ))}
+        <aside />
+      </div>
+    );
+  if (i === 178)
+    a = (
+      <V c="center" s={{ width: 512, gap: 18 }}>
+        <R className="xr ask">
+          <i />
+          {txt.slice(0, n % (txt.length + 6)) || "Ask AI anything…"}
+        </R>
+        <V c="keyboard">
+          {[
+            "⎋1234567890⌫",
+            "⇥QWERTYUIOP[]",
+            "⇪ASDFGHJKL;",
+            "⇧ZXCVBNM,./",
+            "⌃⌥⌘ ←↑↓→",
+          ].map((r, j) => (
+            <R key={r}>
+              {r.split("").map((l) => (
+                <b
+                  key={l}
+                  style={{
+                    flex: l === " " ? 6 : 1,
+                    boxShadow:
+                      l === key
+                        ? "0 0 32px 14px #ff719a,0 0 8px #ff3434 inset"
+                        : "",
+                  }}
+                >
+                  {l}
+                </b>
+              ))}
+            </R>
+          ))}
+        </V>
+      </V>
+    );
+  if (i === 176 || i === 179 || i === 180)
+    a = (
+      <div className={i === 176 ? "xmode" : "xinspect"}>
+        <Box s={{ gap: 29 }}>
+          {i === 179 && (
+            <>
+              <small>Compare pricing plans</small>
+              <Bar v={58} />
+            </>
+          )}
+          {i === 180 && (
+            <R>
+              <small>Work in a folder</small>
+              {space}
+              <small>Connect apps</small>
+              <Brand n={4} />
+            </R>
+          )}
+          {i === 179 ? (
+            <>
+              <Head a="Coder" icon={<Brand />}>
+                <Tag />
+              </Head>
+              <R>
+                <Brand n={1} />
+                Build the page and wire up checkout
+              </R>
+              <small>$0.42 · 23s</small>
+            </>
+          ) : (
+            <>
+              <span className="dim" style={{ fontSize: 20 }}>
+                {i === 176 && k === 2
+                  ? "Prepare the weekly update"
+                  : "Ask anything"}
+              </span>
+              <R>
+                <G n={3} z={20} />
+                <G n={24} />
+                <span
+                  className={k ? "xbtn sel blue" : "xbtn"}
+                  style={{ pointerEvents: "none" }}
+                >
+                  ✧ Agent
+                </span>
+                <G n={19} />
+              </R>
+            </>
+          )}
+        </Box>
+        {i === 176 ? (
+          <span className="xcursor">➤</span>
+        ) : (
+          <>
+            <i>12</i>
+            <b
+              className="measure"
+              style={{
+                transform: "translateY(" + -k * 54 + "px)",
+                transition: "transform 260ms",
+              }}
+            >
+              H　32　　　↔　 8px　　　Fill container
+            </b>
+            <code>{k ? "400 × 136" : "Auto layout"}</code>
+          </>
+        )}
+      </div>
+    );
+  if (i === 187)
+    a = (
+      <Box s={{ width: 422, gap: 6, padding: 15 }}>
+        <Wave active={true} count={72} />
+        <R>
+          <i className="dot" style={{ background: "#ff6b75" }} />
+          <small>00:0{n % 10}</small>
+          <B c="flat" act={() => enter(!hover)}>
+            Done　↵
+          </B>
+          <B c="flat" act={() => set(-t)}>
+            Cancel　Esc
+          </B>
+        </R>
+      </Box>
+    );
+  if (i === 184)
+    a = (
+      <Box s={{ width: 421, borderRadius: 60, padding: "16px 23px", gap: 6 }}>
+        <R>
+          <Bot z={36} />
+          <V c="grow" s={{ gap: 4 }}>
+            <Head a="Q3 revenue report">
+              <small>{(n % 21) * 5}%</small>
+            </Head>
+            <small>
+              {
+                [
+                  "Read 24 sources",
+                  "Analyze the report",
+                  "Prepare final draft",
+                ][Math.floor((n % 21) / 7)]
+              }
+            </small>
+            <Bar v={(n % 21) * 5} h={2} n={7} />
+          </V>
+        </R>
+      </Box>
+    );
+  if (i === 182)
+    a = (
+      <Box s={{ width: 356, gap: 2, padding: 9, position: "relative" }}>
+        <div
+          style={{
+            position: "absolute",
+            top: 34,
+            left: 10,
+            width: 334,
+            height: 34,
+            background: "#fa6ea52a",
+            borderRadius: 9,
+            transform: "translateY(" + (n % 7) * 36 + "px)",
+            transition: "transform 520ms cubic-bezier(.2,.7,.2,1)",
+          }}
+        />
+        <small>　Select model</small>
+        {[9, 10, 0, 7, 11, 8, 25].map((j, l) => (
+          <B
+            key={j}
+            c="row"
+            act={() => set(l - t + 700)}
+            style={{
+              position: "relative",
+              height: 34,
+              background: "transparent",
+              transition: "background 520ms",
+            }}
+          >
+            <Brand n={j} />
+            {
+              [
+                "DeepSeek",
+                "GPT",
+                "Claude Opus",
+                "Gemini",
+                "Mistral Large",
+                "Llama",
+                "Qwen",
+              ][l]
+            }
+            {space}
+            {n % 7 === l && <G n={12} />}
+          </B>
+        ))}
+      </Box>
+    );
+  if (i === 181)
+    a = (
+      <>
+        <svg width="620" height="394">
+          <path
+            d="M480 -30Q267 197 480 420"
+            stroke="white"
+            strokeWidth="2"
+            fill="none"
+            strokeDasharray="6 8"
+          />
+        </svg>
+        <R c="glassNode" s={{ left: 50, top: 169 }}>
+          <V s={{ gap: 0 }}>
+            <b>Data Analysis</b>
+            <small>Dedicated Data Processing</small>
+          </V>
+          <Brand n={10} z={26} />
+        </R>
+        {series(5, (j) => (
+          <R
+            key={j}
+            c="glassNode"
+            s={{
+              left: 354 + (j - 2) ** 2 * 23,
+              top: 169 + (j - 2) * 93,
+              opacity: j === 2 ? 1 : 0.4,
+            }}
+          >
+            <Brand n={(n + 2 + j) % 18} z={24} />
+            <V key={n} c="appear" s={{ gap: 0 }}>
+              <b>API Integration</b>
+              <small>{appNames[(n + 2 + j) % 18]}</small>
+            </V>
+          </R>
+        ))}
+      </>
+    );
+  if (i === 185)
+    a = (
+      <div style={{ position: "relative", width: 510, height: 330 }}>
+        <svg width="510" height="330">
+          <path
+            d="M229 41V125H425M229 119V179Q229 190 243 190H355Q368 190 368 202V266"
+            fill="none"
+            stroke="#a8c5ff"
+            strokeWidth="2"
+          />
+        </svg>
+        {map(
+          "Client　 Lofy|Task　 Site Design|Client　 Notes|Assign developer|Project Manager",
+          (s, j) => (
+            <Box
+              key={s}
+              s={{
+                position: "absolute",
+                left: [142, 135, 340, 278, 286][j],
+                top: [1, 49, 84, 162, 225][j],
+                padding: 12,
+                gap: 8,
+                opacity: j === 2 && k === 1 ? 0.4 : 1,
+                transition: ".5s",
+              }}
+            >
+              <b>{s}</b>
+              {(j === 1 || j === 4) && (
+                <R>
+                  <small>Working on</small>
+                  <Brand n={j} />
+                  <Face z={19} />
+                  <Brand n={5} />
+                </R>
+              )}
+            </Box>
+          ),
+        )}
+      </div>
+    );
+  if (i === 183)
+    a = (
+      <div style={{ position: "relative", width: 580, height: 320 }}>
+        <svg viewBox="0 0 580 320" width="580">
+          {series(3, (j) => (
+            <g key={j}>
+              <path
+                d={
+                  "M290 49 C290 153 " +
+                  (143 + 147 * j) +
+                  " 132 " +
+                  (143 + 147 * j) +
+                  " 222"
+                }
+                stroke={line}
+                strokeWidth="2"
+                fill="none"
+              />
+              <path
+                d={
+                  "M290 49 C290 153 " +
+                  (143 + 147 * j) +
+                  " 132 " +
+                  (143 + 147 * j) +
+                  " 222"
+                }
+                stroke={col[j]}
+                strokeWidth="2"
+                fill="none"
+                pathLength="44"
+                strokeDasharray="6 38"
+                style={{
+                  animation: "moveDash 4.2s linear infinite",
+                  animationDirection: i === 181 ? "reverse" : "normal",
+                  animationDelay: -j * 0.4 + "s",
+                }}
+              />
+            </g>
+          ))}
+        </svg>
+        {series(3, (j) => {
+          let x = [4, 2, 3, 5, 12, 6][j + (i === 181 ? k : 0)];
+          return (
+            <Box
+              key={j}
+              s={{
+                position: "absolute",
+                top: 218,
+                left: 100 + j * 190,
+                translate: "-50% 0",
+                boxShadow: k === j ? "0 6px 25px #6694ff44" : "var(--sh)",
+                transition: ".5s",
+              }}
+            >
+              <Brand n={x} z={48} />
+            </Box>
+          );
+        })}
+      </div>
+    );
+  if (i === 186)
+    a = (
+      <div
+        inert={true}
+        style={{
+          width: 1040,
+          position: "absolute",
+          top: 10,
+          left: 8,
+          transformOrigin: "top left",
+          animation: "film 9s infinite",
+        }}
+      >
+        <Screen i={231} />
+      </div>
+    );
+  return (
+    <div
+      className={"xscene art" + i}
+      onMouseEnter={() => [182].includes(i) && enter(true)}
+      onMouseLeave={() => enter(false)}
+      onClick={() => i === 188 && set((val + 1) % 4)}
+    >
+      {a}
+    </div>
+  );
+}
+
+function Block({ i }) {
+  const [v, S] = state(i === 0 ? 2 : i === 7 ? 1 : 0),
+    [sel, P] = state(-1),
+    [on, O] = state(false);
+  if ([1, 4, 12, 14, 17].includes(i))
+    return (
+      <R s={{ height: 610, alignItems: "stretch" }}>
+        <Sidebar i={i} narrow={on} choose={(x, j) => S(j)} />
+        <V c="grow" s={{ padding: "48px 40px", gap: 23 }}>
+          <R>
+            <B aria-label="Collapse sidebar" act={() => O(!on)}>
+              <G n={10} />
+            </B>
+            <small>{title(i)}　/　Workspace</small>
+          </R>
+          <b className="big">
+            {v
+              ? split(sideLabels[i])[v]
+              : {
+                  1: "Lead qualifier",
+                  4: "New lead to HubSpot",
+                  12: "Production",
+                  14: "Interview notes",
+                  17: "My inbox",
+                }[i]}
+          </b>
+          <V key={v} c="appear">
+            {series(8, (j) => (
+              <div
+                key={j}
+                style={{
+                  height: 7,
+                  borderRadius: 4,
+                  background: line,
+                  opacity: 0.55,
+                  width: 38 + 55 * rnd(j + v) + "%",
+                  marginTop: j === 4 ? 24 : 0,
+                }}
+              />
+            ))}
+          </V>
+        </V>
+      </R>
+    );
+  if (i === 0)
+    return (
+      <V c="center">
+        <b className="h">Agents that run your playbook</b>
+        <small>Choose an agent to explore its workspace</small>
+        <R s={{ height: 430, gap: 7, width: "100%" }}>
+          {series(5, (j) => (
+            <div
+              key={j}
+              role="button"
+              tabIndex={0}
+              aria-label={agents[j]}
+              aria-pressed={j === v}
+              onKeyDown={(e) => {
+                if (e.target === e.currentTarget && e.key === "Enter") S(j);
+              }}
+              onClick={() => S(j)}
+              style={{
+                height: "100%",
+                borderRadius: 17,
+                background:
+                  "linear-gradient(160deg," +
+                  col[j] +
+                  "60," +
+                  col[(j + 2) % 6] +
+                  "13)",
+                flex: v === j ? 14 : 1,
+                boxShadow: v === j ? "none" : undefined,
+                cursor: "pointer",
+                overflow: "hidden",
+                position: "relative",
+                transition: "flex .62s cubic-bezier(.2,.75,.18,1)",
+              }}
+            >
+              <b
+                style={{
+                  position: "absolute",
+                  top: 20,
+                  left: 18,
+                  opacity: v === j ? 1 : 0,
+                }}
+              >
+                {agents[j]}
+              </b>
+              {v === j && (
+                <div
+                  className="appear"
+                  style={{
+                    position: "absolute",
+                    top: 60,
+                    left: 20,
+                    width: 710,
+                  }}
+                >
+                  <Box>
+                    <Widget i={[63, 31, 44, 51, 114][v]} />
+                  </Box>
+                </div>
+              )}
+            </div>
+          ))}
+        </R>
+      </V>
+    );
+  if ([2, 7, 9].includes(i))
+    return (
+      <V>
+        <Head
+          a={<span className="h">{i === 9 ? "Sales" : title(i)}</span>}
+          icon={<G n={8} />}
+        >
+          <Tag n={1}>Live</Tag>
+        </Head>
+        {i === 7 && (
+          <R>
+            {space}
+            <Tabs labels="7 days|30 days|12 months" v={v} set={S} />
+          </R>
+        )}
+        <V c="appear">
+          <Stats range={v} i={i} number={i === 9 ? 4 : 3} />
+        </V>
+      </V>
+    );
+  if (i === 3)
+    return (
+      <V>
+        <Head a="Integrations" b="Find the tools you need" />
+        <input
+          placeholder="Search apps"
+          onChange={(e) => P(e.target.value.toLowerCase())}
+        />
+        <Grid s={{ gridTemplateColumns: "20% 1fr" }}>
+          <V>
+            {map(
+              "All apps|Connected|Productivity|Communication|Design|Analytics|CRM|Development",
+              (x, j) => (
+                <B key={x} c={"row " + (v === j ? "sel" : "")} act={() => S(j)}>
+                  {x}
+                </B>
+              ),
+            )}
+          </V>
+          <Grid n={3} s={{ maxHeight: 515, overflow: "auto" }}>
+            {appNames.map(
+              (x, j) =>
+                (!v || j % 7 === v - 1) &&
+                (sel === -1 || x.toLowerCase().includes(sel)) && (
+                  <Box key={x}>
+                    <Head a={x} icon={<Brand n={j} />} />
+                    <small>Sync projects and files from {x}.</small>
+                    <Switch />
+                  </Box>
+                ),
+            )}
+          </Grid>
+        </Grid>
+      </V>
+    );
+  if (i === 5)
+    return (
+      <V>
+        <Head
+          a={
+            <span className="h">
+              {["Northwind Logistics", "Fieldwork", "Studio One"][v]}
+            </span>
+          }
+          b="Shared workspace"
+          icon={<Brand n={v + 1} z={32} />}
+        >
+          <Tabs labels="Northwind|Fieldwork|Studio One" v={v} set={S} />
+        </Head>
+        <Stats i={5} number={4} />
+        <Head a="Activity　　Projects　　Invoices　　Settings">
+          <input placeholder="Search" />
+        </Head>
+        <Box>
+          <textarea rows={2} placeholder="Share an update…" />
+          <R>
+            <Face />
+            {space}
+            <B dark>Post comment</B>
+          </R>
+        </Box>
+        <DeskList rows={4} kind={198} />
+      </V>
+    );
+  if (i === 6)
+    return (
+      <V s={{ maxWidth: 940, margin: "auto" }}>
+        <Tabs labels="Invoice|Credit note" v={v} set={S} />
+        <Box
+          key={v}
+          c="invoiceFlip"
+          s={{
+            gap: 25,
+            padding: 45,
+            boxShadow: "0 10px 0 -3px var(--hover),var(--sh)",
+          }}
+        >
+          <Head
+            a={
+              <span className="big">
+                {v
+                  ? "−$" + (sel < 0 ? "0.00" : [6400, 3200, 1759][sel])
+                  : "$11,359.00"}
+              </span>
+            }
+            b={v ? "Credit note · CN-128" : "Invoice · INV-1182"}
+            icon={<Brand n={2} z={28} />}
+          />
+          <Grid>
+            <V>
+              <small>From</small>
+              <b>Fieldwork Studio</b>Berlin, DE
+              <br />
+              Germany
+              <br />
+              VAT DE 2591
+            </V>
+            <V>
+              <small>Bill to</small>
+              <b>Northwind Logistics</b>London, UK
+              <br />
+              United Kingdom
+              <br />
+              Due in 30 days
+            </V>
+          </Grid>
+          <R c="soft">Invoice number　 INV-1182{space}Issue date　　 June 21</R>
+          {map("Product design|Engineering|Support", (s, j) => (
+            <R key={s} c="hr click" onClick={() => P(j)}>
+              {!!v && <input type="radio" checked={sel === j} readOnly />}
+              {s}
+              {space}${[6400, 3200, 1759][j]}
+            </R>
+          ))}
+          <R>
+            {space}
+            <B dark act={() => S(1 - v)}>
+              {v ? "Back to invoice" : "Create credit note"}
+            </B>
+          </R>
+        </Box>
+      </V>
+    );
+  if (i === 8)
+    return (
+      <Grid s={{ gridTemplateColumns: "1fr 35%", gap: 40 }}>
+        <Collab />
+        <V>
+          <Box>
+            <Head a="Launch plan" icon={<Bot />} />
+            {jobs.slice(2, 6).map((x) => (
+              <R key={x}>
+                <input type="checkbox" />
+                {x}
+              </R>
+            ))}
+          </Box>
+          <Box>
+            <b>Session context</b>
+            <span className="h">68.9K</span>
+            <Cells i={91} rows={3} />
+            <DeskList rows={3} kind={223} />
+          </Box>
+        </V>
+      </Grid>
+    );
+  if (i === 16)
+    return (
+      <V>
+        <Numbers
+          labels="Time|Steps|Model|Cost"
+          values="3m 40s|28|Sonnet|$0.48"
+        />
+        <Fan i={16} />
+      </V>
+    );
+  if ([10, 11].includes(i))
+    return (
+      <V>
+        <Head a={title(i)} icon={<Bot />}>
+          <Tabs labels="Live|Summary" v={v} set={S} />
+        </Head>
+        <Box>
+          <Head a="Team workload">
+            <Tag n={1}>Active</Tag>
+          </Head>
+          <div style={{ filter: "grayscale(.92)" }}>
+            <Plot h={115} seed={v} />
+          </div>
+        </Box>
+        <Grid s={{ gridTemplateColumns: "1.8fr 1fr" }}>
+          {i === 11 ? (
+            <Rails i={39} rows={6} />
+          ) : (
+            <Grid>
+              {series(4, (j) => (
+                <Box key={j} c="click" onClick={() => P(sel === j ? -1 : j)}>
+                  {sel === j && (
+                    <V c="soft appear">
+                      <Tag n={j % 3} />
+                      <small>Last update · {j + 1} minutes ago</small>
+                    </V>
+                  )}
+                  <Head a={agents[j]} icon={<Bot n={j} />} />
+                  <small>{jobs[j]}</small>
+                  <Bar v={48 + j * 9} n={j} />
+                </Box>
+              ))}
+            </Grid>
+          )}
+          <Box>
+            <b>Activity</b>
+            <DeskList rows={5} />
+          </Box>
+        </Grid>
+      </V>
+    );
+  if (i === 13)
+    return (
+      <V>
+        <V c="center">
+          <b className="big">Choose your plan</b>
+          <small>Start with the essentials. Upgrade as your team grows.</small>
+          <Tabs labels="Monthly|Yearly  −20%" v={v} set={S} />
+        </V>
+        <Grid n={3}>
+          {map("Starter|Growth|Scale", (s, j) => (
+            <Box
+              key={s}
+              s={{
+                padding: 24,
+                gap: 25,
+                borderColor: j === 1 ? "#abcaff" : line,
+              }}
+            >
+              <Head a={s}>{j === 1 && <Tag n={5}>Popular</Tag>}</Head>
+              <R>
+                <b className="big">
+                  $
+                  <NumberTicker
+                    duration={520}
+                    value={Math.round([24, 79, 189][j] * (v ? 0.8 : 1))}
+                  />
+                </b>
+                <small>/ month</small>
+              </R>
+              <B dark={j === 1} act={() => P(j)}>
+                {sel === j ? "✓ Selected" : "Choose " + s}
+              </B>
+              {map("Workspaces|Team members|AI runs|Integrations", (a, k) => (
+                <R key={a}>
+                  <G n={12} />
+                  {a}
+                  {space}
+                  <b>{[1, 5, 20][j] * [1, 5, 1000, 3][k]}</b>
+                </R>
+              ))}
+              <R>
+                {series(j + 3, (k) => (
+                  <Brand key={k} n={k} />
+                ))}
+              </R>
+              <small>✓　Priority support</small>
+              <small>✓　Project history</small>
+              <details>
+                <summary style={{ cursor: "pointer" }}>Plan details</summary>
+                <p>Includes team support and {7 * (j + 1)} days of history.</p>
+              </details>
+            </Box>
+          ))}
+        </Grid>
+      </V>
+    );
+  if (i === 15)
+    return (
+      <V>
+        <R>
+          {space}
+          <span className="soft">How did we do last quarter?</span>
+        </R>
+        <Head a="Revenue is up 12.4%." icon={<Bot />} />
+        <Numbers labels="Revenue|Orders|Conversion" values="$1.24M|868K|2.1%" />
+        <Box>
+          <b>Weekly revenue</b>
+          <RevenueRange />
+        </Box>
+        <Chat />
+      </V>
+    );
+  if (i === 18) return <WorkBoard i={246} />;
+  return (
+    <V s={{ width: 760, margin: "auto" }}>
+      <BrowserTask />
+      <Rails i={19} rows={3} h={33} />
+    </V>
+  );
+}
+
+const nets = {
+  21: [
+    "Launch|Pricing|Docs|Sales",
+    "Research|Development|Review|Write",
+    "Tasks|Brief|Copy|Design|Publish",
+  ],
+  24: [
+    "Architect|Cost agent|Security agent|Data agent|Ops agent",
+    "ClickHouse|Postgres + Timescale|BigQuery",
+  ],
+  30: [
+    "Launch team|Backend team|Support team|Marketing",
+    "Design|Coding|Research|Testing",
+  ],
+  31: [
+    "Gmail|GitHub|Notion|Figma",
+    "Claude|Gemini|GPT|Llama|Codex",
+    "Linear|Slack|Vercel|Drive",
+  ],
+  41: ["Plan|Build|Review|Test|Ship", "Report|Files|Changes|Checks|Preview"],
+  42: ["Inbox|Dispatcher|Files", "Sales|Support|Product"],
+  47: [
+    "Lena|Alex|Jon|Emil|Sam",
+    "Same file|Same class|Conflict|Same line|Same folder|New file|Same field",
+    "Maya|Lars|Theo|Noah",
+  ],
+  52: ["Submit ticket", "Router", "Billing|Tech support|Sales"],
+  54: [
+    "Queued|Running|Waiting|Retry",
+    "Planning|Building|Review|Done",
+    "Failed|Expired",
+  ],
+  64: ["Alex Morgan|Assistant|Integrations", "Gmail|Google Drive|Calendar"],
+  74: [
+    "Browser|Webhook|API",
+    "Read|Miss|Write|Refresh|Retry|Check|Tools",
+    "Hit|Cached|Stale|Evict|New",
+    "Answered|Error",
+  ],
+  86: ["New request", "Confidence", "Auto approve|Review manually"],
+  97: ["Incoming event", "Triage agent", "Refund|Reject|Send email|Review"],
+  98: ["Message|Extract|Classify", "Filter|Route|Respond"],
+  100: [
+    "Choose rollout",
+    "Canary|All users|Pause",
+    "5% cohort|25% cohort|Check logs|Notify team|Review SLA",
+  ],
+  106: ["New invoice", "Extract fields", "Review"],
+  107: ["Request", "GPT mini|Claude|Gemini Flash|Llama", "Response"],
+  109: [
+    "Use title case|Avoid acronyms|Short paragraphs|Clear subject|Limit to 200 words",
+    "Copy guidelines|Editorial memory|Document length",
+  ],
+  110: ["New signup", "Research company", "Company size", "Send email"],
+  119: [
+    "Draft A|Draft B|Draft C|Draft D|Draft E|Draft F|Draft G|Draft H",
+    "Draft A|Draft C|Draft F|Draft H",
+    "Draft C|Draft F",
+    "Winner",
+  ],
+  123: [
+    "Product notes|Customer data|Preferences",
+    "Assistant",
+    "Vercel|Notion|Linear|GitHub",
+  ],
+  127: ["Customer request", "Fast model|Large model|Human review"],
+  131: ["Gateway", "Claude Opus|GPT|Gemini Flash|Grok"],
+  136: ["Plan|Research|Draft|Review", "Merge|Retry", "Delivery", "Done"],
+  156: ["Source document", "Extracted fields"],
+  161: ["Customer", "Frontend|Agent|Context", "Tools|Logs|External API"],
+  164: [
+    "System prompt|File search|Web results|History|Tool output|User input",
+    "Claude Sonnet|GPT|Gemini",
+    "Answer|Cached|Context",
+  ],
+  166: [
+    "Gmail|Terminal|Browser|Figma|Database",
+    "Coder",
+    "Web search|Notion|Slack",
+  ],
+};
+function Circuit({ i }) {
+  const [test, Rn] = state(-1),
+    [pin, S] = state(-1),
+    [peek, hover] = state(-1),
+    v = peek < 0 ? pin : peek,
+    [run, A] = state(true),
+    [q, Q] = state(1),
+    t = useClock(run ? 1560 : 0);
+  let bands = nets[i].map(split),
+    down = [21, 41, 42, 52, 54, 64, 98, 110].includes(i),
+    sankey = i === 164,
+    radial = i === 31;
+  if (i === 110)
+    bands = [...bands, ...series(q - 1, (j) => ["Step " + (j + 5)])];
+  let h = {
+    21: 400,
+    24: 301,
+    30: 418,
+    31: 508,
+    41: 331,
+    42: 382,
+    47: 395,
+    52: 441,
+    54: 409,
+    64: 301,
+    74: 284,
+    86: 230,
+    97: 342,
+    98: 340,
+    100: 403,
+    106: 292,
+    107: 342,
+    109: 316,
+    110: bands.length * 128,
+    119: 443,
+    123: 444,
+    127: 303,
+    131: 210,
+    136: 307,
+    156: 325,
+    161: 379,
+    164: 452,
+    166: 348,
+  }[i];
+  const ribbon = [24, 47, 74, 109, 131, 156, 164].includes(i);
+  const pts = bands.map((b, j) =>
+    b.map((name, k) => {
+      let count = b.length,
+        levels = bands.length,
+        u = down ? (k + 0.5) / count : (j + 0.5) / levels,
+        w = down ? (j + 0.5) / levels : (k + 0.5) / count;
+      let x = u * 746,
+        y = w * h,
+        width = down
+          ? Math.min(255, 722 / count - 10)
+          : Math.min(310, 718 / levels - 14),
+        height = Math.min(
+          down ? h / levels - 29 : h / count - 11,
+          down ? 118 : 135,
+        );
+      if (i === 52 && j === 2) height = 80;
+      if (i === 98 && j === 1) x = 746 - x;
+      if (i === 24 || i === 109 || i === 156) {
+        x = j ? 575 : 170;
+        width = j ? 298 : 279;
+        if (i === 156) height = j ? 306 : 226;
+      }
+      if (i === 47) {
+        width = j === 1 ? 120 : 189;
+        height = 37;
+      }
+      if (i === 41 && j === 1) height = 91;
+      if (i === 21 && j !== 1) height = 43;
+      if (i === 31) {
+        width = Math.min(width, 68);
+      }
+      if ((i === 97 && j === 1) || (i === 106 && j === 1)) height = 264;
+      if (i === 86) {
+        width = 193;
+        if (j === 1) {
+          width = 272;
+          height = 204;
+        }
+      }
+      if (i === 131) {
+        width = j ? 212 : 26;
+        height = j ? 38 : 13;
+        x = j ? 533 : 32;
+      }
+      if (radial) {
+        let a = (k / count) * Math.PI * 2 + (j === 1 ? 0.5 : 0);
+        x = 373 + Math.cos(a) * [302, 112, 299][j];
+        y = 240 + Math.sin(a) * [206, 103, 205][j];
+        width = j === 1 ? 79 : 50;
+        height = j === 1 ? 62 : 42;
+      }
+      if (i === 74) {
+        width = j === 0 || j === 3 ? 124 : 89;
+        height = 25;
+      }
+      if (i === 119) {
+        width = 137;
+        height = Math.min(54, height);
+      }
+      if (i === 164) {
+        height = Math.min(57, height);
+        width = 158;
+      }
+      return { name, j, k, x, y, width, height, id: j * 20 + k };
+    }),
+  );
+  const all = pts.flat();
+  useEffect(() => {
+    if (i !== 110 || test < 0 || test >= all.length) return;
+    const h = setTimeout(() => {
+      S(all[test].id);
+      Rn(test + 1);
+    }, 520);
+    return () => clearTimeout(h);
+  }, [test, i, all.length]);
+  let paths = [],
+    linked = new Set();
+  function link(a, b, n, back = false) {
+    let { x, y } = a,
+      xx = b.x,
+      yy = b.y,
+      mid = (x + xx) / 2,
+      midy = (y + yy) / 2;
+    let d = down
+      ? "M" + x + " " + y + "V" + midy + "H" + xx + "V" + yy
+      : "M" + x + " " + y + "H" + mid + "V" + yy + "H" + xx;
+    if (i === 98 && y === yy) d = "M" + x + " " + y + "H" + xx;
+    if (ribbon)
+      d =
+        "M" +
+        x +
+        " " +
+        y +
+        "C" +
+        mid +
+        " " +
+        y +
+        " " +
+        mid +
+        " " +
+        yy +
+        " " +
+        xx +
+        " " +
+        yy;
+    if (radial) d = "M" + x + " " + y + "L373 240L" + xx + " " + yy;
+    if (back) d = "M" + x + " " + y + "V152H" + xx + "V" + yy;
+    const hot = v === a.id || v === b.id || (v === -1 && t % 5 === n % 5);
+    if (hot && v >= 0) {
+      linked.add(a.id);
+      linked.add(b.id);
+    }
+    const color = hot
+      ? col[n % 6]
+      : sankey || [24, 47, 109, 131, 156].includes(i)
+        ? col[(n + i) % 6]
+        : i === 74
+          ? "#87bcff"
+          : "#accdfd";
+    paths.push(
+      <path
+        key={paths.length}
+        d={d}
+        stroke={color}
+        strokeWidth={sankey ? 4 + rnd(n) * 10 : hot ? 2.7 : 1.6}
+        opacity={v >= 0 && !hot ? 0.12 : sankey ? 0.26 : hot ? 1 : 0.58}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        fill="none"
+        strokeDasharray={i === 74 ? "6 9" : undefined}
+        style={{
+          transition: "opacity var(--in),stroke var(--in)",
+          animation: i === 74 ? "moveDash .8s linear infinite" : "none",
+        }}
+      />,
+    );
+  }
+  pts.slice(1).forEach((b, j) => {
+    let a = pts[j];
+    if (i === 98 && j === 0) {
+      link(a[0], a[1], 1);
+      link(a[1], a[2], 2);
+      link(a[2], b[0], 3);
+      link(b[0], b[1], 4);
+      link(b[1], b[2], 5);
+      return;
+    }
+    series(Math.max(a.length, b.length), (k) =>
+      link(
+        a[Math.floor((k * a.length) / Math.max(a.length, b.length))],
+        b[Math.floor((k * b.length) / Math.max(a.length, b.length))],
+        k + j,
+      ),
+    );
+    if (i === 41) {
+      for (let k = 1; k < 5; k++) link(a[k], a[0], k, true);
+    }
+    if (i === 74 || sankey || i === 21 || i === 47)
+      series(i === 74 ? 26 : 5, (k) =>
+        link(a[(k * 5 + 1) % a.length], b[(k * 3 + 1) % b.length], k + j),
+      );
+  });
+  const headline =
+    {
+      24: "Consensus　 ·　 Which database for analytics?",
+      52: "Support inbox",
+      110: "Onboard new signups",
+      156: "Source map",
+      131: "Model router",
+      164: "Answer a customer question",
+    }[i] || title(i);
+  return (
+    <V c={"net net" + i}>
+      <Head a={headline}>
+        <small>
+          {i === 131
+            ? ["$0.0120", "$0.0046", "$0.0012"][q]
+            : i === 164
+              ? "62K tokens"
+              : i === 110
+                ? bands.length + " steps"
+                : run
+                  ? "Live"
+                  : "Paused"}
+        </small>
+        {i === 110 ? (
+          <B
+            act={() => {
+              Rn(test < 0 || test === all.length ? 0 : -1);
+              S(-1);
+            }}
+          >
+            {test < 0
+              ? "Run test"
+              : test === all.length
+                ? "Run again"
+                : "Stop test"}
+          </B>
+        ) : (
+          <B act={() => A(!run)}>{run ? "Pause" : "Run"}</B>
+        )}
+      </Head>
+      {i === 131 && (
+        <Tabs
+          labels="Quality|Balanced|Cost"
+          v={q}
+          set={(x) => {
+            Q(x);
+            S(20 + x);
+          }}
+        />
+      )}
+      {i === 166 && (
+        <R>
+          {agents.slice(0, 4).map((a, j) => (
+            <B key={a} act={() => Q(j)} c={q === j ? "sel" : ""}>
+              {a}
+            </B>
+          ))}
+        </R>
+      )}
+      <div
+        style={{ width: "100%", position: "relative", aspectRatio: "746/" + h }}
+        className={i === 107 ? "xgrid" : ""}
+      >
+        <svg
+          width="100%"
+          height="100%"
+          viewBox={"0 0 746 " + h}
+          style={{ position: "absolute" }}
+        >
+          {paths}
+        </svg>
+        {all.map(({ name, x, y, j, k, width, height, id }, l) => {
+          const active = v === id || (v < 0 && t % all.length === l),
+            huge = height > 155;
+          return (
+            <V
+              key={id}
+              c="click node"
+              style={{
+                position: "absolute",
+                width: width / 7.46 + "%",
+                height: (height / h) * 100 + "%",
+                left: x / 7.46 + "%",
+                top: (y / h) * 100 + "%",
+                translate: "-50% -50%",
+                transition:
+                  "border-color var(--in),box-shadow var(--in),opacity var(--in)",
+                borderColor: active ? col[(k + j) % 6] : line,
+                boxShadow: active ? "0 0 0 3px #7295ff17" : "var(--sh)",
+                background: i === 47 && j === 1 ? "var(--tint)" : paper,
+                gap: height < 60 ? 2 : 8,
+                paddingInline: width < 101 ? 3 : 10,
+                opacity:
+                  v >= 0 && !active && !linked.has(id)
+                    ? 0.44
+                    : i === 98 && !active
+                      ? 0.66
+                      : 1,
+              }}
+              role="button"
+              tabIndex={0}
+              aria-pressed={pin === id}
+              onPointerEnter={() => hover(id)}
+              onPointerLeave={() => hover(-1)}
+              onFocus={() => hover(id)}
+              onBlur={() => hover(-1)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") S(pin === id ? -1 : id);
+                if (e.key === "Escape") S(-1);
+              }}
+              title={name}
+              onClick={() => S(pin === id ? -1 : id)}
+            >
+              {radial ? (
+                <Brand n={l} z={25} />
+              ) : i === 131 && !j ? (
+                <i className="dot" />
+              ) : (
+                <R s={{ gap: 5 }}>
+                  {width > 104 &&
+                    ((i === 21 && j === 0) || (i === 109 && j === 0) ? (
+                      <Face n={k} z={18} />
+                    ) : (
+                      <Brand n={l} z={14} />
+                    ))}
+                  <b className="trunc">
+                    {i === 166 && j === 1 ? agents[q] : name}
+                  </b>
+                  {space}
+                  {active && width > 140 && <i className="dot" />}
+                </R>
+              )}
+              {!radial && height >= 48 && (
+                <small className="trunc">
+                  {i === 119
+                    ? 70 + k + " / 100"
+                    : i === 131
+                      ? "$0.00" + (k + 4)
+                      : i === 24
+                        ? j
+                          ? k + 1 + " votes"
+                          : "Vote " + (k + 1)
+                        : i === 164
+                          ? (k + 1) * 1204 + " tokens"
+                          : jobs[(l + i) % 9]}
+                </small>
+              )}
+              {height > 80 && width > 100 && (
+                <R>
+                  <small>{active ? "Working…" : "✓ Ready"}</small>
+                  {space}
+                  <small>{k + 2}.2 s</small>
+                </R>
+              )}
+              {huge &&
+                (i === 86 ? (
+                  <MiniBars color={col[0]} h={72} n={29} />
+                ) : (
+                  <>
+                    {series(i === 156 ? 6 : 4, (z) => (
+                      <R key={z}>
+                        <Brand n={z} z={13} />
+                        <small className="trunc">
+                          {i === 106 || i === 156
+                            ? [
+                                "Vendor",
+                                "Total",
+                                "Tax",
+                                "Date",
+                                "City",
+                                "Currency",
+                              ][z]
+                            : agents[z]}
+                        </small>
+                        {space}
+                        <small>
+                          {i === 156
+                            ? ["Acme", "$765", "$41", "Jun 3", "Berlin", "EUR"][
+                                z
+                              ]
+                            : z * 23 + "%"}
+                        </small>
+                      </R>
+                    ))}
+                  </>
+                ))}
+            </V>
+          );
+        })}
+        {radial && (
+          <Box
+            s={{
+              position: "absolute",
+              left: "50%",
+              top: "47%",
+              translate: "-50% -50%",
+              padding: 11,
+            }}
+          >
+            <Brand n={0} z={32} />
+          </Box>
+        )}
+      </div>
+      {i === 110 && test >= 0 && <Bar v={(test / all.length) * 100} />}
+      {i === 110 && <B act={() => Q(q === 4 ? 1 : q + 1)}>＋ Add step</B>}
+      {i === 106 && (
+        <Box s={{ marginInline: "18%" }}>
+          <Head a="Review matches">
+            <Tag n={1}>4 approved</Tag>
+          </Head>
+          <Bar v={88} />
+        </Box>
+      )}
+      {i === 74 && (
+        <Numbers
+          labels="Cache hit|Cost saved|Latency"
+          values="82.2%|$168|143ms"
+        />
+      )}
+      {pin >= 0 && (
+        <R key={pin} c="soft appear">
+          <Bot n={pin} />
+          {all.find((a) => a.id === pin)?.name}　·　{jobs[pin % 9]}
+          {space}
+          <B act={() => S(-1)}>Close</B>
+        </R>
+      )}
+    </V>
+  );
+}
+function Subway() {
+  const [v, S] = state(0);
+  const routes = [
+    "15,174 91,174 172,98 316,98 397,174 491,174 571,254 724,254",
+    "15,174 91,174 172,254 305,254 387,174 485,174 578,82 722,82",
+    "15,174 226,174 306,253 385,253 467,332 620,332",
+    "55,20 151,20 230,98 315,98 397,174 555,174 638,254 724,254",
+  ];
+  return (
+    <Box>
+      <Head a="Ship v2.4">
+        {agents.slice(1, 5).map((x, j) => (
+          <B c="flat" key={x} act={() => S(j)}>
+            <i style={{ color: col[j] }}>●</i>
+            {x}
+          </B>
+        ))}
+      </Head>
+      <svg viewBox="-37 -22 817 430">
+        {routes.map((d, j) => (
+          <g
+            key={j}
+            onClick={() => S(j)}
+            style={{ cursor: "pointer", transition: "opacity 200ms" }}
+            opacity={j === v ? 1 : 0.54}
+          >
+            <polyline
+              points={d}
+              fill="none"
+              stroke={col[j]}
+              strokeWidth="4"
+              strokeLinejoin="round"
+            />
+            <circle r="5" fill={col[j]} stroke={paper} strokeWidth="2">
+              <animateMotion
+                path={"M" + d.replaceAll(" ", " L")}
+                dur={5 + j + "s"}
+                repeatCount="indefinite"
+              />
+            </circle>
+            {d.split(" ").map((p, k) => {
+              let [x, y] = p.split(",").map(Number);
+              return (
+                <g key={k}>
+                  <circle
+                    cx={x}
+                    cy={y}
+                    r="6"
+                    stroke={col[j]}
+                    strokeWidth="2"
+                    fill={paper}
+                  />
+                  {(v === j || k === 1 || k === 5) && (
+                    <text
+                      x={x}
+                      y={y + (j % 2 ? 24 : -13)}
+                      textAnchor="middle"
+                      fontSize="12"
+                      stroke={paper}
+                      strokeWidth="3"
+                      paintOrder="stroke"
+                      fill={ink}
+                    >
+                      {agents[(j + k) % 9]}
+                    </text>
+                  )}
+                </g>
+              );
+            })}
+          </g>
+        ))}
+      </svg>
+    </Box>
+  );
+}
+
+import React, {
+  useState as state,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useMemo,
+  useId,
+} from "react";
+import records from "./catalog.json";
+import { icons, countries } from "./assets";
+import { portrait, toast } from "./data";
+import { Avatar } from "./affectui-source/components/avatar-clean";
+import { Badge } from "./affectui-source/components/badge-clean";
+import { Switch } from "./affectui-source/components/switch-clean";
+import { ThinkingLoader } from "./affectui-source/components/thinking-loader-clean";
+import { NumberTicker } from "./affectui-source/motion/number-ticker";
+import { Button } from "./affectui-source/components/button-clean";
+import { Button as Raised } from "./affectui-source/components/button";
+import { CodeBlock } from "./affectui-source/components/code-block-clean";
+import { HugeiconsIcon } from "@hugeicons/react";
+import {
+  Search01Icon,
+  Folder01Icon,
+  Home01Icon,
+  Add01Icon,
+  Settings01Icon,
+  Message01Icon,
+  Calendar01Icon,
+  ArrowUp01Icon,
+  ChartLineData01Icon,
+  Mail01Icon,
+  Menu01Icon,
+  MoreHorizontalIcon,
+  Tick02Icon,
+  UserGroupIcon,
+  File01Icon,
+  ArrowDown01Icon,
+  RefreshIcon,
+  Cancel01Icon,
+  FilterHorizontalIcon,
+  Mic01Icon,
+  Copy01Icon,
+  ArrowRight01Icon,
+  DashboardSquare01Icon,
+  Clock01Icon,
+  Link01Icon,
+  ArrowLeft01Icon,
+  PauseIcon,
+  PlayIcon,
+  Shield01Icon,
+  Database01Icon,
+  Notification01Icon,
+  Invoice01Icon,
+  Delete02Icon,
+  Edit01Icon,
+  ArrowRight02Icon,
+} from "@hugeicons/core-free-icons";
+const glyphs = [
+  Search01Icon,
+  Folder01Icon,
+  Home01Icon,
+  Add01Icon,
+  Settings01Icon,
+  Message01Icon,
+  Calendar01Icon,
+  ArrowUp01Icon,
+  ChartLineData01Icon,
+  Mail01Icon,
+  Menu01Icon,
+  MoreHorizontalIcon,
+  Tick02Icon,
+  UserGroupIcon,
+  File01Icon,
+  ArrowDown01Icon,
+  RefreshIcon,
+  Cancel01Icon,
+  FilterHorizontalIcon,
+  Mic01Icon,
+  Copy01Icon,
+  ArrowRight01Icon,
+  DashboardSquare01Icon,
+  Clock01Icon,
+  Link01Icon,
+  ArrowLeft01Icon,
+  PauseIcon,
+  PlayIcon,
+  Shield01Icon,
+  Database01Icon,
+  Notification01Icon,
+  Invoice01Icon,
+  Delete02Icon,
+  Edit01Icon,
+  ArrowRight02Icon,
+];
+const col = [
+  "#3885ff",
+  "#a784fa",
+  "#ff719f",
+  "#17bb99",
+  "#ffa347",
+  "#47c5e8",
+  "#ed7963",
+  "#7f8ea6",
+];
+const ink = "var(--ink)",
+  muted = "var(--muted)",
+  line = "var(--line)",
+  paper = "var(--card)";
+const rnd = (n) => Math.abs(Math.sin(n * 23.43 + 2.7) * 294.7) % 1;
+const series = (n, fn) => Array.from({ length: n }, (_, i) => fn(i));
+const split = (s) => (s ? s.split("|") : []);
+const map = (str, fn) => split(str).map(fn);
+const by = (k) => records.findIndex((t) => t.key === k);
+const title = (i) => records[i].title.split(" / ").at(-1);
+const ppls = split(
+  "Lena Hartmann|Jonas Weber|Maya Chen|Theo Klein|Noah Patel|Aria Lee",
+);
+const agents = split(
+  "Orchestrator|Researcher|Coder|Reviewer|Analyst|Writer|Designer|Planner|Scout",
+);
+const jobs = split(
+  "Launch the new pricing page|Compare five competitors|Build the page|Review the changes|Analyze pricing trends|Write the first draft|Update the hero section|Outline the release|Check accessibility",
+);
+const appNames = icons.map((i) => i[0]);
+function G({ n = 0, z = 16 }) {
+  return <HugeiconsIcon icon={glyphs[n]} size={z} strokeWidth={1.65} />;
+}
+function Brand({ n = 0, z = 18 }) {
+  const [label, d, c] = icons[n % icons.length];
+  return (
+    <svg
+      role="img"
+      aria-label={label}
+      width={z}
+      height={z}
+      viewBox="0 0 24 24"
+      fill={c === "-" ? "currentColor" : "#" + c}
+    >
+      <path d={d} />
+    </svg>
+  );
+}
+function Bot({ n = 0, z = 24 }) {
+  return (
+    <Avatar
+      size={z}
+      seed={"agent" + n}
+      name={agents[n % 9]}
+      kind="agent"
+      shape="square"
+    />
+  );
+}
+function Face({ n = 0, z = 24 }) {
+  return <Avatar size={z} src={portrait(n % 3)} name={ppls[n % 6]} />;
+}
+function Tag({ n = 0, children = null }) {
+  return (
+    <Badge
+      tone={
+        ["info", "success", "warning", "danger", "neutral", "purple"][n % 6]
+      }
+      size="sm"
+      live={n === 0}
+    >
+      {children ||
+        ["Running", "Done", "Needs you", "Failed", "Queued", "In review"][
+          n % 6
+        ]}
+    </Badge>
+  );
+}
+function R({ children, c = "", s = {}, ...props }) {
+  return (
+    <div className={"xr " + c} style={s} {...props}>
+      {children}
+    </div>
+  );
+}
+function V({ children, c = "", s = {}, ...props }) {
+  return (
+    <div className={"xv " + c} style={s} {...props}>
+      {children}
+    </div>
+  );
+}
+function Grid({ n = 2, children, s = {}, ...props }) {
+  return (
+    <div
+      style={{
+        display: "grid",
+        gap: 12,
+        gridTemplateColumns: "repeat(" + n + ", minmax(0,1fr))",
+        ...s,
+      }}
+      {...props}
+    >
+      {children}
+    </div>
+  );
+}
+function Box({ children, c = "", s = {}, ...props }) {
+  return (
+    <V s={s} c={"xb " + c} {...props}>
+      {children}
+    </V>
+  );
+}
+function B({
+  children,
+  act = () => toast("데모에 적용했습니다"),
+  dark = false,
+  c = "",
+  ...props
+}) {
+  return (
+    <button
+      className={"xbtn " + (dark ? "solid " : "") + c}
+      type="button"
+      onClick={act}
+      {...props}
+    >
+      {children}
+    </button>
+  );
+}
+const space = <span style={{ flex: 1 }} />;
+function Tabs({ labels, v, set }) {
+  return (
+    <R c="xtabs">
+      {map(labels, (a, i) => (
+        <B key={i} c={v === i ? "sel" : ""} act={() => set(i)}>
+          {a}
+        </B>
+      ))}
+    </R>
+  );
+}
+function Bar({ v, n = 0, h = 6 }) {
+  return (
+    <div
+      style={{
+        borderRadius: 6,
+        height: h,
+        background: "var(--hover)",
+        overflow: "hidden",
+        width: "100%",
+      }}
+    >
+      <div
+        style={{
+          height: "100%",
+          width: Math.min(v, 100) + "%",
+          background: col[n % 8],
+          borderRadius: 6,
+          transition: "width var(--progress,550ms) cubic-bezier(.2,.75,.2,1)",
+        }}
+      />
+    </div>
+  );
+}
+function Head({ a, b = "", icon = null, children }) {
+  return (
+    <R>
+      {icon}
+      <V s={{ gap: 3, minWidth: 0 }}>
+        <b>{a}</b>
+        {b && <small>{b}</small>}
+      </V>
+      {space}
+      {children}
+    </R>
+  );
+}
+function useClock(ms = 2000) {
+  const [t, set] = state(0);
+  useEffect(() => {
+    if (!ms) return;
+    const h = setInterval(() => set((v) => v + 1), ms);
+    return () => clearInterval(h);
+  }, [ms]);
+  return t;
+}
+function Wave({ count = 65, active = true }) {
+  return (
+    <R c="xwave">
+      {series(count, (i) => (
+        <i
+          key={i}
+          style={{
+            height: 12 + 80 * rnd(i) * Math.sin((i / count) * 3.14) + "%",
+            animationDelay: -i * 0.14 + "s",
+            animationPlayState: active ? "running" : "paused",
+          }}
+        />
+      ))}
+    </R>
+  );
+}
+function World({ metric = false }) {
+  const [r, set] = state(2),
+    [hover, h] = state("");
+  const id = "world" + useId().replace(/[^a-z0-9]/gi, "");
+  return (
+    <V>
+      <R>
+        <select value={r} onChange={(e) => set(+e.target.value)}>
+          {map(
+            "North America|South America|Europe|Africa|Asia|Oceania",
+            (v, i) => (
+              <option key={v} value={i}>
+                {v}
+              </option>
+            ),
+          )}
+        </select>
+        {space}
+        <small>{hover}</small>
+      </R>
+      <svg viewBox="0 0 720 294" width="100%">
+        <defs>
+          <linearGradient id={id}>
+            <stop stopColor="#8dc9ff" />
+            <stop offset=".5" stopColor="#ffbdda" />
+            <stop offset="1" stopColor="#d4c8ff" />
+            <animateTransform
+              attributeName="gradientTransform"
+              type="rotate"
+              from="0 .5 .5"
+              to="360 .5 .5"
+              dur="14s"
+              repeatCount="indefinite"
+            />
+          </linearGradient>
+        </defs>
+        {countries.map(([name, region, d], i) => (
+          <path
+            key={i}
+            d={d}
+            stroke={metric ? paper : region === r ? "url(#" + id + ")" : line}
+            strokeWidth={region === r ? 1.1 : 0.5}
+            fill={
+              hover === name
+                ? "#82adff"
+                : metric
+                  ? "rgba(72,128,240," +
+                    (rnd(i) > 0.72 ? rnd(i) * 0.74 : 0.08) +
+                    ")"
+                  : region === r
+                    ? paper
+                    : "var(--hover)"
+            }
+            onMouseEnter={() => h(name)}
+            onMouseLeave={() => h("")}
+            onClick={() => set(region)}
+            style={{ cursor: "pointer", transition: "fill .45s" }}
+          />
+        ))}
+      </svg>
+    </V>
+  );
+}
+function useSizeMotion(inner, index, live) {
+  useLayoutEffect(() => {
+    if (
+      !live ||
+      ![32, 37, 38, 40, 48, 59, 63, 66, 67, 77, 83, 96, 113, 135, 191].includes(
+        index,
+      ) ||
+      matchMedia("(prefers-reduced-motion:reduce)").matches
+    )
+      return;
+    const root = inner.current;
+    let prev = 0,
+      task = null;
+    const obs = new ResizeObserver(() => {
+      let h = root.offsetHeight;
+      if (prev && Math.abs(prev - h) > 10) {
+        task?.cancel();
+        task = root.animate(
+          [
+            {
+              clipPath:
+                "inset(0 0 " + Math.max(0, h - prev) + "px 0 round 14px)",
+              opacity: 0.78,
+            },
+            { clipPath: "inset(0 0 0 0 round 0)", opacity: 1 },
+          ],
+          {
+            duration:
+              { 63: 220, 66: 520, 191: 420 }[index] ||
+              parseInt(getComputedStyle(root).getPropertyValue("--swap")),
+            easing: "cubic-bezier(.2,.75,.2,1)",
+          },
+        );
+      }
+      prev = h;
+    });
+    obs.observe(root);
+    return () => {
+      obs.disconnect();
+      task?.cancel();
+    };
+  }, [inner, index, live]);
+}
+function Frame({ index, clean, big }) {
+  const rec = records[index],
+    screen = rec.cat === "screens",
+    block = rec.cat === "blocks",
+    art = index >= 176 && index <= 196,
+    el = useRef(null),
+    inner = useRef(null);
+  const base = screen
+    ? 1300
+    : block
+      ? 1040
+      : art
+        ? 620
+        : [
+              19, 27, 31, 48, 51, 52, 53, 54, 64, 74, 79, 85, 89, 90, 95, 101,
+              102, 106, 107, 109, 117, 119, 123, 128, 136, 140, 143, 146, 153,
+              156, 161, 164, 166, 169,
+            ].includes(index)
+          ? 800
+          : [
+                26, 32, 44, 45, 55, 57, 58, 59, 69, 78, 80, 82, 88, 91, 124,
+                133, 135, 138, 155, 158, 172, 175,
+              ].includes(index)
+            ? 450
+            : wideIds.includes(index)
+              ? 800
+              : compactIds.includes(index)
+                ? 450
+                : 580;
+  const [zoom, z] = state(0),
+    [height, size] = state(0),
+    [live, toggle] = state(big);
+  useSizeMotion(inner, index, live);
+  useLayoutEffect(() => {
+    const ro = new ResizeObserver(() => {
+      const x = el.current?.clientWidth;
+      if (!x) return;
+      const content = inner.current?.offsetHeight || 0;
+      const ratio =
+        screen || art || big
+          ? 1
+          : block
+            ? 0.96
+            : [37, 145].includes(index)
+              ? 0.87
+              : base === 450
+                ? 0.53
+                : base === 800
+                  ? 0.81
+                  : 0.72;
+      const scale = Math.min(
+        (x * ratio) / base,
+        big ? (art ? 1.4 : 1) : 1,
+        big || art || screen || !content
+          ? 10
+          : (block ? 586 : Math.min(370, x * 0.54)) / content,
+      );
+      z(scale);
+      if (inner.current && live) size(Math.ceil(content * scale));
+    });
+    ro.observe(el.current);
+    ro.observe(inner.current);
+    const io = new IntersectionObserver(
+      ([e]) => toggle(big || e.isIntersecting),
+      { rootMargin: "160px" },
+    );
+    io.observe(el.current);
+    return () => {
+      ro.disconnect();
+      io.disconnect();
+    };
+  }, [base, live]);
+  return (
+    <div
+      className={
+        "xouter " +
+        (screen ? "xscreen" : art ? "xart" : block ? "xblock" : "xcomp") +
+        (big ? " xbig" : "")
+      }
+      ref={el}
+      style={{ height: height || Math.round((zoom || 0.5) * base * 0.62) }}
+    >
+      <div
+        className={"xu " + (clean || !rec.dual ? "" : "xclassic")}
+        style={{
+          width: base,
+          transform: "scale(" + (zoom || 0.6) + ")",
+          visibility: zoom ? "visible" : "hidden",
+        }}
+        ref={inner}
+        data-motion={index}
+      >
+        {live ? <Preview i={index} clean={clean} /> : null}
+      </div>
+    </div>
+  );
+}
+const wideIds = [
+  86, 20, 21, 22, 23, 24, 25, 29, 30, 31, 33, 35, 39, 41, 42, 43, 46, 47, 49,
+  50, 51, 52, 53, 54, 61, 63, 64, 72, 73, 74, 75, 76, 83, 85, 87, 90, 92, 93,
+  94, 95, 97, 98, 99, 100, 101, 102, 103, 106, 107, 110, 112, 114, 115, 119,
+  123, 125, 131, 136, 137, 141, 147, 148, 153, 156, 159, 161, 164, 166, 169,
+  170, 174,
+];
+const compactIds = [
+  32, 34, 36, 37, 38, 44, 56, 57, 58, 59, 66, 69, 80, 84, 105, 117, 118, 129,
+  138, 152, 157, 162, 175,
+];
+export function Preview({ i, clean = true }) {
+  if ([32, 34, 36, 56, 57, 58, 105, 138].includes(i))
+    return <Disclosure i={i} />;
+  if (i === 37) return <Island />;
+  if ([48, 59].includes(i)) return <Steps i={i} />;
+  if (i === 151) return <MinuteWindow />;
+  if (i === 86) return <Gate />;
+  if (i === 162) return <ToastDemo />;
+  if (i >= 197) return <Screen i={i} />;
+  if (i >= 176) return <Art i={i} />;
+  if (i < 20) return <Block i={i} />;
+  return <Widget i={i} clean={clean} />;
+}
+export { Frame };
+
+function CasePanel({ i }) {
+  const [v, S] = state(0),
+    [q, Q] = state(0),
+    [done, D] = state([]);
+  const acts = (j) =>
+    D(done.includes(j) ? done.filter((x) => x !== j) : [...done, j]);
+  if (i === 76)
+    return (
+      <V>
+        <Head a="Case model">
+          <Tabs labels="Review|Follow up|Resolve" v={v} set={S} />
+        </Head>
+        <Grid n={3}>
+          {map("Intake|Review|Resolution", (s, j) => (
+            <V
+              key={s}
+              c="soft"
+              s={{ border: v === j ? "1px dashed #6a9afd" : hair }}
+            >
+              <Head a={s}>
+                <small>{j + 2} tasks</small>
+              </Head>
+              {series(j === 0 ? 2 : 3, (k) => (
+                <Box
+                  key={k}
+                  c="click"
+                  onClick={() => acts(j * 3 + k)}
+                  s={{
+                    padding: 11,
+                    gap: 6,
+                    opacity: done.includes(j * 3 + k) ? 0.55 : 1,
+                  }}
+                >
+                  <Head
+                    a={jobs[j * 3 + k]}
+                    icon={<Bot n={j * 3 + k} z={17} />}
+                    b={agents[j * 3 + k]}
+                  />
+                  <R>
+                    <small>
+                      {done.includes(j * 3 + k) ? "✓ Completed" : "○ Pending"}
+                    </small>
+                    {space}
+                    <Face n={k} z={17} />
+                  </R>
+                </Box>
+              ))}
+            </V>
+          ))}
+        </Grid>
+      </V>
+    );
+  if (i === 90)
+    return (
+      <V>
+        <Grid s={{ gap: 65, position: "relative" }}>
+          <svg
+            width="100%"
+            height="40"
+            style={{ position: "absolute", top: 29 }}
+          >
+            <path
+              d="M0 20H800"
+              stroke={col[0]}
+              strokeDasharray="7 4"
+              style={{ animation: "moveDash 2s linear infinite" }}
+            />
+          </svg>
+          {[0, 1].map((j) => (
+            <V key={j} s={{ position: "relative" }}>
+              <Box>
+                <Head
+                  a={"Researcher 0" + (j + 1)}
+                  b={j ? "Receiving summary" : "Sending context"}
+                  icon={<Bot n={j} />}
+                />
+                <Bar v={j ? 24 + v * 21 : 96 - v * 21} n={j ? 3 : 4} />
+              </Box>
+              <V c="soft" s={{ minHeight: 272 }}>
+                <b>Task queue</b>
+                {jobs.slice(j ? 4 - v : 0, j ? 7 : 4 - v).map((s, k) => (
+                  <Box key={s} s={{ padding: 11 }}>
+                    <Head a={s} b={k ? "Queued" : "In progress"} />
+                  </Box>
+                ))}
+              </V>
+            </V>
+          ))}
+        </Grid>
+        <B act={() => S((v + 1) % 4)}>Transfer context →</B>
+      </V>
+    );
+  if (i === 156 || i === 106)
+    return (
+      <V>
+        <Head a={title(i)}>
+          <small>{done.length} approved</small>
+        </Head>
+        <Grid
+          s={{
+            gridTemplateColumns: i === 106 ? "1fr 1.12fr .86fr" : "1fr 1fr",
+            gap: i === 106 ? 37 : 76,
+            alignItems: "center",
+            position: "relative",
+          }}
+        >
+          <svg
+            viewBox="0 0 720 332"
+            width="100%"
+            height="100%"
+            preserveAspectRatio="none"
+            style={{ position: "absolute" }}
+          >
+            {series(5, (j) => (
+              <path
+                key={j}
+                d={
+                  "M164 " +
+                  (92 + j * 33) +
+                  "C350 " +
+                  (92 + j * 33) +
+                  " 335 " +
+                  (70 + j * 47) +
+                  " " +
+                  (i === 106 ? 368 : 474) +
+                  " " +
+                  (70 + j * 47)
+                }
+                stroke={col[j]}
+                strokeWidth={v === j ? 3 : 1}
+                fill="none"
+              />
+            ))}
+          </svg>
+          <Box s={{ zIndex: 1 }}>
+            <Head a="Invoice" b="Document · June 24" icon={<Brand n={4} />} />
+            <p>Hi Jordan,</p>
+            <p>
+              Thank you for your order from <mark>Acme</mark>. The attached
+              invoice for <mark>$11,359</mark> includes tax of $410. Payment is
+              due on July 24.
+            </p>
+            <small>Accounts team　 ·　 Berlin</small>
+          </Box>
+          <Box s={{ zIndex: 1, padding: 12 }}>
+            <Head a="Extracted fields">
+              <Tag n={1}>5</Tag>
+            </Head>
+            {map("Vendor|Total|Tax|Due date|City", (s, j) => (
+              <R
+                key={s}
+                c={"click " + (v === j ? "sel" : "")}
+                s={{ padding: 6, borderBottom: hair }}
+                onClick={() => S(j)}
+              >
+                <span style={{ color: col[j] }}>{s}</span>
+                {space}
+                <b>{["Acme", "$11,359", "$410", "July 24", "Berlin"][j]}</b>
+                <input
+                  type="checkbox"
+                  checked={done.includes(j)}
+                  onChange={() => acts(j)}
+                />
+              </R>
+            ))}
+          </Box>
+          {i === 106 && (
+            <Box>
+              <b>Review</b>
+              <small>{["Vendor", "Total", "Tax", "Due date", "City"][v]}</small>
+              <input
+                defaultValue={
+                  ["Acme", "$11,359", "$410", "July 24", "Berlin"][v]
+                }
+                key={v}
+              />
+              <B act={() => acts(v)}>{done.includes(v) ? "Undo" : "Approve"}</B>
+            </Box>
+          )}
+        </Grid>
+        {i === 106 && (
+          <Box s={{ marginInline: "18%" }}>
+            <b>Review matches</b>
+            <Bar v={done.length * 20} />
+          </Box>
+        )}
+      </V>
+    );
+  if (i === 147)
+    return (
+      <V>
+        <Head a="Migrate validation logic">
+          <B act={() => S(0)}>Rewind</B>
+        </Head>
+        <V
+          s={{
+            position: "relative",
+            height: 245,
+            paddingTop: 29,
+            background:
+              "linear-gradient(90deg," +
+              line +
+              " 1px,transparent 1px) 0 0/16.66% 100%",
+            border: hair,
+          }}
+        >
+          <R s={{ gap: 0 }}>
+            {map("Plan|Read files|Update|Rebuild|Test", (s, j) => (
+              <B
+                key={j}
+                act={() => S(j)}
+                style={{
+                  width: "16.66%",
+                  background: j <= v ? "var(--tint)" : paper,
+                  color: j <= v ? col[0] : muted,
+                }}
+              >
+                {s}
+              </B>
+            ))}
+          </R>
+          <span
+            style={{
+              position: "absolute",
+              left: (v + 1) * 16.66 + "%",
+              height: "100%",
+              top: 0,
+              borderLeft: "2px solid " + col[0],
+            }}
+          />
+          {v > 0 && (
+            <R
+              s={{
+                marginLeft: v * 16.66 + "%",
+                borderLeft: "1px dashed " + col[1],
+                padding: 8,
+              }}
+            >
+              <Tag n={5}>Retry</Tag>
+            </R>
+          )}
+        </V>
+        <V c="soft">
+          <small>Context</small>
+          {agents.slice(0, 3).map((s, j) => (
+            <R key={s}>
+              <small style={{ width: 106 }}>{s}</small>
+              <div className="grow">
+                <Bar v={v * 8 + 12 - j * 5} n={j} h={4} />
+              </div>
+            </R>
+          ))}
+        </V>
+      </V>
+    );
+  if (i === 71)
+    return (
+      <Box>
+        <Head
+          a="Create a billing schedule"
+          b="Basic plan　 ·　 3 phases　 ·　 Milestone"
+        />
+        <Grid>
+          <V>
+            <small>Start date</small>
+            <input type="date" defaultValue="2026-06-01" />
+          </V>
+          <V>
+            <small>Duration</small>
+            <select onChange={(e) => S(+e.target.value)}>
+              <option value="0">3 months</option>
+              <option value="1">6 months</option>
+              <option value="2">12 months</option>
+            </select>
+          </V>
+        </Grid>
+        <R c="soft">Item{space}Quantity　　　　Amount</R>
+        {series(q + 1, (j) => (
+          <R key={j}>
+            <input
+              style={{ width: "42%" }}
+              defaultValue={j ? "Design services" : "Setup fee"}
+            />
+            <input
+              type="number"
+              style={{ width: 63 }}
+              min={1}
+              defaultValue={1}
+              onChange={(e) =>
+                D({ ...done, [j]: Math.max(1, +e.target.value) })
+              }
+            />
+            {space}${(done[j] || 1) * 1200}
+          </R>
+        ))}
+        <Grid>
+          <B act={() => Q(Math.min(5, q + 1))}>＋ Add product</B>
+          <B act={() => Q(Math.max(0, q - 1))}>− Remove</B>
+        </Grid>
+        <Head a="Phase total">
+          <b>
+            $
+            {series(q + 1, (j) => (done[j] || 1) * 1200).reduce(
+              (a, b) => a + b,
+            ) * [1, 2, 4][v]}
+          </b>
+        </Head>
+      </Box>
+    );
+  if (i === 99)
+    return (
+      <Box>
+        <Head a="Refund request" icon={<Brand n={12} />}>
+          <Tabs labels="Any|First|All" v={v} set={S} />
+        </Head>
+        <R c="soft">
+          <Face /> Lena Hartmann　 ·　 Order #8214{space}
+          <small>Refund review</small>
+        </R>
+        <Grid n={6} s={{ gap: 0 }}>
+          {series(48, (j) => {
+            let r = Math.floor(j / 6),
+              k = j % 6;
+            return (
+              <div
+                key={j}
+                className="click"
+                role="button"
+                aria-label={"Rule " + r + " field " + k}
+                onClick={() => Q(r)}
+                style={{
+                  borderRight: hair,
+                  borderBottom: hair,
+                  padding: "13px 5px",
+                  fontSize: 12,
+                  background:
+                    r === (q || 3) ? "#34c89022" : r ? paper : "var(--soft)",
+                }}
+              >
+                {!r
+                  ? ["Order", "Amount", "Age", "Risk", "Decision", "Policy"][k]
+                  : [
+                      r,
+                      "$" + r * 27,
+                      r * 2 + " days",
+                      r % 2 ? "Low" : "High",
+                      r % 2 ? "Approve" : "Review",
+                      v ? "Refund" : "Return",
+                    ][k]}
+              </div>
+            );
+          })}
+        </Grid>
+        <R>
+          <Tag n={1}>Matched rule {q || 3}</Tag>
+          {space}
+          <Face />
+          <Face n={2} />
+        </R>
+      </Box>
+    );
+}
+
+const hair = "1px solid " + line;
+function MiniBars({ n = 18, h = 54, color = col[0], seed = 0 }) {
+  return (
+    <R c="barSet" s={{ height: h, alignItems: "end", gap: 3 }}>
+      {series(n, (j) => (
+        <i
+          key={j}
+          title={String(j + 1)}
+          style={{
+            flex: 1,
+            borderRadius: "2px 2px 0 0",
+            background: color,
+            opacity: j < n / 2 ? 0.45 : 0.85,
+            height: Math.floor(10 + 65 * rnd(seed + j) + (20 * j) / n) + "%",
+          }}
+        />
+      ))}
+    </R>
+  );
+}
+function Trends({
+  n = 3,
+  h = 155,
+  seed = 0,
+  up = false,
+  events = false,
+  label = "",
+}) {
+  const [hover, H] = state(-1),
+    [pin, F] = state(-1);
+  return (
+    <svg
+      tabIndex={label ? 0 : undefined}
+      role={label ? "group" : undefined}
+      aria-label={label || undefined}
+      onKeyDown={(e) => {
+        if (e.key.startsWith("Arrow")) {
+          e.preventDefault();
+          e.stopPropagation();
+          H(
+            Math.min(
+              600,
+              Math.max(0, hover + (e.key === "ArrowLeft" ? -50 : 50)),
+            ),
+          );
+        }
+      }}
+      width="100%"
+      height={h}
+      viewBox="0 0 600 200"
+      preserveAspectRatio="none"
+      onMouseMove={(e) => {
+        let r = e.currentTarget.getBoundingClientRect();
+        H(((e.clientX - r.x) / r.width) * 600);
+      }}
+      onClick={() => F(pin === hover ? -1 : hover)}
+      onMouseLeave={() => H(pin)}
+    >
+      {series(5, (j) => (
+        <path
+          key={j}
+          d={"M0 " + (j * 43 + 12) + "h600"}
+          stroke={line}
+          strokeDasharray="3 3"
+        />
+      ))}
+      {series(n, (j) => {
+        let pts = series(up || events ? 61 : 13, (k) => [
+          k * (up || events ? 10 : 50),
+          events
+            ? 165 - rnd(k) * 14 - (k % 7 === 0 ? 94 * rnd(k) : 0)
+            : up
+              ? 172 -
+                k * 1.74 -
+                rnd(k) * 3 -
+                (seed === 98 ? 46 * Math.exp(-Math.pow((k - 39) / 3, 2)) : 0)
+              : Math.min(
+                  185,
+                  105 +
+                    24 * j -
+                    k * 6 +
+                    38 * Math.sin(k * 0.55 + j + seed) +
+                    rnd(k + j) * 27,
+                ),
+        ]);
+        return (
+          <g key={j}>
+            {up && (
+              <path d={"M" + pts.join(" L") + "V190H0Z"} fill="#448aff10" />
+            )}
+            <polyline
+              points={pts.join(" ")}
+              stroke={col[[0, 2, 1, 3, 4][j]]}
+              fill="none"
+              strokeWidth="2.2"
+              strokeDasharray={up ? "441 6 3 6" : undefined}
+            />
+          </g>
+        );
+      })}
+      {(hover >= 0 || events) && (
+        <path
+          d={"M" + (hover < 0 ? 250 : hover) + " 5v183"}
+          stroke={muted}
+          strokeDasharray="5 4"
+        />
+      )}
+    </svg>
+  );
+}
+function Numbers({ labels, values, mini = false }) {
+  const [v, S] = state(-1);
+  return (
+    <Grid
+      n={split(labels).length}
+      s={{ gap: 0, borderBlock: hair, paddingBlock: 16 }}
+    >
+      {map(labels, (s, j) => (
+        <V
+          key={s}
+          c="click"
+          onClick={() => S(j)}
+          s={{
+            gap: 6,
+            padding: "0 13px",
+            borderLeft: j ? hair : 0,
+            background: v === j ? "var(--soft)" : "",
+          }}
+        >
+          <small>{s}</small>
+          <b className="h">{split(values)[j]}</b>
+          <R>
+            <span style={{ color: col[3], fontSize: 11 }}>
+              ↗ {j * 4 + 6}.3%
+            </span>
+            {space}
+            {mini && (
+              <div style={{ width: 88 }}>
+                <MiniBars n={8} color={muted} h={18} seed={j} />
+              </div>
+            )}
+          </R>
+        </V>
+      ))}
+    </Grid>
+  );
+}
+function Pages({ i }) {
+  const [v, S] = state(-1),
+    [q, Q] = state(""),
+    [on, A] = state([0, 2, 3, 4, 6]),
+    [a, T] = state(0);
+  const toggle = (j) =>
+    A(on.includes(j) ? on.filter((k) => k !== j) : [...on, j]);
+  const inputs = (
+    <R>
+      <input
+        className="grow"
+        value={q}
+        onChange={(e) => Q(e.target.value)}
+        placeholder={i === 245 ? "Search integrations" : "Search…"}
+      />
+      <Tabs labels="All|Recent|Shared" v={a} set={T} />
+      <B>
+        <G n={18} />
+      </B>
+    </R>
+  );
+  const show = (s, j) =>
+    s.toLowerCase().includes(q.toLowerCase()) &&
+    (!a || on.includes(j) === (a === 1));
+  if (i === 242 || i === 243)
+    return (
+      <V s={{ gap: 24 }}>
+        <Head a={i === 242 ? "Files" : "Files　 /　 Acme Studio"}>
+          <B dark>＋ New</B>
+        </Head>
+        {inputs}
+        {i === 242 && (
+          <>
+            <small>Folders</small>
+            <Grid n={4}>
+              {map(
+                "Acme Studio|Marketing|Finance|Product research|Client projects|Weekly reports|Team assets|Design system",
+                (s, j) =>
+                  j < 4 &&
+                  show(s, j) && (
+                    <B
+                      key={s}
+                      act={() => S(j)}
+                      c={v === j ? "sel" : ""}
+                      style={{ padding: 14, justifyContent: "start" }}
+                    >
+                      <svg width="26" height="22">
+                        <path
+                          fill="#5cabf8"
+                          d="M1 20V2Q1 0 3 0H10L13 4H24V20Z"
+                        />
+                        <rect
+                          x="1"
+                          y="6"
+                          width="23"
+                          height="15"
+                          rx="2"
+                          fill="#8dcbff"
+                        />
+                      </svg>
+                      {s}
+                      {space}
+                      <small>{j + 2}</small>
+                    </B>
+                  ),
+              )}
+            </Grid>
+          </>
+        )}
+        <b>
+          {v < 0
+            ? i === 242
+              ? "Suggested templates"
+              : "All files"
+            : "Folder " + (v + 1)}
+        </b>
+        <Grid n={i === 242 ? 4 : 5}>
+          {map(
+            "Project brief|Campaign plan|Quarterly report|Team notes|Brand guide|New proposal|Budget forecast|Outreach list|Launch ideas|Research|Sales review|Website copy",
+            (s, j) =>
+              j < (i === 242 ? 4 : 5) &&
+              show(s, j) && (
+                <Box
+                  key={s}
+                  c="click"
+                  onClick={() => toggle(j)}
+                  s={{ background: paper, padding: 10 }}
+                >
+                  <V
+                    s={{
+                      height: 152,
+                      padding: 12,
+                      gap: 6,
+                      background: paper,
+                      borderRadius: 6,
+                      overflow: "hidden",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <span style={{ color: line }}>
+                      <G n={14} z={53} />
+                    </span>
+                    <small style={{ color: col[j % 5], marginTop: -24 }}>
+                      {["DOC", "PDF", "XLS", "DOC", "XLS"][j]}
+                    </small>
+                  </V>
+                  <R>
+                    <Brand n={(j % 4) + 2} z={14} />
+                    <b className="trunc">{s}</b>
+                    {space}
+                    {on.includes(j) && "☆"}
+                  </R>
+                </Box>
+              ),
+          )}
+        </Grid>
+      </V>
+    );
+  if (i === 245 || i === 252)
+    return (
+      <Grid
+        s={{
+          gridTemplateColumns: i === 252 ? "28% 1fr" : "1fr",
+          gap: 46,
+          padding: 36,
+        }}
+      >
+        {i === 252 && (
+          <V>
+            <small>Getting started</small>
+            <b className="h">Welcome to Acme, Alex</b>
+            {map(
+              "Create workspace|Connect your tools|Invite team|Start a project|Watch tutorial",
+              (s, j) => (
+                <B key={s} c={"row " + (j === 1 ? "sel" : "")}>
+                  <G n={j === 0 ? 12 : 22} />
+                  {s}
+                </B>
+              ),
+            )}
+          </V>
+        )}
+        <V s={{ gap: 20 }}>
+          <b className="h">
+            {i === 252 ? "Connect your tools" : "Integrations"}
+          </b>
+          <small>
+            Bring files and messages from your favorite tools into your
+            workspace.
+          </small>
+          {i === 245 && inputs}
+          {series(i === 245 ? 3 : 1, (k) => (
+            <V key={k}>
+              {i === 245 && (
+                <b>{["Connected", "Productivity", "Developer tools"][k]}</b>
+              )}
+              <Grid n={i === 245 ? 2 : 1}>
+                {series(k === 0 && i === 245 ? 4 : 6, (l) => {
+                  const j = k * 5 + l;
+                  return (
+                    show(appNames[j], j) && (
+                      <R key={j} c="hr">
+                        <Brand n={j} z={24} />
+                        <V c="grow" s={{ gap: 2 }}>
+                          <b>{appNames[j]}</b>
+                          <small>
+                            {jobs[j % 9]} in {appNames[j]}
+                          </small>
+                        </V>
+                        {i === 252 ? (
+                          <Switch
+                            checked={on.includes(j)}
+                            onChange={() => toggle(j)}
+                          />
+                        ) : (
+                          <B c="flat" act={() => toggle(j)}>
+                            <G n={on.includes(j) ? 12 : 3} />
+                          </B>
+                        )}
+                      </R>
+                    )
+                  );
+                })}
+              </Grid>
+            </V>
+          ))}
+          {i === 252 && (
+            <R>
+              {space}
+              <B>Skip</B>
+              <B dark>Continue →</B>
+            </R>
+          )}
+        </V>
+      </Grid>
+    );
+  if (i === 253)
+    return (
+      <V s={{ gap: 26 }}>
+        <V
+          c="center"
+          s={{
+            padding: "80px 30px",
+            background:
+              "radial-gradient(ellipse at 25% 20%,#d3eaff,transparent 62%),linear-gradient(#cfccff99,#ffe7ff55,transparent)",
+          }}
+        >
+          <b className="big">What do people ask AI?</b>
+          <R>
+            <input
+              style={{
+                width: 510,
+                boxShadow: "0 10px 28px #6556ad19",
+                padding: 16,
+              }}
+              value={q}
+              onChange={(e) => Q(e.target.value)}
+              placeholder="Search prompts and topics"
+            />
+            <B dark act={() => T(a + 1)}>
+              Explore ↗
+            </B>
+          </R>
+        </V>
+        <Head a="Trending prompts">
+          <small>Last 30 days ⌄</small>
+        </Head>
+        <Grid>
+          {map(
+            "Best platforms for|How to choose|Alternatives to|Pricing for|Compare tools for|Getting started with|How to automate|Top solutions for|New software for|How much does it cost for",
+            (s, j) => (
+              <R c="hr click" key={s} onClick={() => S(j)}>
+                <Brand n={j} />
+                {s} {q || "customer support"}
+                {space}
+                <small>{(j + 1) * 41 + a}K</small>
+                <div style={{ width: 70 }}>
+                  <Trends n={1} h={27} seed={j} />
+                </div>
+                {v === j ? "✓" : "↗"}
+              </R>
+            ),
+          )}
+        </Grid>
+      </V>
+    );
+  if (i === 238)
+    return (
+      <V>
+        {inputs}
+        <Grid
+          s={{
+            gridTemplateColumns: "2.35fr 1fr",
+            alignItems: "center",
+            gap: 35,
+          }}
+        >
+          <World metric />
+          <V>
+            <Head a="Brand visibility" b="By country" />
+            {map(
+              "🇺🇸 United States|🇬🇧 United Kingdom|🇩🇪 Germany|🇫🇷 France|🇨🇦 Canada|🇧🇷 Brazil|🇪🇸 Spain|🇦🇺 Australia|🇨🇭 Switzerland|🇮🇳 India|🇮🇹 Italy|🇯🇵 Japan",
+              (s, j) =>
+                show(s, j) && (
+                  <R key={s} c="hr click" onClick={() => S(j)}>
+                    {s}
+                    {space}
+                    {v === j ? "Selected" : 84 - j * 5 + ".2%"}
+                  </R>
+                ),
+            )}
+          </V>
+        </Grid>
+      </V>
+    );
+  const m = i === 247,
+    pr = i === 254,
+    crm = i === 239;
+  return (
+    <V>
+      {inputs}
+      <R c="soft">
+        <b>{m ? "From" : pr ? "Pull request" : "Company"}</b>
+        {space}
+        <small>
+          {m
+            ? "Messages　　　　　　　　　　　　　　　　Label　　　　 Received"
+            : pr
+              ? "Checks　　　Reviewers　　　　Changes　　　Updated"
+              : "Stage　　　　　Owner　　　　　Value　　　　Last activity"}
+        </small>
+      </R>
+      <div style={{ position: "relative" }}>
+        {pr && (
+          <svg width="55" height="630" style={{ position: "absolute" }}>
+            {series(12, (j) => (
+              <g key={j}>
+                <path
+                  d={
+                    "M8 " +
+                    (j * 49 + 26) +
+                    "q" +
+                    (j % 3) * 12 +
+                    " 0 " +
+                    (j % 3) * 12 +
+                    " 17v56q0 24 -" +
+                    (j % 3) * 12 +
+                    " 24"
+                  }
+                  fill="none"
+                  stroke={col[j % 5]}
+                  strokeWidth="2"
+                />
+                <circle
+                  cx={8 + (j % 3) * 12}
+                  cy={j * 49 + 24}
+                  r="5"
+                  fill={col[j % 5]}
+                />
+              </g>
+            ))}
+          </svg>
+        )}
+        {series(14, (j) => {
+          const s = m ? ppls[j % 6] : pr ? jobs[j % 9] : appNames[j];
+          return (
+            show(s, j) && (
+              <V key={j} s={{ gap: 2 }}>
+                <R
+                  c={"click " + (v === j ? "sel" : "")}
+                  s={{
+                    height: 49,
+                    paddingLeft: pr ? 55 : 5,
+                    borderBottom: hair,
+                    gap: 15,
+                  }}
+                  onClick={() => S(v === j ? -1 : j)}
+                >
+                  <small>{pr ? "" : j + 1}</small>
+                  {m || pr ? <Face n={j} z={21} /> : <Brand n={j} />}
+                  <b style={{ width: pr ? 260 : m ? 133 : 112 }}>{s}</b>
+                  {m && (
+                    <span className="grow trunc">
+                      {jobs[j % 9]}　
+                      <small style={{ display: "inline" }}>
+                        Here’s the latest update from our team…
+                      </small>
+                    </span>
+                  )}
+                  {space}
+                  <Tag n={j % 6}>
+                    {
+                      split(
+                        m
+                          ? "Draft|Read|Reply|Urgent|Updates|Review"
+                          : pr
+                            ? "Open|Merged|Pending|Review|Draft|Changes"
+                            : "Proposal|Won|Negotiation|Lost|Research|Qualified",
+                      )[j % 6]
+                    }
+                  </Tag>
+                  {space}
+                  {!m && (
+                    <>
+                      <Face n={j} z={18} />
+                      {crm && <small>{ppls[j % 6]}</small>}
+                      {space}
+                      <span style={{ width: 86, color: pr ? col[3] : ink }}>
+                        {pr ? "+" + (98 - j) + "　−" + j : "$" + (j + 1) * 3100}
+                      </span>
+                    </>
+                  )}
+                  <small>{j + 1}h ago</small>
+                  {crm && <small>{j % 2 ? "Email" : "Call"}</small>}
+                  <G n={11} />
+                </R>
+                {v === j && (
+                  <V c="soft">
+                    <Head
+                      a={jobs[j % 9]}
+                      b="We’ve added the changes from yesterday’s meeting."
+                    />
+                    <B act={() => S(-1)}>Close</B>
+                  </V>
+                )}
+              </V>
+            )
+          );
+        })}
+      </div>
+    </V>
+  );
+}
+function Welcome({ i }) {
+  const [s, S] = state([251, 248, 250, 249].indexOf(i)),
+    [site, U] = state(""),
+    [brand, A] = state("Acme"),
+    [t, T] = state(1),
+    [l, L] = state(0);
+  return (
+    <Grid s={{ height: 813, alignItems: "center" }}>
+      <V s={{ width: 392, margin: "auto", gap: 18 }} key={s} c="appear">
+        <small style={{ textAlign: "center" }}>STEP {s + 1}　/　4</small>
+        <b className="h" style={{ textAlign: "center" }}>
+          {
+            [
+              "What’s your company’s website?",
+              "What’s your company called?",
+              "How should your assistant sound?",
+              "Your assistant is ready",
+            ][s]
+          }
+        </b>
+        {s < 2 ? (
+          <>
+            <small>
+              Use your company {s ? "name" : "website"} to personalize your
+              assistant.
+            </small>
+            <R
+              s={{
+                padding: 5,
+                boxShadow: "-20px 10px 50px #70c3ff55,25px 8px 46px #fa76c641",
+                borderRadius: 12,
+                border: hair,
+              }}
+            >
+              <input
+                className="grow"
+                style={{ border: 0 }}
+                placeholder="example.com"
+                value={s ? brand : site}
+                onChange={(e) => (s ? A : U)(e.target.value)}
+                onKeyDown={(e) => e.key === "Enter" && S(s + 1)}
+              />
+              <B dark act={() => S(s + 1)}>
+                →
+              </B>
+            </R>
+          </>
+        ) : s === 2 ? (
+          <>
+            <b>Name</b>
+            <input defaultValue={brand + " assistant"} />
+            <small>Tone</small>
+            <Tabs labels="Friendly|Balanced|Formal" v={t} set={T} />
+            <small>Reply length</small>
+            <Tabs labels="Short|Standard|Long" v={l} set={L} />
+            <Head a="Escalate to a human">
+              <Switch defaultChecked />
+            </Head>
+            <input defaultValue="support@example.com" />
+          </>
+        ) : (
+          map("Learned from|Name|Tone|Reply length", (a, j) => (
+            <R key={a} c="hr">
+              <small>{a}</small>
+              {space}
+              {
+                [
+                  site || "example.com",
+                  brand,
+                  ["Friendly", "Balanced", "Formal"][t],
+                  ["Short", "Standard", "Long"][l],
+                ][j]
+              }
+              <B c="flat" act={() => S(Math.min(j, 2))}>
+                Edit
+              </B>
+            </R>
+          ))
+        )}
+        {s > 1 && (
+          <B dark act={() => S((s + 1) % 4)}>
+            {s === 3 ? "Open dashboard" : "Continue →"}
+          </B>
+        )}
+        {s > 0 && (
+          <B c="flat" act={() => S(s - 1)}>
+            ← Back
+          </B>
+        )}
+      </V>
+      <R
+        s={{
+          height: "90%",
+          opacity: 0.18,
+          filter: "blur(1.4px)",
+          pointerEvents: "none",
+        }}
+        aria-hidden="true"
+        inert
+      >
+        <Sidebar />
+        <V c="grow">
+          <Numbers labels="Conversations|Leads" values="1,432|324" />
+          <Box>
+            <b>{brand} assistant</b>
+            {jobs.slice(0, 5).map((s) => (
+              <small key={s}>{s}</small>
+            ))}
+          </Box>
+          <MiniBars h={155} color={muted} />
+          <Bar v={62} />
+        </V>
+      </R>
+    </Grid>
+  );
+}
+
+function Disclosure({ i }) {
+  const [lock, L] = state([56, 57, 58].includes(i)),
+    [hover, H] = state(false),
+    [skip, K] = state(false);
+  const auto = [32, 105, 138].includes(i),
+    show = lock || (auto && hover && !skip);
+  const [metric, M] = state(0),
+    [winner, W] = state(-1),
+    [person, F] = state(-1),
+    [done, D] = state([0, 1]),
+    [focus, A] = state(-1),
+    [back, Y] = state(false);
+  const names = {
+    32: "Pricing launch",
+    34: "Agent health",
+    36: "Checkout failures",
+    56: "Prepare launch",
+    57: "Pricing page",
+    58: "In progress",
+    105: "Checkout conversion",
+    138: "Onboarding flow",
+  };
+  const summary = {
+    32: "3 agents",
+    34: "98.6% success",
+    36: back ? "Rolled back" : "12 errors",
+    56: "3 agents · Running",
+    57: "2 of 4 steps",
+    58: "2 tasks",
+    105: winner < 0 ? "A / B  ·  +12%" : "Winner " + (winner ? "B" : "A"),
+    138: done.length + " of 4 done",
+  };
+  function toggle() {
+    if (lock) {
+      L(false);
+      K(true);
+    } else L(true);
+  }
+  return (
+    <div
+      className={"disclosure d" + i}
+      onMouseEnter={() => H(true)}
+      onMouseLeave={() => {
+        H(false);
+        K(false);
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") {
+          K(true);
+          L(false);
+          e.stopPropagation();
+        }
+      }}
+    >
+      <button className="disHead" aria-expanded={show} onClick={toggle}>
+        {i === 32 || i === 58 ? (
+          <R s={{ gap: 2 }}>
+            {series(3, (j) => (
+              <Brand key={j} n={[1, 7, 9][j]} />
+            ))}
+          </R>
+        ) : i === 138 ? (
+          <svg width="38" height="38" viewBox="0 0 40 40">
+            {series(4, (j) => (
+              <circle
+                key={j}
+                cx="20"
+                cy="20"
+                r="16"
+                stroke={focus === j ? col[1] : done.includes(j) ? col[0] : line}
+                strokeWidth={focus === j ? 6 : 4}
+                fill="none"
+                pathLength="100"
+                strokeDasharray="22 78"
+                transform={"rotate(" + (90 * j - 90) + " 20 20)"}
+              />
+            ))}
+          </svg>
+        ) : (
+          <Bot n={i} />
+        )}
+        <V s={{ gap: 2 }}>
+          <b>{names[i]}</b>
+          <small>{summary[i]}</small>
+        </V>
+        {space}
+        {[34, 36, 105].includes(i) && (
+          <div style={{ width: 95 }}>
+            <MiniBars
+              n={18}
+              h={24}
+              color={i === 36 && !back ? col[6] : col[3]}
+            />
+          </div>
+        )}
+        <span
+          style={{
+            transition: "rotate var(--swap)",
+            rotate: show ? "180deg" : "0deg",
+          }}
+        >
+          <G n={15} />
+        </span>
+      </button>
+      <div className="reveal" aria-hidden={!show} inert={!show}>
+        <div>
+          {i === 105 ? (
+            <Box>
+              <Tabs labels="Conversion|Revenue" v={metric} set={M} />
+              <Trends n={2} h={120} seed={metric} />
+              {["A", "B"].map((s, j) => (
+                <B
+                  c={j === winner ? "sel row" : "row"}
+                  key={s}
+                  act={() => W(j)}
+                >
+                  Variant {s}
+                  {space}
+                  <NumberTicker
+                    duration={380}
+                    value={(metric ? 335 : 17) + j * (metric ? 58 : 2)}
+                  />
+                  {metric ? " $" : "%"}　{winner === j ? "✓ Winner" : "Pick"}
+                </B>
+              ))}
+            </Box>
+          ) : i === 138 ? (
+            <Box>
+              <R>
+                <B act={() => F(-1)}>All</B>
+                {series(3, (j) => (
+                  <B key={j} c={j === person ? "sel" : ""} act={() => F(j)}>
+                    <Face n={j} />
+                  </B>
+                ))}
+              </R>
+              {map(
+                "Create wireframes|Review copy|Publish assets|QA review",
+                (s, j) =>
+                  (person < 0 || person === j % 3) && (
+                    <B
+                      key={s}
+                      c="row"
+                      onMouseEnter={() => A(j)}
+                      onMouseLeave={() => A(-1)}
+                      act={() =>
+                        D(
+                          done.includes(j)
+                            ? done.filter((a) => a !== j)
+                            : [...done, j],
+                        )
+                      }
+                    >
+                      <Face n={j % 3} />
+                      {s}
+                      {space}
+                      {done.includes(j) ? "✓ Done" : "To do"}
+                    </B>
+                  ),
+              )}
+            </Box>
+          ) : (
+            <>
+              <Widget i={i} />
+              {i === 36 && (
+                <B act={() => Y(!back)}>{back ? "Restore" : "Roll back"}</B>
+              )}
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+function Island() {
+  const [open, O] = state(false),
+    [run, Ru] = state(0),
+    t = useClock(run ? 0 : 1000);
+  return (
+    <V c="center">
+      <B
+        style={{ borderRadius: 40, padding: 14 }}
+        aria-expanded={open}
+        act={() => O(!open)}
+      >
+        <Bot />
+        <span key={Math.floor(t / 3)} className="appear">
+          {
+            ["Reading files", "Building the page", "Checking changes"][
+              Math.floor(t / 3) % 3
+            ]
+          }
+        </span>{" "}
+        · {t}s
+      </B>
+      {open && (
+        <Box c="appear" s={{ width: 352 }}>
+          {series(3, (j) => (
+            <Head key={j} a={jobs[j + 1]} icon={<Bot n={j + 1} />} />
+          ))}
+          <R>
+            <Tag n={[0, 4, 3][run]}>
+              {["Running", "Paused", "Stopped"][run]}
+            </Tag>
+            {space}
+            <B act={() => Ru(run ? 0 : 1)}>{run ? "Resume" : "Pause"}</B>
+            <B act={() => Ru(2)}>Stop</B>
+          </R>
+        </Box>
+      )}
+    </V>
+  );
+}
+function Steps({ i }) {
+  const plan = i === 48,
+    initial = plan
+      ? [
+          "Read the brief",
+          "Gather numbers",
+          "Draft the update",
+          "Send for review",
+        ]
+      : ["Refund order #8821", "Reply to Maya", "Check payment"];
+  const [rows, L] = state(initial),
+    [on, O] = state(plan),
+    [step, S] = state(-1),
+    [bad, F] = state(false),
+    [retry, T] = state(false),
+    [draft, D] = state("");
+  const running = step >= 0 && step < rows.length && !bad;
+  useEffect(() => {
+    if (!running) return;
+    const timer = setTimeout(
+      () => (step === 2 && !retry ? F(true) : S(step + 1)),
+      1300,
+    );
+    return () => clearTimeout(timer);
+  }, [running, step, retry]);
+  function move(a, b) {
+    if (
+      !Number.isInteger(a) ||
+      a < 0 ||
+      b < 0 ||
+      a >= rows.length ||
+      b >= rows.length ||
+      running
+    )
+      return;
+    const next = rows.slice();
+    next.splice(b, 0, ...next.splice(a, 1));
+    L(next);
+    S(-1);
+    F(false);
+  }
+  function add() {
+    if (draft.trim()) {
+      L([...rows, draft.trim()]);
+      D("");
+      S(-1);
+    }
+  }
+  return (
+    <Box>
+      <Head a={plan ? "Prepare the Q3 board update" : "Lumen"} icon={<Bot />}>
+        <small>
+          {rows.length} {plan ? "steps" : "jobs"}
+        </small>
+      </Head>
+      {rows.slice(0, on ? rows.length : 1).map((s, j) => (
+        <R
+          key={j}
+          c={"soft appear " + (!on ? "piled" : "")}
+          draggable={!running && on}
+          onDragStart={(e) => e.dataTransfer.setData("text/plain", String(j))}
+          onDragOver={(e) => e.preventDefault()}
+          onDrop={(e) => {
+            e.preventDefault();
+            move(parseInt(e.dataTransfer.getData("text/plain")), j);
+          }}
+        >
+          <span style={{ cursor: "grab" }}>⠿</span>
+          {plan ? (
+            <input
+              className="grow"
+              disabled={running}
+              value={s}
+              onChange={(e) =>
+                L(rows.map((v, k) => (j === k ? e.target.value : v)))
+              }
+            />
+          ) : (
+            <b>{s}</b>
+          )}
+          {space}
+          {step >= j ? (
+            <Tag n={step > j ? 1 : bad ? 3 : 0} />
+          ) : (
+            <small>{j + 1}m</small>
+          )}
+          {on && !running && (
+            <>
+              <B aria-label="Move up" disabled={!j} act={() => move(j, j - 1)}>
+                ↑
+              </B>
+              <B
+                aria-label="Remove step"
+                act={() => {
+                  L(rows.filter((_, k) => k !== j));
+                  F(false);
+                  S(-1);
+                }}
+              >
+                ×
+              </B>
+            </>
+          )}
+        </R>
+      ))}
+      {!plan ? (
+        <B act={() => O(!on)}>{on ? "Show less" : "Show all"}</B>
+      ) : (
+        <R>
+          <input
+            disabled={running}
+            className="grow"
+            value={draft}
+            placeholder="Add a step"
+            onChange={(e) => D(e.target.value)}
+            onKeyDown={(e) => e.key === "Enter" && add()}
+          />
+          <B disabled={running} act={add}>
+            ＋
+          </B>
+          <B
+            dark
+            disabled={!rows.length}
+            act={() => {
+              if (bad) {
+                T(true);
+                F(false);
+              } else {
+                S(running ? -1 : 0);
+                T(false);
+              }
+            }}
+          >
+            {bad
+              ? "Retry"
+              : running
+                ? "Cancel"
+                : step === rows.length
+                  ? "Run again"
+                  : "Run plan"}
+          </B>
+        </R>
+      )}
+    </Box>
+  );
+}
+function ToastDemo() {
+  const [list, L] = state([{ id: 1, text: "Draft saved" }]),
+    [open, O] = state(false),
+    x = useRef(0);
+  const drop = (id) => L((a) => a.filter((b) => b.id !== id));
+  function add(sync) {
+    let id = Date.now();
+    L((a) => [
+      { id, text: sync ? "Syncing…" : "Draft saved" },
+      ...a.slice(0, 3),
+    ]);
+    if (sync)
+      setTimeout(
+        () =>
+          L((a) =>
+            a.map((b) => (b.id === id ? { id, text: "Sync complete" } : b)),
+          ),
+        760,
+      );
+  }
+  useEffect(() => {
+    if (!list.length || open) return;
+    let t = setTimeout(() => drop(list.at(-1).id), 4000);
+    return () => clearTimeout(t);
+  }, [open, list]);
+  return (
+    <V>
+      <R c="center">
+        <B act={() => add(false)}>Save draft</B>
+        <B act={() => add(true)}>Sync</B>
+      </R>
+      <div
+        style={{
+          height: open ? Math.max(100, list.length * 66) : 105,
+          position: "relative",
+          transition: "height 320ms",
+        }}
+        onMouseEnter={() => O(true)}
+        onMouseLeave={() => O(false)}
+      >
+        {list.map(({ id, text }, j) => (
+          <Box
+            key={id}
+            c="appear"
+            s={{
+              position: "absolute",
+              width: "100%",
+              touchAction: "pan-y",
+              top: j * (open ? 66 : 11),
+              zIndex: 5 - j,
+              padding: 10,
+              scale: open ? 1 : 1 - j * 0.045,
+              transition: "scale 440ms,top 320ms,translate 160ms",
+            }}
+            onPointerDown={(e) => {
+              if (!e.target.closest("button")) {
+                x.current = e.clientX;
+                e.currentTarget.setPointerCapture(e.pointerId);
+              }
+            }}
+            onPointerMove={(e) => {
+              if (e.currentTarget.hasPointerCapture(e.pointerId))
+                e.currentTarget.style.translate =
+                  e.clientX - x.current + "px 0";
+            }}
+            onPointerUp={(e) => {
+              if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+                if (Math.abs(e.clientX - x.current) > 68) drop(id);
+                e.currentTarget.style.translate = "0 0";
+              }
+            }}
+          >
+            <Head a={text} icon={<G n={text.includes("…") ? 16 : 12} />}>
+              <B act={() => drop(id)}>×</B>
+            </Head>
+          </Box>
+        ))}
+      </div>
+    </V>
+  );
+}
+
+function BrowserTask() {
+  const [v, S] = state(false),
+    k = useClock(v ? 0 : 1700);
+  return (
+    <Box>
+      <Head a="Browser agent　 ·　 Setup" icon={<Bot />}>
+        <Tag n={v ? 4 : 0} />
+      </Head>
+      <div
+        style={{
+          position: "relative",
+          overflow: "hidden",
+          height: 372,
+          border: hair,
+          borderRadius: 8,
+        }}
+      >
+        <div
+          className="appear"
+          style={{ width: 1300, scale: ".48", transformOrigin: "top left" }}
+          key={(k % 4) + ":" + v}
+        >
+          <Welcome i={[251, 248, 250, 249][k % 4]} />
+        </div>
+        <b
+          className="soft"
+          style={{ position: "absolute", top: 210, left: 183 }}
+        >
+          ➤　Atlas
+        </b>
+      </div>
+      <Head a={v ? "Manual control" : "Fill in workspace details"}>
+        <B act={() => S(!v)}>{v ? "Resume" : "Take over"}</B>
+      </Head>
+    </Box>
+  );
+}
+function Collab() {
+  const [v, S] = state(0);
+  return (
+    <V>
+      <Tabs labels="Everyone|Research|Design|Writing" v={v} set={S} />
+      {series(v ? 3 : 5, (j) => (
+        <V key={j} c="lineup">
+          <Box s={{ padding: 13, gap: 6 }}>
+            <Head icon={<Bot n={j + v} />} a={agents[(j + v) % 9]}>
+              <small>{j + 2} min</small>
+            </Head>
+            <p>
+              {jobs[(j + v) % 9]}.{" "}
+              {
+                [
+                  "I’ve shared the project notes for review.",
+                  "The latest numbers are in the report.",
+                  "The updated copy is ready to go.",
+                ][j % 3]
+              }
+            </p>
+          </Box>
+        </V>
+      ))}
+    </V>
+  );
+}
+function Feed({ i }) {
+  const [v, S] = state(0),
+    [open, O] = state(false),
+    [q, Q] = state(""),
+    [checked, C] = state([]),
+    [rows, L] = state(split(listData[i] || "Research|Build|Review|Deploy")),
+    t = useClock(open ? 0 : 1300);
+  const [undo, preview] = state(-1);
+  const toggle = (j) =>
+    C(checked.includes(j) ? checked.filter((k) => k !== j) : [...checked, j]);
+  const controls = <B act={() => O(!open)}>{open ? "Resume" : "Pause"}</B>;
+  const heading = (s, button = controls) => (
+    <Head a={s} icon={<Bot n={i} />}>
+      {button}
+    </Head>
+  );
+  const create = (
+    <R>
+      <input
+        className="grow"
+        placeholder={i === 55 ? "Steer the agent…" : "Add a task"}
+        value={q}
+        onChange={(e) => Q(e.target.value)}
+      />
+      <B
+        act={() => {
+          if (q.trim()) {
+            L([...rows, q]);
+            Q("");
+          }
+        }}
+      >
+        ＋
+      </B>
+    </R>
+  );
+  const rail = (arr, limit = 6) =>
+    arr.slice(0, limit).map((s, j) => (
+      <R
+        c={"click " + (j === v ? "sel" : "")}
+        key={j}
+        onClick={() => S(j)}
+        s={{ height: 32, paddingInline: 6 }}
+      >
+        <Brand n={j} z={15} />
+        <span className="trunc">{s}</span>
+        {space}
+        <small>{j === t % limit ? "Running" : j + 1 + "m ago"}</small>
+      </R>
+    ));
+  if ([20, 23, 62, 83, 139].includes(i)) {
+    const labels =
+      i === 23
+        ? split(
+            "Read the brief|Evaluated the pricing page|Write the plan|Build the pricing table",
+          )
+        : i === 139
+          ? split(
+              "Draft a launch email|Make it shorter|Add a line about the free tier",
+            )
+          : rows.concat(
+              i === 83
+                ? ["Merge release branch", "Fix rounding", "Add checkout copy"]
+                : ["Update release notes", "Publish changes"],
+            );
+    return (
+      <Box s={{ gap: 7 }}>
+        {heading(
+          i === 83
+            ? "main　⌄"
+            : i === 20
+              ? "Activity　 ·　 Ship the pricing page"
+              : i === 62
+                ? "Fix the checkout crash"
+                : title(i),
+          <small>
+            {labels.length}{" "}
+            {i === 139 ? "prompts" : i === 83 ? "commits" : "events"}
+          </small>,
+        )}
+        <div style={{ position: "relative" }}>
+          <svg
+            width="65"
+            height={labels.length * 39}
+            style={{ position: "absolute", left: 0 }}
+          >
+            {series(i === 139 ? 1 : i === 20 ? 4 : 2, (j) => (
+              <path
+                key={j}
+                d={
+                  "M7 17V" +
+                  (23 + j * 25) +
+                  "q0 8 " +
+                  j * 10 +
+                  " 15v58q0 16 -" +
+                  j * 10 +
+                  " 24V" +
+                  (labels.length * 39 - 13)
+                }
+                fill="none"
+                stroke="#62a9ff"
+              />
+            ))}
+          </svg>
+          {labels.map((s, j) => (
+            <R
+              key={j}
+              c={"click " + (v === j ? "sel" : "")}
+              onClick={() => S(j)}
+              s={{ position: "relative", height: 39, padding: 4, fontSize: 13 }}
+            >
+              <i className="dot" />
+              <div style={{ width: i === 20 ? 35 : 6 }} />
+              {i !== 83 && <Brand n={j} z={14} />}
+              <span
+                contentEditable={i === 139}
+                suppressContentEditableWarning
+                className="trunc"
+              >
+                {s}
+              </span>
+              {space}
+              {j % 3 === 0 && (
+                <Tag n={j % 5}>
+                  {i === 83
+                    ? "Release"
+                    : i === 139
+                      ? "v" + (j + 1)
+                      : agents[j % 9]}
+                </Tag>
+              )}
+              <small>{i === 23 ? "$0.0" + (j + 2) : "8:0" + j + " AM"}</small>
+            </R>
+          ))}
+        </div>
+        <R className="xr soft appear" key={v}>
+          <Bot n={v} />
+          <V s={{ gap: 3 }}>
+            <b>{labels[v]}</b>
+            <small>
+              {jobs[v % 9]} · {v + 1}.2s
+            </small>
+          </V>
+          {space}
+          {i === 23 && <B act={() => O(!open)}>{open ? "Undo" : "Restore"}</B>}
+        </R>
+      </Box>
+    );
+  }
+  if (i === 27)
+    return (
+      <Box>
+        <R>
+          🔴　🟡　🟢
+          <G n={25} />
+          <b>Launch v2.4</b>
+          {space}
+          <input placeholder="Search" onChange={(e) => Q(e.target.value)} />
+        </R>
+        <Grid s={{ gridTemplateColumns: "1fr 29%" }}>
+          <Grid n={5} s={{ alignContent: "start", paddingTop: 35 }}>
+            {rows.concat("Support").map(
+              (s, j) =>
+                s.toLowerCase().includes(q.toLowerCase()) && (
+                  <V key={j} c="center click" onClick={() => S(j)}>
+                    <i className="folder" /> <small>{s}</small>
+                  </V>
+                ),
+            )}
+          </Grid>
+          <V c="soft center">
+            <i className="folder" />
+            <b>{rows[v] || "Support"}</b>
+            <small>{jobs[v]}</small>
+            <Bar v={v * 12 + 24} />
+            <small>
+              {v + 4} files　·　{v + 1} MB
+            </small>
+          </V>
+        </Grid>
+      </Box>
+    );
+  if (i === 28 || i === 49)
+    return (
+      <Box>
+        {heading(i === 28 ? "Verification" : "Support queue")}{" "}
+        {i === 49 && (
+          <Numbers labels="Waiting|Active|Estimated" values="4|3|89ms" />
+        )}
+        {rows.map((s, j) => (
+          <R key={j} c="click" onClick={() => S(j)}>
+            <Brand n={j} />
+            <V c="grow" s={{ gap: 3 }}>
+              <b>{s}</b>
+              <small>{jobs[j]}</small>
+            </V>
+            <div style={{ width: "28%" }}>
+              <Bar v={18 + ((j * 9 + t * 3) % 82)} h={4} />
+            </div>
+            <small>{v === j ? "Selected" : (j + 1) * 4 + "s"}</small>
+          </R>
+        ))}
+        {i === 28 ? (
+          <>
+            <small>Latest findings</small>
+            {rail(jobs.slice(0, 3))}
+          </>
+        ) : (
+          <Plot h={93} seed={t % 4} />
+        )}
+      </Box>
+    );
+  if (i === 32 || i === 57 || i === 133 || i === 55 || i === 48)
+    return (
+      <Box>
+        {heading(
+          {
+            32: "Pricing launch",
+            57: "Pricing Page",
+            133: "Spring launch",
+            55: "Migrate users table",
+            48: "Prepare the Q3 board update",
+          }[i],
+          i === 48 ? <small>{rows.length} steps</small> : controls,
+        )}
+        {i === 57 && <Bar v={(t % 20) * 5} h={3} />}
+        {rows.map((s, j) => (
+          <R
+            key={j}
+            c="click"
+            onClick={() => S(j)}
+            s={{ opacity: j > t % rows.length && i !== 48 ? 0.58 : 1 }}
+          >
+            {i === 48 ? (
+              <input
+                type="checkbox"
+                checked={checked.includes(j)}
+                onChange={() => toggle(j)}
+              />
+            ) : (
+              <Bot n={j} z={19} />
+            )}
+            <b>{s}</b>
+            {space}
+            <small>{i === 48 ? j + 1 + " min" : agents[j % 9]}</small>
+            {i === 133 && <Tag n={j % 3} />}
+          </R>
+        ))}
+        {i === 32 ? (
+          <R c="soft">
+            <Brand n={v} />
+            {jobs[v]}
+          </R>
+        ) : i === 57 ? (
+          <>
+            <R>
+              Priority　 🔺 Urgent {space}Runtime　{t}s
+            </R>
+            <R>
+              {[0, 1, 7].map((j) => (
+                <B key={j} act={() => S(j)}>
+                  <Brand n={j} />
+                  {appNames[j]}
+                </B>
+              ))}
+            </R>
+          </>
+        ) : i === 133 ? (
+          <>
+            <Numbers labels="Calls|Time|Cost" values="24|40s|$0.42" />
+          </>
+        ) : (
+          <>
+            {create}
+            {i === 48 && (
+              <R>
+                {space}
+                <B>Cancel</B>
+                <B dark act={() => C(rows.map((_, j) => j))}>
+                  Run plan →
+                </B>
+              </R>
+            )}
+          </>
+        )}
+      </Box>
+    );
+  if (i === 37)
+    return (
+      <R c="center">
+        <B
+          act={() => O(!open)}
+          style={{ borderRadius: 54, fontSize: 19, padding: "14px 21px" }}
+        >
+          <Bot />
+          {open ? "Paused" : rows[t % 3]}　
+          <small>0:{String(t % 60).padStart(2, "0")}</small> ◌
+        </B>
+      </R>
+    );
+  if (i === 40)
+    return (
+      <V>
+        {heading("Ledger　 ·　 Launch agent", <small>7 changes</small>)}
+        <Box s={{ gap: 5 }}>
+          {rows.concat(jobs.slice(1, 4)).map((s, j) => (
+            <R
+              key={j}
+              c="click"
+              onClick={() => S(j)}
+              s={{
+                padding: 6,
+                borderBottom: hair,
+                opacity: checked.includes(j) ? 0.48 : 1,
+                background:
+                  undo >= 0 && j > undo && j <= undo + 2
+                    ? "#ffac3821"
+                    : undefined,
+              }}
+            >
+              <Brand n={j} />
+              <V s={{ gap: 1 }}>
+                <b>{s}</b>
+                <small>
+                  {appNames[j]}　 ·　{agents[j]}
+                </small>
+              </V>
+              {space}
+              {undo >= 0 && j > undo && j <= undo + 2 ? (
+                <Tag n={2}>
+                  {j === undo + 1 ? "Depends on this" : "Permanent"}
+                </Tag>
+              ) : v === j ? (
+                <B
+                  onMouseEnter={() => preview(j)}
+                  onMouseLeave={() => preview(-1)}
+                  act={(e) => {
+                    e.stopPropagation();
+                    toggle(j);
+                    preview(-1);
+                  }}
+                >
+                  {checked.includes(j) ? "Restore" : "Undo"}
+                </B>
+              ) : (
+                <small>{j + 1}m ago</small>
+              )}
+            </R>
+          ))}
+        </Box>
+      </V>
+    );
+  if (i === 44)
+    return (
+      <Box>
+        <Head
+          a="Claude Opus 5.5"
+          b="Release agent　 ·　 $0.023"
+          icon={<Brand />}
+        >
+          <Tag n={open ? 4 : 0} />
+        </Head>
+        <R c="soft">
+          <Brand n={1} />
+          {rows[t % 4]}
+          {space}0:{t % 60}
+        </R>
+        <Bar v={(t * 8) % 100} h={4} />
+        <small>✓　Compared 32 commits</small>
+        <small>✓　Collected 14 issues</small>
+        <R>
+          {controls}
+          <B act={() => O(true)}>Cancel</B>
+          {space}
+          <small>Log　›</small>
+        </R>
+      </Box>
+    );
+  if (i === 45)
+    return (
+      <V c="center">
+        {["Refund errors are climbing", "Pricing page", "Model spend"].map(
+          (s, j) => (
+            <Box
+              key={s}
+              c="click"
+              onClick={() => S(j + 2)}
+              s={{
+                width: (v + 1) % 3 === j ? "100%" : "88%",
+                transition: ".3s",
+                padding: 13,
+              }}
+            >
+              <Head a={s} icon={<Bot n={j} />}>
+                <small>$0.4{j}</small>
+              </Head>
+              {(v + 1) % 3 === j && <Rails i={45} rows={3} h={33} />}
+            </Box>
+          ),
+        )}
+      </V>
+    );
+  if (i === 58 || i === 59 || i === 153)
+    return (
+      <Grid n={i === 153 ? 5 : 1}>
+        {series(i === 153 ? 5 : 1, (j) => (
+          <V c={i === 59 ? "" : "soft"} key={j} s={{ gap: 8, padding: 7 }}>
+            <Head
+              a={
+                i === 153
+                  ? ["Mon", "Tue", "Wed", "Thu", "Fri"][j]
+                  : i === 59
+                    ? "Lumen　 ·　 2 waiting"
+                    : "In Progress　2"
+              }
+            >
+              <G n={11} />
+            </Head>
+            {series(
+              i === 59 && !open ? 1 : i === 153 ? 1 + ((j + 1) % 3) : 2,
+              (k) => (
+                <Box
+                  key={k}
+                  onClick={() => S(j * 4 + k)}
+                  c="click"
+                  s={{
+                    padding: 12,
+                    gap: 8,
+                    borderColor: v === j * 4 + k ? col[0] : line,
+                    boxShadow:
+                      i === 59
+                        ? "0 7px 0 -3px var(--hover),0 12px 0 -4px var(--line),var(--sh)"
+                        : "var(--sh)",
+                  }}
+                >
+                  <R>
+                    <Bot n={j + k} z={16} />
+                    <small className="trunc">{agents[k + j]}</small>
+                  </R>
+                  <b>{i === 59 ? "Refund order #8821" : jobs[k + j + 1]}</b>
+                  <small>
+                    {i === 153
+                      ? j + 9 + ":00 AM"
+                      : "Review the latest changes and prepare a response."}
+                  </small>
+                </Box>
+              ),
+            )}
+            {i === 59 ? (
+              <B c="flat" act={() => O(!open)}>
+                Show {open ? "less" : "all"}
+              </B>
+            ) : i === 58 ? (
+              create
+            ) : null}
+          </V>
+        ))}
+      </Grid>
+    );
+  if (i === 69 || i === 152)
+    return (
+      <V>
+        {i === 152 && (
+          <Head a="Team / Agents" icon={<G n={22} />}>
+            <B act={() => O(!open)}>● 3 running　2 need you　⌄</B>
+          </Head>
+        )}
+        {(!open || i === 69) && (
+          <Box
+            s={
+              i === 152
+                ? {
+                    width: "74%",
+                    alignSelf: "end",
+                    boxShadow: "0 9px 25px #1818401c",
+                  }
+                : {}
+            }
+          >
+            {i === 69 && (
+              <Head a="While you were away">
+                <small>2 review　 ·　 1 error　 ·　 4 done</small>
+              </Head>
+            )}
+            {map(
+              "Legal update|Weekly report|Billing error|Audit logs|Usage page",
+              (s, j) => (
+                <R key={s}>
+                  <Bot n={j} />
+                  <V c="grow" s={{ gap: 1 }}>
+                    <b>{s}</b>
+                    <small>{checked.includes(j) ? "Reviewed" : jobs[j]}</small>
+                  </V>
+                  <B c="flat" act={() => toggle(j)}>
+                    {checked.includes(j) ? "✓" : j < 2 ? "Decide" : "Open"}
+                  </B>
+                </R>
+              ),
+            )}
+          </Box>
+        )}
+      </V>
+    );
+  if (i === 79) return <Collab />;
+  if (i === 88)
+    return (
+      <Box>
+        {heading("Fix the cart link", <b>{open ? 32 : 88}%</b>)}
+        <Strip i={0} />
+        {rail(
+          [
+            "Tools",
+            "Read billing rules",
+            "Discussed pricing",
+            "Memory notes",
+            "Summary.md",
+            "New log",
+          ],
+          open ? 3 : 6,
+        )}
+        <B act={() => O(!open)}>{open ? "Restore context" : "Compact now"}</B>
+      </Box>
+    );
+  if (i === 90 || i === 101 || i === 102 || i === 146 || i === 140)
+    return (
+      <Box>
+        {heading(title(i), i === 102 ? <Switch defaultChecked /> : controls)}
+        <Grid
+          s={{
+            gridTemplateColumns:
+              i === 90 ? "1fr 1fr" : i === 101 ? "42% 1fr" : "36% 1fr",
+            gap: 20,
+          }}
+        >
+          <V c={i === 102 ? "soft" : ""}>
+            {i === 140 && (
+              <input
+                placeholder="Search prompts"
+                onChange={(e) => Q(e.target.value)}
+              />
+            )}
+            {(i === 140
+              ? split(
+                  "Summarize|Write release notes|Explain an error|Draft email",
+                )
+              : i === 101
+                ? appNames.slice(0, 8)
+                : jobs.slice(1, 7)
+            ).map(
+              (x, j) =>
+                x.toLowerCase().includes(q.toLowerCase()) && (
+                  <B
+                    c={"row " + (v === j ? "sel" : "")}
+                    key={j}
+                    draggable
+                    onDragStart={(e) =>
+                      e.dataTransfer.setData("text/plain", String(j))
+                    }
+                    act={() => S(j)}
+                  >
+                    <Brand n={j} z={15} />
+                    {x}
+                  </B>
+                ),
+            )}
+          </V>
+          {i === 146 || i === 140 ? (
+            <V key={v} c="appear">
+              <Head a={jobs[v]} icon={<Bot n={v} />} />
+              <p>
+                We’ve prepared the next release for Acme. The update includes a
+                refreshed dashboard and a simpler checkout flow.
+              </p>
+              <textarea
+                rows={4}
+                placeholder="Add instructions…"
+                defaultValue="Highlight the most important changes first."
+              />
+              <R>
+                {space}
+                {i === 146 && <B act={() => S((v + 1) % 6)}>Skip</B>}
+                <B dark act={() => toggle(v)}>
+                  {checked.includes(v)
+                    ? "Done"
+                    : i === 140
+                      ? "Use prompt"
+                      : "Approve"}
+                </B>
+              </R>
+            </V>
+          ) : (
+            <V onDragOver={(e) => e.preventDefault()}>
+              {series(i === 90 ? 3 : 4, (j) => (
+                <Box
+                  key={j}
+                  onDragOver={(e) => e.preventDefault()}
+                  onDrop={(e) => {
+                    S(+e.dataTransfer.getData("text/plain"));
+                    toggle(j);
+                  }}
+                  onClick={() => toggle(j)}
+                  c="click"
+                  s={{ gap: 4, padding: 11 }}
+                >
+                  <Head
+                    a={i === 101 ? jobs[j] : agents[j + (v % 4)]}
+                    b={jobs[(v + j + 1) % 9]}
+                    icon={<Bot n={j} />}
+                  />
+                  <small>
+                    {checked.includes(j)
+                      ? "Assigned ✓"
+                      : i === 90
+                        ? "Relayed from previous agent"
+                        : i === 101
+                          ? "3 sources"
+                          : "Drag a task here"}
+                  </small>
+                </Box>
+              ))}
+            </V>
+          )}
+        </Grid>
+      </Box>
+    );
+  if (i === 112)
+    return (
+      <Box>
+        {heading("Handoff Relay")}
+        <Grid n={4}>
+          {map("Triage|Researcher|Writer|Reviewer", (s, j) => (
+            <V key={s} c="center" s={{ opacity: j > t % 4 ? 0.35 : 1 }}>
+              <Bot n={j} z={34} />
+              {s}
+            </V>
+          ))}
+        </Grid>
+        {rail(jobs, 5)}
+      </Box>
+    );
+  if (i === 124)
+    return (
+      <Box>
+        <Head a="Memory">
+          <Switch defaultChecked />
+        </Head>
+        <Tabs labels="All|Personal|Work|Projects" v={v} set={S} />
+        {rows.map((a, j) =>
+          v && j % 3 !== v - 1 ? null : (
+            <V key={a} s={{ gap: 3 }}>
+              <small>{a}</small>
+              <span contentEditable suppressContentEditableWarning>
+                {jobs[j]} with a concise, friendly tone.
+              </span>
+            </V>
+          ),
+        )}
+        {create}
+      </Box>
+    );
+  if (i === 128)
+    return (
+      <Box>
+        {headModel()}
+        <Grid>
+          {rows.concat("Qwen 3", "Llama 3.1").map((s, j) => (
+            <V key={s}>
+              <Head a={s} icon={<Brand n={[8, 11, 7, 9, 0, 8][j]} />}>
+                <small>{j * 2 + v + 2} GB</small>
+              </Head>
+              <Bar v={24 + 13 * j + v * 8} n={j + v > 3 ? 6 : 0} />
+            </V>
+          ))}
+        </Grid>
+        <R c="soft">
+          16 GB shared memory　{space} {8 + v} GB free
+        </R>
+      </Box>
+    );
+  function headModel() {
+    return (
+      <Head a="MacBook Pro M3 Max" b="16 GB memory">
+        <Tabs labels="Q4|Q6|Q8|F16" v={v} set={S} />
+      </Head>
+    );
+  }
+  if (i === 130 || i === 134 || i === 144)
+    return (
+      <V>
+        {heading(
+          i === 130
+            ? "Qwen 2.5 Coder 7B"
+            : i === 134
+              ? "Best of 3"
+              : "Rerank　 ·　 Results",
+        )}
+        {(i === 130
+          ? split(
+              "Weights 1 of 3|Weights 2 of 3|Weights 3 of 3|Tokenizer|Template|License",
+            )
+          : i === 144
+            ? rows.concat("Docs", "Support", "Examples")
+            : rows.slice(0, 3)
+        ).map((s, j) => (
+          <R
+            key={j}
+            c={i === 134 ? "soft click" : "click"}
+            onClick={() => S(j)}
+            s={{ padding: 7, borderBottom: hair }}
+          >
+            <Brand n={j} />
+            <span className="grow">{s}</span>
+            <div style={{ width: "28%" }}>
+              <Bar
+                h={5}
+                v={
+                  i === 130 ? (j > 2 ? 100 : (t * 5 + j * 4) % 101) : 84 - j * 9
+                }
+                n={i === 130 && j > 2 ? 3 : 0}
+              />
+            </div>
+            <small>
+              {i === 130
+                ? j > 2
+                  ? "✓ Ready"
+                  : ((t * 5 + j * 4) % 101) + "%"
+                : j === v
+                  ? "Selected"
+                  : 84 - j * 9 + "%"}
+            </small>
+          </R>
+        ))}
+        {i === 130 && (
+          <small className="soft">
+            Pull　　 Verify　　 Load　　 Ready　　　 54 MB/s
+          </small>
+        )}
+      </V>
+    );
+  return (
+    <Box>
+      <b>{title(i)}</b>
+      {rail(rows)}
+    </Box>
+  );
+}
+
+function Form({ i }) {
+  const [val, S] = state(1),
+    [text, T] = state(""),
+    [done, D] = state([]),
+    [pop, O] = state(false),
+    [steps, J] = state(0),
+    tick = useClock(i === 85 && !pop ? 1250 : 0);
+  function toggle(j) {
+    D(done.includes(j) ? done.filter((v) => v !== j) : [...done, j]);
+  }
+  const action = (
+    <R>
+      {space}
+      <B
+        act={() => {
+          T("");
+          D([]);
+          O(false);
+        }}
+      >
+        Reset
+      </B>
+      <B dark act={() => O(true)}>
+        {pop ? "Saved ✓" : "Save changes"}
+      </B>
+    </R>
+  );
+  if (i === 104)
+    return (
+      <Box
+        onDragOver={(e) => e.preventDefault()}
+        onDrop={(e) => {
+          e.preventDefault();
+          D([...e.dataTransfer.files].map((f) => f.name));
+        }}
+      >
+        <label
+          className="xv center soft"
+          style={{
+            padding: 38,
+            border: "2px dashed #609dff",
+            background: "var(--tint)",
+            cursor: "pointer",
+          }}
+        >
+          <G n={1} z={42} />
+          <b>Drop files here or browse</b>
+          <small>Local demo · No files are sent</small>
+          <input
+            type="file"
+            multiple
+            hidden
+            onChange={(e) => D([...e.target.files].map((f) => f.name))}
+          />
+        </label>
+        <small>Up to 10 files　 ·　 PDF, PNG, JPG</small>
+        {(done.length ? done : []).map((f, j) => (
+          <V key={j}>
+            <Head a={f} icon={<G n={14} />}>
+              <Tag n={1} />
+            </Head>
+            <Bar v={100} n={j} />
+          </V>
+        ))}
+      </Box>
+    );
+  if (i === 85)
+    return (
+      <Box>
+        <R c="soft">
+          <Brand n={6} />
+          Workspace / New contact{space}
+          <G n={11} />
+        </R>
+        <V s={{ position: "relative", padding: "24px 15%" }}>
+          <b className="h">Create contact</b>
+          {map("Full name|Email|Company", (v, j) => (
+            <V key={j}>
+              <small>{v}</small>
+              <input
+                key={pop ? "human" : tick % 6}
+                defaultValue={
+                  tick % 6 >= j
+                    ? ["Maya Chen", "maya@example.com", "Fieldnote"][j]
+                    : ""
+                }
+                readOnly={!pop}
+              />
+            </V>
+          ))}
+          {!pop && (
+            <i
+              className="blue"
+              style={{
+                position: "absolute",
+                right: "31%",
+                top: 90 + Math.min(tick % 6, 2) * 73,
+                transition: "top .7s",
+              }}
+            >
+              ➤ Atlas
+            </i>
+          )}
+        </V>
+        <Head
+          a={pop ? "Manual control" : "Filling in the form…"}
+          icon={<Bot />}
+        >
+          <B act={() => O(!pop)}>{pop ? "Resume" : "Take over"}</B>
+        </Head>
+      </Box>
+    );
+  if (i === 116)
+    return (
+      <Box>
+        <Head a="Suggested by AI" b="Pricing announcement">
+          <B act={() => D([])}>Undo</B>
+        </Head>
+        <p style={{ fontSize: 18, lineHeight: 2.1 }}>
+          We{" "}
+          {map("are thrilled to|announce|a brand new", (s, j) => (
+            <React.Fragment key={j}>
+              {!done.includes(j) && (
+                <del style={{ background: "#ff709933" }}>{s}</del>
+              )}{" "}
+              <button
+                aria-label={"Suggestion " + (j + 1)}
+                className="click"
+                style={{
+                  color: ink,
+                  border: 0,
+                  background: done.includes(j) ? "transparent" : "#56cc9845",
+                }}
+                onClick={() => toggle(j)}
+              >
+                {["will", "launch", "our new"][j]}
+              </button>{" "}
+            </React.Fragment>
+          ))}{" "}
+          dashboard this week.
+        </p>
+        <R>
+          {3 - done.length} suggestions{space}
+          <B act={() => D([])}>Reject all</B>
+          <B dark act={() => D([0, 1, 2])}>
+            Accept all
+          </B>
+        </R>
+      </Box>
+    );
+  if (i === 162)
+    return (
+      <V c="center">
+        <R>
+          {map("Success|Error|Promise", (v, j) => (
+            <B
+              key={j}
+              act={() => D([...done, { id: Date.now(), name: v, j }].slice(-4))}
+            >
+              {v}
+            </B>
+          ))}
+        </R>
+        {done.map(({ id, name, j }) => (
+          <Box key={id} c="appear" s={{ width: 350, padding: 13 }}>
+            <Head
+              a={
+                ["Changes saved", "Connection failed", "Checking workspace…"][j]
+              }
+              icon={<Tag n={[1, 3, 0][j]} />}
+            >
+              <B c="flat" act={() => D(done.filter((d) => d.id !== id))}>
+                ×
+              </B>
+            </Head>
+          </Box>
+        ))}
+      </V>
+    );
+  if ([155, 138].includes(i))
+    return (
+      <Box>
+        <Head
+          a={i === 138 ? "Onboarding flow" : "Getting started"}
+          icon={<Bot />}
+        >
+          <b>{done.length} / 4</b>
+          <B act={() => O(!pop)}>
+            <G n={15} />
+          </B>
+        </Head>
+        <Bar v={done.length * 25} />
+        {(!pop || i === 155) &&
+          map(
+            i === 138
+              ? "Create wireframes|Review copy|Publish assets|QA review"
+              : "Create a workspace|Add an integration|Invite your team|Run your first task",
+            (s, j) => (
+              <R key={s} c="row click" onClick={() => toggle(j)}>
+                <input readOnly type="checkbox" checked={done.includes(j)} />
+                {done.includes(j) ? <del>{s}</del> : s}
+                {space}
+                {i === 138 ? <Face n={j} z={16} /> : <G n={21} />}
+              </R>
+            ),
+          )}
+      </Box>
+    );
+  if (i === 158)
+    return (
+      <Box>
+        <R>
+          {map("Workspace|Team|Plan", (s, j) => (
+            <R key={j} c={j === steps ? "blue" : ""}>
+              <Tag n={j === steps ? 0 : j < steps ? 1 : 4}>{String(j + 1)}</Tag>
+              <b>{s}</b>
+              {j !== 2 && <G n={21} />}
+            </R>
+          ))}
+        </R>
+        <V key={steps} c="soft appear">
+          <b>
+            {["Name your workspace", "Team name", "Invite teammates"][steps]}
+          </b>
+          <input
+            placeholder={
+              ["Alex Morgan", "Product team", "team@example.com"][steps]
+            }
+            value={done[steps] || ""}
+            onChange={(e) => {
+              const next = done.slice();
+              next[steps] = e.target.value;
+              D(next);
+            }}
+          />
+        </V>
+        {!steps && (
+          <>
+            <small>Workspace URL</small>
+            <input placeholder="acme.app" />
+          </>
+        )}
+        <Bar v={(steps + 1) * 33.34} />
+        <R>
+          <B act={() => J(Math.max(steps - 1, 0))}>Back</B>
+          {space}
+          <B dark act={() => (steps === 2 ? O(true) : J(steps + 1))}>
+            {pop ? "Done ✓" : steps === 2 ? "Finish" : "Continue"}
+          </B>
+        </R>
+      </Box>
+    );
+  if (i === 151)
+    return (
+      <Box>
+        <Head a="Run window" b="Research agent" icon={<Bot />}>
+          <b>
+            {val}:00 – {val + 5}:00
+          </b>
+        </Head>
+        <div className="soft">
+          <div
+            style={{
+              marginLeft: (val / 24) * 100 + "%",
+              width: "21%",
+              background: "linear-gradient(90deg,#fa407e,#ff9c95)",
+              borderRadius: 10,
+              padding: 10,
+              color: "white",
+            }}
+          >
+            5 hours
+          </div>
+          <input
+            type="range"
+            min="0"
+            max="19"
+            value={val}
+            onChange={(e) => S(+e.target.value)}
+          />
+          <R>
+            00:00{space}12:00{space}24:00
+          </R>
+        </div>
+      </Box>
+    );
+  if ([68, 212].includes(i))
+    return (
+      <Box>
+        <Head
+          a="Sales agent"
+          b="Choose when Atlas should ask."
+          icon={<Bot />}
+        />
+        <Tabs
+          labels={
+            i === 68
+              ? "Always ask|Balanced|Hands-off"
+              : "Careful|Balanced|Hands-off"
+          }
+          v={val}
+          set={S}
+        />
+        <input
+          type="range"
+          min={0}
+          max={2}
+          value={val}
+          onChange={(e) => S(+e.target.value)}
+        />
+        {map("Read files|Run commands|Send emails|Delete records", (s, j) => (
+          <Head key={s} a={s} icon={<G n={[14, 22, 9, 28][j]} />}>
+            <span className="appear" key={String(j <= val)}>
+              <Tag n={j <= val ? 1 : 2}>
+                {j <= val
+                  ? "Automatic"
+                  : j === 3
+                    ? "🔒 Always ask"
+                    : "Ask first"}
+              </Tag>
+            </span>
+          </Head>
+        ))}
+      </Box>
+    );
+  if (i === 71)
+    return (
+      <Box>
+        <Head a="Create a billing schedule" icon={<G n={31} />}>
+          <input type="date" defaultValue="2026-12-01" />
+        </Head>
+        <R>
+          Duration
+          <input
+            type="number"
+            value={val}
+            min={1}
+            onChange={(e) => S(+e.target.value)}
+          />
+          months
+        </R>
+        {map("Pro workspace|Member seats|AI credits", (s, j) => (
+          <Head key={s} a={s}>
+            <b>${[49, 20, 12][j]}</b>
+            <Switch checked={!done.includes(j)} onChange={() => toggle(j)} />
+          </Head>
+        ))}
+        <Head a="Total">
+          <b className="h">
+            $
+            {[49, 20, 12].reduce(
+              (a, b, j) => a + (done.includes(j) ? 0 : b),
+              0,
+            ) * val}
+          </b>
+        </Head>
+      </Box>
+    );
+  return (
+    <Box>
+      <Head a="Shopify store" b="Connect your store" icon={<Brand n={14} />}>
+        <Switch defaultChecked />
+      </Head>
+      <small>API key</small>
+      <input readOnly value="•••••••••••••••••" />
+      <small>Workspace URL</small>
+      <input
+        value={text}
+        placeholder="shop.example.com"
+        onChange={(e) => T(e.target.value)}
+      />
+      <select>
+        <option>Europe / Berlin</option>
+        <option>Asia / Seoul</option>
+      </select>
+      {action}
+    </Box>
+  );
+}
+function Cal({ i }) {
+  const [preview, H] = state(null),
+    [start, S] = state(11),
+    [end, E] = state(17),
+    [month, M] = state(0),
+    [mode, X] = state(1);
+  function calendar(j) {
+    const date = new Date(2026, 11 + j, 1);
+    return (
+      <V c="grow">
+        <Head
+          a={date.toLocaleDateString("en-US", {
+            month: "long",
+            year: "numeric",
+          })}
+        >
+          <B act={() => M(month - 1)}>‹</B>
+          <B act={() => M(month + 1)}>›</B>
+        </Head>
+        <Grid n={7} s={{ gap: 3, textAlign: "center" }}>
+          {"SMTWTFS".split("").map((s, j) => (
+            <small key={j}>{s}</small>
+          ))}
+          {series(date.getDay(), (k) => (
+            <i key={"e" + k} />
+          ))}
+          {series(new Date(2026, 12 + j, 0).getDate(), (k) => {
+            let d =
+                Math.round(
+                  (Date.UTC(2026, 11 + j, k + 1) - Date.UTC(2026, 11, 1)) /
+                    86400000,
+                ) + 1,
+              final = end ?? preview ?? start;
+            return (
+              <B
+                key={k}
+                data-date={d}
+                onMouseEnter={() => H(d)}
+                onMouseLeave={() => H(null)}
+                onFocus={() => H(d)}
+                onKeyDown={(e) => {
+                  const inc = {
+                    ArrowLeft: -1,
+                    ArrowRight: 1,
+                    ArrowUp: -7,
+                    ArrowDown: 7,
+                  }[e.key];
+                  if (inc) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    e.currentTarget
+                      .closest(".xb")
+                      .querySelector('[data-date="' + (d + inc) + '"]')
+                      ?.focus();
+                  }
+                }}
+                dark={d === start || d === end}
+                c={
+                  d > Math.min(start, final) && d < Math.max(start, final)
+                    ? "sel"
+                    : "flat"
+                }
+                act={() => {
+                  if (i === 75 || end != null) {
+                    S(d);
+                    E(null);
+                  } else {
+                    S(Math.min(start, d));
+                    E(Math.max(start, d));
+                  }
+                }}
+              >
+                {k + 1}
+              </B>
+            );
+          })}
+        </Grid>
+      </V>
+    );
+  }
+  return (
+    <Box>
+      <Head a={i === 75 ? "Calendar" : "Select date range"} icon={<G n={6} />}>
+        {i === 75 ? (
+          <Tabs labels="Day|Week|Month" v={mode} set={X} />
+        ) : (
+          <B
+            act={() => {
+              S(1);
+              E(7);
+              M(0);
+            }}
+          >
+            First week
+          </B>
+        )}
+      </Head>
+      {i === 95 ? (
+        <Grid s={{ gridTemplateColumns: "120px 1fr 1fr" }}>
+          <V>
+            {map(
+              "Today|Yesterday|Last 7 days|Last 14 days|This month|Last month",
+              (s, j) => (
+                <B
+                  key={s}
+                  c="flat"
+                  act={() => {
+                    S(1);
+                    E([1, 2, 7, 14, 30, 31][j]);
+                  }}
+                >
+                  {s}
+                </B>
+              ),
+            )}
+          </V>
+          {calendar(month)}
+          {calendar(month + 1)}
+        </Grid>
+      ) : mode === 2 ? (
+        calendar(month)
+      ) : (
+        <Grid n={mode ? 5 : 1}>
+          {series(mode ? 5 : 1, (j) => (
+            <V key={j}>
+              <b>
+                {["Mon", "Tue", "Wed", "Thu", "Fri"][j]} {14 + j}
+              </b>
+              {series(4, (k) => (
+                <div
+                  key={k}
+                  className="click"
+                  style={{
+                    padding: 11,
+                    borderLeft: "3px solid " + col[(k + j) % 6],
+                    background:
+                      col[(k + j) % 6] + (start === j * 4 + k ? "45" : "19"),
+                    marginTop: 40 * rnd(j + k),
+                    minHeight: 53 + 30 * rnd(j * k),
+                    borderRadius: 6,
+                  }}
+                  onClick={() => S(j * 4 + k)}
+                >
+                  <small>{9 + 2 * k}:00</small>
+                  {["Standup", "Review", "Lunch", "Design"][k]}
+                  {start === j * 4 + k && <Face />}
+                </div>
+              ))}
+            </V>
+          ))}
+        </Grid>
+      )}
+      <R c="hr">
+        <small>
+          {i === 95
+            ? "Range　 " + start + " – " + (end ?? preview ?? "…")
+            : "All times local"}
+        </small>
+        {space}
+        <B dark>{i === 95 ? "Apply" : "Join meeting"}</B>
+      </R>
+    </Box>
+  );
+}
+function Sheet({ i }) {
+  const headers = split(
+    {
+      87: "File|Claude|Gemini|Conflict",
+      99: "Order|Amount|Region|Action",
+      106: "Field|Extracted|Source|Status",
+      156: "Invoice|Field|Value|Page",
+      197: "Company|Signal|Owner|Stage",
+      239: "Company|Owner|Value|Pipeline",
+      218: "Input|Action|Output|Result",
+    }[i] || "Tool|Category|Website|Created",
+  );
+  const [sort, S] = state(false),
+    [pick, P] = state(-1),
+    [q, Q] = state(""),
+    [data, D] = state(() =>
+      series(7, (j) =>
+        [87].includes(i)
+          ? [
+              [
+                "main.ts",
+                "auth.ts",
+                "layout.tsx",
+                "global.css",
+                "router.ts",
+                "docs.md",
+                "task.ts",
+              ][j],
+              "Edit " + j,
+              "Update " + (j + 2),
+              j % 2 ? "Review" : "Clear",
+            ]
+          : i === 99
+            ? [
+                "Order " + (341 + j),
+                "$" + (25 + 220 * j),
+                ["US", "EU", "APAC"][j % 3],
+                j % 3 ? "Accept" : "Check",
+              ]
+            : i === 106 || i === 156
+              ? [
+                  [
+                    "Vendor",
+                    "Total",
+                    "Currency",
+                    "Date",
+                    "Tax",
+                    "Address",
+                    "Reference",
+                  ][j],
+                  [
+                    "Northwind",
+                    "$11,359",
+                    "USD",
+                    "Dec 20",
+                    "8.2%",
+                    "Berlin",
+                    "INV-82",
+                  ][j],
+                  "Invoice.pdf",
+                  "Page " + ((j % 2) + 1),
+                ]
+              : i === 197 || i === 239
+                ? [
+                    appNames[j + 1],
+                    i === 197
+                      ? ["New hire", "Funding", "Expansion"][j % 3]
+                      : ppls[j % 6],
+                    i === 197 ? ppls[j % 6] : "$" + (3 + j) + ",000",
+                    ["Lead", "In progress", "Won"][j % 3],
+                  ]
+                : i === 218
+                  ? ["Row " + (j + 1), "Normalize", ppls[j % 6], "Passed"]
+                  : [
+                      appNames[j + 1],
+                      ["Design", "Product", "Engineering"][j % 3],
+                      appNames[j + 1].toLowerCase() + ".com",
+                      "Jan " + (j + 2) + ", 2026",
+                    ],
+      ),
+    );
+  return (
+    <Box>
+      <Head a={title(i)}>
+        <input
+          value={q}
+          onChange={(e) => Q(e.target.value)}
+          placeholder="Search rows"
+        />
+        <B act={() => S(!sort)}>Sort {sort ? "↓" : "↑"}</B>
+      </Head>
+      <Grid n={4} className="soft">
+        {headers.map((s) => (
+          <b key={s}>{s}</b>
+        ))}
+      </Grid>
+      {data.map((r, j) => (
+        <Grid
+          n={4}
+          className={
+            "click " + (j === (pick < 0 && i === 99 ? 3 : pick) ? "sel" : "")
+          }
+          key={j}
+          onClick={() => P(j)}
+          s={{
+            order: sort ? 10 - j : j + 1,
+            padding: 9,
+            display: r.join(" ").toLowerCase().includes(q.toLowerCase())
+              ? "grid"
+              : "none",
+          }}
+        >
+          {r.map((v, k) => (
+            <R key={k}>
+              {k === 0 &&
+                (i === 94 ? <input type="checkbox" /> : <Brand n={j + 1} />)}
+              {((i === 99 && k === 3) || (i === 94 && k === 1)) && (
+                <i
+                  style={{
+                    background: col[j % 6],
+                    width: 9,
+                    height: 9,
+                    borderRadius: 3,
+                  }}
+                />
+              )}
+              <span
+                contentEditable
+                suppressContentEditableWarning
+                onBlur={(e) => {
+                  r[k] = e.currentTarget.textContent;
+                  D([...data]);
+                }}
+              >
+                {v}
+              </span>
+            </R>
+          ))}
+        </Grid>
+      ))}
+      {pick >= 0 && (
+        <R c="soft" s={{ order: 12 }}>
+          <Tag n={1} />
+          {data[pick].join(" · ")}
+        </R>
+      )}
+    </Box>
+  );
+}
+
+function Tree({ i = 63 }) {
+  const [fold, set] = state({}),
+    [focus, select] = state(-1),
+    time = useClock(1000);
+  const org = i === 46,
+    decision = i === 100 || i === 148,
+    hand = i === 33;
+  const names =
+    {
+      46: ppls.slice(0, 3).concat(agents),
+      100: split(
+        "Choose rollout|Gradual release|Launch now|Hold for QA|5% canary|25% cohort",
+      ),
+      148: split(
+        "Checkout failed|Payments API|Client config|Inventory|Expired token|Timeout",
+      ),
+      25: split("Team lead|Research|Engineering|Design|QA|Review"),
+    }[i] || agents;
+  function node(j, sub = false) {
+    const isLeaf = org ? j > 2 : ![0, 1].includes(j),
+      here = focus === j,
+      open = !fold[j];
+    return (
+      <Box
+        key={j}
+        c="click appear"
+        s={{
+          width: "100%",
+          maxWidth: org ? 232 : 219,
+          padding: 11,
+          gap: 8,
+          fontSize: 12,
+          borderColor: here ? col[0] : line,
+        }}
+        onClick={() => {
+          select(here ? -1 : j);
+          if (!isLeaf && !sub && i !== 63) set({ ...fold, [j]: open });
+        }}
+      >
+        <Head
+          icon={
+            org && j < 3 ? <Face n={j} /> : <Brand n={[0, 7, 1, 9, 2, 5][j]} />
+          }
+          a={<span className="trunc">{names[j]}</span>}
+          b={
+            org
+              ? j < 3
+                ? "Team lead"
+                : "Reports to lead"
+              : decision
+                ? "Option " + (j + 1)
+                : [
+                    "Opus 5.5",
+                    "Gemini Pro",
+                    "Codex",
+                    "Sonnet",
+                    "DeepSeek",
+                    "Haiku",
+                  ][j]
+          }
+        >
+          {!(org && j > 2) && (
+            <Tag n={decision ? j % 4 : time % 6 === j ? 1 : 0}>
+              {decision ? [95, 84, 32, 23, 94, 80][j] + "%" : null}
+            </Tag>
+          )}
+        </Head>
+        <span>
+          {decision
+            ? [
+                "Review evidence",
+                "Selected path",
+                "High risk",
+                "Ruled out",
+                "Check session",
+                "Passed",
+              ][j]
+            : jobs[j]}
+        </span>
+        {i === 25 ? (
+          <Bar v={20 + ((time * 5 + j * 17) % 80)} />
+        ) : (
+          <R>
+            <small>
+              $0.{42 - j * 5} · {time + 26 - j * 2}s
+            </small>
+            {space}
+            {!isLeaf && !sub && (
+              <B
+                c="flat"
+                aria-expanded={open}
+                aria-label={(open ? "Collapse " : "Expand ") + names[j]}
+                act={(e) => {
+                  e.stopPropagation();
+                  set({ ...fold, [j]: open });
+                }}
+              >
+                <G n={open ? 15 : 21} />
+              </B>
+            )}
+          </R>
+        )}
+        {here &&
+          (i === 63 ? (
+            <V
+              role="dialog"
+              c="soft appear"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <Head a="Run log">
+                <B act={() => select(-1)}>×</B>
+              </Head>
+              <small>00:01 · Received task</small>
+              <small>00:05 · {jobs[j]}</small>
+              <B act={() => select(-1)}>Retry</B>
+            </V>
+          ) : (
+            <small className="blue">
+              ✓ {open ? "Selected" : "Show branch"}
+            </small>
+          ))}
+      </Box>
+    );
+  }
+  if (hand)
+    return (
+      <V>
+        <Grid n={3}>{[1, 5, 3].map((j) => node(j, true))}</Grid>
+        <svg viewBox="0 0 750 74" width="100%">
+          {[120, 370, 370, 630].map((x, j) => (
+            <path
+              key={j}
+              stroke={col[0]}
+              opacity=".6"
+              fill="none"
+              d={
+                "M" +
+                x +
+                " 0V22Q" +
+                x +
+                " 36 " +
+                (x + (j % 2 ? -12 : 12)) +
+                " 36H" +
+                (j < 2 ? 246 : 505) +
+                "v38"
+              }
+            />
+          ))}
+        </svg>
+        <Grid s={{ width: "70%", margin: "auto" }}>
+          {["Researcher → Writer", "Writer → Reviewer"].map((d, j) => (
+            <V key={j} c="soft">
+              <small>{d}</small>
+              {map(
+                "Support macro for refunds|API release notes|Changelog v2",
+                (s, l) => (
+                  <Box
+                    key={l}
+                    c="click"
+                    s={{ padding: 10 }}
+                    onClick={() => select(l + j * 3)}
+                  >
+                    <Head
+                      icon={<Brand n={l + 1} />}
+                      a={s}
+                      b={
+                        focus === l + j * 3
+                          ? "Files and comments attached"
+                          : "✓ Looks good"
+                      }
+                    />
+                  </Box>
+                ),
+              )}
+            </V>
+          ))}
+        </Grid>
+      </V>
+    );
+  return (
+    <V c="xTree">
+      <Head a={org ? "Organization" : decision ? title(i) : "✦  Agents"}>
+        <small>
+          {fold[0]
+            ? "1 node"
+            : (org
+                ? 6 - (fold[1] ? 2 : 0) - (fold[2] ? 1 : 0)
+                : i === 25
+                  ? fold[1]
+                    ? 4
+                    : 7
+                  : fold[1]
+                    ? 4
+                    : 6) + " nodes"}
+        </small>
+        <Tag />{" "}
+        <b>{decision ? "Review" : "$" + (0.52 + time * 0.01).toFixed(2)}</b>
+      </Head>
+      <R c="center">{node(0)}</R>
+      {!fold[0] && (
+        <>
+          <svg
+            className="treeLink"
+            width="100%"
+            height="42"
+            viewBox="0 0 750 42"
+            preserveAspectRatio="none"
+          >
+            {(org ? [188, 562] : [120, 375, 630]).map((x) => (
+              <path
+                key={x}
+                stroke={org ? col[x % 7] : i === 148 ? "#c3c3c3" : "#9ac5ff"}
+                d={"M375 0C375 33 " + x + " 5 " + x + " 42"}
+                fill="none"
+              />
+            ))}
+          </svg>
+          <Grid
+            n={org ? 2 : 3}
+            s={{ justifyItems: "center", alignItems: "start" }}
+          >
+            {(org ? [1, 2] : [1, 2, 3]).map((j) => (
+              <V key={j} s={{ width: "100%", alignItems: "center" }}>
+                {node(j)}
+                {org
+                  ? !fold[j] && (
+                      <Grid n={j === 1 ? 2 : 1} s={{ width: "100%" }}>
+                        {j === 1 ? (
+                          <>
+                            {node(3)}
+                            {node(4)}
+                          </>
+                        ) : (
+                          node(5)
+                        )}
+                      </Grid>
+                    )
+                  : i !== 148 &&
+                    (j === 1 || i === 25) &&
+                    !fold[1] && (
+                      <V c="lineup" s={{ width: "100%" }}>
+                        {node(i === 25 ? j + 2 : 4)}
+                        {i !== 25 && !org && node(5)}
+                      </V>
+                    )}
+              </V>
+            ))}
+          </Grid>
+          {i === 148 && !fold[1] && (
+            <Grid s={{ width: "57%", paddingTop: 16, borderTop: hair }}>
+              {node(4)}
+              {node(5)}
+            </Grid>
+          )}
+        </>
+      )}
+    </V>
+  );
+}
+
+function Conversation({ i }) {
+  const [prompt, L] = state(""),
+    [v, S] = state(0);
+  const splitView = [226, 227, 230].includes(i),
+    money = [228, 229].includes(i),
+    start = i === 236 || i === 237;
+  const ask =
+    {
+      226: "Prepare a launch report and assign the research.",
+      227: "Can you fix my OpenAI connection?",
+      228: "How did revenue develop last quarter?",
+      229: "Where does our AI spend go?",
+      230: "Build a workflow to triage customer issues.",
+      220: "What changed in the launch plan?",
+    }[i] || "Help me plan our upcoming launch.";
+  return (
+    <R s={{ alignItems: "stretch", height: "100%", gap: 0 }}>
+      <V
+        s={{
+          width: splitView ? 335 : "100%",
+          maxWidth: i === 237 ? 790 : 710,
+          margin: "0 auto",
+          padding: "18px 22px",
+          gap: 18,
+          borderRight: splitView ? hair : 0,
+        }}
+      >
+        {start ? (
+          <>
+            <div style={{ height: i === 236 ? 215 : 95 }} />
+            <b style={{ textAlign: "center", fontSize: 24 }}>
+              {i === 236
+                ? "Good afternoon! What’s next on your list?"
+                : "✦ affectUI"}
+            </b>
+          </>
+        ) : (
+          <>
+            <R>
+              {space}
+              <span className="soft">{ask}</span>
+            </R>
+            {!splitView && (
+              <>
+                <Head
+                  a={
+                    money
+                      ? i === 228
+                        ? "Q3 closed at $1.24M, 11% above the plan."
+                        : "You spent $48.2K across three providers."
+                      : i === 202
+                        ? "I’ve got your instructions. Here’s how the team will proceed."
+                        : "I checked the project files and put together an update."
+                  }
+                  icon={<Bot z={18} />}
+                />
+                {money ? (
+                  <>
+                    <Numbers
+                      labels={
+                        i === 228
+                          ? "Revenue|Orders|Conversion"
+                          : "Total spend|Per request|Tokens"
+                      }
+                      values={
+                        i === 228 ? "$1.24M|868K|2.1%" : "$48.2K|$3.10|18.4K"
+                      }
+                    />
+                    <Box>
+                      <Head
+                        a={i === 228 ? "Weekly revenue" : "Spend by provider"}
+                      >
+                        <small>Last quarter ⌄</small>
+                      </Head>
+                      {i === 228 ? (
+                        <Trends n={1} seed={98} h={194} up />
+                      ) : (
+                        <R c="center" s={{ alignItems: "end", height: 185 }}>
+                          {[138, 46, 24].map((h, j) => (
+                            <V key={j} c="center" s={{ width: "30%" }}>
+                              <div
+                                style={{
+                                  height: h,
+                                  width: 56,
+                                  background: ["#dc764d", "#13b8a4", "#3091fa"][
+                                    j
+                                  ],
+                                  borderTop: h * 0.3 + "px solid #fff6",
+                                }}
+                              />
+                              {["Anthropic", "OpenAI", "Google"][j]}
+                            </V>
+                          ))}
+                        </R>
+                      )}
+                    </Box>
+                  </>
+                ) : (
+                  <>
+                    <p>
+                      We’re ready to move forward with the Q3 campaign. Research
+                      is complete and the team has reviewed the latest changes
+                      to pricing and messaging.
+                    </p>
+                    {i === 220 ? (
+                      <DeskList rows={2} />
+                    ) : (
+                      <R className="dim">
+                        ✓　Searched 12 sources　 ·　 Read launch brief　 ·　 12s
+                      </R>
+                    )}
+                    <p>
+                      Next I’ll prepare the final draft, compare it with the
+                      launch checklist and flag any decisions that need your
+                      review.
+                    </p>
+                    {i !== 202 && (
+                      <>
+                        <R>
+                          {space}
+                          <span className="soft">What did the team find?</span>
+                        </R>
+                        <R>
+                          <Bot z={18} /> The new positioning performed best with
+                          small teams.
+                        </R>
+                      </>
+                    )}
+                  </>
+                )}
+                <R>
+                  {map("View sources|Open report|Next steps", (s, j) => (
+                    <B key={s} act={() => S(j)} c={j === v ? "sel" : ""}>
+                      {s}
+                    </B>
+                  ))}
+                </R>
+              </>
+            )}
+            {splitView && i !== 226 && (
+              <p>
+                {i === 227
+                  ? "I’ll test your credentials, scopes and connection to the model."
+                  : "I’ll connect a new message to the classifier and draft a reply for the support team."}
+              </p>
+            )}
+            {space}
+          </>
+        )}
+        <div
+          className={splitView ? "tightcomposer" : ""}
+          style={{ width: start ? 595 : "100%", alignSelf: "center" }}
+        >
+          <Chat key={prompt} initial={prompt} />
+        </div>
+        {i === 236 ? (
+          <R c="center">
+            {map(
+              "Generate a report|Summarize a file|Create an agent|Analyze data",
+              (s, j) => (
+                <B
+                  key={s}
+                  act={() => {
+                    S(j);
+                    L(s);
+                  }}
+                  c={v === j ? "sel" : "flat"}
+                >
+                  {s}
+                </B>
+              ),
+            )}
+          </R>
+        ) : i === 237 ? (
+          <>
+            <Grid>
+              <Box>
+                <b>Activity</b>
+                <Grid n={34} s={{ gap: 2 }}>
+                  {series(238, (j) => (
+                    <i
+                      key={j}
+                      style={{ height: 9, opacity: rnd(j), background: col[0] }}
+                    />
+                  ))}
+                </Grid>
+              </Box>
+              <Box>
+                <b>Recent chats</b>
+                {jobs.slice(1, 4).map((s) => (
+                  <small key={s}>{s}</small>
+                ))}
+              </Box>
+            </Grid>
+            <Grid n={3}>
+              <Box>
+                Usage<b className="h">1,284</b>
+                <Bar v={73} />
+              </Box>
+              <Box>
+                Files
+                {jobs.slice(3, 6).map((s) => (
+                  <small key={s}>{s}</small>
+                ))}
+              </Box>
+              <Box>
+                This month
+                <MiniBars />
+              </Box>
+            </Grid>
+          </>
+        ) : null}
+      </V>
+      {splitView && (
+        <V
+          c={i === 227 ? "" : "xgrid"}
+          s={{ flex: 1, justifyContent: "center" }}
+        >
+          {i === 227 ? (
+            <V s={{ margin: "0 auto auto", width: "62%", paddingTop: 32 }}>
+              <Head a="OpenAI" icon={<Brand />}>
+                <Tag n={v ? 1 : 2} />
+              </Head>
+              <V c="soft">
+                <small>API key　　sk-••••••••</small>
+                <small>Organization　　acme</small>
+                <small>Access　　read and write</small>
+              </V>
+              <DeskList
+                labels={split(
+                  "Reach API server|API key is valid|Verify organization|List models|Test request",
+                )}
+                rows={5}
+              />
+              <B act={() => S(1)}>Test connection</B>
+            </V>
+          ) : (
+            <>
+              <Fan i={i} />
+              {i === 230 && (
+                <V
+                  s={{
+                    padding: 20,
+                    background: paper,
+                    borderTop: hair,
+                    height: 208,
+                  }}
+                >
+                  <Head a="Logs　　 Output">
+                    <B act={() => S(v + 1)}>Test workflow</B>
+                  </Head>
+                  <small>
+                    {v ? "Run " + v + " completed" : "Waiting for a test run"}
+                  </small>
+                </V>
+              )}
+            </>
+          )}
+        </V>
+      )}
+    </R>
+  );
+}
+function Config({ i }) {
+  const [v, S] = state(0),
+    [save, A] = state(false),
+    [q, Q] = state("");
+  const names = {
+    256: "Workspace name|Workspace URL|Company context",
+    257: ppls.join("|"),
+    258: "Default model|Image model|Claude|Gemini|Mistral|Llama|ChatGPT|DeepSeek",
+    259: "Daily digest|Send time|Weekly usage report|Mentions|Replies|Approvals|Completed runs|Invitations|Security alerts",
+    260: "Default model|Image model|Language|Shortcuts|Show suggestions|Chat style|Custom instructions",
+    261: "Allow analytics|Improve models|Conversation history|Export my data|Product updates|Active sessions",
+    262: "Full name|Work email|Job title|Language|Time zone|Date format",
+    263: "Verified domains|Single sign-on|Require 2FA|Session timeout|Identity provider",
+    264: "Current plan|Plan options",
+  }[i];
+  useEffect(() => {
+    if (!save) return;
+    let h = setTimeout(() => A(false), 2200);
+    return () => clearTimeout(h);
+  }, [save]);
+  return (
+    <V
+      onChange={() => A(false)}
+      s={{ width: i === 264 ? 750 : 638, margin: "22px auto", gap: 18 }}
+    >
+      <Head
+        a={<span className="h">{title(i)}</span>}
+        b="Manage your account and workspace preferences."
+      >
+        {i === 257 && <B dark>＋ Invite members</B>}
+      </Head>
+      {(i === 262 || i === 256) && (
+        <R>
+          {i === 262 ? <Face z={54} /> : <Bot z={54} />}
+          <B>Change {i === 262 ? "photo" : "icon"}</B>
+        </R>
+      )}
+      {i === 257 && (
+        <>
+          <Tabs labels="Members|Invitations|Groups" v={v} set={S} />
+          <Numbers labels="Members|Pending|Seats left" values="12|3|5" />
+          <R c="soft blue">ⓘ　You have 5 seats available in your plan.</R>
+          <input
+            placeholder="Search members"
+            onChange={(e) => Q(e.target.value)}
+          />
+        </>
+      )}
+      {i === 264 && (
+        <>
+          <Box>
+            <Head a="✦　Pro plan" b="Monthly subscription">
+              <b className="h">$294</b>
+            </Head>
+            <Grid n={4}>
+              {map("Seats|Credits|Storage|Agents", (s, j) => (
+                <V key={s}>
+                  <small>{s}</small>
+                  <Bar n={j} v={28 + j * 15} />
+                </V>
+              ))}
+            </Grid>
+          </Box>
+          <Head a="Plans and add-ons">
+            <Tabs labels="Monthly|Yearly −20%" v={v} set={S} />
+          </Head>
+          <Grid>
+            {["Team", "Business"].map((s, j) => (
+              <Box key={s}>
+                <b>{s}</b>
+                <span className="big">
+                  $
+                  <NumberTicker
+                    duration={320}
+                    value={Math.round((j ? 89 : 69) * (v ? 0.8 : 1))}
+                  />
+                </span>
+                {map(
+                  "Unlimited projects|Team members|Usage insights|Shared library|Access controls",
+                  (x) => (
+                    <small key={x}>✓　{x}</small>
+                  ),
+                )}
+                <B dark={!!j}>{j ? "Upgrade" : "Current plan"}</B>
+              </Box>
+            ))}
+          </Grid>
+        </>
+      )}
+      {map(names, (s, j) =>
+        !(i === 258 && j <= 2) &&
+        !s.toLowerCase().includes(q.toLowerCase()) ? null : (
+          <V key={j} s={{ gap: 8 }}>
+            {i === 259 && j === 3 && <b>Notification types</b>}
+            {i === 258 && j === 2 && (
+              <R>
+                <b>Providers</b>
+                {space}
+                <input
+                  placeholder="Filter models"
+                  value={q}
+                  onChange={(e) => Q(e.target.value)}
+                />
+              </R>
+            )}
+            <R c="hr">
+              {i === 257 ? (
+                <Face n={j} />
+              ) : i === 258 && j > 1 ? (
+                <Brand n={j} />
+              ) : null}
+              <V s={{ gap: 2 }}>
+                <b>{s}</b>
+                <small>
+                  {i === 257
+                    ? s.split(" ")[0] + "@example.com"
+                    : i === 263 && !j
+                      ? "example.com　 ✓ Verified"
+                      : s + " for your workspace"}
+                </small>
+              </V>
+              {space}
+              {i === 256 || (i === 262 && j < 3) ? null : i === 257 ||
+                (i === 258 && j < 2) ||
+                (i === 260 && j < 4) ||
+                (i === 259 && (j === 1 || j > 2)) ||
+                i === 262 ||
+                (i === 263 && j === 3) ? (
+                <select>
+                  {map(
+                    i === 257
+                      ? "Member|Admin|Viewer"
+                      : i === 259
+                        ? j === 1
+                          ? "9:00 AM|12:00 PM"
+                          : "Email and inbox|Email|Off"
+                        : i === 262 || s === "Language"
+                          ? "English|Korean|Berlin|UTC|MM/DD/YYYY"
+                          : i === 263
+                            ? "30 days|7 days"
+                            : "Auto|Claude|Gemini",
+                    (a) => (
+                      <option key={a}>{a}</option>
+                    ),
+                  )}
+                </select>
+              ) : i === 260 && j >= 5 ? null : (i === 261 &&
+                  (j === 3 || j === 5)) ||
+                (i === 263 && (j === 0 || j === 4)) ||
+                i === 264 ? (
+                <B>Manage</B>
+              ) : (
+                <Switch defaultChecked={j % 3 !== 1} />
+              )}
+            </R>
+            {i === 256 && j === 2 ? (
+              <textarea
+                rows={3}
+                defaultValue="We help small teams manage customer projects."
+              />
+            ) : i === 256 || (i === 262 && j < 3) ? (
+              <input
+                defaultValue={
+                  (i === 262
+                    ? ["Alex Morgan", "alex@example.com", "Product designer"]
+                    : ["Acme", "acme.app"])[j]
+                }
+              />
+            ) : null}
+            {i === 260 && j === 5 && (
+              <Grid n={3}>
+                {map("Light|Dark|System", (s, l) => (
+                  <B
+                    key={s}
+                    act={() => S(l)}
+                    style={{
+                      height: 90,
+                      background:
+                        l === 1
+                          ? "#22242a"
+                          : l === 2
+                            ? "linear-gradient(120deg,#7772 50%,#9996 50%)"
+                            : paper,
+                      color: l === 1 ? "white" : ink,
+                      borderColor: v === l ? col[0] : line,
+                    }}
+                  >
+                    <span style={{ color: l === 1 ? ink : muted }}>
+                      <G n={22} />
+                    </span>
+                    {s}
+                  </B>
+                ))}
+              </Grid>
+            )}
+            {i === 261 && j === 5 && (
+              <Box>
+                {["Chrome · Berlin", "Safari · iPhone", "Desktop · Home"].map(
+                  (s) => (
+                    <Head key={s} a={s}>
+                      <B>Sign out</B>
+                    </Head>
+                  ),
+                )}
+              </Box>
+            )}
+          </V>
+        ),
+      )}
+      {i === 262 && <textarea rows={3} placeholder="Personal context" />}
+      {i === 256 && (
+        <R style={{ color: "#d84a43" }}>
+          <b>Danger zone</b>
+          {space}
+          <B>Delete workspace</B>
+        </R>
+      )}
+      <R>
+        {space}
+        <B dark act={() => A(!save)}>
+          {save ? "Saved ✓" : "Save changes"}
+        </B>
+      </R>
+    </V>
+  );
+}
+function DeskBody({ i, v, S }) {
+  const [t, T] = state(0),
+    [steps, D] = state(5);
+  if ([197, 238, 239, 242, 243, 245, 247, 252, 253, 254].includes(i))
+    return <Pages i={i} />;
+  if ([199, 204, 205, 207, 214, 215, 216, 222, 223, 224, 231, 241].includes(i))
+    return <Dashboard i={i} />;
+  if ([203, 208, 246].includes(i)) return <WorkBoard i={i} />;
+  if (i === 211 || i === 221)
+    return (
+      <V>
+        <V c="xgrid" s={{ minHeight: 425, justifyContent: "center" }}>
+          <Fan i={i} />
+        </V>
+        <b>{i === 221 ? "Call log" : "Live trace"}</b>
+        {i === 221 ? (
+          <DeskList labels={appNames} rows={6} />
+        ) : (
+          <Rails i={i} rows={6} h={30} />
+        )}
+      </V>
+    );
+  if (i === 218 || i === 240 || i === 244 || i === 265)
+    return (
+      <Grid
+        s={{ gridTemplateColumns: (i === 265 ? 200 : 238) + "px 1fr", gap: 25 }}
+      >
+        <V s={{ borderRight: hair, paddingRight: 14 }}>
+          <input placeholder={i === 265 ? "Search steps" : "Search…"} />
+          {(i === 265
+            ? split(
+                "Triggers|New email|Scheduled event|Webhook|AI tools|Classify|Extract data|Summarize|Transform|Connections|Gmail|Notion|Slack|Actions|Create issue|Send email",
+              )
+            : jobs
+          ).map((s, j) => (
+            <B
+              c={"row " + (v === j ? "sel" : "")}
+              key={s}
+              act={() => {
+                S(j);
+                if (i === 265) D(Math.min(8, steps + 1));
+              }}
+            >
+              <Brand n={j} z={15} />
+              {s}
+            </B>
+          ))}
+        </V>
+        {i === 265 ? (
+          <V c="center xgrid" s={{ gap: 0 }}>
+            {series(steps - 2, (j) => (
+              <V key={j} c="center" s={{ gap: 0 }}>
+                <Box
+                  c="click appear"
+                  onClick={() => S(v === j + 1 ? 0 : j + 1)}
+                  s={{
+                    width: 235,
+                    padding: 12,
+                    borderColor: v === j + 1 ? col[0] : line,
+                  }}
+                >
+                  {v === j + 1 && (
+                    <input
+                      placeholder="Edit step"
+                      onClick={(e) => e.stopPropagation()}
+                    />
+                  )}
+                  <Head
+                    a={
+                      j > 2
+                        ? "Step " + (j + 3)
+                        : ["New email", "Classify sentiment", "Route"][j]
+                    }
+                    b={appNames[j]}
+                    icon={<Brand n={j} />}
+                  />
+                </Box>
+                <div style={{ height: 25, borderLeft: hair }} />
+              </V>
+            ))}
+            <B act={() => D(steps === 8 ? 5 : steps + 1)}>＋</B>
+            <Grid
+              s={{ marginTop: 15, gap: 60, borderTop: hair, paddingTop: 15 }}
+            >
+              {["Notify team", "Create task"].map((s, j) => (
+                <Box key={j} s={{ width: 205 }}>
+                  <Head a={s} icon={<Brand n={j + 3} />} />
+                </Box>
+              ))}
+            </Grid>
+            <B c="flat" act={() => D(5)}>
+              −　　100%　　+　　Reset
+            </B>
+          </V>
+        ) : i === 218 ? (
+          <V>
+            <Head a={jobs[v]} icon={<Bot n={v} />} />
+            <b>Input</b>
+            <Box c="mono">
+              Read project notes and extract changes for the weekly summary.
+            </Box>
+            <Rails i={i} rows={5} h={45} />
+            <b>Output</b>
+            <Box>
+              {jobs[v]} is complete. The research team reviewed 23 files and
+              added three action items.
+            </Box>
+            <input placeholder="Ask about this step…" />
+          </V>
+        ) : (
+          <V s={{ gap: 22, padding: 20 }}>
+            <b className="h">
+              {v
+                ? jobs[v]
+                : i === 240
+                  ? "Send this reply to Dana about the outage?"
+                  : "Which queue should the ingest service use?"}
+            </b>
+            <Head
+              a={ppls[v % 6]}
+              b="Support agent · Just now"
+              icon={<Face n={v} />}
+            />
+            {i === 244 ? (
+              map("Redis|SQS|Postgres", (s, j) => (
+                <B
+                  key={s}
+                  c={j === t ? "sel" : "row"}
+                  act={() => T(j)}
+                  style={{ height: 73 }}
+                >
+                  {s}　
+                  <small>
+                    {
+                      [
+                        "Fast, managed cache",
+                        "Durable queue",
+                        "Use the existing database",
+                      ][j]
+                    }
+                  </small>
+                </B>
+              ))
+            ) : (
+              <Box>
+                <p>Hi Dana,</p>
+                <p>
+                  We found the source of the interruption and restored service.
+                  I’ve attached the updated status report and a short list of
+                  the changes we made.
+                </p>
+                <p>Let us know if there is anything else we can help with.</p>
+                Thanks,
+                <br />
+                Alex
+              </Box>
+            )}
+            <V c="soft">The agent needs your approval before continuing.</V>
+            <textarea placeholder="Add a comment" />
+            <R>
+              {space}
+              <B>Cancel</B>
+              <B dark act={() => S((v + 1) % 9)}>
+                {i === 240 ? "Send email" : "Confirm"}
+              </B>
+            </R>
+          </V>
+        )}
+      </Grid>
+    );
+  if (i === 217 || i === 225)
+    return (
+      <V>
+        <Head a={i === 217 ? "My skills" : "Team agents"}>
+          <Tabs labels="All|Active|Available" v={t} set={T} />
+          <B dark>＋ New</B>
+        </Head>
+        <Grid n={i === 217 ? 3 : 2}>
+          {series(i === 217 ? 12 : 6, (j) =>
+            t && j % 2 !== t - 1 ? null : (
+              <Box
+                c="click"
+                key={j}
+                onClick={() => S(j % 9)}
+                s={{ padding: 14, gap: 11 }}
+              >
+                <Head
+                  icon={<Bot n={j} z={19} />}
+                  a={
+                    i === 217
+                      ? split(
+                          "Research|Weekly report|Write a post|Sales digest|Triage|Translate|Proofread|PR review|Analyze|Schedule|Invoices|Follow up",
+                        )[j]
+                      : agents[j]
+                  }
+                >
+                  {i === 217 ? (
+                    <Switch defaultChecked={j % 5 !== 2} />
+                  ) : (
+                    <Tag n={j % 3} />
+                  )}
+                </Head>
+                <small>{jobs[j % 9]}</small>
+                <R>
+                  <Brand n={j} z={14} />
+                  <small>{appNames[j]}</small>
+                  {space}
+                  <small>{j + 1}m</small>
+                </R>
+              </Box>
+            ),
+          )}
+        </Grid>
+      </V>
+    );
+  if (i === 255)
+    return (
+      <V>
+        <Grid n={4}>
+          {jobs.slice(1, 5).map((s, j) => (
+            <Box key={s}>
+              <b>{s}</b>
+              <Head a={j + 9 + ":00"} icon={<Face n={j} />} />
+            </Box>
+          ))}
+        </Grid>
+        <Grid n={5} s={{ gap: 0 }}>
+          {map("Mon 14|Tue 15|Wed 16|Thu 17|Fri 18", (s, j) => (
+            <V
+              key={s}
+              s={{
+                borderLeft: hair,
+                height: 565,
+                padding: 6,
+                background:
+                  "linear-gradient(" +
+                  line +
+                  " 1px,transparent 1px) 0 0/100% 66px",
+              }}
+            >
+              <small>{s}</small>
+              {series(3, (k) => (
+                <V
+                  key={k}
+                  c="click"
+                  onClick={() => S(j * 3 + k)}
+                  s={{
+                    marginTop: Math.round(76 * rnd(j * 4 + k)),
+                    height: 65 + rnd(j + k) * 52,
+                    padding: 9,
+                    borderLeft: "3px solid " + col[j + k],
+                    background: col[j + k] + (v === j * 3 + k ? "55" : "1c"),
+                  }}
+                >
+                  <small>
+                    {k * 3 + 9}:00　{jobs[j + k]}
+                  </small>
+                  <Face n={k} z={18} />
+                </V>
+              ))}
+            </V>
+          ))}
+        </Grid>
+      </V>
+    );
+  if (i === 206 || i === 209)
+    return (
+      <V>
+        <HandoffMap i={i} />
+        {i === 209 ? (
+          <Grid>
+            <DeskList rows={5} />
+            <DeskList labels={appNames} kind={199} rows={5} />
+          </Grid>
+        ) : (
+          <DeskList rows={5} labels={agents} />
+        )}
+      </V>
+    );
+  if (i === 212 || i === 213)
+    return (
+      <V s={{ gap: 22 }}>
+        {i === 212 ? (
+          <>
+            <b>Choose how much your agent can do on its own</b>
+            <Grid n={3}>
+              {map("Careful|Balanced|Hands-off", (s, j) => (
+                <Box
+                  c="click"
+                  onClick={() => T(j)}
+                  key={s}
+                  s={{ borderColor: t === j ? col[0] : line }}
+                >
+                  <b>{s}</b>
+                  <small>
+                    {
+                      [
+                        "Ask before each action",
+                        "Confirm sensitive steps",
+                        "Run independently",
+                      ][j]
+                    }
+                  </small>
+                </Box>
+              ))}
+            </Grid>
+            <Bar v={20 + t * 38} n={t} />
+          </>
+        ) : (
+          <Box>
+            <Head a="Atlas v2.3" icon={<Bot />}>
+              <Tabs labels="10%|25%|50%|100%" v={t} set={T} />
+            </Head>
+            <Bar v={[10, 25, 50, 100][t]} />
+          </Box>
+        )}
+        <b>{i === 212 ? "Tools" : "Version comparison"}</b>
+        <DeskList
+          labels={
+            i === 212 ? appNames : split("Latency|Pass rate|Token cost|Memory")
+          }
+          kind={i === 212 ? 212 : 199}
+          rows={i === 212 ? 8 : 4}
+        />
+        <b>{i === 212 ? "Exceptions" : "Release gates"}</b>
+        <DeskList rows={5} />
+      </V>
+    );
+  return (
+    <V>
+      <R>
+        <Tabs
+          labels={i === 198 ? "All|Recent|Undone" : "All|Recent|Assigned"}
+          v={t}
+          set={T}
+        />
+        {space}
+        <input placeholder="Search…" />
+      </R>
+      {map(
+        {
+          198: "Today|Yesterday",
+          210: "Workspace|Project|Personal",
+          219: "Website launch|Product analytics|Team operations",
+        }[i],
+        (s, k) => (
+          <V key={s}>
+            <b className="soft">{s}</b>
+            <DeskList
+              key={t}
+              kind={i}
+              labels={jobs.slice(k * 2 + t)}
+              rows={i === 198 ? (t === 2 ? 1 : 5) : 4}
+              pick={S}
+            />
+          </V>
+        ),
+      )}
+    </V>
+  );
+}
+function Screen({ i }) {
+  const [right, U] = state(true),
+    [wide, W] = state(307),
+    [page, P] = state(i),
+    [narrow, N] = state((i >= 226 && i <= 230) || i === 218),
+    [v, S] = state(0);
+  const shell = page >= 232 && page <= 235,
+    settings = page >= 256 && page <= 264,
+    chat = [200, 201, 202, 220, 226, 227, 228, 229, 230, 236, 237].includes(
+      page,
+    );
+  const panel = [
+    197, 198, 200, 201, 202, 204, 205, 208, 210, 212, 213, 214, 215, 216, 217,
+    219, 222, 225, 244,
+  ].includes(page);
+  if (i >= 248 && i <= 251) return <Welcome i={i} />;
+  return (
+    <R c={"xdesktop layout" + i}>
+      {i === 201 && <Sidebar narrow />}
+      <Sidebar
+        i={i}
+        narrow={narrow}
+        choose={(label, j) => {
+          S(0);
+          P(
+            settings
+              ? [256, 257, 259, 258, 264, 262, 262, 260, 261, 263][j]
+              : [i, 244, 245, 242, 208, 239, 247, 231, 225][j] || i,
+          );
+        }}
+      />
+      <V
+        c="grow"
+        s={{
+          height: "100%",
+          background: i === 233 ? "transparent" : paper,
+          borderRadius: i === 235 ? 14 : 0,
+          gap: 0,
+        }}
+      >
+        {!settings && !(i >= 226 && i <= 230) && (
+          <R s={{ padding: "8px 12px", borderBottom: i === 233 ? 0 : hair }}>
+            <B
+              c="flat"
+              aria-label={narrow ? "Expand sidebar" : "Collapse sidebar"}
+              aria-expanded={!narrow}
+              act={() => N(!narrow)}
+            >
+              <G n={10} />
+            </B>
+            <b>
+              {shell || page === 236 || page === 237 ? "New chat" : title(page)}
+            </b>
+            {space}
+            {shell && (
+              <B c="flat" aria-label="Toggle tools" act={() => U(!right)}>
+                <G n={22} />
+              </B>
+            )}
+            <B c="flat" act={() => P(244)}>
+              <G n={30} />
+            </B>
+            <G n={11} />
+          </R>
+        )}
+        <V
+          key={page}
+          c="xcontent"
+          s={{
+            padding:
+              chat || page === 253 ? 0 : panel ? "16px 22px" : "16px 27px",
+          }}
+        >
+          {settings ? (
+            <Config i={page} />
+          ) : shell ? (
+            <V c="center" s={{ height: "100%" }}>
+              <span className="soft">
+                <G n={14} />
+              </span>
+              <b>Your page goes here</b>
+              <small>
+                Use this space for your dashboard, inbox or workspace.
+              </small>
+            </V>
+          ) : chat ? (
+            <Conversation i={page} />
+          ) : (
+            <DeskBody i={page} v={v} S={S} />
+          )}
+        </V>
+      </V>
+      {shell
+        ? right && (
+            <V
+              c="paneSwap"
+              s={{
+                width: wide,
+                position: "relative",
+                flexShrink: 0,
+                padding: 16,
+                height: "100%",
+                background: i === 234 ? "var(--soft)" : paper,
+                borderRadius: i === 232 ? 0 : 12,
+                borderLeft: hair,
+                boxShadow: i === 233 ? "var(--sh)" : "none",
+              }}
+            >
+              <div
+                role="separator"
+                aria-orientation="vertical"
+                aria-label="Resize tools"
+                tabIndex={0}
+                className="railGrip"
+                onKeyDown={(e) => {
+                  if (e.key.startsWith("Arrow"))
+                    W(
+                      Math.max(
+                        235,
+                        Math.min(
+                          530,
+                          wide + (e.key === "ArrowRight" ? -15 : 15),
+                        ),
+                      ),
+                    );
+                }}
+                onPointerDown={(e) => {
+                  e.currentTarget.setPointerCapture(e.pointerId);
+                  e.currentTarget.dataset.drag = e.clientX + "," + wide;
+                }}
+                onPointerMove={(e) => {
+                  if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
+                  let [x, w] = e.currentTarget.dataset.drag
+                    .split(",")
+                    .map(Number);
+                  W(
+                    Math.max(
+                      235,
+                      Math.min(
+                        530,
+                        w +
+                          ((x - e.clientX) * 1300) /
+                            e.currentTarget
+                              .closest(".xdesktop")
+                              .getBoundingClientRect().width,
+                      ),
+                    ),
+                  );
+                }}
+              />
+              <Head a="Browser" icon={<G n={22} />} />
+              <input placeholder="Search or enter a URL" />
+              <small>Tools</small>
+              {map("Terminal|Browser|Notes", (s, j) => (
+                <Head key={s} a={s} icon={<G n={14} />}>
+                  <small>⌘ {j + 1}</small>
+                </Head>
+              ))}
+              <small>Suggested</small>
+              <Box s={{ gap: 2, padding: 4 }}>
+                {jobs.slice(1, 5).map((s, j) => (
+                  <B key={s} c="row" act={() => P([242, 211, 225, 231][j])}>
+                    <Brand n={j} />
+                    {s}
+                  </B>
+                ))}
+              </Box>
+            </V>
+          )
+        : panel && (
+            <V
+              s={{
+                width: page === 200 ? 265 : page === 201 ? 375 : 326,
+                borderLeft: hair,
+                padding: 17,
+                overflow: "auto",
+                scrollbarWidth: "thin",
+              }}
+            >
+              <V c="paneSwap" key={page + "-" + v}>
+                <Panel i={page} v={v} />
+              </V>
+            </V>
+          )}
+    </R>
+  );
+}
+
+const listData = {
+  20: "Started the run|Read the design brief|Researcher joined|Compared 5 products|Review proposed changes",
+  27: "Research|Design|Pricing|Reports|Archive",
+  28: "Competitor pricing|Customer reviews|Market share|Traffic analysis",
+  30: "Launch week|Pricing review|Weekly report",
+  32: "Researcher|Coder|Reviewer|Writer",
+  37: "Search sources|Read the latest report|Draft an answer",
+  40: "Updated price in Stripe|Added row to CRM|Changed the release date|Drafted an email",
+  44: "Read the brief|Collect data|Analyze trends|Create summary",
+  45: "Handoffs|Errors|Subagents|Context|Health|Spend",
+  48: "Read customer feedback|Find recurring issues|Draft a response|Review with the team",
+  49: "Waiting|Worker 01|Worker 02|Completed|Failed",
+  55: "Read files|Find dependencies|Update components|Run tests",
+  57: "Review landing page|Adjust spacing|Verify links|Test on mobile",
+  58: "Issue triage|Daily summary|Website audit",
+  59: "Write a report|Verify sources|Prepare slides|Share with team",
+  62: "Read project|Inspect package|Build feature|Run tests",
+  69: "Waiting for approval|Failed jobs|Completed tasks",
+  83: "Add launch page|Adjust grid columns|Refactor app shell|Fix menu position",
+  88: "System prompt|Tool results|Memory|Chat history",
+  101: "Wikipedia|Official docs|Research paper|Product notes",
+  109: "Use shorter sentences|Keep brand names|Prefer bullet points",
+  124: "Personal preferences|Project context|Writing style|Team notes",
+  128: "Llama 3.2|Mistral Small|Gemma 3|DeepSeek R1",
+  130: "Manifest|Layer 8bd92f|Layer 641c8e|Verify digest",
+  133: "Research|Writing|Product|Review",
+  134: "Sonnet|Gemini|Mistral|Llama",
+  144: "Product guide|API reference|Pricing policy|Archive|FAQ",
+};
+function ListDemo({ i }) {
+  const tick = useClock(1500);
+  if (i === 26)
+    return (
+      <Box>
+        <Head a="Launch notes" b="3 agents are editing">
+          <Face />
+          <Bot />
+          <Bot n={2} />
+        </Head>
+        <V s={{ position: "relative", minHeight: 330, padding: 28 }}>
+          <b className="h">Pulse 2.0 — Launch plan</b>
+          <p contentEditable suppressContentEditableWarning>
+            Our new plans make the workspace easier to scale. Compare features
+            and choose the option that fits your team.
+          </p>
+          <p className="soft">
+            {
+              ["Draft an overview", "Collect feedback", "Review the new copy"][
+                tick % 3
+              ]
+            }
+          </p>
+          {series(3, (j) => (
+            <span
+              key={j}
+              style={{
+                position: "absolute",
+                top: 25 + j * 68,
+                left: 15 + 60 * rnd(tick + j) + "%",
+                transition: "1.2s",
+                color: col[j],
+                pointerEvents: "none",
+              }}
+            >
+              ➤{" "}
+              <b
+                style={{
+                  color: "white",
+                  background: ink,
+                  borderRadius: 6,
+                  padding: 5,
+                }}
+              >
+                {agents[j + 1]}
+              </b>
+            </span>
+          ))}
+        </V>
+      </Box>
+    );
+}
+
+function Cells({ i, rows = 5, n = 36 }) {
+  const [v, S] = state(-1),
+    t = useClock(1200);
+  return (
+    <Grid n={n} s={{ gap: i === 167 ? 8 : 2 }}>
+      {series(n * rows, (j) => (
+        <i
+          key={j}
+          className="heatCell"
+          title={j + 1 + " events"}
+          onClick={() => S(j)}
+          style={{
+            cursor: "pointer",
+            aspectRatio: "1",
+            outline: j === v ? "2px solid " + ink : "",
+            borderRadius: i === 167 ? "50%" : 1,
+            background:
+              i === 108
+                ? j < (t * 6 + 29) % (rows * n)
+                  ? col[j % 13 === 0 ? 0 : 3]
+                  : line
+                : col[(i === 167 ? j : Math.floor((j / (rows * n)) * 5)) % 6],
+            opacity: i === 91 ? 0.94 : i === 108 ? 0.47 : 0.15 + 0.85 * rnd(j),
+          }}
+        />
+      ))}
+    </Grid>
+  );
+}
+function Strip({ i = 60 }) {
+  return (
+    <R c="strip" s={{ height: i === 60 ? 24 : 11, gap: 1 }}>
+      {series(69, (j) => (
+        <i
+          key={j}
+          title={
+            i === 34
+              ? "Run " + (j + 1) + (rnd(j) > 0.92 ? " · Failed" : " · Passed")
+              : "Step " + (j + 1)
+          }
+          style={{
+            height: "100%",
+            flex: 1,
+            background:
+              i === 34
+                ? rnd(j) > 0.92
+                  ? "#ff7257"
+                  : line
+                : col[j < 33 ? 0 : j < 45 ? 1 : j < 63 ? 2 : 4],
+          }}
+        />
+      ))}
+    </R>
+  );
+}
+function Measurement({ i }) {
+  const [v, S] = state(0),
+    [open, O] = state(false),
+    [n, N] = state(45),
+    t = useClock(open ? 0 : 2000);
+  const head = (title, opts = "Day|Week|Month") => (
+    <Head a={title}>
+      <Tabs labels={opts} v={v} set={S} />
+    </Head>
+  );
+  const foot = (names = "Claude|GPT|Gemini|Other") =>
+    map(names, (s, j) => (
+      <R key={s} c="click" onClick={() => S(j % 3)}>
+        <i
+          style={{ background: col[j], width: 7, height: 7, borderRadius: 3 }}
+        />
+        {s}
+        {space}
+        <b>{(v + 1) * (49 - j * 9)}K</b>
+        <small>{[46, 29, 15, 10][j]}%</small>
+      </R>
+    ));
+  if (i === 34)
+    return (
+      <Box>
+        <Head a="All agents healthy" icon={<G n={28} />}>
+          <b>99.83%</b>
+        </Head>
+        {agents.slice(1, open ? 7 : 5).map((s, j) => (
+          <V key={s} s={{ gap: 6 }}>
+            <Head a={s} icon={<Bot n={j} z={18} />}>
+              <small>
+                {j + 1}.2 s　　 99.{j}%
+              </small>
+            </Head>
+            <div style={{ transform: j % 2 ? "scaleX(-1)" : "" }}>
+              <Strip i={34} />
+            </div>
+          </V>
+        ))}
+        <B c="flat" act={() => O(!open)}>
+          Last 24 hours　⌄
+        </B>
+      </Box>
+    );
+  if (i === 36)
+    return (
+      <Box>
+        <Head
+          a="Refunds are failing"
+          icon={<span style={{ color: "#f44" }}>▲</span>}
+        >
+          <b>38%</b>
+        </Head>
+        <R>
+          <Bot />
+          Support agent<Tag n={3}>Ongoing</Tag>
+          {space}
+          <small>12 min</small>
+        </R>
+        <svg viewBox="0 0 400 150" onClick={() => O(!open)}>
+          <path d="M0 135H190V4" stroke={line} fill="none" />
+          <path
+            d="M190 135L204 92L230 62L246 66L265 45L290 50L305 38L329 43L361 31L387 42V135Z"
+            fill="#ff545419"
+          />
+          <path
+            d="M190 135L204 92L230 62L246 66L265 45L290 50L305 38L329 43L361 31L387 42"
+            stroke="#fa5c55"
+            strokeWidth="3"
+            fill="none"
+          />
+          <text x="106" y="17" fill={muted}>
+            Prompt v16
+          </text>
+        </svg>
+        <B act={() => O(!open)}>
+          {open ? "Restore v15" : "Prompt v16 went live"}
+        </B>
+      </Box>
+    );
+  if (i === 50)
+    return (
+      <Box>
+        {head("While you were away", "Today|Yesterday")}
+        <div style={{ filter: "grayscale(.94)" }}>
+          <Plot h={95} seed={v} />
+        </div>
+        <Grid n={3}>
+          {map("Needs you|In progress|Completed", (s, j) => (
+            <V key={s} c="soft">
+              <b>{s}</b>
+              {series(2 + (j % 2), (k) => (
+                <Box
+                  key={k}
+                  c="click"
+                  onClick={() => N(n === j * 2 + k ? -1 : j * 2 + k)}
+                  s={{ padding: 10 }}
+                >
+                  {n === j * 2 + k && (
+                    <small className="appear">Review · {jobs[j * 2 + k]}</small>
+                  )}
+                  <Head
+                    a={jobs[j * 2 + k]}
+                    icon={<Bot n={j} />}
+                    b={agents[k + j]}
+                  />
+                </Box>
+              ))}
+            </V>
+          ))}
+        </Grid>
+      </Box>
+    );
+  if (i === 60)
+    return (
+      <V>
+        <Head a="Support agent this week" icon={<Bot />}>
+          <B act={() => O(!open)}>Open →</B>
+        </Head>
+        <Box>
+          <Head a={<span className="h">45h 00m</span>}>
+            <small>Working　 Tool calls　 Waiting　 Idle</small>
+          </Head>
+          <Strip />
+          <Grid n={4}>
+            {map("24h 20m|9h 45m|8h 12m|2h 43m", (s, j) => (
+              <V
+                key={s}
+                s={{ borderLeft: "2px solid " + col[j], paddingLeft: 8 }}
+              >
+                <b>{s}</b>
+                <small>{["Work", "Tools", "Wait", "Idle"][j]}</small>
+              </V>
+            ))}
+          </Grid>
+          {open && <DeskList rows={3} kind={223} />}
+        </Box>
+      </V>
+    );
+  if (i === 70)
+    return (
+      <Box>
+        {head("Belief trail", "Evidence|Sources")}
+        <V s={{ borderLeft: hair, paddingLeft: 20 }}>
+          {series(6, (j) => (
+            <R key={j} c="click" onClick={() => S(j % 2)} s={{ height: 40 }}>
+              {j <= t % 7 ? (
+                <>
+                  <small>{j + 1}m</small>
+                  <Brand n={j} />
+                  <span className="soft" style={{ padding: 6, fontSize: 12 }}>
+                    {v ? appNames[j] : jobs[j]}
+                  </span>
+                  {space}
+                  <b style={{ color: col[j % 2 ? 2 : 0] }}>
+                    {j % 2 ? "−" : "+"}
+                    {j + 2}
+                  </b>
+                </>
+              ) : (
+                <div
+                  style={{
+                    width: 30 + 50 * rnd(j) + "%",
+                    height: 6,
+                    background: line,
+                  }}
+                />
+              )}
+            </R>
+          ))}
+        </V>
+      </Box>
+    );
+  if (i === 73 || i === 132)
+    return (
+      <Box>
+        {i === 73 ? (
+          <>
+            <Head a="Sprint 24">
+              <small>232 tasks</small>
+            </Head>
+            <Grid n={3}>
+              {map("Measure|Slice|Segment", (s, j) => (
+                <V key={s}>
+                  <small>{s}</small>
+                  <select onChange={(e) => S(+e.target.value)}>
+                    <option value="0">
+                      {["Task count", "Status", "Priority"][j]}
+                    </option>
+                    <option value="1">Owner</option>
+                  </select>
+                </V>
+              ))}
+            </Grid>
+          </>
+        ) : (
+          head("This week　8.74M", "Tokens|Cost|Requests")
+        )}
+        <R
+          s={{
+            height: 224,
+            alignItems: "end",
+            justifyContent: "space-around",
+            background:
+              "linear-gradient(" + line + " 1px,transparent 1px) 0 0/100% 45px",
+          }}
+        >
+          {series(i === 73 ? 6 : 4, (j) => (
+            <V key={j} c="center" s={{ gap: 2 }}>
+              <small>{(1 + rnd(j) * 4).toFixed(2)}M</small>
+              {series(3, (k) => (
+                <div
+                  key={k}
+                  style={{
+                    width: i === 73 ? 18 : 72,
+                    height:
+                      (((i === 73
+                        ? [43, 64, 73, 24, 150, 7][j]
+                        : [150, 97, 68, 33][j]) *
+                        (k + 1)) /
+                        6) *
+                      (1 - v * 0.14),
+                    background:
+                      i === 73
+                        ? ["#dadcde", "#298aff", "#ffbf34"][k]
+                        : ["#ef4639", "#ffb619", "#4fc684", "#1888fc"][j],
+                    opacity: i === 73 ? 1 : 0.36 + k * 0.32,
+                  }}
+                />
+              ))}
+              <small>
+                {i === 73
+                  ? agents[j]
+                  : ["Anthropic", "OpenAI", "Google", "xAI"][j]}
+              </small>
+            </V>
+          ))}
+        </R>
+      </Box>
+    );
+  if (i === 84 || i === 172 || i === 142)
+    return (
+      <Box>
+        {head(
+          i === 84
+            ? "Revenue by channel"
+            : i === 142
+              ? "Reasoning"
+              : "Plan usage",
+          i === 142 ? "Time|Calls" : "7d|30d|90d",
+        )}
+        <b className="h">
+          {i === 84
+            ? "$57,600"
+            : i === 142
+              ? (t % 12) + 3 + ".7s"
+              : "7,420 credits"}
+        </b>
+        <Strip i={0} />
+        {i === 142 && (
+          <Grid>
+            {map("Search|Analyze|Code|Test", (s, j) => (
+              <Head a={s} key={s} icon={<Bot n={j} />}>
+                <small>{j + 1}.2 s</small>
+              </Head>
+            ))}
+          </Grid>
+        )}
+        {foot(
+          i === 84
+            ? "Organic search|Direct|Social|Referrals"
+            : "Claude|GPT|Gemini|Other",
+        )}
+        {i === 172 && (
+          <>
+            <MiniBars color={muted} h={48} />
+            <Grid n={3}>
+              {map("Tools|Storage|Requests", (s, j) => (
+                <V key={j}>
+                  <small>{s}</small>
+                  <Bar v={72 - j * 15} n={j} />
+                </V>
+              ))}
+            </Grid>
+            <B dark>Upgrade</B>
+          </>
+        )}
+        <small>{i === 142 ? "Searched 24 sources" : "Updated just now"}</small>
+      </Box>
+    );
+  if (i === 89 || i === 143)
+    return (
+      <V>
+        {head(i === 143 ? "Repo map" : "Context", "All|Agent|Tools")}
+        <Grid
+          n={i === 143 ? 7 : 5}
+          s={{
+            gap: 3,
+            gridAutoFlow: "dense",
+            gridAutoRows: i === 143 ? 59 : 54,
+          }}
+        >
+          {series(i === 143 ? 23 : 10, (j) => (
+            <V
+              c="click"
+              key={j}
+              onClick={() => N(j)}
+              s={{
+                gridRow: "span " + (j % 4 === 1 ? 3 : j % 3 ? 1 : 2),
+                gridColumn: "span " + (j % 6 ? 1 : 2),
+                padding: 8,
+                borderRadius: 4,
+                background: i === 143 && j % 3 ? line : col[(j + v) % 6] + "27",
+                outline: n === j ? "1px solid " + col[0] : "",
+              }}
+            >
+              <small>
+                {i === 143
+                  ? ["src", "lib", "tests", "pages", "api", "styles", "docs"][
+                      j % 7
+                    ]
+                  : split(
+                      "System|Project|Tools|Chat|Data|Files|History|Other|Notes|Free",
+                    )[j]}
+                　{j + 2}K
+              </small>
+            </V>
+          ))}
+        </Grid>
+      </V>
+    );
+  if (i === 91)
+    return (
+      <Box>
+        <Head a="Context window">
+          <Tag n={2}>200K</Tag>
+        </Head>
+        <b className="big">{88 + (t % 19)}.0K</b>
+        <Cells i={91} rows={5} n={49} />
+        {foot("System prompt|Tools|Files|Conversation")}
+        <B act={() => O(!open)}>Show other</B>
+        {open && <Bar v={33} />}
+      </Box>
+    );
+  if (i === 103)
+    return (
+      <Box>
+        <Head a="PricingPage.tsx">
+          <Tag n={1}>+348</Tag>
+          <Tag n={3}>−72</Tag>
+        </Head>
+        <svg viewBox="0 0 580 190">
+          {[0, 1].map((j) => (
+            <polyline
+              key={j}
+              fill="none"
+              stroke={j ? "#fa928b" : "#28cb98"}
+              strokeWidth="2"
+              points={series(20, (k) => [
+                k * 30,
+                175 - (k * 5 + rnd(k) * 11) * (j ? 0.35 : 1.4),
+              ]).join(" ")}
+            />
+          ))}
+        </svg>
+        {[
+          "components/pricing.tsx",
+          "components/button.ts",
+          "theme.css",
+          "index.ts",
+        ].map((s, j) => (
+          <R key={s}>
+            <G n={14} />
+            <span style={{ width: 185 }}>{s}</span>
+            <div className="grow">
+              <Bar v={30 + rnd(j) * 50} n={j === 2 ? 6 : 3} />
+            </div>
+            <small>+{j * 23}</small>
+          </R>
+        ))}
+      </Box>
+    );
+  if (i === 105)
+    return (
+      <Box>
+        <Head
+          a="Signup button copy"
+          b="Running　 Day 4 of 14"
+          icon={<G n={8} />}
+        />
+        <Tabs labels="Conversion|Revenue|Bounce" v={v} set={S} />
+        {map("Start free trial|Try for free|Get started", (s, j) => (
+          <V key={j} c="click" onClick={() => N(j)}>
+            <Head a={s}>
+              <b>{(3.84 + rnd(j + v)).toFixed(2)}%</b>
+              <Tag n={j === 1 ? 1 : 3} />
+            </Head>
+            {(j === n || j === 2) && <Bar v={77} />}
+          </V>
+        ))}
+        <small>Pick a winner</small>
+      </Box>
+    );
+  if (i === 108 || i === 167)
+    return (
+      <V>
+        {head(
+          i === 167
+            ? "Research agent activity"
+            : "Fan out　 ·　 Classify comments",
+          "Day|Week",
+        )}
+        <Box>
+          {i === 167 ? (
+            <Grid s={{ gridTemplateColumns: "28% 1fr" }}>
+              <V>
+                <small>Tool calls</small>
+                <b className="h">{1842 + v * 210} calls</b>
+              </V>
+              <Cells i={167} rows={5} n={15} />
+            </Grid>
+          ) : (
+            <>
+              <Cells i={108} n={48} rows={6} />
+              <small>✓ Done　　 ● Running　　 ○ Waiting</small>
+            </>
+          )}
+        </Box>
+      </V>
+    );
+  if (i === 111)
+    return (
+      <Box>
+        {head("Guardrails", "1h|24h")}
+        {map(
+          "Requests|Input checks|PII redaction|Tool call allowed|Output check|Delivered",
+          (s, j) => (
+            <R key={s} onClick={() => N(j)} c="click">
+              <Brand n={j} z={16} />
+              <b style={{ width: 150 }}>{s}</b>
+              <div className="grow" style={{ paddingInline: 7 * j }}>
+                <Bar v={100 - 3 * j} h={17} n={j === 3 ? 4 : 0} />
+              </div>
+              {14234 - j * 243}
+            </R>
+          ),
+        )}
+        <V c="soft">
+          <b>{n < 6 ? agents[n] : "Tool call allowed"}</b>
+          <small>5 requests flagged for manual review</small>
+          <B>Allow once</B>
+        </V>
+      </Box>
+    );
+  if (i === 121)
+    return (
+      <V>
+        <Head a="Support agent latency" icon={<Bot />}>
+          <B act={() => O(!open)}>Open →</B>
+        </Head>
+        <Box>
+          <Grid s={{ gridTemplateColumns: "30% 1fr" }}>
+            <V>
+              <small>Range</small>
+              <b className="h">0.6 – 1.7s</b>
+              <small>Median response</small>
+            </V>
+            <R s={{ height: 132, alignItems: "center", gap: 9 }}>
+              {series(15, (j) => (
+                <i
+                  key={j}
+                  style={{
+                    flex: 1,
+                    height: 36 + rnd(j) * 48,
+                    translate:
+                      "0 " + Math.round(Math.cos(j * 0.54) * 18) + "px",
+                    background: "#92d9ff88",
+                    borderTop: j > 4 && j < 9 ? "19px solid #ff6868" : "none",
+                    borderRadius: 6,
+                  }}
+                />
+              ))}
+            </R>
+          </Grid>
+          {open && <Rails i={115} rows={3} />}
+        </Box>
+      </V>
+    );
+  if (i === 141)
+    return (
+      <Box>
+        <Head a="Rate limit">
+          <Tag n={3}>Over limit</Tag>
+          <B act={() => N(n > 45 ? 25 : 80)}>Spread out</B>
+        </Head>
+        <svg viewBox="0 0 690 190">
+          <path d="M0 50H690" stroke="#ff9999" strokeDasharray="5 4" />
+          <path
+            d={
+              "M0 167H120L156 97Q180 165 285 164L310 " +
+              n +
+              "Q350 166 550 166H690"
+            }
+            stroke={col[1]}
+            strokeWidth="3"
+            fill="#b487ff22"
+          />
+        </svg>
+        <Rails i={i} rows={4} h={31} />
+      </Box>
+    );
+  if (i === 157)
+    return (
+      <Grid>
+        {map("Spend|Tokens|Avg. latency|Error rate", (s, j) => (
+          <Box key={s} onClick={() => S(j)} c="click">
+            <b>{s}</b>
+            <Head
+              a={
+                <span className="h">
+                  {["$2.7k", "257.7M", "1.18s", "0.35%"][j]}
+                </span>
+              }
+            >
+              <Tag n={j === 3 ? 3 : 1} />
+            </Head>
+            {j === 1 ? (
+              <MiniBars h={56} n={7} />
+            ) : (
+              <Trends h={60} n={1} seed={v + j} />
+            )}
+          </Box>
+        ))}
+      </Grid>
+    );
+  if (i === 154)
+    return (
+      <Box>
+        <Head a="Self-review　 Launch email">
+          <small>Round {(t % 4) + 1} / 4</small>
+        </Head>
+        <Grid s={{ gridTemplateColumns: "34% 1fr" }}>
+          <div
+            className="xring"
+            style={{
+              background:
+                "conic-gradient(#788dff " +
+                (58 + (t % 4) * 10) +
+                "%,#ecefff 0)",
+            }}
+          >
+            <b>{58 + (t % 4) * 10}</b>
+          </div>
+          <V>
+            <Tabs labels="Writer|Critic" v={v} set={S} />
+            <p className="soft">
+              {v
+                ? "Make the opening shorter and include one benefit."
+                : "Ready to meet your new workspace? Start a project with your team today."}
+            </p>
+            <Bar v={55 + (t % 4) * 10} />
+          </V>
+        </Grid>
+      </Box>
+    );
+  if (i === 163 || i === 126)
+    return (
+      <Box>
+        <Head a={i === 163 ? "Research agent tokens" : "API calls"}>
+          <small>Last 30 days</small>
+        </Head>
+        <b className="h">{i === 163 ? "167K / day" : "$52.41"}</b>
+        <R
+          s={{
+            height: i === 163 ? 101 : 165,
+            alignItems: "end",
+            gap: i === 163 ? 12 : 8,
+            borderTop: i === 163 ? "2px dashed #ff6699" : "none",
+          }}
+        >
+          {series(26, (j) => (
+            <div
+              key={j}
+              onClick={() => N(j)}
+              className="grow click"
+              style={{
+                height: 23 + 70 * rnd(j) + "%",
+                opacity: j === n ? 1 : 0.64,
+                background:
+                  i === 163
+                    ? col[[3, 3, 4, 0][j % 4]]
+                    : "linear-gradient(" +
+                      (j < 6 ? "#7fc2ff" : "#bfaff8") +
+                      ",#e9e9ff55)",
+              }}
+            />
+          ))}
+        </R>
+        <small>
+          {n < 26
+            ? "Selected day " + (n + 1)
+            : "Jan 1　　　　　　　　　　　 Jan 14　　　　　　　　　　 Jan 26"}
+        </small>
+      </Box>
+    );
+  if (i === 165)
+    return (
+      <Box>
+        {head("Agent token forecast", "Baseline|Scenario")}
+        <svg viewBox="0 0 580 283">
+          <path
+            d="M8 252Q205 247 280 149T560 47L560 112Q394 107 280 149"
+            fill="#c490ff25"
+          />
+          <path
+            d={"M8 252Q205 247 280 149T560 " + (v ? 28 : 79)}
+            stroke="#9782f5"
+            fill="none"
+            strokeWidth="2"
+          />
+          {series(3, (j) => (
+            <path
+              key={j}
+              d={"M" + (91 + j * 108) + " 18V266"}
+              stroke={col[j]}
+              opacity=".48"
+            />
+          ))}
+        </svg>
+        <Numbers
+          labels="Total tokens|Forecast|Growth"
+          values="7.9M|9.8M|+80%"
+        />
+      </Box>
+    );
+  if (i === 168)
+    return (
+      <Box>
+        {head("Tool call latency", "1h|1d|7d")}
+        <b className="h">573 ms</b>
+        <svg
+          viewBox="0 0 600 194"
+          onMouseMove={(e) => {
+            const r = e.currentTarget.getBoundingClientRect();
+            N(((e.clientX - r.left) / r.width) * 545);
+          }}
+        >
+          {series(450, (j) => (
+            <path
+              key={j}
+              d={
+                "M" +
+                j * 1.33 +
+                " " +
+                (21 + rnd(j + v) * 98) +
+                "v" +
+                (6 + rnd(j + 2) * 55)
+              }
+              stroke={
+                j * 1.33 > n && j * 1.33 < n + 55 ? "#ce157f" : "#ff99bb85"
+              }
+            />
+          ))}
+          <rect
+            x={n}
+            y="10"
+            width="55"
+            height="174"
+            fill="#3b99fe22"
+            stroke={col[0]}
+          />
+        </svg>
+        <Numbers labels="Calls|P50|P95" values="241|262ms|1.4s" />
+      </Box>
+    );
+  return (
+    <V>
+      <Box>
+        {head(
+          i === 120 ? "Revenue by channel" : "AI spend",
+          i === 120 ? "7d|30d|90d" : "Line|Area|Bar",
+        )}
+        <span className="big">{i === 120 ? "$96.4K" : "$2.7k"}</span>
+        {i === 120 ? (
+          <Trends n={4} h={190} seed={v} />
+        ) : v === 2 ? (
+          <MiniBars h={187} />
+        ) : v === 1 ? (
+          <Plot h={187} />
+        ) : (
+          <Trends n={1} h={187} />
+        )}
+      </Box>
+      {i === 171 && (
+        <Grid n={3}>
+          {map("Tokens|Requests|Cost per 1m tokens", (s, j) => (
+            <Box key={s}>
+              <small>{s}</small>
+              <b>{["257.7M", "144.8K", "$18.60"][j]}</b>
+              <Trends n={1} h={61} seed={j} />
+            </Box>
+          ))}
+        </Grid>
+      )}
+    </V>
+  );
+}
+
+function Rails({ i, rows = 6, h = 42 }) {
+  const [hot, H] = state(-1),
+    [v, S] = state(-1);
+  const gantt = i === 224 || i === 51,
+    guard = i === 205 || i === 161,
+    road = split(
+      "Product launch|Research opportunities|Competitive analysis|Prepare landing page|Review content|Schedule campaign|Production release|Measure adoption",
+    );
+  return (
+    <V s={{ gap: 0, position: "relative" }}>
+      <R s={{ paddingBlock: 12 }}>
+        <small style={{ width: 180 }}>{gantt ? "June 2026" : "Name"}</small>
+        {series(gantt ? 21 : 7, (j) => (
+          <small key={j} style={{ flex: 1, fontSize: 10 }}>
+            {gantt ? j + 1 : j * 5 + "s"}
+          </small>
+        ))}
+      </R>
+      {series(rows, (j) => {
+        let n = j % 9,
+          name = guard
+            ? split(
+                "Sensitive data|External domains|Tool access|Spend limit|PII protection|Prompt injection|File size|Rate limit",
+              )[j % 8]
+            : gantt
+              ? road[j % 8]
+              : [214, 170, 115].includes(i)
+                ? jobs[(j + 1) % 9]
+                : agents[n];
+        let start = gantt ? j * 7 : i === 204 ? 55 + j * 4 : (j * 78) / rows,
+          w = gantt
+            ? 15 + rnd(j) * 20
+            : i === 204
+              ? 3 + rnd(j) * 7
+              : 3 + rnd(j) * 25;
+        return (
+          <R
+            key={j}
+            c={"click " + (v === j ? "sel" : "")}
+            s={{ height: h, borderTop: hair, gap: 4 }}
+            onMouseEnter={() => H(j)}
+            onMouseLeave={() => H(-1)}
+            onClick={() => S(v === j ? -1 : j)}
+          >
+            <R
+              s={{
+                width: 180,
+                paddingLeft: gantt ? (j % 4) * 13 : 0,
+                fontSize: 12,
+              }}
+            >
+              {guard ? <G n={28} /> : <Bot n={n} z={17} />}
+              <span className="trunc">{name}</span>
+            </R>
+            <div
+              className="grow"
+              style={{
+                height: "100%",
+                background:
+                  "linear-gradient(90deg," +
+                  line +
+                  " 1px,transparent 1px) 0 0/" +
+                  (gantt ? "4.76%" : "14.28%") +
+                  " 100%",
+                position: "relative",
+              }}
+            >
+              {guard ? (
+                series((j % 4) + 1, (k) => (
+                  <i
+                    key={k}
+                    style={{
+                      position: "absolute",
+                      top: "32%",
+                      height: "36%",
+                      width: 3,
+                      left: rnd(k + j) * 97 + "%",
+                      background: "#ed4949",
+                    }}
+                  />
+                ))
+              ) : (
+                <>
+                  <div
+                    style={{
+                      position: "absolute",
+                      left: start + "%",
+                      height: gantt ? 24 : 12,
+                      top: "31%",
+                      width: Math.min(100 - start, w) + "%",
+                      borderRadius: 4,
+                      background: (gantt ? "#a890ed" : col[n % 6]) + "36",
+                      borderLeft: "2px solid " + col[n % 6],
+                    }}
+                  >
+                    {(hot === j || v === j) && (
+                      <small
+                        className="paneSwap"
+                        style={{
+                          position: "absolute",
+                          bottom: "100%",
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        {Math.round(w * 47)} ms
+                      </small>
+                    )}
+                  </div>
+                  <i
+                    style={{
+                      position: "absolute",
+                      left: gantt ? "45%" : "79%",
+                      borderLeft: "1px solid #6598ff77",
+                      height: "100%",
+                    }}
+                  />
+                </>
+              )}
+            </div>
+            {guard && (
+              <>
+                <Tag n={j % 3 ? 3 : 1}>{j % 3 ? "Block" : "Allow"}</Tag>
+                <Switch defaultChecked />
+              </>
+            )}
+          </R>
+        );
+      })}
+    </V>
+  );
+}
+function Fan({ i }) {
+  const [peek, H] = state(-1),
+    [detail, A] = state(-1),
+    [v, S] = state(0),
+    hq = i === 207,
+    tools = i === 221,
+    flow = i === 230,
+    org = i === 211,
+    n = hq || org ? 5 : tools ? 6 : flow || i === 16 ? 3 : 4;
+  return (
+    <V
+      c="center"
+      s={{ width: "100%", gap: 0, padding: hq ? "50px 3%" : "30px 4%" }}
+    >
+      {!flow && (
+        <Grid n={hq ? 2 : 1} s={{ width: hq ? "74%" : 180, gap: 45 }}>
+          {series(hq ? 2 : 1, (j) => (
+            <Box key={j} s={{ padding: 10 }}>
+              <Head
+                a={hq ? ["Launch", "Pricing"][j] : agents[0]}
+                icon={<Bot />}
+                b={jobs[v]}
+              />
+            </Box>
+          ))}
+        </Grid>
+      )}
+      {!flow && (
+        <svg
+          width="100%"
+          height={hq ? 119 : 52}
+          viewBox="0 0 1000 80"
+          preserveAspectRatio="none"
+        >
+          {series(n, (j) => (
+            <path
+              key={j}
+              d={
+                "M" +
+                (hq ? (j < 2 ? 300 : 700) : 500) +
+                " 0V" +
+                (20 + j * 6) +
+                "H" +
+                ((j + 0.5) * 1000) / n +
+                "V80"
+              }
+              stroke={hq ? col[j] : col[0]}
+              opacity={peek < 0 ? 0.52 : peek === j ? 1 : 0.18}
+              style={{ transition: "opacity var(--in)" }}
+              strokeWidth={j === peek ? 3 : 1.5}
+              fill="none"
+            />
+          ))}
+        </svg>
+      )}
+      <Grid n={n} s={{ width: "100%", gap: 8, textAlign: "left" }}>
+        {series(n, (j) => (
+          <V key={j} s={{ gap: 6 }}>
+            {series(
+              i === 16 ? 3 : org ? 4 - (j % 3) : tools && j < 3 ? 2 : 1,
+              (k) => (
+                <Box
+                  key={k}
+                  c="click"
+                  onPointerEnter={() => H(j)}
+                  onPointerLeave={() => H(-1)}
+                  onClick={() => {
+                    S(j + 1);
+                    A(detail === j * 10 + k ? -1 : j * 10 + k);
+                  }}
+                  s={{
+                    padding: 10,
+                    gap: 7,
+                    minHeight: flow || i === 226 ? 105 : 0,
+                    borderColor: v === j + 1 ? col[j] : line,
+                    fontSize: 12,
+                  }}
+                >
+                  <Head
+                    a={
+                      tools
+                        ? appNames[j + k * 6]
+                        : flow
+                          ? ["New email", "Classify issue", "Reply"][j]
+                          : k
+                            ? jobs[(j + k) % 9]
+                            : agents[j + 1]
+                    }
+                    icon={
+                      tools || flow ? (
+                        <Brand n={j + k * 6} />
+                      ) : (
+                        <Bot n={j + 1} z={17} />
+                      )
+                    }
+                  />
+                  {!tools && <small>{jobs[(j + k + 1) % 9]}</small>}
+                  {detail === j * 10 + k && (
+                    <V c="soft appear">
+                      <small>
+                        {k + 2} calls · {j + 1}.2s
+                      </small>
+                      <Tag n={k === 1 ? 3 : 1} />
+                    </V>
+                  )}
+                  {hq && <MiniBars color={col[j]} n={15} h={18} />}
+                </Box>
+              ),
+            )}
+          </V>
+        ))}
+      </Grid>
+      {hq && (
+        <Grid n={5} s={{ width: "100%", marginTop: 75 }}>
+          {series(5, (j) => (
+            <V key={j} s={{ borderTop: "2px solid " + col[j], paddingTop: 15 }}>
+              <G n={14} />
+              {jobs[j]}
+            </V>
+          ))}
+        </Grid>
+      )}
+    </V>
+  );
+}
+function DeskList({ labels = jobs, rows = 6, kind = 0, pick = () => {} }) {
+  const [undo, U] = state([]),
+    [v, S] = state(-1);
+  return (
+    <V s={{ gap: 0 }}>
+      {series(rows, (j) => (
+        <R
+          key={j}
+          c={"click " + (j === v ? "sel" : "")}
+          onClick={() => {
+            S(j);
+            pick(j);
+          }}
+          s={{
+            height: kind === 210 ? 38 : 45,
+            borderTop: hair,
+            padding: "0 6px",
+            fontSize: 12,
+          }}
+        >
+          {kind === 219 ? (
+            <input type="checkbox" />
+          ) : kind === 210 ? (
+            <G n={14} />
+          ) : (
+            <Brand n={j + (kind % 4)} z={16} />
+          )}
+          <span className="trunc grow">{labels[j % labels.length]}</span>
+          {kind === 198 ? (
+            <B
+              act={(e) => {
+                e.stopPropagation();
+                U(
+                  undo.includes(j) ? undo.filter((x) => x !== j) : [...undo, j],
+                );
+              }}
+            >
+              {undo.includes(j) ? "Restored" : "↶ Undo"}
+            </B>
+          ) : kind === 216 ? (
+            <>
+              <small>Every day at {j + 8} am</small>
+              <Switch defaultChecked={j < 5} />
+            </>
+          ) : kind === 212 ? (
+            <select>
+              <option>Ask first</option>
+              <option>Always allow</option>
+              <option>Block</option>
+            </select>
+          ) : kind === 223 || kind === 199 || kind === 222 ? (
+            <>
+              <div style={{ width: "25%" }}>
+                <Bar v={30 + 63 * rnd(j)} n={kind === 223 ? 0 : j} />
+              </div>
+              <small>
+                {Math.floor(32 + rnd(j) * 654)}K　　 {j + 14}.4%
+              </small>
+            </>
+          ) : (
+            kind !== 210 && <Tag n={j % 5} />
+          )}
+          <small>{kind === 210 ? ppls[j % 6] : j + 1 + "m ago"}</small>
+        </R>
+      ))}
+    </V>
+  );
+}
+function WorkBoard({ i }) {
+  const n = i === 203 ? 5 : i === 246 ? 4 : 3;
+  const [task, show] = state(-1),
+    [list, S] = state(series(11, (j) => j % n)),
+    [q, Q] = state(""),
+    [view, Vw] = state(0);
+  const labels =
+    i === 203
+      ? agents
+      : split(
+          i === 246
+            ? "No priority|Low priority|Medium priority|High priority"
+            : "Needs you|Running|Done",
+        );
+  return (
+    <V
+      s={{ position: "relative" }}
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && task >= 0) {
+          show(-1);
+          e.stopPropagation();
+        }
+      }}
+    >
+      <R>
+        <Tabs labels="Board|List" v={view} set={Vw} />
+        {space}
+        <input
+          placeholder="Search tasks"
+          value={q}
+          onChange={(e) => Q(e.target.value)}
+        />
+        <B act={() => S([...list, 0])}>＋ New task</B>
+      </R>
+      <Grid n={view ? 1 : n} s={{ gap: 8 }}>
+        {series(n, (j) => (
+          <V
+            key={j}
+            c="soft"
+            onDragOver={(e) => e.preventDefault()}
+            onDrop={(e) =>
+              S(
+                list.map((v, k) =>
+                  k === +e.dataTransfer.getData("text/plain") ? j : v,
+                ),
+              )
+            }
+            s={{ minHeight: view ? 0 : 568, padding: 7, gap: 6 }}
+          >
+            <Head
+              a={labels[j]}
+              icon={
+                i === 203 ? (
+                  <Bot n={j} z={16} />
+                ) : (
+                  <span style={{ color: col[j] }}>●</span>
+                )
+              }
+            >
+              <small>{list.filter((a) => a === j).length}</small>
+            </Head>
+            {list.map(
+              (lane, k) =>
+                lane === j &&
+                jobs[k % 9].toLowerCase().includes(q.toLowerCase()) && (
+                  <Box
+                    key={k}
+                    draggable
+                    onDragStart={(e) => e.dataTransfer.setData("text/plain", k)}
+                    c="click"
+                    onClick={() => show(k === task ? -1 : k)}
+                    s={{ padding: 10, fontSize: 12, gap: 7 }}
+                  >
+                    <b>{jobs[k % 9]}</b>
+                    <small>
+                      {i === 203
+                        ? "Waiting for input"
+                        : "Check progress and share the latest results."}
+                    </small>
+                    <R>
+                      <Bot n={k} z={16} />
+                      <small>{agents[k % 9]}</small>
+                      {space}
+                      <small>#{k + 41}</small>
+                    </R>
+                  </Box>
+                ),
+            )}
+          </V>
+        ))}
+      </Grid>
+      {task >= 0 && (
+        <Box role="dialog" c="taskSheet">
+          <Head a={"Task #" + (task + 41)} icon={<Bot n={task} />}>
+            <B aria-label="Close" act={() => show(-1)}>
+              ×
+            </B>
+          </Head>
+          <b className="h">{jobs[task % 9]}</b>
+          <small>{i === 203 ? "Assigned agent" : "Move to"}</small>
+          {labels.slice(0, n).map((s, j) => (
+            <B
+              key={s}
+              c={"row " + (list[task] === j ? "sel" : "")}
+              act={() => {
+                S(list.map((v, k) => (task === k ? j : v)));
+                show(-1);
+              }}
+            >
+              <i className="dot" style={{ background: col[j] }} />
+              {s}
+              {space}
+              {list[task] === j ? "✓" : ""}
+            </B>
+          ))}
+          <textarea placeholder="Add a note" rows={4} />
+        </Box>
+      )}
+    </V>
+  );
+}
+function Dashboard({ i }) {
+  const [testing, E] = state(0),
+    [v, S] = state(0);
+  useEffect(() => {
+    if (testing !== 1) return;
+    let h = setTimeout(() => {
+      E(2);
+      S((v + 1) % 3);
+    }, 1040);
+    return () => clearTimeout(h);
+  }, [testing]);
+  const names = {
+    199: "Runs|Success rate|Tokens|Spend",
+    214: "Steps|Time|Tokens|Cost",
+    231: "Revenue|Customers|Conversion|Refunds",
+    241: "Pass rate|Latency|Errors|Cost",
+    223: "Active|Tasks|Avg. load",
+    207: "Agents|Active|Tasks|Cost",
+    215: "Steps|Agents|Tools|Cost",
+  }[i];
+  const values = {
+    199: "1,243|99.7%|32.5M|$231",
+    214: "24|48.2 s|11K|$0.43",
+    231: "$98,410|2,847|3.26%|1.5%",
+    241: "92%|4.6 s|3.1%|$0.68",
+    223: "2,187|2,326|64.4%",
+    207: "126|38|1,248|$184.32",
+    215: "2 / 6|4|624|$1.28",
+  }[i];
+  const parts = (
+    <DeskList labels={i === 199 ? appNames : agents} rows={6} kind={i} />
+  );
+  return (
+    <V s={{ gap: 20 }}>
+      {i === 215 && (
+        <>
+          <b className="h">Prepare the Q3 board update</b>
+          <Bar v={36} />
+        </>
+      )}
+      {names && (
+        <Numbers labels={names} values={values} mini={i === 231 || i === 207} />
+      )}
+      {i === 207 ? (
+        <Fan i={i} />
+      ) : i === 214 || i === 204 || i === 224 || i === 205 ? (
+        <Rails
+          i={i}
+          h={i === 224 ? 65 : i === 204 ? 34 : 39}
+          rows={i === 214 ? 13 : i === 204 ? 4 : 8}
+        />
+      ) : i === 215 ? (
+        <>
+          <V c="soft">
+            <b>Plan</b>
+            {jobs.slice(1, 6).map((x, j) => (
+              <R key={x}>
+                <input type="checkbox" defaultChecked={j < 2} />
+                {x}
+              </R>
+            ))}
+          </V>
+          <b>Activity</b>
+          <DeskList rows={5} />
+        </>
+      ) : i === 223 ? (
+        <>
+          <b>Activity by hour</b>
+          <Grid n={48} s={{ gap: 3 }}>
+            {series(288, (j) => (
+              <i
+                key={j}
+                className="heatCell"
+                title={j + " events"}
+                style={{
+                  height: 17,
+                  background: col[0],
+                  opacity: 0.07 + rnd(j) * 0.93 * (j % 48 > 31 ? 0.25 : 1),
+                }}
+              />
+            ))}
+          </Grid>
+          <b>Agents</b>
+          {parts}
+        </>
+      ) : i === 222 ? (
+        <>
+          <small>Spend this month</small>
+          <b className="big">$270.40</b>
+          <Trends n={1} h={155} up />
+          <Numbers
+            labels="Forecast|Budget|Requests|Tokens"
+            values="$384|$750|41.4k|4.2M"
+          />
+          {parts}
+        </>
+      ) : i === 216 ? (
+        <>
+          <b>Upcoming runs</b>
+          <Trends n={1} events />
+          <b>Schedules</b>
+          <DeskList kind={216} rows={7} />
+        </>
+      ) : (
+        <>
+          <Head
+            a={
+              i === 241
+                ? "Pass rate by version"
+                : i === 231
+                  ? "Revenue by channel"
+                  : "Tokens by model"
+            }
+          >
+            <Tabs labels="Week|Month|Year" v={v} set={S} />
+          </Head>
+          <Grid
+            s={{
+              gridTemplateColumns: i === 199 ? "1fr" : "2.3fr 1fr",
+              gap: 26,
+            }}
+          >
+            <Trends
+              label={
+                i === 199
+                  ? "Tokens by model"
+                  : i === 231
+                    ? "Sessions over time"
+                    : ""
+              }
+              n={i === 241 ? 1 : 4}
+              h={i === 199 ? 260 : 205}
+              seed={v}
+              up={i === 241}
+            />
+            {i === 231 ? (
+              <DeskList labels={appNames} rows={5} kind={199} />
+            ) : i === 241 ? (
+              <V c="soft">
+                <b>Proposed change</b>
+                <del style={{ background: "#ff666638" }}>
+                  Always provide an answer immediately.
+                </del>
+                <span style={{ background: "#22bb8833" }}>
+                  Ask a clarifying question if context is missing.
+                </span>
+                <B act={() => E(1)}>
+                  {["Run eval", "Testing…", "Run again"][testing]}
+                </B>
+                {testing === 2 && <Tag n={1}>Evaluation passed</Tag>}
+              </V>
+            ) : null}
+          </Grid>
+          {i === 231 ? (
+            <Grid n={3}>
+              <DeskList rows={4} labels={agents} kind={223} />
+              {["Weekly sales", "Average order"].map((s, j) => (
+                <Box key={s}>
+                  <small>{s}</small>
+                  <b className="h">{j ? "$142" : "16.4K"}</b>
+                  <Trends n={1} h={105} seed={j} />
+                </Box>
+              ))}
+            </Grid>
+          ) : i === 241 ? (
+            <DeskList labels={jobs} rows={7} />
+          ) : (
+            parts
+          )}
+        </>
+      )}
+    </V>
+  );
+}
+function Panel({ i, v }) {
+  const [ok, S] = state(false);
+  const label = {
+    197: "Assistant",
+    198: "Action details",
+    200: "Progress",
+    201: "Browser",
+    202: "Custom brief",
+    204: "Execution",
+    205: "Guardrail alert",
+    208: "Task details",
+    210: "Memory update",
+    212: "Tool access",
+    213: "Version changes",
+    214: "Step inspector",
+    215: "Review draft",
+    216: "Schedule",
+    217: "Skill details",
+    219: "Task details",
+    222: "Spend by agent",
+    225: "Agent settings",
+    244: "Context",
+  }[i];
+  if (i === 197)
+    return (
+      <V c="center" s={{ height: "100%" }}>
+        <Bot />
+        <b>Ask an account agent</b>
+        <small>Choose a company to get started.</small>
+      </V>
+    );
+  return (
+    <V s={{ gap: 19 }}>
+      <Head a={label}>
+        <G n={11} />
+      </Head>
+      {i === 201 ? (
+        <>
+          <R>
+            <G n={25} />
+            <G n={21} />
+            <input className="grow" defaultValue="acme.app/files" />
+          </R>
+          <Grid n={3} s={{ gap: 0 }}>
+            {series(27, (j) => (
+              <small key={j} style={{ border: hair, padding: 6 }}>
+                {j % 3 ? [j * 31, "Assets"][j % 2] : appNames[j % 10]}
+              </small>
+            ))}
+          </Grid>
+        </>
+      ) : (
+        <>
+          {i === 202 && (
+            <Tabs labels="Brief|Assets|Activity" v={0} set={() => S(!ok)} />
+          )}
+          <Head
+            icon={i === 212 || i === 198 ? <Brand n={v} /> : <Bot n={v + 1} />}
+            a={
+              i === 222 ? "Sentinel" : i === 225 ? agents[v] : jobs[(v + i) % 9]
+            }
+            b="Updated 2 minutes ago"
+          />
+          {[217, 222, 225].includes(i) && (
+            <>
+              <b className="h">{i === 222 ? "$118.40" : "1,842"}</b>
+              <MiniBars
+                color={i === 217 ? col[2] : i === 222 ? col[4] : col[0]}
+                h={77}
+              />
+            </>
+          )}
+          {i === 205 && (
+            <V s={{ padding: 15, background: "#ffb33522" }}>
+              External action blocked
+              <B dark act={() => S(true)}>
+                {ok ? "Approved" : "Approve"}
+              </B>
+            </V>
+          )}
+          {[200, 202, 215].includes(i) ? (
+            <V c="soft">
+              {jobs.slice(0, 4).map((s, j) => (
+                <R key={j}>
+                  <input type="checkbox" defaultChecked={j < 2} />
+                  {s}
+                </R>
+              ))}
+            </V>
+          ) : (
+            map("Status|Agent|Time|Project", (s, j) => (
+              <R key={s}>
+                <small>{s}</small>
+                {space}
+                {["In progress", agents[v % 9], "10:43 AM", "Q3 Launch"][j]}
+              </R>
+            ))
+          )}
+          <V c="soft">
+            <b>{i === 214 ? "Input" : "Notes"}</b>Review the latest changes to
+            the launch plan and send a summary to the project team.
+          </V>
+          {i === 213 ? (
+            <>
+              <del style={{ background: "#ff656526" }}>Run on every update</del>
+              <span style={{ background: "#12bb7226" }}>
+                Require approval first
+              </span>
+            </>
+          ) : i === 215 ? (
+            <textarea rows={6} defaultValue="Quarterly update draft" />
+          ) : (
+            <>
+              <b>
+                {i === 214
+                  ? "Output"
+                  : i === 200
+                    ? "Files and tools"
+                    : "Connections"}
+              </b>
+              {series(4, (j) => (
+                <R key={j}>
+                  <Brand n={j} />
+                  {appNames[j]}
+                  {space}
+                  {i === 212 || i === 202 ? (
+                    <Switch defaultChecked={j % 2 === 0} />
+                  ) : (
+                    <small>{j + 1}m ago</small>
+                  )}
+                </R>
+              ))}
+            </>
+          )}
+          {i === 202 && (
+            <R>
+              {col.slice(0, 5).map((c) => (
+                <i
+                  key={c}
+                  style={{
+                    height: 22,
+                    width: 22,
+                    background: c,
+                    borderRadius: 20,
+                  }}
+                />
+              ))}
+            </R>
+          )}
+          <B dark act={() => S(!ok)}>
+            {ok ? "Done ✓" : i === 215 ? "Approve" : "Save changes"}
+          </B>
+        </>
+      )}
+    </V>
+  );
+}
+
+const times = {
+  29: "Launch page|Research|Design|Code|Tools|Draft|Check",
+  39: "Planner|Researcher|Writer|Coder|Reviewer",
+  43: "Planning|Research|Writing|Design|QA",
+  51: "Discovery|Design system|API integration|Implementation|Release",
+  53: "You|Atlas|Search|Files|GitHub",
+  56: "Researcher|Designer|Developer",
+  61: "Planner|Claude|Gemini|GPT|Llama",
+  72: "Copy review|Budget|Deploy|Contacts|Send",
+  92: "Input tokens|GPT call|Search|Tool calls|Cache|Total cost",
+  93: "Discovery|Research|Code|Test|Review|Publish",
+  114: "Lena|Planner|GitHub|Developer|Reviewer",
+  115: "Load model|Prefill|Decode|First token|Stream",
+  137: "Read brief|Write code|Build|Run tests|Commit",
+  153: "Digest|Research|Sync|Review|Send",
+  159: "Web page|Agent|Memory|Tool call|Reply",
+  169: "POST /search|GET /files|LLM Gemini|POST /issue|LLM Claude|GET /report",
+  170: "Orchestrator|Plan the launch|Researcher|Search|Read pricing|Write brief|Review|Summarize|Read files|Validate|Send email",
+  174: "Workflow 54|Workflow 55|Workflow 56|Workflow 57|Workflow 58",
+};
+function Timing({ i }) {
+  const [pick, P] = state(-1),
+    [stop, H] = state(false),
+    [shift, X] = state(0),
+    t = useClock(stop ? 0 : 930),
+    rows = split(times[i]),
+    n = rows.length;
+  const axis =
+    i === 51
+      ? "Mon|Tue|Wed|Thu|Fri|Sat|Sun"
+      : i === 153
+        ? "M|T|W|T|F|S|S"
+        : "0s|2s|4s|6s|8s|10s|12s";
+  const colV = [53, 159].includes(i);
+  return (
+    <Box s={{ gap: 12 }}>
+      <Head
+        a={i === 170 ? "Trace" : title(i)}
+        b={i === 170 ? "Launch the new pricing page by Friday" : ""}
+        icon={<Bot />}
+      >
+        <Tag n={stop ? 4 : 0}>{stop ? "Paused" : "Live"}</Tag>
+        <B act={() => H(!stop)}>
+          <G n={stop ? 27 : 26} />
+        </B>
+      </Head>
+      {[169, 170, 115, 92].includes(i) && (
+        <Grid n={5} className="hr">
+          {map("Duration|Cost|Tokens|LLM calls|Tools", (s, j) => (
+            <div key={j}>
+              <small>{s}</small>
+              <b>
+                {
+                  [
+                    (7.2 + t * 0.12).toFixed(1) + "s",
+                    "$0.11",
+                    "4.0k",
+                    "3",
+                    "6",
+                  ][j]
+                }
+              </b>
+            </div>
+          ))}
+        </Grid>
+      )}
+      {colV ? (
+        <>
+          <Grid n={5}>
+            {rows.map((s, j) => (
+              <B key={s} act={() => P(j)}>
+                <Bot n={j} />
+                {s}
+              </B>
+            ))}
+          </Grid>
+          <svg viewBox="0 0 700 287">
+            {series(5, (j) => (
+              <path
+                key={j}
+                d={"M" + (70 + 140 * j) + " 0v278"}
+                stroke={line}
+                strokeWidth="2"
+                strokeDasharray="5 4"
+              />
+            ))}
+            {map(
+              "Request|Search|Read document|Save|Return result|Response",
+              (s, j) => {
+                let a = [0, 1, 2, 1, 4, 2][j],
+                  b = [1, 2, 3, 4, 2, 0][j],
+                  x = 70 + 140 * a,
+                  y = 30 + j * 43,
+                  d = 140 * (b - a),
+                  sign = Math.sign(d);
+                return (
+                  <g
+                    key={s}
+                    onClick={() => P(a)}
+                    style={{
+                      cursor: "pointer",
+                      opacity: pick < 0 || pick === a ? 1 : 0.36,
+                    }}
+                  >
+                    <path
+                      d={
+                        "M" +
+                        x +
+                        " " +
+                        y +
+                        "h" +
+                        d +
+                        "l" +
+                        -sign * 7 +
+                        " -5m0 10l" +
+                        sign * 7 +
+                        " -5"
+                      }
+                      fill="none"
+                      stroke={i === 159 && j >= 2 ? "#ff6059" : col[0]}
+                      strokeWidth={i === 159 ? 3 : 1.5}
+                      strokeDasharray={j >= 4 ? "6 4" : undefined}
+                    />
+                    <text
+                      x={x + d / 2}
+                      y={y - 9}
+                      textAnchor="middle"
+                      fontSize="13"
+                      fill={ink}
+                    >
+                      {s}
+                    </text>
+                  </g>
+                );
+              },
+            )}
+          </svg>
+        </>
+      ) : (
+        <>
+          <R>
+            <small style={{ width: "23%" }}>SPAN</small>
+            <R c="grow" s={{ justifyContent: "space-between" }}>
+              {map(axis, (v, x) => (
+                <small key={x}>{v}</small>
+              ))}
+            </R>
+          </R>
+          <V s={{ gap: 0 }}>
+            {rows.map((s, j) => {
+              const start = [92, 115].includes(i)
+                  ? j * 13
+                  : i === 29
+                    ? j * 4
+                    : Math.min(70, j * 9 + shift * (j % 2)),
+                w =
+                  i === 29
+                    ? 97 - j * 9
+                    : [92, 115].includes(i)
+                      ? 13
+                      : Math.min(
+                          99 - start,
+                          18 + 24 * rnd(j + i) + (j === n - 1 ? t % 14 : 0),
+                        );
+              const c = col[(j + (i === 72 ? 2 : 0)) % 6];
+              return (
+                <R
+                  key={j}
+                  c={"click " + (pick === j ? "sel" : "")}
+                  s={{ height: i === 170 ? 36 : 48 }}
+                  onClick={() => P(j === pick ? -1 : j)}
+                >
+                  <R
+                    s={{
+                      width: "23%",
+                      fontSize: 13,
+                      paddingLeft: i === 170 && j ? 12 : 0,
+                    }}
+                  >
+                    {i !== 29 && <Brand n={j} z={15} />}
+                    <span className="trunc">{s}</span>
+                  </R>
+                  <div
+                    className="grow"
+                    style={{
+                      height: "100%",
+                      position: "relative",
+                      background:
+                        "repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 16.6%)",
+                    }}
+                  >
+                    {i === 137 && (
+                      <div
+                        style={{
+                          position: "absolute",
+                          top: 5,
+                          left: start + "%",
+                          width: Math.min(32, 100 - start) + "%",
+                          height: 19,
+                          border: "1px dashed " + muted,
+                          borderRadius: 6,
+                        }}
+                      />
+                    )}
+                    {i === 61 || i === 43 ? (
+                      <svg
+                        width="100%"
+                        height="48"
+                        preserveAspectRatio="none"
+                        viewBox="0 0 460 48"
+                      >
+                        <path
+                          d={
+                            i === 61
+                              ? "M0 39h" +
+                                start * 3 +
+                                "V" +
+                                (7 + j * 3) +
+                                "h" +
+                                (45 + j * 12) +
+                                "V39h52V8h" +
+                                (45 + (t % 9) * 7) +
+                                "V39H460"
+                              : "M0 27H" +
+                                (50 + 35 * j) +
+                                "l20 -18H380l20 18H460"
+                          }
+                          fill="none"
+                          stroke={c}
+                          strokeWidth={i === 43 ? 5 : 1.6}
+                        />
+                        {series(4, (k) => (
+                          <circle
+                            key={k}
+                            cx={120 + 65 * k + j * 4}
+                            cy={i === 43 ? 9 : 8}
+                            r={5}
+                            fill={paper}
+                            stroke={c}
+                            strokeWidth="2"
+                          />
+                        ))}
+                      </svg>
+                    ) : (
+                      <R
+                        s={{
+                          position: "absolute",
+                          top: "50%",
+                          translate: "0 -50%",
+                          left: start + "%",
+                          width: w + "%",
+                          height: i === 170 ? 10 : i === 137 ? 9 : 19,
+                          background:
+                            i === 174
+                              ? "linear-gradient(90deg,#9bd3ff 30%,#baa9ff 30% 70%,#6bdab5 70%)"
+                              : c + "46",
+                          borderLeft: "3px solid " + c,
+                          borderRadius: 5,
+                          paddingLeft: 6,
+                          fontSize: 11,
+                          whiteSpace: "nowrap",
+                          transition: "all .4s",
+                        }}
+                      >
+                        {i === 92
+                          ? "$0.0" + (j + 2)
+                          : i === 29
+                            ? s
+                            : i === 51
+                              ? Math.round(w) + "%"
+                              : (w / 10).toFixed(1) + "s"}
+                      </R>
+                    )}
+                    {[39, 51, 72, 114, 170, 174].includes(i) && (
+                      <i
+                        style={{
+                          position: "absolute",
+                          left: 65 + (t % 28) + "%",
+                          height: "100%",
+                          borderLeft: "1px solid #57a3ff",
+                        }}
+                      />
+                    )}
+                  </div>
+                </R>
+              );
+            })}
+          </V>
+        </>
+      )}
+      {pick >= 0 && (
+        <Head
+          a={rows[pick]}
+          b={"Step " + (pick + 1) + " · " + (300 + 173 * pick) + " ms"}
+        >
+          <Tag n={pick % 3} />
+          <B act={() => P(-1)}>Close</B>
+        </Head>
+      )}
+      {[93, 51, 153, 137].includes(i) && (
+        <input
+          aria-label="Shift start"
+          type="range"
+          min={0}
+          max={24}
+          value={shift}
+          onChange={(e) => X(+e.target.value)}
+        />
+      )}
+    </Box>
+  );
+}
+const metrics = {
+  34: "Success rate|99.4%|Last 24 hours",
+  36: "Error rate|4.2%|Checkout agent",
+  50: "Overnight activity|128 events|While you were away",
+  60: "Time spent|2h 42m|Today",
+  70: "Confidence|86%|Verdict",
+  73: "Revenue|$292,464|By channel",
+  84: "Total revenue|$84,280|By region",
+  86: "Auto-approved|78%|Confidence threshold",
+  103: "Changes|+348 −72|Pull request 482",
+  105: "Conversion|8.24%|Experiment A / B",
+  120: "Revenue|$48,240|vs last year",
+  121: "Latency|1.24 s|p50 – p95",
+  126: "Requests|84,320|Real-time",
+  132: "Model usage|34.2M|Tokens",
+  141: "API limit|420 rpm|Today",
+  142: "Time to answer|14.8 s|Reasoning",
+  157: "Net revenue|$12,580|This month",
+  163: "Avg. tokens|4,280|Per run",
+  165: "Token forecast|18.4M|This quarter",
+  168: "Tool latency|456 ms|42 calls",
+  171: "Performance|18,230|Weekly",
+  172: "Plan usage|68%|Monthly credits",
+};
+function Plot({ i = 120, h = 158, seed = 0 }) {
+  const [pin, P] = state(-1),
+    [pos, H] = state(-1),
+    id = "area" + useId().replace(/[^a-z0-9]/gi, ""),
+    bars =
+      [34, 50, 60, 73, 103, 121, 126, 163, 168].includes(i) ||
+      (i === 171 && seed % 2),
+    n = bars ? (i === 60 ? 84 : 30) : 31;
+  const values = series(n, (j) =>
+    Math.max(
+      8,
+      Math.min(
+        93,
+        32 +
+          26 * Math.sin(j * 0.54 + seed) +
+          rnd(j + seed * 5 + i) * 28 +
+          j * 0.52,
+      ),
+    ),
+  );
+  const pts = values
+      .map((v, j) => (j * 600) / (n - 1) + "," + (110 - v))
+      .join(" "),
+    color = col[i === 36 || i === 103 ? 2 : i === 70 ? 3 : 0];
+  return (
+    <div
+      style={{ height: h, position: "relative" }}
+      onPointerMove={(e) => {
+        const b = e.currentTarget.getBoundingClientRect();
+        H(
+          Math.min(
+            n - 1,
+            Math.max(0, Math.floor(((e.clientX - b.x) / b.width) * n)),
+          ),
+        );
+      }}
+      onPointerLeave={() => H(pin)}
+      onClick={() => P(pin === pos ? -1 : pos)}
+    >
+      <svg
+        width="100%"
+        height={h}
+        viewBox="0 0 600 118"
+        preserveAspectRatio="none"
+      >
+        <defs>
+          <linearGradient id={id} x2="0" y2="1">
+            <stop stopColor={color} stopOpacity=".24" />
+            <stop offset="1" stopColor={color} stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        {series(4, (j) => (
+          <path
+            key={j}
+            d={"M0 " + (10 + j * 33) + "h600"}
+            stroke={line}
+            strokeDasharray="3 4"
+          />
+        ))}
+        {bars ? (
+          values.map((v, j) => {
+            const height = i === 34 || i === 60 ? 85 : i === 121 ? 34 : v;
+            return (
+              <g key={j}>
+                <rect
+                  x={(j * 600) / n}
+                  y={i === 121 ? 86 - v * 0.85 : 110 - height}
+                  height={height}
+                  rx="2"
+                  width={480 / n}
+                  fill={
+                    i === 34
+                      ? col[v > 80 ? 2 : 3]
+                      : i === 126
+                        ? "hsl(" + (205 + 2 * j) + ",83%,74%)"
+                        : i === 121 && v > 70
+                          ? col[2]
+                          : [60, 163, 50].includes(i)
+                            ? col[Math.floor(j / 5) % 6]
+                            : color
+                  }
+                  opacity={j === pos ? 1 : 0.72}
+                />
+                {i === 73 && (
+                  <rect
+                    x={(j * 600) / n}
+                    y={110 - v * 0.54}
+                    width={480 / n}
+                    height={v * 0.54}
+                    fill={col[1]}
+                  />
+                )}
+              </g>
+            );
+          })
+        ) : (
+          <>
+            <polygon
+              points={"0,110 " + pts + " 600,110"}
+              fill={"url(#" + id + ")"}
+            />
+            <polyline
+              points={pts}
+              fill="none"
+              stroke={color}
+              strokeWidth="2.2"
+              strokeLinejoin="round"
+              vectorEffect="non-scaling-stroke"
+            />
+            {i !== 157 && (
+              <polyline
+                points={values
+                  .map(
+                    (v, j) =>
+                      j * 20 + "," + (99 - v * 0.52 + Math.sin(j * 0.37) * 13),
+                  )
+                  .join(" ")}
+                stroke={i === 103 ? col[3] : col[1]}
+                strokeWidth="1.6"
+                strokeDasharray="4 4"
+                fill="none"
+              />
+            )}
+            {i === 165 && <path d="M375 64L600 6V89Z" fill="#e967b43b" />}
+          </>
+        )}
+        {pos >= 0 && (
+          <path stroke={muted} d={"M" + (600 * pos) / n + " 0V118"} />
+        )}
+      </svg>
+      {pos >= 0 && (
+        <b
+          className="pop paneSwap"
+          style={{
+            left: Math.min(68, (pos / n) * 100) + "%",
+            top: 2,
+            fontSize: 12,
+            pointerEvents: "none",
+          }}
+        >
+          Day {pos + 1} · {Math.round(values[pos] * 54)}
+        </b>
+      )}
+    </div>
+  );
+}
+
+function MinuteWindow() {
+  const [[a, b], set] = state([540, 600]),
+    [open, O] = state(false),
+    drag = useRef(null),
+    r = useRef(null);
+  const pct = (m) => ((m - 510) / 180) * 100 + "%",
+    clamp = (v, m, n) => Math.min(n, Math.max(m, v));
+  const fmt = (n) =>
+    String(Math.floor(n / 60)).padStart(2, "0") +
+    ":" +
+    String(n % 60).padStart(2, "0");
+  function shift(k, x, y, d) {
+    const dt = clamp(d, 510 - x, 690 - y);
+    set(
+      k === 0
+        ? [clamp(x + d, 510, y - 10), y]
+        : k === 2
+          ? [x, clamp(y + d, x + 10, 690)]
+          : [x + dt, y + dt],
+    );
+  }
+  function grip(k) {
+    return {
+      role: "slider",
+      tabIndex: 0,
+      "aria-label": ["Start", "Move window", "End"][k],
+      "aria-valuenow": k === 2 ? b : a,
+      "aria-valuemin": 510,
+      "aria-valuemax": 690,
+      "aria-valuetext": fmt(k === 2 ? b : a),
+      onKeyDown: (e) => {
+        if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+          e.stopPropagation();
+          e.preventDefault();
+          shift(k, a, b, e.key === "ArrowLeft" ? -5 : 5);
+        }
+      },
+      onPointerDown: (e) => {
+        e.stopPropagation();
+        e.currentTarget.setPointerCapture(e.pointerId);
+        drag.current = [k, a, b, e.clientX];
+      },
+      onPointerMove: (e) => {
+        if (!drag.current) return;
+        e.stopPropagation();
+        let [u, v, w, z] = drag.current;
+        shift(
+          u,
+          v,
+          w,
+          Math.round(
+            ((e.clientX - z) * 36) / r.current.getBoundingClientRect().width,
+          ) * 5,
+        );
+      },
+      onLostPointerCapture: () => (drag.current = null),
+    };
+  }
+  return (
+    <V c="soft" s={{ gap: 0, width: 500, margin: "auto", padding: 0 }}>
+      <R s={{ padding: "9px 12px" }}>
+        <G n={6} />
+        Nightly reindex{space}
+        <B act={() => O(!open)}>{open ? "Close" : "Open →"}</B>
+      </R>
+      <Box s={{ padding: "27px 20px", gap: 8 }}>
+        <R s={{ position: "relative", height: 24 }}>
+          <small>08:30</small>
+          {space}
+          <small>11:30</small>
+          {[a, b].map((m, j) => (
+            <b
+              key={j}
+              style={{
+                fontSize: 11,
+                position: "absolute",
+                left: pct(m),
+                translate: "-50% 0",
+                background: paper,
+              }}
+            >
+              {fmt(m)}
+            </b>
+          ))}
+        </R>
+        <div
+          className="timeTrack"
+          style={{
+            height: 38,
+            backgroundSize: "200% 40%",
+            backgroundRepeat: "repeat-x",
+            backgroundPosition: "center left",
+          }}
+          ref={r}
+        >
+          <div
+            style={{
+              height: 45,
+              borderLeft: "1px solid " + ink,
+              position: "absolute",
+              left: pct(527),
+              top: -4,
+            }}
+          />
+          <div
+            className="timeBand"
+            {...grip(1)}
+            style={{
+              left: pct(a),
+              width: ((b - a) / 180) * 100 + "%",
+              height: 34,
+              top: 2,
+              fontSize: 12,
+              background: "linear-gradient(105deg,#f63895,#fa4130)",
+            }}
+          >
+            <i {...grip(0)} />
+            {b - a >= 32 ? "⠿　Indexer" : ""}
+            <i {...grip(2)} />
+          </div>
+        </div>
+        <R>
+          Reindex search{" "}
+          <small>
+            · {Math.floor((b - a) / 60)}h {(b - a) % 60}m
+          </small>
+          {space}
+          <small>
+            {a > 527
+              ? "Starts in " + (a - 527) + "m"
+              : b > 527
+                ? "Running"
+                : "Finished"}
+          </small>
+        </R>
+        {open && (
+          <R c="soft appear">
+            Indexer　{fmt(a)} – {fmt(b)}
+            {space}
+            <B act={() => set([540, 600])}>Reset</B>
+          </R>
+        )}
+      </Box>
+    </V>
+  );
+}
+function Gate() {
+  const [v, S] = state(85),
+    [pt, P] = state(null);
+  const cols = [
+    0, 0, 0, 1, 2, 1, 2, 2, 2, 1, 1, 1, 2, 2, 1, 1, 2, 1, 2, 2, 4, 4, 4, 4, 4,
+    5, 6, 7, 6,
+  ];
+  const n = cols.reduce(
+      (a, k, j) => a + (j >= Math.round((v - 50) * 0.56) ? k : 0),
+      0,
+    ),
+    sum = cols.reduce((a, b) => a + b, 0),
+    x = (v - 50) * 2 + "%";
+  return (
+    <Grid
+      s={{
+        gridTemplateColumns: "1fr 294px 1fr",
+        gap: 22,
+        alignItems: "center",
+        fontSize: 12,
+      }}
+    >
+      <Box s={{ gap: 8, padding: 10 }}>
+        <Head a="Gmail" b="Just came in" icon={<Brand n={4} />} />
+        <V c="soft">
+          <b>Change my address</b>Move order #5240 to the new address.
+        </V>
+        <Head a="intent · update">
+          <b>0.86</b>
+        </Head>
+      </Box>
+      <Box s={{ padding: 8, gap: 8 }}>
+        <Head a="Jev" b="Reads the intent" icon={<Bot z={24} />}>
+          <small>{sum} decisions</small>
+        </Head>
+        <V c="soft" s={{ padding: 10 }}>
+          <R>
+            <span style={{ color: col[2] }}>Human review</span>
+            {space}
+            <b className="blue">On its own</b>
+          </R>
+          <div style={{ height: 116, position: "relative" }}>
+            <div
+              style={{
+                position: "absolute",
+                bottom: 0,
+                display: "flex",
+                gap: 2,
+                width: "100%",
+                alignItems: "end",
+              }}
+            >
+              {cols.map((h, j) => (
+                <V key={j} s={{ gap: 2, flex: 1 }}>
+                  {series(h, (k) => (
+                    <i
+                      key={k}
+                      style={{
+                        height: 7,
+                        background:
+                          j >= Math.round((v - 50) * 0.56)
+                            ? "#83c8ff"
+                            : "#ff809d",
+                        transition: "background 220ms",
+                      }}
+                    />
+                  ))}
+                </V>
+              ))}
+            </div>
+            <div
+              style={{
+                position: "absolute",
+                height: "100%",
+                left: x,
+                borderLeft: "1px solid " + col[0],
+              }}
+            >
+              <b
+                style={{
+                  display: "block",
+                  background: col[0],
+                  color: "white",
+                  padding: "1px 4px",
+                  borderRadius: 5,
+                  translate: "-50% 0",
+                }}
+              >
+                {(v / 100).toFixed(2)}
+              </b>
+            </div>
+            <input
+              style={{
+                position: "absolute",
+                inset: 0,
+                width: "100%",
+                height: "100%",
+                margin: 0,
+                opacity: 0,
+                cursor: "ew-resize",
+              }}
+              type="range"
+              aria-label="Confidence threshold"
+              min=".5"
+              max="1"
+              step=".01"
+              value={v / 100}
+              onChange={(e) => S(Math.round(+e.target.value * 100))}
+            />
+          </div>
+          <R>
+            0.50{space}0.75{space}1.00
+          </R>
+        </V>
+        <Grid n={3} s={{ gap: 5 }}>
+          {map("Automated|Accuracy|Caught", (s, j) => (
+            <Box key={s} s={{ padding: 8, gap: 3 }}>
+              <small>{s}</small>
+              <b key={v} className="appear">
+                {
+                  [
+                    Math.round((n / sum) * 100) + "%",
+                    Math.min(100, 15 + v) + "%",
+                    Math.min(10, Math.floor(v / 8)) + " of 10",
+                  ][j]
+                }
+              </b>
+            </Box>
+          ))}
+        </Grid>
+      </Box>
+      <V>
+        {["On its own", "Human review"].map((s, j) => (
+          <Box
+            key={s}
+            s={{
+              padding: 12,
+              borderColor: (v <= 86 ? 0 : 1) === j ? col[0] : line,
+              transition: "border-color 520ms",
+            }}
+          >
+            <Head a={s} b={j ? "Support team" : "Refund, reply"}>
+              <b>{j ? sum - n : n}</b>
+            </Head>
+          </Box>
+        ))}
+      </V>
+    </Grid>
+  );
+}
+
+function RevenueRange() {
+  const [a, S] = state(-1),
+    [b, E] = state(-1);
+  const x = (e) => {
+    let r = e.currentTarget.getBoundingClientRect();
+    return Math.max(
+      0,
+      Math.min(12, Math.round((12 * (e.clientX - r.x)) / r.width)),
+    );
+  };
+  return (
+    <V>
+      <div
+        style={{
+          position: "relative",
+          touchAction: "none",
+          cursor: "crosshair",
+        }}
+        onPointerDown={(e) => {
+          e.currentTarget.setPointerCapture(e.pointerId);
+          S(x(e));
+          E(x(e));
+        }}
+        onPointerMove={(e) => {
+          if (e.currentTarget.hasPointerCapture(e.pointerId)) E(x(e));
+        }}
+      >
+        <Trends n={1} up h={270} />
+        {a >= 0 && (
+          <div
+            style={{
+              position: "absolute",
+              pointerEvents: "none",
+              insetBlock: 0,
+              left: (Math.min(a, b) / 12) * 100 + "%",
+              width: (Math.abs(a - b) / 12) * 100 + "%",
+              background: "#488cff1c",
+              borderInline: "1px solid #619dff",
+            }}
+          />
+        )}
+      </div>
+      {a >= 0 && (
+        <R c="soft appear">
+          <Bot />
+          Week {1 + Math.min(a, b)} – {1 + Math.max(a, b)} ·{" "}
+          {Math.abs(b - a) + 1} weeks selected{space}
+          <B act={() => S(-1)}>Clear</B>
+        </R>
+      )}
+    </V>
+  );
+}
+
+function HandoffMap({ i }) {
+  const [v, S] = state(0),
+    fork = i === 209 || i === 22;
+  return (
+    <V>
+      <Head a={title(i)}>
+        <Tag n={v % 3} />
+      </Head>
+      <svg width="100%" viewBox="0 0 820 320">
+        {series(6, (j) => (
+          <g key={j}>
+            <path
+              d={"M0 " + (j * 50 + 48) + "h820"}
+              stroke={line}
+              strokeDasharray="3 4"
+            />
+            <text x={2} y={j * 50 + 26} fontSize="12" fill={muted}>
+              {agents[j]}
+            </text>
+          </g>
+        ))}
+        {series(8, (j) => {
+          const lane = fork
+              ? [0, 0, 1, 2, 3, 4, 0, 0]
+              : [0, 1, 3, 2, 3, 5, 4, 5],
+            x = fork
+              ? [100, 200, 320, 320, 320, 320, 610, 705][j]
+              : 100 + j * 87,
+            y = lane[j] * 50 + 8;
+          return (
+            <g key={j} onClick={() => S(j)} style={{ cursor: "pointer" }}>
+              {j > 0 &&
+                (fork && j === 6 ? (
+                  series(4, (l) => (
+                    <path
+                      key={l}
+                      d={
+                        "M540 " +
+                        (l * 50 + 75) +
+                        " H565 Q580 " +
+                        (l * 50 + 75) +
+                        " 580 " +
+                        (l * 50 + 60) +
+                        " V40 Q580 25 595 25 H610"
+                      }
+                      stroke={col[l + 1]}
+                      fill="none"
+                    />
+                  ))
+                ) : (
+                  <path
+                    d={
+                      "M" +
+                      (fork ? (j === 7 ? 690 : j === 1 ? 180 : 280) : x - 18) +
+                      " " +
+                      ((fork ? 0 : lane[j - 1]) * 50 + 25) +
+                      " H" +
+                      (x - 10) +
+                      "V" +
+                      (y + 17) +
+                      "H" +
+                      x
+                    }
+                    fill="none"
+                    stroke={col[j]}
+                    strokeWidth="2"
+                  />
+                ))}
+              <rect
+                x={x}
+                y={y}
+                width={fork && j >= 2 && j <= 5 ? 220 : 76}
+                height="32"
+                fill={fork ? col[j] + "22" : paper}
+                rx="5"
+                stroke={v === j ? col[j] : line}
+              />
+              <text x={x + 5} y={y + 20} fontSize="11" fill={ink}>
+                {fork && j >= 2 && j <= 5 ? jobs[j] : agents[j]}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+    </V>
+  );
+}
+
+const sideLabels = {
+  1: "Overview|Agents|Runs|Approvals|Costs|Pinned agents|Lead qualifier|Researcher|Support",
+  4: "Home|Workflows|Runs|Connections|Templates|My workflows|New lead to HubSpot|Sync tasks|Invoice reminders",
+  12: "Overview|Playground|Agents|Datasets|Evaluations|Deployments|API keys|Usage|Settings",
+  14: "Search|Library|Notebooks|My research|Interview notes|Customer calls|Market analysis|Recent|Product launches",
+  17: "Inbox|Assigned to me|Unassigned|Waiting|AI replies|Views|High priority|Escalations|Resolved",
+  222: "Overview|Tool calls|Model usage|Agent spend|Run details|Reports|API requests|Schedules",
+  256: "General|Members|Notifications|Models|Billing|Personal|Profile|Preferences|Privacy|Security",
+};
+function Sidebar({ i = 235, narrow = false, choose }) {
+  const k = sideLabels[i]
+    ? i
+    : i >= 256 && i <= 264
+      ? 256
+      : i >= 198 && i <= 225
+        ? 222
+        : 0;
+  const labels = split(
+    sideLabels[k] ||
+      "Home|Inbox|Integrations|Projects|Q4 Campaign|Brand research|Hiring|Launch notes",
+  );
+  const [active, activate] = state([6, 7]),
+    [sel, S] = state(
+      k > 0 && k < 20
+        ? 6
+        : k === 256
+          ? [0, 1, 3, 2, 7, 8, 6, 9, 4][i - 256]
+          : 0,
+    ),
+    [q, Q] = state("");
+  return (
+    <V
+      c="xnav"
+      s={{
+        width: narrow ? 60 : i < 20 ? 300 : k === 256 ? 224 : 235,
+        gap: 8,
+        flexShrink: 0,
+        padding: narrow ? 9 : 14,
+        background: i === 233 || i === 17 ? paper : "var(--soft)",
+        height: "100%",
+        borderRadius: [233, 234, 235].includes(i) ? 14 : 0,
+        boxShadow: i === 233 ? "var(--sh)" : "none",
+      }}
+    >
+      <R s={{ padding: "3px 6px 12px" }}>
+        <Bot z={24} />
+        {!narrow && (
+          <>
+            <b>{k === 256 ? "Settings" : "affectUI"}</b>
+            {space}
+            <G n={15} />
+          </>
+        )}
+      </R>
+      {!narrow && [4, 14].includes(i) ? (
+        <B dark>{i === 4 ? "＋ New workflow" : "＋ Start a chat"}</B>
+      ) : (
+        !narrow && (
+          <input
+            placeholder="Search…"
+            value={q}
+            onChange={(e) => Q(e.target.value)}
+          />
+        )
+      )}
+      <V s={{ gap: 2 }}>
+        {labels.map((v, j) =>
+          !v.toLowerCase().includes(q.toLowerCase()) ? null : (
+            <B
+              key={v}
+              c={"row " + (sel === j ? "sel" : "")}
+              act={() => {
+                S(j);
+                choose?.(v, j);
+              }}
+              title={v}
+              style={{
+                fontSize: 13,
+                gap: 8,
+                padding: "9px 8px",
+                color: sel === j ? ink : muted,
+                background: sel === j ? "var(--line)" : undefined,
+              }}
+            >
+              {j > 4 && k !== 256 && !narrow ? (
+                <Brand n={j - 2} z={15} />
+              ) : (
+                <G
+                  n={
+                    (k === 256
+                      ? [4, 13, 30, 22, 31, 2, 13, 18, 28, 28]
+                      : [2, 9, 22, 1, 14, 1, 8, 23, 4, 4])[j]
+                  }
+                  z={15}
+                />
+              )}
+              {!narrow && (
+                <>
+                  <span className="trunc">{v}</span>
+                  {space}
+                  {i === 1 && j >= 6 ? (
+                    <span
+                      role="switch"
+                      tabIndex={0}
+                      aria-label={v}
+                      aria-checked={active.includes(j)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        activate(
+                          active.includes(j)
+                            ? active.filter((x) => x !== j)
+                            : [...active, j],
+                        );
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === " " || e.key === "Enter") {
+                          e.preventDefault();
+                          e.currentTarget.click();
+                        }
+                      }}
+                      style={{
+                        transition: "background 200ms",
+                        width: 29,
+                        padding: 3,
+                        background: active.includes(j) ? ink : line,
+                        borderRadius: 20,
+                      }}
+                    >
+                      <i
+                        style={{
+                          display: "block",
+                          background: paper,
+                          width: 12,
+                          height: 12,
+                          borderRadius: 12,
+                          transition: "margin 220ms",
+                          marginLeft: active.includes(j) ? 11 : 0,
+                        }}
+                      />
+                    </span>
+                  ) : i === 4 && j >= 6 ? (
+                    <R>
+                      <Brand n={j} />
+                      <Brand n={j + 1} />
+                    </R>
+                  ) : i === 12 && j >= 5 ? (
+                    <i
+                      style={{
+                        background: col[j % 6],
+                        width: 12,
+                        height: 12,
+                        borderRadius: 4,
+                      }}
+                    />
+                  ) : i === 17 ? (
+                    <small style={{ color: col[j % 6] }}>●　{j * 2}</small>
+                  ) : (
+                    j === 1 && k !== 256 && <small>12</small>
+                  )}
+                </>
+              )}
+            </B>
+          ),
+        )}
+      </V>
+      {space}
+      {!narrow && k !== 256 && i >= 230 && (
+        <Box s={{ padding: 10, gap: 5 }}>
+          <small>Shortcuts</small>
+          <b>New chat　　 ⌘ K</b>
+          <small>Shared folders</small>
+          <small>Find resources</small>
+        </Box>
+      )}{" "}
+      {!narrow && k !== 256 && i > 19 && (
+        <Box s={{ padding: 12, fontSize: 12, gap: 8 }}>
+          <Head
+            a={
+              k === 17
+                ? "AI replies"
+                : k === 1
+                  ? "Live agents"
+                  : "Getting started"
+            }
+          >
+            <small>3/5</small>
+          </Head>
+          <Bar v={60} h={4} />
+          <small>Connect your tools</small>
+        </Box>
+      )}
+      <R s={{ padding: 4 }}>
+        <Face />
+        {!narrow && (
+          <>
+            <b>Alex Morgan</b>
+            {space}
+            <G n={11} />
+          </>
+        )}
+      </R>
+    </V>
+  );
+}
+function Stats({ i, number = 3, range = 0 }) {
+  const [pick, S] = state(0),
+    [mode, T] = state(0);
+  let labels = split(
+    {
+      2: "Tool activity|Context|Latency|Cost per run|Model usage|Token budget",
+      7: "Total revenue|Average order|Customers|Orders",
+      9: "Revenue|Orders|Avg. order|Conversion",
+      199: "Runs|Success rate|Tokens|Spend",
+      222: "Total spend|Forecast|Remaining|Requests",
+      231: "Net revenue|New customers|Recurring|Conversion",
+      241: "Pass rate|Evaluations|Latency|Failures",
+      5: "MRR|ARR|Health score|Last activity",
+    }[i] || "Revenue|Growth|Customers|Retention",
+  );
+  const vals =
+    {
+      199: ["1,243", "99.7%", "32.5M", "$231"],
+      222: ["$874.20", "$1,126", "$625.80", "1,237"],
+      241: ["94.2%", "1,210", "1.3 s", "32"],
+      5: ["$8,900", "$106,800", "96.2%", "2m ago"],
+    }[i] ||
+    (i === 7
+      ? ["$1,287.00", "12,440", "56"]
+      : ["$292,464", "4,321", "$65.05", "2.1%"]);
+  if (i === 2 && mode)
+    return (
+      <Box c="appear">
+        <Head a={labels[mode - 1]}>
+          <B act={() => T(0)}>Close</B>
+        </Head>
+        <Widget i={[167, 89, 121, 126, 132, 163][mode - 1]} />
+      </Box>
+    );
+  if (i === 2)
+    return (
+      <Grid>
+        {[167, 89, 121, 126, 132, 163].map((a, j) => (
+          <Box key={a}>
+            <Head a={labels[j]} icon={<Bot n={j} />}>
+              <Tag n={1}>{vals[j % 4]}</Tag>
+              <B act={() => T(j + 1)}>Open</B>
+            </Head>
+            {j === 0 ? (
+              <Grid n={25} s={{ gap: 4 }}>
+                {series(150, (k) => (
+                  <i
+                    key={k}
+                    style={{
+                      background: col[k % 6],
+                      height: 10,
+                      width: 10,
+                      borderRadius: 5,
+                      opacity: rnd(k),
+                    }}
+                  />
+                ))}
+              </Grid>
+            ) : j === 1 ? (
+              <Cells i={91} rows={3} />
+            ) : j === 4 ? (
+              <V>
+                <small>Prompt　　　　　　Completion</small>
+                <Bar v={60} h={12} />
+                <Bar v={32} n={4} h={8} />
+              </V>
+            ) : j === 5 ? (
+              <V>
+                <small>Now　　2h　　4h　　6h</small>
+                <div className="soft" style={{ height: 42 }}>
+                  <div
+                    style={{
+                      background: "#ff875f8a",
+                      marginLeft: "16%",
+                      height: 18,
+                      width: "30%",
+                    }}
+                  />
+                </div>
+              </V>
+            ) : (
+              <Plot h={108} i={a} />
+            )}
+          </Box>
+        ))}
+      </Grid>
+    );
+  return (
+    <V>
+      <Grid n={number}>
+        {series(number, (j) => (
+          <Box
+            key={j}
+            c="click"
+            s={{
+              padding: 13,
+              gap: 7,
+              borderColor: pick === j ? "#94bfff" : line,
+            }}
+            onClick={() => S(j)}
+          >
+            <small>{labels[j]}</small>
+            <b className="h">
+              {i === 7 ? (
+                <>
+                  {j ? "" : "$"}
+                  <NumberTicker
+                    duration={620}
+                    value={Math.round(
+                      [1287, 12440, 56][j] * [0.26, 1, 11.7][range],
+                    )}
+                  />
+                </>
+              ) : (
+                vals[j]
+              )}
+            </b>
+            <R>
+              <Tag n={j === 1 ? 3 : 1}>{j === 1 ? "↘ 2.8%" : "↗ 10.6%"}</Tag>
+              <small>vs last month</small>
+            </R>
+            {[7, 5].includes(i) && <Plot h={55} seed={j * 3} />}
+          </Box>
+        ))}
+      </Grid>
+      {i !== 5 && (
+        <Grid n={1} s={{ gridTemplateColumns: i === 7 ? "2fr 1fr" : "1fr" }}>
+          <Box>
+            <Head
+              a={labels[pick] + " overview"}
+              b="This period compared to last period"
+            >
+              <Tabs labels="Area|Bars" v={mode} set={T} />
+            </Head>
+            <Plot
+              i={mode ? 126 : 120}
+              seed={i + pick + range}
+              h={i === 9 ? 287 : 193}
+            />
+            <R s={{ justifyContent: "space-between" }}>
+              {map("Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec", (s) => (
+                <small key={s}>{s}</small>
+              ))}
+            </R>
+          </Box>
+          {i === 7 && (
+            <Box>
+              <Head a="Revenue" />
+              <b className="h">188 items</b>
+              <Plot h={167} seed={3} />
+            </Box>
+          )}
+        </Grid>
+      )}
+    </V>
+  );
+}
+
+function Timelines({ i }) {
+  const [v, S] = state(0),
+    [hold, A] = state(false),
+    t = useClock(hold ? 0 : 1150);
+  const head = (
+    <Head a={title(i)}>
+      <small>
+        {hold ? "Paused" : "Live"}　 {t + 3}s
+      </small>
+      <B act={() => A(!hold)}>
+        <G n={hold ? 27 : 26} />
+      </B>
+    </Head>
+  );
+  if (i === 61)
+    return (
+      <Box>
+        {head}
+        <V s={{ gap: 0 }}>
+          {agents.slice(0, 6).map((s, j) => (
+            <R
+              key={s}
+              onClick={() => S(j)}
+              c="click"
+              s={{ height: 54, borderTop: hair }}
+            >
+              <Bot n={j} z={16} />
+              <small style={{ width: 105 }}>{s}</small>
+              <svg
+                viewBox="0 0 540 48"
+                className="grow"
+                height="48"
+                preserveAspectRatio="none"
+              >
+                {series(6, (k) => (
+                  <path key={k} d={"M" + k * 90 + " 0V48"} stroke={line} />
+                ))}
+                <path
+                  d={
+                    "M0 37h" +
+                    (j * 22 + 12) +
+                    "V13h31v11h35V7h" +
+                    (j * 6 + 28) +
+                    "V37H540"
+                  }
+                  stroke={col[j]}
+                  strokeWidth="1.6"
+                  fill="none"
+                />
+                <rect
+                  x={12 + j * 22}
+                  y={11}
+                  width={94 + j * 6}
+                  height={26}
+                  fill={col[j] + "1e"}
+                />
+                <path
+                  d={"M" + (153 + (t % 29) * 12) + " 0V48"}
+                  stroke={col[0]}
+                />
+              </svg>
+            </R>
+          ))}
+        </V>
+        <small>
+          {agents[v]}　　 0s　　　　2s　　　　4s　　　　6s　　　　8s
+        </small>
+      </Box>
+    );
+  if (i === 22 || i === 114 || i === 147)
+    return (
+      <V>
+        <Box>
+          <HandoffMap i={i} />
+        </Box>
+        {i !== 114 && (
+          <V c="soft">
+            <small>Context</small>
+            <Grid>
+              {agents.slice(1, i === 147 ? 4 : 7).map((s, j) => (
+                <R key={s}>
+                  <Bot n={j} z={16} />
+                  <small style={{ width: 97 }}>{s}</small>
+                  <div className="grow">
+                    <Bar h={4} v={20 + rnd(j) * 65} n={j} />
+                  </div>
+                </R>
+              ))}
+            </Grid>
+          </V>
+        )}
+      </V>
+    );
+  if (i === 29)
+    return (
+      <Box>
+        {head}
+        <MiniBars n={63} color={muted} h={31} />
+        <V
+          s={{
+            gap: 3,
+            background:
+              "linear-gradient(90deg," +
+              line +
+              " 1px,transparent 1px) 0 0/10% 100%",
+          }}
+        >
+          {series(7, (j) => (
+            <R
+              key={j}
+              s={{ gap: 3, marginLeft: j * 9 + "%", width: 99 - j * 10 + "%" }}
+            >
+              {series(j + 1, (k) => (
+                <div
+                  key={k}
+                  className="click trunc"
+                  onClick={() => S(j)}
+                  style={{
+                    background: col[k % 5] + (j === v ? "36" : "18"),
+                    borderLeft: "2px solid " + col[k % 5],
+                    padding: 5,
+                    fontSize: 11,
+                    flex: 1,
+                  }}
+                >
+                  {agents[(j + k) % 9]}
+                </div>
+              ))}
+            </R>
+          ))}
+        </V>
+      </Box>
+    );
+  if (i === 51)
+    return (
+      <Box>
+        {head}
+        <Rails i={51} rows={7} h={50} />
+      </Box>
+    );
+  if (i === 56)
+    return (
+      <Box>
+        {head}
+        <Rails i={i} rows={3} h={34} />
+        <Grid>
+          <b>Priority　 🔺 Urgent</b>
+          <span>Handoffs　 2/4</span>
+          <span>Runtime　{t}s</span>
+          <span>Steps　 3/4</span>
+        </Grid>
+      </Box>
+    );
+  if (i === 125)
+    return (
+      <Box>
+        {head}
+        <Head a="feature/timeout　→　main">
+          <Tag n={3}>2 conflicts</Tag>
+        </Head>
+        <svg viewBox="0 0 650 235" onClick={() => S((v + 1) % 4)}>
+          {series(4, (j) => {
+            let x = 45 + j * 45,
+              y = [61, 167, 200, 19][j];
+            return (
+              <g key={j}>
+                <path
+                  d={
+                    "M0 116H" +
+                    x +
+                    "C" +
+                    (x + 45) +
+                    " 116 " +
+                    (x + 25) +
+                    " " +
+                    y +
+                    " " +
+                    (x + 72) +
+                    " " +
+                    y +
+                    "H" +
+                    (398 + j * 47) +
+                    "Q" +
+                    (422 + j * 47) +
+                    " " +
+                    y +
+                    " " +
+                    (443 + j * 47) +
+                    " 116H650"
+                  }
+                  fill="none"
+                  stroke={col[j + 1]}
+                  strokeWidth={j === v ? 4 : 2}
+                />
+                <circle cx={x + 124} cy={y} r="6" fill={col[j + 1]} />
+                <text x={x + 139} y={y - 5} fontSize="12" fill={ink}>
+                  {
+                    [
+                      "feature/timeout",
+                      "feature/login",
+                      "release/June",
+                      "fix/header",
+                    ][j]
+                  }
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+      </Box>
+    );
+  if (i === 150)
+    return (
+      <V>
+        {head}
+        <Box>
+          <R>
+            <b>Postgres</b>
+            {space}
+            <small>Migration　 {(t % 20) * 5}%</small>
+            {space}
+            <b>Supabase</b>
+          </R>
+          <div
+            style={{ borderRadius: 12, background: "var(--soft)", height: 33 }}
+          >
+            <div
+              style={{
+                width: "16%",
+                height: 33,
+                marginLeft: (t % 14) * 6 + "%",
+                borderRadius: 11,
+                background: "linear-gradient(#68deff,#1f98fe)",
+                transition: "margin 1.1s",
+              }}
+            >
+              {" "}
+            </div>
+          </div>
+        </Box>
+      </V>
+    );
+  if (
+    i === 39 ||
+    i === 72 ||
+    i === 92 ||
+    i === 115 ||
+    i === 169 ||
+    i === 174 ||
+    i === 93
+  ) {
+    const net = i === 169,
+      tab = i === 92,
+      alert = i === 72,
+      req = i === 115;
+    return (
+      <Box>
+        {head}
+        {net && <MiniBars n={70} color="#b4c9e6" h={33} />}
+        {tab && (
+          <Numbers
+            labels="Total cost|Total tokens|Most expensive"
+            values="$2.18|122k|Plan the request"
+          />
+        )}
+        <V s={{ gap: 0 }}>
+          {series(net ? 11 : i === 93 ? 9 : i === 39 || alert ? 4 : 6, (j) => {
+            let start = alert
+              ? j * 4
+              : req
+                ? [8, 16, 23, 24, 24, 24][j]
+                : i === 39
+                  ? [0, 35, 6, 39][j]
+                  : (j * 65) / (net ? 10 : i === 93 ? 9 : 6);
+            return (
+              <R
+                key={j}
+                c={"click " + (j === v ? "sel" : "")}
+                onClick={() => S(j)}
+                s={{
+                  borderTop: hair,
+                  height: net ? 32 : alert ? 54 : 42,
+                  fontSize: 12,
+                }}
+              >
+                <Brand n={j % 8} z={14} />
+                <span style={{ width: net ? "28%" : "21%" }} className="trunc">
+                  {split(times[i])[j] || jobs[j % 9]}
+                </span>
+                {net && (
+                  <>
+                    <small>{agents[j % 9]}</small>
+                    {space}
+                    <small>GET　 {j + 1}.1s　 200</small>
+                  </>
+                )}
+                <div
+                  className="grow"
+                  style={{
+                    height: "100%",
+                    position: "relative",
+                    background:
+                      "linear-gradient(90deg," +
+                      line +
+                      " 1px,transparent 1px) 0 0/20% 100%",
+                  }}
+                >
+                  <div
+                    style={{
+                      position: "absolute",
+                      top: "30%",
+                      left: start + "%",
+                      height: req || net ? 7 : alert || i === 39 ? 25 : 14,
+                      width:
+                        (alert
+                          ? 72 - start
+                          : i === 39
+                            ? 34
+                            : req
+                              ? j > 3
+                                ? 48
+                                : 8
+                              : net
+                                ? 7
+                                : 9 + rnd(j) * 13) + "%",
+                      background: alert
+                        ? "repeating-linear-gradient(125deg,#ff9fbb30 0 5px,#ffd6e8 5px 6px)"
+                        : col[j % 6] + (req ? "bb" : "36"),
+                      borderLeft: "2px solid " + col[j % 6],
+                      borderRadius: 3,
+                      fontSize: 11,
+                      paddingLeft: 5,
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    {alert
+                      ? [
+                          "Waiting for review",
+                          "Needs input",
+                          "Confirm action",
+                          "Send approval",
+                        ][j]
+                      : i === 39
+                        ? jobs[j].slice(0, 12)
+                        : tab
+                          ? "$0.0" + j
+                          : ""}
+                  </div>
+                  {i === 93 && j < 8 && (
+                    <div
+                      style={{
+                        position: "absolute",
+                        top: "50%",
+                        left: start + 5 + "%",
+                        height: "100%",
+                        width: "6%",
+                        borderTop: hair,
+                        borderRight: "1px solid #999",
+                      }}
+                    />
+                  )}
+                  <i
+                    style={{
+                      position: "absolute",
+                      left: req ? "24%" : alert ? "72%" : 65 + (t % 28) + "%",
+                      height: "100%",
+                      borderLeft: "1px solid #408cfd",
+                    }}
+                  />
+                </div>
+                {(req || alert || tab) && (
+                  <small>
+                    {tab
+                      ? j + 2 + "K　 $0." + j + 3
+                      : alert
+                        ? j + 4 + " min"
+                        : (j + 1) * 92 + "ms"}
+                  </small>
+                )}
+              </R>
+            );
+          })}
+        </V>
+        {req && <R c="soft">First token　1.1 s{space}21.1 tok/s</R>}
+      </Box>
+    );
+  }
+  return <Timing i={i} />;
+}
+function Dialogues({ i }) {
+  const [v, S] = state(0),
+    [show, O] = state(false),
+    [text, T] = state(""),
+    [items, A] = state([]);
+  if (i === 38 || i === 113)
+    return (
+      <Box
+        c="appear"
+        key={v}
+        s={{
+          boxShadow:
+            i === 38
+              ? "0 -9px 0 -3px var(--soft),0 -17px 0 -6px var(--hover),var(--sh)"
+              : "var(--sh)",
+        }}
+      >
+        <Head
+          a={i === 38 ? "Issues　 ·　 #" + (41 + v) : "Billing"}
+          icon={<Bot n={v} />}
+        >
+          {i === 113 ? (
+            <R>
+              <Face />
+              <Bot />
+              <Brand n={4} />
+            </R>
+          ) : (
+            <small>12m ago</small>
+          )}
+        </Head>
+        <b>{i === 113 ? "Tyler Brooks" : jobs[v + 1]}</b>
+        {i === 38 && (
+          <p>
+            {
+              [
+                "Customers report an error during checkout when they switch between plans.",
+                "Invoices are missing the correct currency.",
+                "The public page is loading slowly.",
+              ][v % 3]
+            }
+          </p>
+        )}
+        <R>
+          <small>
+            {i === 113
+              ? "Waiting 3:10　 ·　 Email #204"
+              : "▲ High　 ·　 3 comments"}
+          </small>
+          {space}
+          <B
+            dark={i === 113}
+            act={() => {
+              S((v + 1) % 6);
+              O(!show);
+            }}
+          >
+            {i === 38 ? "Next issue →" : show ? "Return" : "Take over"}
+          </B>
+        </R>
+      </Box>
+    );
+  if (i === 67 || i === 96 || i === 135)
+    return (
+      <V>
+        {i === 67 && (
+          <Box>
+            <Head a="Approvals">
+              <Tag n={2}>2 waiting</Tag>
+            </Head>
+            <small>2 pending　　　 4 resolved　　　　 1 high risk</small>
+          </Box>
+        )}
+        {!show ? (
+          <Box>
+            <Head
+              a={
+                i === 67
+                  ? "Change prices in pricing.ts"
+                  : i === 96
+                    ? "Which layout should we use?"
+                    : "Coder wants to push to main"
+              }
+              b="Review before continuing"
+              icon={<Brand />}
+            >
+              <Tag n={2}>Waiting</Tag>
+            </Head>
+            {i === 67 ? (
+              <pre className="soft mono">
+                export const prices = [<br />
+                <del style={{ color: col[6] }}>− basic　 19</del>
+                <br />
+                <span style={{ color: col[3] }}>+ basic　 24</span>
+                <br />　 pro　　 79
+                <br />]
+              </pre>
+            ) : i === 96 ? (
+              <Grid n={3}>
+                {map("Minimal|Sidebar|Analytics", (s, j) => (
+                  <Box
+                    key={s}
+                    c="click"
+                    onClick={() => S(j)}
+                    s={{ padding: 10, borderColor: v === j ? col[0] : line }}
+                  >
+                    <MiniBars color={line} n={j + 3} h={69} />
+                    {s}
+                  </Box>
+                ))}
+              </Grid>
+            ) : (
+              <>
+                <p>Write access is required to update the release branch.</p>
+                {map("src/billing.ts|config/plans.json|README.md", (s) => (
+                  <R key={s}>
+                    <G n={14} />
+                    {s}
+                    {space}
+                    <small>+18　−4</small>
+                  </R>
+                ))}
+                <Tabs labels="Just once|1 hour|Always" v={v} set={S} />
+              </>
+            )}
+            <R>
+              <B
+                act={() => {
+                  T("Declined");
+                  O(true);
+                }}
+              >
+                Decline
+              </B>
+              {space}
+              <B
+                dark
+                act={() => {
+                  T("Approved");
+                  O(true);
+                }}
+              >
+                {i === 135 ? "Allow for 1 hour" : "Approve"}
+              </B>
+            </R>
+          </Box>
+        ) : (
+          <B act={() => O(false)}>{text}　　 Undo</B>
+        )}
+        {i === 96 && <Chat />}
+      </V>
+    );
+  if (i === 82)
+    return (
+      <Box>
+        <Head a="Comments">
+          <G n={11} />
+        </Head>
+        <Tabs labels="All|Questions|Edits" v={v} set={S} />
+        {[
+          "Can we ship this on Friday?",
+          "The new pricing looks good.",
+          ...items,
+        ].map((s, j) =>
+          v && j % 2 !== v - 1 ? null : (
+            <V key={j}>
+              <Head a={ppls[j % 6]} b={s} icon={<Face n={j} />} />
+              <B c="flat" act={() => T("@" + ppls[j % 6] + " ")}>
+                Reply
+              </B>
+            </V>
+          ),
+        )}
+        <R>
+          <input
+            className="grow"
+            value={text}
+            onChange={(e) => T(e.target.value)}
+            placeholder="Write a comment…"
+          />
+          <B
+            act={() => {
+              if (text) A([...items, text]);
+              T("");
+            }}
+          >
+            ↑
+          </B>
+        </R>
+      </Box>
+    );
+  if (i === 162)
+    return (
+      <V s={{ maxWidth: 450, margin: "auto" }}>
+        <Box>
+          <Head
+            a="Q3 Board Report"
+            b="Updated 2 minutes ago"
+            icon={<G n={14} />}
+          />
+          <Grid>
+            {map("Save draft|Delete file|Upload report|Sync", (s, j) => (
+              <B
+                key={s}
+                act={() => {
+                  S(j);
+                  O(false);
+                }}
+              >
+                <G n={[14, 32, 7, 16][j]} />
+                {s}
+              </B>
+            ))}
+          </Grid>
+        </Box>
+        <small>Move over the notification to expand</small>
+        {!show && (
+          <Box c="toastpile" key={v}>
+            <Head
+              a={
+                [
+                  "File moved to trash",
+                  "File deleted",
+                  "Report uploaded",
+                  "Sync complete",
+                ][v]
+              }
+              icon={<G n={14} />}
+              b="Changes saved locally"
+            >
+              <B act={() => O(true)}>Undo</B>
+            </Head>
+          </Box>
+        )}
+      </V>
+    );
+  if (i === 155)
+    return (
+      <Box>
+        <Head a="Setup guide">
+          <small>{items.length}/6</small>
+        </Head>
+        <Bar v={(items.length / 6) * 100} />
+        {map(
+          "Set up your workspace|Set up billing|Verify your domain",
+          (s, j) => (
+            <V key={s} c="hr">
+              <B c="row" act={() => S(j)}>
+                {s}
+                {space}⌄
+              </B>
+              {v === j &&
+                jobs.slice(j * 2, j * 2 + 2).map((x) => (
+                  <R key={x}>
+                    <input
+                      type="checkbox"
+                      checked={items.includes(x)}
+                      onChange={() =>
+                        A(
+                          items.includes(x)
+                            ? items.filter((a) => a !== x)
+                            : [...items, x],
+                        )
+                      }
+                    />
+                    {x}
+                  </R>
+                ))}
+            </V>
+          ),
+        )}
+      </Box>
+    );
+  if (i === 87)
+    return (
+      <Box>
+        <Head a="Parallel work">
+          <Tag n={4}>Watching for overlaps</Tag>
+        </Head>
+        <Grid n={5} s={{ gap: 0 }}>
+          {series(30, (j) => (
+            <B
+              c="flat"
+              key={j}
+              act={() => S(j)}
+              style={{ border: hair, borderRadius: 0, fontSize: 11 }}
+            >
+              {j < 5
+                ? ["Files", "Claude", "Codex", "Writer", "Design"][j]
+                : j % 5 === 0
+                  ? [
+                      "",
+                      "main.ts",
+                      "theme.css",
+                      "app.tsx",
+                      "settings",
+                      "api.ts",
+                    ][j / 5]
+                  : j === v
+                    ? "Conflict"
+                    : j % 4
+                      ? ""
+                      : "━━"}
+            </B>
+          ))}
+        </Grid>
+        <small style={{ padding: 55, textAlign: "center" }}>
+          {v
+            ? "Review changes in selected file"
+            : "Watching for agents to overlap"}
+        </small>
+      </Box>
+    );
+  return <Form i={i} />;
+}
+
+function Widget({ i, clean = true }) {
+  if ([71, 76, 90, 99, 106, 147, 156].includes(i)) return <CasePanel i={i} />;
+  if (nets[i]) return <Circuit i={i} />;
+  if (i === 43) return <Subway />;
+  if (i === 85) return <BrowserTask />;
+  if ([38, 67, 82, 87, 96, 113, 135, 155, 162].includes(i))
+    return <Dialogues i={i} />;
+  if (
+    [
+      20, 23, 27, 28, 32, 37, 40, 44, 45, 48, 49, 55, 57, 58, 59, 62, 69, 79,
+      83, 88, 90, 101, 102, 112, 124, 128, 130, 133, 134, 139, 140, 144, 146,
+      152, 153,
+    ].includes(i)
+  )
+    return <Feed i={i} />;
+  if (metrics[i] || [89, 91, 108, 111, 143, 154, 167].includes(i))
+    return <Measurement i={i} />;
+  if (times[i] || [22, 125, 147, 150].includes(i)) return <Timelines i={i} />;
+  if ([25, 33, 46, 63, 148].includes(i)) return <Tree i={i} />;
+  if (i === 35) return <Board i={i} />;
+  if ([75, 95].includes(i)) return <Cal i={i} />;
+  if ([80, 81, 117, 129].includes(i)) return <Picker i={i} />;
+  if ([65, 77, 78, 122, 145, 149, 160, 173, 175].includes(i))
+    return <Chat i={i} />;
+  if (i === 66) return <Approve i={i} clean={clean} />;
+  if ([68, 104, 116, 118, 138, 151, 158].includes(i)) return <Form i={i} />;
+  if (i === 94) return <Sheet i={i} />;
+  return <ListDemo i={i} />;
+}
+function Board({ i }) {
+  const [view, Vw] = state(0),
+    [sel, S] = state(i === 35 ? 0 : -1),
+    [search, F] = state(""),
+    [list, L] = state(
+      split(
+        "Migrate users table|Review PR #482|Weekly metrics digest|Clean up CRM contacts|Release notes v2.4|Fix billing webhook|Update copy|Check mobile spacing",
+      )
+        .slice(0, i === 35 ? 6 : 8)
+        .map((name, j) => ({ name, id: j, c: j % 3 })),
+    );
+  const team = i === 102 || i === 203,
+    labels = split(
+      team
+        ? "Scout|Coder|Reviewer"
+        : i === 246
+          ? "High|Medium|Low"
+          : i === 18
+            ? "Backlog|In progress|Done"
+            : "Needs you|Running|Done",
+    );
+  function move(id, c) {
+    L(list.map((t) => (t.id === id ? { ...t, c } : t)));
+    S(-1);
+  }
+  function add() {
+    L([
+      ...list,
+      {
+        id: list.length,
+        name: search || "New task " + (list.length + 1),
+        c: 0,
+      },
+    ]);
+    F("");
+  }
+  return (
+    <V>
+      <Head a={i === 35 ? "Agents  /  Agent inbox" : title(i)}>
+        {i !== 35 && (
+          <input
+            aria-label="Find task"
+            placeholder="Find or create a task"
+            value={search}
+            onChange={(e) => F(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") add();
+            }}
+          />
+        )}
+        <Tabs labels="Board|List" v={view} set={Vw} />
+        {i !== 35 && (
+          <B act={add}>
+            <G n={3} />
+          </B>
+        )}
+      </Head>
+      <Grid n={view ? 1 : 3} s={{ alignItems: "start" }}>
+        {labels.map((label, k) => (
+          <V
+            c="soft"
+            key={k}
+            s={{ padding: 7, gap: 8 }}
+            onDragOver={(e) => e.preventDefault()}
+            onDrop={(e) => move(+e.dataTransfer.getData("text/plain"), k)}
+          >
+            <R s={{ padding: 6 }}>
+              {team ? (
+                <Bot n={k} />
+              ) : (
+                <i className="dot" style={{ background: col[[4, 0, 3][k]] }} />
+              )}
+              <small>{label.toUpperCase()}</small>
+              {space}
+              {list.filter((x) => x.c === k).length}
+            </R>
+            {list
+              .filter(
+                (x) =>
+                  x.c === k &&
+                  x.name.toLowerCase().includes(search.toLowerCase()),
+              )
+              .map(({ id, name }) => (
+                <Box
+                  key={id}
+                  c="click appear"
+                  draggable
+                  onDragStart={(e) =>
+                    e.dataTransfer.setData("text/plain", String(id))
+                  }
+                  onClick={() => S(sel === id ? -1 : id)}
+                  s={{ padding: 13, gap: 9, fontSize: 13 }}
+                >
+                  <Head a={name} icon={<Bot n={id} z={20} />} />
+                  {!view && (
+                    <small>
+                      {
+                        [
+                          "Split users into accounts and profiles.",
+                          "Check the tests and review billing changes.",
+                          "Share key results with the team.",
+                        ][id % 3]
+                      }
+                    </small>
+                  )}
+                  <R>
+                    <Tag n={[2, 0, 1][k]} />
+                    <small>
+                      {id + 2}m {15 + id}s
+                    </small>
+                    {space}
+                    <Face n={id} z={20} />
+                  </R>
+                  {id === sel && (
+                    <V c="hr appear">
+                      {map(
+                        "Inspect database schema|Create the migration|Test in staging",
+                        (s, j) => (
+                          <small className="lineup" key={s}>
+                            {s} · {j + 1}m
+                          </small>
+                        ),
+                      )}
+                      <R>
+                        {labels.map(
+                          (l, j) =>
+                            j !== k && (
+                              <B
+                                key={l}
+                                dark={j === 2}
+                                act={(e) => {
+                                  e.stopPropagation();
+                                  move(id, j);
+                                }}
+                              >
+                                {i === 35 && k === 0
+                                  ? j === 1
+                                    ? "Reject"
+                                    : "Approve"
+                                  : l}
+                              </B>
+                            ),
+                        )}
+                      </R>
+                    </V>
+                  )}
+                </Box>
+              ))}
+          </V>
+        ))}
+      </Grid>
+    </V>
+  );
+}
+function Chat({ i = 77, initial = "" }) {
+  const [links, U] = state(false),
+    [text, T] = state(initial),
+    [entries, E] = state([]),
+    [mode, M] = state(false),
+    [open, O] = state(false),
+    [model, A] = state(0),
+    [hold, H] = state(false);
+  const mail = i === 122,
+    voice = i === 173,
+    writing = i === 175,
+    answer = [65, 78, 145, 149].includes(i),
+    feed = i === 79 || i === 82;
+  const msg =
+    i === 145
+      ? "Roll the new billing page out in three steps. First, ship to a small internal team for a week and watch checkout errors."
+      : mail
+        ? "Hello Lena, here is the updated proposal for our launch. We can start on Monday and have the first draft ready by Thursday."
+        : "Alfama is ideal for a relaxed team dinner, while Baixa is a better base for the workshop. Both are a short walk from the river.";
+  const [count, C] = state(25);
+  useEffect(() => {
+    if (hold || (!mail && !answer)) return;
+    const h = setInterval(
+      () =>
+        C((v) => {
+          if (v >= msg.length) {
+            clearInterval(h);
+            return v;
+          }
+          return v + 2;
+        }),
+      52,
+    );
+    return () => clearInterval(h);
+  }, [hold, msg, entries]);
+  function send() {
+    if (!text.trim()) return;
+    E([...entries, text]);
+    T("");
+    C(0);
+    H(false);
+  }
+  const compose = (
+    <Box
+      s={{
+        gap: 14,
+        padding: 14,
+        background: paper,
+        boxShadow: "0 2px 6px #13183106",
+      }}
+    >
+      <textarea
+        style={{
+          resize: "none",
+          border: 0,
+          width: "100%",
+          background: "transparent",
+        }}
+        rows={2}
+        placeholder={i === 82 ? "Write a comment…" : "Start by typing…"}
+        value={text}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" && !e.shiftKey) {
+            e.preventDefault();
+            send();
+          }
+        }}
+        onChange={(e) => T(e.target.value)}
+      />
+      <R>
+        <B c="flat" aria-label="Connect apps" act={() => U(!links)}>
+          <G n={3} />
+        </B>
+        <B act={() => M(!mode)} c={mode ? "blue sel" : "flat"}>
+          <G n={28} />
+          {mode ? "Approval on" : "Request approval"}
+        </B>
+        {space}
+        <select
+          aria-label="Model"
+          value={model}
+          onChange={(e) => A(+e.target.value)}
+        >
+          {map("Auto|Claude|Gemini|Llama", (s, j) => (
+            <option value={j} key={s}>
+              {s}
+            </option>
+          ))}
+        </select>
+        <B c="flat" act={() => O(!open)}>
+          <G n={19} />
+        </B>
+        <B disabled={!text.trim()} aria-label="Send" dark={!!text} act={send}>
+          <G n={7} />
+        </B>
+      </R>
+      {links && (
+        <V role="menu" c="soft appear">
+          {[2, 4, 6].map((j) => (
+            <Head a={appNames[j]} key={j} icon={<Brand n={j} />}>
+              <Switch />
+            </Head>
+          ))}
+        </V>
+      )}
+      {open && <Wave count={48} />}
+    </Box>
+  );
+  if (i === 145)
+    return (
+      <V>
+        <R>
+          {space}
+          <span className="soft">
+            How should we roll out the new billing page?
+          </span>
+        </R>
+        <Head a="Atlas　 Writing" icon={<Bot />}>
+          <Tag n={hold ? 4 : count >= msg.length ? 1 : 0}>
+            {hold ? "Stopped" : count >= msg.length ? "Complete" : "Streaming"}
+          </Tag>
+        </Head>
+        <p style={{ fontSize: 17, minHeight: 88 }}>
+          {msg.slice(0, count)}
+          {!hold && count < msg.length ? " ▌" : ""}
+        </p>
+        <R>
+          <B act={() => H(!hold)}>{hold ? "Continue" : "Stop"}</B>
+          <B
+            act={() => {
+              C(0);
+              H(false);
+              E([...entries]);
+            }}
+          >
+            Retry
+          </B>
+          {space}
+          <small>{Math.ceil(count / 4)} tokens</small>
+        </R>
+      </V>
+    );
+  if (i === 78)
+    return (
+      <Box>
+        <Head a="Sources　 ·　 3 pages" />
+        <p>{msg}</p>
+        {map(
+          "Stay in Alfama to explore the old city.|Book meeting space near Baixa.|Travel by tram to the waterfront.",
+          (s, j) => (
+            <R
+              key={j}
+              aria-label={"Source " + (j + 1)}
+              c="click"
+              onMouseEnter={() => A(j)}
+              onClick={() => O(!open)}
+            >
+              <span
+                style={{
+                  background: model === j ? "#6ca5ff26" : "transparent",
+                  padding: 4,
+                }}
+              >
+                {s}
+              </span>
+              <Tag n={5}>{j + 1}</Tag>
+            </R>
+          ),
+        )}
+        <Box>
+          <Head
+            a={["Historic Lisbon", "Meeting spaces", "Travel guide"][model]}
+            b={
+              open ? "Excerpt · " + msg : "Click a citation to read the excerpt"
+            }
+            icon={<Brand n={model + 2} />}
+          />
+        </Box>
+        <B>Follow up →</B>
+      </Box>
+    );
+  if (i === 160)
+    return (
+      <V>
+        <ThinkingLoader
+          phases={[
+            "Thinking",
+            "Searching the web",
+            "Reading sources",
+            "Writing summary",
+          ]}
+          loop
+        />
+        <small>Browsing</small>
+        <R c="wraps">
+          {map(
+            "Alfama · Airbnb|Lisbon guide|Hotels in Baixa|Travel notes",
+            (s, j) => (
+              <B key={s} act={() => A(j)} c={j === model ? "sel" : ""}>
+                <Brand n={j + 2} />
+                {s}
+              </B>
+            ),
+          )}
+        </R>
+        <small>
+          {
+            [
+              "Comparing prices",
+              "Checking neighborhoods",
+              "Reviewing rooms",
+              "Preparing notes",
+            ][model]
+          }
+        </small>
+      </V>
+    );
+  if (voice)
+    return (
+      <Box>
+        <Head a="Atlas　 ·　 Billing support" icon={<Bot />}>
+          <B act={() => H(!hold)}>{hold ? "Resume" : "Pause"}</B>
+        </Head>
+        <p>Atlas　　 The renewal ran before the switch was applied.</p>
+        <p>Maya　　 Thanks, I will check now.</p>
+        <R>
+          <Face />
+          <Wave active={!hold} />
+          <small>04.3s</small>
+        </R>
+        <R c="blue">
+          <Bot />
+          <Wave active={!hold} count={49} />
+          <small>02.8s</small>
+        </R>
+        <small>625 ms　 ·　 176 ms audio latency</small>
+      </Box>
+    );
+  if (mail)
+    return (
+      <Box>
+        <Head a="From　 Lena Hartmann" icon={<G n={9} />}>
+          <Tag n={count >= msg.length ? 1 : 0}>
+            {count >= msg.length ? "Draft" : "Writing"}
+          </Tag>
+        </Head>
+        <R>
+          To <Face />
+          <Face n={1} /> Maya Chen <small>lena@example.com</small>
+        </R>
+        <b className="hr">Subject　　 Launch proposal</b>
+        <small className="blue">Prompt　 ·　 Draft a brief reply</small>
+        <p
+          style={{ minHeight: 115 }}
+          contentEditable
+          suppressContentEditableWarning
+        >
+          {msg.slice(0, count)}
+        </p>
+        <R>
+          <Brand n={14} /> Launch plan.pdf{space}
+          <B act={() => C(0)}>Rewrite</B>
+          <B dark act={() => toast("메일 전송 시뮬레이션")}>
+            Send
+          </B>
+        </R>
+      </Box>
+    );
+  return (
+    <V
+      s={{
+        gap: 11,
+        ...(writing
+          ? {
+              background:
+                "linear-gradient(165deg,var(--card) 28%,#fa7fb723,#877fff30)",
+              padding: 18,
+              borderRadius: 16,
+              border: "1px solid " + line,
+            }
+          : {}),
+      }}
+    >
+      {writing && (
+        <>
+          <Head a="Assist" b="Your writing companion" icon={<Bot />} />
+          <div style={{ height: 161 }} />
+          <b>What should we write?</b>
+          <R c="wraps">
+            {map(
+              "Draft a reply|Make it shorter|Fix my tone|Summarize",
+              (s, j) => (
+                <B key={j} act={() => T(s)}>
+                  {s}
+                </B>
+              ),
+            )}
+          </R>
+        </>
+      )}
+      {i === 149 ? (
+        <Box>
+          <R>
+            {space}
+            <span className="soft">Plan four days in Lisbon for our team.</span>
+          </R>
+          <Head a="Trip planner" icon={<Bot />} />
+          <p>{msg.slice(0, count)}</p>
+          <R>
+            <B act={() => H(!hold)}>{hold ? "Continue" : "Stop"}</B>
+            <B act={() => T("Add a packing list")}>Add a packing list</B>
+          </R>
+        </Box>
+      ) : (
+        answer && (
+          <>
+            <b>Where should we host the team offsite in Lisbon?</b>
+            <Grid n={3}>
+              {map("Airbnb|Wikipedia|Booking.com", (s, j) => (
+                <Box
+                  key={j}
+                  c="click"
+                  s={{
+                    padding: 10,
+                    borderColor: model === j ? col[0] : line,
+                    gap: 7,
+                  }}
+                  onClick={() => A(j)}
+                >
+                  <Brand n={j + 2} />
+                  <small>{s} · Lisbon guide</small>
+                  <b>
+                    {
+                      ["Where to stay", "Lisbon offsite ideas", "Booking tips"][
+                        j
+                      ]
+                    }
+                  </b>
+                </Box>
+              ))}
+            </Grid>
+            <p>
+              {msg.slice(0, count)}{" "}
+              <B act={() => A((Number(model) + 1) % 3)}>
+                {Number(model) + 1 || 1}
+              </B>
+            </p>
+            <small className="soft">
+              {
+                [
+                  "Two houses near Alfama",
+                  "Historic city centre",
+                  "Hotels close to the metro",
+                ][model]
+              }
+            </small>
+            <R>
+              <B act={() => H(!hold)}>{hold ? "Continue" : "Stop"}</B>
+              <B
+                act={() => {
+                  C(0);
+                  H(false);
+                  E([...entries]);
+                }}
+              >
+                <G n={16} />
+                Regenerate
+              </B>
+              <B act={() => navigator.clipboard?.writeText(msg)}>
+                <G n={20} />
+              </B>
+            </R>
+          </>
+        )
+      )}
+      {feed &&
+        map(
+          i === 79
+            ? "Researcher → Writer|Writer → Planner|Planner → You"
+            : "Lena Hartmann|Noah Patel|Maya Chen",
+          (s, j) => (
+            <Box key={s}>
+              <Head
+                icon={i === 79 ? <Bot n={j} /> : <Face n={j} />}
+                a={s}
+                b={
+                  [
+                    "I found six sources for the brief.",
+                    "The draft is ready for feedback.",
+                    "Could we shorten the title?",
+                  ][j]
+                }
+              >
+                <B act={() => A(j)}>{model === j ? "✓ Resolved" : "Resolve"}</B>
+              </Head>
+            </Box>
+          ),
+        )}
+      {entries.map((s, j) => (
+        <V key={j} c="appear">
+          <R>
+            {space}
+            <span className="soft">{s}</span>
+          </R>
+          <Head
+            a={feed ? "Comment added" : "Draft ready"}
+            b={
+              feed
+                ? "Just now"
+                : "I’ll start with “" + s + "” and use the project brief."
+            }
+            icon={<Bot />}
+          />
+        </V>
+      ))}
+      {(!answer || i === 149) && compose}
+      {i === 77 && (
+        <R>
+          <small>Work in a folder</small>
+          {space}
+          <small>Connect apps</small>
+          <Brand n={4} />
+          <Brand n={14} />
+          <Brand n={6} />
+        </R>
+      )}
+    </V>
+  );
+}
+function Picker({ i }) {
+  const [q, Q] = state(""),
+    [v, S] = state(0),
+    [chosen, T] = state([]),
+    [extra, E] = state([]);
+  const list = [
+    ...(i === 80
+      ? ppls
+      : i === 129
+        ? ["Claude Sonnet", "Gemini Pro", "DeepSeek", "Llama", "Mistral"]
+        : i === 81
+          ? [
+              "New project",
+              "Schedule meeting",
+              "Add to Linear",
+              "Write email",
+              "Search files",
+              "Open settings",
+            ]
+          : appNames.slice(0, 9)),
+    ...extra,
+  ];
+  const filtered = list.filter((n) =>
+    n.toLowerCase().includes(q.toLowerCase()),
+  );
+  function toggle(n) {
+    T(chosen.includes(n) ? chosen.filter((x) => x !== n) : [...chosen, n]);
+  }
+  return (
+    <Box>
+      {i === 80 && <small>Reviewers</small>}
+      {i === 129 && <Head a={list[v] || "Model"} icon={<Brand n={7} />} />}
+      <R>
+        <G n={0} />
+        <input
+          className="grow"
+          placeholder={
+            i === 129
+              ? "Find a model"
+              : i === 80
+                ? "Choose reviewers…"
+                : "Type a command or search…"
+          }
+          value={q}
+          onChange={(e) => {
+            Q(e.target.value);
+            S(0);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowDown") S((v + 1) % filtered.length || 0);
+            if (e.key === "ArrowUp") S(Math.max(v - 1, 0));
+            if (e.key === "Enter" && filtered[v]) toggle(filtered[v]);
+          }}
+        />
+      </R>
+      {i === 117 && (
+        <R c="center soft">
+          <Brand n={v} z={31} />
+          ······
+          <G n={24} />
+          ······
+          <Bot z={40} />
+        </R>
+      )}
+      {chosen.length > 0 && (
+        <R c="wraps">
+          {chosen.map((s) => (
+            <B act={() => toggle(s)} key={s}>
+              {s} ×
+            </B>
+          ))}
+        </R>
+      )}
+      <Grid n={i === 117 ? 2 : 1}>
+        <V s={{ gap: 3, maxHeight: 390, overflow: "auto" }}>
+          {filtered.map((s, j) => (
+            <B
+              key={s}
+              c={"row " + (j === v ? "sel" : "")}
+              onMouseEnter={() => S(j)}
+              act={() => toggle(s)}
+            >
+              {i === 80 ? (
+                <Face n={j} />
+              ) : (
+                <Brand n={i === 129 ? [0, 7, 9, 8, 11][j] : j} />
+              )}
+              {s}
+              {space}
+              {i === 80 ? (
+                <small>{agents[j % 9]}</small>
+              ) : i === 129 ? (
+                <small>{"▮".repeat(2 + j)}</small>
+              ) : null}
+              {chosen.includes(s)
+                ? "✓"
+                : i === 81
+                  ? "⌘ " + (j + 1)
+                  : i === 117
+                    ? "Connect"
+                    : ""}
+            </B>
+          ))}
+          {!filtered.length && (
+            <B
+              act={() => {
+                E([...extra, q]);
+                Q("");
+              }}
+            >
+              ＋ Create {q}
+            </B>
+          )}
+        </V>
+        {i === 117 && (
+          <V c="soft">
+            <Head a={list[v] || "Integration"} icon={<Brand n={v} z={34} />} />
+            <p>
+              Use this integration to read files, organize resources and create
+              tasks.
+            </p>
+            <small>✓ Search projects</small>
+            <small>✓ Read activity</small>
+            <small>✓ Add new issues</small>
+            <B dark act={() => toggle(filtered[v])}>
+              {chosen.includes(filtered[v]) ? "Disconnect" : "Connect"}
+            </B>
+          </V>
+        )}
+      </Grid>
+      {i === 81 && (
+        <small>↑ ↓　Navigate　　　 ↵ Select　　　　　　　 Esc Close</small>
+      )}
+      {i === 129 && (
+        <>
+          <Grid n={3}>
+            {map("Speed|Quality|Cost", (s, j) => (
+              <V key={s}>
+                <small>{s}</small>
+                <Bar v={24 + 72 * rnd(v + j)} n={j} />
+              </V>
+            ))}
+          </Grid>
+          <Switch label="Extended thinking" />
+        </>
+      )}
+    </Box>
+  );
+}
+function Approve({ i, clean }) {
+  const [result, set] = state(""),
+    [sel, S] = state(0),
+    [timer, P] = state(false),
+    seconds = useClock(timer || result ? 0 : 1000);
+  const Btn = clean ? Button : Raised;
+  const ref = useRef(null);
+  useEffect(() => {
+    const key = (e) => {
+      if (
+        i !== 66 ||
+        !(
+          ref.current?.matches(":hover,:focus-within") ||
+          ref.current?.closest(".detail")
+        ) ||
+        e.target.closest("input,textarea,select")
+      )
+        return;
+      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+        set("Approved");
+        return;
+      }
+      if (e.ctrlKey || e.metaKey) return;
+      if (!result && ["a", "d"].includes(e.key.toLowerCase()))
+        set(e.key.toLowerCase() === "a" ? "Approved" : "Declined");
+    };
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, [result, i]);
+  const [a, b] = {
+    38: ["Fix checkout regression", "PR #482 · 124 users affected"],
+    66: [
+      "Send the weekly report?",
+      "The agent will send one email to the design team.",
+    ],
+    67: ["Apply these changes?", "Gate 2 of 4 · Production"],
+    96: ["Which approach should I take?", "Choose one option to continue."],
+    113: ["Take over this conversation?", "Maya has been waiting for 3m 42s."],
+    135: [
+      "Allow access to GitHub?",
+      "Atlas needs permission to read pull requests.",
+    ],
+    146: ["Review requested actions", "3 decisions · Highest risk first"],
+  }[i];
+  return (
+    <div ref={ref}>
+      <Box
+        onMouseEnter={() => P(true)}
+        onMouseLeave={() => P(false)}
+        s={{
+          boxShadow: [38, 67].includes(i)
+            ? "0 9px 0 -3px var(--hover),0 15px 0 -4px var(--line),var(--sh)"
+            : "var(--sh)",
+        }}
+      >
+        <Head a={a} b={b} icon={i === 113 ? <Face /> : <Bot />}>
+          <Tag n={result ? 1 : 2}>{result || "Review"}</Tag>
+        </Head>
+        {!result ? (
+          <>
+            {[96, 135, 146].includes(i) ? (
+              map(
+                i === 96
+                  ? "Start with a prototype|Create a complete plan|Ask the team"
+                  : i === 135
+                    ? "Once|For one hour|Always"
+                    : "Update production access|Send renewal emails|Create a ticket",
+                (s, j) => (
+                  <B
+                    key={s}
+                    act={() => S(j)}
+                    c={"row " + (j === sel ? "sel" : "")}
+                  >
+                    {j + 1}　{s}
+                    {space}
+                    {sel === j ? "✓" : ""}
+                  </B>
+                ),
+              )
+            ) : (
+              <V c="soft">
+                <R>
+                  <Brand n={i === 66 ? 4 : 1} />
+                  {i === 66
+                    ? "Mia, Jonas, Aria　 + 3 recipients"
+                    : i === 113
+                      ? "Conversation history"
+                      : "checkout / pricing.ts"}
+                </R>
+                <small>
+                  {i === 66
+                    ? "Subject　 This week’s highlights　 ·　 Today, 09:00"
+                    : i === 113
+                      ? "The billing agent requested a human review."
+                      : "− 2 lines    + 16 lines · Review required"}
+                </small>
+              </V>
+            )}
+            <R>
+              <input type="checkbox" />
+              <small>Ctrl ↵　·　Allow　{Math.max(0, 90 - seconds)} s</small>
+              {space}
+              <Btn
+                size="sm"
+                variant="secondary"
+                onClick={() => set("Declined")}
+              >
+                Decline
+              </Btn>
+              <Btn size="sm" onClick={() => set("Approved")}>
+                {i === 113 ? "Take over" : i === 38 ? "Resolve" : "Approve"}
+              </Btn>
+            </R>
+          </>
+        ) : (
+          <R c="appear">
+            <G n={12} />
+            {result}
+            {space}
+            <B act={() => set("")}>Undo</B>
+          </R>
+        )}
+      </Box>
+    </div>
+  );
+}

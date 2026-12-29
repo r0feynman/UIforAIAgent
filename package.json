@@ -1,0 +1,20 @@
+{
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "@hugeicons/core-free-icons": "^4.5.2",
+    "@hugeicons/react": "^1.1.11",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "simple-icons": "^16.42.0",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  },
+  "devDependencies": {
+    "prettier": "3.10.3",
+    "rolldown": "1.1.5"
+  },
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "private": true
+}

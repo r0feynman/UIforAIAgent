@@ -1,0 +1,43 @@
+import { rolldown } from "rolldown";
+import { resolve } from "node:path";
+import { readFileSync as read, writeFileSync as write } from "node:fs";
+const bundle = await rolldown({
+  input: "main.tsx",
+  platform: "browser",
+  resolve: { modules: [resolve("node_modules"), "node_modules"] },
+  transform: {
+    jsx: { runtime: "automatic" },
+    define: { "process.env.NODE_ENV": '"production"' },
+  },
+});
+const { output } = await bundle.generate({ format: "iife", minify: true });
+await bundle.close();
+const font = read(
+  "node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
+).toString("base64");
+const notes = [
+  "./affectui-source/LICENSE",
+  "node_modules/react/LICENSE",
+  "node_modules/react-dom/LICENSE",
+  "node_modules/scheduler/LICENSE",
+  "node_modules/@fontsource-variable/inter/LICENSE",
+  "node_modules/@hugeicons/core-free-icons/LICENSE.md",
+  "node_modules/@hugeicons/react/LICENSE.md",
+  "node_modules/simple-icons/LICENSE.md",
+  "node_modules/world-atlas/LICENSE",
+  "node_modules/topojson-client/LICENSE",
+]
+  .map((file) => read(file, "utf8"))
+  .join("\n");
+write(
+  "index.html",
+  '<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>affectUI · UI 갤러리</title><style>@font-face{font-family:Inter;src:url(data:font/woff2;base64,' +
+    font +
+    ') format("woff2");font-weight:100 900}' +
+    read("gallery.css", "utf8") +
+    '</style><body><div id="root"></div><script type="text/plain" id="licenses">' +
+    notes +
+    "</script><script>" +
+    output[0].code.replace(/<\/script/gi, "<\\/script") +
+    "</script></body></html>",
+);
