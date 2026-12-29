@@ -10792,7 +10792,7 @@ function Frame({ index, clean, big }) {
   const base = [
     0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 15, 18, 19, 31, 37, 38, 41, 42, 44, 48,
     52, 53, 54, 59, 60, 65, 67, 68, 71, 75, 77, 78, 79, 82, 84, 96, 116, 121,
-    123, 128, 132, 135, 144, 145, 150, 151, 155, 162, 163, 166, 167, 171,
+    123, 128, 132, 135, 144, 145, 150, 151, 155, 162, 163, 166, 167, 171, 175,
   ].includes(index)
     ? 894
     : screen
@@ -10809,7 +10809,7 @@ function Frame({ index, clean, big }) {
             ? 800
             : [
                   26, 32, 44, 45, 55, 57, 58, 59, 69, 78, 80, 82, 88, 91, 124,
-                  133, 135, 138, 155, 158, 172, 175,
+                  133, 135, 138, 155, 158, 172,
                 ].includes(index)
               ? 450
               : wideIds.includes(index)
@@ -10898,7 +10898,7 @@ const wideIds = [
 ];
 const compactIds = [
   32, 34, 36, 37, 38, 44, 56, 57, 58, 59, 66, 69, 80, 84, 105, 117, 118, 129,
-  138, 152, 157, 175,
+  138, 152, 157,
 ];
 export function Preview({ i, clean = true }) {
   if (i === 123) return <MemoryMap />;
@@ -10926,6 +10926,7 @@ export function Preview({ i, clean = true }) {
   if (i === 48) return <BoardPlan />;
   if (i === 2 || insightIds.includes(i)) return <AgentInsights i={i} />;
   if (i === 86) return <Gate />;
+  if (i === 175) return <QuillChat />;
   if (i === 166) return <AccessMap />;
   if (i === 171) return <SpendTrend />;
   if (i === 162) return <ToastDemo />;
@@ -29577,6 +29578,238 @@ function useLumenEscape(host, active) {
   }, [active]);
 }
 
+const quillActions = [
+  "Polish my email",
+  "Make it shorter",
+  "Fix the tone",
+  "Draft a reply",
+];
+const quillSpeech =
+  "Write a friendly reminder that the report is due on Friday";
+function quillAnswer(input: string) {
+  if (/remind/i.test(input))
+    return "Hi team, just a friendly nudge: the report is due this Friday. If anything is holding you up, let me know today and we'll sort it out together. Thanks!";
+  if (/short/i.test(input))
+    return "Here's a tighter version: “Thanks for the quick turnaround – the new draft reads much better. Let's ship it Friday.”";
+  if (/tone/i.test(input))
+    return "I softened the opening and swapped the direct ask for a question, so it sounds friendly but still clear about the deadline.";
+  if (/reply/i.test(input))
+    return "Hi Sam, thanks for the update! Thursday works for me – I'll bring the revised numbers so we can decide on the spot.";
+  if (/polish|email/i.test(input))
+    return "I fixed two typos, split the long second paragraph and moved your main ask to the first line, so it's the first thing they read.";
+  return "Got it. Here's a first draft – tell me if it should sound more formal, shorter or more playful, and I'll adjust it.";
+}
+type QuillLine = { id: number; ask: boolean; text: string };
+function QuillChat() {
+  const [lines, setLines] = state<QuillLine[]>([]),
+    [draft, change] = state(""),
+    [recording, record] = state(false),
+    [busy, lock] = state(false);
+  const input = useRef<HTMLTextAreaElement>(null),
+    body = useRef<HTMLDivElement>(null);
+  const timers = useRef(new Set<number>()),
+    serial = useRef(0);
+  const started = lines.length > 0,
+    showSend = draft.length > 0 && !recording;
+  const [waiting, waitForAnswer] = state(false);
+  const [stream, show] = state<{ id: number; text: string } | null>(null);
+  function clear() {
+    timers.current.forEach((n) => window.clearTimeout(n));
+    timers.current.clear();
+  }
+  useEffect(() => clear, []);
+  function later(ms: number, fn: () => void) {
+    const n = window.setTimeout(() => {
+      timers.current.delete(n);
+      fn();
+    }, ms);
+    timers.current.add(n);
+  }
+  useLayoutEffect(() => {
+    const node = input.current;
+    if (node) {
+      node.style.height = "28px";
+      node.style.height = Math.min(88, node.scrollHeight) + "px";
+    }
+  }, [draft, recording]);
+  useLayoutEffect(() => {
+    const el = body.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [lines, draft]);
+  function reset() {
+    clear();
+    show(null);
+    setLines([]);
+    change("");
+    lock(false);
+    record(false);
+    waitForAnswer(false);
+  }
+  function post(value: string) {
+    const text = value.trim();
+    if (!text) return;
+    const prompt = { id: ++serial.current, ask: true, text };
+    change("");
+    lock(true);
+    waitForAnswer(true);
+    setLines((a) => [...a, prompt]);
+    later(705, () => {
+      const answer = quillAnswer(text),
+        words = answer.split(" "),
+        id = ++serial.current;
+      setLines((a) => [...a, { id, ask: false, text: answer }]);
+      waitForAnswer(false);
+      words.forEach((_, k) =>
+        later((k + 1) * 38, () =>
+          show({
+            id,
+            text:
+              words.slice(0, k + 1).join(" ") +
+              (k + 1 < words.length ? " " : ""),
+          }),
+        ),
+      );
+      later((words.length + 1) * 38, () => {
+        show((line) => (line?.id === id ? null : line));
+        lock(false);
+      });
+    });
+  }
+  function dictate() {
+    if (recording || busy) return;
+    record(true);
+    change("");
+    const words = quillSpeech.split(" ");
+    words.forEach((_, k) =>
+      later(280 + 170 * k, () => change(words.slice(0, k + 1).join(" "))),
+    );
+    later(2655, () => record(false));
+    later(3115, () => post(quillSpeech));
+  }
+  return (
+    <div className="isDesk qlDesk">
+      <section
+        className="qlCard"
+        onKeyDown={(e) => {
+          if (e.key === "Escape") e.stopPropagation();
+        }}
+      >
+        <div
+          className="qlHaze"
+          aria-hidden="true"
+          style={{ opacity: started ? 0.4 : 1 }}
+        >
+          <span />
+          <span />
+          <span />
+        </div>
+        <div className="qlHeader">
+          <div>
+            <div className="qlBrand">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M8 1c.45 3.2 1.3 4 4.6 4.5C9.3 6 8.45 6.8 8 10c-.5-3.2-1.4-4-4.6-4.5C6.6 5 7.5 4.2 8 1"
+                  fill="#c548ff"
+                />
+                <path
+                  d="M12.5 9q0 2 2.1 2.3-2 .3-2.1 2.3-.2-2-2.1-2.3 2-.3 2.1-2.3"
+                  fill="#687aff"
+                />
+              </svg>
+              Quill
+            </div>
+            <p className="qlSub">Your writing companion.</p>
+          </div>
+          <button
+            tabIndex={started ? 0 : -1}
+            aria-label="New chat"
+            onClick={reset}
+          >
+            <G n={3} z={15} />
+          </button>
+        </div>
+        <div className="qlBody" ref={body}>
+          {!started ? (
+            <div className="qlWelcome">
+              <p>What should we write?</p>
+              {quillActions.map((label) => (
+                <button key={label} title={label} onClick={() => post(label)}>
+                  {label}
+                </button>
+              ))}
+            </div>
+          ) : (
+            <div className="qlThread" aria-live="polite">
+              {lines.map((m) => (
+                <p key={m.id} className={m.ask ? "qlAsk" : "qlReply"}>
+                  {stream?.id === m.id ? stream.text : m.text}
+                </p>
+              ))}
+              {waiting && (
+                <p className="qlReply" data-wait="true">
+                  <span>Writing…</span>
+                </p>
+              )}
+            </div>
+          )}
+        </div>
+        <div className="qlLine">
+          <textarea
+            rows={1}
+            ref={input}
+            aria-label="Message"
+            placeholder="Ask anything…"
+            value={draft}
+            readOnly={recording}
+            onChange={(e) => change(e.currentTarget.value)}
+            onKeyDown={(e) => {
+              if (
+                e.key === "Enter" &&
+                !e.shiftKey &&
+                !e.nativeEvent.isComposing
+              ) {
+                e.preventDefault();
+                if (!busy && !recording) post(draft);
+              }
+            }}
+          />
+          <button
+            aria-label={recording ? "Stop dictation" : "Dictate"}
+            aria-pressed={recording}
+            disabled={busy && !recording}
+            onClick={dictate}
+          >
+            {recording ? (
+              <span className="qlBars">
+                <i />
+                <i />
+                <i />
+              </span>
+            ) : (
+              <G n={19} z={14} />
+            )}
+          </button>
+          {showSend && (
+            <button
+              className="qlSend"
+              disabled={busy}
+              aria-label="Send"
+              onClick={() => post(draft)}
+            >
+              <G n={7} z={15} />
+            </button>
+          )}
+        </div>
+      </section>
+    </div>
+  );
+}
+
 const railMenus = {
   1: [
     ["", "Agents|Runs|Approvals|Schedules"],
@@ -40867,7 +41100,7 @@ function Widget({ i, clean = true }) {
   if (i === 95) return <RangeSelect />;
   if (i === 75) return <DiaryCalendar />;
   if ([80, 81, 117, 129].includes(i)) return <Picker i={i} />;
-  if ([65, 77, 78, 122, 149, 160, 173, 175].includes(i)) return <Chat i={i} />;
+  if ([65, 77, 78, 122, 149, 160, 173].includes(i)) return <Chat i={i} />;
   if (i === 66) return <Approve i={i} clean={clean} />;
   if ([68, 104, 116, 118, 138, 151, 158].includes(i)) return <Form i={i} />;
   if (i === 94) return <Sheet i={i} />;
@@ -41037,7 +41270,6 @@ function Chat({ i = 77, initial = "", full = i === 77, screen = i }) {
     [hold, H] = state(false);
   const mail = i === 122,
     voice = i === 173,
-    writing = i === 175,
     answer = [78, 149].includes(i),
     feed = i === 79 || i === 82;
   const msg = mail
@@ -41165,37 +41397,7 @@ function Chat({ i = 77, initial = "", full = i === 77, screen = i }) {
       </Box>
     );
   return (
-    <V
-      s={{
-        gap: 11,
-        ...(writing
-          ? {
-              background:
-                "linear-gradient(165deg,var(--card) 28%,#fa7fb723,#877fff30)",
-              padding: 18,
-              borderRadius: 16,
-              border: "1px solid " + line,
-            }
-          : {}),
-      }}
-    >
-      {writing && (
-        <>
-          <Head a="Assist" b="Your writing companion" icon={<Bot />} />
-          <div style={{ height: 161 }} />
-          <b>What should we write?</b>
-          <R c="wraps">
-            {map(
-              "Draft a reply|Make it shorter|Fix my tone|Summarize",
-              (s, j) => (
-                <B key={j} act={() => T(s)}>
-                  {s}
-                </B>
-              ),
-            )}
-          </R>
-        </>
-      )}
+    <V s={{ gap: 11 }}>
       {i === 149 ? (
         <Box>
           <R>

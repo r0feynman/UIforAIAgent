@@ -3470,8 +3470,74 @@ const cat = require("./catalog.json");
       assert.equal(await tab("Analyst").getAttribute("aria-selected"), "true");
     }
 
+    await go(175);
+    {
+      const msg = root.getByRole("textbox", { name: "Message" });
+      const reset = button("New chat");
+      const mic = button("Dictate");
+      const speech =
+        "Write a friendly reminder that the report is due on Friday";
+      const waitResponse = async () =>
+        page.waitForFunction(
+          () =>
+            document.querySelector(".detail .qlLine button[aria-label=Dictate]")
+              ?.disabled === false,
+        );
+      assert.equal(await reset.getAttribute("tabindex"), "-1");
+      await button("Polish my email").focus();
+      await page.keyboard.press("Tab");
+      assert.ok(
+        await button("Make it shorter").evaluate(
+          (el) => el === document.activeElement,
+        ),
+      );
+      await page.keyboard.press("Space");
+      await root.getByText("Writing…", { exact: true }).waitFor();
+      assert.ok(await mic.isDisabled());
+      await msg.fill("Keep this draft");
+      await msg.press("Enter");
+      assert.equal(await msg.inputValue(), "Keep this draft");
+      await waitResponse();
+      assert.match(await root.innerText(), /Here's a tighter version/);
+      await reset.press("Enter");
+      assert.equal(await msg.inputValue(), "");
+      assert.equal(await reset.getAttribute("tabindex"), "-1");
+      await msg.fill("   ");
+      await tap("Send");
+      assert.equal(await msg.inputValue(), "   ");
+      await msg.fill("Change the tone");
+      await msg.press("Shift+Enter");
+      assert.equal(await msg.inputValue(), "Change the tone\n");
+      await msg.press("Control+Enter");
+      await waitResponse();
+      assert.match(await root.innerText(), /I softened the opening/);
+      await tap("Dictate");
+      const stop = button("Stop dictation");
+      assert.equal(await stop.getAttribute("aria-pressed"), "true");
+      await stop.press("Escape");
+      await stop.press("Enter");
+      assert.ok(await msg.evaluate((el) => el.readOnly));
+      await root.locator(".qlAsk").filter({ hasText: speech }).waitFor();
+      assert.ok(await mic.isDisabled());
+      await waitResponse();
+      assert.match(await root.innerText(), /Hi team, just a friendly nudge/);
+      await reset.click();
+      await button("Draft a reply").press("Enter");
+      await reset.click();
+      await page.waitForTimeout(950);
+      assert.equal(await root.locator(".qlThread").count(), 0);
+      await button("Polish my email").click();
+      await waitResponse();
+      assert.match(await root.innerText(), /I fixed two typos/);
+      await mic.click();
+      await reset.press("Space");
+      await page.waitForTimeout(3300);
+      assert.equal(await msg.inputValue(), "");
+      assert.equal(await root.locator(".qlThread").count(), 0);
+    }
+
     assert.deepEqual(errors, []);
-    console.log("317 interaction scenarios passed");
+    console.log("329 interaction scenarios passed");
   } finally {
     await browser.close();
   }
