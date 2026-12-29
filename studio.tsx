@@ -7701,6 +7701,143 @@ function ClientPage() {
   );
 }
 
+const channelNames = [
+  "Direct",
+  "Organic search",
+  "Referrals",
+  "Social",
+  "Email",
+];
+const channelPeriods = ["7d", "30d", "90d"];
+const channelAmounts = [
+  [4820, 3910, 2240, 1680, 940],
+  [16900, 18400, 7300, 9800, 5200],
+  [36100, 51200, 16900, 38600, 21400],
+];
+const channelMoney = (amount: number) =>
+  "$" + Math.round(amount).toLocaleString("en-US");
+function ChannelBreakdown() {
+  const [period, setPeriod] = state(0),
+    [hot, highlight] = state(-1);
+  const tour = useModeTour(setPeriod, [1, 2, 0], 2800);
+  const amounts = channelAmounts[period],
+    total = amounts.reduce((a, b) => a + b),
+    delta = [12.4, 8.1, -3.2][period];
+  const labels = useMetricTween(
+    [hot === -1 ? total : amounts[hot], ...amounts],
+    600,
+    true,
+  );
+  const order = [0, 1, 2, 3, 4].sort((a, b) => amounts[b] - amounts[a]);
+  const previousOrder = useRef(order),
+    rows = useRef<(HTMLDivElement | null)[]>([]);
+  useLayoutEffect(() => {
+    const old = previousOrder.current;
+    if (old[0] === order[0] && old[1] === order[1]) return;
+    const position = (index: number) =>
+      old.indexOf(index) - order.indexOf(index);
+    const opts = { duration: 560, easing: "cubic-bezier(.22,1,.36,1)" };
+    const animations = order.map((index) =>
+      rows.current[index]?.animate(
+        [
+          { transform: "translateY(" + position(index) * 32 + "px)" },
+          { transform: "none" },
+        ],
+        opts,
+      ),
+    );
+    previousOrder.current = order;
+    return () => animations.forEach((anim) => anim?.cancel());
+  }, [period]);
+  const share = (j: number) => Math.round((amounts[j] / total) * 100) + "%";
+  const mark = (j: number) => ({
+    onMouseEnter: () => highlight(j),
+    onMouseLeave: () => highlight(-1),
+    "data-muted": hot >= 0 && hot !== j,
+    "data-here": hot === j,
+    "data-channel": j,
+  });
+  return (
+    <div
+      className="isDesk cbOuter"
+      onKeyDown={(e) => {
+        if (e.key === "Escape") e.stopPropagation();
+      }}
+    >
+      <div className="cbCard" {...tour}>
+        <div className="cbHeading">
+          Revenue by channel
+          <MetricModes
+            labels={channelPeriods}
+            value={period}
+            select={(j) => {
+              setPeriod(j);
+              highlight(-1);
+            }}
+          />
+        </div>
+        <div className="cbNumber">
+          {channelMoney(labels[0])}
+          {hot < 0 && (
+            <span data-fall={delta < 0}>
+              <svg
+                width="10"
+                height="10"
+                viewBox="0 0 10 10"
+                stroke="currentColor"
+                fill="none"
+              >
+                <path d="M5 9V1M1.5 5L5 1L8.5 5" />
+              </svg>
+              {Math.abs(delta)}%
+            </span>
+          )}
+        </div>
+        <div className="cbSubtitle">
+          {hot < 0 ? (
+            "Total revenue"
+          ) : (
+            <>
+              <i data-channel={hot} />
+              {channelNames[hot]} · {share(hot)}
+            </>
+          )}
+        </div>
+        <span className="isHidden">
+          Total revenue: {channelMoney(total)}, {delta < 0 ? "down" : "up"}{" "}
+          {Math.abs(delta)}% against the previous period
+        </span>
+        <div className="cbBar">
+          {amounts.map((v, j) => (
+            <span key={j} {...mark(j)} style={{ flexGrow: v }} />
+          ))}
+        </div>
+        <div className="cbRows">
+          {order.map((j) => (
+            <div
+              key={j}
+              ref={(el) => {
+                rows.current[j] = el;
+              }}
+              {...mark(j)}
+              tabIndex={0}
+              onFocus={() => highlight(j)}
+              onBlur={() => highlight(-1)}
+            >
+              <i data-channel={j} />
+              {channelNames[j]} <strong>{channelMoney(labels[j + 1])}</strong>{" "}
+              <span>{share(j)}</span>
+            </div>
+          ))}
+        </div>
+        <div className="cbFooter">
+          Largest: <span>{channelNames[order[0]]}</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Composer({
   text,
   T,
@@ -9755,8 +9892,8 @@ function Frame({ index, clean, big }) {
     inner = useRef(null);
   const base = [
     0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 15, 18, 19, 31, 37, 38, 41, 42, 44, 48,
-    52, 53, 54, 59, 60, 65, 67, 68, 71, 75, 77, 78, 79, 82, 96, 116, 121, 123,
-    150, 151, 163, 167,
+    52, 53, 54, 59, 60, 65, 67, 68, 71, 75, 77, 78, 79, 82, 84, 96, 116, 121,
+    123, 128, 150, 151, 163, 167,
   ].includes(index)
     ? 894
     : screen
@@ -15437,6 +15574,287 @@ function Feed({ i }) {
       <b>{title(i)}</b>
       {rail(rows)}
     </Box>
+  );
+}
+
+function useMetricTween(values: number[], duration: number, fromZero = false) {
+  const [shown, display] = state(() =>
+    fromZero ? values.map(() => 0) : values,
+  );
+  const last = useRef(shown);
+  const revision = values.join(":");
+  useLayoutEffect(() => {
+    const from = last.current;
+    if (from.join(":") === revision) return;
+    const start = performance.now();
+    let handle: number;
+    function frame() {
+      const ratio = Math.min(1, (performance.now() - start) / duration);
+      const next =
+        ratio === 1
+          ? values
+          : values.map(
+              (value, i) => value + ((from[i] ?? 0) - value) * (1 - ratio) ** 3,
+            );
+      display(next);
+      last.current = next;
+      if (ratio < 1) handle = requestAnimationFrame(frame);
+    }
+    handle = requestAnimationFrame(frame);
+    const settle = setTimeout(() => {
+      cancelAnimationFrame(handle);
+      last.current = values;
+      display(values);
+    }, duration);
+    return () => {
+      cancelAnimationFrame(handle);
+      clearTimeout(settle);
+    };
+  }, [revision, duration]);
+  return shown;
+}
+function MetricModes({
+  labels,
+  value,
+  select,
+}: {
+  labels: string[];
+  value: number;
+  select: (index: number) => void;
+}) {
+  const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  return (
+    <div className="mdModes" role="radiogroup">
+      {labels.map((name, j) => (
+        <button
+          role="radio"
+          key={name}
+          title={labels === channelPeriods ? name : undefined}
+          ref={(e) => {
+            refs.current[j] = e;
+          }}
+          tabIndex={value === j ? 0 : -1}
+          aria-checked={value === j}
+          onClick={() => select(j)}
+          onKeyDown={(e) => {
+            const edges = ["Home", "End"].includes(e.key);
+            const by = ["ArrowRight", "ArrowDown"].includes(e.key)
+              ? 1
+              : ["ArrowLeft", "ArrowUp"].includes(e.key)
+                ? -1
+                : 0;
+            if (!by && !edges) return;
+            e.preventDefault();
+            const k = edges
+              ? e.key === "Home"
+                ? 0
+                : labels.length - 1
+              : (j + by + labels.length) % labels.length;
+            select(k);
+            refs.current[k]?.focus();
+          }}
+        >
+          {name}
+        </button>
+      ))}
+    </div>
+  );
+}
+const fitQuality = ["Q4", "Q5", "Q8", "F16"];
+const fitNames = [
+  "Llama 3.1",
+  "Qwen 2.5",
+  "Mistral Small 3",
+  "Gemma 2",
+  "DeepSeek R1",
+  "Llama 3.3",
+];
+const fitMemory = [
+  [5.4, 9, 15, 16.8, 19.8, 42.6],
+  [6.3, 10.6, 17.7, 19.8, 23.4, 50.5],
+  [9.1, 15.5, 26.1, 29.3, 34.6, 75],
+  [16.6, 28.6, 48.6, 54.6, 64.6, 141],
+];
+function useModeTour(
+  select: (n: number) => void,
+  order: number[],
+  delay: number,
+  resume = false,
+) {
+  const next = useRef(0),
+    paused = useRef(false),
+    timer = useRef<ReturnType<typeof setInterval> | undefined>(undefined);
+  function cancel() {
+    clearInterval(timer.current);
+  }
+  useEffect(() => {
+    timer.current = setInterval(() => {
+      if (paused.current) return;
+      select(order[next.current]);
+      next.current = (next.current + 1) % order.length;
+    }, delay);
+    return cancel;
+  }, [delay]);
+  return {
+    onFocus: cancel,
+    onPointerEnter: () => {
+      if (resume) paused.current = true;
+      else cancel();
+    },
+    onPointerLeave: () => {
+      paused.current = false;
+    },
+    onPointerDown: cancel,
+  };
+}
+function DeviceFit() {
+  const [mode, select] = state(0);
+  const tour = useModeTour(select, [2, 3, 2, 0], 2600, true);
+  const target = fitMemory[mode],
+    labels = useMetricTween(target, 560);
+  function symbol(j: number) {
+    if (j === 0 || j === 5)
+      return (
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="#0075ff"
+          strokeWidth="1.35"
+        >
+          <path d="M8 8C5 1 2 5 2 10S6 12 8 8S13 2 14 9S10 13 8 8Z" />
+        </svg>
+      );
+    if (j === 2)
+      return (
+        <svg width="14" height="14" viewBox="0 0 14 14">
+          <path d="M1 3h3v2h2v2h2V5h2V3h3v10H9V9H5v4H1Z" fill="#ffb300" />
+          <path stroke="#ed3200" strokeWidth="2" d="M1 12h4m4 0h4" />
+        </svg>
+      );
+    return (
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor">
+        <path
+          d={
+            j === 1
+              ? "M2 1L12 3 9 5 16 7 10 14 10 9 7 16 0 10 6 11 1 6 5 7Z"
+              : j === 3
+                ? "M8 0Q9 7 16 8Q9 9 8 16Q7 9 0 8Q7 7 8 0"
+                : "M0 4Q4 3 8 7Q12 10 13 5L12 2L15 4L16 3L15 7L13 8Q12 14 7 13Q1 12 0 4"
+          }
+        />
+      </svg>
+    );
+  }
+  return (
+    <div
+      className="isDesk mfDevice"
+      onKeyDown={(e) => {
+        if (e.key === "Escape") e.stopPropagation();
+      }}
+    >
+      <div className="mfPanel" {...tour}>
+        <div className="mfHeader">
+          <span className="mfBadge">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="#222">
+              <path d="M9 5C4 2 0 7 4 14Q6 18 9 16Q12 18 14 14L15 12Q11 9 15 6Q13 3 9 5M9 4Q9 1 12 1Q12 4 9 4" />
+            </svg>
+          </span>
+          <strong>
+            MacBook Pro M3 Max<small>36 GB memory</small>
+          </strong>
+          <MetricModes labels={fitQuality} value={mode} select={select} />
+        </div>
+        <div className="mfGrid">
+          {target.map((gb, j) => {
+            const grade = gb <= 11 ? 0 : gb <= 22 ? 1 : gb <= 28 ? 2 : 3;
+            const status = ["Runs fast", "Runs well", "Tight", "Won't fit"][
+              grade
+            ];
+            return (
+              <div
+                className="mfTile"
+                key={j}
+                style={{ animationDelay: 60 * j + "ms" }}
+              >
+                <div className="mfLine">
+                  <span className="mfBadge">{symbol(j)}</span>
+                  <span>{fitNames[j]}</span>
+                  <span className="mfSignal">
+                    {[0, 1, 2, 3].map((k) => (
+                      <i
+                        key={k}
+                        style={{
+                          height: 3 + 2 * k,
+                          backgroundColor:
+                            k <= grade
+                              ? ["#50cb84", "#0094ff", "#edb200", "#ff4135"][
+                                  grade
+                                ]
+                              : "#ddd",
+                        }}
+                      />
+                    ))}
+                  </span>
+                  <span>
+                    {labels[j].toFixed(labels[j] >= 100 ? 0 : 1)}{" "}
+                    <span>/ 28 GB</span>
+                  </span>
+                </div>
+                <span className="isHidden">
+                  , {[8, 14, 24, 27, 32, 70][j]}B, needs {gb} GB of 28 GB free
+                  at {fitQuality[mode]} – {status}
+                </span>
+                <div className="mfMeter">
+                  <div>
+                    <span
+                      style={{
+                        backgroundColor: [
+                          "#55cd89",
+                          "#0094ff",
+                          "#edb200",
+                          "#ff4135",
+                        ][grade],
+                        width: Math.min((gb / 45) * 100, 100) + "%",
+                      }}
+                    />
+                  </div>
+                  <i style={{ animationDelay: 120 + j * 60 + "ms" }} />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+        <div className="mfSummary">
+          <svg
+            width="15"
+            height="15"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="#888"
+            strokeWidth="1.4"
+          >
+            <path d="M2 6L8 3L14 6L8 9Z M2 9L8 12L14 9M2 12L8 15L14 12" />
+          </svg>
+          {target.filter((n) => n <= 28).length} of 6 fit at {fitQuality[mode]}
+          <span>
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.2"
+            >
+              <rect x="2" y="5" width="12" height="6" rx="1" />
+              <path d="M5 6v4m3-4v4m3-4v4M5 12v2m3-2v2m3-2v2" />
+            </svg>
+            28 GB free
+          </span>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -37035,6 +37453,8 @@ function ToolTabs({ close }) {
 }
 
 function Widget({ i, clean = true }) {
+  if (i === 128) return <DeviceFit />;
+  if (i === 84) return <ChannelBreakdown />;
   if ([71, 76, 90, 99, 106, 147, 156].includes(i)) return <CasePanel i={i} />;
   if (nets[i]) return <Circuit i={i} />;
   if (i === 43) return <Subway />;
@@ -37044,8 +37464,8 @@ function Widget({ i, clean = true }) {
   if (
     [
       20, 23, 27, 28, 32, 37, 40, 44, 45, 48, 49, 55, 57, 58, 59, 62, 69, 79,
-      83, 88, 90, 101, 102, 112, 124, 128, 130, 133, 134, 139, 140, 144, 146,
-      152, 153,
+      83, 88, 90, 101, 102, 112, 124, 130, 133, 134, 139, 140, 144, 146, 152,
+      153,
     ].includes(i)
   )
     return <Feed i={i} />;

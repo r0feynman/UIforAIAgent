@@ -2897,8 +2897,85 @@ const cat = require("./catalog.json");
       "true",
     );
 
+    await go(84);
+    const metricRadio = (name) =>
+      root.getByRole("radio", { name, exact: true });
+    async function checkMetric(name) {
+      const q = metricRadio(name);
+      assert.equal(await q.getAttribute("aria-checked"), "true");
+      assert.equal(
+        await q.evaluate(
+          (b) => b.tabIndex === 0 && document.activeElement === b,
+        ),
+        true,
+      );
+    }
+    const channelRows = root.locator(".cbRows>div");
+    const channelBars = root.locator(".cbBar>span");
+    const waitAmount = async (amount) => {
+      await root.locator(".cbNumber").filter({ hasText: amount }).waitFor();
+    };
+    await metricRadio("7d").press("Enter");
+    await checkMetric("7d");
+    await waitAmount("$13,590");
+    await page.keyboard.press("ArrowRight");
+    await checkMetric("30d");
+    await waitAmount("$57,600");
+    await page.keyboard.press("End");
+    await checkMetric("90d");
+    await waitAmount("$164,200");
+    assert.equal(await channelRows.count(), 5);
+    await page.keyboard.press("Tab");
+    await waitAmount("$51,200");
+    assert.equal(
+      await channelRows.first().evaluate((el) => el === document.activeElement),
+      true,
+    );
+    await page.keyboard.press("Tab");
+    await waitAmount("$38,600");
+    await channelBars.nth(2).hover();
+    await waitAmount("$16,900");
+    await channelBars.nth(3).hover();
+    await waitAmount("$38,600");
+    await channelRows.last().hover();
+    await waitAmount("$16,900");
+    await metricRadio("7d").click();
+    await waitAmount("$13,590");
+    await page.keyboard.press("ArrowLeft");
+    await checkMetric("90d");
+    await page.keyboard.press("Escape");
+    await checkMetric("90d");
+    await go(128);
+    await metricRadio("Q4").press("Enter");
+    await checkMetric("Q4");
+    await root
+      .getByText("5 of 6 fit at Q4", { exact: false })
+      .first()
+      .waitFor();
+    for (const [mode, key, count] of [
+      ["Q5", "ArrowDown", 5],
+      ["Q8", "ArrowRight", 3],
+      ["F16", "End", 1],
+      ["Q4", "ArrowRight", 5],
+      ["F16", "ArrowUp", 1],
+    ]) {
+      await page.keyboard.press(key);
+      await checkMetric(mode);
+      assert.ok(
+        (await root.innerText()).includes(count + " of 6 fit at " + mode),
+      );
+    }
+    await root.getByText("141", { exact: false }).first().waitFor();
+    await metricRadio("Q8").click();
+    await checkMetric("Q8");
+    await root.getByText("75.0", { exact: false }).first().waitFor();
+    await page.keyboard.press("Home");
+    await checkMetric("Q4");
+    await page.keyboard.press("Escape");
+    await checkMetric("Q4");
+
     assert.deepEqual(errors, []);
-    console.log("219 interaction scenarios passed");
+    console.log("231 interaction scenarios passed");
   } finally {
     await browser.close();
   }

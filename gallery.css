@@ -23855,6 +23855,430 @@ main.wrap > footer {
   animation: dyEntry 0.32s both;
 }
 
+.xu[data-motion="128"] {
+  padding: 0;
+}
+.xu .mfDevice {
+  display: grid;
+  place-items: center;
+  line-height: 16px;
+  color: rgba(0, 0, 0, 0.88);
+}
+.mfPanel {
+  width: 520px;
+  padding: 16px;
+  border-radius: 15px;
+  background: white;
+  box-shadow:
+    0 0 0 1px #0001,
+    0 1px 3px #0001;
+}
+.mfHeader,
+.mdModes,
+.mfLine,
+.mfSignal,
+.mfSummary,
+.mfSummary > span {
+  display: flex;
+  align-items: center;
+}
+.mfHeader {
+  gap: 10px;
+}
+.mfHeader strong,
+.mfLine {
+  font-weight: 550;
+}
+.mfHeader small {
+  display: block;
+  color: #999;
+  font-size: 12px;
+  font-weight: 400;
+}
+.mfBadge {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  box-shadow:
+    0 0 0 1px #0001,
+    0 1px 2px #0001;
+  color: #495dff;
+}
+.mdModes {
+  margin-left: auto;
+  gap: 2px;
+  padding: 2px;
+  font-size: 12px;
+  border-radius: 8px;
+  background: #f5f5f5;
+}
+.xu .mdModes button {
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 6px;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.45);
+  transition:
+    color 0.18s,
+    background-color 0.18s,
+    box-shadow 0.18s;
+}
+.xu .mfDevice .mdModes button {
+  width: 34px;
+  padding: 0;
+}
+.xu .mfDevice .mdModes button:last-child {
+  width: 37px;
+}
+.xu .mdModes button:hover {
+  color: rgba(0, 0, 0, 0.75);
+}
+.xu .mdModes button[aria-checked="true"] {
+  color: rgba(0, 0, 0, 0.88);
+  background: white;
+  box-shadow:
+    0 1px 3px #0001,
+    0 0 0 1px #0000000a;
+}
+.xu .mdModes button:focus-visible {
+  outline-offset: -2px;
+}
+.mfGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px 28px;
+  margin: 28px 0;
+}
+.mfLine {
+  height: 22px;
+  gap: 7px;
+  white-space: nowrap;
+}
+.mfLine .mfBadge {
+  height: 22px;
+  width: 22px;
+  border-radius: 7px;
+}
+.mfLine > span:last-child {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.mfLine > span:last-child span {
+  color: #999;
+  font-weight: 400;
+}
+.mfSignal {
+  gap: 2px;
+  align-items: end;
+}
+.mfSignal i {
+  width: 2px;
+  transition: background-color 0.3s;
+}
+.mfMeter {
+  position: relative;
+  margin-top: 8px;
+  background: #f5f5f5;
+  height: 6px;
+  border-radius: 4px;
+}
+.mfMeter:after {
+  content: "";
+  position: absolute;
+  left: 62.222%;
+  top: -3px;
+  bottom: -3px;
+  border-left: 1px dashed #0005;
+}
+.mfMeter > div {
+  height: 100%;
+  mask-image: linear-gradient(90deg, black 62.22%, #0007 62.22%);
+}
+.mfMeter span {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  transition:
+    width 0.56s cubic-bezier(0.32, 0.72, 0.24, 1),
+    background-color 0.3s;
+}
+.mfSummary {
+  height: 38px;
+  gap: 8px;
+  padding: 0 12px;
+  background: #f5f5f5;
+  border-radius: 8px;
+}
+.mfSummary > span {
+  margin-left: auto;
+  color: #888;
+  gap: 6px;
+}
+@keyframes mfShow {
+  from {
+    transform: translateY(5px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes mfGlint {
+  from {
+    background-position: 130% 0;
+  }
+  to {
+    background-position: -30% 0;
+  }
+}
+.mfTile,
+.mfSummary {
+  animation: mfShow 0.48s both;
+}
+.mfSummary {
+  animation-delay: 0.36s;
+}
+.mfMeter i {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 42%, #fff9, transparent 58%) 0
+    0/250% 100%;
+  animation: mfGlint 0.9s both;
+}
+
+.xu[data-motion="84"] {
+  padding: 0;
+}
+.xu .cbOuter {
+  display: grid;
+  place-items: center;
+  color: rgba(0, 0, 0, 0.88);
+  height: 480px;
+}
+.cbCard {
+  width: 360px;
+  border-radius: 11px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px #0001,
+    0 1px 3px #0001;
+  padding: 16px 16px 0;
+  --cbCurve: cubic-bezier(0.22, 1, 0.36, 1);
+  animation: none;
+}
+.cbHeading,
+.cbNumber,
+.cbNumber > span,
+.cbSubtitle,
+.cbRows > div,
+.cbBar {
+  display: flex;
+  align-items: center;
+}
+.cbHeading {
+  font-size: 15px;
+  font-weight: 500;
+}
+.cbHeading .mdModes {
+  position: relative;
+  border-radius: 0;
+  padding: 0;
+  gap: 3.5px;
+  background: transparent;
+  font-size: 13px;
+}
+.xu .cbHeading .mdModes button {
+  position: relative;
+  height: 28px;
+  min-width: 35px;
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 1px #00000008;
+  color: rgba(0, 0, 0, 0.61);
+  transition:
+    background-color 0.09s,
+    color 0.09s;
+}
+.xu .cbHeading .mdModes button:nth-of-type(2) {
+  width: 45px;
+}
+.xu .cbHeading .mdModes button:nth-of-type(3) {
+  width: 45px;
+}
+.xu .cbHeading .mdModes button:hover {
+  background: rgba(0, 0, 0, 0.03);
+}
+.xu .cbHeading .mdModes button[aria-checked="true"] {
+  color: rgba(0, 0, 0, 0.88);
+  background: transparent;
+}
+.xu .cbHeading .mdModes button:focus-visible {
+  outline-offset: 2px;
+}
+.cbHeading .mdModes:before {
+  content: "";
+  position: absolute;
+  background: #f0f0f0;
+  inset: 0 auto 0 0;
+  width: 35px;
+  border-radius: 5px;
+  transition:
+    width 0.2s cubic-bezier(0.25, 0.9, 0.3, 1),
+    transform 0.2s cubic-bezier(0.25, 0.9, 0.3, 1);
+}
+.cbHeading .mdModes:has(button:nth-of-type(2)[aria-checked="true"]):before {
+  width: 45px;
+  transform: translateX(38.5px);
+}
+.cbHeading .mdModes:has(button:nth-of-type(3)[aria-checked="true"]):before {
+  width: 45px;
+  transform: translateX(87px);
+}
+.cbNumber {
+  font-size: 24px;
+  font-weight: 500;
+  height: 30px;
+  margin: 15px 0 0;
+  gap: 8px;
+  letter-spacing: -0.4px;
+  color: black;
+  font-variant-numeric: tabular-nums;
+  animation: cbShow 0.26s both;
+}
+.cbNumber > span {
+  animation: cbShow 0.38s both;
+  font-size: 12px;
+  line-height: 20px;
+  padding: 0 5px;
+  gap: 3px;
+  border-radius: 5px;
+  letter-spacing: 0;
+  color: #00964a;
+  background: #f4fbf6;
+}
+.cbNumber > span[data-fall="true"] {
+  color: #ff372b;
+  background: #fff1ef;
+}
+.cbNumber > span[data-fall="true"] svg {
+  transform: rotate(180deg);
+}
+.cbSubtitle {
+  height: 18px;
+  gap: 6px;
+  color: #999;
+  font-size: 12px;
+  animation: cbShow 0.32s both;
+}
+.cbCard [data-channel="0"] {
+  --cbShade: #3984f7;
+}
+.cbCard [data-channel="1"] {
+  --cbShade: #80aff6;
+}
+.cbCard [data-channel="2"] {
+  --cbShade: #aecdfb;
+}
+.cbCard [data-channel="3"] {
+  --cbShade: #d2e3ff;
+}
+.cbCard [data-channel="4"] {
+  --cbShade: #dcdcdc;
+}
+.cbCard i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--cbShade);
+}
+.cbBar {
+  height: 6px;
+  gap: 2px;
+  margin: 15px 0 10px;
+  transform-origin: left;
+  animation: cbGrow 0.56s var(--cbCurve) backwards;
+}
+.cbBar span {
+  height: 6px;
+  background: var(--cbShade);
+  border-radius: 2px;
+  transition:
+    transform 0.2s var(--cbCurve),
+    opacity 0.16s;
+}
+.cbBar span[data-here="true"] {
+  transform: scaleY(1.5);
+}
+.cbBar span[data-muted="true"] {
+  opacity: 0.3;
+}
+.cbRows {
+  margin: 0 -8px;
+}
+.cbRows > div {
+  padding: 0 8px;
+  gap: 10px;
+  height: 32px;
+  border-radius: 6px;
+  cursor: default;
+  transition:
+    background-color 0.09s ease-out,
+    opacity 0.16s;
+}
+.cbRows > div:focus-visible {
+  outline: 2px solid #3388ff;
+}
+.cbRows > div[data-muted="true"] {
+  opacity: 0.45;
+}
+.cbRows > div[data-here="true"] {
+  background: rgba(0, 0, 0, 0.03);
+}
+.cbRows strong {
+  margin-left: auto;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.cbRows span {
+  width: 34px;
+  text-align: right;
+  font-size: 12px;
+  color: #999;
+}
+.cbFooter {
+  margin: 10px -16px 0;
+  height: 40px;
+  border-top: 1px solid #eee;
+  padding: 11px 16px;
+  font-size: 12px;
+  color: #999;
+}
+.cbFooter span {
+  color: #333;
+  font-weight: 500;
+}
+@keyframes cbShow {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes cbGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 .xu {
   --in: 160ms;
   --out: 160ms;
