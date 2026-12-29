@@ -15352,6 +15352,758 @@ main.wrap > footer {
   padding: 17px 7px;
 }
 
+.xcomp .xu[data-motion="123"] {
+  padding: 0;
+}
+.xu .mmDesk {
+  width: 894px;
+  height: 730px;
+  border-radius: 18px;
+  background: #fafafa;
+  box-shadow: inset 0 0 0 1px #0002;
+  position: relative;
+  color: rgba(0, 0, 0, 0.88);
+  text-align: left;
+  font:
+    12px/16px Inter,
+    sans-serif;
+  letter-spacing: -0.01em;
+  isolation: isolate;
+}
+.mmDesk * {
+  box-sizing: border-box;
+}
+.mmDesk button {
+  font: inherit;
+  letter-spacing: inherit;
+  border: none;
+  text-align: left;
+  padding: 0;
+  cursor: pointer;
+  color: inherit;
+  outline: none;
+  background: none;
+}
+.mmDesk button:focus-visible {
+  outline: 2px solid #64a7ff;
+  outline-offset: 2px;
+}
+.mmDesk b {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: #111;
+}
+.mmDesk > header {
+  position: absolute;
+  left: 67px;
+  top: 46px;
+  right: 67px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: #999;
+}
+.mmDesk > header b {
+  margin-right: auto;
+}
+.mmDesk .mmHub,
+.mmDesk .mmCard,
+.mmDesk .mmDialog {
+  position: absolute;
+  background: white;
+  border-radius: 8px;
+  box-shadow:
+    0 0 0 1px #0000000b,
+    0 1px 3px #0001;
+}
+.mmDesk .mmHub,
+.mmDesk .mmCard {
+  transition:
+    box-shadow 0.2s,
+    background-color 0.2s,
+    opacity 0.36s cubic-bezier(0.32, 0.72, 0.24, 1),
+    transform 0.42s cubic-bezier(0.32, 0.72, 0.24, 1);
+}
+.mmDesk .mmHub {
+  width: 224px;
+  height: 100px;
+  left: 335px;
+  top: 323px;
+  padding: 15px;
+  box-shadow:
+    0 0 0 1px #0000000b,
+    0 1px 2px #0001,
+    0 5px 15px #0001;
+}
+.mmHub > div,
+.mmHub footer,
+.mmCard > div,
+.mmDialog header,
+.mmDialog footer,
+.mmDialog .mmRow,
+.mmDialog .mmToggle,
+.mmDrop,
+.mmFile,
+.mmDialog .mmLinked,
+.mmDialog .mmOld,
+.mmDialog footer button,
+.mmSmall button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.mmHub > div {
+  gap: 9px;
+  margin-bottom: 13px;
+}
+.mmHub > div > i,
+.mmHub footer span,
+.mmDialog header > i,
+.mmRow > i {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  box-shadow:
+    0 0 0 1px #0001,
+    0 1px 2px #0001;
+}
+.mmHub > div > i:before {
+  content: "";
+  width: 3px;
+  height: 3px;
+  display: block;
+  background: #4897ff;
+  box-shadow:
+    0 -5px #4897ff,
+    -5px 0 #4897ff,
+    5px 0 #4897ff,
+    -5px 5px #4897ff,
+    5px 5px #4897ff;
+}
+.mmHub > div span,
+.mmFile span,
+.mmRow span {
+  display: block;
+  color: #999;
+}
+.mmHub span[data-busy="true"],
+.mmRow span {
+  color: #747474;
+}
+.mmHub footer {
+  gap: 5px;
+}
+.mmHub footer span {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  opacity: 0.36;
+  transition:
+    opacity 0.24s,
+    background-color 0.24s;
+  font-size: 11px;
+}
+.mmHub footer span[data-hot="true"] {
+  opacity: 1;
+  background: #ebf5ff;
+  box-shadow: inset 0 0 0 1px #91cbff;
+}
+.mmDesk .mmCard {
+  width: 208px;
+  height: 74px;
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+.mmCard > div {
+  color: #777;
+  width: 100%;
+}
+.mmCard > div:last-child {
+  margin-top: 4px;
+}
+.mmCard > span {
+  color: #999;
+}
+.mmCard small {
+  margin-left: auto;
+  font-size: 11px;
+  color: #999;
+}
+.mmCard[data-hot="true"] small {
+  color: #555;
+}
+.mmCard[data-dim="true"] > b,
+.mmCard[data-dim="true"] > div:first-child,
+.mmCard[data-dim="true"] .mmDoc {
+  opacity: 0.44;
+}
+.mmCard[data-entering="true"] {
+  transform: scale(0.96);
+  opacity: 0.45;
+}
+.mmDesk .mmCard:hover,
+.mmDesk .mmCard[aria-expanded="true"],
+.mmDesk .mmHub:hover,
+.mmDesk .mmHub[aria-expanded="true"] {
+  box-shadow:
+    0 0 0 1px #0001,
+    0 1px 3px #0001,
+    0 4px 9px #00000007;
+}
+.mmDesk .mmCard[data-hot="true"] {
+  box-shadow:
+    inset 0 0 0 1px #a3d3ff,
+    0 0 0 2px #e0f0ff;
+  background: #edf7ff;
+}
+.mmLines {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.mmLines path {
+  transition: stroke 0.24s;
+}
+.mmPulse {
+  stroke-dasharray: 15 110;
+  opacity: 0;
+  stroke: #178aff;
+  stroke-width: 2;
+}
+.mmDashes {
+  stroke-dasharray: 5 5;
+  animation: mmMarch 0.6s linear infinite;
+}
+.mmRelation {
+  fill: none;
+  stroke: #69b1ff;
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+  animation: mmFade 0.2s linear both;
+}
+.mmIcon,
+.mmDoc {
+  display: inline-grid;
+  place-items: center;
+  line-height: 1;
+  flex: none;
+  font-style: normal;
+}
+.mmIcon27 i {
+  width: 12px;
+  height: 12px;
+  background: conic-gradient(
+    #38be90 25%,
+    #f1b740 25% 50%,
+    #db335e 50% 75%,
+    #42beeb 75%
+  );
+  clip-path: polygon(
+    20% 0,
+    80% 0,
+    80% 20%,
+    100% 20%,
+    100% 80%,
+    80% 80%,
+    80% 100%,
+    20% 100%,
+    20% 80%,
+    0 80%,
+    0 20%,
+    20% 20%
+  );
+}
+.mmIcon5 {
+  position: relative;
+  overflow: hidden;
+}
+.mmIcon5 svg {
+  visibility: hidden;
+}
+.mmIcon5:before {
+  content: "";
+  position: absolute;
+  width: 34%;
+  height: 34%;
+  border-radius: 50%;
+  background: #ff492f;
+  top: 0;
+  left: 16%;
+  box-shadow:
+    5px 0 #ff826f,
+    0 5px #a259ff,
+    5px 5px #16bcff,
+    0 10px #0acf83;
+}
+.mmDoc {
+  border-radius: 2px;
+  background: #4584e5;
+  color: white;
+  font-weight: 700;
+}
+.mmWord:before {
+  content: "W";
+}
+.mmExcel,
+.mmGoogle {
+  background: #19844f;
+}
+.mmExcel:before,
+.mmGoogle:before {
+  content: "X";
+}
+.mmPDF {
+  background: #c31a0b;
+  border-radius: 4px;
+}
+.mmPDF:before {
+  content: "∿";
+}
+.mmChat {
+  background: #32bfff;
+  clip-path: polygon(
+    20% 15%,
+    92% 15%,
+    92% 75%,
+    50% 75%,
+    17% 95%,
+    17% 78%,
+    5% 78%,
+    5% 33%
+  );
+}
+.mmMarkdown {
+  background: transparent;
+  color: #555;
+}
+.mmMarkdown:before {
+  content: "M↓";
+  border: 1px solid #555;
+  font-size: 7px;
+  border-radius: 2px;
+}
+.mmDesk .mmDialog {
+  outline: 0;
+  z-index: 4;
+  padding: 10px;
+  box-shadow:
+    0 1px 3px #0001,
+    0 0 0 1px #0000000a,
+    0 16px 28px #0001;
+  animation: mmPop 0.18s linear both;
+  transform-origin: top center;
+}
+.mmDesk .mmSmall,
+.mmDesk .mmAdding {
+  box-shadow:
+    0 0 0 1px #0001,
+    0 1px 3px #0001;
+  padding: 2px;
+}
+.mmSmall button {
+  width: 56px;
+  height: 24px;
+  justify-content: center;
+  border-radius: 6px;
+  gap: 3px;
+}
+.mmDesk .mmAdding {
+  padding: 8px;
+  animation: mmPop 0.18s linear both;
+}
+.mmAdding > b,
+.mmMore > b {
+  display: block;
+  line-height: 22px;
+  margin: 0 0 8px;
+}
+.mmAdding > *:not(.mmClose) {
+  animation: mmFade 0.22s linear 0.08s both;
+}
+.mmDialog .mmClose {
+  position: absolute;
+  right: 6px;
+  top: 10px;
+  border-radius: 5px;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  color: #777;
+}
+.mmAdding .mmClose {
+  right: 4px;
+  top: 8px;
+}
+.mmApp .mmClose {
+  top: 11px;
+}
+.mmDrop {
+  height: 34px;
+  border: 1px dashed #ccc;
+  border-radius: 6px;
+  gap: 5px;
+  padding: 0 10px;
+  color: #999;
+}
+.mmDrop b,
+.mmFile b {
+  font-size: 12px;
+}
+.mmDrop > svg {
+  color: #34baff;
+  margin-right: 4px;
+}
+.mmDrop button {
+  color: rgba(0, 109, 203, 0.95);
+  width: 44px;
+  flex-shrink: 0;
+}
+.mmDrop button:hover {
+  text-decoration: underline;
+}
+.mmDrop[data-drag="true"] {
+  background: #edf7ff;
+  border-color: rgba(0, 109, 203, 0.95);
+  width: 44px;
+  flex-shrink: 0;
+}
+.mmConnect {
+  height: 30px;
+  padding: 7px 2px;
+  color: #737373;
+  font-weight: 500;
+}
+.mmDialog .mmRow {
+  padding: 4px 6px;
+  width: 100%;
+  height: 44px;
+  margin: 0 0 2px;
+  gap: 9px;
+  border-radius: 6px;
+}
+.mmRow > i {
+  width: 28px;
+  height: 28px;
+}
+.mmRow > svg {
+  margin-left: auto;
+  margin-right: 4px;
+  color: #999;
+}
+.mmDialog header {
+  height: 22px;
+  margin-bottom: 8px;
+  color: #757575;
+}
+.mmDialog small,
+.mmLinked button,
+.mmOld button {
+  font-size: 11px;
+  line-height: 18px;
+  padding: 0 6px;
+  background: #f5f5f5;
+  border-radius: 4px;
+  color: #727272;
+}
+.mmFile {
+  height: 46px;
+  margin-top: 8px;
+  padding: 6px 9px;
+  border-radius: 6px;
+  background: #f5f5f5;
+  gap: 9px;
+}
+.mmFile span {
+  font-size: 11px;
+}
+.mmReason {
+  height: 32px;
+  padding-top: 8px;
+  color: #777;
+}
+.mmDialog .mmLinked,
+.mmDialog .mmOld {
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  margin-bottom: 8px;
+  color: #999;
+}
+.mmLinked button,
+.mmOld button {
+  color: #333;
+}
+.mmOld button {
+  line-height: 16px;
+  background: none;
+  color: #138af5;
+  padding: 0 4px;
+}
+.mmDialog .mmToggle {
+  justify-content: space-between;
+  height: 28px;
+  width: 100%;
+  border-radius: 4px;
+  color: #333;
+}
+.mmToggle i {
+  width: 28px;
+  height: 16px;
+  background: #d3d3d3;
+  border-radius: 12px;
+  position: relative;
+  transition: background-color 0.18s;
+}
+.mmToggle i:before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.2s cubic-bezier(0.32, 0.72, 0.24, 1);
+}
+.mmToggle[aria-checked="true"] i {
+  background: #138dff;
+}
+.mmToggle[aria-checked="true"] i:before {
+  transform: translateX(12px);
+}
+.mmDialog footer {
+  border-top: 1px solid #eee;
+  margin-top: 8px;
+  padding-top: 8px;
+  gap: 10px;
+  color: #999;
+  line-height: 16px;
+}
+.mmDialog footer button {
+  margin-left: auto;
+  border-radius: 8px;
+  width: 72px;
+  height: 26px;
+  justify-content: center;
+  color: #333;
+  box-shadow: 0 0 0 1px #0001;
+  font-weight: 500;
+}
+.mmDialog footer button i {
+  width: 8px;
+  height: 9px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  position: relative;
+}
+.mmDialog footer button i:before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: -2px;
+  width: 10px;
+  height: 1px;
+  background: currentColor;
+}
+.mmDialog .mmRow:hover,
+.mmDialog .mmClose:hover,
+.mmSmall button:hover,
+.mmDialog footer button:hover,
+.mmLinked button:hover,
+.mmOld button:hover {
+  background: #eee;
+}
+.mmApp header {
+  height: 24px;
+}
+.mmApp header > i {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+}
+.mmScope {
+  display: flex;
+  gap: 4px;
+  height: 18px;
+  color: #777;
+  margin-bottom: 8px;
+}
+.mmApp .mmLinked {
+  margin-top: 8px;
+}
+.mmLive {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@keyframes mmSlide {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: -100;
+  }
+  20%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 16;
+  }
+}
+@keyframes mmMarch {
+  to {
+    stroke-dashoffset: 10;
+  }
+}
+@keyframes mmPop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+@keyframes mmExpand {
+  from {
+    opacity: 0.6;
+    transform: scale(0.55, 0.15);
+  }
+}
+@keyframes mmFade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes mmDots {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.mmDesk {
+  --mmBase:
+    0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 1px -1px rgba(0, 0, 0, 0.1),
+    0 1px 2px rgba(0, 0, 0, 0.05);
+}
+.mmDesk .mmCard,
+.mmDesk .mmDialog footer button {
+  box-shadow: var(--mmBase);
+}
+.mmDesk .mmCard[data-dim="true"] {
+  box-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.035),
+    0 1px 1px -1px rgba(0, 0, 0, 0.06),
+    0 1px 2px rgba(0, 0, 0, 0.04);
+}
+.mmDesk .mmHub {
+  box-shadow:
+    var(--mmBase),
+    0 6px 18px -8px rgba(0, 0, 0, 0.16);
+}
+.mmDesk .mmHub:hover,
+.mmDesk .mmCard:hover {
+  box-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.1),
+    0 2px 6px -2px rgba(0, 0, 0, 0.12);
+}
+.mmDesk .mmCard[aria-expanded="true"]:not([data-dim="true"]),
+.mmDesk .mmHub[aria-expanded="true"] {
+  box-shadow:
+    inset 0 0 0 0.5px color(srgb 0.00392157 0.564706 0.996078 / 0.6),
+    0 2px 6px -2px rgba(0, 0, 0, 0.12);
+}
+.mmDesk .mmCard[data-hot="true"] {
+  background: #edf7ff;
+  box-shadow:
+    inset 0 0 0 1px #a3d3ff,
+    0 0 0 2px #e0f0ff;
+}
+.mmDesk .mmCard .mmIcon {
+  color: #111;
+}
+.mmDesk .mmCard .mmIcon2 {
+  color: #5e6bdd;
+}
+.mmDesk .mmClose {
+  color: rgba(0, 0, 0, 0.45);
+}
+.mmDesk .mmRow,
+.mmDesk .mmToggle,
+.mmDesk .mmDialog footer button,
+.mmDesk .mmLinked button,
+.mmDesk .mmOld button {
+  color: rgba(0, 0, 0, 0.88);
+}
+.mmDesk .mmDialog footer button {
+  background: white;
+}
+.mmDesk .mmDialog .mmClose:hover,
+.mmDesk .mmDialog .mmRow:hover,
+.mmDesk .mmDialog footer button:hover,
+.mmDesk .mmLinked button,
+.mmDesk .mmOld button {
+  color: rgba(0, 0, 0, 0.88);
+  background: rgba(0, 0, 0, 0.04);
+}
+.mmDesk .mmLinked button:hover,
+.mmDesk .mmOld button:hover {
+  background: color(srgb 0 0 0 / 0.08);
+}
+.mmDesk .mmLinked,
+.mmDesk .mmOld {
+  column-gap: 7px;
+}
+.mmDesk .mmOld button {
+  line-height: 16px;
+}
+.mmDesk [data-to="m2"] {
+  width: 127px;
+}
+.mmDesk [data-to="m3"] {
+  width: 138px;
+}
+.mmDesk [data-to="m4"] {
+  width: 118px;
+}
+.mmDesk [data-to="m5"] {
+  width: 129px;
+}
+.mmDesk .mmOld [data-to="m5"] {
+  width: 125px;
+}
+.mmDesk .mmOld [data-to="m2"] {
+  width: 123px;
+}
+
+.mmDesk .mmOld {
+  column-gap: 4px;
+}
+.mmDesk .mmDialog button[data-stale="true"] {
+  color: rgba(0, 0, 0, 0.45);
+}
+.mmDesk .mmDrop > b,
+.mmDesk .mmDrop > svg {
+  flex-shrink: 0;
+}
+
+.mmDesk .mmDialog .mmClose {
+  z-index: 2;
+}
+.mmDesk .mmFact .mmLinked button[data-stale="true"] {
+  color: rgba(0, 0, 0, 0.88);
+}
+.mmDesk .mmAdding > .mmRow {
+  animation-fill-mode: backwards;
+}
+
 .xu {
   --in: 160ms;
   --out: 160ms;

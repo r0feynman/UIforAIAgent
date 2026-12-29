@@ -1844,8 +1844,98 @@ const cat = require("./catalog.json");
     await page.keyboard.press("Escape");
     assert.ok(await loopFocused(loopFiles.first()));
 
+    await go(123);
+    const mind = root.locator(".mmDesk");
+    const mindNode = (name) =>
+      mind.locator('button[aria-label^="' + name + ',"]').first();
+    const hub = mindNode("Assistant"),
+      early = mindNode("Redesign ships Dec 4"),
+      late = mindNode("Redesign ships Dec 11");
+    const mindActive = (el) => el.evaluate((n) => n === document.activeElement);
+    await hub.press("ArrowLeft");
+    assert.ok(await mindActive(early));
+    await page.keyboard.press("End");
+    assert.ok(await mindActive(mindNode("Q4 design budget €48k")));
+    await page.keyboard.press("ArrowRight");
+    assert.ok(await mindActive(hub));
+    await page.keyboard.press("ArrowRight");
+    assert.ok(await mindActive(mindNode("Vercel")));
+    await page.keyboard.press("ArrowDown");
+    assert.ok(await mindActive(mindNode("Notion")));
+    await page.keyboard.press("Space");
+    await button("Redesign ships Dec 4").press("Enter");
+    assert.equal(
+      await mind.getByRole("dialog").getAttribute("aria-label"),
+      "Redesign ships Dec 4",
+    );
+    const recall = mind.getByRole("switch");
+    await recall.press("Space");
+    assert.equal(await recall.getAttribute("aria-checked"), "false");
+    await recall.press("Enter");
+    await page.keyboard.press("Escape");
+    assert.ok(await mindActive(early));
+    await late.waitFor({ timeout: 12000 });
+    await late.press("Enter");
+    assert.match(await mind.getByRole("dialog").innerText(), /Replaces/);
+    await button("Redesign ships Dec 4").click();
+    assert.match(await mind.getByRole("dialog").innerText(), /Replaced by/);
+    await button("Forget").press("Enter");
+    assert.equal(await early.count(), 0);
+    await go(123);
+    const mindAdd = async () => {
+      await hub.press("Enter");
+      await button("Add").press("Enter");
+      assert.ok(await mindActive(mind.getByRole("dialog")));
+    };
+    await mindAdd();
+    await button("Close").hover();
+    await button("Close").click();
+    assert.ok(await mindActive(hub));
+    for (const app of [
+      "Slack Read · #redesign",
+      "Gmail Read · Inbox",
+      "Google Drive Read · Lumen",
+    ]) {
+      await mindAdd();
+      await button(app).press("Space");
+    }
+    await mindAdd();
+    assert.equal(await mind.getByRole("dialog").getByRole("button").count(), 2);
+    await page.keyboard.press("Escape");
+    await button("3 more tools").press("Enter");
+    await button("Gmail Read · Inbox").press("Enter");
+    assert.equal(
+      await mind.getByRole("dialog").getAttribute("aria-label"),
+      "Gmail",
+    );
+    await recall.press("Space");
+    assert.equal(await recall.getAttribute("aria-checked"), "false");
+    await button("Close").press("Enter");
+    await go(123);
+    await mindAdd();
+    const [filesChosen] = await Promise.all([
+      page.waitForEvent("filechooser"),
+      button("browse").click(),
+    ]);
+    assert.ok(filesChosen.isMultiple());
+    await filesChosen.setFiles(
+      ["notes.md", "budget.csv", "ideas.txt"].map((name) => ({
+        name,
+        mimeType: "text/plain",
+        buffer: Buffer.from("demo"),
+      })),
+    );
+    await mind.getByRole("button", { name: /more memories/ }).press("Space");
+    await button("ideas ideas.txt").press("Enter");
+    assert.equal(
+      await mind.getByRole("dialog").getAttribute("aria-label"),
+      "ideas",
+    );
+    await button("Forget").press("Space");
+    assert.equal(await mind.getByRole("dialog").count(), 0);
+
     assert.deepEqual(errors, []);
-    console.log("121 interaction scenarios passed");
+    console.log("125 interaction scenarios passed");
   } finally {
     await browser.close();
   }

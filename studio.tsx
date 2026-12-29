@@ -8219,7 +8219,7 @@ function Frame({ index, clean, big }) {
     inner = useRef(null);
   const base = [
     0, 2, 3, 5, 8, 15, 18, 38, 41, 42, 44, 52, 53, 54, 60, 68, 77, 79, 82, 96,
-    116, 121, 150, 151, 163, 167,
+    116, 121, 123, 150, 151, 163, 167,
   ].includes(index)
     ? 894
     : screen
@@ -8328,6 +8328,7 @@ const compactIds = [
   138, 152, 157, 162, 175,
 ];
 export function Preview({ i, clean = true }) {
+  if (i === 123) return <MemoryMap />;
   if (i === 41) return <DevLoop />;
   if (i === 54) return <AtlasMachine />;
   if (i === 42) return <Mailroom />;
@@ -19276,6 +19277,847 @@ function Measurement({ i }) {
         </Grid>
       )}
     </V>
+  );
+}
+
+function MemoryMap() {
+  const facts = [
+    [
+      "Prefers short answers",
+      "You asked for it twice",
+      "Chat · Feedback",
+      "Preference",
+      "Chat",
+      "Sep 5",
+      63,
+    ],
+    [
+      "Product designer at Lumen",
+      "From your profile",
+      "maya-cv.pdf",
+      "About you",
+      "PDF",
+      "Sep 2",
+      41,
+    ],
+    [
+      "Redesign ships Dec 4",
+      "From the kickoff notes",
+      "kickoff-notes.docx",
+      "Project",
+      "Word · via Notion",
+      "Oct 6",
+      17,
+    ],
+    [
+      "Q4 design budget €48k",
+      "From the budget sheet",
+      "budget-q4.xlsx",
+      "Project",
+      "Excel",
+      "Oct 28",
+      5,
+    ],
+    [
+      "Likes dark mockups",
+      "Picked in the last three drafts",
+      "redesign-drafts.fig",
+      "Preference",
+      "Figma · via Figma",
+      "Nov 15",
+      0,
+    ],
+    [
+      "Redesign ships Dec 11",
+      "Lea moved it in today's standup",
+      "standup-nov-14.md",
+      "Project",
+      "Markdown · via Notion",
+      "Nov 15",
+      0,
+    ],
+  ];
+  const apps = [
+    [
+      "GitHub",
+      "Read & write",
+      "lumen/web",
+      "Opened PR #482",
+      "42m ago",
+      318,
+      1,
+    ],
+    [
+      "Linear",
+      "Read",
+      "Redesign",
+      "Listed the redesign issues",
+      "3h ago",
+      96,
+      2,
+    ],
+    [
+      "Notion",
+      "Read",
+      "Design wiki",
+      "Read the standup notes",
+      "1d ago",
+      71,
+      3,
+    ],
+    [
+      "Figma",
+      "Read",
+      "Lumen files",
+      "Looked at the latest drafts",
+      "5h ago",
+      44,
+      5,
+    ],
+    ["Vercel", "Deploy", "Previews", "Deployed a preview", "2d ago", 23, 13],
+    ["Slack", "Read", "#redesign", "Just connected", "", 0, 27],
+    ["Gmail", "Read", "Inbox", "Just connected", "", 0, 4],
+    ["Google Drive", "Read", "Lumen", "Just connected", "", 0, 14],
+  ];
+  const [extra, append] = state([]),
+    [tools, connect] = state([0, 1, 2, 3, 4]),
+    [gone, forget] = state([]),
+    [off, setOff] = state([]);
+  const [left, setLeft] = state(null),
+    [right, setRight] = state(null),
+    [opened, open] = state(""),
+    [adding, expand] = state(false);
+  const [job, work] = state(-1),
+    [note, announce] = state(""),
+    [over, hover] = state(""),
+    [learning, learn] = state(false),
+    [drop, drag] = state(false);
+  const [showNew, show] = state([]),
+    [run, cycle] = state(0);
+  const origin = useRef({}),
+    popup = useRef(null),
+    picker = useRef(null),
+    root = useRef(null),
+    deadline = useRef(0),
+    live = useRef(""),
+    serial = useRef(0),
+    waiter = useRef(0);
+  live.current = opened;
+  const busy = (duration = 1200) => {
+    learn(true);
+    clearTimeout(waiter.current);
+    waiter.current = window.setTimeout(() => learn(false), duration);
+  };
+  useEffect(() => {
+    const tick = (at, fn) => window.setTimeout(fn, at - (run ? 0 : 640));
+    const start = (j) => {
+      work(j);
+      announce("Assistant is using " + apps[j][0]);
+    };
+    const save = (j) => {
+      append((a) => [...a, { id: "m" + j, data: facts[j] }]);
+      announce("Assistant learned: " + facts[j][0]);
+      busy(1300);
+    };
+    const timers = [
+      tick(900, () => start(1)),
+      tick(2980, () => work(-1)),
+      tick(3610, () => start(3)),
+      tick(4660, () => save(4)),
+      tick(5550, () => work(-1)),
+      tick(7200, () => start(2)),
+      tick(8260, () => save(5)),
+      tick(9150, () => work(-1)),
+      tick(11400, () => start(0)),
+      tick(14150, () => work(-1)),
+      tick(17900, () => {
+        if (
+          live.current ||
+          root.current?.contains(document.activeElement) ||
+          root.current?.querySelector("button:hover")
+        )
+          return;
+        append([]);
+        forget([]);
+        setOff([]);
+        connect([0, 1, 2, 3, 4]);
+        setLeft(null);
+        setRight(null);
+        announce("");
+        cycle((v) => v + 1);
+      }),
+    ];
+    return () => {
+      timers.forEach(clearTimeout);
+      clearTimeout(waiter.current);
+    };
+  }, [run]);
+  useLayoutEffect(() => {
+    const ids = extra
+      .map((x) => x.id)
+      .concat(tools.slice(5).map((j) => "a" + j));
+    if (!ids.length) {
+      show([]);
+      return;
+    }
+    const id = requestAnimationFrame(() => {
+      deadline.current = requestAnimationFrame(() => show(ids));
+    });
+    return () => {
+      cancelAnimationFrame(id);
+      cancelAnimationFrame(deadline.current);
+    };
+  }, [extra, tools]);
+  const memories = [
+    ...facts.slice(0, 4).map((data, j) => ({ id: "m" + j, data })),
+    ...extra,
+  ].filter((x) => !gone.includes(x.id));
+  const keys = memories.map((x) => x.id),
+    appsKeys = tools.map((n) => "a" + n);
+  const stale = keys.includes("m5") ? "m2" : "";
+  const count = keys.length - Number(keys.includes("m2") && !!stale);
+  const grid = (items, group) =>
+    items.length > 6 ? [...items.slice(0, 5), group] : items;
+  const side = grid(keys, "lm"),
+    other = grid(appsKeys, "ra");
+  const all = [
+    "main",
+    ...side.filter((x) => x !== "lm"),
+    ...other.filter((x) => x !== "ra"),
+    ...["lm", "ra"].filter((x) => side.includes(x) || other.includes(x)),
+  ];
+  const isMem = (k) => k.startsWith("m") || k === "lm";
+  const isGroup = (k) => k === "lm" || k === "ra";
+  const hidden = (k) => (isMem(k) ? keys.slice(5) : appsKeys.slice(5));
+  const data = (k) =>
+    isMem(k)
+      ? memories.find((x) => x.id === k)?.data
+      : apps[Number(k.slice(1))];
+  const y = [285, 387, 189, 483, 81, 591];
+  function slot(k) {
+    if (k === "main") return 0;
+    if (isGroup(k)) return 5;
+    if (/^m[0-3]$/.test(k)) return Number(k[1]);
+    if (isMem(k)) return Math.min(5, 4 + extra.findIndex((x) => x.id === k));
+    return Math.min(5, appsKeys.indexOf(k));
+  }
+  const sorted = (list) => [...list].sort((a, b) => y[slot(a)] - y[slot(b)]);
+  const l = sorted(side),
+    r = sorted(other);
+  const first = l.includes(left) ? left : l[0],
+    last = r.includes(right) ? right : r[0];
+  const coord = (k) => {
+    if (k === "main") return [335, 323];
+    const j = slot(k),
+      x = [73, 73, 106, 106, 206, 206][j];
+    return [isMem(k) ? x : 686 - x, y[j]];
+  };
+  const group = (k) => (isMem(k) ? "lm" : "ra");
+  const id = opened && !all.includes(opened) ? group(opened) : opened;
+  const setCurrent = (k) => {
+    if (k !== "main") (isMem(k) ? setLeft : setRight)(k);
+  };
+  function focus(k) {
+    origin.current[k]?.focus({ preventScroll: true });
+  }
+  function dismiss(back = false) {
+    open("");
+    expand(false);
+    drag(false);
+    if (back && opened === id) focus(id);
+  }
+  useLayoutEffect(() => {
+    if (adding) {
+      popup.current?.focus({ preventScroll: true });
+      popup.current?.animate(
+        [
+          { transform: "scale(.55,.15)", opacity: 0.6 },
+          { transform: "scale(1)", opacity: 1 },
+        ],
+        { duration: 300, easing: "cubic-bezier(.32,.72,.24,1)" },
+      );
+    }
+  }, [adding]);
+  useEffect(() => {
+    if (!opened) return;
+    const outside = (e) => {
+      if (
+        !popup.current?.contains(e.target) &&
+        !origin.current[id]?.contains(e.target)
+      )
+        dismiss();
+    };
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, [opened, id]);
+  const activate = (k) => {
+    setCurrent(k);
+    expand(false);
+    open(k === opened ? "" : k);
+  };
+  function navigate(e, k) {
+    if (e.key === "Escape") return;
+    const a = isMem(k) ? l : r,
+      j = a.indexOf(k);
+    const next =
+      k === "main"
+        ? { ArrowLeft: first, ArrowRight: last }[e.key]
+        : {
+            ArrowLeft: isMem(k) ? null : "main",
+            ArrowRight: isMem(k) ? "main" : null,
+            ArrowDown: a[j + 1] || k,
+            ArrowUp: a[j - 1] || k,
+            Home: a[0],
+            End: a.at(-1),
+          }[e.key];
+    if (!next) return;
+    e.preventDefault();
+    setCurrent(next);
+    focus(next);
+  }
+  const active = off.includes("a" + job) ? -1 : job;
+  const hot = (k) =>
+    !off.includes(k) &&
+    (k === "a" + active ||
+      (job === 1 && k === "m0") ||
+      (job === 0 && (k === "m3" || k === "m5")));
+  const recalled = keys.filter(hot).length;
+  const status =
+    active >= 0
+      ? "Using " + apps[active][0]
+      : recalled
+        ? "Recalling " + recalled + " memor" + (recalled === 1 ? "y" : "ies")
+        : learning
+          ? "Learning…"
+          : "Personal assistant";
+  const badge = (k) => (off.includes(k) ? "Off" : hot(k) ? "In use" : "");
+  const label = (k) => {
+    if (k === "main")
+      return (
+        "Assistant, Personal assistant – " +
+        (status === "Personal assistant" ? count + " memories" : status) +
+        ". Add files or tools"
+      );
+    if (isGroup(k))
+      return hidden(k).length + " more " + (isMem(k) ? "memories" : "tools");
+    const d = data(k);
+    return (
+      d[0] +
+      (isMem(k) ? ", from " + d[2] : ", " + d[1] + ", " + d[2]) +
+      (k === stale ? ", outdated" : "") +
+      (off.includes(k)
+        ? ", switched off"
+        : hot(k)
+          ? isMem(k)
+            ? ", recalled now"
+            : ", in use"
+          : "")
+    );
+  };
+  const props = (k) => ({
+    ref: (n) => {
+      origin.current[k] = n;
+    },
+    "aria-expanded": opened === k,
+    "aria-label": label(k),
+    tabIndex: k === "main" || k === first || k === last ? 0 : -1,
+    onClick: () => activate(k),
+    onKeyDown: (e) => navigate(e, k),
+    onPointerEnter: () => hover(k),
+    onPointerLeave: () => hover(""),
+  });
+  const icon = (n, z = 14) => (
+    <i
+      className={"mmIcon mmIcon" + n}
+      style={{ width: z, height: z }}
+      aria-hidden="true"
+    >
+      {n === 27 ? <i /> : <Brand n={n} z={z} />}
+    </i>
+  );
+  const doc = (k, z = 14) => {
+    const type = data(k)[4].split(" ")[0];
+    return type === "Figma" ? (
+      icon(5, z)
+    ) : (
+      <i
+        aria-hidden="true"
+        className={"mmDoc mm" + type}
+        style={{ width: z, height: z, fontSize: z * 0.58 }}
+      />
+    );
+  };
+  const addFiles = (files) => {
+    if (!files?.length) return;
+    const now = new Date().toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+    });
+    const items = Array.from(files).map((file) => {
+      const ext = file.name.split(".").at(-1).toLowerCase();
+      const format =
+        {
+          md: "Markdown",
+          pdf: "PDF",
+          txt: "Word",
+          docx: "Word",
+          xlsx: "Excel",
+          csv: "Google Sheets",
+          fig: "Figma",
+          png: "Image",
+          jpg: "Image",
+        }[ext] || "File";
+      return {
+        id: "mf" + serial.current++,
+        data: [
+          file.name.replace(/\.[^.]+$/, "") || file.name,
+          "You added it just now",
+          file.name,
+          "File",
+          format,
+          now,
+          0,
+        ],
+      };
+    });
+    append((v) => [...v, ...items]);
+    announce("Assistant learned: " + items.at(-1).data[0]);
+    busy();
+    dismiss();
+  };
+  const doors = [5, 6, 7].filter((x) => !tools.includes(x));
+  const addTool = (j) => {
+    connect((v) => [...v, j]);
+    announce("Assistant can now reach " + apps[j][0]);
+    busy();
+    dismiss();
+  };
+  const links = (k) =>
+    (k === "a2" || k === "m3"
+      ? ["m2", "m5"]
+      : k === "a3"
+        ? ["m4"]
+        : k === "m2" || k === "m5"
+          ? ["m3"]
+          : []
+    ).filter((x) => keys.includes(x));
+  const old =
+    opened === "m5" && keys.includes("m2")
+      ? "m2"
+      : opened === "m2" && stale
+        ? "m5"
+        : "";
+  const list = links(opened);
+  const d = data(opened),
+    memory = isMem(opened),
+    more = isGroup(opened),
+    hub = opened === "main";
+  const [x, top] = coord(id || "main");
+  const w = hub ? (adding ? 264 : 60) : 272;
+  const h = hub
+    ? adding
+      ? 81 + (doors.length ? 28 + 46 * doors.length : 0)
+      : 28
+    : more
+      ? 49 + 46 * hidden(opened).length
+      : (memory ? 226 : d?.[4] ? 140 : 107) +
+        (list.length ? 26 + 22 * (list.length - 1) : 0) +
+        (old ? 24 : 0);
+  const px = hub ? 447 - w / 2 : Math.min(555, Math.max(67, x - 32));
+  const py = hub ? 429 : top + 82;
+  const title = hub
+    ? "Add to Assistant"
+    : more
+      ? hidden(opened).length + " more"
+      : d?.[0];
+  const jump = (k) => (
+    <button
+      key={k}
+      data-to={k}
+      data-stale={k === stale}
+      onClick={() => open(k)}
+    >
+      {data(k)[0]}
+    </button>
+  );
+  const linked = list.length > 0 && (
+    <div className="mmLinked">
+      {memory ? "Linked to" : "Taught"}
+      {list.map(jump)}
+    </div>
+  );
+  const toggle = (
+    <button
+      role="switch"
+      aria-checked={!off.includes(opened)}
+      className="mmToggle"
+      onClick={() =>
+        setOff((a) =>
+          a.includes(opened) ? a.filter((x) => x !== opened) : [...a, opened],
+        )
+      }
+    >
+      {memory ? "Use this memory" : "Allow access"}
+      <i />
+    </button>
+  );
+  const close = (
+    <button
+      className="mmClose"
+      aria-label="Close"
+      onClick={() => dismiss(true)}
+    >
+      <G n={17} z={12} />
+    </button>
+  );
+  const row = (k, add = false) => {
+    const a = data(k),
+      text = isMem(k) ? a[2] : a[1] + " · " + a[2];
+    return (
+      <button
+        className="mmRow"
+        key={k}
+        onClick={() => (add ? addTool(Number(k.slice(1))) : open(k))}
+      >
+        <i>{isMem(k) ? doc(k) : icon(a[6])}</i>
+        <div>
+          <b>{a[0]}</b>
+          <span>{text}</span>
+        </div>
+        {add && <G n={3} z={14} />}
+      </button>
+    );
+  };
+  useLayoutEffect(() => {
+    const paths = root.current.querySelectorAll("[data-pulse]");
+    for (let el of paths) {
+      if (el.dataset.started) continue;
+      el.dataset.started = "1";
+      el.animate(
+        [
+          { strokeDashoffset: -100, opacity: 0 },
+          { opacity: 1, offset: 0.22 },
+          { opacity: 1, offset: 0.8 },
+          { strokeDashoffset: 16, opacity: 0 },
+        ],
+        { duration: +el.dataset.pulse, easing: "cubic-bezier(.45,0,.3,1)" },
+      );
+    }
+  }, [job, extra, tools]);
+  useEffect(() => {
+    const dots = root.current.querySelector(".mmHub>div>i");
+    let flash;
+    const timer = setTimeout(
+      () => {
+        flash = dots.animate(
+          [{ opacity: 1 }, { opacity: 0.52 }, { opacity: 1 }],
+          { duration: 950, fill: "forwards" },
+        );
+      },
+      run ? 1350 : 710,
+    );
+    return () => {
+      clearTimeout(timer);
+      flash?.cancel();
+    };
+  }, [run]);
+  const wire = (k) => {
+    const s = slot(k),
+      mem = isMem(k),
+      sx = mem ? 335 : 559;
+    const v = [362, 384, 341, 405, 323, 423][s],
+      u = s < 4 ? sx : mem ? 355 : 539;
+    const path = [
+      "M335 362H316Q308 362 308 354V330Q308 322 300 322H281",
+      "M335 384H316Q308 384 308 392V416Q308 424 300 424H281",
+      "M335 341H332Q325 341 325 334V233Q325 226 318 226H314",
+      "M335 405H332Q325 405 325 412V513Q325 520 318 520H314",
+      "M355 323V177Q355 169 347 169H318Q310 169 310 161V155",
+      "M355 423V569Q355 577 347 577H318Q310 577 310 585V591",
+    ][s];
+    const dash = hot(k) || over === k;
+    const ms = [
+      520.754833984375, 520.754833984375, 587.954833984375, 587.954833984375,
+      711.154833984375, 711.154833984375,
+    ][s];
+    return (
+      <g key={k} opacity={off.includes(k) || k === stale ? 0.4 : 1}>
+        <g transform={mem ? undefined : "translate(894 0) scale(-1 1)"}>
+          <path
+            d={path}
+            fill="none"
+            stroke={dash ? "#188dff" : "#91c4ff"}
+            strokeWidth="1.5"
+            className={dash ? "mmDashes" : ""}
+          />
+          {((hot(k) && !mem) || (s > 3 && k !== "a4")) && (
+            <path
+              d={path}
+              fill="none"
+              className="mmPulse"
+              pathLength="100"
+              data-pulse={
+                s > 3 && mem
+                  ? 1270.89140625
+                  : active === 0
+                    ? 520.7548461914063
+                    : ms
+              }
+            />
+          )}
+        </g>
+        <circle
+          cx={u}
+          cy={v}
+          r="3"
+          fill="white"
+          stroke="#91c4ff"
+          strokeWidth="1.5"
+        />
+      </g>
+    );
+  };
+  return (
+    <div
+      className="mmDesk"
+      ref={root}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          e.stopPropagation();
+          if (opened) dismiss(popup.current?.contains(e.target));
+        }
+      }}
+    >
+      <header>
+        <b>What Assistant knows and can reach</b>
+        <span>{count} memories</span>
+        <span>{tools.length} tools</span>
+      </header>
+      <button className="mmHub" {...props("main")}>
+        <div>
+          <i />
+          <div>
+            <b>Assistant</b>
+            <span data-busy={status !== "Personal assistant"}>{status}</span>
+          </div>
+        </div>
+        <footer>
+          {tools.slice(0, 5).map((j) => (
+            <span key={j} data-hot={active === j}>
+              {icon(apps[j][6], 12)}
+            </span>
+          ))}
+          {tools.length > 5 && <span>+{tools.length - 5}</span>}
+        </footer>
+      </button>
+      <svg width="894" height="730" className="mmLines" aria-hidden="true">
+        {all.slice(1).map(wire)}
+        {links(over || opened).map((k) => {
+          const [a, b] = coord(over || opened),
+            [c, f] = coord(k);
+          return (
+            <path
+              key={k}
+              className="mmRelation"
+              d={
+                "M" +
+                a +
+                " " +
+                (b + 37) +
+                "h-7q-7 0 -7 " +
+                (f > b ? 7 : -7) +
+                "V" +
+                (f + 37) +
+                "H" +
+                c
+              }
+            />
+          );
+        })}
+      </svg>
+      {all.slice(1).map((k) => {
+        const [left, top] = coord(k),
+          d = data(k),
+          dim = k === stale || off.includes(k);
+        return (
+          <button
+            {...props(k)}
+            key={k}
+            className="mmCard"
+            style={{ left, top }}
+            data-hot={hot(k)}
+            data-stale={k === stale}
+            data-dim={dim}
+            data-entering={
+              slot(k) > 3 && !isGroup(k) && !showNew.includes(k) && k !== "a4"
+            }
+          >
+            {isGroup(k) ? (
+              <b>+{label(k)}</b>
+            ) : isMem(k) ? (
+              <>
+                <b>{d[0]}</b>
+                <span>{d[1]}</span>
+                <div>
+                  {doc(k)}
+                  {d[2]}
+                </div>
+              </>
+            ) : (
+              <>
+                <div>
+                  {icon(d[6])}
+                  <b>{d[0]}</b>
+                  <small>{badge(k) || d[4]}</small>
+                </div>
+                <div>
+                  {d[1]} · {d[2]}
+                </div>
+                <span>{d[3]}</span>
+              </>
+            )}
+          </button>
+        );
+      })}
+      {opened && (
+        <section
+          key={opened}
+          role="dialog"
+          tabIndex={-1}
+          aria-label={title}
+          ref={popup}
+          className={
+            "mmDialog " +
+            (hub
+              ? adding
+                ? "mmAdding"
+                : "mmSmall"
+              : more
+                ? "mmMore"
+                : memory
+                  ? "mmFact"
+                  : "mmApp")
+          }
+          style={{ width: w, height: h, left: px, top: py }}
+        >
+          {(!hub || adding) && close}
+          {hub ? (
+            adding ? (
+              <>
+                <b>Add to Assistant</b>
+                <div
+                  className="mmDrop"
+                  data-drag={drop}
+                  onDragEnter={() => drag(true)}
+                  onDragLeave={() => drag(false)}
+                  onDragOver={(e) => e.preventDefault()}
+                  onDrop={(e) => {
+                    e.preventDefault();
+                    addFiles(e.dataTransfer.files);
+                  }}
+                >
+                  <G n={1} z={16} />
+                  <b>Drop a file</b> or{" "}
+                  <button onClick={() => picker.current?.click()}>
+                    browse
+                  </button>
+                  <input
+                    hidden
+                    type="file"
+                    multiple
+                    ref={picker}
+                    onChange={(e) => addFiles(e.target.files)}
+                  />
+                </div>
+                {doors.length > 0 && (
+                  <>
+                    <div className="mmConnect">Connect a tool</div>
+                    {doors.map((j) => row("a" + j, true))}
+                  </>
+                )}
+              </>
+            ) : (
+              <button onClick={() => expand(true)}>
+                <G n={3} z={13} />
+                Add
+              </button>
+            )
+          ) : more ? (
+            <>
+              <b>More {memory ? "memories" : "tools"}</b>
+              {hidden(opened).map((k) => row(k))}
+            </>
+          ) : memory ? (
+            <>
+              <header>
+                <small>{d[3]}</small>
+                {off.includes(opened)
+                  ? "Off"
+                  : opened === stale
+                    ? "Outdated"
+                    : hot(opened)
+                      ? "Recalled now"
+                      : ""}
+              </header>
+              <b>{d[0]}</b>
+              <div className="mmFile">
+                {doc(opened, 20)}
+                <div>
+                  <b>{d[2]}</b>
+                  <span>{d[4]}</span>
+                </div>
+              </div>
+              <div className="mmReason">{d[1]}</div>
+              {old && (
+                <div className="mmOld">
+                  {opened === "m2" ? "Replaced by" : "Replaces"}
+                  {jump(old)}
+                </div>
+              )}
+              {linked}
+              {toggle}
+              <footer>
+                Learned {d[5]}
+                <span>Used {d[6]}×</span>
+                <button
+                  onClick={() => {
+                    forget((v) => [...v, opened]);
+                    dismiss();
+                  }}
+                >
+                  <i />
+                  Forget
+                </button>
+              </footer>
+            </>
+          ) : (
+            <>
+              <header>
+                <i>{icon(d[6])}</i>
+                <b>{title}</b>
+                {hot(opened) && "In use"}
+              </header>
+              <div className="mmScope">
+                <small>{d[1]}</small>
+                <small>{d[2]}</small>
+              </div>
+              {toggle}
+              {linked}
+              {d[4] && (
+                <footer>
+                  Used {d[4]}
+                  <span>{d[5]} calls</span>
+                </footer>
+              )}
+            </>
+          )}
+        </section>
+      )}
+      <span className="mmLive" aria-live="polite">
+        {note}
+      </span>
+    </div>
   );
 }
 
