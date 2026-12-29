@@ -120,9 +120,54 @@ const cat = require("./catalog.json");
       y = b.y + b.height / 2;
     await page.mouse.move(x, y);
     await page.mouse.down();
-    await page.mouse.move(x + 51, y, { steps: 8 });
+    await page.mouse.move(x + b.width / 3, y, { steps: 8 });
     await page.mouse.up();
     assert.equal(await range.getAttribute("aria-valuenow"), "560");
+    await range.press("Shift+ArrowLeft");
+    assert.equal(await range.getAttribute("aria-valuenow"), "530");
+    await root
+      .getByRole("slider", { name: "Start", exact: true })
+      .press("ArrowDown");
+    assert.equal(await range.getAttribute("aria-valuenow"), "525");
+    await root
+      .getByRole("slider", { name: "End", exact: true })
+      .press("Shift+ArrowLeft");
+    assert.equal(await range.getAttribute("aria-valuemax"), "655");
+    await go(2);
+    const openCards = root.getByRole("button", { name: "Open", exact: true });
+    assert.equal(await openCards.count(), 6);
+    for (const item of await openCards.all()) {
+      await item.press("Enter");
+      assert.ok(await item.evaluate((n) => n === document.activeElement));
+    }
+    for (const id of [167, 121, 163]) {
+      await go(id);
+      const plot = root.getByRole("group");
+      await plot.press("End");
+      await root.getByRole("tooltip").waitFor();
+      await plot.press("Home");
+      if (id === 167) {
+        await plot.press("ArrowDown");
+        assert.match(
+          await root.getByRole("tooltip").innerText(),
+          /Code runner/,
+        );
+      }
+      await plot.press("Escape");
+      assert.equal(await root.getByRole("tooltip").count(), 0);
+      assert.ok(await plot.evaluate((n) => n === document.activeElement));
+    }
+    await go(60);
+    const statRows = root.locator("li[aria-label]");
+    await statRows.nth(1).hover();
+    await page.waitForTimeout(260);
+    assert.equal(
+      await statRows.first().evaluate((el) => getComputedStyle(el).opacity),
+      "0.4",
+    );
+    await go(150);
+    await tap("Open");
+    assert.equal(await button("Open").count(), 1);
     await go(225);
     const teamPanel = root.locator(".teamPanel");
     await tap("Show all");
@@ -1128,7 +1173,7 @@ const cat = require("./catalog.json");
     assert.ok(leftNode.x + leftNode.width < rightNode.x);
 
     assert.deepEqual(errors, []);
-    console.log("60 interaction scenarios passed");
+    console.log("67 interaction scenarios passed");
   } finally {
     await browser.close();
   }

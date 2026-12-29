@@ -6978,9 +6978,10 @@ function Frame({ index, clean, big }) {
     art = index >= 176 && index <= 196,
     el = useRef(null),
     inner = useRef(null);
-  const base = [0, 3, 5, 8, 15, 18, 38, 44, 68, 77, 79, 82, 96, 116].includes(
-    index,
-  )
+  const base = [
+    0, 2, 3, 5, 8, 15, 18, 38, 44, 60, 68, 77, 79, 82, 96, 116, 121, 150, 151,
+    163, 167,
+  ].includes(index)
     ? 894
     : screen
       ? 1300
@@ -7102,7 +7103,7 @@ export function Preview({ i, clean = true }) {
     return <Disclosure i={i} />;
   if (i === 37) return <Island />;
   if ([48, 59].includes(i)) return <Steps i={i} />;
-  if (i === 151) return <MinuteWindow />;
+  if (i === 2 || insightIds.includes(i)) return <AgentInsights i={i} />;
   if (i === 86) return <Gate />;
   if (i === 162) return <ToastDemo />;
   if (i >= 197) return <Screen i={i} />;
@@ -12498,6 +12499,238 @@ function Tree({ i = 63 }) {
   );
 }
 
+const insightIds = [167, 60, 163, 121, 150, 151];
+const insightNames = [
+  "Research agent activity",
+  "Support agent this week",
+  "Research agent tokens",
+  "Support agent latency",
+  "Customer migration",
+  "Nightly reindex",
+];
+const insightColors = [
+  "#ff8135",
+  "#aa4cff",
+  "#2ac971",
+  "#ff409c",
+  "#0fb8fd",
+  "#fa4435",
+];
+const insightPaths = [
+  "M10 1 3 9h4l-1 6 7-9H9z",
+  "M6 2h4M8 2v2m0 3v2l2 1m3-6-1 1M8 4a5.3 5.3 0 1 0 .01 0",
+  "M2 5V12C2 15 14 15 14 12V5M2 8C2 11 14 11 14 8M2 5C2 1 14 1 14 5S2 9 2 5",
+  "M1 8h3l2-4 3 8 2-5 1 1h3",
+  "M13 4H6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H3M13 2.6a1.4 1.4 0 1 0 .01 0M3 10.6a1.4 1.4 0 1 0 .01 0",
+  "M2 6h12M5 1v3m6-3v3M4 3h8q2 0 2 2v7q0 2-2 2H4q-2 0-2-2V5q0-2 2-2M5 10h3",
+];
+function AgentInsights({ i }) {
+  const all = i === 2;
+  return (
+    <div className={"aiSurface" + (all ? " aiAll" : "")}>
+      <div
+        className="aiDeck"
+        onKeyDown={(e) => {
+          if (e.key === "Escape") e.stopPropagation();
+        }}
+      >
+        {(all ? insightIds : [i]).map((n) => {
+          const j = insightIds.indexOf(n);
+          return (
+            <div className="aiWidget" key={n}>
+              <div className="aiTop">
+                <span style={{ color: insightColors[j] }}>
+                  <svg width="16" height="16" viewBox="0 0 16 16">
+                    <path
+                      d={insightPaths[j]}
+                      fill={j ? "none" : "currentColor"}
+                      stroke="currentColor"
+                      strokeWidth={j ? 1.4 : 0.2}
+                      strokeLinejoin="round"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </span>
+                {all
+                  ? [
+                      "Tool calls",
+                      "Time this week",
+                      "Tokens per run",
+                      "Response time",
+                      "Customer migration",
+                      "Next run",
+                    ][j]
+                  : insightNames[j]}
+                <button type="button">
+                  Open{" "}
+                  <svg width="14" height="14" viewBox="0 0 16 16">
+                    <path
+                      d="M2 8h11m-4-4 4 4-4 4"
+                      stroke="currentColor"
+                      fill="none"
+                      strokeWidth="1.2"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div className="aiBody">
+                {n === 151 ? (
+                  <MinuteWindow />
+                ) : n === 150 ? (
+                  <InsightMigration />
+                ) : n === 60 ? (
+                  <InsightWeek />
+                ) : (
+                  <InsightPlot n={n} all={all} />
+                )}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+function useInsightTime(ms, count = 10000) {
+  const [idx, set] = state(0);
+  useEffect(() => {
+    const id = setInterval(() => set((t) => (t + 1) % count), ms);
+    return () => clearInterval(id);
+  }, [ms, count]);
+  return idx;
+}
+const aiPad = (n) => String(n).padStart(2, "0");
+const aiHM = (m) =>
+  (m >= 60 ? Math.floor(m / 60) + "h " + aiPad(m % 60) : m) + "m";
+const aiWithin = (x, low, high) => Math.max(low, Math.min(high, x));
+function InsightWeek() {
+  const t = useInsightTime(1400, 60),
+    [mouse, M] = state(-1),
+    [focus, F] = state(-1),
+    sel = mouse >= 0 ? mouse : focus;
+  const names = ["Working", "Tool calls", "Waiting on you", "Idle"],
+    colors = ["#0096ff", "#a64cfa", "#fe4099", "#efb000"];
+  const round = Math.floor(t / 10),
+    part = t % 10,
+    work = 1468 + round * 70 + Math.min(part, 6) * 7,
+    amounts = [
+      work,
+      372 + t * 3,
+      641 + round * 18 + Math.max(0, part - 6) * 6,
+      219,
+    ];
+  const total = amounts.reduce((a, b) => a + b),
+    sizes = amounts.map((x) => Math.round((x * 100) / total));
+  const bind = (j) => ({
+    onPointerEnter: () => M(j),
+    onPointerLeave: () => M(-1),
+  });
+  return (
+    <div className="aiWeek">
+      <div className="aiFlex">
+        <strong>{aiHM(total)}</strong>
+        <div className="aiLegend">
+          {names.map((x, j) => (
+            <span
+              key={x}
+              style={{
+                opacity: sel < 0 || sel === j ? 1 : 0.4,
+                color: sel === j ? "#333" : "",
+              }}
+            >
+              <i style={{ background: colors[j] }} />
+              {x}
+            </span>
+          ))}
+        </div>
+      </div>
+      <div className="aiStripes">
+        {Array.from({ length: 60 }, (_, k) => {
+          let part = 0;
+          const j = amounts.findIndex(
+            (v) => (part += v) > ((k + 0.5) * total) / 60,
+          );
+          return (
+            <i
+              key={k}
+              style={{
+                background: colors[j],
+                opacity: sel < 0 || sel === j ? 1 : 0.2,
+                animationDelay: 9 * k + "ms",
+              }}
+            />
+          );
+        })}
+      </div>
+      <ul>
+        {names.map((x, j) => (
+          <li
+            key={x}
+            aria-label={x + ": " + aiHM(amounts[j]) + ", " + sizes[j] + "%"}
+            tabIndex={0}
+            {...bind(j)}
+            onFocus={() => F(j)}
+            onBlur={() => F(-1)}
+            style={{ opacity: sel < 0 || sel === j ? 1 : 0.4 }}
+          >
+            <div style={{ borderColor: colors[j] }}>
+              {aiHM(amounts[j])}
+              <span>{sizes[j]}%</span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+function InsightMigration() {
+  const tick = useInsightTime(200, 88),
+    done = tick >= 70,
+    frac = Math.min(tick / 70, 1);
+  const sec = done
+    ? 846
+    : Math.round(846 * (1 - frac) + 50 * Math.sin(Math.PI * frac));
+  return (
+    <div className="aiMigration">
+      <div className="aiFlex">
+        <div>
+          <strong>Postgres</strong>
+          <div>prod-eu-1</div>
+        </div>
+        <div className="aiLink">
+          <span className="aiPill">
+            {done ? "DONE" : "ETA"}{" "}
+            <span>
+              ·{" "}
+              <b style={{ color: done ? "#23b868" : "" }}>
+                {sec >= 60
+                  ? Math.floor(sec / 60) + "M " + aiPad(sec % 60)
+                  : sec}
+                S
+              </b>
+            </span>
+          </span>
+        </div>
+        <div style={{ textAlign: "right" }}>
+          <strong>Supabase</strong>
+          <div>eu-central-1</div>
+        </div>
+      </div>
+      <div className="aiRail">
+        <div
+          key={tick < 1 ? "reset" : "moving"}
+          style={{
+            width: (done ? 100 : Math.max(5, 100 * frac)) + "%",
+            background: done ? "#30cc79" : "",
+          }}
+        >
+          <i className={done ? "aiDone" : ""} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 const issueData = [
   [
     "#412",
@@ -17500,152 +17733,375 @@ function Plot({ i = 120, h = 158, seed = 0 }) {
   );
 }
 
-function MinuteWindow() {
-  const [[a, b], set] = state([540, 600]),
-    [open, O] = state(false),
-    drag = useRef(null),
-    r = useRef(null);
-  const pct = (m) => ((m - 510) / 180) * 100 + "%",
-    clamp = (v, m, n) => Math.min(n, Math.max(m, v));
-  const fmt = (n) =>
-    String(Math.floor(n / 60)).padStart(2, "0") +
-    ":" +
-    String(n % 60).padStart(2, "0");
-  function shift(k, x, y, d) {
-    const dt = clamp(d, 510 - x, 690 - y);
-    set(
-      k === 0
-        ? [clamp(x + d, 510, y - 10), y]
-        : k === 2
-          ? [x, clamp(y + d, x + 10, 690)]
-          : [x + dt, y + dt],
-    );
+const insightRuns = [
+  187, 157, 177, 155, 191, 69, 99, 186, 151, 63, 118, 217, 222, 371, 173, 205,
+  136, 167, 141, 124, 203, 163, 158, 104, 215, 169, 218, 153, 121, 179, 198,
+  152, 122, 124, 171, 186, 170, 116, 82, 135, 157, 178, 124, 122, 221,
+];
+const insightModels = "200013300330001031110003000011001201033120310";
+const insightTraffic = [
+  [227, 1.5, 631],
+  [189, 2.1, 781],
+  [204, 1.8, 644],
+  [270, 1.8, 721],
+  [246, 1.9, 733],
+  [349, 1.8, 692],
+  [443, 2.2, 760],
+  [584, 2.4, 971],
+  [663, 2.7, 1100],
+  [807, 3.2, 1200],
+  [885, 3.2, 1100],
+  [778, 3.2, 1100],
+  [724, 4.3, 1100],
+  [552, 2.8, 1000],
+  [451, 2.1, 859],
+  [313, 2, 737],
+  [311, 2, 662],
+  [241, 2, 753],
+  [274, 1.7, 654],
+  [234, 1.7, 638],
+  [209, 1.8, 720],
+  [227, 1.8, 767],
+  [251, 1.9, 662],
+  [260, 1.7, 772],
+  [244, 1.9, 628],
+  [226, 1.6, 623],
+  [247, 1.8, 757],
+  [248, 2, 742],
+  [230, 1.9, 656],
+  [327, 1.9, 695],
+  [411, 2.3, 763],
+  [560, 2.7, 888],
+];
+const insightCounts = [
+  [32, 86, 48, 49, 68, 61, 46, 70, 29, 79, 54, 97, 66],
+  [71, 59, 69, 60, 0, 67, 62, 30, 39, 37, 47, 23, 35],
+  [16, 50, 0, 0, 0, 0, 0, 37, 41, 0, 34, 0, 0],
+  [9, 0, 0, 0, 5, 6, 0, 0, 0, 13, 0, 0, 15],
+  [0, 0, 31, 23, 12, 19, 31, 11, 0, 0, 0, 33, 0],
+];
+function InsightPlot({ n, all }) {
+  const dots = n === 167,
+    tokens = n === 163,
+    cols = dots ? 14 : tokens ? 26 : 16;
+  const t = useInsightTime(
+    dots ? 700 : tokens ? (all ? 2100 : 2200) : all ? 2800 : 2600,
+    dots ? 150 : 240,
+  );
+  const [key, K] = state(null),
+    [ptr, P] = state(null);
+  const selected =
+    ptr && !dots && ptr[0] + ptr[2] < t
+      ? key
+      : ptr && !dots
+        ? [ptr[0] + ptr[2] - t, ptr[1]]
+        : (ptr ?? key);
+  const [x, y] = selected ?? [-1, 0];
+  const colors = ["#0093ff", "#fc4198", "#aa48ff", "#19b8fa", "#ff8924"];
+  const tools = ["Web search", "Code runner", "Browser", "Email", "Database"];
+  const models = ["Opus 5.5", "GPT-5", "Gemini Pro", "Haiku 5.5"],
+    palette = ["#5dca87", "#12b9f5", "#ac4df9", "#efb000"];
+  const runs = Array.from(
+    { length: cols },
+    (_, j) => insightRuns[(t + j) % insightRuns.length],
+  );
+  const model = (j) => Number(insightModels[(t + j) % insightModels.length]);
+  const traffic = (j) => insightTraffic[(t + j) % insightTraffic.length];
+  const day = (j) => (dots ? 13 + j : (3 + j + t) % 24);
+  const current = [0, 0, 0, 0, 0];
+  for (let j = 0; j < t; j++) current[Number("001041021040120"[j % 15])] += 4;
+  const amount = (j, row) => (j === 13 ? current[row] : insightCounts[row][j]);
+  const total = (1770 + t * 4).toLocaleString("en-US");
+  function move(e) {
+    const k = e.key;
+    if (k === "Escape") {
+      K(null);
+      e.stopPropagation();
+      return;
+    }
+    if (
+      ![
+        "ArrowRight",
+        "ArrowLeft",
+        "Home",
+        "End",
+        ...(dots ? ["ArrowUp", "ArrowDown"] : []),
+      ].includes(k)
+    )
+      return;
+    e.preventDefault();
+    e.stopPropagation();
+    K((prev) => {
+      if (!prev) return [dots && k === "Home" ? 0 : cols - 1, 0];
+      const [a, b] = prev;
+      return [
+        k === "Home"
+          ? 0
+          : k === "End"
+            ? cols - 1
+            : aiWithin(
+                a + Number(k === "ArrowRight") - Number(k === "ArrowLeft"),
+                0,
+                cols - 1,
+              ),
+        aiWithin(b + Number(k === "ArrowDown") - Number(k === "ArrowUp"), 0, 4),
+      ];
+    });
   }
-  function grip(k) {
-    return {
-      role: "slider",
-      tabIndex: 0,
-      "aria-label": ["Start", "Move window", "End"][k],
-      "aria-valuenow": k === 2 ? b : a,
-      "aria-valuemin": 510,
-      "aria-valuemax": 690,
-      "aria-valuetext": fmt(k === 2 ? b : a),
-      onKeyDown: (e) => {
-        if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
-          e.stopPropagation();
-          e.preventDefault();
-          shift(k, a, b, e.key === "ArrowLeft" ? -5 : 5);
-        }
-      },
-      onPointerDown: (e) => {
-        e.stopPropagation();
-        e.currentTarget.setPointerCapture(e.pointerId);
-        drag.current = [k, a, b, e.clientX];
-      },
-      onPointerMove: (e) => {
-        if (!drag.current) return;
-        e.stopPropagation();
-        let [u, v, w, z] = drag.current;
-        shift(
-          u,
-          v,
-          w,
-          Math.round(
-            ((e.clientX - z) * 36) / r.current.getBoundingClientRect().width,
-          ) * 5,
-        );
-      },
-      onLostPointerCapture: () => (drag.current = null),
-    };
+  function hover(e) {
+    const b = e.currentTarget.getBoundingClientRect();
+    const [u, v] = [
+      ((e.clientX - b.x) / b.width) * (tokens ? 460 : 298),
+      ((e.clientY - b.y) / b.height) * (tokens ? 56 : 150),
+    ];
+    if (tokens) {
+      if (u < 32) return P(null);
+      const j = aiWithin(Math.floor(((u - 32) * 26) / 428), 0, 25);
+      if (v >= 56 - Math.min(56, runs[j] * 0.18) - 3) P([j, 0, t]);
+    } else if (dots) {
+      if (u < 15 || u > 284 || v < 22 || v > 104) return P(null);
+      P([
+        aiWithin(Math.floor((u - 14.25) / 19.23), 0, 13),
+        aiWithin(Math.floor((v - 22) / 16.35), 0, 4),
+      ]);
+    } else
+      P(
+        v < 12 || v > 112 || u < 14 || u > 284
+          ? null
+          : [aiWithin(Math.floor(((u - 14) * 16) / 270), 0, 15), 0, t],
+      );
   }
-  return (
-    <V c="soft" s={{ gap: 0, width: 500, margin: "auto", padding: 0 }}>
-      <R s={{ padding: "9px 12px" }}>
-        <G n={6} />
-        Nightly reindex{space}
-        <B act={() => O(!open)}>{open ? "Close" : "Open →"}</B>
-      </R>
-      <Box s={{ padding: "27px 20px", gap: 8 }}>
-        <R s={{ position: "relative", height: 24 }}>
-          <small>08:30</small>
-          {space}
-          <small>11:30</small>
-          {[a, b].map((m, j) => (
-            <b
-              key={j}
+  const label = dots
+    ? (all ? "Tool calls" : "Research agent activity") +
+      ": " +
+      total +
+      " calls over 14 days – arrow keys show each day and tool"
+    : tokens
+      ? "Tokens per run, 26 runs, " +
+        runs.filter((v) => v > 250).length +
+        " over the limit – arrow keys show each one"
+      : "Latency by hour, 16 hours – arrow keys show each one";
+  const bind = {
+    role: "group",
+    tabIndex: 0,
+    "aria-label": label,
+    onKeyDown: move,
+    onBlur: () => K(null),
+    onPointerMove: hover,
+    onPointerLeave: () => P(null),
+  };
+  const tip = (a, b, inner, w = 128) => (
+    <div
+      role="tooltip"
+      className="aiTip"
+      style={{ left: a + (x <= cols / 2 ? 11 : -w - 11), top: b, width: w }}
+    >
+      {inner}
+    </div>
+  );
+  if (tokens) {
+    const over = runs.filter((v) => v > 250).length;
+    return (
+      <div className="aiTokens">
+        <div className="aiFlex">
+          <span>
+            <strong>
+              {Math.round(runs.reduce((a, b) => a + b) / 26 - 0.05)}k
+            </strong>{" "}
+            avg / run
+          </span>
+          <div className="aiLink">
+            <span className="aiPill">
+              LIMIT{" "}
+              <span>
+                · <b>250K</b>
+              </span>
+            </span>
+          </div>
+          <span style={{ color: over ? "#ff3e9e" : "#35be70" }}>
+            {over ? over + " over budget" : "All within budget"}
+          </span>
+        </div>
+        <div className="aiHistogram" {...bind}>
+          <span>250k</span>
+          <span>0</span>
+          {runs.map((v, j) => (
+            <div
+              key={t + j}
+              className="aiBar"
               style={{
-                fontSize: 11,
-                position: "absolute",
-                left: pct(m),
-                translate: "-50% 0",
-                background: paper,
+                left: 40 + j * 16.46,
+                height: Math.min(56, Math.round(v * 0.18)),
+                background: v > 250 ? "#fc398f" : palette[model(j)],
+                opacity: x === j ? 1 : x >= 0 ? 0.2 : j ? 0.75 : 0.35,
+                animationDelay: (t + j < 26 ? (t + j) * 22 : 0) + "ms",
               }}
             >
-              {fmt(m)}
-            </b>
+              {v > 250 && <i />}
+            </div>
           ))}
-        </R>
-        <div
-          className="timeTrack"
-          style={{
-            height: 38,
-            backgroundSize: "200% 40%",
-            backgroundRepeat: "repeat-x",
-            backgroundPosition: "center left",
-          }}
-          ref={r}
-        >
-          <div
+          {selected &&
+            tip(
+              40 + x * 16.46,
+              31 - Math.min(56, runs[x] * 0.18) - (runs[x] > 250 ? 9 : 0),
+              <>
+                <div>
+                  <i style={{ background: palette[model(x)] }} />
+                  Run #{1200 + t + x} <span>· {models[model(x)]}</span>
+                </div>
+                <div>
+                  <span>Tokens</span> {runs[x]}k
+                </div>
+                {runs[x] > 250 && (
+                  <div>
+                    <span>Over by</span> {runs[x] - 250}k
+                  </div>
+                )}
+              </>,
+              x >= 18 ? 132 : model(x) === 1 ? 141 : 156,
+            )}
+        </div>
+        <div className="aiLegend">
+          {models.map((s, j) => (
+            <span key={s}>
+              <i style={{ background: palette[j] }} />
+              {s}
+            </span>
+          ))}
+        </div>
+      </div>
+    );
+  }
+  const times = traffic(15),
+    high = times[1].toFixed(1) + "s";
+  const vals = x >= 0 ? traffic(x) : null;
+  return (
+    <>
+      <div className="aiSummary">
+        <span className="aiPill">
+          {dots ? "TODAY" : "NOW"}{" "}
+          <span>
+            · <b>{dots ? t * 4 : high.toUpperCase()}</b>
+          </span>
+        </span>
+        <div>
+          <strong>
+            {dots ? total : (times[2] / 1000).toFixed(1) + " – " + high}
+          </strong>
+          {dots ? " calls" : ""}
+        </div>
+        {dots
+          ? "14 days · 5 tools"
+          : times[1] > 2.5
+            ? "Above the 2.5s target"
+            : "Stable range"}
+      </div>
+      <div className={"aiPlot" + (dots ? "" : " aiLatency")} {...bind}>
+        {dots
+          ? tools.map((s, k) =>
+              Array.from({ length: 14 }, (_, j) => {
+                const value = amount(j, k),
+                  active = x === j && y === k;
+                return (
+                  <i
+                    key={k + "-" + j}
+                    style={{
+                      left: 21 + j * 19.23,
+                      top: 27 + k * 16.3,
+                      background: value ? colors[k] : "#ececec",
+                      opacity: active
+                        ? 1
+                        : x >= 0
+                          ? 0.22
+                          : value
+                            ? Math.min(1, 0.36 + value / (90 - 16 * k))
+                            : 1,
+                      animationDelay: (k + j) * 14 + "ms",
+                    }}
+                  />
+                );
+              }),
+            )
+          : Array.from({ length: 16 }, (_, j) => {
+              const [, hi, lo] = traffic(j),
+                top = Math.max(16, 101 - hi * 20),
+                height = Math.max(5, 109 - lo * 0.02 - top);
+              return (
+                <div
+                  key={t + j}
+                  className="aiBar"
+                  style={{
+                    left: 23 + j * 16.87,
+                    top,
+                    height,
+                    animationDelay: (t + j < 16 ? (t + j) * 30 : 0) + "ms",
+                    opacity: x >= 0 && x !== j ? 0.34 : j ? 1 : 0.45,
+                    background:
+                      top < 51
+                        ? "linear-gradient(#ff8c35,#ff3b9a " +
+                          (51 - top) +
+                          "px,#b4e6ff " +
+                          (51 - top) +
+                          "px)"
+                        : x === j || j === 15
+                          ? "#0096ff"
+                          : "#b4e6ff",
+                  }}
+                >
+                  {hi >= 4 && <i />}
+                </div>
+              );
+            })}
+        {selected &&
+          (dots
+            ? tip(
+                24 + x * 19.23,
+                5 + y * 16.3,
+                <>
+                  <div>
+                    <i style={{ background: colors[y] }} />
+                    {tools[y]}
+                  </div>
+                  <div>
+                    <span>Day {day(x)}</span> {amount(x, y)} calls
+                  </div>
+                </>,
+              )
+            : tip(
+                23 + x * 16.87,
+                Math.max(-18, Math.round(70 - vals[1] * 21)),
+                <>
+                  <div>
+                    {aiPad(day(x))}:00 <span>· {vals[0]} runs</span>
+                  </div>
+                  <div>
+                    <span>p95</span> {vals[1].toFixed(1)}s
+                  </div>
+                  <div>
+                    <span>p50</span>{" "}
+                    {vals[2] >= 1000
+                      ? (vals[2] / 1000).toFixed(1) + "s"
+                      : vals[2] + "ms"}
+                  </div>
+                </>,
+                116,
+              ))}
+        {(selected ? [x] : dots ? [1, 5, 9, 13] : [3, 7, 11, 15]).map((j) => (
+          <span
+            key={j}
             style={{
-              height: 45,
-              borderLeft: "1px solid " + ink,
-              position: "absolute",
-              left: pct(527),
-              top: -4,
-            }}
-          />
-          <div
-            className="timeBand"
-            {...grip(1)}
-            style={{
-              left: pct(a),
-              width: ((b - a) / 180) * 100 + "%",
-              height: 34,
-              top: 2,
-              fontSize: 12,
-              background: "linear-gradient(105deg,#f63895,#fa4130)",
+              left: dots ? 24 + j * 19.23 : 23 + j * 16.87,
+              color: selected ? "#333" : "",
             }}
           >
-            <i {...grip(0)} />
-            {b - a >= 32 ? "⠿　Indexer" : ""}
-            <i {...grip(2)} />
-          </div>
-        </div>
-        <R>
-          Reindex search{" "}
-          <small>
-            · {Math.floor((b - a) / 60)}h {(b - a) % 60}m
-          </small>
-          {space}
-          <small>
-            {a > 527
-              ? "Starts in " + (a - 527) + "m"
-              : b > 527
-                ? "Running"
-                : "Finished"}
-          </small>
-        </R>
-        {open && (
-          <R c="soft appear">
-            Indexer　{fmt(a)} – {fmt(b)}
-            {space}
-            <B act={() => set([540, 600])}>Reset</B>
-          </R>
-        )}
-      </Box>
-    </V>
+            {aiPad(day(j))}
+          </span>
+        ))}
+      </div>
+    </>
   );
 }
+
 function Gate() {
   const [v, S] = state(85),
     [pt, P] = state(null);
@@ -25008,6 +25464,157 @@ function Approve({ i, clean }) {
           </R>
         )}
       </Box>
+    </div>
+  );
+}
+
+function MinuteWindow() {
+  const [[start, end], set] = state([540, 600]),
+    drag = useRef(null),
+    track = useRef(null),
+    [down, D] = state(false);
+  const [clock, C] = state(520);
+  const finished = clock >= end;
+  useEffect(() => {
+    if (finished) {
+      const id = setTimeout(() => C(Math.max(510, start - 20)), 4000);
+      return () => clearTimeout(id);
+    }
+    const now = performance.now();
+    let elapsed = 0;
+    const id = setInterval(() => {
+      const next = Math.round((performance.now() - now) / 200);
+      const steps = next - elapsed;
+      elapsed = next;
+      if (steps > 0) C((v) => Math.min(end, v + steps));
+    }, 200);
+    return () => clearInterval(id);
+  }, [finished, end, start]);
+  const format = (n) => aiPad(Math.floor(n / 60)) + ":" + aiPad(n % 60),
+    pct = (m) => (m - 510) / 1.8 + "%",
+    title = format(start) + " to " + format(end);
+  function update(k, a, b, d) {
+    const shift = aiWithin(d, 510 - a, 690 - b);
+    set(
+      k === 1
+        ? [aiWithin(a + d, 510, b - 10), b]
+        : k === 2
+          ? [a, aiWithin(b + d, a + 10, 690)]
+          : [a + shift, b + shift],
+    );
+  }
+  function handle(k) {
+    return {
+      role: "slider",
+      tabIndex: 0,
+      "aria-label": ["Move the window, " + title, "Start", "End"][k],
+      "aria-valuenow": k === 2 ? end : start,
+      "aria-valuemin": k === 2 ? start + 10 : 510,
+      "aria-valuemax": k === 0 ? 690 - end + start : k === 1 ? end - 10 : 690,
+      "aria-valuetext": k === 0 ? title : format(k === 1 ? start : end),
+      onKeyDown: (e) => {
+        if (
+          !["ArrowLeft", "ArrowRight", "ArrowDown", "ArrowUp"].includes(e.key)
+        )
+          return;
+        e.stopPropagation();
+        e.preventDefault();
+        update(
+          k,
+          start,
+          end,
+          (e.key === "ArrowRight" || e.key === "ArrowUp" ? 1 : -1) *
+            (e.shiftKey ? 30 : 5),
+        );
+      },
+      onPointerDown: (e) => {
+        if (e.button !== 0) return;
+        e.preventDefault();
+        e.stopPropagation();
+        drag.current = [k, start, end, e.clientX];
+        e.currentTarget.setPointerCapture(e.pointerId);
+        D(true);
+      },
+      onPointerMove: (e) => {
+        if (!drag.current) return;
+        e.stopPropagation();
+        const [idx, a, b, x] = drag.current;
+        update(
+          idx,
+          a,
+          b,
+          Math.round(
+            ((e.clientX - x) * 36) /
+              track.current.getBoundingClientRect().width,
+          ) * 5,
+        );
+      },
+      onLostPointerCapture: () => {
+        drag.current = null;
+        D(false);
+      },
+    };
+  }
+  return (
+    <div className={"aiWindow" + (down ? " aiDragging" : "")}>
+      <div className="aiClock">
+        {[510, start, end, 690].map((x, k) => (
+          <span
+            key={k}
+            style={{
+              left: pct(k === 1 && end - start < 20 ? (start + end) / 2 : x),
+              display:
+                (k === 0 && start < 530) ||
+                (k === 3 && end > 670) ||
+                (k === 2 && end - start < 20)
+                  ? "none"
+                  : "",
+            }}
+          >
+            {k === 1 && end - start < 20
+              ? format(start) + "–" + format(end)
+              : format(x)}
+          </span>
+        ))}
+      </div>
+      <div className="aiTrack" ref={track}>
+        {Array.from({ length: 13 }, (_, j) => (
+          <i
+            key={j}
+            style={{ left: (j / 12) * 100 + "%", height: j % 2 ? 12 : 18 }}
+          />
+        ))}
+        <div
+          className={"timeBand aiBand" + (clock >= end ? " aiFinished" : "")}
+          {...handle(0)}
+          style={{ left: pct(start), width: (end - start) / 1.8 + "%" }}
+        >
+          <div {...handle(1)}>
+            <span />
+          </div>
+          {end - start >= 30 && <strong>Indexer</strong>}
+          <div {...handle(2)}>
+            <span />
+          </div>
+        </div>
+        <i className="aiMarker" style={{ left: pct(clock) }} />
+      </div>
+      <div className="aiFlex">
+        <span>
+          Reindex search <span>· {aiHM(end - start)}</span>
+        </span>
+        <span
+          style={{
+            color: clock >= end ? "#19b866" : clock >= start ? "#fe4099" : "",
+          }}
+        >
+          {clock >= end
+            ? "Done"
+            : clock >= start
+              ? "Running · " + aiHM(end - clock) + " left"
+              : "Starts in " + aiHM(start - clock)}
+        </span>
+      </div>
     </div>
   );
 }
