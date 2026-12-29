@@ -32,3 +32,7 @@ npm run build로 index.html을 만든 후 npm install --no-save playwright 및 n
 ## 채팅 입력창 검사
 
 `node composer-test.cjs`로 14개 입력창에서 메뉴 41개의 포커스, 활성 항목, 방향키 경계와 선택 결과를 검사합니다. 계획 모드, 폴더 및 앱 선택, Shift+Enter, 조합 중 Enter 이벤트, 모의 음성 입력과 메시지 제출도 확인합니다. `node composer-test.cjs chat-composer agent-thread`로 화면을 제한할 수 있습니다. 실제 마이크와 운영체제 입력기는 사용하지 않습니다.
+
+## 사이드바 크기 조절 검사
+
+`node sidebar-test.cjs`로 65개 화면에서 미리보기 폭을 894px로 맞춘 뒤 분리선의 초기값, 방향키와 Shift 조합, Home·End, Enter, 더블클릭과 드래그 범위를 검사합니다. 접힌 화면은 먼저 펼칩니다. `node sidebar-test.cjs agent-chat-rail`로 프로젝트 메뉴와 명령 검색을 포함한 해당 화면의 동작을 검사할 수 있습니다. 이 검사는 로컬 파일에서 실행되며 외부 요청을 차단합니다.

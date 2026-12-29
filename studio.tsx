@@ -12337,7 +12337,7 @@ const railMenus = {
   4: [
     ["", "Home|Workflows|Runs|Connections|Templates"],
     [
-      "My workflows",
+      "Pinned",
       "New lead to HubSpot|Triage support emails|Stripe refunds to Slack|Weekly digest to Notion|Invoice sync",
     ],
   ],
@@ -12363,9 +12363,134 @@ const railMenus = {
     ["Team", "Mara Quinn|Theo Berg|Lena Vogt"],
   ],
 };
+function HourlyRuns({ runs }) {
+  const [point, K] = state(null);
+  const samples = [
+    3,
+    2,
+    2,
+    1,
+    2,
+    4,
+    7,
+    11,
+    15,
+    17,
+    16,
+    14,
+    17,
+    19,
+    18,
+    16,
+    14,
+    12,
+    10,
+    8,
+    6,
+    5,
+    4,
+    runs - 223,
+  ];
+  const time = (n) => String(n % 24).padStart(2, "0") + ":00";
+  return (
+    <V
+      c="hourlyRuns"
+      role="group"
+      tabIndex={0}
+      aria-label={
+        runs +
+        " runs in the last 24 hours, 1 with retries. Arrow keys read each hour"
+      }
+      onPointerLeave={() => K(null)}
+      onBlur={() => K(null)}
+      onKeyDown={(e) => {
+        if (
+          !["ArrowLeft", "ArrowRight", "Home", "End", "Escape"].includes(e.key)
+        )
+          return;
+        e.preventDefault();
+        e.stopPropagation();
+        K(
+          e.key === "Escape"
+            ? null
+            : e.key === "Home"
+              ? 0
+              : e.key === "End"
+                ? 23
+                : Math.min(
+                    23,
+                    Math.max(
+                      0,
+                      (point ?? 23) + (e.key === "ArrowLeft" ? -1 : 1),
+                    ),
+                  ),
+        );
+      }}
+    >
+      <R>
+        <small>Last 24 hours</small>
+        {space}
+        <small>
+          <i className="runStatus" />
+          Healthy
+        </small>
+      </R>
+      <div className="chartBars">
+        <div
+          className="chartHint"
+          aria-hidden={point == null}
+          style={{
+            left:
+              "clamp(0px,calc(" +
+              (((point ?? 23) + 0.5) * 100) / 24 +
+              "% - 66px),100% - 132px)",
+            opacity: point == null ? 0 : 1,
+            translate: point == null ? "0 5px" : "0 0",
+          }}
+        >
+          {point != null && (
+            <>
+              <b>
+                {time(point)}–{time(point + 1)}
+                {point === 23 ? " · now" : ""}
+              </b>
+              <div>
+                {samples[point]} {samples[point] === 1 ? "run" : "runs"}
+              </div>
+              <small>{point === 9 ? "With retries" : "No retries"}</small>
+            </>
+          )}
+        </div>
+        {samples.map((n, j) => (
+          <div
+            key={j}
+            onPointerEnter={() => K(j)}
+            style={{ opacity: point === null || point === j ? 1 : 0.38 }}
+          >
+            <i
+              style={{
+                height: Math.min(n * 2.4, 48),
+                background: j === 9 ? "#f72c99" : "#0796fe",
+              }}
+            />
+          </div>
+        ))}
+      </div>
+      <R s={{ justifyContent: "space-between" }}>
+        {["00", "06", "12", "18", "23"].map((s) => (
+          <small key={s}>{s}</small>
+        ))}
+      </R>
+      <R>
+        <span>{runs} runs</span>
+        {space}
+        <small>1 retry</small>
+      </R>
+    </V>
+  );
+}
 function BlockRail({ i }) {
   const groups = railMenus[i],
-    opts = groups.flatMap(([_, s]) => split(s)),
     initial = {
       1: "Lead qualifier",
       4: "New lead to HubSpot",
@@ -12376,26 +12501,22 @@ function BlockRail({ i }) {
   const [active, A] = state(initial),
     [closed, C] = state(false),
     [fold, F] = state({}),
-    [off, O] = state({}),
-    [popup, P] = state(""),
-    [q, Q] = state(""),
+    [off, O] = state({ "Invoice logger": true }),
     [hidden, H] = state(false),
-    [tab, T] = state("Home"),
-    [point, K] = state(13);
-  const open = (s) => {
-    P(popup === s ? "" : s);
-    Q("");
-  };
-  const select = (s) => {
-    A(s);
-    P("");
-  };
-  const action = (name, icon) => (
-    <B c="flat" aria-label={name} act={() => open(name)}>
-      <G n={icon} />
-    </B>
-  );
-  const search = action("Search", 0);
+    [tab, T] = state("Home");
+  const [total, count] = state(225),
+    [amount, inc] = state([214, 41]);
+  useEffect(() => {
+    if (i !== 1) return;
+    let j = 0;
+    const timer = setInterval(() => {
+      count((n) => n + 1);
+      let k = j++ % 2;
+      if (!off[["Lead qualifier", "Invoice logger"][k]])
+        inc((a) => a.map((x, m) => x + (k === m ? 1 : 0)));
+    }, 2400);
+    return () => clearInterval(timer);
+  }, [off, i]);
   const toggleFocus = useRef(null),
     restoreFocus = useRef(false);
   useLayoutEffect(() => {
@@ -12404,23 +12525,47 @@ function BlockRail({ i }) {
       restoreFocus.current = false;
     }
   }, [closed]);
+  const noop = () => {};
   const close = (
     <B
       ref={toggleFocus}
       c="flat"
+      style={
+        closed
+          ? {
+              position: "absolute",
+              left: 15,
+              top: 14,
+              zIndex: 3,
+              visibility: "visible",
+            }
+          : undefined
+      }
       aria-label={closed ? "Open sidebar" : "Close sidebar"}
       aria-expanded={!closed}
       act={() => {
         restoreFocus.current = true;
         C(!closed);
-        P("");
       }}
     >
       <G n={10} />
     </B>
   );
+  const action = (name, icon) => (
+    <B c="flat" aria-label={name} act={noop}>
+      <G n={icon} z={15} />
+    </B>
+  );
+  const search = action("Search", 0);
   const profile =
     i === 14 ? "Nora Lind Policy lab" : i === 12 ? "Account menu" : "Settings";
+  const [person, job] = {
+    1: ["Mara Quinn", "Ops lead"],
+    4: ["Jonas Weber", "Ops lead"],
+    12: ["Theo Berg", "Platform admin"],
+    14: ["Nora Lind", "Policy lab"],
+    17: ["Sofia Reyes", "Support lead"],
+  }[i];
   const primary =
     i === 4
       ? "New workflow"
@@ -12429,75 +12574,277 @@ function BlockRail({ i }) {
         : i === 1
           ? "Find an agent"
           : "";
-  const input = useRef(null);
-  const newItem = /^(Start|New|Add)/.test(popup);
-  useEffect(() => {
-    if (popup) input.current?.focus();
-  }, [popup]);
+  const isEnv = split(groups[1][1]).includes(active);
+  const section = {
+    1: "Agents",
+    4: isEnv ? "Workflows" : "Automations",
+    12: tab === "Ask" ? "Ask" : isEnv ? "Environments" : "Platform",
+    14: "Urban mobility",
+    17: "Support",
+  }[i];
+  const brand = (
+    <>
+      <i className="railBrand" />
+      <b>affectUI</b>
+      {i === 4 && <small>Pro</small>}
+    </>
+  );
+  const toggle = (s, label) => (
+    <label className="railSwitch">
+      <input
+        role="switch"
+        aria-labelledby={s === "scout" ? "research-mode-" + i : undefined}
+        type="checkbox"
+        checked={!off[s]}
+        aria-label={label}
+        onChange={() => O({ ...off, [s]: !off[s] })}
+      />
+      <i />
+    </label>
+  );
+  const badges = {
+    1: { Agents: 8, Approvals: 2, Schedules: 5 },
+    4: { Workflows: 12, Runs: 2, Connections: 9 },
+    12: {
+      Models: 12,
+      "Knowledge bases": 6,
+      Deployments: 1,
+      Agents: 4,
+      Production: "v2.4 Live",
+      Staging: "Deploying",
+    },
+    14: {
+      Sources: 126,
+      Alerts: 2,
+      "Interview notes": 12,
+      "Evidence board": 27,
+      "Survey results": 4,
+      "Ask this project": "⌘ J",
+    },
+    17: {
+      Inbox: 12,
+      "Assigned to me": 5,
+      Mentions: "●",
+      "Agent drafts": 6,
+      Open: 24,
+      Snoozed: 8,
+      "Waiting on customer": 5,
+      Email: "●",
+      "Slack Connect": 3,
+      "HubSpot tickets": 7,
+      "Mara Quinn": 4,
+      "Theo Berg": 2,
+    },
+  };
+  const workflow = [
+    "6 succeeded, 1 failed, 1 running",
+    "7 succeeded, 1 running",
+    "7 succeeded, 1 skipped",
+    "5 succeeded, 2 failed, 1 skipped",
+  ];
+  const item = (s, j, g, heading) => {
+    const status = heading === "Team" ? ["online", "away", "offline"][j] : "";
+    const badge =
+      heading === "Recent" ? ["8m", "2h", "1d", "3d", "1w"][j] : badges[i][s];
+    const flow = i === 4 && g === 1,
+      agent = i === 1 && g === 1;
+    const label = status
+      ? s + ", " + status
+      : badge === "●"
+        ? s + ", unread"
+        : s === "Runs" && i === 4
+          ? "Runs, running now, 2"
+          : flow
+            ? s + (j === 4 ? ". paused" : ". Last runs: " + workflow[j])
+            : s;
+    return (
+      <R key={s} c={agent ? "agentRow" : ""} s={{ gap: 1 }}>
+        <B
+          c={"grow railItem " + (s === active ? "sel" : "flat")}
+          title={badge && label === s ? s : undefined}
+          aria-label={
+            closed
+              ? status || flow
+                ? label
+                : s === "Production"
+                  ? "Production, Live"
+                  : s === "Inbox"
+                    ? "Inbox, 12"
+                    : s
+              : badge && label === s
+                ? undefined
+                : label
+          }
+          aria-current={s === active ? "page" : undefined}
+          act={() => A(s)}
+          style={{ "--in": agent ? "200ms" : "150ms", "--out": "150ms" }}
+        >
+          {agent ? (
+            <Bot n={j + 1} />
+          ) : status ? (
+            <Face n={j} z={17} />
+          ) : heading === "Recent" ? null : flow ? (
+            <Brand n={j} z={15} />
+          ) : (
+            <G n={[2, 5, 13, 14, 8, 1, 30, 7][(j + g * 3) % 8]} z={15} />
+          )}
+          <span className="trunc">{s}</span>
+          {space}
+          {badge === "●" ? (
+            <i
+              style={{
+                background: col[6],
+                borderRadius: 8,
+                width: 6,
+                height: 6,
+              }}
+            />
+          ) : (
+            badge && <small>{badge}</small>
+          )}
+          {flow &&
+            (j === 4 ? (
+              <small>Paused</small>
+            ) : (
+              <R s={{ gap: 2 }}>
+                {series(8, (k) => (
+                  <i
+                    key={k}
+                    style={{
+                      width: 2,
+                      height: 12,
+                      borderRadius: 2,
+                      background:
+                        k === j + 1 && j !== 1
+                          ? j === 2
+                            ? line
+                            : "#f53295"
+                          : "#0899ff",
+                    }}
+                  />
+                ))}
+              </R>
+            ))}
+        </B>
+        {agent && (
+          <>
+            {toggle(s, s + " on")}
+            <R c="agentBottom">
+              {series(3 - j, (k) => (
+                <Brand n={j * 3 + k} z={14} />
+              ))}
+              {space}
+              <small>{off[s] ? "Paused" : amount[j] + " runs"}</small>
+            </R>
+          </>
+        )}
+        {s === "All conversations" && (
+          <B
+            aria-label={(hidden ? "Show" : "Hide") + " All conversations"}
+            aria-expanded={!hidden}
+            c="flat"
+            act={() => H(!hidden)}
+          >
+            <i className="railArrow" />
+          </B>
+        )}
+        {s === "Projects" && action("New project", 3)}
+      </R>
+    );
+  };
+  function disclosure(key, collapsed, children) {
+    return (
+      <div
+        className="railFold"
+        key={key}
+        inert={collapsed}
+        aria-hidden={collapsed}
+        style={{
+          gridTemplateRows: collapsed ? "0fr" : "1fr",
+          opacity: collapsed ? 0 : 1,
+        }}
+      >
+        <div>{children}</div>
+      </div>
+    );
+  }
   return (
     <R
       c="railBlock"
       s={{
         alignItems: "stretch",
         position: "relative",
-        minHeight: 740,
+        height: 760,
         gap: 0,
-        width: "62%",
+        width: 722,
         margin: "auto",
       }}
-      onKeyDown={(e) => {
-        if (e.key === "Escape") P("");
-        if ((e.metaKey || e.ctrlKey) && e.key === "k") {
-          e.preventDefault();
-          open("Search");
-        }
-      }}
     >
-      <V
-        c="railDock"
-        s={{ width: closed ? 0 : 243, opacity: closed ? 0 : 1 }}
-        inert={closed}
-      >
-        <V s={{ width: 243, padding: 12, gap: 3, flex: 1 }}>
+      <V c="railDock" s={{ width: closed ? 0 : 258 }}>
+        <V
+          s={{ width: 258, padding: 10, gap: 5, height: "100%" }}
+          data-folded={closed}
+        >
           <R>
-            <B
-              c="flat"
-              tabIndex={i === 17 || i === 14 ? -1 : 0}
-              aria-label={
-                i === 4 ? "affectUI, Pro. Switch workspace" : "affectUI"
-              }
-              act={() => open("Workspace")}
-            >
-              <Bot n={i % 7} />
-              <b>affectUI</b>
-              {i === 4 ? " Pro ⌄" : ""}
-            </B>
+            {i === 17 || i === 14 ? (
+              <R s={{ paddingLeft: 6 }}>{brand}</R>
+            ) : (
+              <B
+                c="flat"
+                aria-label={
+                  i === 4 ? "affectUI, Pro. Switch workspace" : "affectUI"
+                }
+                act={noop}
+              >
+                {brand}
+              </B>
+            )}
             {space}
             {i === 12 && action("Notifications, 3 unread", 30)}
             {[12, 17].includes(i) && search}
-            {!closed && close}
+            {close}
           </R>
           {primary && (
             <R>
-              <B c="grow" dark={i !== 1} act={() => open(primary)}>
+              <B
+                c="grow"
+                dark={i !== 1}
+                title={i === 1 ? primary : undefined}
+                aria-label={i === 1 ? undefined : primary}
+                act={noop}
+              >
                 <G n={i === 1 ? 0 : 3} />
                 {primary}
+                {i === 1 && (
+                  <>
+                    {space}
+                    <small>/</small>
+                  </>
+                )}
               </B>
               {i !== 1 && search}
             </R>
           )}
           {i === 12 && (
-            <R role="tablist">
+            <R
+              role="tablist"
+              onKeyDown={(e) => {
+                if (!["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+                e.preventDefault();
+                e.stopPropagation();
+                T(tab === "Ask" ? "Home" : "Ask");
+                e.currentTarget.querySelector("[aria-selected=false]")?.focus();
+              }}
+            >
               {["Home", "Ask"].map((s) => (
                 <B
                   key={s}
                   c={"grow " + (s === tab ? "sel" : "flat")}
                   role="tab"
+                  aria-label={s}
+                  tabIndex={tab === s ? 0 : -1}
                   aria-selected={s === tab}
-                  act={() => {
-                    T(s);
-                    select(s);
-                  }}
+                  act={() => T(s)}
                 >
                   <G n={s === "Home" ? 2 : 5} />
                   {s}
@@ -12505,324 +12852,150 @@ function BlockRail({ i }) {
               ))}
             </R>
           )}
-          {groups.map(([heading, items], g) => (
-            <V key={g} s={{ gap: 1 }}>
-              {heading && (
-                <R s={{ paddingTop: 6 }}>
-                  {i === 17 || heading === "Urban mobility" ? (
-                    <B
-                      c="flat"
-                      aria-label={heading}
-                      aria-expanded={!fold[g]}
-                      act={() => F({ ...fold, [g]: !fold[g] })}
-                    >
-                      <small>
-                        {heading} {fold[g] ? "›" : "⌄"}
-                      </small>
-                    </B>
-                  ) : (
-                    <small style={{ paddingLeft: 8 }}>{heading}</small>
-                  )}
-                  {space}
-                  {i === 1
-                    ? action("Filter agents", 18)
-                    : i === 4
-                      ? action("Add workflow", 3)
-                      : i === 12
-                        ? action("New environment", 3)
-                        : heading === "Recent"
-                          ? action("All research", 21)
-                          : null}
-                </R>
-              )}
-              {!fold[g] &&
-                map(items, (s, j) => {
-                  if (s === "All conversations" && hidden) return null;
-                  const status =
-                    heading === "Team" ? ["online", "away", "offline"][j] : "";
-                  const badge = {
-                    Approvals: "3",
-                    Mentions: "●",
-                    Email: "●",
-                    Inbox: "14",
-                    Models: "12",
-                    Deployments: "4",
-                    Agents: i === 12 ? "8" : "",
-                    Runs: i === 4 ? "2" : "",
-                    Open: "18",
-                    Snoozed: "3",
-                    Sources: "126",
-                    Alerts: "2",
-                  }[s];
-                  const label = status
-                    ? s + ", " + status
-                    : badge === "●"
-                      ? s + ", unread"
-                      : s === "Runs" && i === 4
-                        ? "Runs, running now, 2"
-                        : s === "Invoice sync"
-                          ? s + ". paused"
-                          : s;
-                  const agent = i === 1 && g === 1;
-                  return (
-                    <R key={s} s={{ gap: 1 }}>
-                      <B
-                        c={"grow railItem " + (s === active ? "sel" : "flat")}
-                        aria-label={label}
-                        aria-current={s === active ? "page" : undefined}
-                        act={() => select(s)}
-                        style={{
-                          "--in": agent ? "200ms" : "150ms",
-                          "--out": "150ms",
-                          minHeight: agent ? 58 : 29,
-                        }}
-                      >
-                        {agent ? (
-                          <Bot n={j + 1} />
-                        ) : status ? (
-                          <i
-                            style={{
-                              width: 8,
-                              height: 8,
-                              borderRadius: 8,
-                              background: col[[3, 4, 7][j]],
-                            }}
-                          />
-                        ) : (
-                          <G
-                            n={[2, 5, 13, 14, 8, 1, 30, 7][(j + g * 3) % 8]}
-                            z={15}
-                          />
-                        )}
-                        <V c="trunc" s={{ gap: 2, textAlign: "left" }}>
-                          {s}
-                          {agent && (
-                            <small>
-                              {off[s] ? "Paused" : j ? "87 runs" : "138 runs"}
-                            </small>
-                          )}
-                        </V>
-                        {space}
-                        {badge && (
-                          <small
-                            style={{ color: badge === "●" ? col[6] : muted }}
-                          >
-                            {badge}
-                          </small>
-                        )}
-                        {i === 4 && g === 1 && (
-                          <R s={{ gap: 2 }}>
-                            {series(8, (k) => (
-                              <i
-                                key={k}
-                                style={{
-                                  width: 3,
-                                  height: 12,
-                                  borderRadius: 2,
-                                  background:
-                                    j === 4
-                                      ? line
-                                      : k === j + 1
-                                        ? col[j === 0 ? 6 : 4]
-                                        : col[3],
-                                }}
-                              />
-                            ))}
-                          </R>
-                        )}
-                      </B>
-                      {agent && (
-                        <input
-                          type="checkbox"
-                          checked={!off[s]}
-                          aria-label={s + (off[s] ? " off" : " on")}
-                          onChange={() => O({ ...off, [s]: !off[s] })}
-                        />
-                      )}
-                      {s === "All conversations" && (
+          <V c="railScroll">
+            {groups.map(([heading, items], g) => {
+              const rows = split(items).map((s, j) => item(s, j, g, heading));
+              return (
+                <V key={g} s={{ gap: 1 }}>
+                  {heading && (
+                    <R s={{ paddingTop: 8 }}>
+                      {i === 17 || heading === "Urban mobility" ? (
                         <B
-                          aria-label="Hide All conversations"
                           c="flat"
-                          act={() => H(true)}
+                          aria-label={heading}
+                          aria-expanded={!fold[g]}
+                          act={() => F({ ...fold, [g]: !fold[g] })}
                         >
-                          <G n={17} />
+                          <small>{heading}</small>
+                          <i className="railArrow" />
                         </B>
+                      ) : (
+                        <small style={{ paddingLeft: 8 }}>{heading}</small>
                       )}
-                      {s === "Projects" && action("New project", 3)}
+                      {space}
+                      {i === 1
+                        ? action("Filter agents", 18)
+                        : i === 4
+                          ? action("Add workflow", 3)
+                          : i === 12
+                            ? action("New environment", 3)
+                            : heading === "Recent"
+                              ? action("All research", 21)
+                              : null}
                     </R>
-                  );
-                })}
-              {hidden && heading === "Views" && !fold[g] && (
-                <B c="flat" act={() => H(false)}>
-                  Show All conversations
-                </B>
-              )}
-            </V>
-          ))}
-          {space}
-          {i === 1 && (
-            <V
-              role="group"
-              tabIndex={0}
-              aria-label="225 runs in the last 24 hours, 1 with retries. Arrow keys to navigate"
-              onKeyDown={(e) => {
-                if (["ArrowLeft", "ArrowRight"].includes(e.key)) {
-                  e.preventDefault();
-                  K(
-                    Math.min(
-                      23,
-                      Math.max(0, point + (e.key === "ArrowLeft" ? -1 : 1)),
+                  )}
+                  {disclosure(
+                    g,
+                    !!fold[g] || (closed && i === 14 && g === 1),
+                    heading === "Views" ? (
+                      <>
+                        {rows[0]}
+                        {disclosure("conversations", hidden, rows.slice(1))}
+                      </>
+                    ) : (
+                      rows
                     ),
-                  );
-                }
-              }}
-            >
-              <small>225 runs · {point}:00</small>
-              <R s={{ alignItems: "end", gap: 3 }}>
-                {series(24, (j) => (
-                  <i
-                    key={j}
-                    onPointerEnter={() => K(j)}
-                    style={{
-                      flex: 1,
-                      height: 10 + rnd(j) * 42,
-                      borderRadius: 3,
-                      background: j === point ? col[0] : line,
-                    }}
-                  />
-                ))}
+                  )}
+                </V>
+              );
+            })}
+          </V>
+          {i === 1 && <HourlyRuns runs={total} />}
+          {i === 4 && (
+            <V c="railBox">
+              <R>Task runs{space}8,420 / 10,000</R>
+              <progress max={10000} value={8420} />
+              <R>
+                <small>Resets Jan 1</small>
+                {space}
+                <B c="flat" act={noop}>
+                  Upgrade
+                </B>
               </R>
             </V>
           )}
-          {i === 4 && <B act={() => open("Upgrade")}>Upgrade</B>}
           {i === 12 && (
             <>
-              <B act={() => open("GPU hours")}>
-                <span>GPU hours · 62%</span>
-                <i
-                  style={{
-                    width: 80,
-                    height: 5,
-                    background:
-                      "linear-gradient(to right,#6591fe 62%,var(--line) 62%)",
-                  }}
-                />
+              <B title="GPU hours · 62%" act={noop}>
+                GPU hours <small>Dec</small>
+                {space}62%
               </B>
               {map("Documentation|Support", (s) => (
-                <B key={s} c="flat railItem" act={() => select(s)}>
+                <B
+                  key={s}
+                  c={"railItem " + (active === s ? "sel" : "flat")}
+                  aria-current={active === s ? "page" : undefined}
+                  act={() => A(s)}
+                >
                   {s}
                 </B>
               ))}
             </>
           )}
           {i === 14 && (
-            <>
-              <B c="flat" act={() => select("126 sources")}>
-                126 sources
+            <V c="railBox">
+              <B c="flat" aria-label="126 sources" act={noop}>
+                <Brand n={1} />
+                <Brand n={3} />
+                {space}126 sources
               </B>
               <R>
-                <B c="flat" act={() => open("Scout 2")}>
+                <B c="flat" act={noop}>
                   Scout 2
                 </B>
                 {space}
-                <input
-                  type="checkbox"
-                  aria-label="Scout notifications"
-                  checked={!off.scout}
-                  onChange={() => O({ ...off, scout: !off.scout })}
-                />
+                <small id={"research-mode-" + i}>Deep research</small>
+                {toggle("scout", undefined)}
               </R>
-            </>
+            </V>
           )}
           {i === 17 && (
-            <B c="flat" act={() => open("First reply")}>
-              First reply · 4m median
+            <B
+              c="railBox"
+              aria-label="First reply, 4m median. 41 on time, 3 at risk, 1 breached"
+              act={noop}
+            >
+              <R>First reply{space}4m median</R>
+              <progress max={45} value={41} />
+              <small>3 at risk　 1 breached</small>
             </B>
           )}
-          <R>
-            <Bot n={6} />
-            <b>{i === 14 ? "Nora Lind" : "Alex Morgan"}</b>
+          <R c="railAccount">
+            <Face n={i} z={29} />
+            <V s={{ gap: 1 }}>
+              <b>{person}</b>
+              <small>{job}</small>
+            </V>
             {space}
             {action(profile, 4)}
           </R>
         </V>
       </V>
-      <V c="grow" s={{ padding: 25, gap: 20, minWidth: 0 }}>
-        {closed && <R>{close}</R>}
-        <small>
-          {title(i)}　/　{tab}
-        </small>
-        <b className="big">{active}</b>
-        <V key={active} c="appear">
-          {series(8, (j) => (
+      <V
+        c="grow"
+        s={{ padding: 31, paddingLeft: closed ? 60 : 31, gap: 8, minWidth: 0 }}
+      >
+        <small>{section}</small>
+        <b className="big">
+          {["Documentation", "Support"].includes(active)
+            ? "Production"
+            : active}
+        </b>
+        <V key={active} c="railLines">
+          {[355, 326, 340, 230, 0, 335, 294, 347, 186].map((w, j) => (
             <div
               key={j}
               style={{
-                height: 7,
+                height: 8,
                 borderRadius: 4,
                 background: line,
                 opacity: 0.55,
-                width: 38 + 55 * rnd(j + active.length) + "%",
-                marginTop: j === 4 ? 24 : 0,
+                width: w,
               }}
             />
           ))}
         </V>
       </V>
-      {popup && (
-        <div className="railDialog" onClick={() => P("")}>
-          <V
-            c="appear"
-            role="dialog"
-            aria-label={popup}
-            onClick={(e) => e.stopPropagation()}
-            s={{
-              background: paper,
-              border: "1px solid " + line,
-              borderRadius: 16,
-              width: 360,
-              padding: 20,
-              boxShadow: "0 12px 45px #17244520",
-            }}
-          >
-            <R>
-              <b>{popup}</b>
-              {space}
-              <B aria-label="Close" act={() => P("")}>
-                ×
-              </B>
-            </R>
-            <input
-              ref={input}
-              placeholder={newItem ? "Name" : "Search"}
-              value={q}
-              onChange={(e) => Q(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" && q.trim()) {
-                  const hit = opts.find((s) =>
-                    s.toLowerCase().includes(q.toLowerCase()),
-                  );
-                  if (newItem || hit) select(newItem ? q : hit);
-                }
-              }}
-            />
-            {newItem ? (
-              <B dark disabled={!q.trim()} act={() => select(q)}>
-                Create
-              </B>
-            ) : (
-              opts
-                .filter((s) => s.toLowerCase().includes(q.toLowerCase()))
-                .slice(0, 7)
-                .map((s) => (
-                  <B key={s} c="flat railItem" act={() => select(s)}>
-                    {s}
-                  </B>
-                ))
-            )}
-          </V>
-        </div>
-      )}
     </R>
   );
 }
@@ -13484,9 +13657,21 @@ const destinations = {
   Investors: 239,
   Launches: 242,
 };
-function ResizeHandle({ label, size, set, side = 1, lo = 186, hi = 375 }) {
+function ResizeHandle({ label, size, set, side = 1, lo = 220, hi = 380 }) {
   const start = useRef(null),
     apply = (v) => set(Math.max(lo, Math.min(hi, Math.round(v))));
+  const sidebar = label === "sidebar",
+    scale = sidebar ? 1440 / 1300 : 1;
+  function key(e) {
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+      e.preventDefault();
+      const step = sidebar ? (e.shiftKey ? 48 : 16) : 12;
+      apply(size + (e.key === "ArrowRight" ? step : -step) * side);
+    } else if (sidebar && (e.key === "Home" || e.key === "End")) {
+      e.preventDefault();
+      apply(e.key === "Home" ? lo : hi);
+    }
+  }
   return (
     <div
       role="separator"
@@ -13497,25 +13682,34 @@ function ResizeHandle({ label, size, set, side = 1, lo = 186, hi = 375 }) {
       aria-valuemax={hi}
       aria-valuenow={size}
       className="railGrip"
-      style={side === 1 ? { left: "auto", right: -5 } : {}}
-      onKeyDown={(e) => {
-        if (["ArrowLeft", "ArrowRight"].includes(e.key)) {
-          e.preventDefault();
-          apply(size + (e.key === "ArrowRight" ? 12 : -12) * side);
-        }
-      }}
-      onDoubleClick={() => apply(side === 1 ? 254 : 320)}
+      style={
+        side === 1
+          ? {
+              left: "auto",
+              right: sidebar ? -5.5 : -5,
+              width: sidebar ? 11 : 10,
+            }
+          : {}
+      }
+      onKeyDown={key}
+      onDoubleClick={() => apply(sidebar ? 272 : side === 1 ? 254 : 320)}
       onPointerDown={(e) => {
+        if (e.button !== 0) return;
+        e.preventDefault();
+        e.currentTarget.focus({ preventScroll: true });
         e.currentTarget.setPointerCapture(e.pointerId);
-        start.current = [e.clientX, size];
+        const frame = e.currentTarget.closest(".xdesktop");
+        start.current = [
+          e.clientX,
+          size,
+          (scale * frame.offsetWidth) / frame.getBoundingClientRect().width,
+        ];
       }}
       onPointerMove={(e) => {
         if (start.current)
           apply(
             start.current[1] +
-              ((e.clientX - start.current[0]) * side * 1300) /
-                e.currentTarget.closest(".xdesktop").getBoundingClientRect()
-                  .width,
+              (e.clientX - start.current[0]) * side * start.current[2],
           );
       }}
       onLostPointerCapture={() => (start.current = null)}
@@ -13523,7 +13717,13 @@ function ResizeHandle({ label, size, set, side = 1, lo = 186, hi = 375 }) {
   );
 }
 function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
-  const [width, W] = state(254),
+  const projects = i === 201,
+    projectIds = [1, 5, 6, 7],
+    members = [[2, 3, 4], [], [10], [11, 12]];
+  const [project, Project] = state("All projects"),
+    searchTrigger = useRef(null),
+    file = useRef(null);
+  const [width, W] = state(272),
     [menu, M] = state(""),
     [q, Q] = state(""),
     [org, O] = state(0),
@@ -13531,10 +13731,12 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
     [star, F] = state([0]),
     [threads, D] = state(
       split(
-        "Q3 launch messaging|Q3 Campaign|Follow-up after sales calls|Ad hooks for the linen overshirt|Q3 budget split by channel|Brand assets|Hiring|Research|Onboarding email draft|August content calendar",
+        projects
+          ? "Tone of voice, in five rules|Summer collection|Best fabric for a summer overshirt|Colour names for the linen line|Size chart for relaxed fits|Brand|Hiring|Research|Packing list for Lisbon|Reply to the agency|Interview questions for a designer|Linen suppliers in Portugal|Why people return shirts"
+          : "Q3 launch messaging|Q3 Campaign|Follow-up after sales calls|Ad hooks for the linen overshirt|Q3 budget split by channel|Brand assets|Hiring|Research|Onboarding email draft|August content calendar",
       ),
     ),
-    [active, A] = state(-1);
+    [active, A] = state(projects ? 2 : -1);
   const root = useRef(null),
     companies = ["affectui", "Northwind", "Northwind Labs"],
     langs = ["English", "Deutsch", "Français", "Español"];
@@ -13563,7 +13765,11 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
   const [archived, Archive] = state([]),
     [sections, Sections] = state({}),
     [unread, Unread] = state([]),
-    [folders, Fold] = state(["Q3 Campaign", "Brand assets", "Research"]),
+    [folders, Fold] = state(
+      projects
+        ? ["Summer collection"]
+        : ["Q3 Campaign", "Brand assets", "Research"],
+    ),
     [command, Cmd] = state(0);
   const trigger = useRef(null),
     menuRef = useRef(null),
@@ -13579,9 +13785,98 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
     "New document": 232,
   };
   const choices = { ...quick, ...destinations };
-  const paths = Object.keys(choices).filter((s) =>
-    s.toLowerCase().includes(q.toLowerCase()),
+  const commands = [
+    ...Object.keys(quick),
+    "Invite teammates",
+    "Upload files",
+    "Switch to dark mode",
+    "New chat",
+    ...projectIds.map((j) => threads[j]),
+  ];
+  const hints = [
+    "Gmail",
+    "Summaries, drafts, answers",
+    "ClickUp",
+    "HubSpot",
+    "Google Calendar",
+    "#team-updates",
+    "Notion · Meeting notes",
+    "N",
+    "I",
+    "U",
+    "⇧ D",
+  ];
+  const paths = (projects ? commands : Object.keys(choices)).filter((s) =>
+    (s + " " + (projects ? hints[commands.indexOf(s)] || "" : ""))
+      .toLowerCase()
+      .includes(q.toLowerCase()),
   );
+  function pickProject(s) {
+    Project(s);
+    if (s !== "All projects") Fold([s]);
+    closeMenu();
+  }
+  function runCommand(s) {
+    if (!projects) return go(choices[s]);
+    if (s === "Invite teammates") return follow(257);
+    if (s === "Upload files") {
+      file.current?.click();
+      return closeMenu();
+    }
+    if (s === "Switch to dark mode") {
+      Theme(theme === 2 ? 1 : 2);
+      return closeMenu();
+    }
+    if (projectIds.some((j) => threads[j] === s)) return pickProject(s);
+    follow(choices[s]);
+  }
+  function projectRow(j) {
+    if (archived.includes(j)) return null;
+    const s = threads[j],
+      folder = projectIds.includes(j);
+    return (
+      <R key={j} c="threadLine" s={{ gap: 0 }}>
+        <B
+          c={"row grow " + (active === j ? "sel" : "")}
+          aria-label={s}
+          aria-expanded={folder ? folders.includes(s) : undefined}
+          act={() => {
+            if (folder)
+              Fold(
+                folders.includes(s)
+                  ? folders.filter((x) => x !== s)
+                  : [...folders, s],
+              );
+            else A(j);
+          }}
+        >
+          {folder && <G n={1} z={14} />}
+          <span className="trunc">{s}</span>
+        </B>
+        <B
+          c="flat"
+          aria-haspopup="menu"
+          aria-expanded={menu === "Chat" && active === j}
+          aria-label={"Options for " + s}
+          act={() => {
+            A(j);
+            open("Chat");
+          }}
+        >
+          ···
+        </B>
+        <B
+          c="flat"
+          aria-label={(star.includes(j) ? "Unpin " : "Pin ") + s}
+          act={() =>
+            F(star.includes(j) ? star.filter((x) => x !== j) : [...star, j])
+          }
+        >
+          {star.includes(j) ? "★" : "☆"}
+        </B>
+      </R>
+    );
+  }
   const submenu = [
     "Language",
     "Appearance",
@@ -13655,6 +13950,37 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
       e.stopPropagation();
       e.preventDefault();
       closeMenu(true);
+      return;
+    }
+    if (projects && menu === "Search" && ["Home", "End"].includes(e.key))
+      return;
+    if (e.key === "Tab" && projects && menu === "Search") {
+      e.preventDefault();
+      e.stopPropagation();
+      const starts = [0, 5, 7, 11, 12]
+        .map((a, j) =>
+          paths.findIndex(
+            (s) =>
+              commands.indexOf(s) >= a &&
+              commands.indexOf(s) < [5, 7, 11, 12, 16][j],
+          ),
+        )
+        .filter((n) => n >= 0);
+      if (starts.length) {
+        const group = starts.findLastIndex((n) => n <= command),
+          index =
+            starts[
+              (group + (e.shiftKey ? -1 : 1) + starts.length) % starts.length
+            ];
+        Cmd(index);
+        entries()[index]?.scrollIntoView({ block: "nearest" });
+      }
+      return;
+    }
+    if (e.key === "Tab" && menu === "Project filter" && !e.shiftKey) {
+      e.preventDefault();
+      M("");
+      searchTrigger.current?.focus();
       return;
     }
     if (e.key === "Tab") {
@@ -13735,7 +14061,21 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
     window.addEventListener("keydown", trigger);
     return () => window.removeEventListener("keydown", trigger);
   }, []);
-  const w = narrow ? 46 : width;
+  const w = narrow ? 46 : ((width + (projects ? 52 : 0)) * 1300) / 1440;
+  const previous = useRef(narrow);
+  useLayoutEffect(() => {
+    if (previous.current === narrow) return;
+    const node = root.current;
+    if (node && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+      node.animate(
+        [
+          { width: (previous.current ? 46 : (width * 1300) / 1440) + "px" },
+          { width: w + "px" },
+        ],
+        { duration: 420, easing: "cubic-bezier(.22,1,.36,1)" },
+      );
+    previous.current = narrow;
+  }, [narrow, w, width]);
   return (
     <div
       ref={root}
@@ -13745,7 +14085,6 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
         width: w,
         flexShrink: 0,
         zIndex: 5,
-        transition: "width 420ms cubic-bezier(.22,1,.36,1)",
       }}
       onKeyDown={handle}
     >
@@ -13762,176 +14101,282 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
           borderRadius: i >= 233 && i <= 235 ? 14 : 0,
         }}
       >
-        <R s={{ justifyContent: narrow ? "center" : "unset" }}>
-          {i >= 256 && i <= 264 && !narrow ? (
-            <B c="flat grow" aria-label="Back to app" act={() => go(236)}>
-              ← {!narrow && "Back to app"}
-            </B>
-          ) : (
-            !narrow && (
+        {projects && (
+          <>
+            <V c="projectStrip">
               <B
-                c="flat grow"
-                act={() => open("Workspace")}
+                c="flat"
+                aria-label="affectui"
                 aria-haspopup="menu"
                 aria-expanded={menu === "Workspace"}
-                aria-label={companies[org]}
+                act={() => open("Workspace")}
               >
-                <Bot z={22} />
-                <b className="trunc">{companies[org]}</b>
-                {space}⌄
+                <i className="railBrand" />
               </B>
-            )
-          )}
-          <B
-            c="flat"
-            aria-label={narrow ? "Expand sidebar" : "Collapse sidebar"}
-            aria-description={
-              narrow ? "Sidebar is collapsed" : "Sidebar is expanded"
-            }
-            act={() => N(!narrow)}
-          >
-            <G n={10} />
-          </B>
-        </R>
-        <B
-          c="row"
-          aria-label={narrow ? "Search" : "Search… ⌘K"}
-          aria-keyshortcuts="Meta+K Control+K"
-          aria-haspopup="dialog"
-          aria-expanded={menu === "Search"}
-          act={() => open("Search")}
-        >
-          <G n={0} />
-          {!narrow && (
-            <>
-              Search…{space}
-              <small>⌘K</small>
-            </>
-          )}
-        </B>
-        {nav.map((s, j) => (
-          <B
-            key={s}
-            aria-label={s}
-            title={s}
-            c={"row " + (pages[s] === page ? "sel" : "")}
-            act={() => follow(pages[s] ?? i)}
-          >
-            <G
-              n={
-                s === "Settings" ? 4 : [2, 9, 22, 1, 14, 1, 8, 23, 4, 30, 31][j]
-              }
-            />
-            {!narrow && <span className="trunc">{s}</span>}
-          </B>
-        ))}
-        {chat &&
-          narrow &&
-          map("Q3 Campaign|Brand assets|Hiring|Research", (s, j) => (
-            <B
-              key={s}
-              c="flat"
-              title={s}
-              aria-label={s}
-              aria-expanded={folders.includes(s)}
-              act={() => {
-                Fold(
-                  folders.includes(s)
-                    ? folders.filter((x) => x !== s)
-                    : [...folders, s],
-                );
-                N(false);
-              }}
-            >
-              <G n={1} />
+              {map(
+                "Chats|Tasks|Runs|Folders|Integrations|Notifications|Settings",
+                (s, j) => (
+                  <React.Fragment key={s}>
+                    {j === 5 && space}
+                    <B
+                      c={j === 0 ? "sel" : "flat"}
+                      aria-label={s}
+                      act={() => follow([201, 219, 215, 242, 245, 259, 262][j])}
+                    >
+                      <G n={[5, 13, 14, 1, 8, 30, 4][j]} />
+                    </B>
+                  </React.Fragment>
+                ),
+              )}
+              <B
+                c="flat"
+                aria-label="Alex Morgan"
+                aria-haspopup="menu"
+                aria-expanded={menu === "Account"}
+                act={() => open("Account")}
+              >
+                AM
+              </B>
+            </V>
+            <R>
+              <B
+                c="flat grow"
+                aria-haspopup="menu"
+                aria-expanded={menu === "Project filter"}
+                act={() => open("Project filter")}
+              >
+                {project}
+                {space}
+                <G n={21} />
+              </B>
+              <B
+                ref={searchTrigger}
+                c="flat"
+                aria-label="Search"
+                aria-haspopup="dialog"
+                aria-expanded={menu === "Search"}
+                act={() => open("Search")}
+              >
+                <G n={0} />
+              </B>
+            </R>
+            <B c="row" aria-label="New chat" act={() => follow(236)}>
+              <G n={3} />
+              New chat
             </B>
-          ))}
-        {chat && !narrow && (
-          <>
-            <small className="hr">Chats</small>
-            {threads
-              .map((s, j) => ({ s, j }))
-              .filter(({ j }) => !archived.includes(j))
-              .filter(
-                ({ j }) =>
-                  ![2, 3, 4, 8, 9].includes(j) ||
-                  folders.includes(
-                    threads[{ 2: 1, 3: 5, 4: 1, 8: 6, 9: 7 }[j]],
-                  ),
-              )
-              .sort(
-                (a, b) =>
-                  Number(star.includes(b.j)) - Number(star.includes(a.j)),
-              )
-              .map(({ s, j }) => (
-                <R key={j} c="threadLine" s={{ gap: 0 }}>
-                  <B
-                    aria-expanded={
-                      [1, 5, 6, 7].includes(j) ? folders.includes(s) : undefined
-                    }
-                    c={"row grow " + (active === j ? "sel" : "")}
-                    act={() => {
-                      A(j);
-                      if ([1, 5, 6, 7].includes(j))
-                        Fold(
-                          folders.includes(s)
-                            ? folders.filter((x) => x !== s)
-                            : [...folders, s],
-                        );
-                      else go(i);
-                    }}
-                  >
-                    <span className="trunc">
-                      {unread.includes(j) ? "● " : ""}
-                      {s}
-                      {sections[j] ? " · " + sections[j] : ""}
-                    </span>
-                  </B>
-                  <B
-                    c="flat"
-                    aria-label={(star.includes(j) ? "Unpin " : "Pin ") + s}
-                    act={() =>
-                      F(
-                        star.includes(j)
-                          ? star.filter((x) => x !== j)
-                          : [...star, j],
-                      )
-                    }
-                  >
-                    {star.includes(j) ? "★" : "☆"}
-                  </B>
-                  <B
-                    c="flat"
-                    aria-haspopup="menu"
-                    aria-expanded={menu === "Chat" && active === j}
-                    aria-label={"Options for " + s}
-                    act={() => {
-                      A(j);
-                      open("Chat");
-                    }}
-                  >
-                    ···
-                  </B>
-                </R>
-              ))}
+            {project === "All projects" && star.length > 0 && (
+              <small>Pinned</small>
+            )}
+            {star.map((j) =>
+              project === "All projects" || (j === 0 && project === "Brand")
+                ? projectRow(j)
+                : null,
+            )}
+            <small>Projects</small>
+            {projectIds.map((j, k) =>
+              project !== "All projects" && project !== threads[j] ? null : (
+                <React.Fragment key={j}>
+                  {projectRow(j)}
+                  {folders.includes(threads[j]) && (
+                    <V s={{ paddingLeft: 16, gap: 1 }}>
+                      {members[k].length ? (
+                        members[k].map((m) => projectRow(m))
+                      ) : (
+                        <small>No chats yet</small>
+                      )}
+                    </V>
+                  )}
+                </React.Fragment>
+              ),
+            )}
+            {project === "All projects" && (
+              <>
+                <small>Chats</small>
+                {[8, 9].map((j) => projectRow(j))}
+              </>
+            )}
           </>
         )}
-        {space}
-        {archived.length > 0 && !narrow && (
-          <B c="row" act={() => Archive([])}>
-            Restore archived · {archived.length}
-          </B>
+
+        {!projects && (
+          <>
+            <R s={{ justifyContent: narrow ? "center" : "unset" }}>
+              {i >= 256 && i <= 264 && !narrow ? (
+                <B c="flat grow" aria-label="Back to app" act={() => go(236)}>
+                  ← {!narrow && "Back to app"}
+                </B>
+              ) : (
+                !narrow && (
+                  <B
+                    c="flat grow"
+                    act={() => open("Workspace")}
+                    aria-haspopup="menu"
+                    aria-expanded={menu === "Workspace"}
+                    aria-label={companies[org]}
+                  >
+                    <Bot z={22} />
+                    <b className="trunc">{companies[org]}</b>
+                    {space}⌄
+                  </B>
+                )
+              )}
+              <B
+                c="flat"
+                aria-label={narrow ? "Expand sidebar" : "Collapse sidebar"}
+                aria-description={
+                  narrow ? "Sidebar is collapsed" : "Sidebar is expanded"
+                }
+                act={() => N(!narrow)}
+              >
+                <G n={10} />
+              </B>
+            </R>
+            <B
+              c="row"
+              aria-label={narrow ? "Search" : "Search… ⌘K"}
+              aria-keyshortcuts="Meta+K Control+K"
+              aria-haspopup="dialog"
+              aria-expanded={menu === "Search"}
+              act={() => open("Search")}
+            >
+              <G n={0} />
+              {!narrow && (
+                <>
+                  Search…{space}
+                  <small>⌘K</small>
+                </>
+              )}
+            </B>
+            {nav.map((s, j) => (
+              <B
+                key={s}
+                aria-label={s}
+                title={s}
+                c={"row " + (pages[s] === page ? "sel" : "")}
+                act={() => follow(pages[s] ?? i)}
+              >
+                <G
+                  n={
+                    s === "Settings"
+                      ? 4
+                      : [2, 9, 22, 1, 14, 1, 8, 23, 4, 30, 31][j]
+                  }
+                />
+                {!narrow && <span className="trunc">{s}</span>}
+              </B>
+            ))}
+            {chat &&
+              narrow &&
+              map("Q3 Campaign|Brand assets|Hiring|Research", (s, j) => (
+                <B
+                  key={s}
+                  c="flat"
+                  title={s}
+                  aria-label={s}
+                  aria-expanded={folders.includes(s)}
+                  act={() => {
+                    Fold(
+                      folders.includes(s)
+                        ? folders.filter((x) => x !== s)
+                        : [...folders, s],
+                    );
+                    N(false);
+                  }}
+                >
+                  <G n={1} />
+                </B>
+              ))}
+            {chat && !narrow && (
+              <>
+                <small className="hr">Chats</small>
+                {threads
+                  .map((s, j) => ({ s, j }))
+                  .filter(({ j }) => !archived.includes(j))
+                  .filter(
+                    ({ j }) =>
+                      ![2, 3, 4, 8, 9].includes(j) ||
+                      folders.includes(
+                        threads[{ 2: 1, 3: 5, 4: 1, 8: 6, 9: 7 }[j]],
+                      ),
+                  )
+                  .sort(
+                    (a, b) =>
+                      Number(star.includes(b.j)) - Number(star.includes(a.j)),
+                  )
+                  .map(({ s, j }) => (
+                    <R key={j} c="threadLine" s={{ gap: 0 }}>
+                      <B
+                        aria-expanded={
+                          [1, 5, 6, 7].includes(j)
+                            ? folders.includes(s)
+                            : undefined
+                        }
+                        c={"row grow " + (active === j ? "sel" : "")}
+                        act={() => {
+                          A(j);
+                          if ([1, 5, 6, 7].includes(j))
+                            Fold(
+                              folders.includes(s)
+                                ? folders.filter((x) => x !== s)
+                                : [...folders, s],
+                            );
+                          else go(i);
+                        }}
+                      >
+                        <span className="trunc">
+                          {unread.includes(j) ? "● " : ""}
+                          {s}
+                          {sections[j] ? " · " + sections[j] : ""}
+                        </span>
+                      </B>
+                      <B
+                        c="flat"
+                        aria-label={(star.includes(j) ? "Unpin " : "Pin ") + s}
+                        act={() =>
+                          F(
+                            star.includes(j)
+                              ? star.filter((x) => x !== j)
+                              : [...star, j],
+                          )
+                        }
+                      >
+                        {star.includes(j) ? "★" : "☆"}
+                      </B>
+                      <B
+                        c="flat"
+                        aria-haspopup="menu"
+                        aria-expanded={menu === "Chat" && active === j}
+                        aria-label={"Options for " + s}
+                        act={() => {
+                          A(j);
+                          open("Chat");
+                        }}
+                      >
+                        ···
+                      </B>
+                    </R>
+                  ))}
+              </>
+            )}
+            {space}
+            {archived.length > 0 && !narrow && (
+              <B c="row" act={() => Archive([])}>
+                Restore archived · {archived.length}
+              </B>
+            )}
+            <B
+              c="row"
+              aria-label={narrow ? "Alex Morgan" : "AM Alex Morgan"}
+              aria-haspopup="menu"
+              aria-expanded={menu === "Account"}
+              act={() => open("Account")}
+            >
+              <Face z={22} />
+              {!narrow && <>Alex Morgan{space}···</>}
+            </B>
+          </>
         )}
-        <B
-          c="row"
-          aria-label={narrow ? "Alex Morgan" : "AM Alex Morgan"}
-          aria-haspopup="menu"
-          aria-expanded={menu === "Account"}
-          act={() => open("Account")}
-        >
-          <Face z={22} />
-          {!narrow && <>Alex Morgan{space}···</>}
-        </B>
+        {projects && <input type="file" hidden ref={file} />}
       </V>
       {!narrow && <ResizeHandle label="sidebar" size={width} set={W} />}
       {menu && (
@@ -13944,20 +14389,48 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
           c="workspaceMenu appear"
           s={{
             left: Math.min(24, w - 8),
-            top: ["Workspace", "Search", "Switch workspace"].includes(menu)
+            top: [
+              "Workspace",
+              "Search",
+              "Switch workspace",
+              "Project filter",
+            ].includes(menu)
               ? 52
               : undefined,
-            bottom: ["Workspace", "Search", "Switch workspace"].includes(menu)
+            bottom: [
+              "Workspace",
+              "Search",
+              "Switch workspace",
+              "Project filter",
+            ].includes(menu)
               ? undefined
               : 45,
           }}
         >
-          <Head a={menu}>
-            <B aria-label="Close" act={() => closeMenu()}>
-              ×
-            </B>
-          </Head>
-          {menu === "Switch workspace" ? (
+          {menu !== "Project filter" && !(projects && menu === "Search") && (
+            <Head a={menu}>
+              <B aria-label="Close" act={() => closeMenu()}>
+                ×
+              </B>
+            </Head>
+          )}
+          {menu === "Project filter" ? (
+            [
+              "All projects",
+              ...projectIds.map((j) => threads[j]),
+              "New project",
+            ].map((s, j) => (
+              <B
+                c="row"
+                key={s}
+                role={j === 5 ? "menuitem" : "menuitemradio"}
+                aria-checked={j === 5 ? undefined : project === s}
+                act={() => (j === 5 ? closeMenu() : pickProject(s))}
+              >
+                {s}
+              </B>
+            ))
+          ) : menu === "Switch workspace" ? (
             companies.map((s, j) => (
               <B
                 role="menuitemradio"
@@ -14022,10 +14495,15 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                     role="option"
                     aria-selected={command === j}
                     c={"row " + (command === j ? "sel" : "")}
-                    act={() => go(choices[s])}
+                    act={() => runCommand(s)}
                   >
                     {s}
-                    {j < 5 && !q && <small>Ctrl {j + 1}</small>}
+                    {projects && <small>{hints[commands.indexOf(s)]}</small>}
+                    {(projects ? commands.indexOf(s) < 5 : j < 5 && !q) && (
+                      <small>
+                        Ctrl {(projects ? commands.indexOf(s) : j) + 1}
+                      </small>
+                    )}
                   </B>
                 ))}
                 {!paths.length && <small>No commands found</small>}

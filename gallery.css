@@ -2539,6 +2539,281 @@ main.wrap > footer {
 .xu[data-motion="96"] .draftArea .draftMenu.pop-models {
   max-height: 248px;
 }
+/* rail24 */
+.xu .railBlock {
+  font-size: 13px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.xu .railBlock .big {
+  font-size: 22px;
+}
+.xu .railBlock :is(.xr, .xv) {
+  gap: 6px;
+}
+.xu .railBlock .railBrand {
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+}
+.xu .railBlock .railBrand:before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: var(--card);
+  box-shadow: 4px -4px var(--card);
+}
+.xu .railBlock .railScroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: none;
+}
+.xu .railBlock .railScroll > .xv,
+.xu .railBlock .railScroll .railFold {
+  flex-shrink: 0;
+}
+.xu .railDock .xbtn {
+  height: 30px;
+  padding: 4px 7px;
+  font-weight: 450;
+  gap: 7px;
+}
+.xu .railBlock .railFold {
+  display: grid;
+  transition:
+    grid-template-rows 300ms,
+    opacity 200ms;
+}
+.xu[data-motion="14"] .railFold {
+  transition: grid-template-rows 260ms;
+}
+.xu .railFold > div {
+  overflow: hidden;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.xu .railFold .railFold > div {
+  padding-left: 18px;
+}
+.xu .railArrow {
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  transition: transform 280ms;
+}
+.xu[data-motion="14"] .railArrow {
+  transition-duration: 240ms;
+}
+.xu [aria-expanded="false"] > .railArrow {
+  transform: rotate(-45deg);
+}
+.xu .agentRow,
+.xu .railDock .railBox {
+  padding: 7px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.xu .agentRow {
+  margin-bottom: 5px;
+  display: grid;
+  grid-template-columns: 1fr 32px;
+}
+.xu .agentRow .railItem {
+  background: transparent;
+  box-shadow: none;
+}
+.xu .agentRow .agentBottom {
+  grid-column: 1/-1;
+  padding: 6px;
+  pointer-events: none;
+}
+.xu .railDock .railBox {
+  height: auto;
+  display: flex;
+  align-items: stretch;
+  flex-direction: column;
+  gap: 3px;
+}
+.xu .railDock .railAccount {
+  padding: 6px 4px;
+  border-top: 1px solid var(--line);
+}
+.xu .railBox progress {
+  display: block;
+  width: 100%;
+  height: 5px;
+  accent-color: #008dff;
+}
+.xu .railSwitch {
+  display: inline-flex;
+  position: relative;
+  cursor: pointer;
+  width: 27px;
+  height: 15px;
+  flex-shrink: 0;
+}
+.xu .railSwitch input {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+.xu .railSwitch i {
+  width: 100%;
+  background: var(--line);
+  border-radius: 20px;
+  transition: background-color 180ms;
+}
+.xu .railSwitch i:before {
+  content: "";
+  display: block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  margin: 2px;
+  background: white;
+  transition: transform 180ms;
+}
+.xu .railSwitch input:checked + i {
+  background: #222;
+}
+.xu .railSwitch input:checked + i:before {
+  transform: translateX(12px);
+}
+.xu .railSwitch input:focus-visible + i {
+  outline: 2px solid #058eff;
+  outline-offset: 2px;
+}
+.xu .hourlyRuns {
+  padding: 8px;
+  gap: 4px;
+}
+.xu .runStatus {
+  display: inline-block;
+  background: #20b65c;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-right: 4px;
+}
+.xu .chartBars {
+  height: 51px;
+  position: relative;
+  display: flex;
+}
+.xu .chartBars > div:not(.chartHint) {
+  height: 100%;
+  flex: 1;
+  display: flex;
+  align-items: end;
+  padding: 0 1px;
+  transition: opacity 160ms;
+}
+.xu .chartBars > div > i {
+  display: block;
+  width: 100%;
+  border-radius: 2px 2px 0 0;
+  transition: height 220ms;
+}
+.xu .chartHint {
+  position: absolute;
+  bottom: 100%;
+  font-size: 12px;
+  width: 132px;
+  padding: 9px;
+  pointer-events: none;
+  border-radius: 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: 0 3px 8px #0001;
+  transition:
+    left 180ms,
+    opacity 140ms,
+    translate 180ms;
+}
+.xu .railLines {
+  margin-top: 16px;
+  mask-image: linear-gradient(90deg, #000 10%, transparent);
+}
+.xu .railDock [data-folded] > :not(:first-child),
+.xu .railDock [data-folded] > .xr:first-child > :not([aria-expanded]) {
+  transition:
+    opacity 160ms,
+    background-color var(--in),
+    color var(--in),
+    box-shadow var(--in),
+    border-color var(--in);
+  opacity: 1;
+}
+.xu .railDock [data-folded="true"] > :not(:first-child),
+.xu .railDock [data-folded="true"] > .xr:first-child > :not([aria-expanded]) {
+  transition:
+    opacity 120ms,
+    visibility 0ms 120ms;
+  visibility: hidden;
+  opacity: 0;
+}
+.xu .railBlock .railDock {
+  overflow: clip;
+  overflow-clip-margin: 0px;
+}
+.xu .xdesktop:is(.layout233, .layout234, .layout235) {
+  padding-left: 0;
+}
+.xu .layout201 .xnav {
+  padding-left: 57px !important;
+  gap: 3px !important;
+}
+.xu .projectStrip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 47px;
+  background: var(--card);
+  align-items: center;
+  padding: 9px 4px;
+  border-right: 1px solid var(--line);
+}
+.xu .projectStrip .railBrand {
+  display: block;
+  width: 21px;
+  height: 21px;
+  border: 7px solid currentColor;
+  border-radius: 6px;
+}
+.xu .layout201 .workspaceMenu[role="dialog"] {
+  left: 380px !important;
+  top: 90px !important;
+  width: 540px;
+  max-height: 405px;
+  box-shadow:
+    0 0 0 1600px #0002,
+    0 10px 70px #09142722;
+}
+.xu .layout201 .workspaceMenu [role="listbox"] {
+  gap: 2px;
+}
+.xu .layout201 .threadLine:not(:hover):not(:focus-within) > .flat {
+  width: 0;
+  padding: 0;
+  opacity: 0;
+}
 
 .xu {
   --in: 160ms;
@@ -2806,6 +3081,7 @@ main.wrap > footer {
   right: 0;
 }
 .xu .railGrip {
+  user-select: none;
   position: absolute;
   width: 10px;
   left: -4px;

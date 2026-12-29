@@ -105,29 +105,39 @@ const cat = require("./catalog.json");
     await go(1);
     await tap("Close sidebar");
     await tap("Open sidebar");
-    await root.getByRole("checkbox", { name: "Invoice logger on" }).uncheck();
+    const invoice = root.getByRole("switch", { name: "Invoice logger on" });
+    assert.equal(await invoice.isChecked(), false);
+    await invoice.click();
+    assert.equal(await invoice.isChecked(), true);
+    await invoice.press("Space");
     await root.getByText("Paused").waitFor();
     await go(4);
     await tap("New workflow");
-    await root.getByPlaceholder("Name").fill("Test automation");
-    await tap("Create");
-    await root.getByText("Test automation").waitFor();
+    assert.equal(await root.getByRole("dialog").count(), 0);
+    assert.equal(
+      await button("New workflow").evaluate(
+        (e) => e === document.activeElement,
+      ),
+      true,
+    );
+    await tap("Templates");
+    assert.equal(await root.locator("b.big").innerText(), "Templates");
     await go(12);
     await root.getByRole("tab", { name: "Ask" }).click();
     await tap("Private cloud");
     assert.equal(await root.locator("b.big").innerText(), "Private cloud");
     await go(14);
     await tap("Urban mobility");
-    assert.equal(await button("Evidence board").count(), 0);
+    assert.equal(await button("Evidence board 27").count(), 0);
     await tap("Urban mobility");
-    await tap("Evidence board");
+    await tap("Evidence board 27");
     await go(17);
     await tap("Hide All conversations");
     await tap("Show All conversations");
     await tap("Channels");
-    assert.equal(await button("Slack Connect").count(), 0);
+    assert.equal(await button("Slack Connect 3").count(), 0);
     await tap("Channels");
-    await tap("Slack Connect");
+    await tap("Slack Connect 3");
     await go(77);
     await tap("Voice input");
     await tap("Discard recording");
