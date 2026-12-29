@@ -1,13 +1,20 @@
 import { rolldown } from "rolldown";
 import { resolve } from "node:path";
-import { readFileSync as read, writeFileSync as write } from "node:fs";
+import {
+  existsSync,
+  readFileSync as read,
+  writeFileSync as write,
+} from "node:fs";
 const bundle = await rolldown({
   input: "main.tsx",
   platform: "browser",
   resolve: { modules: [resolve("node_modules"), "node_modules"] },
   transform: {
     jsx: { runtime: "automatic" },
-    define: { "process.env.NODE_ENV": '"production"' },
+    define: {
+      __AUDIT__: JSON.stringify(existsSync("interactions.html")),
+      "process.env.NODE_ENV": '"production"',
+    },
   },
 });
 const { output } = await bundle.generate({ format: "iife", minify: true });

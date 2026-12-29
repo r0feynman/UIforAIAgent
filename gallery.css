@@ -1905,6 +1905,37 @@ main.wrap > footer {
   margin-top: 10px;
 }
 
+.xu .railDock {
+  overflow: hidden;
+  transition:
+    width 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 120ms;
+  background: var(--soft);
+  border-right: 1px solid var(--line);
+  flex-shrink: 0;
+}
+.xu .railDock .xbtn {
+  min-height: 28px;
+  padding: 5px 8px;
+  font-size: 13px;
+  --in: 150ms;
+  --out: 150ms;
+}
+.xu .railDock .railItem,
+.xu .railDialog .railItem {
+  justify-content: flex-start;
+  min-width: 0;
+  text-align: left;
+}
+.xu .railDialog {
+  position: absolute;
+  inset: 0;
+  background: #17243925;
+  display: grid;
+  place-items: center;
+  z-index: 9;
+}
+
 .xu {
   --in: 160ms;
   --out: 160ms;
@@ -2273,6 +2304,17 @@ main.wrap > footer {
 }
 .xu details[open] p {
   animation: enterPanel 260ms var(--ease);
+}
+.xu .linkWire {
+  width: 4px;
+  height: 22px;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  transition: background 0.16s;
+}
+.xu .linkWire:hover {
+  outline: 2px solid #80afff80;
 }
 .xu .orbButton {
   background: transparent;

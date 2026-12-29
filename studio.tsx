@@ -182,18 +182,22 @@ function Art({ i }) {
   if ([190, 192, 194, 195].includes(i)) a = <Mist i={i} />;
   if (i === 193)
     a = (
-      <b
-        style={{
-          fontSize: 47,
-          lineHeight: 1.04,
-          letterSpacing: "-.052em",
-          textAlign: "center",
-        }}
-      >
-        Interfaces people
-        <br />
-        actually <span className="xrain">feel.</span>
-      </b>
+      <V c="center">
+        <b
+          key={val}
+          style={{
+            fontSize: 47,
+            lineHeight: 1.04,
+            letterSpacing: "-.052em",
+            textAlign: "center",
+          }}
+        >
+          Interfaces people
+          <br />
+          actually <span className="xrain">feel.</span>
+        </b>
+        <B act={() => set(val + 1)}>Replay</B>
+      </V>
     );
   if (i === 196)
     a = (
@@ -248,8 +252,8 @@ function Art({ i }) {
     a = (
       <Box s={{ width: 332 }}>
         <Head a="Release 2.4" b="3 changes · draft">
-          <B dark act={() => toast("발행 예시입니다")}>
-            Publish
+          <B dark act={() => set(val >= 3 ? val % 3 : val + 3)}>
+            {val >= 3 ? "Published" : "Publish"}
           </B>
         </Head>
         <V key={k} c="soft blurSwap">
@@ -302,12 +306,16 @@ function Art({ i }) {
   if (i === 188)
     a = (
       <>
-        <button aria-label="Tap to speak" className="orbButton">
-          <Orb key={val} v={val} />
+        <button
+          aria-label="Tap to speak"
+          onClick={() => set((val + 1) % 4)}
+          className="orbButton"
+        >
+          <Orb key={val} v={[3, 1, 0, 2][val]} />
         </button>
-        <small style={{ position: "absolute", bottom: 42 }}>
-          {["Thinking …", "Listening …", "Speaking …", "Ready"][val]}
-        </small>
+        <div style={{ position: "absolute", bottom: 37 }}>
+          <Tabs labels="Idle|Listening|Thinking|Speaking" v={val} set={set} />
+        </div>
       </>
     );
   if (i === 177)
@@ -656,29 +664,436 @@ function Art({ i }) {
     );
   if (i === 186)
     a = (
-      <div
-        inert={true}
-        style={{
-          width: 1040,
-          position: "absolute",
-          top: 10,
-          left: 8,
-          transformOrigin: "top left",
-          animation: "film 9s infinite",
-        }}
-      >
-        <Screen i={231} />
-      </div>
+      <>
+        <div
+          inert={true}
+          key={val}
+          style={{
+            width: 1040,
+            position: "absolute",
+            top: 10,
+            left: 8,
+            transformOrigin: "top left",
+            animation: "film 9s infinite",
+          }}
+        >
+          <Screen i={[222, 231, 265, 214, 246][val]} />
+        </div>
+        <div style={{ position: "absolute", bottom: 15 }}>
+          <Tabs
+            labels="Usage|Overview|Workflow Builder|Run Detail|Kanban Board"
+            v={val}
+            set={set}
+          />
+        </div>
+      </>
     );
   return (
     <div
       className={"xscene art" + i}
       onMouseEnter={() => [182].includes(i) && enter(true)}
       onMouseLeave={() => enter(false)}
-      onClick={() => i === 188 && set((val + 1) % 4)}
     >
       {a}
     </div>
+  );
+}
+
+function Monitor() {
+  const [fold, F] = state(false),
+    [paused, P] = state(false),
+    [cancelled, C] = state(false),
+    [log, L] = state(false),
+    t = useClock(paused || cancelled ? 0 : 1000);
+  const tasks = split(
+    "Read the release notes|Collect open issues|Check dependencies|Prepare draft",
+  );
+  return (
+    <Box>
+      <Head
+        a="Claude Opus 5.5"
+        b={"Release agent · " + t + "s"}
+        icon={<Brand />}
+      >
+        <Tag n={cancelled ? 3 : paused ? 4 : 0} />
+        <B aria-label={fold ? "Expand" : "Fold away"} act={() => F(!fold)}>
+          <G n={fold ? 15 : 7} />
+        </B>
+      </Head>
+      {!fold && (
+        <V c="appear">
+          <R c="soft">
+            <Brand n={1} />
+            {tasks[Math.floor(t / 4) % 4]}
+            {space}0:{String(t % 60).padStart(2, "0")}
+          </R>
+          <Bar v={(t * 6) % 100} h={4} />
+          <small>✓　Compared 32 commits</small>
+          <small>✓　Collected 14 issues</small>
+          <R>
+            <B disabled={cancelled} act={() => P(!paused)}>
+              {paused ? "Resume" : "Pause"}
+            </B>
+            <B act={() => C(!cancelled)}>{cancelled ? "Restart" : "Cancel"}</B>
+            {space}
+            <B act={() => L(!log)}>{log ? "Close" : "Log"}</B>
+          </R>
+          {log && (
+            <V c="soft appear">
+              {tasks.map((s, j) => (
+                <small key={s}>
+                  00:{j * 4} · {s}
+                </small>
+              ))}
+            </V>
+          )}
+        </V>
+      )}
+    </Box>
+  );
+}
+function Issues() {
+  const [v, S] = state(0),
+    [mode, M] = state(0),
+    [hold, H] = state(false);
+  useEffect(() => {
+    if (!mode || hold) return;
+    let id = setInterval(() => S((x) => (x + 1) % 6), 4200);
+    return () => clearInterval(id);
+  }, [mode, hold]);
+  return (
+    <V onMouseEnter={() => H(true)} onMouseLeave={() => H(false)}>
+      <Tabs labels="Stack|Cycle" v={mode} set={M} />
+      <Box
+        key={v}
+        c="appear"
+        s={{
+          boxShadow: mode
+            ? "var(--sh)"
+            : "0 8px 0 -4px var(--soft),0 15px 0 -6px var(--line),var(--sh)",
+        }}
+      >
+        <Head a={"Issue #" + (41 + v)} icon={<Bot n={v} />}>
+          <Tag n={v % 3} />
+        </Head>
+        <b>{jobs[v + 1]}</b>
+        <small>
+          PR #{482 - v}　·　{120 + v} users affected
+        </small>
+        <R>
+          <B aria-label="Previous issue" act={() => S((v + 5) % 6)}>
+            ←
+          </B>
+          {space}
+          {v + 1} / 6{space}
+          <B aria-label="Next issue" act={() => S((v + 1) % 6)}>
+            →
+          </B>
+        </R>
+      </Box>
+    </V>
+  );
+}
+function Autonomy() {
+  const [v, S] = state(1),
+    [locked, L] = state([5]),
+    labels = split(
+      "Read files and docs|Draft emails|Update CRM records|Send emails|Delete files|Spend money",
+    );
+  return (
+    <Box>
+      <Head a="Sales agent" icon={<Bot />} />
+      <Tabs labels="Always ask|If risky|Full auto" v={v} set={S} />
+      <input
+        type="range"
+        aria-label="Autonomy"
+        min="0"
+        max="2"
+        value={v}
+        onChange={(e) => S(+e.target.value)}
+      />
+      {["Runs on its own", "Asks you first"].map((s, j) => (
+        <V key={s} c="soft">
+          <small>{s}</small>
+          {labels.map(
+            (a, k) =>
+              Number(locked.includes(k) || k >= [0, 3, 5][v]) === j && (
+                <R key={a} c="appear">
+                  <G n={[14, 9, 22, 9, 32, 31][k]} />
+                  {a}
+                  {space}
+                  <B
+                    aria-label={"Always ask before: " + a}
+                    aria-pressed={locked.includes(k)}
+                    c={locked.includes(k) ? "sel" : "flat"}
+                    disabled={k === 5}
+                    act={() =>
+                      L(
+                        locked.includes(k)
+                          ? locked.filter((x) => x !== k)
+                          : locked.concat(k),
+                      )
+                    }
+                  >
+                    <G n={28} />
+                  </B>
+                </R>
+              ),
+          )}
+        </V>
+      ))}
+    </Box>
+  );
+}
+function Edits() {
+  const [v, S] = state(-1),
+    [stateList, L] = state([0, 0, 0, 0]),
+    [before, U] = state(null);
+  function edit(a) {
+    U(stateList);
+    L(a);
+    S(-1);
+  }
+  const original = split(
+    "are thrilled to|announce|a brand new|for all of our customers",
+  );
+  const next = split("will|launch|our new|for everyone");
+  return (
+    <Box>
+      <Head a="Suggested by AI" b="Pricing announcement">
+        <B aria-label="Previous suggestion" act={() => S(v < 1 ? 3 : v - 1)}>
+          ←
+        </B>
+        <B aria-label="Next suggestion" act={() => S((v + 1) % 4)}>
+          →
+        </B>
+      </Head>
+      <p style={{ fontSize: 18, lineHeight: 2.4 }}>
+        We{" "}
+        {original.map((s, j) => (
+          <React.Fragment key={j}>
+            {j === 3 ? " dashboard " : ""}
+            {stateList[j] === 0 ? (
+              <button
+                className="click"
+                aria-label={"Suggestion " + (j + 1) + " of 4"}
+                onClick={() => S(j)}
+                style={{
+                  font: "inherit",
+                  color: "inherit",
+                  border: 0,
+                  outline: v === j ? "2px solid " + col[0] : "none",
+                  background: "none",
+                }}
+              >
+                <del style={{ background: "#ff709933" }}>{s}</del>{" "}
+                <span style={{ background: "#65de9e40" }}>{next[j]}</span>
+              </button>
+            ) : stateList[j] === 1 ? (
+              next[j]
+            ) : (
+              s
+            )}{" "}
+          </React.Fragment>
+        ))}
+        this week.
+      </p>
+      {v >= 0 && (
+        <R c="soft appear">
+          <b>{v + 1} of 4</b>
+          {space}
+          {["Reject suggestion", "Accept suggestion"].map((s, j) => (
+            <B
+              key={s}
+              act={() =>
+                edit(stateList.map((a, k) => (k === v ? (j ? 1 : -1) : a)))
+              }
+            >
+              {s}
+            </B>
+          ))}
+        </R>
+      )}
+      <R>
+        {before && (
+          <B
+            act={() => {
+              L(before);
+              U(null);
+            }}
+          >
+            Undo
+          </B>
+        )}
+        {space}
+        <B act={() => edit(original.map(() => -1))}>Reject all</B>
+        <B dark act={() => edit(original.map(() => 1))}>
+          Accept all
+        </B>
+      </R>
+    </Box>
+  );
+}
+function ApprovalGates() {
+  const [j, J] = state(0),
+    [tab, T] = state(0),
+    [requests, L] = state([
+      "Apply the database migration",
+      "Send the customer update",
+      "Change refund limits",
+    ]),
+    [editing, E] = state(false),
+    [msg, M] = state(""),
+    [history, H] = state([]);
+  const current = requests[j];
+  function next(approved) {
+    H([...history, { name: current, approved, msg }]);
+    L(requests.filter((_, k) => k !== j));
+    J(0);
+    E(false);
+    M("");
+  }
+  return (
+    <Box>
+      <Head a={requests.length + " requests waiting"} icon={<Bot />}>
+        <B
+          aria-label="Previous request"
+          disabled={requests.length < 2}
+          act={() => J((j + requests.length - 1) % requests.length)}
+        >
+          ←
+        </B>
+        <B
+          aria-label="Next request"
+          disabled={requests.length < 2}
+          act={() => J((j + 1) % requests.length)}
+        >
+          →
+        </B>
+      </Head>
+      {current && (
+        <V key={current} c="appear">
+          <b>{current}</b>
+          <Tabs labels="Changes|Full context" v={tab} set={T} />
+          {tab ? (
+            <V c="soft">
+              <b>Steps before this</b>
+              {jobs.slice(1, 4).map((s) => (
+                <small key={s}>✓ {s}</small>
+              ))}
+            </V>
+          ) : (
+            <V c="soft">
+              <del>Previous version</del>
+              <b>＋ {current}</b>
+            </V>
+          )}
+          {editing && (
+            <textarea
+              placeholder="What should change"
+              value={msg}
+              onChange={(e) => M(e.target.value)}
+            />
+          )}
+          <R c="wraps">
+            <B act={() => E(!editing)}>Ask for changes</B>
+            {space}
+            <B act={() => next(false)}>Reject</B>
+            <B dark disabled={editing && !msg} act={() => next(true)}>
+              {editing ? "Approve with changes" : "Approve"}
+            </B>
+          </R>
+        </V>
+      )}
+      {history.map((x, k) => (
+        <R key={x.name}>
+          <small>{x.name}</small>
+          {space}
+          <Tag n={x.approved ? 1 : 3}>
+            {x.approved ? "Approved" : "Rejected"}
+          </Tag>
+          <B
+            act={() => {
+              L([...requests, x.name]);
+              H(history.filter((_, z) => k !== z));
+            }}
+          >
+            Undo
+          </B>
+        </R>
+      ))}
+    </Box>
+  );
+}
+function VoiceControl() {
+  const [open, O] = state(false),
+    [stop, P] = state(false),
+    [barge, A] = state(false),
+    [options, L] = state([true, true, false]),
+    [hover, H] = state(-1),
+    sec = useClock(stop ? 0 : 1000);
+  return (
+    <Box>
+      <Head
+        a="Billing support"
+        b={"00:" + String(sec % 60).padStart(2, "0")}
+        icon={<Bot />}
+      >
+        <B aria-label="Call settings" act={() => O(!open)}>
+          <G n={4} />
+        </B>
+      </Head>
+      {open && (
+        <V c="soft appear">
+          {map("Show transcript|Noise reduction|Record call", (s, j) => (
+            <Head key={s} a={s}>
+              <Switch
+                aria-label={s}
+                checked={options[j]}
+                onChange={() => L(options.map((a, k) => (k === j ? !a : a)))}
+              />
+            </Head>
+          ))}
+        </V>
+      )}
+      {options[0] && (
+        <p>
+          {barge
+            ? "You · Please check the payment first."
+            : "Atlas · The renewal ran before the switch was applied."}
+        </p>
+      )}
+      <R>
+        <Face />
+        <Wave count={53} active={!stop && barge} />
+      </R>
+      <R c="blue">
+        <Bot />
+        <Wave count={53} active={!stop && !barge} />
+      </R>
+      <R c="wraps">
+        {map("Endpoint|Transcribe|Model|Voice|Network", (s, j) => (
+          <B
+            key={s}
+            onMouseEnter={() => H(j)}
+            onMouseLeave={() => H(-1)}
+            act={() => H(j)}
+          >
+            {s}
+          </B>
+        ))}
+      </R>
+      <small>
+        {hover < 0
+          ? "Answered in 625 ms"
+          : [55, 84, 285, 163, 38][hover] + " ms"}
+      </small>
+      <R>
+        <B act={() => P(!stop)}>{stop ? "Resume" : "Pause"}</B>
+        <B act={() => A(!barge)}>{barge ? "Continue call" : "Barge in"}</B>
+        {options[2] && <Tag>Demo recording</Tag>}
+      </R>
+    </Box>
   );
 }
 
@@ -686,131 +1101,18 @@ function Block({ i }) {
   const [v, S] = state(i === 0 ? 2 : i === 7 ? 1 : 0),
     [sel, P] = state(-1),
     [on, O] = state(false);
-  if ([1, 4, 12, 14, 17].includes(i))
-    return (
-      <R s={{ height: 610, alignItems: "stretch" }}>
-        <Sidebar i={i} narrow={on} choose={(x, j) => S(j)} />
-        <V c="grow" s={{ padding: "48px 40px", gap: 23 }}>
-          <R>
-            <B aria-label="Collapse sidebar" act={() => O(!on)}>
-              <G n={10} />
-            </B>
-            <small>{title(i)}　/　Workspace</small>
-          </R>
-          <b className="big">
-            {v
-              ? split(sideLabels[i])[v]
-              : {
-                  1: "Lead qualifier",
-                  4: "New lead to HubSpot",
-                  12: "Production",
-                  14: "Interview notes",
-                  17: "My inbox",
-                }[i]}
-          </b>
-          <V key={v} c="appear">
-            {series(8, (j) => (
-              <div
-                key={j}
-                style={{
-                  height: 7,
-                  borderRadius: 4,
-                  background: line,
-                  opacity: 0.55,
-                  width: 38 + 55 * rnd(j + v) + "%",
-                  marginTop: j === 4 ? 24 : 0,
-                }}
-              />
-            ))}
-          </V>
-        </V>
-      </R>
-    );
+  if ([1, 4, 12, 14, 17].includes(i)) return <BlockRail i={i} />;
   if (i === 0) return <GalleryPanels />;
-  if ([2, 7, 9].includes(i))
+  if (i === 2)
     return (
       <V>
-        <Head
-          a={<span className="h">{i === 9 ? "Sales" : title(i)}</span>}
-          icon={<G n={8} />}
-        >
-          <Tag n={1}>Live</Tag>
-        </Head>
-        {i === 7 && (
-          <R>
-            {space}
-            <Tabs labels="7 days|30 days|12 months" v={v} set={S} />
-          </R>
-        )}
-        <V c="appear">
-          <Stats range={v} i={i} number={i === 9 ? 4 : 3} />
-        </V>
+        <Head a="Agent overview" icon={<Bot />} />
+        <Stats i={2} />
       </V>
     );
-  if (i === 3)
-    return (
-      <V>
-        <Head a="Integrations" b="Find the tools you need" />
-        <input
-          placeholder="Search apps"
-          onChange={(e) => P(e.target.value.toLowerCase())}
-        />
-        <Grid s={{ gridTemplateColumns: "20% 1fr" }}>
-          <V>
-            {map(
-              "All apps|Connected|Productivity|Communication|Design|Analytics|CRM|Development",
-              (x, j) => (
-                <B key={x} c={"row " + (v === j ? "sel" : "")} act={() => S(j)}>
-                  {x}
-                </B>
-              ),
-            )}
-          </V>
-          <Grid n={3} s={{ maxHeight: 515, overflow: "auto" }}>
-            {appNames.map(
-              (x, j) =>
-                (!v || j % 7 === v - 1) &&
-                (sel === -1 || x.toLowerCase().includes(sel)) && (
-                  <Box key={x}>
-                    <Head a={x} icon={<Brand n={j} />} />
-                    <small>Sync projects and files from {x}.</small>
-                    <Switch />
-                  </Box>
-                ),
-            )}
-          </Grid>
-        </Grid>
-      </V>
-    );
-  if (i === 5)
-    return (
-      <V>
-        <Head
-          a={
-            <span className="h">
-              {["Northwind Logistics", "Fieldwork", "Studio One"][v]}
-            </span>
-          }
-          b="Shared workspace"
-          icon={<Brand n={v + 1} z={32} />}
-        >
-          <Tabs labels="Northwind|Fieldwork|Studio One" v={v} set={S} />
-        </Head>
-        <Stats i={5} number={4} />
-        <Head a="Activity　　Projects　　Invoices　　Settings">
-          <input placeholder="Search" />
-        </Head>
-        <Box>
-          <textarea rows={2} placeholder="Share an update…" />
-          <R>
-            <Face />
-            {space}
-            <B dark>Post comment</B>
-          </R>
-        </Box>
-        <DeskList rows={4} kind={198} />
-      </V>
-    );
+  if (i === 7 || i === 9) return <MetricBlock i={i} />;
+  if (i === 3) return <Integrations i={3} />;
+  if (i === 5) return <ClientPage />;
   if (i === 6) return <InvoicePaper />;
   if (i === 8)
     return (
@@ -845,47 +1147,7 @@ function Block({ i }) {
         <Fan i={16} />
       </V>
     );
-  if ([10, 11].includes(i))
-    return (
-      <V>
-        <Head a={title(i)} icon={<Bot />}>
-          <Tabs labels="Live|Summary" v={v} set={S} />
-        </Head>
-        <Box>
-          <Head a="Team workload">
-            <Tag n={1}>Active</Tag>
-          </Head>
-          <div style={{ filter: "grayscale(.92)" }}>
-            <Plot h={115} seed={v} />
-          </div>
-        </Box>
-        <Grid s={{ gridTemplateColumns: "1.8fr 1fr" }}>
-          {i === 11 ? (
-            <Rails i={39} rows={6} />
-          ) : (
-            <Grid>
-              {series(4, (j) => (
-                <Box key={j} c="click" onClick={() => P(sel === j ? -1 : j)}>
-                  {sel === j && (
-                    <V c="soft appear">
-                      <Tag n={j % 3} />
-                      <small>Last update · {j + 1} minutes ago</small>
-                    </V>
-                  )}
-                  <Head a={agents[j]} icon={<Bot n={j} />} />
-                  <small>{jobs[j]}</small>
-                  <Bar v={48 + j * 9} n={j} />
-                </Box>
-              ))}
-            </Grid>
-          )}
-          <Box>
-            <b>Activity</b>
-            <DeskList rows={5} />
-          </Box>
-        </Grid>
-      </V>
-    );
+  if ([10, 11].includes(i)) return <Mission i={i} />;
   if (i === 13)
     return (
       <V>
@@ -966,6 +1228,472 @@ function Block({ i }) {
     <V s={{ width: 760, margin: "auto" }}>
       <BrowserTask />
       <Rails i={19} rows={3} h={33} />
+    </V>
+  );
+}
+function Integrations({ i }) {
+  const groups = split(
+    "Analytics|Automation|Billing|Communication|CRM|Design|Development|Docs|Product|Scheduling|Storage",
+  );
+  const names = split(
+    "Slack|Notion|Linear|Figma|GitHub|Stripe|Zapier|HubSpot|Zoom|Discord|Calendly|Google Calendar|Make|Mixpanel|Google Analytics|Airtable|Miro|Asana|Google Drive|Dropbox|Intercom|GitLab",
+  );
+  const category = [
+    3, 7, 8, 5, 6, 2, 1, 4, 3, 3, 9, 9, 1, 0, 0, 7, 5, 8, 10, 10, 4, 6,
+  ];
+  const [cat, C] = state(i === 3 ? -2 : -1),
+    [filter, F] = state(0),
+    [menu, M] = state(false),
+    [q, Q] = state(""),
+    [links, L] = state(["Slack"]),
+    [open, O] = state(""),
+    [pending, P] = state(false),
+    [requested, Y] = state([]),
+    [app, A] = state("");
+  function toggle(s) {
+    L((x) => (x.includes(s) ? x.filter((a) => a !== s) : x.concat(s)));
+  }
+  const visible = (s, j) =>
+    (!q && cat === -2 ? j < 8 : cat < 0 || category[j] === cat) &&
+    s.toLowerCase().includes(q.toLowerCase()) &&
+    (!filter || links.includes(s) === (filter === 1));
+  const body = (
+    <V>
+      <Head
+        a={<b className="h">Integrations</b>}
+        b="Connect apps to your workspace."
+      >
+        {i === 245 ? (
+          <B act={() => P(!pending)}>Request</B>
+        ) : (
+          <B act={() => O(open ? "" : "help")}>Learn more</B>
+        )}
+      </Head>
+      {open === "help" && (
+        <R c="soft appear">
+          Select an app to connect it to this workspace.{space}
+          <B act={() => O("")}>Close</B>
+        </R>
+      )}
+      {pending && (
+        <R c="appear">
+          <input
+            className="grow"
+            placeholder="Name of integration"
+            value={app}
+            onChange={(e) => A(e.target.value)}
+          />
+          <B act={() => P(false)}>Cancel</B>
+          <B
+            disabled={!app.trim()}
+            act={() => {
+              Y([...requested, app]);
+              A("");
+              P(false);
+            }}
+          >
+            Request app
+          </B>
+        </R>
+      )}
+      {requested.map((s, j) => (
+        <small key={j}>{s} · Requested</small>
+      ))}
+      <R>
+        <input
+          className="grow"
+          placeholder={i === 3 ? "Search apps" : "Search integrations"}
+          value={q}
+          onChange={(e) => Q(e.target.value)}
+        />
+        {i === 3 ? (
+          <B aria-expanded={menu} act={() => M(!menu)}>
+            Filter
+          </B>
+        ) : (
+          <Tabs labels="All|Connected|Available" v={filter} set={F} />
+        )}
+      </R>
+      {menu && (
+        <R c="appear">
+          <Tabs
+            labels="All apps|Connected|Not connected"
+            v={filter}
+            set={(j) => {
+              F(j);
+              M(false);
+            }}
+          />
+        </R>
+      )}
+      <Grid
+        s={{
+          gridTemplateColumns: i === 3 ? "182px 1fr" : "1fr",
+          alignItems: "start",
+        }}
+      >
+        {i === 3 && (
+          <V s={{ gap: 2 }}>
+            {["Essentials", "All apps", ...groups].map((s, j) => (
+              <B
+                c={"row " + (cat === j - 2 ? "sel" : "")}
+                key={s}
+                act={() => {
+                  C(j - 2);
+                  Q("");
+                }}
+              >
+                {s}
+                {space}
+                <small>
+                  {j === 0
+                    ? 8
+                    : j === 1
+                      ? 22
+                      : category.filter((a) => a === j - 2).length}
+                </small>
+              </B>
+            ))}
+          </V>
+        )}
+        <V>
+          <Grid
+            n={i === 3 ? 3 : 2}
+            s={{ maxHeight: i === 3 ? 562 : 545, overflow: "auto", padding: 3 }}
+          >
+            {names.map(
+              (s, j) =>
+                visible(s, j) && (
+                  <Box key={s} c="appear">
+                    <Head
+                      a={s}
+                      b={groups[category[j]]}
+                      icon={
+                        <Brand n={Math.max(0, appNames.indexOf(s))} z={22} />
+                      }
+                    />
+                    <B
+                      aria-label={
+                        (links.includes(s) ? "Disconnect " : "Connect ") + s
+                      }
+                      act={() => toggle(s)}
+                    >
+                      {links.includes(s) ? "✓ Disconnect" : "Connect"}
+                    </B>
+                  </Box>
+                ),
+            )}
+            {!names.some(visible) && <small>No apps found</small>}
+          </Grid>
+          {cat === -2 && !q && <B act={() => C(-1)}>View all</B>}
+        </V>
+      </Grid>
+    </V>
+  );
+  return body;
+}
+function ClientPage() {
+  const [client, C] = state(0),
+    [menu, M] = state(false),
+    [tab, T] = state(0),
+    [q, Q] = state(""),
+    [text, A] = state(""),
+    [notes, L] = state([]),
+    [people, P] = state([
+      "Northwind Logistics",
+      "Lumen Labs",
+      "Halcyon Health",
+    ]),
+    [newName, N] = state(""),
+    [sync, U] = state(0),
+    [filter, F] = state(0),
+    [report, Rp] = state(-1),
+    [rev, Re] = state(0);
+  const up = useRef(null),
+    companies = people[client];
+  const list = [
+    ...notes.filter((x) => x.c === client),
+    ...["Monthly P&L", "Cash runway", "Board pack Q3"].map((s) => ({
+      s,
+      c: client,
+      type: 2,
+    })),
+  ];
+  function add(s, type = 1) {
+    if (s.trim()) {
+      L([{ s, c: client, type }, ...notes]);
+      A("");
+    }
+  }
+  return (
+    <V>
+      <Head
+        a={<b className="h">{companies}</b>}
+        b={sync ? "Updated just now" : "Shared workspace"}
+        icon={<Brand z={31} n={client + 1} />}
+      >
+        <B act={() => U(sync + 1)}>
+          <span key={sync} className="appear">
+            Sync now
+          </span>
+        </B>
+        <B aria-expanded={menu} act={() => M(!menu)}>
+          Switch client
+        </B>
+      </Head>
+      {menu && (
+        <V c="soft appear">
+          {people.map((s, j) => (
+            <B
+              c="row"
+              key={j}
+              act={() => {
+                C(j);
+                M(false);
+                Q("");
+                A("");
+                Rp(-1);
+              }}
+            >
+              {s}
+              {space}
+              {client === j ? "✓" : ""}
+            </B>
+          ))}
+          <R>
+            <input
+              className="grow"
+              value={newName}
+              placeholder="Client"
+              onChange={(e) => N(e.target.value)}
+            />
+            <B
+              disabled={!newName.trim()}
+              act={() => {
+                P([...people, newName]);
+                C(people.length);
+                M(false);
+                N("");
+              }}
+            >
+              New client
+            </B>
+          </R>
+        </V>
+      )}
+      <V key={client + " " + sync} c="appear">
+        <Stats i={5} number={4} />
+      </V>
+      <Tabs labels="Context|Reports|Financials|Settings" v={tab} set={T} />
+      {tab === 3 ? (
+        <Box>
+          {map(
+            "Use context in AI answers|Daily digest|Share reports with the team",
+            (s) => (
+              <Head key={s} a={s}>
+                <Switch aria-label={s} />
+              </Head>
+            ),
+          )}
+        </Box>
+      ) : tab === 2 ? (
+        <Box>
+          <Numbers
+            labels="MRR|Cash|Gross margin|Net burn"
+            values="€18k|€64k|74%|€6k"
+          />
+          <Trends seed={client} h={190} />
+        </Box>
+      ) : (
+        <>
+          <R>
+            <input
+              className="grow"
+              placeholder="Search context"
+              value={q}
+              onChange={(e) => Q(e.target.value)}
+            />
+            <Tabs labels="All|Notes|Reports" v={filter} set={F} />
+          </R>
+          {!tab && (
+            <Box>
+              <textarea
+                rows={2}
+                aria-label="New context"
+                placeholder="Add a note…"
+                value={text}
+                onChange={(e) => A(e.target.value)}
+              />
+              <R>
+                <input
+                  hidden
+                  type="file"
+                  ref={up}
+                  onChange={(e) => add(e.target.files[0]?.name || "")}
+                />
+                <B act={() => up.current.click()}>Attach a file</B>
+                {space}
+                <B disabled={!text.trim()} dark act={() => add(text)}>
+                  Add context
+                </B>
+              </R>
+            </Box>
+          )}
+          {list.map(
+            ({ s, type }, j) =>
+              (!tab || type === 2) &&
+              (!filter || type === filter) &&
+              s.toLowerCase().includes(q.toLowerCase()) && (
+                <Box
+                  key={j}
+                  c="click"
+                  onClick={() => Rp(report === j ? -1 : j)}
+                >
+                  <Head
+                    a={s}
+                    b={type === 2 ? "Generated report" : "Team note"}
+                    icon={<G n={14} />}
+                  />
+                  {report === j && type === 2 && (
+                    <V c="appear" onClick={(e) => e.stopPropagation()}>
+                      <Trends h={117} seed={j + rev} />
+                      <R>
+                        <B
+                          act={() => {
+                            A("@" + s + " ");
+                            T(0);
+                          }}
+                        >
+                          Mention in context
+                        </B>
+                        <B act={() => Re(rev + 1)}>Regenerate</B>
+                      </R>
+                    </V>
+                  )}
+                </Box>
+              ),
+          )}
+        </>
+      )}
+    </V>
+  );
+}
+function MetricBlock({ i }) {
+  const [range, Rg] = state(i === 7 ? 1 : 0),
+    [menu, M] = state(""),
+    [segment, P] = state(0),
+    [more, O] = state(false);
+  return (
+    <V>
+      <Head
+        a={<span className="h">{i === 9 ? "Sales" : title(i)}</span>}
+        icon={<G n={8} />}
+      >
+        {i === 7 ? (
+          <>
+            <B act={() => M(menu === "Date range" ? "" : "Date range")}>
+              Date range
+            </B>
+            <B act={() => M(menu === "Segment" ? "" : "Segment")}>Segment</B>
+          </>
+        ) : (
+          <Tabs labels="Week|Month|Quarter" v={range} set={Rg} />
+        )}
+      </Head>
+      {menu && (
+        <R c="soft appear">
+          <Tabs
+            labels={
+              menu === "Date range"
+                ? "Last 7 days|Last 30 days|Last 90 days"
+                : "All items|Pro|Team"
+            }
+            v={menu === "Date range" ? range : segment}
+            set={(j) => {
+              (menu === "Date range" ? Rg : P)(j);
+              M("");
+            }}
+          />
+        </R>
+      )}
+      <Stats i={i} number={i === 7 ? 3 : 4} range={range} segment={segment} />
+      <B act={() => O(!more)}>{more ? "Close" : "See full analytics"}</B>
+      {more && (
+        <Box c="appear">
+          <Trends n={3} seed={segment + range} />
+          <DeskList rows={3} kind={199} />
+        </Box>
+      )}
+    </V>
+  );
+}
+function Mission({ i }) {
+  const [v, S] = state(0),
+    [picked, P] = state(-1),
+    [status, T] = state([1, 2, 3, 1, 1, 2, 2]),
+    names = split(
+      "Launch lead|Support lead|Billing|Researcher|Writer|Release|Ops",
+    ),
+    choices = split("All|Running|Needs you|Failed");
+  return (
+    <V>
+      <Head a={title(i)} icon={<Bot />}>
+        <Tabs
+          labels={choices
+            .map(
+              (s, j) =>
+                s + " " + (j ? status.filter((a) => a === j).length : 7),
+            )
+            .join("|")}
+          v={v}
+          set={S}
+        />
+      </Head>
+      <Trends n={2} h={117} seed={v} />
+      <Grid s={{ gridTemplateColumns: "2fr 1fr", alignItems: "start" }}>
+        <Grid n={i === 10 ? 2 : 1}>
+          {names.map(
+            (s, j) =>
+              (!v || status[j] === v) && (
+                <Box key={s} c="click appear" onClick={() => P(j)}>
+                  <Head a={s} b={jobs[j]} icon={<Bot n={j} />}>
+                    <Tag n={status[j] === 1 ? 0 : status[j]} />
+                  </Head>
+                  <Bar v={45 + j * 8} n={j} />
+                </Box>
+              ),
+          )}
+        </Grid>
+        <Box>
+          <b>Needs you</b>
+          {names.map(
+            (s, j) =>
+              status[j] >= 2 &&
+              (!v || v === status[j]) && (
+                <B key={s} c="row" act={() => P(j)}>
+                  {jobs[j]}
+                </B>
+              ),
+          )}
+          {picked >= 0 && (
+            <V key={picked} c="soft appear">
+              <Head a={names[picked]}>
+                <B act={() => P(-1)}>×</B>
+              </Head>
+              {jobs[picked]}
+              <B
+                act={() => {
+                  T(status.map((s, j) => (j === picked ? 1 : s)));
+                  P(-1);
+                }}
+              >
+                {status[picked] === 3 ? "Retry" : "Approve"}
+              </B>
+              <B act={() => P(-1)}>Dismiss</B>
+            </V>
+          )}
+        </Box>
+      </Grid>
     </V>
   );
 }
@@ -2350,6 +3078,13 @@ function B({
   c = "",
   ...props
 }) {
+  const timings = React.useContext(DurationScope);
+  const label = (props["aria-label"] || props.title || controlLabel(children))
+    .trim()
+    .toLowerCase();
+  const ms = timings[label] ?? timings[label.replace(/\s*⌄$/, " ⌄")];
+  if (typeof ms === "number")
+    props.style = { ...props.style, "--in": ms + "ms" };
   return (
     <button
       className={"xbtn " + (dark ? "solid " : "") + c}
@@ -2632,7 +3367,11 @@ function Frame({ index, clean, big }) {
         ref={inner}
         data-motion={index}
       >
-        {live ? <Preview i={index} clean={clean} /> : null}
+        {live ? (
+          <DurationScope.Provider value={hoverDurationByDemo[index] || {}}>
+            <Preview i={index} clean={clean} />
+          </DurationScope.Provider>
+        ) : null}
       </div>
     </div>
   );
@@ -2649,6 +3388,12 @@ const compactIds = [
   138, 152, 157, 162, 175,
 ];
 export function Preview({ i, clean = true }) {
+  if (i === 38) return <Issues />;
+  if (i === 44) return <Monitor />;
+  if (i === 67) return <ApprovalGates />;
+  if (i === 68) return <Autonomy />;
+  if (i === 116) return <Edits />;
+  if (i === 173) return <VoiceControl />;
   if (i === 82) return <ReviewComments />;
   if (i === 129) return <ModelPick />;
   if (i === 79) return <LiveThread />;
@@ -4124,6 +4869,604 @@ function ToastDemo() {
           </Box>
         ))}
       </div>
+    </V>
+  );
+}
+
+function FlowEditor() {
+  const nodes = split(
+    "New signup|Document upload|Schedule|Webhook|AI Agent|HTTP request|Calculation|File parser|Validation|Branch|Merge|Wait|Loop|Database|Notification|Send email|Webhook call|End",
+  );
+  const [list, L] = state([
+      "New signup",
+      "Classify customer",
+      "Enrich company",
+      "Branch",
+      "Notify team",
+    ]),
+    [active, A] = state(-1),
+    [history, H] = state([]),
+    [scale, Z] = state(0.94),
+    [open, O] = state(true),
+    [mode, M] = state(0),
+    [published, P] = state(false),
+    [run, Rn] = state(-1),
+    [memo, T] = state(""),
+    [edge, E] = state(-1);
+  const drag = useRef(-1);
+  function change(next) {
+    H((h) => [...h, list]);
+    L(next);
+    P(false);
+    Rn(-1);
+  }
+  function add(s, idx = list.length) {
+    const next = list.slice();
+    next.splice(idx, 0, s);
+    change(next);
+    A(idx);
+  }
+  function undo() {
+    if (history.length) {
+      L(history.at(-1));
+      H(history.slice(0, -1));
+      A(-1);
+      Rn(-1);
+      P(false);
+    }
+  }
+  useEffect(() => {
+    if (run === -1 || run >= list.length) return;
+    let h = setTimeout(() => Rn((x) => x + 1), 520);
+    return () => clearTimeout(h);
+  }, [run, list.length]);
+  return (
+    <V
+      onKeyDown={(e) => {
+        if (e.target.matches("input,textarea")) return;
+        if (e.key === "Escape") {
+          e.stopPropagation();
+          A(-1);
+          M(0);
+        }
+        if ((e.ctrlKey || e.metaKey) && e.key === "z") {
+          e.preventDefault();
+          undo();
+        }
+      }}
+    >
+      <Head a="Customer onboarding" b="Main">
+        <B act={() => O(!open)}>{open ? "Close nodes" : "Add node"}</B>
+        <B disabled={!history.length} act={undo}>
+          Undo
+        </B>
+        <B act={() => P(!published)}>{published ? "Published" : "Publish"}</B>
+        <B dark act={() => Rn(run >= 0 && run < list.length ? -1 : 0)}>
+          {run === list.length
+            ? "Run again"
+            : run < 0
+              ? "Run workflow"
+              : "Stop"}
+        </B>
+      </Head>
+      {run >= 0 && <Bar v={(run / list.length) * 100} />}
+      <R s={{ alignItems: "stretch", height: 600 }}>
+        {open && (
+          <V s={{ width: 176, overflow: "auto", gap: 3 }}>
+            {nodes.map((s, j) => (
+              <B
+                c="row"
+                draggable
+                key={s}
+                onDragStart={() => (drag.current = s)}
+                onDragEnd={() => (drag.current = -1)}
+                act={() => add(s, active < 0 ? list.length : active + 1)}
+              >
+                <G n={[3, 14, 6, 24, 8, 22][j % 6]} />
+                {s}
+              </B>
+            ))}
+          </V>
+        )}
+        <V
+          c="grow xgrid"
+          s={{ overflow: "auto", gap: 2 }}
+          onDragOver={(e) => e.preventDefault()}
+          onDrop={(e) => {
+            e.preventDefault();
+            if (typeof drag.current === "string") add(drag.current);
+          }}
+        >
+          <R c="soft" s={{ position: "sticky", top: 0, zIndex: 2 }}>
+            <Tabs labels="Select|Comment" v={mode} set={M} />
+            {space}
+            <B act={() => Z(Math.min(1, 510 / (list.length * 84)))}>
+              Fit to view
+            </B>
+            <B aria-label="Zoom out" act={() => Z(Math.max(0.5, scale - 0.1))}>
+              −
+            </B>
+            <B act={() => Z(1)}>{Math.round(scale * 100)}%</B>
+            <B aria-label="Zoom in" act={() => Z(Math.min(1.5, scale + 0.1))}>
+              ＋
+            </B>
+          </R>
+          {mode === 1 && (
+            <textarea
+              autoFocus
+              placeholder="Leave a comment"
+              value={memo}
+              onChange={(e) => T(e.target.value)}
+            />
+          )}
+          <V c="center" s={{ zoom: scale, padding: 20, gap: 0 }}>
+            {list.map((s, j) => (
+              <React.Fragment key={j}>
+                {j > 0 && (
+                  <button
+                    className="linkWire"
+                    aria-label={"Connection from " + list[j - 1] + " to " + s}
+                    style={{ background: edge === j ? col[0] : line }}
+                    onClick={() => E(edge === j ? -1 : j)}
+                  />
+                )}
+                <Box
+                  c="click appear"
+                  draggable
+                  onDragStart={() => (drag.current = j)}
+                  onDragOver={(e) => e.preventDefault()}
+                  onDrop={(e) => {
+                    e.stopPropagation();
+                    e.preventDefault();
+                    let k = drag.current;
+                    if (k === -1) return;
+                    if (typeof k === "string") add(k, j);
+                    else {
+                      let n = list.slice();
+                      n.splice(j, 0, ...n.splice(k, 1));
+                      change(n);
+                      A(j);
+                    }
+                    drag.current = -1;
+                  }}
+                  onClick={() => A(active === j ? -1 : j)}
+                  s={{
+                    width: 232,
+                    padding: 10,
+                    borderColor:
+                      j === active ? col[0] : j === run ? col[3] : line,
+                  }}
+                >
+                  <Head a={s} icon={<Brand n={j} />}>
+                    {run > j ? "✓" : run === j ? "…" : ""}
+                    <B
+                      aria-label={"Add node after " + s}
+                      act={(e) => {
+                        e.stopPropagation();
+                        add("Step " + (list.length + 1), j + 1);
+                      }}
+                    >
+                      ＋
+                    </B>
+                  </Head>
+                </Box>
+              </React.Fragment>
+            ))}
+            <B act={() => add("Step " + (list.length + 1))}>＋</B>
+          </V>
+        </V>
+        {active >= 0 && (
+          <Box c="appear" s={{ width: 200 }}>
+            <Head a="Node details">
+              <B act={() => A(-1)}>×</B>
+            </Head>
+            <input
+              aria-label="Name"
+              value={list[active]}
+              onChange={(e) =>
+                change(list.map((s, j) => (j === active ? e.target.value : s)))
+              }
+            />
+            <B act={() => add(list[active], active + 1)}>Duplicate</B>
+            <B
+              disabled={list.length === 1}
+              act={() => {
+                change(list.filter((_, k) => k !== active));
+                A(-1);
+              }}
+            >
+              Remove
+            </B>
+          </Box>
+        )}
+      </R>
+    </V>
+  );
+}
+function Setup() {
+  const [s, S] = state(1),
+    [links, L] = state([1]),
+    [name, N] = state("Acme"),
+    [invite, A] = state("");
+  const labels = split(
+    "Create workspace|Connect your tools|Invite team|Start a project|Watch tutorial",
+  );
+  return (
+    <Grid s={{ padding: 30, gridTemplateColumns: "28% 1fr", gap: 36 }}>
+      <V>
+        <b className="h">Welcome, Alex</b>
+        {labels.map((a, j) => (
+          <B c={"row " + (s === j ? "sel" : "")} act={() => S(j)} key={a}>
+            {s > j ? "✓" : j + 1}　{a}
+          </B>
+        ))}
+        <Bar v={s * 25} />
+      </V>
+      <V c="appear" key={s}>
+        <Head a={labels[s]} b={name} />
+        {s === 1 ? (
+          map(
+            "Slack|Notion|Google Drive|HubSpot|Linear|Google Calendar",
+            (a, j) => (
+              <Head a={a} key={a} icon={<Brand n={j} />}>
+                <Switch
+                  aria-label={"Connect " + a}
+                  checked={links.includes(j)}
+                  onChange={() =>
+                    L(
+                      links.includes(j)
+                        ? links.filter((x) => x !== j)
+                        : links.concat(j),
+                    )
+                  }
+                />
+              </Head>
+            ),
+          )
+        ) : s === 0 ? (
+          <input
+            aria-label="Workspace"
+            value={name}
+            onChange={(e) => N(e.target.value)}
+          />
+        ) : s === 2 ? (
+          <input
+            placeholder="Email"
+            value={invite}
+            onChange={(e) => A(e.target.value)}
+          />
+        ) : s === 3 ? (
+          <input placeholder="Project name" />
+        ) : (
+          <Box>
+            <Tag n={1}>Ready</Tag>
+            <b>{links.length} apps connected</b>
+          </Box>
+        )}
+        <R>
+          <B disabled={!s} act={() => S(s - 1)}>
+            Back
+          </B>
+          {space}
+          <B act={() => S((s + 1) % 5)}>Skip for now</B>
+          <B dark act={() => S((s + 1) % 5)}>
+            {s === 4 ? "Restart" : "Continue"}
+          </B>
+        </R>
+      </V>
+    </Grid>
+  );
+}
+function SettingsForm({ i }) {
+  const [rows, L] = state(
+      i === 257
+        ? ppls
+        : i === 258
+          ? split("Claude Opus|Claude Sonnet|Claude Haiku|GPT-5|Gemini|Imagen")
+          : i === 263
+            ? ["acme.com", "acme.io"]
+            : ["Safari on iPhone", "Desktop app"],
+    ),
+    [q, Q] = state(""),
+    [tag, T] = state(0),
+    [modal, M] = state(""),
+    [value, Vv] = state(""),
+    [active, A] = state([]),
+    [theme, H] = state(0),
+    [saved, Save] = state(false),
+    [more, O] = state(false);
+  const local =
+    i === 257 ? "Invite members" : i === 258 ? "Custom model" : "Add domain";
+  const tabs =
+    i === 257 ? "Members|Teams|Usage & limits" : "All|Chat|Image|Custom";
+  function toggle(s) {
+    A(active.includes(s) ? active.filter((x) => x !== s) : active.concat(s));
+  }
+  function options(s, vals) {
+    return (
+      <select aria-label={s}>
+        {map(vals, (a) => (
+          <option key={a}>{a}</option>
+        ))}
+      </select>
+    );
+  }
+  const lineItem = (s, child) => (
+    <R key={s} c="hr">
+      <b>{s}</b>
+      {space}
+      {child}
+    </R>
+  );
+  const switches = (labels) =>
+    map(labels, (s) =>
+      lineItem(
+        s,
+        <Switch aria-label={s} defaultChecked={s.length % 3 !== 0} />,
+      ),
+    );
+  function submit() {
+    if (!value.trim()) return;
+    if (modal === local) L([...rows, value]);
+    else if (modal === "Change email") Save(true);
+    M("");
+    Vv("");
+  }
+  return (
+    <V
+      onChange={() => Save(false)}
+      s={{ width: i === 257 ? 790 : 660, margin: "18px auto", gap: 17 }}
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && modal) {
+          e.stopPropagation();
+          M("");
+        }
+      }}
+    >
+      <Head a={<b className="h">{title(i)}</b>}>
+        {[257, 258, 263].includes(i) && (
+          <B dark act={() => M(local)}>
+            {local}
+          </B>
+        )}
+      </Head>
+      {modal && (
+        <Box role="dialog" c="appear">
+          <Head a={modal}>
+            <B act={() => M("")}>×</B>
+          </Head>
+          <input
+            placeholder={
+              modal === "Add domain"
+                ? "Domain"
+                : modal === "Custom model"
+                  ? "Model name"
+                  : "Email"
+            }
+            autoFocus
+            value={value}
+            onChange={(e) => Vv(e.target.value)}
+            onKeyDown={(e) => e.key === "Enter" && submit()}
+          />
+          <R>
+            {space}
+            <B act={() => M("")}>Cancel</B>
+            <B disabled={!value.trim()} act={submit}>
+              Add
+            </B>
+          </R>
+        </Box>
+      )}
+      {i === 258 &&
+        ["Default chat model", "Default image model"].map((s) =>
+          lineItem(s, options(s, rows.join("|"))),
+        )}
+      {i <= 258 && (
+        <>
+          <Tabs labels={tabs} v={tag} set={T} />
+          <R>
+            <input
+              className="grow"
+              placeholder={i === 257 ? "Search name or email" : "Search models"}
+              value={q}
+              onChange={(e) => Q(e.target.value)}
+            />
+            {i === 257 && (
+              <B act={() => A(active.length ? [] : rows)}>
+                {active.length ? "Clear selection" : "Select all"}
+              </B>
+            )}
+          </R>
+          {rows.map(
+            (s, j) =>
+              s.toLowerCase().includes(q.toLowerCase()) &&
+              (!tag ||
+                i === 257 ||
+                (tag === 1 && j < 5) ||
+                (tag === 2 && j === 5) ||
+                (tag === 3 && j >= 6)) && (
+                <R c="hr" key={s + j}>
+                  {i === 257 ? (
+                    <>
+                      <input
+                        type="checkbox"
+                        aria-label={"Select " + s}
+                        checked={active.includes(s)}
+                        onChange={() => toggle(s)}
+                      />
+                      <Face n={j} />
+                      <b>{s}</b>
+                      {space}
+                      {tag === 2 ? (
+                        <Bar v={20 + j * 9} />
+                      ) : tag === 1 ? (
+                        options("Team of " + s, "Design|Product|Sales")
+                      ) : (
+                        <>
+                          {options("Role of " + s, "Member|Admin|Viewer")}
+                          {options("Plan of " + s, "Pro|Free|Team")}
+                          <B
+                            aria-label={"More for " + s}
+                            act={() => toggle("show" + j)}
+                          >
+                            ···
+                          </B>
+                          {active.includes("show" + j) && (
+                            <B act={() => L(rows.filter((x) => x !== s))}>
+                              Remove
+                            </B>
+                          )}
+                        </>
+                      )}
+                    </>
+                  ) : (
+                    <>
+                      <Brand n={j} />
+                      <b>{s}</b>
+                      {space}
+                      {options("Who can use " + s, "Everyone|Admins|No one")}
+                      <Switch aria-label={s} defaultChecked />
+                    </>
+                  )}
+                </R>
+              ),
+          )}
+        </>
+      )}
+      {i === 259 && (
+        <>
+          {switches("Daily digest|Weekly usage report")}
+          {lineItem(
+            "Digest time",
+            options("Digest time", "9:00 AM|12:00 PM|4:00 PM"),
+          )}
+          {map(
+            "Mentions|Replies|Approvals|Finished runs|Failed runs|Shared documents",
+            (s) =>
+              lineItem(
+                s,
+                options(
+                  "Where to send " + s,
+                  "Email and inbox|Email|Inbox|Off",
+                ),
+              ),
+          )}
+        </>
+      )}
+      {i === 260 && (
+        <>
+          {map("Default model|Image model|Language", (s) =>
+            lineItem(
+              s,
+              options(
+                s,
+                s === "Language"
+                  ? "English|한국어|Deutsch|Français"
+                  : "Auto|Claude|GPT-5|Gemini",
+              ),
+            ),
+          )}
+          <Tabs labels="System|Light|Dark" v={theme} set={H} />
+          <Box
+            c="appear"
+            key={theme}
+            s={{
+              background: theme === 2 ? "#222" : theme === 1 ? "white" : paper,
+              color: theme === 2 ? "white" : theme === 1 ? "black" : ink,
+            }}
+          >
+            Theme preview
+          </Box>
+          {switches(
+            "Find app actions|Web search|Image generation|Memory|Use my instructions",
+          )}
+          <textarea
+            rows={more ? 7 : 2}
+            placeholder="What should the model know?"
+          />
+          <B act={() => O(!more)}>{more ? "Less room" : "More room"}</B>
+        </>
+      )}
+      {i === 261 && (
+        <>
+          {switches(
+            "Ad measurement|Product analytics|Improve models with my data|Subscribe",
+          )}
+          <B act={() => O(!more)}>Manage cookies</B>
+          {more && switches("Analytics cookies|Personalization")}
+          <Head a="Sessions">
+            <B act={() => L([])}>Sign out others</B>
+          </Head>
+          {rows.map((s) =>
+            lineItem(
+              s,
+              <B
+                aria-label={"Sign out " + s}
+                act={() => L(rows.filter((x) => x !== s))}
+              >
+                Sign out
+              </B>,
+            ),
+          )}
+        </>
+      )}
+      {i === 262 && (
+        <>
+          <Face z={52} />
+          <input aria-label="Full name" defaultValue="Alex Morgan" />
+          <input aria-label="Email" defaultValue="alex@example.com" />
+          {lineItem(
+            "Role",
+            options(
+              "Role",
+              "Engineering|Design|Product|Marketing|Sales|Operations|Other",
+            ),
+          )}
+          {lineItem(
+            "Timezone",
+            options("Timezone", "Europe/Vienna|Europe/London|Asia/Seoul|UTC"),
+          )}
+          {lineItem("Start week on", options("Start week on", "Monday|Sunday"))}
+          <textarea placeholder="Personal context" />
+          <B act={() => M("Change email")}>Change email</B>
+        </>
+      )}
+      {i === 263 && (
+        <>
+          {rows.map((s) =>
+            lineItem(
+              s,
+              <>
+                <B act={() => toggle(s)}>
+                  {active.includes(s) ? "Verified" : "Verify"}
+                </B>
+                <B
+                  aria-label={"Remove " + s}
+                  act={() => L(rows.filter((x) => x !== s))}
+                >
+                  ×
+                </B>
+              </>,
+            ),
+          )}
+          {switches(
+            "Join by domain|Require single sign-on|Two-step verification",
+          )}
+          {lineItem(
+            "Session length",
+            options("Session length", "7 days|30 days|90 days"),
+          )}
+          <input placeholder="https://idp.example.com" />
+          <B act={() => O(!more)}>Add range</B>
+          {more && <input placeholder="IP range" />}
+        </>
+      )}
+      <R>
+        {space}
+        <B dark act={() => Save(true)}>
+          {saved ? "Saved ✓" : "Save changes"}
+        </B>
+      </R>
     </V>
   );
 }
@@ -6185,6 +7528,8 @@ function Conversation({ i }) {
   );
 }
 function Config({ i }) {
+  if ([257, 258, 259, 260, 261, 262, 263].includes(i))
+    return <SettingsForm key={i} i={i} />;
   const [v, S] = state(0),
     [save, A] = state(false),
     [q, Q] = state("");
@@ -6414,6 +7759,9 @@ function DeskBody({ i, v, S }) {
   const [t, T] = state(0),
     [steps, D] = state(5);
   if (i === 197) return <AccountGrid />;
+  if (i === 245) return <Integrations i={245} />;
+  if (i === 265) return <FlowEditor />;
+  if (i === 252) return <Setup />;
   if ([238, 239, 242, 243, 245, 247, 252, 253, 254].includes(i))
     return <Pages i={i} />;
   if ([199, 204, 205, 207, 214, 215, 216, 222, 223, 224, 231, 241].includes(i))
@@ -9313,6 +10661,491 @@ function Gate() {
   );
 }
 
+const railMenus = {
+  1: [
+    ["", "Agents|Runs|Approvals|Schedules"],
+    ["Pinned agents", "Lead qualifier|Invoice logger"],
+  ],
+  4: [
+    ["", "Home|Workflows|Runs|Connections|Templates"],
+    [
+      "My workflows",
+      "New lead to HubSpot|Triage support emails|Stripe refunds to Slack|Weekly digest to Notion|Invoice sync",
+    ],
+  ],
+  12: [
+    ["", "Models|Knowledge bases|Deployments|Agents|Usage & billing"],
+    ["Environments", "Production|Staging|Private cloud|Sandbox"],
+  ],
+  14: [
+    ["", "Sources|Projects|Alerts"],
+    [
+      "Urban mobility",
+      "Interview notes|Evidence board|Survey results|Ask this project",
+    ],
+    [
+      "Recent",
+      "Bike lanes and local shops|Congestion charge, year one|Night bus demand|Parking fees and footfall|School streets pilot",
+    ],
+  ],
+  17: [
+    ["", "Inbox|Assigned to me|Mentions|Agent drafts"],
+    ["Views", "All conversations|Open|Snoozed|Waiting on customer"],
+    ["Channels", "Email|Slack Connect|HubSpot tickets"],
+    ["Team", "Mara Quinn|Theo Berg|Lena Vogt"],
+  ],
+};
+function BlockRail({ i }) {
+  const groups = railMenus[i],
+    opts = groups.flatMap(([_, s]) => split(s)),
+    initial = {
+      1: "Lead qualifier",
+      4: "New lead to HubSpot",
+      12: "Production",
+      14: "Interview notes",
+      17: "Inbox",
+    }[i];
+  const [active, A] = state(initial),
+    [closed, C] = state(false),
+    [fold, F] = state({}),
+    [off, O] = state({}),
+    [popup, P] = state(""),
+    [q, Q] = state(""),
+    [hidden, H] = state(false),
+    [tab, T] = state("Home"),
+    [point, K] = state(13);
+  const open = (s) => {
+    P(popup === s ? "" : s);
+    Q("");
+  };
+  const select = (s) => {
+    A(s);
+    P("");
+  };
+  const action = (name, icon) => (
+    <B c="flat" aria-label={name} act={() => open(name)}>
+      <G n={icon} />
+    </B>
+  );
+  const search = action("Search", 0);
+  const close = (
+    <B
+      c="flat"
+      aria-label={closed ? "Open sidebar" : "Close sidebar"}
+      aria-expanded={!closed}
+      act={() => {
+        C(!closed);
+        P("");
+      }}
+    >
+      <G n={10} />
+    </B>
+  );
+  const profile =
+    i === 14 ? "Nora Lind Policy lab" : i === 12 ? "Account menu" : "Settings";
+  const primary =
+    i === 4
+      ? "New workflow"
+      : i === 14
+        ? "Start a brief ⌘ N"
+        : i === 1
+          ? "Find an agent"
+          : "";
+  const input = useRef(null);
+  const newItem = /^(Start|New|Add)/.test(popup);
+  useEffect(() => {
+    if (popup) input.current?.focus();
+  }, [popup]);
+  return (
+    <R
+      c="railBlock"
+      s={{
+        alignItems: "stretch",
+        position: "relative",
+        minHeight: 740,
+        gap: 0,
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") P("");
+        if ((e.metaKey || e.ctrlKey) && e.key === "k") {
+          e.preventDefault();
+          open("Search");
+        }
+      }}
+    >
+      <V
+        c="railDock"
+        s={{ width: closed ? 0 : 272, opacity: closed ? 0 : 1 }}
+        inert={closed}
+      >
+        <V s={{ width: 272, padding: 12, gap: 3, flex: 1 }}>
+          <R>
+            <B
+              c="flat"
+              aria-label={
+                i === 4 ? "affectUI, Pro. Switch workspace" : "affectUI"
+              }
+              act={() => open("Workspace")}
+            >
+              <Bot n={i % 7} />
+              <b>affectUI</b>
+              {i === 4 ? " Pro ⌄" : ""}
+            </B>
+            {space}
+            {i === 12 && action("Notifications, 3 unread", 30)}
+            {[12, 17].includes(i) && search}
+            {!closed && close}
+          </R>
+          {primary && (
+            <R>
+              <B c="grow" dark={i !== 1} act={() => open(primary)}>
+                <G n={i === 1 ? 0 : 3} />
+                {primary}
+              </B>
+              {i !== 1 && search}
+            </R>
+          )}
+          {i === 12 && (
+            <R role="tablist">
+              {["Home", "Ask"].map((s) => (
+                <B
+                  key={s}
+                  c={"grow " + (s === tab ? "sel" : "flat")}
+                  role="tab"
+                  aria-selected={s === tab}
+                  act={() => {
+                    T(s);
+                    select(s);
+                  }}
+                >
+                  <G n={s === "Home" ? 2 : 5} />
+                  {s}
+                </B>
+              ))}
+            </R>
+          )}
+          {groups.map(([heading, items], g) => (
+            <V key={g} s={{ gap: 1 }}>
+              {heading && (
+                <R s={{ paddingTop: 6 }}>
+                  {i === 17 || heading === "Urban mobility" ? (
+                    <B
+                      c="flat"
+                      aria-label={heading}
+                      aria-expanded={!fold[g]}
+                      act={() => F({ ...fold, [g]: !fold[g] })}
+                    >
+                      <small>
+                        {heading} {fold[g] ? "›" : "⌄"}
+                      </small>
+                    </B>
+                  ) : (
+                    <small style={{ paddingLeft: 8 }}>{heading}</small>
+                  )}
+                  {space}
+                  {i === 1
+                    ? action("Filter agents", 18)
+                    : i === 4
+                      ? action("Add workflow", 3)
+                      : i === 12
+                        ? action("New environment", 3)
+                        : heading === "Recent"
+                          ? action("All research", 21)
+                          : null}
+                </R>
+              )}
+              {!fold[g] &&
+                map(items, (s, j) => {
+                  if (s === "All conversations" && hidden) return null;
+                  const status =
+                    heading === "Team" ? ["online", "away", "offline"][j] : "";
+                  const badge = {
+                    Approvals: "3",
+                    Mentions: "●",
+                    Email: "●",
+                    Inbox: "14",
+                    Models: "12",
+                    Deployments: "4",
+                    Agents: i === 12 ? "8" : "",
+                    Runs: i === 4 ? "2" : "",
+                    Open: "18",
+                    Snoozed: "3",
+                    Sources: "126",
+                    Alerts: "2",
+                  }[s];
+                  const label = status
+                    ? s + ", " + status
+                    : badge === "●"
+                      ? s + ", unread"
+                      : s === "Runs" && i === 4
+                        ? "Runs, running now, 2"
+                        : s === "Invoice sync"
+                          ? s + ". paused"
+                          : s;
+                  const agent = i === 1 && g === 1;
+                  return (
+                    <R key={s} s={{ gap: 1 }}>
+                      <B
+                        c={"grow railItem " + (s === active ? "sel" : "flat")}
+                        aria-label={label}
+                        aria-current={s === active ? "page" : undefined}
+                        act={() => select(s)}
+                        style={{
+                          "--in": agent ? "200ms" : "150ms",
+                          "--out": "150ms",
+                          minHeight: agent ? 58 : 29,
+                        }}
+                      >
+                        {agent ? (
+                          <Bot n={j + 1} />
+                        ) : status ? (
+                          <i
+                            style={{
+                              width: 8,
+                              height: 8,
+                              borderRadius: 8,
+                              background: col[[3, 4, 7][j]],
+                            }}
+                          />
+                        ) : (
+                          <G
+                            n={[2, 5, 13, 14, 8, 1, 30, 7][(j + g * 3) % 8]}
+                            z={15}
+                          />
+                        )}
+                        <V c="trunc" s={{ gap: 2, textAlign: "left" }}>
+                          {s}
+                          {agent && (
+                            <small>
+                              {off[s] ? "Paused" : j ? "87 runs" : "138 runs"}
+                            </small>
+                          )}
+                        </V>
+                        {space}
+                        {badge && (
+                          <small
+                            style={{ color: badge === "●" ? col[6] : muted }}
+                          >
+                            {badge}
+                          </small>
+                        )}
+                        {i === 4 && g === 1 && (
+                          <R s={{ gap: 2 }}>
+                            {series(8, (k) => (
+                              <i
+                                key={k}
+                                style={{
+                                  width: 3,
+                                  height: 12,
+                                  borderRadius: 2,
+                                  background:
+                                    j === 4
+                                      ? line
+                                      : k === j + 1
+                                        ? col[j === 0 ? 6 : 4]
+                                        : col[3],
+                                }}
+                              />
+                            ))}
+                          </R>
+                        )}
+                      </B>
+                      {agent && (
+                        <input
+                          type="checkbox"
+                          checked={!off[s]}
+                          aria-label={s + (off[s] ? " off" : " on")}
+                          onChange={() => O({ ...off, [s]: !off[s] })}
+                        />
+                      )}
+                      {s === "All conversations" && (
+                        <B
+                          aria-label="Hide All conversations"
+                          c="flat"
+                          act={() => H(true)}
+                        >
+                          <G n={17} />
+                        </B>
+                      )}
+                      {s === "Projects" && action("New project", 3)}
+                    </R>
+                  );
+                })}
+              {hidden && heading === "Views" && !fold[g] && (
+                <B c="flat" act={() => H(false)}>
+                  Show All conversations
+                </B>
+              )}
+            </V>
+          ))}
+          {space}
+          {i === 1 && (
+            <V
+              role="group"
+              tabIndex={0}
+              aria-label="225 runs in the last 24 hours, 1 with retries. Arrow keys to navigate"
+              onKeyDown={(e) => {
+                if (["ArrowLeft", "ArrowRight"].includes(e.key)) {
+                  e.preventDefault();
+                  K(
+                    Math.min(
+                      23,
+                      Math.max(0, point + (e.key === "ArrowLeft" ? -1 : 1)),
+                    ),
+                  );
+                }
+              }}
+            >
+              <small>225 runs · {point}:00</small>
+              <R s={{ alignItems: "end", gap: 3 }}>
+                {series(24, (j) => (
+                  <i
+                    key={j}
+                    onPointerEnter={() => K(j)}
+                    style={{
+                      flex: 1,
+                      height: 10 + rnd(j) * 42,
+                      borderRadius: 3,
+                      background: j === point ? col[0] : line,
+                    }}
+                  />
+                ))}
+              </R>
+            </V>
+          )}
+          {i === 4 && <B act={() => open("Upgrade")}>Upgrade</B>}
+          {i === 12 && (
+            <>
+              <B act={() => open("GPU hours")}>
+                <span>GPU hours · 62%</span>
+                <i
+                  style={{
+                    width: 80,
+                    height: 5,
+                    background:
+                      "linear-gradient(to right,#6591fe 62%,var(--line) 62%)",
+                  }}
+                />
+              </B>
+              {map("Documentation|Support", (s) => (
+                <B key={s} c="flat railItem" act={() => select(s)}>
+                  {s}
+                </B>
+              ))}
+            </>
+          )}
+          {i === 14 && (
+            <>
+              <B c="flat" act={() => select("126 sources")}>
+                126 sources
+              </B>
+              <R>
+                <B c="flat" act={() => open("Scout 2")}>
+                  Scout 2
+                </B>
+                {space}
+                <input
+                  type="checkbox"
+                  aria-label="Scout notifications"
+                  checked={!off.scout}
+                  onChange={() => O({ ...off, scout: !off.scout })}
+                />
+              </R>
+            </>
+          )}
+          {i === 17 && (
+            <B c="flat" act={() => open("First reply")}>
+              First reply · 4m median
+            </B>
+          )}
+          <R>
+            <Bot n={6} />
+            <b>{i === 14 ? "Nora Lind" : "Alex Morgan"}</b>
+            {space}
+            {action(profile, 4)}
+          </R>
+        </V>
+      </V>
+      <V c="grow" s={{ padding: 38, gap: 20, minWidth: 0 }}>
+        {closed && <R>{close}</R>}
+        <small>
+          {title(i)}　/　{tab}
+        </small>
+        <b className="big">{active}</b>
+        <V key={active} c="appear">
+          {series(8, (j) => (
+            <div
+              key={j}
+              style={{
+                height: 7,
+                borderRadius: 4,
+                background: line,
+                opacity: 0.55,
+                width: 38 + 55 * rnd(j + active.length) + "%",
+                marginTop: j === 4 ? 24 : 0,
+              }}
+            />
+          ))}
+        </V>
+      </V>
+      {popup && (
+        <div className="railDialog" onClick={() => P("")}>
+          <V
+            c="appear"
+            role="dialog"
+            aria-label={popup}
+            onClick={(e) => e.stopPropagation()}
+            s={{
+              background: paper,
+              border: "1px solid " + line,
+              borderRadius: 16,
+              width: 360,
+              padding: 20,
+              boxShadow: "0 12px 45px #17244520",
+            }}
+          >
+            <R>
+              <b>{popup}</b>
+              {space}
+              <B aria-label="Close" act={() => P("")}>
+                ×
+              </B>
+            </R>
+            <input
+              ref={input}
+              placeholder={newItem ? "Name" : "Search"}
+              value={q}
+              onChange={(e) => Q(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && q.trim()) {
+                  const hit = opts.find((s) =>
+                    s.toLowerCase().includes(q.toLowerCase()),
+                  );
+                  if (newItem || hit) select(newItem ? q : hit);
+                }
+              }}
+            />
+            {newItem ? (
+              <B dark disabled={!q.trim()} act={() => select(q)}>
+                Create
+              </B>
+            ) : (
+              opts
+                .filter((s) => s.toLowerCase().includes(q.toLowerCase()))
+                .slice(0, 7)
+                .map((s) => (
+                  <B key={s} c="flat railItem" act={() => select(s)}>
+                    {s}
+                  </B>
+                ))
+            )}
+          </V>
+        </div>
+      )}
+    </R>
+  );
+}
+
 function RevenueRange() {
   const [a, S] = state(-1),
     [b, E] = state(-1);
@@ -9659,7 +11492,7 @@ function Sidebar({ i = 235, narrow = false, choose }) {
     </V>
   );
 }
-function Stats({ i, number = 3, range = 0 }) {
+function Stats({ i, number = 3, range = 0, segment = 0 }) {
   const [pick, S] = state(0),
     [mode, T] = state(0);
   let labels = split(
@@ -9768,7 +11601,9 @@ function Stats({ i, number = 3, range = 0 }) {
                   <NumberTicker
                     duration={620}
                     value={Math.round(
-                      [1287, 12440, 56][j] * [0.26, 1, 11.7][range],
+                      [1287, 12440, 56][j] *
+                        [0.26, 1, 3][range] *
+                        (1 - 0.22 * segment),
                     )}
                   />
                 </>
@@ -9791,11 +11626,11 @@ function Stats({ i, number = 3, range = 0 }) {
               a={labels[pick] + " overview"}
               b="This period compared to last period"
             >
-              <Tabs labels="Area|Bars" v={mode} set={T} />
+              <Tabs labels="Line chart|Bar chart" v={mode} set={T} />
             </Head>
             <Plot
               i={mode ? 126 : 120}
-              seed={i + pick + range}
+              seed={i + pick + range + segment}
               h={i === 9 ? 287 : 193}
             />
             <R s={{ justifyContent: "space-between" }}>
@@ -11063,6 +12898,229 @@ function Dialogues({ i }) {
   return <Form i={i} />;
 }
 
+const hoverDurationByDemo: Record<number, Record<string, number>> = {
+  "0": { "previous agent": 160, "next agent": 160 },
+  "1": { agents: 150, runs: 150, approvals: 150 },
+  "5": { reports: 200, financials: 200, settings: 200 },
+  "8": { "close preview": 140, "open plans-copy.md": 140 },
+  "9": { quarter: 200, "bar chart": 200 },
+  "11": { "needs you 3": 200 },
+  "15": { "discard recording": 110 },
+  "18": {
+    "add to favorites": 140,
+    "filter by label": 140,
+    "compact cards": 140,
+    "add task to todo": 140,
+    "add task to in review": 140,
+    "add task to in progress": 140,
+    "add task to done": 140,
+    "clear filter": 120,
+  },
+  "31": { close: 160 },
+  "38": { "previous issue": 140, "next issue": 140 },
+  "52": { close: 140 },
+  "68": {
+    "always ask before: read files and docs": 160,
+    "always ask before: draft emails": 160,
+    "always ask before: update crm records": 160,
+    "always ask before: send emails": 160,
+    "always ask before: delete files": 160,
+  },
+  "77": { "discard recording": 110 },
+  "79": { "close preview": 140 },
+  "82": {
+    "close comments": 120,
+    "sort comments": 120,
+    "resolve comment": 120,
+    "run edit": 120,
+  },
+  "95": { apply: 140 },
+  "96": {
+    add: 160,
+    "auto ⌄": 160,
+    "voice input": 160,
+    "discard recording": 110,
+  },
+  "112": { pause: 160 },
+  "116": { "accept suggestion": 140, "reject suggestion": 140 },
+  "144": { pause: 140 },
+  "186": { "run detail": 180, "kanban board": 180 },
+  "188": { listening: 180, thinking: 180, speaking: 180 },
+  "198": { "collapse sidebar": 140, thread: 140, "↶ undo": 140 },
+  "200": { "collapse sidebar": 140, "new chat": 140, folders: 140 },
+  "201": { folders: 120, search: 140 },
+  "202": {
+    "collapse sidebar": 140,
+    "new chat": 140,
+    add: 160,
+    "voice input": 160,
+  },
+  "203": {
+    "collapse sidebar": 140,
+    thread: 140,
+    inbox: 140,
+    settings: 140,
+    "new goal": 140,
+  },
+  "204": {
+    "collapse sidebar": 140,
+    overview: 140,
+    agents: 140,
+    workflows: 140,
+  },
+  "205": {
+    "collapse sidebar": 140,
+    overview: 140,
+    executions: 140,
+    tools: 140,
+  },
+  "206": {
+    "collapse sidebar": 140,
+    overview: 140,
+    agents: 140,
+    runs: 140,
+    workflows: 140,
+    tools: 140,
+  },
+  "207": { "collapse sidebar": 140, close: 140 },
+  "208": {
+    "collapse sidebar": 140,
+    settings: 140,
+    "new task": 140,
+    close: 140,
+  },
+  "209": {
+    "collapse sidebar": 140,
+    overview: 140,
+    agents: 140,
+    workload: 140,
+    guardrails: 140,
+  },
+  "211": { "collapse sidebar": 140, agents: 140 },
+  "212": { "collapse sidebar": 140, thread: 140, settings: 140 },
+  "213": {
+    "collapse sidebar": 140,
+    overview: 140,
+    executions: 140,
+    guardrails: 140,
+  },
+  "214": { "collapse sidebar": 140, thread: 140 },
+  "215": { "collapse sidebar": 140, workflows: 140 },
+  "217": {
+    "collapse sidebar": 140,
+    settings: 140,
+    "new skill": 140,
+    writing: 140,
+    research: 140,
+    engineering: 140,
+    data: 140,
+    documents: 140,
+    close: 140,
+  },
+  "218": {
+    "expand sidebar": 140,
+    overview: 140,
+    executions: 140,
+    workflows: 140,
+    tools: 140,
+    "alex morgan": 140,
+  },
+  "220": { "collapse sidebar": 140, thread: 120 },
+  "221": { "collapse sidebar": 140 },
+  "222": { "collapse sidebar": 140 },
+  "223": {
+    "collapse sidebar": 140,
+    overview: 140,
+    agents: 140,
+    executions: 140,
+    guardrails: 140,
+  },
+  "224": {
+    "collapse sidebar": 140,
+    overview: 140,
+    agents: 140,
+    executions: 140,
+    workflows: 140,
+  },
+  "226": {
+    "expand sidebar": 140,
+    integrations: 140,
+    "alex morgan": 140,
+    "discard recording": 110,
+    close: 140,
+  },
+  "227": { "voice input": 160, "discard recording": 110 },
+  "228": {
+    "expand sidebar": 140,
+    "new chat": 140,
+    folders: 140,
+    integrations: 140,
+    "alex morgan": 140,
+    "split it by region": 140,
+    "forecast q4": 140,
+    "auto ⌄": 160,
+    "voice input": 160,
+    "discard recording": 110,
+  },
+  "229": {
+    "expand sidebar": 140,
+    "new chat": 140,
+    folders: 140,
+    integrations: 140,
+    "alex morgan": 140,
+    add: 160,
+    "auto ⌄": 160,
+    "voice input": 160,
+  },
+  "230": { "auto ⌄": 160, "voice input": 160, "discard recording": 110 },
+  "232": { "close new tab": 120 },
+  "233": { "close new tab": 120 },
+  "234": { "new chat": 120, "close new tab": 120 },
+  "235": { "close new tab": 120 },
+  "236": { "collapse sidebar": 140, folders: 140, "discard recording": 110 },
+  "237": { "collapse sidebar": 140, "new chat": 134, "discard recording": 110 },
+  "238": { "collapse sidebar": 140, overview: 140 },
+  "239": { "collapse sidebar": 140 },
+  "243": { "collapse sidebar": 140 },
+  "244": { "collapse sidebar": 140, thread: 140 },
+  "246": { "collapse sidebar": 140, "new task": 140 },
+  "250": { "continue →": 160 },
+  "252": { "collapse sidebar": 140 },
+  "253": { "collapse sidebar": 140, overview: 140 },
+  "255": { "collapse sidebar": 140 },
+  "258": {
+    "collapse sidebar": 140,
+    billing: 140,
+    chat: 90,
+    image: 90,
+    custom: 90,
+    "custom model": 140,
+  },
+  "259": { "collapse sidebar": 140, billing: 140 },
+  "260": { billing: 140, "more room": 140 },
+  "261": { "collapse sidebar": 140, billing: 140, "manage cookies": 140 },
+  "263": {
+    "collapse sidebar": 140,
+    profile: 140,
+    billing: 140,
+    "add domain": 140,
+    "remove acme.com": 140,
+    verify: 140,
+    "remove acme.io": 76,
+    "add range": 140,
+  },
+};
+const DurationScope = React.createContext<Record<string, number>>({});
+function controlLabel(children: React.ReactNode): string {
+  return React.Children.toArray(children)
+    .map((child) =>
+      React.isValidElement(child)
+        ? controlLabel((child.props as { children?: React.ReactNode }).children)
+        : String(child),
+    )
+    .join("")
+    .trim();
+}
 function ToolTabs({ close }) {
   const [tabs, L] = state([{ name: "New tab", url: "", type: 0 }]),
     [v, S] = state(0),
@@ -12547,7 +14605,9 @@ function GalleryPanels() {
       <R
         tabIndex={0}
         role="group"
-        aria-label={"Agents, " + (v + 1) + " of 7"}
+        aria-label={
+          "Agents, " + (v + 1) + " of 7 – use the arrow keys to switch"
+        }
         onKeyDown={(e) => {
           if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
             e.preventDefault();
@@ -12563,7 +14623,12 @@ function GalleryPanels() {
             aria-label={j === v ? name : "Show " + name}
             tabIndex={0}
             aria-pressed={j === v}
-            onKeyDown={(e) => e.key === "Enter" && S(j)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                S(j);
+              }
+            }}
             onClick={() => S(j)}
             style={{
               height: "100%",
@@ -12575,6 +14640,7 @@ function GalleryPanels() {
                 col[(j + 2) % 6] +
                 "13)",
               flex: v === j ? 17 : 1,
+              transition: "flex-grow 620ms cubic-bezier(.22,1,.36,1)",
               cursor: "pointer",
               overflow: "hidden",
               position: "relative",

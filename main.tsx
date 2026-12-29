@@ -10,8 +10,17 @@ function MotionDetails({ index }) {
   return (
     <>
       <small>{data.note}</small>
+      {__AUDIT__ && (
+        <a
+          href={"interactions.html#" + pro[index].key}
+          target="_blank"
+          rel="noopener"
+        >
+          상호작용 검사표 ↗
+        </a>
+      )}
       <details className="timingReport">
-        <summary>동작 비교 열기　·　{data.category}</summary>
+        <summary>이전 단일 지점 기록　·　{data.category}</summary>
         <div>
           공식　{data.labels[0]}
           <br />
