@@ -34,6 +34,66 @@ const cat = require("./catalog.json");
       );
       await root.waitFor();
     };
+    for (const screen of [
+      202, 212, 214, 216, 218, 219, 220, 222, 223, 224, 226, 228, 229, 230, 232,
+      236, 239, 240, 242, 244, 253,
+    ]) {
+      await go(screen);
+      const person = root
+        .locator(
+          '.workspaceAccount button[title="Alex Morgan"],.workspaceAccount button[aria-label="AM Alex Morgan"]',
+        )
+        .first();
+      await person.press("Enter");
+      const menu = root.locator(".secAccount");
+      await menu.waitFor();
+      assert.equal(await menu.getByRole("menuitem").count(), 8);
+      for (const [title, item] of [
+        ["Language", "English"],
+        ["Appearance", "System"],
+        ["Learn more", "Documentation"],
+      ]) {
+        const entry = menu.getByRole("menuitem", { name: title, exact: true });
+        await entry.press("ArrowRight");
+        const child = root.locator(".secNested");
+        await child.waitFor();
+        assert.equal(
+          await child.evaluate((n) => n.contains(document.activeElement)),
+          true,
+        );
+        assert.equal(
+          await child.evaluate(
+            (n) =>
+              document.activeElement.getAttribute("aria-label") ||
+              document.activeElement.innerText.trim(),
+          ),
+          item,
+        );
+        await page.keyboard.press("Escape");
+        assert.ok(await entry.evaluate((n) => n === document.activeElement));
+      }
+      await page.keyboard.press("Escape");
+      assert.ok(await person.evaluate((n) => n === document.activeElement));
+    }
+    for (const [id, links] of [
+      [218, ["Overview", "Executions", "Workflows", "Tools"]],
+      [223, ["Overview", "Executions", "Guardrails"]],
+      [224, ["Overview", "Executions", "Workflows"]],
+      [253, ["Overview"]],
+    ]) {
+      await go(id);
+      for (const name of links) {
+        const entry = root
+          .locator(".xnav")
+          .getByRole("button", { name, exact: true });
+        const initial = page.url();
+        await entry.click();
+        await entry.press("Enter");
+        await page.waitForTimeout(150);
+        assert.equal(page.url(), initial);
+        assert.ok(await entry.evaluate((n) => n === document.activeElement));
+      }
+    }
     await go(0);
     await tap("Next agent");
     await root.getByRole("group", { name: /Agents, 5 of 7/ }).waitFor();
@@ -1173,7 +1233,7 @@ const cat = require("./catalog.json");
     assert.ok(leftNode.x + leftNode.width < rightNode.x);
 
     assert.deepEqual(errors, []);
-    console.log("67 interaction scenarios passed");
+    console.log("92 interaction scenarios passed");
   } finally {
     await browser.close();
   }

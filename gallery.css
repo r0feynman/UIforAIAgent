@@ -7786,7 +7786,9 @@ main.wrap > footer {
   outline: 2px solid var(--blue);
   outline-offset: 2px;
 }
-.xu :is(.layout263, .layout225) .workspaceMenu:is(.secAccount, .secNested) {
+.xu
+  :is(.layout263, .layout225, .workspaceAccount)
+  .workspaceMenu:is(.secAccount, .secNested) {
   left: 8px;
   bottom: 45px;
   width: 466px;
@@ -7796,8 +7798,8 @@ main.wrap > footer {
   border-radius: 20px;
   color: var(--sec-mid);
 }
-.xu :is(.layout263, .layout225) .secAccount .xbtn.row,
-.xu :is(.layout263, .layout225) .secNested .xbtn.row {
+.xu :is(.layout263, .layout225, .workspaceAccount) .secAccount .xbtn.row,
+.xu :is(.layout263, .layout225, .workspaceAccount) .secNested .xbtn.row {
   height: 46px;
   min-height: 46px;
   gap: 13px;
@@ -7811,7 +7813,7 @@ main.wrap > footer {
   color: inherit;
 }
 .xu
-  :is(.layout263, .layout225)
+  :is(.layout263, .layout225, .workspaceAccount)
   :is(.secAccount, .secNested)
   .xbtn.row:is(:hover, :focus, [aria-expanded="true"]) {
   color: var(--sec-dark);
@@ -7819,7 +7821,7 @@ main.wrap > footer {
   outline: none;
 }
 .xu
-  :is(.layout263, .layout225)
+  :is(.layout263, .layout225, .workspaceAccount)
   .secAccount
   .xbtn:is(
     [aria-label="Download apps"],
@@ -7830,7 +7832,7 @@ main.wrap > footer {
   position: relative;
 }
 .xu
-  :is(.layout263, .layout225)
+  :is(.layout263, .layout225, .workspaceAccount)
   .secAccount
   .xbtn:is(
     [aria-label="Download apps"],
@@ -7844,7 +7846,7 @@ main.wrap > footer {
   border-top: 1px solid var(--line);
   content: "";
 }
-.xu :is(.layout263, .layout225) .secIdentity {
+.xu :is(.layout263, .layout225, .workspaceAccount) .secIdentity {
   font-size: 19px;
   height: 78px;
   padding: 0 15px;
@@ -7854,11 +7856,11 @@ main.wrap > footer {
   border-bottom: 1px solid var(--line);
   margin-bottom: 6px;
 }
-.xu :is(.layout263, .layout225) .secIdentity small {
+.xu :is(.layout263, .layout225, .workspaceAccount) .secIdentity small {
   font-size: 17px;
   color: var(--sec-low);
 }
-.xu :is(.layout263, .layout225) .secIdentity span {
+.xu :is(.layout263, .layout225, .workspaceAccount) .secIdentity span {
   display: grid;
   place-items: center;
   border-radius: 50%;
@@ -7869,22 +7871,22 @@ main.wrap > footer {
   font-size: 16px;
   font-weight: 520;
 }
-.xu :is(.layout263, .layout225) .workspaceMenu.secNested {
+.xu :is(.layout263, .layout225, .workspaceAccount) .workspaceMenu.secNested {
   left: 478px !important;
   bottom: 281px !important;
   width: 245px;
 }
 .xu
-  :is(.layout263, .layout225)
+  :is(.layout263, .layout225, .workspaceAccount)
   .workspaceMenu.secNested[aria-label="Appearance"] {
   bottom: 281px !important;
 }
 .xu
-  :is(.layout263, .layout225)
+  :is(.layout263, .layout225, .workspaceAccount)
   .workspaceMenu.secNested[aria-label="Learn more"] {
   bottom: 76px !important;
 }
-.xu :is(.layout263, .layout225) .secFlag {
+.xu :is(.layout263, .layout225, .workspaceAccount) .secFlag {
   width: 23px;
   height: 16px;
   border-radius: 3px;
@@ -7964,7 +7966,6 @@ main.wrap > footer {
   border-top: 1px solid var(--line);
   gap: 5px;
 }
-
 .xu .layout225 {
   position: relative;
   border: 0;
@@ -10717,6 +10718,141 @@ main.wrap > footer {
     opacity: 0;
     transform: scale(0.95);
   }
+}
+
+.xu .workspaceAccount {
+  --sec-low: rgb(0 0 0/0.45);
+  --sec-mid: rgb(0 0 0/0.61);
+  --sec-dark: rgb(0 0 0/0.88);
+  --sec-soft: rgb(0 0 0/0.036);
+}
+.xu
+  .workspaceAccount
+  .xbtn:is([aria-label="Collapse sidebar"], [aria-label="Expand sidebar"]),
+.xu .answerFeedback .xbtn:nth-child(-n + 2) {
+  color: var(--sec-mid, #777);
+  transition:
+    background-color 0.14s ease,
+    color 0.14s ease;
+}
+.xu
+  .workspaceAccount
+  .xbtn:is(
+    [aria-label="Collapse sidebar"],
+    [aria-label="Expand sidebar"]
+  ):hover,
+.xu .answerFeedback .xbtn:nth-child(-n + 2):hover {
+  color: #181818;
+  background: #e7e7e7;
+}
+.xu .workspaceAccount .xbtn.connectAccount,
+.xu .workspaceAccount [aria-current="page"][title="Thread"] {
+  transition: none;
+}
+.xu .workspaceAccount .connectAM {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 500;
+  color: #0083ee;
+  background: #eaf3ff;
+}
+.xu .workspaceAccount .xbtn.connectAccount {
+  width: 34px;
+  min-width: 0;
+  justify-content: center;
+  padding: 0;
+}
+.xu .workspaceAccount .secAccount .row,
+.xu .workspaceAccount .secNested .row {
+  transition:
+    background-color 0.12s,
+    color 0.12s;
+}
+
+.xu .workspaceAccount .xnav {
+  transition: none !important;
+  overflow-x: hidden !important;
+}
+.xu .workspaceAccount .xnav .xbtn[title] > .railCaption {
+  transition: opacity 0.14s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  min-width: 0;
+}
+.xu .workspaceAccount .xnav .railCaption[aria-hidden="true"] {
+  position: absolute;
+  left: 40px;
+  pointer-events: none;
+}
+.xu .workspaceAccount .xnav .xbtn[title="Thread"]:not([aria-current]) {
+  color: #6c6c6c;
+  transition:
+    background-color 0.14s ease,
+    color 0.14s ease;
+}
+.xu .workspaceAccount .xnav .xbtn[title="Thread"]:not([aria-current]):hover {
+  color: #181818;
+  background: #e7e7e7;
+}
+.xu .workspaceAccount .secAccount .row[role="menuitem"] {
+  color: #6c6c6c;
+  transition: background-color 0.12s;
+  min-height: 47px;
+}
+.xu .workspaceAccount .secAccount .row :is(.accountGlyph, .accountText) {
+  display: flex;
+  align-items: center;
+  transition: color 0.12s;
+}
+.xu .workspaceAccount .secAccount .accountText {
+  flex: 1;
+  height: 100%;
+}
+.xu
+  .workspaceAccount
+  .secAccount
+  .row:is(:hover, :focus-visible, [aria-expanded="true"])
+  :is(.accountText, .accountGlyph) {
+  color: #161616;
+}
+.xu
+  .workspaceAccount
+  .secAccount
+  .row:focus:not(:focus-visible, :hover, [aria-expanded="true"]) {
+  background: transparent;
+}
+@media (prefers-reduced-motion: reduce) {
+  .xu .workspaceAccount,
+  .xu .workspaceAccount .railCaption {
+    transition: none !important;
+  }
+}
+
+.xu .workspaceAccount .xnav .xbtn.stayOnPage {
+  color: #666;
+  transition:
+    background-color 0.14s ease,
+    color 0.14s ease;
+}
+.xu .workspaceAccount .xnav .xbtn.stayOnPage:hover {
+  background: #ededed;
+  color: #161616;
+}
+.xu .workspaceAccount .xnav .xbtn.stayOnPage[aria-current="page"] {
+  background: #e8e8e8;
+  color: #161616;
+  transition: none;
+}
+.xu .workspaceAccount .xnav .xbtn .railCaption[aria-hidden="true"] {
+  visibility: hidden;
+  transition:
+    opacity 0.14s ease,
+    visibility 0s 0.14s;
 }
 
 .xu {

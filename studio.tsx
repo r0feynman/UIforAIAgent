@@ -13185,7 +13185,7 @@ function Conversation({ i }) {
               </>
             )}
             {money && (
-              <R c="wraps">
+              <R c="wraps answerFeedback">
                 <B c={helpful ? "sel" : ""} act={() => Vt(!helpful)}>
                   Good answer
                 </B>
@@ -21017,7 +21017,10 @@ function ResizeHandle({
 }
 function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
   const accountDelay = useRef(null),
-    settingsRail = i === 263 || i === 225,
+    fullAccount = [
+      202, 212, 214, 216, 218, 219, 220, 222, 223, 224, 226, 228, 229, 230, 232,
+      236, 239, 240, 242, 244, 253,
+    ].includes(i),
     teamRail = i === 225,
     fromWorkspace = useRef(false),
     accountClick = useRef(false),
@@ -21057,32 +21060,53 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
       ),
     ),
     [active, A] = state(projects ? 2 : -1);
+  const settingsRail =
+    i === 263 ||
+    i === 225 ||
+    (fullAccount &&
+      ["Account", "Language", "Appearance", "Learn more"].includes(menu));
   const root = useRef(null),
     companies = ["affectui", "Northwind", "Northwind Labs"],
     langs = ["English", "Deutsch", "Français", "Español"];
-  const chat = [200, 201, 202, 220, 226, 227, 228, 229, 230, 236, 237].includes(
-    i,
-  );
+  const chat = [200, 201, 202, 226, 227, 228, 229, 230, 236, 237].includes(i);
+  const fixedLinks = {
+    218: ["Overview", "Executions", "Workflows", "Tools"],
+    223: ["Overview", "Executions", "Guardrails"],
+    224: ["Overview", "Executions", "Workflows"],
+    253: ["Overview"],
+  };
+  const threadMenu = {
+    223: "Overview|Agents|Executions|Workload|Guardrails",
+    224: "Overview|Agents|Roadmap|Executions|Workflows",
+    253: "Overview|Answer Engine Insights|My Website|Conversations|Actions",
+    239: "Home|Companies 284|Contacts|Deals|Reports|New business|Renewals|Partnerships",
+    214: "Thread|Inbox|Agents|Tasks|Memory|Skills|Schedules|Activity|Usage|Permissions|Settings",
+    220: "Thread|Inbox|Tasks|Memory|Settings",
+    222: "Thread|Inbox|Tasks|Memory|Schedules|Activity|Usage|Permissions|Settings",
+    244: "Thread|Inbox|Tasks|Memory|Settings",
+    218: "Overview|Agents|Executions|Workflows|Tools",
+  };
   let nav = split(
-    i === 225
-      ? "Thread|Inbox|Agents|Tasks|Memory|Skills|Schedules|Activity|Usage|Permissions|Settings"
-      : i === 265
-        ? "Workflows|Runs|Templates|Integrations|Variables|Data tables|Knowledge|Settings"
-        : i >= 256 && i <= 264
-          ? "Profile|Preferences|Notifications|Privacy|General|Members|Models|Security|Billing"
-          : chat || i === 242 || i === 245
-            ? "New chat|Folders|Integrations"
-            : i === 197
-              ? "Research agent|Accounts|People|Investors|Launches|Lists|Dashboards"
-              : [198, 203, 208, 210, 212, 216, 217, 219].includes(i)
-                ? "Thread|Inbox|Coordination|Tasks|Memory|Skills|Schedules|Activity|Usage|Permissions|Settings"
-                : i === 199
-                  ? "Overview|Agents|Model usage|Runs|Tools"
-                  : i >= 204 && i <= 225
-                    ? "Overview|Agents|Executions|Runs|Workload|Guardrails|Workflows|Tools"
-                    : i >= 232 && i <= 235
-                      ? "New chat|Inbox|Projects|Files|Integrations|Settings"
-                      : "Overview|Inbox|Files|Mail|Calendar|Decisions|Analytics|Settings",
+    threadMenu[i] ??
+      (i === 225
+        ? "Thread|Inbox|Agents|Tasks|Memory|Skills|Schedules|Activity|Usage|Permissions|Settings"
+        : i === 265
+          ? "Workflows|Runs|Templates|Integrations|Variables|Data tables|Knowledge|Settings"
+          : i >= 256 && i <= 264
+            ? "Profile|Preferences|Notifications|Privacy|General|Members|Models|Security|Billing"
+            : chat || i === 242 || i === 245
+              ? "New chat|Folders|Integrations"
+              : i === 197
+                ? "Research agent|Accounts|People|Investors|Launches|Lists|Dashboards"
+                : [198, 203, 208, 210, 212, 216, 217, 219].includes(i)
+                  ? "Thread|Inbox|Coordination|Tasks|Memory|Skills|Schedules|Activity|Usage|Permissions|Settings"
+                  : i === 199
+                    ? "Overview|Agents|Model usage|Runs|Tools"
+                    : i >= 204 && i <= 225
+                      ? "Overview|Agents|Executions|Runs|Workload|Guardrails|Workflows|Tools"
+                      : i >= 232 && i <= 235
+                        ? "New chat|Inbox|Projects|Files|Integrations|Settings"
+                        : "Overview|Inbox|Files|Mail|Calendar|Decisions|Analytics|Settings"),
   );
   const [archived, Archive] = state([]),
     [sections, Sections] = state({}),
@@ -21253,7 +21277,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
       return;
     }
     M("");
-    if (connect || settingsRail)
+    if (connect || settingsRail || fullAccount)
       trigger.current?.focus({ preventScroll: true });
     else
       requestAnimationFrame(() =>
@@ -21315,7 +21339,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
   function handle(e) {
     if (
       !menu &&
-      settingsRail &&
+      (settingsRail || fullAccount) &&
       e.key === "Escape" &&
       e.target.getAttribute("aria-label") === "AM Alex Morgan"
     ) {
@@ -21505,7 +21529,11 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
   useLayoutEffect(() => {
     if (previous.current === narrow) return;
     const node = root.current;
-    if (node && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+    if (
+      node &&
+      !fullAccount &&
+      !matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
       node.animate(
         [
           { width: (previous.current ? 46 : (width * 1300) / 1440) + "px" },
@@ -21539,7 +21567,25 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
           tabIndex={settingsRail ? -1 : undefined}
           aria-label={s}
           onMouseEnter={(e) => accountHover(e, s, j)}
-          onMouseLeave={() => clearTimeout(accountDelay.current)}
+          onMouseLeave={(e) => {
+            clearTimeout(accountDelay.current);
+            if (
+              fullAccount &&
+              ![0, 1, 6].includes(j) &&
+              e.currentTarget === document.activeElement
+            ) {
+              const list = e.currentTarget.closest('[role="menu"]');
+              if (
+                list &&
+                !list.contains(
+                  e.relatedTarget instanceof Node ? e.relatedTarget : null,
+                )
+              ) {
+                list.tabIndex = -1;
+                list.focus({ preventScroll: true });
+              }
+            }
+          }}
           aria-expanded={
             (connect || settingsRail) && (j < 2 || j === 6)
               ? menu === s
@@ -21559,9 +21605,22 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                 : M(s);
           }}
         >
-          {settingsRail && <G n={[22, 30, 24, 4, 15, 23, 28, 25][j]} z={21} />}
-          {s}
-          {space}
+          {fullAccount ? (
+            <>
+              <div className="accountGlyph">
+                <G n={[22, 30, 24, 4, 15, 23, 28, 25][j]} z={21} />
+              </div>
+              <span className="accountText">{s}</span>
+            </>
+          ) : (
+            <>
+              {settingsRail && (
+                <G n={[22, 30, 24, 4, 15, 23, 28, 25][j]} z={21} />
+              )}
+              {s}
+              {space}
+            </>
+          )}
           {settingsRail
             ? [0, 1, 6].includes(j) && <G n={21} />
             : j === 0
@@ -21650,12 +21709,24 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
   return (
     <div
       ref={root}
+      className={fullAccount ? "workspaceAccount" : ""}
       style={{
         position: "relative",
         height: "100%",
-        width: w,
+        width: fullAccount ? "max-content" : w,
         flexShrink: 0,
         zIndex: 5,
+        ...(fullAccount
+          ? {
+              display: "grid",
+              gridTemplateColumns: w + "px",
+              gridTemplateRows: "100%",
+              transition:
+                previous.current !== narrow
+                  ? "grid-template-columns .42s cubic-bezier(.22,1,.36,1)"
+                  : "none",
+            }
+          : {}),
       }}
       onKeyDown={handle}
     >
@@ -21845,14 +21916,32 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                 <B
                   key={s}
                   aria-current={
-                    (i === 263 || i === 225) && pages[s] === page
+                    ((i === 263 || i === 225 || fullAccount) &&
+                      pages[s] === page) ||
+                    (i === 218 && s === "Executions") ||
+                    (i === 214 && s === "Agents") ||
+                    (i === 224 && s === "Roadmap")
                       ? "page"
                       : undefined
                   }
-                  aria-label={i === 225 && s === "Inbox" ? "Inbox 2" : s}
+                  aria-label={
+                    i === 218 && narrow
+                      ? undefined
+                      : s === "Inbox" && !narrow && (i === 225 || threadMenu[i])
+                        ? i === 225 || i === 214
+                          ? "Inbox 2"
+                          : "Inbox 5"
+                        : s
+                  }
                   title={s}
-                  c={"row " + (pages[s] === page ? "sel" : "")}
-                  act={() => follow(pages[s] ?? i)}
+                  c={
+                    "row " +
+                    (pages[s] === page ? "sel" : "") +
+                    (fixedLinks[i]?.includes(s) ? " stayOnPage" : "")
+                  }
+                  act={() => {
+                    if (!fixedLinks[i]?.includes(s)) follow(pages[s] ?? i);
+                  }}
                 >
                   <G
                     n={
@@ -21861,8 +21950,23 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                         : [2, 9, 22, 1, 14, 1, 8, 23, 4, 30, 31][j]
                     }
                   />
-                  {!narrow && <span className="trunc">{s}</span>}
-                  {i === 225 && s === "Inbox" && !narrow && <>{space}2</>}
+                  {fullAccount ? (
+                    <span
+                      aria-hidden={narrow}
+                      className="railCaption"
+                      style={{ opacity: narrow ? 0 : 1 }}
+                    >
+                      {s}
+                    </span>
+                  ) : (
+                    !narrow && <span className="trunc">{s}</span>
+                  )}
+                  {(i === 225 || threadMenu[i]) && s === "Inbox" && !narrow && (
+                    <>
+                      {space}
+                      {i === 225 || i === 214 ? 2 : 5}
+                    </>
+                  )}
                 </B>
               </React.Fragment>
             ))}
@@ -21982,10 +22086,16 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
               </B>
             )}
             <B
-              c={connect && narrow ? "row connectAccount" : "row"}
-              title={connect && narrow ? "Alex Morgan" : undefined}
+              c={
+                (connect || fullAccount) && narrow
+                  ? "row connectAccount"
+                  : "row"
+              }
+              title={
+                (connect || fullAccount) && narrow ? "Alex Morgan" : undefined
+              }
               aria-label={
-                connect && narrow
+                (connect || fullAccount) && narrow
                   ? undefined
                   : narrow
                     ? "Alex Morgan"
@@ -21995,7 +22105,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
               aria-expanded={menu === "Account" || accountSub}
               act={() => open("Account")}
             >
-              {connect || i === 263 || i === 225 ? (
+              {connect || fullAccount || i === 263 || i === 225 ? (
                 <span className="connectAM">AM</span>
               ) : (
                 <Face z={22} />

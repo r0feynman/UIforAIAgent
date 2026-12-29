@@ -72,5 +72,8 @@
   ["agents", "Settings", "settings-profile", false],
   ["agents", "Message", "agent-thread", false],
   ["agents", "Skills", "agent-skills", false, 1],
-  ["agents", "Permissions", "agent-permissions", false, 1]
+  ["agents", "Permissions", "agent-permissions", false, 1],
+  ["agent-run-detail", "Thread", "agent-thread", false],
+  ["agent-usage", "Thread", "agent-thread", false],
+  ["inbox", "Thread", "agent-thread", false]
 ]
