@@ -3796,6 +3796,177 @@ main.wrap > footer {
     opacity: 1;
   }
 }
+/* autonomy48 */
+.xu .autonomyBox button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: 0;
+  background: none;
+  font: inherit;
+}
+.xu .autonomyStage {
+  height: 600px;
+  padding-top: 66px;
+}
+.xu .autonomyBox {
+  position: relative;
+  width: 432px;
+  margin: auto;
+  left: -4px;
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: var(--sh);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0;
+}
+.xu .autonomyHead {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 18px 17px 16px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.xu .autonomyHead b {
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--ink);
+}
+.xu .autonomyHead > span {
+  width: 16px;
+  color: #438bff;
+  font-size: 16px;
+  text-align: center;
+}
+.xu .autonomyMode {
+  display: flex;
+  gap: 9px;
+  padding: 0 17px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.xu .autonomyMode button {
+  flex: 1;
+  height: 26px;
+  padding: 0;
+  background: #8080801e;
+  border-radius: 6px;
+  color: color-mix(in srgb, var(--ink) 62%, transparent);
+  font-size: 13px;
+  font-weight: 500;
+  transition:
+    background-color 180ms,
+    color 180ms,
+    box-shadow 180ms;
+}
+.xu .autonomyMode button:hover {
+  background: #8080802c;
+  color: color-mix(in srgb, var(--ink) 84%, transparent);
+}
+.xu .autonomyMode button[aria-checked="true"] {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--sh);
+}
+.xu .autonomyGroups {
+  padding: 10px 11px 13px;
+  display: grid;
+  gap: 9.5px;
+}
+.xu .autonomyLabel {
+  height: 27px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+  padding: 0 6px;
+}
+.xu .autonomyLabel b {
+  padding: 0 5px;
+  border-radius: 5px;
+  box-shadow: var(--sh);
+  font-size: 11px;
+  line-height: 18px;
+  font-weight: 500;
+}
+.xu .autonomyLine,
+.xu .autonomyEmpty {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  height: 32.25px;
+  border-radius: 6px;
+  transition: background-color 160ms;
+  padding: 0 4px 0 6px;
+}
+.xu .autonomyLine:hover,
+.xu .autonomyEmpty {
+  background: #80808010;
+}
+.xu .autonomyEmpty {
+  justify-content: center;
+  font-size: 13px;
+  color: var(--muted);
+  margin: 3px 0 1px;
+}
+.xu .autonomyLine .taskRisk {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: #ff990027;
+  color: #d97706;
+  border-radius: 5px;
+  font-size: 12px;
+  margin-left: -5px;
+  padding: 0 6px 0 4px;
+}
+.xu .autonomyLine .taskRisk.high {
+  background: #ff583419;
+  color: #ff4824;
+}
+.xu .autonomyLine button {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 7px;
+  color: var(--muted);
+  opacity: 0;
+  transition:
+    opacity 160ms,
+    background-color 160ms,
+    color 160ms;
+}
+.xu .autonomyLine:hover button,
+.xu .autonomyLine button:focus-visible,
+.xu .autonomyLine button[aria-pressed="true"] {
+  opacity: 1;
+}
+.xu .autonomyLine button:hover {
+  background: #8080801e;
+  color: var(--ink);
+}
+.xu .autonomyHint,
+.xu .autonomyAnnounce {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  white-space: nowrap;
+}
+
+.xu .autonomyBox {
+  --muted: color-mix(in srgb, var(--ink) 44%, transparent);
+}
+.xu .autonomyLine button[aria-pressed="true"] {
+  color: color-mix(in srgb, var(--ink) 52%, transparent);
+}
 
 .xu {
   --in: 160ms;

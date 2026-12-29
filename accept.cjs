@@ -501,8 +501,58 @@ const cat = require("./catalog.json");
       /Accepted: 4 suggestions/,
     );
 
+    await go(68);
+    const level = (name) => root.getByRole("radio", { name, exact: true });
+    await level("If risky").click();
+    await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("ArrowRight");
+    assert.equal(await level("Full auto").getAttribute("aria-checked"), "true");
+    await page.keyboard.press("ArrowLeft");
+    for (const key of ["Home", "End"]) await page.keyboard.press(key);
+    assert.equal(await level("If risky").getAttribute("aria-checked"), "true");
+    await page.keyboard.press("Tab");
+    assert.ok(
+      await button("Always ask before: Read files and docs").evaluate(
+        (b) => b === document.activeElement,
+      ),
+    );
+    const tasks = [
+      "Read files and docs",
+      "Draft emails",
+      "Update CRM records",
+      "Send emails",
+      "Delete files",
+      "Spend money",
+    ];
+    for (const mode of ["Always ask", "If risky", "Full auto"]) {
+      await level(mode).click();
+      for (const name of [...tasks, ...tasks.slice().reverse()]) {
+        const target = root.getByRole("button", { name: new RegExp(name) });
+        const before = await target.getAttribute("aria-pressed");
+        await target.press(before === "true" ? "Space" : "Enter");
+        assert.equal(
+          await target.getAttribute("aria-pressed"),
+          before === "true" ? "false" : "true",
+        );
+      }
+      assert.equal(
+        await root.getByRole("button", { pressed: true }).count(),
+        1,
+      );
+      assert.equal(
+        await button("Spend money: always asks – unlock").getAttribute(
+          "aria-pressed",
+        ),
+        "true",
+      );
+    }
+    await button("Spend money: always asks – unlock").click();
+    await root.getByText("The agent runs everything itself").waitFor();
+    await level("Always ask").click();
+    await root.getByText("Every action waits for you").waitFor();
+
     assert.deepEqual(errors, []);
-    console.log("39 interaction scenarios passed");
+    console.log("41 interaction scenarios passed");
   } finally {
     await browser.close();
   }

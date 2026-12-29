@@ -795,56 +795,266 @@ function Issues() {
   );
 }
 function Autonomy() {
-  const [v, S] = state(1),
-    [locked, L] = state([5]),
-    labels = split(
-      "Read files and docs|Draft emails|Update CRM records|Send emails|Delete files|Spend money",
+  const labels = split(
+    "Read files and docs|Draft emails|Update CRM records|Send emails|Delete files|Spend money",
+  );
+  const modes = ["Always ask", "If risky", "Full auto"];
+  const [mode, setMode] = state(1),
+    [locks, setLocks] = state([5]),
+    [demo, play] = state(true);
+  const counts = useRef([]),
+    lastTotal = useRef(null),
+    panel = useRef(null),
+    priorHeight = useRef(0),
+    radios = useRef([]),
+    lines = useRef([]),
+    bounds = useRef([]);
+  function remember() {
+    bounds.current = lines.current.map((el) => el.offsetTop);
+    priorHeight.current = panel.current.offsetHeight;
+  }
+  const group = (k) =>
+    mode === 0 || (mode === 1 && k > 1) || locks.includes(k) ? 1 : 0;
+  const sections = [0, 1].map((g) =>
+    labels.map((_, k) => k).filter((k) => group(k) === g),
+  );
+  useEffect(() => {
+    if (!demo || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let n = 0;
+    let timer;
+    const advance = () => {
+      remember();
+      n = (n + 1) % 5;
+      if (n === 1) setMode(2);
+      if (n === 2) setLocks([4, 5]);
+      if (n === 3) setMode(0);
+      if (n === 4) {
+        setMode(1);
+        setLocks([5]);
+      }
+      timer = setTimeout(advance, 2400);
+    };
+    timer = setTimeout(advance, 2000);
+    return () => clearTimeout(timer);
+  }, [demo]);
+  useLayoutEffect(() => {
+    const old = bounds.current;
+    const positions = lines.current.map((el) => el.offsetTop);
+    bounds.current = positions;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const total = sections[0].length;
+    if (lastTotal.current !== null && total !== lastTotal.current) {
+      for (const el of counts.current)
+        el.animate(
+          [
+            { opacity: 0.2, transform: "translateY(4px)", filter: "blur(2px)" },
+            { opacity: 1, transform: "translateY(0)", filter: "blur(0)" },
+          ],
+          { duration: 360, fill: "both" },
+        );
+    }
+    lastTotal.current = total;
+    const prevHeight = priorHeight.current;
+    const height = panel.current.offsetHeight;
+    priorHeight.current = height;
+    if (prevHeight && Math.abs(prevHeight - height) > 1)
+      panel.current.animate(
+        [{ height: prevHeight + "px" }, { height: height + "px" }],
+        { duration: 420, easing: "cubic-bezier(.4,0,.2,1)" },
+      );
+    let order = 0;
+    for (const k of sections.flat()) {
+      if (old[k] == null || Math.abs(old[k] - positions[k]) < 2) continue;
+      const el = lines.current[k];
+      el.animate(
+        [
+          { transform: "translateY(" + (old[k] - positions[k]) + "px)" },
+          { transform: "translateY(0)" },
+        ],
+        {
+          duration: 420,
+          delay: order++ * 20,
+          fill: "backwards",
+          easing: "cubic-bezier(.4,0,.2,1)",
+        },
+      );
+    }
+  }, [mode, locks]);
+  function change(j) {
+    remember();
+    play(false);
+    setMode(j);
+  }
+  function move(e, j) {
+    const delta = { ArrowRight: 1, ArrowDown: 1, ArrowUp: -1, ArrowLeft: -1 }[
+      e.key
+    ];
+    if (!delta) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const n = Math.min(2, Math.max(0, j + delta));
+    change(n);
+    radios.current[n].focus({ preventScroll: true });
+  }
+  function toggle(k) {
+    remember();
+    play(false);
+    setLocks((old) =>
+      old.includes(k) ? old.filter((j) => j !== k) : old.concat(k),
     );
+  }
+  const row = (k) => {
+    const pinned = locks.includes(k),
+      name = labels[k];
+    return (
+      <div
+        className="autonomyLine"
+        key={k}
+        ref={(el) => {
+          lines.current[k] = el;
+        }}
+      >
+        {k === 1 || k === 3 ? (
+          <svg width="17" height="17" viewBox="0 0 18 18" aria-hidden>
+            <path fill="#3687ed" d="M0 4h4v12H0z" />
+            <path fill="#0aaa64" d="M14 4h4v12h-4z" />
+            <path d="M0 5Q0 1 3 2L9 7 15 2Q18 1 18 5L9 12Z" fill="#fa4148" />
+            <path d="M14 3.2 15 2Q18 1 18 5L14 8Z" fill="#ffb600" />
+          </svg>
+        ) : (
+          <Brand n={[3, 4, 15, 4, 14, 12][k]} z={17} />
+        )}
+        {name}
+        {k >= 2 && (
+          <span className={"taskRisk" + (k >= 4 ? " high" : "")}>
+            <svg
+              viewBox="0 0 14 14"
+              width="13"
+              height="13"
+              stroke="currentColor"
+              fill="none"
+              aria-hidden
+            >
+              <path
+                d={k < 4 ? "M7 1 13 12H1Z" : "M4 1H10L13 4V10L10 13H4L1 10V4Z"}
+              />
+              <path d="M7 4v4m0 1v1" />
+            </svg>
+            {k < 4 ? "Risky" : "Destructive"}
+          </span>
+        )}
+        {space}
+        <button
+          aria-pressed={pinned}
+          aria-label={
+            pinned
+              ? name + ": always asks – unlock"
+              : "Always ask before: " + name
+          }
+          title={
+            pinned
+              ? "Always asks – click to follow the dial again"
+              : "Always ask, whatever the dial says"
+          }
+          onClick={() => toggle(k)}
+        >
+          <svg
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.1"
+            strokeLinecap="round"
+            viewBox="0 0 16 16"
+          >
+            <rect x="2.5" y="6" width="11" height="9" rx="3" />
+            <path
+              d={"M5 6V4a3 3 0 0 1 6 0" + (pinned ? "v2" : "") + " M8 10v1.5"}
+            />
+          </svg>
+        </button>
+      </div>
+    );
+  };
   return (
-    <Box>
-      <Head a="Sales agent" icon={<Bot />} />
-      <Tabs labels="Always ask|If risky|Full auto" v={v} set={S} />
-      <input
-        type="range"
-        aria-label="Autonomy"
-        min="0"
-        max="2"
-        value={v}
-        onChange={(e) => S(+e.target.value)}
-      />
-      {["Runs on its own", "Asks you first"].map((s, j) => (
-        <V key={s} c="soft">
-          <small>{s}</small>
-          {labels.map(
-            (a, k) =>
-              Number(locked.includes(k) || k >= [0, 3, 5][v]) === j && (
-                <R key={a} c="appear">
-                  <G n={[14, 9, 22, 9, 32, 31][k]} />
-                  {a}
-                  {space}
-                  <B
-                    aria-label={"Always ask before: " + a}
-                    aria-pressed={locked.includes(k)}
-                    c={locked.includes(k) ? "sel" : "flat"}
-                    disabled={k === 5}
-                    act={() =>
-                      L(
-                        locked.includes(k)
-                          ? locked.filter((x) => x !== k)
-                          : locked.concat(k),
-                      )
-                    }
-                  >
-                    <G n={28} />
-                  </B>
-                </R>
-              ),
-          )}
-        </V>
-      ))}
-    </Box>
+    <div className="autonomyStage">
+      <div
+        className="autonomyBox"
+        ref={panel}
+        onPointerDownCapture={() => play(false)}
+      >
+        <div className="autonomyHead">
+          <span aria-hidden>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+              <path d="M8 1Q8 7 14 7Q8 7 8 13Q8 7 2 7Q8 7 8 1M13 10q0 2 2 2-2 0-2 2 0-2-2-2 2 0 2-2" />
+            </svg>
+          </span>
+          <div>
+            <b>Sales agent</b>
+            <div>What it may do without asking you</div>
+          </div>
+        </div>
+        <div className="autonomyMode" role="radiogroup" aria-label="Autonomy">
+          {modes.map((name, j) => (
+            <button
+              key={name}
+              role="radio"
+              ref={(el) => {
+                radios.current[j] = el;
+              }}
+              aria-checked={mode === j}
+              tabIndex={mode === j ? 0 : -1}
+              onClick={() => change(j)}
+              onKeyDown={(e) => move(e, j)}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
+        <div className="autonomyHint" key={mode}>
+          {
+            [
+              "Nothing happens without your OK",
+              "Safe actions run, risky ones wait for you",
+              "Everything runs, except what you locked",
+            ][mode]
+          }
+        </div>
+        <div className="autonomyGroups">
+          {sections.map((items, g) => (
+            <div key={g}>
+              <div className="autonomyLabel">
+                {g ? "Asks you first" : "Runs on its own"}
+                <b
+                  key={items.length}
+                  ref={(el) => {
+                    counts.current[g] = el;
+                  }}
+                >
+                  {items.length}
+                </b>
+              </div>
+              {items.length ? (
+                items.map(row)
+              ) : (
+                <div className="autonomyEmpty">
+                  {g
+                    ? "The agent runs everything itself"
+                    : "Every action waits for you"}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+        <div className="autonomyAnnounce" aria-live="polite">
+          {modes[mode]}: {sections[0].length} on its own, {sections[1].length}{" "}
+          ask first
+        </div>
+      </div>
+    </div>
   );
 }
+
 const copyEdits = [
   ["we are very excited to announce that", ""],
   ["available", "live"],
@@ -4893,7 +5103,7 @@ function Frame({ index, clean, big }) {
     art = index >= 176 && index <= 196,
     el = useRef(null),
     inner = useRef(null);
-  const base = [0, 77, 82, 116].includes(index)
+  const base = [0, 68, 77, 82, 116].includes(index)
     ? 894
     : screen
       ? 1300
