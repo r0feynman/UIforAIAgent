@@ -2004,8 +2004,64 @@ const cat = require("./catalog.json");
     assert.equal(await creditValue(1).inputValue(), "480.00");
     assert.ok(await button("Issue credit note").isEnabled());
 
+    await go(7);
+    const boardPeriod = root.getByRole("combobox", { name: "Date range" });
+    const boardGroup = root.getByRole("combobox", { name: "Segment" });
+    const boardTip = (n) => root.getByRole("status").nth(n);
+    const readBoard = (n) =>
+      boardTip(n).evaluate((x) => x.innerText.trim().replace(/\s+/g, " "));
+    await boardPeriod.press("ArrowDown");
+    await page.keyboard.press("Home");
+    await page.keyboard.press("Space");
+    assert.match(await boardPeriod.innerText(), /Last 7 days/);
+    await boardPeriod.press("Enter");
+    await page.keyboard.press("ArrowUp");
+    assert.equal(
+      await boardPeriod.evaluate((x) =>
+        document
+          .getElementById(x.getAttribute("aria-activedescendant"))
+          .innerText.trim(),
+      ),
+      "Last 90 days",
+    );
+    await page.keyboard.press("Escape");
+    assert.match(await boardPeriod.innerText(), /Last 7 days/);
+    const boardGraph = (n) =>
+      root.getByRole("group", { name: /use the arrow keys/ }).nth(n);
+    await boardGraph(0).press("Home");
+    assert.equal(await readBoard(0), "$57.00 5 Oct");
+    await page.keyboard.press("ArrowRight");
+    assert.equal(await readBoard(0), "$50.00 5 Oct");
+    await boardGraph(0).press("End");
+    assert.equal(await readBoard(0), "$82.00 Today");
+    await boardGroup.click();
+    await choose("Pro");
+    assert.match(await boardGroup.innerText(), /Pro/);
+    await boardPeriod.click();
+    await choose("Last 90 days");
+    await boardGroup.press("Space");
+    await boardGroup.press("Home");
+    await boardGroup.press("Enter");
+    await boardGraph(3).press("End");
+    assert.equal(
+      await readBoard(3),
+      "Today This period $441.00 Last period $274.00",
+    );
+    await boardGraph(4).press("ArrowLeft");
+    assert.equal(await readBoard(4), "Today: 78 licenses");
+    await boardGraph(4).press("Escape");
+    assert.equal(await readBoard(4), "");
+    await boardGraph(4).press("Tab");
+    assert.ok(
+      await button("See full analytics").evaluate(
+        (e) => e === document.activeElement,
+      ),
+    );
+    await button("Set up").press("Space");
+    assert.equal(await root.getByRole("option").count(), 0);
+
     assert.deepEqual(errors, []);
-    console.log("129 interaction scenarios passed");
+    console.log("133 interaction scenarios passed");
   } finally {
     await browser.close();
   }

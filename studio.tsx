@@ -3411,7 +3411,8 @@ function Block({ i }) {
         <Stats i={2} />
       </V>
     );
-  if (i === 7 || i === 9) return <MetricBlock i={i} />;
+  if (i === 7) return <KpiBoard />;
+  if (i === 9) return <MetricBlock i={i} />;
   if (i === 3) return <Integrations i={3} />;
   if (i === 5) return <ClientPage />;
   if (i === 6) return <InvoicePaper />;
@@ -8218,7 +8219,7 @@ function Frame({ index, clean, big }) {
     el = useRef(null),
     inner = useRef(null);
   const base = [
-    0, 2, 3, 5, 6, 8, 15, 18, 38, 41, 42, 44, 52, 53, 54, 60, 68, 77, 79, 82,
+    0, 2, 3, 5, 6, 7, 8, 15, 18, 38, 41, 42, 44, 52, 53, 54, 60, 68, 77, 79, 82,
     96, 116, 121, 123, 150, 151, 163, 167,
   ].includes(index)
     ? 894
@@ -16098,6 +16099,783 @@ function Issues() {
           </button>
         </div>
       )}
+    </div>
+  );
+}
+
+const dashboardPeriods = [
+  {
+    dates: [
+      "5 Oct",
+      "5 Oct",
+      "6 Oct",
+      "6 Oct",
+      "6 Oct",
+      "7 Oct",
+      "7 Oct",
+      "7 Oct",
+      "8 Oct",
+      "8 Oct",
+      "8 Oct",
+      "9 Oct",
+      "9 Oct",
+      "9 Oct",
+      "10 Oct",
+      "10 Oct",
+      "10 Oct",
+      "11 Oct",
+      "11 Oct",
+      "11 Oct",
+      "Today",
+    ],
+    series: [
+      [
+        57, 50, 57, 58, 62, 62, 67, 61, 62, 60, 58, 57, 62, 67, 72, 76, 73, 79,
+        82, 83, 82,
+      ],
+      [
+        554, 556, 558, 507, 441, 497, 601, 604, 618, 621, 553, 652, 655, 658,
+        660, 541, 544, 640, 665, 692, 623,
+      ],
+      [3, 3, 3, 5, 3, 2, 3, 3, 3, 3, 3, 2, 1, 2, 2, 1, 4, 2, 3, 3, 2],
+      [7, 9, 8, 8, 10, 9, 10, 9, 9, 9, 8, 10, 8, 9, 10, 10, 10, 10, 11, 10, 12],
+    ],
+    overview: [
+      {
+        sum: "$1,269.00",
+        change: "50.5",
+        current: [
+          43, 44, 42, 47, 49, 48, 50, 53, 59, 62, 60, 62, 67, 66, 69, 69, 73,
+          75, 73, 78, 80,
+        ],
+        previous: [
+          36, 34, 33, 34, 34, 38, 39, 37, 38, 39, 40, 39, 41, 41, 45, 46, 46,
+          44, 44, 45, 50,
+        ],
+      },
+      {
+        sum: "$798.00",
+        change: "49.2",
+        current: [
+          26, 28, 29, 28, 27, 30, 34, 35, 37, 38, 37, 41, 42, 43, 44, 42, 43,
+          47, 48, 50, 49,
+        ],
+        previous: [
+          23, 23, 22, 21, 21, 24, 24, 25, 26, 25, 24, 25, 24, 26, 28, 28, 27,
+          28, 30, 31, 30,
+        ],
+      },
+      {
+        sum: "$443.00",
+        change: "52.8",
+        current: [
+          14, 16, 17, 19, 17, 17, 19, 19, 20, 21, 21, 21, 21, 22, 22, 23, 27,
+          25, 27, 28, 27,
+        ],
+        previous: [
+          11, 12, 12, 12, 13, 12, 12, 14, 14, 14, 15, 14, 14, 15, 15, 15, 14,
+          15, 15, 16, 16,
+        ],
+      },
+    ],
+  },
+  {
+    dates: [
+      "13 Sep",
+      "14 Sep",
+      "15 Sep",
+      "16 Sep",
+      "17 Sep",
+      "18 Sep",
+      "19 Sep",
+      "20 Sep",
+      "21 Sep",
+      "22 Sep",
+      "23 Sep",
+      "24 Sep",
+      "25 Sep",
+      "26 Sep",
+      "27 Sep",
+      "28 Sep",
+      "29 Sep",
+      "30 Sep",
+      "1 Oct",
+      "2 Oct",
+      "3 Oct",
+      "4 Oct",
+      "5 Oct",
+      "6 Oct",
+      "7 Oct",
+      "8 Oct",
+      "9 Oct",
+      "10 Oct",
+      "11 Oct",
+      "Today",
+    ],
+    series: [
+      [
+        156, 189, 170, 170, 167, 169, 153, 179, 164, 188, 197, 227, 193, 205,
+        182, 203, 194, 205, 208, 207, 226, 229, 218, 234, 237, 229, 234, 240,
+        243, 245,
+      ],
+      [
+        1620, 1589, 1594, 1702, 1613, 1414, 1624, 1395, 1549, 1305, 1595, 1754,
+        2202, 1747, 1472, 1788, 1655, 1642, 1507, 1820, 1826, 1831, 1836, 1775,
+        1780, 1733, 1768, 1944, 2002, 1704,
+      ],
+      [
+        4, 3, 4, 4, 5, 5, 3, 2, 2, 2, 4, 3, 5, 5, 4, 6, 5, 4, 5, 3, 3, 3, 2, 3,
+        3, 4, 3, 4, 3, 1,
+      ],
+      [
+        23, 21, 23, 25, 26, 23, 25, 23, 25, 27, 25, 25, 28, 30, 32, 32, 34, 32,
+        32, 29, 30, 33, 34, 34, 34, 36, 35, 35, 36, 36,
+      ],
+    ],
+    overview: [
+      {
+        sum: "$5,192.00",
+        change: "44.9",
+        current: [
+          122, 129, 132, 123, 126, 129, 133, 127, 158, 156, 159, 163, 164, 168,
+          184, 172, 182, 173, 183, 184, 188, 205, 209, 199, 203, 213, 207, 220,
+          236, 245,
+        ],
+        previous: [
+          102, 97, 98, 104, 95, 111, 106, 110, 107, 115, 120, 114, 110, 120,
+          122, 121, 124, 128, 129, 130, 124, 131, 125, 124, 125, 128, 139, 136,
+          140, 148,
+        ],
+      },
+      {
+        sum: "$3,355.00",
+        change: "45.4",
+        current: [
+          78, 79, 82, 87, 87, 83, 91, 87, 94, 89, 99, 106, 121, 110, 104, 116,
+          114, 116, 114, 125, 128, 130, 132, 133, 135, 136, 139, 146, 150, 144,
+        ],
+        previous: [
+          64, 65, 62, 59, 66, 72, 67, 71, 71, 74, 73, 73, 70, 67, 68, 79, 79,
+          82, 81, 84, 82, 80, 87, 85, 89, 90, 92, 89, 93, 94,
+        ],
+      },
+      {
+        sum: "$1,903.00",
+        change: "50.1",
+        current: [
+          43, 43, 48, 49, 53, 54, 50, 49, 48, 50, 58, 58, 63, 65, 65, 73, 70,
+          68, 72, 68, 69, 71, 71, 74, 75, 78, 77, 83, 80, 78,
+        ],
+        previous: [
+          35, 34, 34, 35, 36, 40, 38, 36, 42, 42, 44, 42, 44, 44, 43, 46, 43,
+          45, 44, 44, 43, 45, 46, 47, 45, 45, 46, 46, 46, 48,
+        ],
+      },
+    ],
+  },
+  {
+    dates: [
+      "16 Jul",
+      "18 Jul",
+      "20 Jul",
+      "22 Jul",
+      "24 Jul",
+      "26 Jul",
+      "28 Jul",
+      "30 Jul",
+      "1 Aug",
+      "3 Aug",
+      "5 Aug",
+      "7 Aug",
+      "9 Aug",
+      "11 Aug",
+      "13 Aug",
+      "15 Aug",
+      "17 Aug",
+      "19 Aug",
+      "21 Aug",
+      "23 Aug",
+      "25 Aug",
+      "27 Aug",
+      "29 Aug",
+      "31 Aug",
+      "2 Sep",
+      "4 Sep",
+      "6 Sep",
+      "8 Sep",
+      "10 Sep",
+      "12 Sep",
+      "14 Sep",
+      "16 Sep",
+      "18 Sep",
+      "20 Sep",
+      "22 Sep",
+      "24 Sep",
+      "26 Sep",
+      "28 Sep",
+      "30 Sep",
+      "2 Oct",
+      "4 Oct",
+      "6 Oct",
+      "8 Oct",
+      "10 Oct",
+      "Today",
+    ],
+    series: [
+      [
+        323, 370, 321, 376, 364, 326, 323, 322, 395, 386, 368, 365, 340, 383,
+        356, 394, 443, 413, 416, 420, 423, 386, 400, 375, 418, 425, 428, 413,
+        416, 389, 423, 461, 449, 455, 452, 427, 431, 470, 445, 418, 444, 451,
+        476, 488, 505,
+      ],
+      [
+        3024, 2725, 3055, 2654, 2944, 3651, 2907, 3568, 4322, 3125, 3132, 3685,
+        3758, 3208, 3215, 3797, 3805, 3881, 3220, 2796, 3444, 3508, 3855, 4048,
+        4156, 4183, 4313, 4011, 3640, 3419, 3082, 3742, 3561, 3868, 3723, 3638,
+        3985, 4022, 4225, 4069, 4170, 4177, 4770, 3771, 3778,
+      ],
+      [
+        6, 6, 8, 7, 7, 7, 8, 8, 7, 6, 5, 5, 5, 3, 5, 8, 5, 3, 6, 7, 7, 11, 10,
+        9, 5, 7, 4, 6, 6, 1, 6, 4, 7, 5, 8, 8, 9, 5, 4, 6, 6, 6, 4, 8, 6,
+      ],
+      [
+        54, 54, 53, 46, 47, 52, 53, 48, 48, 53, 53, 56, 58, 54, 53, 54, 55, 56,
+        60, 59, 53, 51, 60, 60, 57, 58, 67, 62, 62, 59, 61, 62, 67, 68, 68, 69,
+        65, 67, 66, 71, 74, 73, 74, 75, 78,
+      ],
+    ],
+    overview: [
+      {
+        sum: "$15,939",
+        change: "48.4",
+        current: [
+          243, 269, 261, 267, 286, 266, 272, 277, 278, 309, 288, 281, 286, 323,
+          309, 313, 344, 349, 355, 339, 343, 352, 357, 340, 345, 366, 370, 386,
+          398, 413, 418, 426, 431, 407, 404, 434, 452, 423, 428, 424, 417, 422,
+          408, 419, 441,
+        ],
+        previous: [
+          209, 189, 206, 213, 216, 207, 199, 206, 208, 197, 210, 205, 209, 228,
+          227, 216, 218, 238, 238, 250, 246, 233, 250, 241, 243, 255, 246, 239,
+          231, 258, 244, 265, 256, 278, 262, 264, 259, 277, 286, 265, 260, 274,
+          278, 269, 274,
+        ],
+      },
+      {
+        sum: "$10,430",
+        change: "52.6",
+        current: [
+          150, 144, 157, 148, 159, 183, 164, 186, 211, 179, 182, 201, 206, 193,
+          196, 216, 219, 224, 208, 199, 220, 225, 238, 247, 253, 256, 263, 257,
+          249, 246, 239, 261, 259, 271, 269, 270, 283, 287, 295, 294, 300, 303,
+          323, 297, 300,
+        ],
+        previous: [
+          119, 124, 125, 122, 120, 126, 130, 125, 132, 129, 137, 154, 147, 136,
+          148, 142, 147, 164, 148, 155, 149, 143, 137, 148, 148, 163, 156, 158,
+          167, 171, 174, 173, 161, 158, 156, 166, 162, 164, 166, 179, 181, 184,
+          173, 182, 187,
+        ],
+      },
+      {
+        sum: "$5,603.00",
+        change: "45.7",
+        current: [
+          81, 84, 90, 90, 91, 96, 100, 102, 99, 99, 98, 99, 102, 97, 104, 116,
+          108, 105, 116, 120, 122, 137, 137, 134, 126, 134, 126, 133, 135, 122,
+          138, 136, 145, 141, 155, 156, 161, 150, 147, 158, 159, 161, 156, 172,
+          165,
+        ],
+        previous: [
+          67, 71, 72, 71, 80, 79, 72, 69, 77, 77, 83, 75, 76, 76, 83, 83, 79,
+          84, 82, 82, 82, 78, 80, 90, 88, 89, 88, 88, 89, 94, 91, 93, 98, 91,
+          91, 90, 88, 95, 101, 98, 101, 102, 99, 100, 104,
+        ],
+      },
+    ],
+  },
+];
+
+function BoardSelect({ name, options, idx, set, segment = false }) {
+  const [opened, toggle] = state(false),
+    [active, point] = state(idx);
+  const wrap = useRef(null),
+    control = useRef(null),
+    id = useId();
+  const close = () => toggle(false);
+  const choose = (j) => {
+    set(j);
+    close();
+    control.current?.focus({ preventScroll: true });
+  };
+  const show = () => {
+    point(idx);
+    toggle(true);
+  };
+  useEffect(() => {
+    if (!opened) return;
+    const outside = (e) => {
+      if (!wrap.current?.contains(e.target)) close();
+    };
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, [opened]);
+  function onKey(e) {
+    if (e.key === "Escape") {
+      e.stopPropagation();
+      e.preventDefault();
+      close();
+      return;
+    }
+    if (e.key === "Tab") {
+      close();
+      return;
+    }
+    if (!["ArrowDown", "ArrowUp", "Home", "End", "Enter", " "].includes(e.key))
+      return;
+    if (!opened && (e.key === "Home" || e.key === "End")) return;
+    e.preventDefault();
+    if (!opened) show();
+    else if (e.key === "Enter" || e.key === " ") choose(active);
+    else
+      point(
+        {
+          ArrowUp: (active + 2) % 3,
+          ArrowDown: (active + 1) % 3,
+          Home: 0,
+          End: 2,
+        }[e.key],
+      );
+  }
+  return (
+    <div
+      className={"kbSelect " + (segment ? "kbSegment" : "kbRange")}
+      ref={wrap}
+      style={{ width: segment ? [79, 54.2, 64.2][idx] : idx === 0 ? 92 : 99 }}
+    >
+      <button
+        role="combobox"
+        aria-label={name}
+        aria-controls={opened ? id : undefined}
+        aria-expanded={opened}
+        aria-activedescendant={opened ? id + "-" + active : undefined}
+        ref={control}
+        onKeyDown={onKey}
+        onClick={opened ? close : show}
+      >
+        <G n={segment ? 18 : 6} z={10} />
+        {options[idx]}
+        <i />
+      </button>
+      {opened && (
+        <div role="listbox" aria-label={name} id={id}>
+          {options.map((o, j) => (
+            <div
+              role="option"
+              aria-selected={idx === j}
+              data-active={active === j}
+              id={id + "-" + j}
+              key={o}
+              onPointerMove={() => point(j)}
+              onPointerDown={(e) => e.preventDefault()}
+              onClick={() => choose(j)}
+            >
+              {o}
+              {idx === j && <G n={12} z={11} />}
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+function BoardNumber({ amount }) {
+  const price = amount.startsWith("$"),
+    target = Number(amount.replace(/[$,]/g, ""));
+  const prev = useRef(target),
+    node = useRef(null);
+  useLayoutEffect(() => {
+    if (prev.current === target) return;
+    const start = performance.now(),
+      origin = prev.current;
+    let timer;
+    function update() {
+      const progress = Math.min(1, (performance.now() - start) / 720);
+      const n = target + (origin - target) * (1 - progress) ** 4;
+      prev.current = n;
+      const digits = price && n < 10000 ? 2 : 0;
+      node.current.textContent =
+        (price ? "$" : "") +
+        n.toLocaleString("en-US", {
+          minimumFractionDigits: digits,
+          maximumFractionDigits: digits,
+        });
+      if (progress < 1) timer = requestAnimationFrame(update);
+    }
+    update();
+    const finish = setTimeout(() => {
+      cancelAnimationFrame(timer);
+      prev.current = target;
+      node.current.textContent = amount;
+    }, 720);
+    return () => {
+      clearTimeout(finish);
+      cancelAnimationFrame(timer);
+    };
+  }, [target, price]);
+  return <span ref={node}>{amount}</span>;
+}
+function BoardAmount({ amount }) {
+  return (
+    <div className="kbAmount">
+      <span className="kbRead">
+        <BoardNumber amount={amount} />
+      </span>
+      <span aria-hidden="true" key={amount}>
+        {[...amount].map((d, j) => (
+          <i key={j} style={{ animationDelay: Math.min(j, 8) * 22 + "ms" }}>
+            {d}
+          </i>
+        ))}
+      </span>
+    </div>
+  );
+}
+function BoardGraph({ j, label, data, dates, previous, limit, read }) {
+  const [marker, locate] = state(0),
+    [active, light] = state(false);
+  const uid = useId(),
+    long = j === 3,
+    licenses = j === 4;
+  const width = long ? 457 : 212,
+    height = long ? 144 : licenses ? 85 : 42;
+  const end = data.length - 1,
+    index = Math.min(marker, end);
+  const hi = Math.max(...data),
+    lo = Math.min(...data);
+  const at = (k) => (width * k) / end;
+  const y = (v) =>
+    long
+      ? height * (1 - v / limit)
+      : height - 4 - ((v - lo) / Math.max(1, hi - lo)) * (height - 8);
+  const line = (values) =>
+    values.map((v, k) => (k ? "L" : "M") + at(k) + " " + y(v)).join("");
+  const x = at(index),
+    value = data[index],
+    cy = y(value),
+    date = dates[index];
+  const display = (v, double = false) =>
+    (double ? "$" : "") + v.toLocaleString("en-US") + (double ? ".00" : "");
+  const money = (k) => display(k, true);
+  const current = display(value, j === 0);
+  const hide = () => {
+    light(false);
+    read?.(null);
+  };
+  const move = (k) => {
+    const t = Math.min(end, Math.max(0, k));
+    locate(t);
+    light(true);
+    read?.(t);
+  };
+  const keyboard = (e) => {
+    if (e.key === "Escape") {
+      e.stopPropagation();
+      e.preventDefault();
+      hide();
+      return;
+    }
+    const k = {
+      ArrowLeft: active ? index - 1 : end,
+      ArrowRight: active ? index + 1 : 0,
+      Home: 0,
+      End: end,
+    }[e.key];
+    if (k === undefined) return;
+    e.preventDefault();
+    move(k);
+  };
+  const point = (e) => {
+    const b = e.currentTarget.getBoundingClientRect();
+    move(Math.round(((e.clientX - b.left) * end) / b.width));
+  };
+  const right = x > width * (long ? 0.68 : 0.66);
+  const left = x + (right ? (long ? -11.5 : -6) : long ? 10.5 : 6);
+  return (
+    <div
+      className={
+        "kbGraph " + (long ? "kbLong" : licenses ? "kbLicenses" : "kbMini")
+      }
+      style={{ width, height }}
+      tabIndex={0}
+      role="group"
+      aria-label={
+        label +
+        (long ? ", This period against Last period" : ", by day") +
+        " – use the arrow keys to read the values"
+      }
+      onKeyDown={keyboard}
+      onBlur={hide}
+      onPointerMove={point}
+      onPointerDown={point}
+      onPointerLeave={hide}
+    >
+      <svg width={width} height={height} aria-hidden="true">
+        <defs>
+          <linearGradient id={uid} x1="0" x2="0" y1="0" y2="1">
+            <stop stopColor="#2681d4" stopOpacity={long ? 0.23 : 0.18} />
+            <stop offset="1" stopColor="#2681d4" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        {long &&
+          [0, 72, 144].map((v) => (
+            <path key={v} d={"M0 " + v + "h457"} stroke="#eee" />
+          ))}
+        <path
+          d={line(data) + "V" + height + "H0Z"}
+          fill={"url(#" + uid + ")"}
+        />
+        {previous && (
+          <path
+            d={line(previous)}
+            fill="none"
+            stroke="#9cc4ff"
+            strokeDasharray="3 2"
+          />
+        )}
+        <path
+          d={line(data)}
+          fill="none"
+          stroke="#0074e5"
+          strokeWidth="1.1"
+          strokeLinejoin="round"
+        />
+        <g opacity={active ? 1 : 0}>
+          <path d={"M" + x + " 0v" + height} stroke="#0002" />
+          <circle
+            cx={x}
+            cy={cy}
+            r={long ? 4 : 3}
+            fill="#0476df"
+            stroke="white"
+            strokeWidth="1.5"
+          />
+          {previous && (
+            <circle
+              cx={x}
+              cy={y(previous[index])}
+              r="3"
+              fill="#8abaff"
+              stroke="white"
+            />
+          )}
+        </g>
+      </svg>
+      {!licenses && (
+        <div
+          role="status"
+          className="kbTip"
+          data-side={right ? "end" : "start"}
+          data-active={active}
+          style={{
+            left,
+            minWidth: long
+              ? 125 +
+                Math.max(
+                  0,
+                  (Math.max(value, previous[index]) + "").length - 2,
+                ) *
+                  6.6
+              : undefined,
+            top: long ? -6 : Math.min(height - 12, cy - (j === 0 ? 7.5 : 7.81)),
+          }}
+        >
+          {long ? (
+            <>
+              <b>{date}</b>
+              <div>
+                This period <span>{money(value)}</span>
+              </div>
+              <div>
+                Last period <span>{money(previous[index])}</span>
+              </div>
+            </>
+          ) : (
+            <>
+              <b>{current}</b>
+              <span>{date}</span>
+            </>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+function KpiBoard() {
+  const [range, setRange] = state(1),
+    [segment, setSegment] = state(0),
+    [license, setLicense] = state(null);
+  const cycle = useRef(null);
+  const stop = () => clearInterval(cycle.current);
+  useEffect(() => {
+    cycle.current = setInterval(() => setRange((x) => (x + 1) % 3), 3600);
+    return stop;
+  }, []);
+  const { dates, series, overview } = dashboardPeriods[range],
+    sales = overview[segment];
+  const names = [
+    "Total revenue",
+    "Emails sent",
+    "Refunds",
+    "Sales overview",
+    "Licenses sold",
+  ];
+  const numbers = [
+    ["$1,387.00", "12,440", "56"],
+    ["$6,061.00", "50,786", "107"],
+    ["$18,272", "163,630", "280"],
+  ][range];
+  const change = [
+    "20.5",
+    ["15.4", "9.9", "18.1"][range],
+    ["26.3", "25.7", "35.2"][range],
+    sales.change,
+  ];
+  const licensed = ["196", "883", "2,693"][range],
+    last = ["174", "786", "2,397"][range];
+  const graph = (j) => (
+    <BoardGraph
+      key={j}
+      j={j}
+      label={names[j]}
+      data={j === 3 ? sales.current : j === 4 ? series[3] : series[j]}
+      previous={j === 3 ? sales.previous : null}
+      dates={dates}
+      limit={
+        [
+          [80, 60, 30],
+          [300, 160, 100],
+          [500, 400, 200],
+        ][range][segment]
+      }
+      read={j === 4 ? setLicense : undefined}
+    />
+  );
+  const labels = (j) => (
+    <footer>
+      {dates[0]}
+      {j === 3 && <span>{dates[Math.floor(dates.length / 2)]}</span>}
+      <span>Today</span>
+    </footer>
+  );
+  const header = (j) => (
+    <>
+      <div className="kbHeading">{names[j]}</div>
+      <BoardAmount amount={j === 3 ? sales.sum : numbers[j]} />
+      <div className="kbDelta">
+        <b data-down={j === 2}>{change[j]}%</b>
+        <span className="kbRead">
+          {j === 2 ? "down" : "up"} {change[j]}% vs. last period
+        </span>
+        <span>vs. last period</span>
+      </div>
+    </>
+  );
+  return (
+    <div
+      className="kbDesk"
+      onPointerEnter={stop}
+      onPointerDown={stop}
+      onFocusCapture={stop}
+    >
+      <header>
+        Dashboard
+        <BoardSelect
+          name="Date range"
+          options={["Last 7 days", "Last 30 days", "Last 90 days"]}
+          idx={range}
+          set={setRange}
+        />
+      </header>
+      {[0, 1, 2].map((j) => (
+        <article
+          key={j}
+          style={{ left: 84 + j * 245, animationDelay: 60 * j + "ms" }}
+        >
+          {header(j)}
+          {graph(j)}
+          {labels(j)}
+        </article>
+      ))}
+      <article className="kbOverview">
+        <BoardSelect
+          name="Segment"
+          options={["All items", "Pro", "Team"]}
+          idx={segment}
+          set={setSegment}
+          segment
+        />
+        {header(3)}
+        {graph(3)}
+        {labels(3)}
+      </article>
+      <article className="kbLicense">
+        <header>
+          <i>
+            <svg
+              width="11"
+              height="11"
+              viewBox="0 0 12 12"
+              stroke="currentColor"
+              fill="none"
+            >
+              <path d="M6 1 11 3.5V9L6 11 1 9V3.5ZM1 3.5 6 6 11 3.5M6 6V11" />
+            </svg>
+          </i>
+          <div>
+            Pro license<span>One-time</span>
+          </div>
+          <button>
+            <G n={4} z={10} />
+            Set up
+          </button>
+        </header>
+        <div className="kbHeading">Licenses sold</div>
+        <div className="kbCount">
+          {license === null ? (
+            <>
+              <b>
+                <BoardNumber amount={licensed} /> licenses
+              </b>
+              <div className="kbDelta">
+                <b>{range === 0 ? 13 : 12}%</b> vs. last period
+              </div>
+            </>
+          ) : (
+            <>
+              <b>{series[3][license]} licenses</b>
+              {dates[license]}
+            </>
+          )}
+        </div>
+        <span className="kbRead" role="status">
+          {license === null
+            ? ""
+            : dates[license] + ": " + series[3][license] + " licenses"}
+        </span>
+        {graph(4)}
+        <footer>
+          Last period{" "}
+          <b>
+            <BoardNumber amount={last} />
+          </b>
+          <span>This period</span>{" "}
+          <b>
+            <BoardNumber amount={licensed} />
+          </b>
+        </footer>
+        <button>See full analytics</button>
+      </article>
     </div>
   );
 }
