@@ -5852,6 +5852,377 @@ function Subway() {
   );
 }
 
+const sourceNotes = [
+  {
+    name: "Tokenwise",
+    url: "https://tokenwise.dev/blog/prompt-caching",
+    date: "Sep 18, 2026",
+    title: "Prompt caching, explained: what gets stored and for how long",
+    lines: [0, 1, 2],
+    quote: [
+      "A cached prefix is ",
+      "read instead of recomputed",
+      ". On prompts over 10,000 tokens this ",
+      "cut time to first token by up to 80%",
+      " in our tests, and cached input is billed at a fraction of the normal rate.",
+    ],
+  },
+  {
+    name: "Latency Notes",
+    url: "https://latencynotes.io/cache-friendly-prompts",
+    date: "Aug 2, 2026",
+    title: "Designing cache-friendly prompts",
+    lines: [2],
+    quote: [
+      "Keep the stable part – system prompt, tool definitions, long documents – ",
+      "at the very start",
+      ", and put ",
+      "anything that changes per request after it",
+      ". A single changed character early on ",
+      "invalidates everything behind it",
+      ".",
+    ],
+  },
+  {
+    name: "Inference Weekly",
+    url: "https://inferenceweekly.com/semantic-caching",
+    date: "Jul 24, 2026",
+    title: "Semantic caching for LLM apps in production",
+    lines: [3, 4],
+    quote: [
+      "For FAQ-style traffic, the semantic cache answered ",
+      "31% of requests",
+      " without calling the model at all, at a median of ",
+      "40 ms",
+      ". We only serve a stored answer above a similarity of 0.92.",
+    ],
+  },
+];
+const sourceMarkers = [0, 0, 1, 0, 2, 2, 0, 1, 2];
+function CitedAnswer() {
+  const [hot, mark] = state(0),
+    [shown, setShown] = state(-1),
+    [last, retain] = state(-1),
+    [copied, confirm] = state(-1),
+    [old, setOld] = state("");
+  const pane = useRef<HTMLDivElement>(null),
+    auto = useRef(true),
+    buttons = useRef<(HTMLButtonElement | null)[]>([]),
+    copyTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined),
+    present = sourceNotes[last];
+  const hovering = sourceMarkers[hot] ?? -1,
+    source = sourceNotes[hovering];
+  const caption =
+    copied >= 0
+      ? "Quote copied"
+      : source
+        ? source.name +
+          " · " +
+          (hot < 6
+            ? source.title
+            : "cited in " +
+              source.lines.length +
+              (source.lines.length === 1 ? " sentence" : " sentences"))
+        : shown >= 0
+          ? "Quote from " + sourceNotes[shown].name
+          : "5 of 6 sentences backed by a source";
+  const previous = useRef(caption);
+  useLayoutEffect(() => {
+    if (previous.current === caption) return;
+    setOld(previous.current);
+    previous.current = caption;
+    const handle = setTimeout(() => setOld(""), 240);
+    return () => clearTimeout(handle);
+  }, [caption]);
+  function toggle(i: number) {
+    retain(i);
+    setShown(shown === i ? -1 : i);
+  }
+  function close(i: number) {
+    setShown(-1);
+    if (
+      pane.current?.closest(".detail") ||
+      pane.current?.contains(document.activeElement)
+    )
+      buttons.current[i + 6]?.focus({ preventScroll: true });
+    else mark(i + 6);
+  }
+  useEffect(() => {
+    const before = setTimeout(() => {
+      const root = pane.current;
+      if (
+        root?.querySelector(".caPaper:hover") &&
+        !root.querySelector(".caCite:hover,.caTab:hover") &&
+        !root.contains(document.activeElement)
+      ) {
+        auto.current = false;
+        mark(-1);
+      }
+    }, 150);
+    const sequence = [
+      before,
+      setTimeout(() => {
+        if (auto.current) mark(-1);
+      }, 2760),
+      setTimeout(() => {
+        if (auto.current) buttons.current[2]?.click();
+      }, 3360),
+      setTimeout(() => {
+        if (auto.current)
+          pane.current
+            ?.querySelector<HTMLButtonElement>(".caMeta button")
+            ?.click();
+      }, 7060),
+    ];
+    return () => {
+      sequence.forEach(clearTimeout);
+      clearTimeout(copyTimer.current);
+    };
+  }, []);
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => {
+      if (
+        e.key === "Escape" &&
+        e.target === document.body &&
+        pane.current?.closest(".detail") &&
+        !auto.current
+      )
+        e.stopPropagation();
+    };
+    document.addEventListener("keydown", key, true);
+    return () => document.removeEventListener("keydown", key, true);
+  }, []);
+  function copy() {
+    navigator.clipboard?.writeText(present.quote.join("")).catch(() => {});
+    clearTimeout(copyTimer.current);
+    confirm(last);
+    copyTimer.current = setTimeout(() => confirm(-1), 1800);
+  }
+  function brand(i: number) {
+    return (
+      <span className="caBrand" data-green={!!i}>
+        {sourceNotes[i].name[0]}
+      </span>
+    );
+  }
+  function cite(j: number) {
+    const i = sourceMarkers[j],
+      item = sourceNotes[i],
+      tab = j > 5;
+    return (
+      <button
+        key={j}
+        ref={(el) => {
+          buttons.current[j] = el;
+        }}
+        aria-label={"Source " + (i + 1) + ": " + item.name + " – " + item.title}
+        className={tab ? "caTab" : "caCite"}
+        aria-expanded={shown === i}
+        data-lit={
+          tab ? i === hovering : hot === j || (hot > 5 && i === hovering)
+        }
+        data-muted={
+          hot >= 0 &&
+          shown !== i &&
+          (tab || hot >= 6 ? hovering !== i : hot !== j)
+        }
+        onFocus={() => mark(j)}
+        onBlur={() => mark(-1)}
+        onPointerEnter={() => mark(j)}
+        onPointerLeave={() => mark(-1)}
+        onClick={() => toggle(i)}
+      >
+        {tab ? (
+          <>
+            {brand(i)} {item.name} <span>{i + 1}</span>
+          </>
+        ) : (
+          i + 1
+        )}
+      </button>
+    );
+  }
+  function sentence(n: number, words: string, ...refs: number[]) {
+    const lit =
+      hot >= 6
+        ? source.lines.includes(n)
+        : hot >= 0
+          ? refs.includes(hot)
+          : shown >= 0 && sourceNotes[shown].lines.includes(n);
+    return (
+      <span className="caWords" data-lit={lit} data-muted={hot >= 6 && !lit}>
+        {refs.length ? (
+          <>
+            {words.slice(0, words.lastIndexOf(" ") + 1)}
+            <span style={{ whiteSpace: "nowrap" }}>
+              {words.slice(words.lastIndexOf(" ") + 1)}
+              {cite(refs[0])}
+            </span>
+            {refs.slice(1).map(cite)}
+          </>
+        ) : (
+          words
+        )}
+      </span>
+    );
+  }
+  function stopDemo() {
+    auto.current = false;
+  }
+  return (
+    <div
+      className="isDesk caFrame"
+      ref={pane}
+      onPointerMove={stopDemo}
+      onPointerDown={stopDemo}
+      onFocus={stopDemo}
+      onKeyDown={(e) => {
+        stopDemo();
+        if (e.key === "Escape") {
+          e.stopPropagation();
+          if (shown >= 0) close(shown);
+        }
+      }}
+    >
+      <div className="caPaper">
+        <div className="caContent">
+          <div className="caHeading">
+            {brand(0)} {brand(1)} {brand(2)}{" "}
+            <span>3 sources · 12 pages read</span>
+          </div>
+          <div className="caParagraph">
+            {sentence(
+              0,
+              "The biggest win is prompt caching: the provider reuses the processed start of your prompt, so a long system prompt isn't recomputed on every call.",
+              0,
+            )}{" "}
+            {sentence(
+              1,
+              "On prompts over 10K tokens that can cut time to first token by up to 80%.",
+              1,
+            )}{" "}
+            {sentence(
+              2,
+              "It only works while that start stays identical, so put the system prompt, tools and long documents first and anything that changes per request last.",
+              2,
+              3,
+            )}
+          </div>
+          <div className="caParagraph">
+            {sentence(
+              3,
+              "For repeated questions, add a semantic cache in front of the model: close matches get a stored answer in about 40 ms,",
+              4,
+            )}{" "}
+            {sentence(
+              4,
+              "which covered nearly a third of FAQ-style traffic in one production setup.",
+              5,
+            )}{" "}
+            {sentence(
+              5,
+              "Stream the rest, so people see the first words while the answer is still being written.",
+            )}
+          </div>
+          <div className="caPills">{[6, 7, 8].map(cite)}</div>
+          <div className="caReveal" data-open={shown >= 0} inert={shown < 0}>
+            <div>
+              {present && (
+                <div className="caPanel" key={last}>
+                  <div className="caMeta">
+                    {brand(last)}{" "}
+                    <span>
+                      {new URL(present.url).hostname}{" "}
+                      <span>· {present.date}</span>
+                    </span>{" "}
+                    <span>{last + 1}</span>
+                    <button
+                      aria-label="Close source"
+                      onClick={() => close(last)}
+                    >
+                      <BillIcon type="cross" />
+                    </button>
+                  </div>
+                  <div className="caName">{present.title}</div>
+                  <div className="caQuote">
+                    {present.quote.map((s, j) =>
+                      j % 2 ? <mark key={j}>{s}</mark> : s,
+                    )}
+                  </div>
+                  <div className="caActions">
+                    <a
+                      href={present.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 14 14"
+                        stroke="currentColor"
+                        fill="none"
+                      >
+                        <path d="M3 11L10 4M4 4H10V10" />
+                      </svg>{" "}
+                      Open source
+                    </a>
+                    <button
+                      aria-label="Copy quote"
+                      data-done={copied === last}
+                      onClick={copy}
+                    >
+                      {copied === last ? (
+                        <>
+                          <GateIcon kind="check" />
+                          Copied
+                        </>
+                      ) : (
+                        <>
+                          <svg
+                            width="14"
+                            height="14"
+                            viewBox="0 0 14 14"
+                            stroke="currentColor"
+                            fill="none"
+                          >
+                            <rect x="5" y="4" width="7" height="8" rx="1" />
+                            <path d="M3 10H2V2H9" />
+                          </svg>
+                          Copy quote
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+        <div className="caBar">
+          <div aria-live="polite">
+            {old && <span className="caPast">{old}</span>}
+            <span key={caption} data-copy={copied >= 0}>
+              {caption.includes(" · ") ? (
+                <>
+                  <b>{caption.split(" · ")[0]}</b> · {caption.split(" · ")[1]}
+                </>
+              ) : (
+                caption
+              )}
+            </span>
+          </div>
+          <button title="Follow up">
+            <span>Follow up</span>
+            <svg width="14" height="14" fill="none" stroke="currentColor">
+              <path d="M2 7h10m-4-4 4 4-4 4" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 const clientLedger = [
   {
     name: "Northwind Logistics",
@@ -8819,8 +9190,8 @@ function Frame({ index, clean, big }) {
     inner = useRef(null);
   const base = [
     0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 15, 18, 19, 31, 37, 38, 41, 42, 44, 48,
-    52, 53, 54, 59, 60, 65, 67, 68, 71, 77, 79, 82, 96, 116, 121, 123, 150, 151,
-    163, 167,
+    52, 53, 54, 59, 60, 65, 67, 68, 71, 77, 78, 79, 82, 96, 116, 121, 123, 150,
+    151, 163, 167,
   ].includes(index)
     ? 894
     : screen
@@ -36393,45 +36764,7 @@ function Chat({ i = 77, initial = "", full = i === 77, screen = i }) {
         </R>
       </V>
     );
-  if (i === 78)
-    return (
-      <Box>
-        <Head a="Sources　 ·　 3 pages" />
-        <p>{msg}</p>
-        {map(
-          "Stay in Alfama to explore the old city.|Book meeting space near Baixa.|Travel by tram to the waterfront.",
-          (s, j) => (
-            <R
-              key={j}
-              aria-label={"Source " + (j + 1)}
-              c="click"
-              onMouseEnter={() => A(j)}
-              onClick={() => O(!open)}
-            >
-              <span
-                style={{
-                  background: model === j ? "#6ca5ff26" : "transparent",
-                  padding: 4,
-                }}
-              >
-                {s}
-              </span>
-              <Tag n={5}>{j + 1}</Tag>
-            </R>
-          ),
-        )}
-        <Box>
-          <Head
-            a={["Historic Lisbon", "Meeting spaces", "Travel guide"][model]}
-            b={
-              open ? "Excerpt · " + msg : "Click a citation to read the excerpt"
-            }
-            icon={<Brand n={model + 2} />}
-          />
-        </Box>
-        <B>Follow up →</B>
-      </Box>
-    );
+  if (i === 78) return <CitedAnswer />;
   if (i === 160)
     return (
       <V>

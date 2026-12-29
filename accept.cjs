@@ -2729,8 +2729,66 @@ const cat = require("./catalog.json");
     await page.keyboard.press("Enter");
     await billCheck("$3,290.00", "$27,979.00");
 
+    await go(78);
+    const citationButtons = root.getByRole("button", { name: /^Source / });
+    const markers = [0, 0, 1, 0, 2, 2, 0, 1, 2];
+    assert.equal(await citationButtons.count(), 9);
+    for (const [index, id] of markers.entries()) {
+      const marker = citationButtons.nth(index);
+      if (index < 6) await marker.press("Enter");
+      else await marker.click();
+      assert.deepEqual(
+        await citationButtons.evaluateAll((list) =>
+          list.map((b) => b.getAttribute("aria-expanded")),
+        ),
+        markers.map((item) => String(item === id)),
+      );
+      const openSource = root.getByRole("link", { name: "Open source" });
+      assert.equal(
+        new URL(await openSource.getAttribute("href")).hostname,
+        ["tokenwise.dev", "latencynotes.io", "inferenceweekly.com"][id],
+      );
+      assert.equal(await openSource.getAttribute("target"), "_blank");
+      if (index === 8) {
+        await page.keyboard.press("Tab");
+        assert.equal(
+          await button("Close source").evaluate(
+            (e) => document.activeElement === e,
+          ),
+          true,
+        );
+        await page.keyboard.press("Tab");
+        assert.equal(
+          await openSource.evaluate((e) => document.activeElement === e),
+          true,
+        );
+        await page.keyboard.press("Tab");
+        assert.equal(
+          await button("Copy quote").evaluate(
+            (e) => document.activeElement === e,
+          ),
+          true,
+        );
+      }
+      await button("Copy quote").press("Space");
+      assert.equal((await button("Copy quote").innerText()).trim(), "Copied");
+      if (index % 2) await page.keyboard.press("Escape");
+      else await button("Close source").press("Space");
+      assert.equal(
+        await citationButtons
+          .nth(6 + id)
+          .evaluate((e) => document.activeElement === e),
+        true,
+      );
+      assert.equal(
+        await root.locator("a").evaluate((e) => !!e.closest("[inert]")),
+        true,
+      );
+      assert.equal(await marker.getAttribute("aria-expanded"), "false");
+    }
+
     assert.deepEqual(errors, []);
-    console.log("198 interaction scenarios passed");
+    console.log("207 interaction scenarios passed");
   } finally {
     await browser.close();
   }

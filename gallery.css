@@ -22857,6 +22857,348 @@ main.wrap > footer {
   top: calc(100% + 5.78px);
 }
 
+.xu[data-motion="78"] {
+  padding: 0;
+}
+.xu .isDesk.caFrame {
+  height: 740px;
+  padding: 50px 227px 0;
+  color: rgba(0, 0, 0, 0.88);
+  --caCurve: cubic-bezier(0.22, 1, 0.36, 1);
+  --caShade: 0 0 0 1px #0000000a, 0 1px 3px #0001;
+  --caTint: rgba(0, 96, 226, 0.07);
+}
+.caPaper {
+  border-radius: 12px;
+  background: white;
+  width: 440px;
+  box-shadow: var(--caShade);
+}
+.caContent {
+  padding: 16px 20px;
+}
+.caHeading,
+.caPills,
+.caBar,
+.caActions,
+.caMeta {
+  display: flex;
+  align-items: center;
+}
+.caHeading {
+  height: 16px;
+  color: #999;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+.caBrand,
+.caMeta > span:nth-child(3) {
+  width: 16px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.06);
+  font:
+    500 9px/16px Inter,
+    sans-serif;
+  border-radius: 4px;
+  color: #666;
+}
+.caHeading .caBrand + .caBrand {
+  margin-left: -4px;
+  box-shadow: 0 0 0 2px white;
+}
+.caBrand[data-green="true"] {
+  color: #198154;
+  background: #f0faf4;
+}
+.caHeading > span:last-child {
+  margin-left: 8px;
+}
+.caParagraph {
+  font:
+    13px/22px Inter,
+    sans-serif;
+}
+.caParagraph + .caParagraph {
+  margin-top: 10px;
+}
+.caWords {
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+  border-radius: 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 2px;
+  margin: 0 -2px;
+}
+.caWords[data-lit="true"] {
+  color: #000;
+  background-color: var(--caTint);
+}
+.caWords[data-muted="true"] {
+  color: rgba(0, 0, 0, 0.27);
+}
+.xu .caFrame button {
+  border-radius: 6px;
+  gap: 6px;
+  transition:
+    color 0.14s,
+    background-color 0.14s;
+}
+.xu .caFrame .caCite {
+  vertical-align: 1px;
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+  margin-left: 3px;
+  font:
+    10px/16px Inter,
+    sans-serif;
+  background: rgba(0, 0, 0, 0.06);
+  color: rgba(0, 0, 0, 0.61);
+  border-radius: 4px;
+  transition:
+    background-color 0.16s,
+    color 0.16s,
+    opacity 0.2s;
+}
+.xu .caFrame .caCite:is([aria-expanded="true"], [data-lit="true"]) {
+  color: rgba(0, 0, 0, 0.88);
+  background-color: rgba(0, 0, 0, 0.1);
+}
+.caFrame button[data-muted="true"] {
+  opacity: 0.5;
+}
+.caPills {
+  margin-top: 16px;
+  gap: 4px;
+}
+.xu .caPills .caTab {
+  width: 109px;
+  height: 28px;
+  color: rgba(0, 0, 0, 0.61);
+  white-space: nowrap;
+  box-shadow: inset 0 0 0 1px #0000000a;
+  font-size: 12px;
+  transition:
+    color 0.14s,
+    background-color 0.14s,
+    opacity 0.2s;
+}
+.xu .caPills .caTab:nth-child(2) {
+  width: 131px;
+}
+.xu .caPills .caTab:last-child {
+  width: 148px;
+}
+.xu .caPills .caTab:is([data-lit="true"], [aria-expanded="true"]) {
+  background-color: rgba(0, 0, 0, 0.03);
+  color: rgba(0, 0, 0, 0.88);
+}
+.caTab > span:last-child {
+  font-size: 10px;
+  color: #aaa;
+  font-weight: 400;
+}
+.caReveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.42s var(--caCurve),
+    opacity 0.22s;
+}
+.caReveal[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-rows 0.42s var(--caCurve),
+    opacity 0.32s 0.08s;
+}
+.caReveal > div {
+  overflow: hidden;
+}
+.caPanel {
+  margin-top: 12px;
+  border-radius: 9px;
+  padding: 10px 12px 12px;
+  box-shadow: inset 0 0 0 1px #0001;
+  animation: caShow 0.28s linear both;
+}
+.caMeta {
+  gap: 8px;
+  color: #777;
+  font-size: 12px;
+}
+.caMeta > span:nth-child(2) > span {
+  color: #999;
+}
+.caMeta > span:nth-child(3) {
+  margin-left: auto;
+}
+.xu .caMeta button {
+  width: 24px;
+  height: 24px;
+  margin-right: -6px;
+  color: #888;
+}
+.caMeta svg {
+  transition: transform 0.22s var(--caCurve);
+}
+.caMeta button:hover svg {
+  transform: rotate(90deg);
+}
+.caName {
+  font-size: 13px;
+  line-height: 20px;
+  margin: 6px 0 8px;
+  color: #111;
+  font-weight: 500;
+}
+.caQuote {
+  border-left: 2px solid #f0f0f0;
+  padding-left: 10px;
+  font:
+    12px/20px Inter,
+    sans-serif;
+  color: #777;
+}
+.caQuote mark {
+  background: #3388ff22;
+  border-radius: 3px;
+  color: #222;
+}
+.caActions {
+  margin-top: 12px;
+  gap: 8px;
+}
+.caActions a,
+.xu .caActions button,
+.xu .caBar button {
+  font:
+    500 13px/18px Inter,
+    sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-decoration: none;
+  border-radius: 7px;
+  color: #111;
+  box-shadow: var(--caShade);
+  height: 28px;
+  transition:
+    background-color 0.14s,
+    color 0.14s;
+}
+.caActions a {
+  width: 120px;
+}
+.caActions svg,
+.caBar svg {
+  color: #888;
+}
+.xu .caActions button {
+  color: #666;
+  box-shadow: none;
+  width: 112px;
+}
+.xu .caActions button[data-done="true"] {
+  width: 84px;
+  color: #00823e;
+}
+.caActions a:hover,
+.xu .caActions button:hover,
+.xu .caMeta button:hover,
+.xu .caBar button:hover {
+  background-color: #f6f6f6;
+  color: #111;
+}
+.caBar {
+  border-top: 1px solid #eee;
+  height: 44px;
+  gap: 12px;
+  padding: 0 8px 0 20px;
+}
+.xu .caBar button {
+  width: 99px;
+  flex: none;
+}
+.caBar > div {
+  flex: 1;
+  position: relative;
+  height: 20px;
+  font:
+    12px/20px Inter,
+    sans-serif;
+  color: #999;
+}
+.caBar > div > span {
+  display: block;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  animation: caLabel 0.32s linear both;
+}
+.caBar b {
+  color: #333;
+  font-weight: 500;
+}
+.caBar span[data-copy="true"] {
+  color: #00823e;
+}
+.caBar > div > .caPast {
+  animation: caPast 0.22s linear both;
+}
+@keyframes caLabel {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  60% {
+    opacity: 0.94;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes caPast {
+  to {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@keyframes caShow {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.xu .caPills .caTab[aria-expanded="true"] {
+  background-color: rgba(0, 0, 0, 0.06);
+}
+
+.caActions a svg,
+.caBar button svg {
+  transition: transform 0.22s var(--caCurve);
+}
+.caActions a:hover svg {
+  transform: translate(1px, -1px);
+}
+.caBar button:hover svg {
+  transform: translateX(2px);
+}
+
 .xu {
   --in: 160ms;
   --out: 160ms;
