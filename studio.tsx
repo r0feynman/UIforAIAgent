@@ -3431,12 +3431,7 @@ function Block({ i }) {
   if (i === 13) return <PricingPlans />;
   if (i === 15) return <RevenueConversation />;
   if (i === 18) return <SprintBoard />;
-  return (
-    <V s={{ width: 760, margin: "auto" }}>
-      <BrowserTask />
-      <Rails i={19} rows={3} h={33} />
-    </V>
-  );
+  return <SetupMonitor />;
 }
 const reportTeam = [
   "Orchestrator",
@@ -8032,8 +8027,8 @@ function Frame({ index, clean, big }) {
     el = useRef(null),
     inner = useRef(null);
   const base = [
-    0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 15, 18, 38, 41, 42, 44, 52, 53, 54, 60,
-    68, 77, 79, 82, 96, 116, 121, 123, 150, 151, 163, 167,
+    0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 15, 18, 19, 38, 41, 42, 44, 52, 53, 54,
+    60, 68, 77, 79, 82, 96, 116, 121, 123, 150, 151, 163, 167,
   ].includes(index)
     ? 894
     : screen
@@ -34217,6 +34212,678 @@ function MinuteWindow() {
         </span>
       </div>
     </div>
+  );
+}
+
+const wfNames = ["Company name", "Tone", "Ready"],
+  wfPaths = ["company", "tone", "done"];
+const wfTones = ["Friendly", "Neutral", "Formal"],
+  wfSizes = ["Short", "Balanced", "Detailed"];
+const wfActions = [
+  "Open the setup, app.lumen.ai/setup",
+  "Type the company name, Lumen Labs",
+  "Add a short form, Lumen",
+  "Continue",
+  "Choose the tone, Friendly",
+  "Finish the setup",
+];
+function wfTime(s) {
+  s = Math.round(s);
+  return (
+    "09:" +
+    String(41 + Math.floor(s / 60)).padStart(2, "0") +
+    ":" +
+    String(Math.floor(s) % 60).padStart(2, "0")
+  );
+}
+function SetupMonitor() {
+  const born = useRef(performance.now()),
+    entry = useRef(null),
+    host = useRef(null);
+  const [now, time] = state(0.26),
+    [user, take] = state(null),
+    [back, hand] = state(null);
+  const [company, change] = state(""),
+    [aliases, setAliases] = state([]),
+    [name, setName] = state("");
+  const [tone, pick] = state(1),
+    [size, adjust] = state(1);
+  const [phase, setPhase] = state(0),
+    [spans, setSpans] = state([]),
+    [doneAt, finish] = state(null);
+
+  const manual = user !== null,
+    custom = manual || doneAt !== null;
+  const seconds = back ? now - back.offset : now;
+  const elapsed = custom ? (user ?? doneAt.frozen) : seconds;
+  const auto = elapsed < 4.92 ? 0 : elapsed < 7.05 ? 1 : 2;
+  const stage = custom ? phase : auto;
+  const done = doneAt !== null || (!manual && seconds >= 8.06);
+  const control = manual || !!doneAt;
+  const [main, alias] = ["Lumen Labs", "Lumen"];
+  const typed = (str, from) =>
+    str.slice(0, Math.max(0, Math.floor((elapsed - from) / 0.105)));
+  const companyView =
+    elapsed < 2.85
+      ? typed(main, 1.42)
+      : elapsed < 4.06
+        ? typed(alias, 3.38)
+        : "";
+  const words = elapsed < 2.85 ? [] : elapsed < 4.06 ? [main] : [main, alias];
+  const title = custom ? aliases[0] || main : main;
+  const friendly = elapsed >= 6.1;
+  const mode = custom ? tone : friendly ? 0 : 1;
+  const progress = done
+    ? 6
+    : elapsed < 0.72
+      ? 0
+      : elapsed < 2.42
+        ? 1
+        : elapsed < 4.09
+          ? 2
+          : elapsed < 5.35
+            ? 3
+            : elapsed < 6.89
+              ? 4
+              : 5;
+  const ends = custom
+    ? [...spans, ...(done ? [doneAt.at] : [])]
+    : [4.92, 7.05, 8.06]
+        .slice(0, stage + (done ? 1 : 0))
+        .map((t) => t + (back?.offset || 0));
+  useEffect(() => {
+    const started = performance.now() - now * 1000;
+    born.current = started;
+    const timer = setInterval(() => {
+      const n = (performance.now() - born.current) / 1000;
+      if (n > (doneAt ? Infinity : 12.7 + (back?.offset || 0)) && !manual) {
+        born.current = performance.now();
+        time(0);
+        finish(null);
+        hand(null);
+        setPhase(0);
+        setSpans([]);
+        setAliases([]);
+        change("");
+        pick(1);
+        adjust(1);
+      } else time(n);
+    }, 45);
+    return () => clearInterval(timer);
+  }, [manual, doneAt, back]);
+  function transfer() {
+    if (manual) {
+      hand({ offset: now - elapsed, at: now });
+      take(null);
+    } else {
+      take(elapsed);
+      setPhase(auto);
+      setSpans(ends);
+      change(companyView);
+      setAliases(words);
+      setName(main + " Assistant");
+      pick(friendly ? 0 : 1);
+    }
+  }
+  function add() {
+    const next = company.trim();
+    if (!next) return;
+    if (!aliases.includes(next)) setAliases([...aliases, next]);
+    change("");
+  }
+  function advance() {
+    if (stage === 0) {
+      if (!aliases.length && !company.trim()) return;
+      const full = [...new Set([...aliases, company.trim()].filter(Boolean))];
+      setAliases(full);
+      change("");
+      setName(full[0] + " Assistant");
+    }
+    if (stage === 2) {
+      if (manual) {
+        finish({ at: now, frozen: elapsed });
+        take(null);
+      }
+      return;
+    }
+    setSpans([...spans, now]);
+    setPhase(stage + 1);
+  }
+  function radios(list, v, set) {
+    return (
+      <div className="wmOptions" role="radiogroup">
+        <i style={{ transform: "translateX(" + v * 105 + "px)" }} />
+        {list.map((s, j) => (
+          <button
+            key={s}
+            role="radio"
+            aria-checked={j === v}
+            tabIndex={v === j ? 0 : -1}
+            onKeyDown={(e) => {
+              const jump = {
+                ArrowLeft: 2,
+                ArrowRight: 1,
+                ArrowDown: 1,
+                ArrowUp: 2,
+              }[e.key];
+              if (jump) {
+                e.preventDefault();
+                let n = (j + jump) % 3;
+                set(n);
+                e.currentTarget.parentElement
+                  .querySelectorAll("button")
+                  [n].focus();
+              }
+            }}
+            onClick={() => set(j)}
+          >
+            {s}
+          </button>
+        ))}
+      </div>
+    );
+  }
+  const typedNames = custom ? aliases : words;
+  const inputValue = custom ? company : companyView;
+  const pointer =
+    elapsed < 1
+      ? [561, 169]
+      : elapsed < 2.6
+        ? [175, 300]
+        : elapsed < 3.1
+          ? [417, 301]
+          : elapsed < 3.6
+            ? [204, 300]
+            : elapsed < 4.15
+              ? [413, 297]
+              : elapsed < 5.35
+                ? [437, 301]
+                : elapsed < 6.3
+                  ? [175, 301]
+                  : elapsed < 7.4
+                    ? [307, 403]
+                    : [294, 407];
+  return (
+    <div
+      className="wmDesk"
+      ref={host}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") e.stopPropagation();
+      }}
+    >
+      <div className="wmFrame" />
+      <header>
+        <i className="wmLogo" />
+        Setup agent{" "}
+        <span>
+          <Brand n={0} z={12} />
+          Opus 5.5
+        </span>
+        <b
+          role="status"
+          data-mode={done ? "done" : manual ? "manual" : "working"}
+        >
+          <i aria-hidden="true" />
+          {done ? "Done" : manual ? "You're in control" : "Working"}
+        </b>
+      </header>
+      <div className="wmChrome">
+        <i />
+        <span>app.lumen.ai/setup</span>
+      </div>
+      <SetupMock
+        {...{
+          auto: elapsed >= 3.35 ? Math.max(1, auto) : 0,
+          elapsed,
+          friendly,
+          live: done && !doneAt && elapsed >= 8.52,
+        }}
+      />
+      <div
+        key={stage}
+        className={"wmPanel wmStage" + stage}
+        inert={!control ? true : undefined}
+      >
+        <div className="wmSteps">
+          {[0, 1, 2].map((n) => (
+            <i key={n} data-active={stage >= n} />
+          ))}
+        </div>
+        <div className="wmTitle">
+          {
+            [
+              "What's your company called?",
+              "How should your assistant sound?",
+              "Your assistant is ready",
+            ][stage]
+          }
+        </div>
+        <div className="wmDesc">
+          {
+            [
+              "Your assistant introduces itself with it. Add short forms, too.",
+              "Give it a name, a voice and someone to ask.",
+              "Here's what it knows. You can change all of it later.",
+            ][stage]
+          }
+        </div>
+        {stage === 0 ? (
+          <>
+            <div className="wmCompany">
+              <input
+                ref={entry}
+                aria-label="Company name"
+                placeholder="Lumen Labs"
+                value={inputValue}
+                onChange={(e) => change(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                    add();
+                  }
+                  if (e.key === "Backspace" && !company && aliases.length)
+                    setAliases(aliases.slice(0, -1));
+                }}
+              />
+              <button
+                title="Add name"
+                aria-label="Add name"
+                disabled={!inputValue.trim()}
+                onClick={add}
+              >
+                <i aria-hidden="true" />
+              </button>
+              <button
+                title="Continue"
+                aria-label="Continue"
+                disabled={!inputValue.trim() && !typedNames.length}
+                onClick={advance}
+              >
+                <i aria-hidden="true" />
+              </button>
+            </div>
+            <div className="wmTags">
+              {typedNames.map((word, j) => (
+                <span key={word}>
+                  {word}
+                  <button
+                    aria-label={"Remove " + word}
+                    onClick={() => {
+                      setAliases(aliases.filter((_, k) => j !== k));
+                      entry.current.focus();
+                    }}
+                  />
+                </span>
+              ))}
+              {typedNames.length > 1 && (
+                <div>The first name is the one your assistant uses</div>
+              )}
+            </div>
+          </>
+        ) : stage === 1 ? (
+          <div className="wmTone">
+            Name
+            <input
+              value={custom ? name : main + " Assistant"}
+              onChange={(e) => setName(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") advance();
+              }}
+            />
+            Tone{radios(wfTones, mode, pick)}
+            Reply length{radios(wfSizes, size, adjust)}
+            <button className="wmContinue" onClick={advance}>
+              Continue
+              <i aria-hidden="true" />
+            </button>
+          </div>
+        ) : (
+          <>
+            <div className="wmValues">
+              {["Learns from", "Name", "Voice", "Hands over to"].map(
+                (label, j) => (
+                  <div key={j}>
+                    <span>{label}</span>
+                    {j === 1 && <i className="wmLogo" />}
+                    {
+                      [
+                        "lumen-labs.io",
+                        title + " Assistant",
+                        wfTones[mode] + ", balanced replies",
+                        "Nobody – it answers itself",
+                      ][j]
+                    }
+                  </div>
+                ),
+              )}
+            </div>
+            <button className="wmContinue" onClick={advance}>
+              Open dashboard
+              <i aria-hidden="true" />
+            </button>
+          </>
+        )}
+      </div>
+      <div
+        className="wmCursor"
+        style={{
+          left: pointer[0],
+          top: pointer[1],
+          opacity: done ? 0 : manual ? 0.45 : 1,
+        }}
+      >
+        <svg width="16" height="18" viewBox="0 0 16 18">
+          <path d="M1 2Q2 -1 5 2L15 12Q16 14 12 14H7L4 17Q1 19 1 15Z" />
+        </svg>
+        <b>Setup agent</b>
+      </div>
+      <div className="wmHidden">
+        {wfActions.map((s, j) => (
+          <div key={j}>
+            {s}
+            {progress > j
+              ? ", done"
+              : progress === j
+                ? manual
+                  ? ", paused"
+                  : ", in progress"
+                : ""}
+          </div>
+        ))}
+      </div>
+      {!done && (
+        <button data-hand={manual} className="wmTransfer" onClick={transfer}>
+          <i aria-hidden="true" />
+          {manual ? "Hand back" : "Take over"}
+        </button>
+      )}
+      <SetupHistory
+        {...{ manual, user, back, now, done, stage, ends, doneAt, elapsed }}
+      />
+    </div>
+  );
+}
+function SetupMock({ auto, friendly, live, elapsed }) {
+  return (
+    <div className="wmMock" data-step={auto}>
+      <aside>
+        {auto > 0 && <b>L</b>}
+        {Array.from({ length: 14 }, (_, j) => (
+          <i key={j} />
+        ))}
+      </aside>
+      <div className="wmMockBody">
+        <div className="wmMockTop">{auto > 0 ? "Overview" : ""}</div>
+        <div className="wmTiles">
+          {[0, 1, 2].map((j) => (
+            <i key={j} style={{ animationDelay: (live ? j * 90 : 0) + "ms" }}>
+              {live && <b style={{ animationDelay: 120 + j * 90 + "ms" }} />}
+            </i>
+          ))}
+        </div>
+        <div className="wmHidden">
+          {live
+            ? "Overview Conversations Knowledge Settings Knowledge 1 source Conversations 0 Status Live"
+            : ""}
+        </div>
+        <div className="wmChart" />
+        <div className="wmDivider" />
+        <div className="wmTest">
+          {auto > 0 && <div className="wmHidden">Your assistant</div>}
+          <div>
+            <i className="wmLogo" />
+            {auto > 0 ? "Lumen Labs Assistant" : <i />}
+            <b>{live ? "Live" : "Draft"}</b>
+          </div>
+          <p>
+            {auto > 0
+              ? friendly
+                ? "Hey! I'm the Lumen Labs assistant – what can I help you with today?"
+                : "Hi, I'm the Lumen Labs assistant – ask me anything about our products, plans or your account."
+              : ""}
+          </p>
+          {elapsed >= 4.43 && (
+            <div>
+              Also answers to <b>Lumen</b>
+            </div>
+          )}
+        </div>
+        <div className="wmHistogram">
+          {Array.from({ length: 28 }, (_, j) => (
+            <i
+              key={j}
+              style={{
+                height:
+                  26 + Math.round(24 * Math.abs(Math.cos(3 + j * 1.3))) + j,
+                animationDelay: 300 + 24 * j + "ms",
+              }}
+            />
+          ))}
+        </div>
+        <div className="wmHidden">
+          {auto > 0 ? "Conversations " : ""}Knowledge L lumen-labs.io Learning{" "}
+          {auto > 0 ? "Test chat " : ""}Can I change my plan mid-month?{" "}
+          {auto > 0 ? "Lumen Labs " : ""}Assistant{" "}
+          {friendly
+            ? "Sure thing! You can switch any time – we'll prorate the difference for you."
+            : "Yes. You can change your plan at any time; the difference is prorated."}{" "}
+          It answers everything itself
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const wmEvents = [
+  [
+    [0.35, "Open", "app.lumen.ai/setup"],
+    [1.7, "Click", "Company name field"],
+    [1.9, "Type", "“Lumen Labs”", 1],
+    [3.38, "Click", "Add name"],
+    [3.7, "Type", "“Lumen”"],
+    [4.24, "Click", "Add name"],
+    [5.26, "Click", "Continue"],
+  ],
+  [
+    [6.2, "Click", "Tone: Friendly"],
+    [7.24, "Click", "Continue"],
+  ],
+  [[8.24, "Click", "Open dashboard"]],
+];
+function SetupHistory({
+  manual,
+  user,
+  back,
+  now,
+  done,
+  stage,
+  ends,
+  doneAt,
+  elapsed,
+}) {
+  const [over, hover] = state(null),
+    [anchor, focus] = state(null);
+  const len = Math.max(13, Math.ceil(now + 0.65));
+  const tick = 624 / len;
+  const x = (v) => 42 + tick * v;
+  const labels = [
+    "Open",
+    "Agent",
+    ...(manual || doneAt || back ? ["You"] : []),
+    ...(elapsed >= 1.7 ? ["Click"] : []),
+    ...(elapsed >= 1.9 ? ["Type"] : []),
+  ];
+  const active = over ?? anchor;
+  const spans = wfNames.slice(0, stage + 1).map((title, j) => {
+    const from = j === 0 ? 0 : ends[j - 1],
+      end = ends[j] ?? now;
+    const path = "setup/" + wfPaths[j];
+    const running = j === stage && !done;
+    const status = running ? (manual ? "Needs you" : "Running") : "Done";
+    const events = wmEvents[j].filter(
+      ([t]) => t <= elapsed || (!manual && !doneAt && !running),
+    );
+    const by =
+      manual || doneAt
+        ? (user ?? doneAt.frozen) <= Math.max(1.67, from + 0.85)
+          ? "You"
+          : (user ?? doneAt.frozen) < end - 0.1
+            ? "Agent You"
+            : "Agent"
+        : back && j === 0
+          ? "You Agent"
+          : "Agent";
+    const width = Math.max(20, (end - from) * tick + 20);
+    return { from, end, status, j, title, path, events, running, by, width };
+  });
+  const selected = spans[active];
+  return (
+    <>
+      <div className="wmHistory">
+        {Array.from({ length: Math.ceil(len / 2) }, (_, k) => (
+          <div key={k} className="wmTick" style={{ left: x(k * 2) }}>
+            {wfTime(k * 2)}
+          </div>
+        ))}
+        {selected && (
+          <>
+            <div className="wmTagTime" style={{ left: x(selected.from) + 16 }}>
+              {wfTime(selected.from)}
+            </div>
+            {!selected.running && (
+              <div className="wmTagTime" style={{ left: x(selected.end) + 16 }}>
+                {wfTime(selected.end)}
+              </div>
+            )}
+          </>
+        )}
+        <div className="wmTime" style={{ left: x(now) + 16 }}>
+          {wfTime(now)}
+        </div>
+        {spans.map(
+          ({
+            title,
+            j,
+            path,
+            status,
+            from,
+            end,
+            width,
+            events,
+            running,
+            by,
+          }) => (
+            <div
+              key={title}
+              className="wmRun"
+              style={{
+                left: x(from) + 7,
+                top: 50.5 + j * 64,
+                opacity: selected && j !== active ? 0.35 : 1,
+              }}
+            >
+              <div>
+                {title} <span>{path}</span>{" "}
+                {running && manual && <b>Needs you</b>}
+              </div>
+              <button
+                title={title + " · " + path}
+                aria-label={
+                  "Run " +
+                  title +
+                  ", " +
+                  path +
+                  " – " +
+                  status +
+                  ", " +
+                  wfTime(from) +
+                  " to " +
+                  (running ? "now" : wfTime(end))
+                }
+                onMouseEnter={() => hover(j)}
+                onMouseLeave={() => hover(null)}
+                onFocus={() => focus(j)}
+                onBlur={() => focus(null)}
+                style={{ width }}
+              >
+                <i />
+                {running && <span />}
+                <em
+                  style={{
+                    width: Math.max(1, width - 20),
+                    transition: manual || done ? "none" : undefined,
+                  }}
+                />
+                {events.map(([t, type], k) => (
+                  <u
+                    key={k}
+                    data-kind={type}
+                    style={{
+                      left: Math.min(
+                        width - 12,
+                        Math.max(8, (t - from) * tick - 3),
+                      ),
+                    }}
+                  />
+                ))}
+                {j > 0 && <u data-kind="Agent" style={{ left: 8 }} />}
+                {(manual || doneAt) && (
+                  <u data-kind="You" style={{ right: 8 }} />
+                )}
+              </button>
+              <small style={{ width }}>
+                {width > (by === "You" ? 50 : by === "Agent" ? 62 : 72)
+                  ? by
+                  : ""}
+              </small>
+            </div>
+          ),
+        )}
+        {selected && (
+          <div
+            role="tooltip"
+            className="wmTip"
+            style={{
+              left: Math.min(462, x(selected.from) + 7),
+              top: Math.min(
+                51 + 64 * active - 7,
+                241 - (71 + 18 * selected.events.length),
+              ),
+            }}
+          >
+            <div>
+              {selected.title} <span>{selected.path}</span>
+              <b>{selected.status}</b>
+            </div>
+            <div>
+              <u data-kind="Agent" />
+              {selected.by}
+              <span>
+                {Math.round(selected.end - selected.from)}s
+                {selected.running ? " so far" : ""}
+              </span>
+            </div>
+            {selected.events.map(([, kind, item, seconds], j) => (
+              <div key={j}>
+                <u data-kind={kind} />
+                {kind}
+                <span>{item}</span>
+                <span>{seconds || 0}s</span>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+      <footer>
+        {labels.map((t) => (
+          <span key={t}>
+            <u data-kind={t} />
+            {t}
+          </span>
+        ))}
+        <b>09:41:00 – {wfTime(len)}</b>
+      </footer>
+    </>
   );
 }
 

@@ -2229,8 +2229,63 @@ const cat = require("./catalog.json");
     }
     assert.equal(await root.locator(".plApps [title]").count(), 21);
 
+    await go(19);
+    const wmBtn = (n) =>
+      root
+        .getByRole("button", { name: n, exact: typeof n === "string" })
+        .first();
+    const wmBox = root.getByRole("textbox").first();
+    await wmBtn("Take over").press("Enter");
+    await wmBox.fill("");
+    assert.equal(await wmBtn("Continue").isDisabled(), true);
+    await wmBox.fill("Lake Labs");
+    await wmBox.press("Enter");
+    await wmBox.fill("LL");
+    await wmBtn("Add name").click();
+    await wmBox.fill("LL");
+    await wmBox.press("Enter");
+    assert.equal(
+      await root.getByRole("button", { name: /^Remove / }).count(),
+      2,
+    );
+    await wmBox.press("Backspace");
+    assert.equal(await wmBtn("Remove LL").count(), 0);
+    await wmBtn("Continue").press("Space");
+    assert.equal(await wmBox.inputValue(), "Lake Labs Assistant");
+    await wmBox.fill("Echo");
+    const wmRadio = (n) => root.getByRole("radio", { name: n, exact: true });
+    await wmRadio("Neutral").press("ArrowRight");
+    assert.equal(await wmRadio("Formal").getAttribute("aria-checked"), "true");
+    await wmRadio("Balanced").press("ArrowLeft");
+    await page.keyboard.press("Home");
+    assert.equal(await wmRadio("Short").getAttribute("aria-checked"), "true");
+    await wmBox.press("Enter");
+    await root
+      .getByText("Formal, balanced replies", { exact: false })
+      .first()
+      .waitFor();
+    await wmBtn("Open dashboard").click();
+    assert.equal(await root.getByRole("status").first().innerText(), "Done");
+    await page.goto("about:blank");
+    await go(19);
+    await wmBtn("Take over").press("Space");
+    await wmBtn("Hand back").press("Enter");
+    await wmBtn("Take over").waitFor();
+    await wmBtn(/^Run Tone/).waitFor();
+    await wmBtn("Take over").click();
+    assert.equal(await root.getByRole("radio").count(), 6);
+    await wmBtn("Hand back").press("Space");
+    await root.getByRole("status").filter({ hasText: "Done" }).waitFor();
+    for (let section of [/^Run Company/, /^Run Tone/, /^Run Ready/]) {
+      await wmBtn(section).press("Enter");
+      await page.keyboard.press("Escape");
+      await root.getByRole("tooltip").waitFor();
+      await root.locator(".wmDesk > header").click();
+      assert.equal(await root.getByRole("tooltip").count(), 0);
+    }
+
     assert.deepEqual(errors, []);
-    console.log("148 interaction scenarios passed");
+    console.log("154 interaction scenarios passed");
   } finally {
     await browser.close();
   }

@@ -18827,6 +18827,925 @@ main.wrap > footer {
   }
 }
 
+.xblock .xu[data-motion="19"] {
+  padding: 0;
+}
+.xu .wmDesk {
+  width: 894px;
+  height: 781px;
+  background: #fafafa;
+  position: relative;
+  color: #191919;
+  font:
+    9.5px/14px Inter,
+    sans-serif;
+  letter-spacing: -0.01em;
+  text-align: left;
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 1px #0002;
+  --wmEase: cubic-bezier(0.32, 0.72, 0.24, 1);
+  --wmLine: 0 0 0 0.65px #0001, 0 1px 2px #0001;
+  --wmShadow: 0 0 0 0.65px #0001, 0 2px 8px #0001, 0 2px 2px #0001;
+}
+.wmDesk * {
+  box-sizing: border-box;
+}
+.wmDesk button,
+.wmDesk input {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  background: white;
+  padding: 0;
+  border: none;
+}
+.wmDesk button {
+  cursor: pointer;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+}
+.wmDesk button:focus-visible,
+.wmDesk input:focus-visible {
+  outline: 1.5px solid #3985ff;
+  outline-offset: 1px;
+}
+.wmDesk button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+.wmHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+.wmFrame {
+  position: absolute;
+  inset: 32px 87px;
+  border-radius: 14px;
+  background: white;
+  box-shadow: var(--wmLine);
+}
+.wmDesk > header {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  left: 104px;
+  top: 46px;
+  right: 101px;
+  font:
+    500 13px/20px Inter,
+    sans-serif;
+}
+.wmLogo,
+.wmDesk u[data-kind="Agent"] {
+  width: 3px;
+  height: 3px;
+  background: #3388ff;
+  box-shadow:
+    -4.5px 0 #3388ff,
+    4.5px 0 #3388ff,
+    0 4.5px #3388ff,
+    0 -4.5px #3388ff;
+  margin: 0 5px;
+  display: inline-block;
+  animation: wmPulse 1.45s ease-in-out infinite;
+}
+@keyframes wmPulse {
+  50% {
+    opacity: 0.44;
+  }
+}
+.wmDesk > header > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #999;
+  font:
+    12px Inter,
+    sans-serif;
+}
+.wmDesk > header > b {
+  margin-left: auto;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font:
+    500 11.5px/20px Inter,
+    sans-serif;
+  width: 75px;
+  color: #007aff;
+  background: #e2f2ff;
+}
+.wmDesk > header > b[data-mode="working"] i {
+  width: 9px;
+  height: 9px;
+  border: 1.6px solid #007aff33;
+  border-left-color: #007aff;
+  border-radius: 100%;
+  animation: wmSpin 0.9s infinite linear;
+}
+@keyframes wmSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.wmDesk > header > b[data-mode="done"] {
+  color: #008d43;
+  background: #e3f8eb;
+  width: 58px;
+}
+.wmDesk > header > b[data-mode="done"] i:after {
+  content: "✓";
+}
+.wmDesk > header > b[data-mode="manual"] {
+  width: 119px;
+  color: #222;
+  background: #f5f5f5;
+}
+.wmDesk > header > b[data-mode="manual"] i:after,
+.wmTransfer i:after {
+  content: "✋︎";
+}
+.wmDesk .wmChrome {
+  position: absolute;
+  inset: 78px 101px auto;
+  height: 368px;
+  border-radius: 6px;
+  box-shadow:
+    var(--wmLine),
+    0 2px 11px #0000000a;
+  background: linear-gradient(#f6f6f6 21px, #ddd 21px 22px, #fff 22px);
+  text-align: center;
+  color: #999;
+}
+.wmChrome i {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 6px;
+  height: 6px;
+  border-radius: 100%;
+  background: #e3e3e3;
+  box-shadow:
+    10px 0 #e3e3e3,
+    20px 0 #e3e3e3;
+}
+.wmChrome span {
+  display: block;
+  width: 572px;
+  margin: 3px auto;
+  background: #fff;
+  box-shadow: var(--wmLine);
+  border-radius: 4px;
+  height: 15px;
+}
+.wmChrome span:before {
+  content: "♙";
+  margin-right: 5px;
+  font-size: 8px;
+}
+.wmDesk .wmTransfer {
+  position: absolute;
+  left: 691px;
+  top: 408px;
+  border-radius: 6px;
+  height: 28px;
+  width: 92px;
+  font:
+    500 12px Inter,
+    sans-serif;
+  box-shadow: var(--wmShadow);
+  gap: 7px;
+}
+.wmDesk .wmTransfer:hover {
+  background: #f9f9f9;
+}
+.wmDesk .wmTransfer[data-hand="true"] {
+  background: #000;
+  color: white;
+  width: 98px;
+  left: 685px;
+}
+.wmDesk .wmTransfer[data-hand="true"]:hover {
+  background: #303030;
+}
+.wmTransfer[data-hand="true"] i:after {
+  content: "↶";
+  font:
+    14px Inter,
+    sans-serif;
+}
+.wmDesk .wmPanel {
+  width: 317px;
+  position: absolute;
+  top: 132px;
+  left: 136.25px;
+  text-align: center;
+  animation: wmIn 0.36s ease;
+}
+@keyframes wmIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+.wmDesk .wmStage0 {
+  top: 205px;
+}
+.wmDesk .wmStage2 {
+  top: 157px;
+}
+.wmSteps {
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+}
+.wmSteps i {
+  display: block;
+  width: 11.5px;
+  height: 2px;
+  border-radius: 3px;
+  background: #eee;
+}
+.wmSteps i[data-active="true"] {
+  background: #222;
+}
+.wmTitle {
+  font:
+    500 17.5px/24px Inter,
+    sans-serif;
+  letter-spacing: -0.025em;
+  margin-top: 14px;
+}
+.wmDesc {
+  margin-top: 5px;
+  color: #666;
+}
+.wmCompany {
+  display: flex;
+  align-items: center;
+  width: 317px;
+  height: 32px;
+  margin: 19px auto 0;
+  background: white;
+  border-radius: 9px;
+  box-shadow:
+    var(--wmLine),
+    -18px 1px 36px #57baff40,
+    18px 1px 36px #ff57af35;
+  padding: 0 6px 0 10px;
+  gap: 4.5px;
+}
+.wmDesk .wmCompany input {
+  width: 252px;
+  height: 32px;
+  outline: none;
+  background: transparent;
+  box-shadow: none;
+  border: none;
+  padding: 0;
+}
+.wmCompany input::placeholder {
+  color: #aaa;
+}
+.wmDesk .wmCompany button {
+  box-shadow: var(--wmLine);
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  color: #777;
+  font-size: 12px;
+  transition: background-color 0.16s;
+}
+.wmCompany button:last-child {
+  background: #171717;
+  color: white;
+}
+.wmCompany button:first-of-type:hover {
+  background: #eee;
+}
+.wmCompany button:last-child:hover {
+  background: #444;
+}
+.wmTags {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  margin-top: 9px;
+  flex-wrap: wrap;
+}
+.wmTags > span {
+  background: #f5f5f5;
+  color: #444;
+  border-radius: 4px;
+  padding: 2px 6px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.wmTags button {
+  width: 10px;
+  height: 10px;
+  background: none;
+}
+.wmTags button:after {
+  content: "×";
+}
+.wmTags div {
+  width: 100%;
+  color: #999;
+  text-align: left;
+}
+.wmTone {
+  text-align: left;
+  margin-top: 20px;
+}
+.wmDesk .wmTone input {
+  display: block;
+  width: 300px;
+  height: 26px;
+  margin: 6px 0 13px 9px;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  border-radius: 4px;
+}
+.wmOptions {
+  width: 317px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  background: #f0f0f0;
+  border-radius: 6px;
+  padding: 1px 1.5px;
+  margin: 6px 0 14px;
+  height: 24px;
+  gap: 1px;
+}
+.wmOptions i {
+  height: 22px;
+  width: 104px;
+  border-radius: 5px;
+  box-shadow: var(--wmLine);
+  background: white;
+  position: absolute;
+  transition: transform 0.38s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.wmOptions button {
+  position: relative;
+  width: 104px;
+  height: 22px;
+  background: none;
+  color: #555;
+  transition: color 0.2s;
+}
+.wmOptions button[aria-checked="true"] {
+  color: #111;
+}
+.wmDesk .wmContinue {
+  width: 317px;
+  height: 26px;
+  border-radius: 5px;
+  background: #202020;
+  color: white;
+  font-weight: 600;
+  gap: 6px;
+  transition: opacity 0.16s;
+}
+.wmContinue:hover {
+  opacity: 0.8;
+}
+.wmContinue i:after {
+  content: "→";
+}
+.wmValues {
+  margin: 18px 0 13px;
+  text-align: left;
+}
+.wmValues > div {
+  display: flex;
+  align-items: center;
+  height: 29px;
+}
+.wmValues > div > span {
+  color: #919191;
+  width: 89px;
+}
+.wmValues .wmLogo {
+  margin-right: 9px;
+}
+.wmMock {
+  position: absolute;
+  width: 299px;
+  height: 330px;
+  right: 101px;
+  top: 101px;
+  overflow: hidden;
+  mask-image: linear-gradient(black 58%, transparent);
+  border-radius: 8px 0 0 0;
+}
+.wmMockBody {
+  position: absolute;
+  left: 37px;
+  top: 2px;
+  width: 448px;
+  box-shadow: var(--wmLine);
+  padding: 12px;
+  transition: transform 1.1s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.wmMock[data-step="1"] .wmMockBody {
+  transform: translateY(-93px);
+}
+.wmMock[data-step="2"] .wmMockBody {
+  transform: translateY(9px);
+}
+.wmMock aside {
+  display: flex;
+  width: 37px;
+  height: 100%;
+  align-items: center;
+  gap: 9px;
+  background: #fafafa;
+  flex-direction: column;
+  padding-top: 15px;
+}
+.wmMock aside i {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 2px;
+  background: #ebebeb;
+}
+.wmMock aside b {
+  font-size: 7px;
+  background: #222;
+  color: white;
+  width: 12px;
+  height: 12px;
+  text-align: center;
+  border-radius: 3px;
+}
+.wmMockTop {
+  height: 37px;
+  color: #999;
+}
+.wmMockTop:before,
+.wmMockBody .wmDivider:after,
+.wmChart:before,
+.wmTest i:not(.wmLogo) {
+  display: inline-block;
+  content: "";
+  width: 65px;
+  height: 6px;
+  border-radius: 4px;
+  background: #f3f3f3;
+  margin: 7px;
+}
+.wmTiles {
+  display: flex;
+  gap: 6px;
+}
+.wmTiles i,
+.wmChart,
+.wmTest {
+  border: 0.5px solid #00000008;
+  border-radius: 8px;
+  padding: 7px;
+  width: 89px;
+  height: 22px;
+}
+.wmTiles i:after {
+  display: block;
+  content: "";
+  height: 6px;
+  border-radius: 4px;
+  background: #f2f2f2;
+}
+.wmChart {
+  height: 62px;
+  margin: 19px 0 14px;
+  width: 234px;
+}
+.wmChart:before {
+  box-shadow:
+    0 15px #f4f4f4,
+    85px 0 #f4f4f4;
+}
+.wmDivider {
+  height: 35px;
+}
+.wmMockBody .wmDivider:after {
+  width: 180px;
+  box-shadow: 0 11px #f6f6f6;
+}
+.wmTest {
+  width: 310px;
+  height: 122px;
+  padding: 11px;
+}
+.wmTest > div:not(.wmHidden) {
+  display: flex;
+  align-items: center;
+  height: 20px;
+  gap: 6px;
+}
+.wmTest b {
+  background: #eee;
+  font:
+    8px Inter,
+    sans-serif;
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+.wmTest p {
+  padding: 10px;
+  min-height: 36px;
+  background: #fafafa;
+  border-radius: 6px;
+  margin: 9px auto;
+}
+.wmTest p:empty {
+  width: 22px;
+  margin-left: 0;
+}
+.wmCursor {
+  position: absolute;
+  pointer-events: none;
+  z-index: 4;
+  transition:
+    left 0.72s var(--wmEase),
+    top 0.72s var(--wmEase),
+    opacity 0.3s;
+  filter: drop-shadow(0 3px 6px #0003);
+}
+.wmCursor b {
+  position: absolute;
+  top: 17px;
+  left: 8px;
+  border-radius: 8px;
+  background: #151517;
+  color: white;
+  font:
+    600 12px/24px Inter,
+    sans-serif;
+  width: 88px;
+  text-align: center;
+}
+.wmDesk .wmHistory {
+  position: absolute;
+  left: 93px;
+  top: 460px;
+  width: 708px;
+  height: 252px;
+  background: #fafafa;
+  overflow: hidden;
+  border-radius: 10px;
+  font:
+    11px/18px Inter,
+    sans-serif;
+}
+.wmTick,
+.wmTime,
+.wmTagTime {
+  position: absolute;
+  top: 13px;
+  transform: translateX(-50%);
+  color: #929292;
+}
+.wmTick:after,
+.wmTime:after {
+  content: "";
+  position: absolute;
+  width: 1px;
+  left: 50%;
+  top: 21px;
+  height: 220px;
+  background: repeating-linear-gradient(#ddd 0 3px, transparent 3px 7px);
+}
+.wmTime,
+.wmTagTime {
+  background: #27234d;
+  color: #fff;
+  border-radius: 5px;
+  padding: 0 6px;
+  font-weight: 600;
+}
+.wmTagTime {
+  box-shadow: var(--wmLine);
+  background: white;
+  color: #555;
+  font-weight: 400;
+}
+.wmTime:after {
+  background: #c8bfff;
+}
+.wmRun {
+  position: absolute;
+  transition: opacity 0.22s;
+  white-space: nowrap;
+}
+.wmRun > div {
+  font-size: 12px;
+  font-weight: 500;
+  color: #555;
+  margin: 0 5px 3px;
+}
+.wmRun > div span,
+.wmTip > div span {
+  font-weight: 400;
+  color: #999;
+  margin-left: 3px;
+}
+.wmRun > div b,
+.wmTip b {
+  border-radius: 4px;
+  font-weight: 500;
+  font-size: 10.5px;
+  padding: 2px 5px;
+  margin-left: 7px;
+  color: #fb7100;
+  background: #ffe8d4;
+}
+.wmDesk .wmRun button {
+  height: 18px;
+  display: block;
+  border-radius: 11px;
+  position: relative;
+  box-shadow:
+    var(--wmLine),
+    0 3px 5px #0001;
+  transition: box-shadow 0.2s;
+  overflow: hidden;
+}
+.wmDesk .wmRun button:hover {
+  box-shadow:
+    0 0 0 1px #c9bdff,
+    0 2px 9px #0002;
+}
+.wmRun button i,
+.wmRun button span {
+  position: absolute;
+  inset: 2px 7px;
+  border-radius: 6px;
+  background: repeating-linear-gradient(135deg, #f2f0ff 0 5px, #dfd9ff 5px 6px);
+}
+.wmRun button span {
+  background: linear-gradient(90deg, transparent, #fff, transparent);
+  animation: wmSheen 2.6s linear infinite;
+}
+@keyframes wmSheen {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+.wmRun button em {
+  position: absolute;
+  height: 2px;
+  background: #655e94;
+  left: 10px;
+  top: 8px;
+  transition: width 0.3s linear;
+}
+.wmDesk u {
+  width: 6px;
+  height: 6px;
+  display: inline-block;
+  background: #ffb300;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #fff;
+}
+.wmDesk u[data-kind="Type"] {
+  background: #7052ff;
+}
+.wmDesk u[data-kind="Click"] {
+  background: #ff475f;
+}
+.wmDesk u[data-kind="You"] {
+  background: #ff8811;
+}
+.wmDesk .wmRun button u {
+  position: absolute;
+  top: 6px;
+  z-index: 1;
+  width: 5px;
+  height: 5px;
+}
+.wmRun small {
+  display: block;
+  font:
+    11px/22px Inter,
+    sans-serif;
+  color: #999;
+  text-align: center;
+}
+.wmDesk footer {
+  position: absolute;
+  top: 723px;
+  left: 103px;
+  width: 688px;
+  font-size: 11.5px;
+  display: flex;
+  gap: 12px;
+  color: #666;
+}
+.wmDesk footer > span {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.wmDesk footer b {
+  margin-left: auto;
+  color: #333;
+  font-weight: 400;
+}
+.wmTip {
+  position: absolute;
+  z-index: 5;
+  width: 240px;
+  padding: 9px 10px 10px;
+  box-shadow: var(--wmShadow);
+  background: white;
+  border-radius: 10px;
+  pointer-events: none;
+  animation: wmIn 0.22s ease;
+}
+.wmTip > div {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 18px;
+  color: #383838;
+  white-space: nowrap;
+}
+.wmTip > div:first-child {
+  font-weight: 500;
+  font-size: 12px;
+  height: 33px;
+  border-bottom: 1px solid #eee;
+  margin-bottom: 0;
+  padding-bottom: 8px;
+}
+.wmTip > div span {
+  font-size: 11px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.wmTip > div span:last-child,
+.wmTip b {
+  margin-left: auto;
+}
+.wmTip u {
+  margin: 0 4px;
+}
+.wmTip b {
+  font-size: 10px;
+  background: #e4f8eb;
+  color: #20984c;
+  padding: 0 6px;
+  border-radius: 10px;
+}
+
+.wmCompany button i,
+.wmContinue i {
+  font-style: normal;
+}
+.wmCompany button i:after {
+  content: "+";
+}
+.wmCompany button:last-child i:after {
+  content: "→";
+}
+.wmDesk .wmTone {
+  position: relative;
+}
+.wmDesk .wmTone:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20px;
+  width: 317px;
+  height: 26px;
+  border-radius: 5px;
+  box-shadow: var(--wmLine);
+  pointer-events: none;
+}
+.wmDesk .wmTone .wmContinue {
+  margin-top: 2px;
+}
+.wmDesk .wmCompany input,
+.wmDesk .wmTone input {
+  transition: box-shadow 0.16s;
+}
+.wmDesk .wmCompany input:focus,
+.wmDesk .wmTone input:focus {
+  outline: 0;
+  box-shadow: 0 0 0 1px #79aeff66;
+}
+.wmDesk .wmTags {
+  justify-content: center;
+}
+.wmDesk .wmTags span {
+  gap: 3px;
+  padding: 2px 5px;
+}
+.wmDesk .wmTags button {
+  width: 12.5px;
+  height: 12.5px;
+}
+.wmDesk .wmTags div {
+  text-align: center;
+}
+
+.wmDesk .wmTags:has(span:nth-child(2)) {
+  transform: translateY(-3px);
+}
+
+.wmDesk .wmPanel {
+  animation: none;
+}
+.wmTiles i,
+.wmTest b,
+.wmMockTop {
+  animation: wmRise 0.42s linear both;
+}
+.wmTest p,
+.wmTiles i b {
+  animation: wmRise 0.52s linear both;
+}
+.wmTiles i b {
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background: #ddd;
+}
+.wmMock aside b {
+  animation: wmRise 0.6s linear both;
+}
+.wmHistogram {
+  width: 665px;
+  height: 96px;
+  display: flex;
+  gap: 4px;
+  margin: 56px 40px 0;
+  align-items: flex-end;
+}
+.wmHistogram i {
+  display: block;
+  flex: none;
+  background: #8b8aff;
+  width: 20px;
+  border-radius: 4px 4px 0 0;
+  animation: wmBars 0.8s linear both;
+  transform-origin: bottom;
+}
+.wmRun u {
+  animation: wmRise 0.32s linear both;
+}
+.wmRun button i {
+  animation: wmRise 0.42s linear both;
+}
+@keyframes wmRise {
+  0% {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  65% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes wmBars {
+  0% {
+    transform: scaleY(0);
+  }
+  68% {
+    transform: scaleY(0.96);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wmDesk * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
 .xu {
   --in: 160ms;
   --out: 160ms;
