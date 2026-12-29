@@ -1,3 +1,955 @@
+const teamModels = [
+  "Opus 5.5",
+  "Sonnet 5.5",
+  "Haiku 5.5",
+  "GPT-6",
+  "GPT-6 mini",
+  "Gemini 3.8 Pro",
+  "Gemini 3.8 Flash",
+  "Grok 5",
+];
+const teamColors = [
+  "#0190fe",
+  "#a651f0",
+  "#13b3a0",
+  "#ee3e9e",
+  "#f28a2e",
+  "#e8b000",
+];
+const teamJobs = [
+  [
+    "Running the migration on staging",
+    "Checking 48,210 rows",
+    "Writing the summary for review",
+  ],
+  [
+    "Writing comments on PR #482",
+    "Running the test suite",
+    "Approving PR #482",
+  ],
+  [
+    "Drafting the release highlights",
+    "Matching the brand voice",
+    "Sending the draft to Priya",
+  ],
+];
+const teamProfiles = [
+  [
+    "Builder",
+    "Writes and ships code",
+    0,
+    0,
+    38,
+    46.2,
+    "AM Alex Morgan",
+    "",
+    10,
+    "Work in the Fieldwork monorepo. Submit small pull requests with tests. Wait for a person to approve production releases. When changing user data, run the migration on staging first and share the result.",
+    "Code review|Release notes|Spreadsheet analysis",
+    "GitHub|Linear|Slack",
+    [
+      "Migrate users table",
+      "now",
+      "Fix flaky checkout test",
+      "3 hours ago",
+      "Billing webhooks",
+      "yesterday",
+    ],
+    [2, 5, 3, 4, 2, 2, 5, 9, 3, 8, 8, 3, 4, 3],
+  ],
+  [
+    "Reviewer",
+    "Reviews pull requests",
+    1,
+    0,
+    64,
+    21.8,
+    "AM Alex Morgan",
+    "",
+    20,
+    "Check new pull requests within an hour. Review security and correctness before style. Wait until every test passes to approve.",
+    "Code review",
+    "GitHub|Slack",
+    [
+      "Review PR #482",
+      "now",
+      "Review PR #479",
+      "2 hours ago",
+      "Review PR #477",
+      "5 hours ago",
+    ],
+    [4, 7, 6, 10, 15, 5, 3, 9, 12, 9, 10, 6, 8, 10],
+  ],
+  [
+    "Writer",
+    "Drafts posts, emails and notes",
+    1,
+    0,
+    27,
+    12.4,
+    "PS Priya Shah",
+    "",
+    10,
+    "Use the Fieldwork voice. Keep sentences brief and friendly, avoid jargon and use British spelling. Get approval before sending.",
+    "Brand voice|Weekly report|Release notes",
+    "Google Drive|Slack|Gmail",
+    [
+      "Release notes v2.4",
+      "now",
+      "Weekly metrics digest",
+      "20 minutes ago",
+      "Onboarding emails",
+      "1 hour ago",
+    ],
+    [3, 1, 4, 6, 2, 1, 4, 5, 3, 6, 2, 4, 3, 4],
+  ],
+  [
+    "Ops",
+    "Keeps data and tools tidy",
+    4,
+    1,
+    112,
+    8.6,
+    "JW Jonas Weber",
+    "7 minutes ago",
+    40,
+    "Tidy up CRM records, review dependencies nightly and reconcile invoices with purchase orders. Ask for approval for payments above €1,000.",
+    "Spreadsheet analysis|Invoice extraction",
+    "HubSpot|Stripe|GitHub",
+    [
+      "Clean up CRM contacts",
+      "7 minutes ago",
+      "Dependency audit",
+      "9 hours ago",
+    ],
+    [13, 9, 18, 26, 9, 3, 18, 10, 16, 9, 23, 16, 10, 28],
+  ],
+  [
+    "Researcher",
+    "Reads widely, writes cited briefs",
+    5,
+    1,
+    9,
+    31.5,
+    "PS Priya Shah",
+    "2 hours ago",
+    2,
+    "Cite the sources you use. Verify claims against two sources and flag anything you could not confirm.",
+    "Deep research|Competitor watch",
+    "Web|Google Drive",
+    ["Competitor scan", "2 hours ago"],
+    [0, 1, 2, 0, 2, 1, 1, 2, 0, 1, 1, 2, 1, 2],
+  ],
+  [
+    "Support",
+    "Answers customer questions",
+    7,
+    2,
+    0,
+    0,
+    "JW Jonas Weber",
+    "3 days ago",
+    0,
+    "Use the help centre for answers. Refer questions about invoices or refunds to a person.",
+    "Brand voice",
+    "Gmail|Slack",
+    ["Answered 41 tickets", "3 days ago"],
+    [],
+  ],
+].map(
+  (
+    [
+      name,
+      job,
+      model,
+      status,
+      runs,
+      cost,
+      owner,
+      when,
+      max,
+      notes,
+      skills,
+      apps,
+      tasks,
+      bars,
+    ],
+    id,
+  ) => ({
+    id,
+    name,
+    job,
+    model,
+    status,
+    runs,
+    cost,
+    owner,
+    when,
+    max,
+    notes,
+    skills: skills.split("|"),
+    apps: apps.split("|"),
+    tasks,
+    bars,
+    color: teamColors[id],
+  }),
+);
+function TeamSymbol({ profile, size = 21 }) {
+  const patterns = [
+    [1, 3, 4, 5, 7],
+    [0, 2, 3, 4, 5, 6, 8],
+    [0, 1, 2, 3, 5, 6, 7, 8],
+    [0, 4, 5, 7],
+    [0, 1, 2, 3, 5, 7],
+    [1, 3, 5, 7],
+  ];
+  return (
+    <span
+      className="teamSymbol"
+      style={{
+        width: size,
+        height: size,
+        color: profile.color,
+        background: paper,
+      }}
+      aria-hidden="true"
+    >
+      {series(9, (j) => (
+        <i
+          key={j}
+          style={{
+            opacity: patterns[profile.id % 6].includes(j) ? 1 : 0.1,
+            animationDelay: ((j % 3) + Math.floor(j / 3)) * 120 + "ms",
+          }}
+        />
+      ))}
+    </span>
+  );
+}
+function TeamProduct({ name }) {
+  const n = appNames.findIndex((a) => a.toLowerCase() === name.toLowerCase());
+  return (
+    <span aria-hidden="true" className="teamProduct">
+      {n < 0 ? (
+        <G n={name === "GitHub" ? 28 : 24} z={12} />
+      ) : (
+        <Brand n={n} z={12} />
+      )}
+    </span>
+  );
+}
+function TeamModel({ model }) {
+  return (
+    <>
+      <span
+        aria-hidden="true"
+        className="teamModelMark"
+        style={{
+          color:
+            model < 3
+              ? "#d66e41"
+              : model < 5
+                ? "currentColor"
+                : model < 7
+                  ? "#315cf0"
+                  : "#777",
+        }}
+      />
+      {teamModels[model]}
+    </>
+  );
+}
+function TeamCreate({ dismiss, save, next }) {
+  const [name, rename] = state(""),
+    [job, describe] = state(""),
+    [model, pick] = state(1),
+    [color, tint] = state(teamColors[0]);
+  function trap(e) {
+    if (e.key === "Escape") {
+      e.stopPropagation();
+      e.preventDefault();
+      dismiss();
+      return;
+    }
+    if (e.key === "Tab") {
+      const nodes = [
+        ...e.currentTarget.querySelectorAll(
+          "button:not(:disabled),input,textarea",
+        ),
+      ];
+      if (e.shiftKey && document.activeElement === nodes[0]) {
+        e.preventDefault();
+        nodes.at(-1).focus();
+      } else if (!e.shiftKey && document.activeElement === nodes.at(-1)) {
+        e.preventDefault();
+        nodes[0].focus();
+      }
+    }
+  }
+  function submit(e) {
+    e.preventDefault();
+    if (!name.trim() || !job.trim()) return;
+    save({
+      name: name.trim(),
+      job: job.trim(),
+      model,
+      color,
+      id: next,
+      status: 1,
+      runs: 0,
+      cost: 0,
+      skills: [],
+      apps: [],
+      tasks: [],
+      notes: "You are " + name.trim() + ". " + job.trim() + ".",
+    });
+  }
+  return (
+    <div
+      className="teamVeil"
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) dismiss();
+      }}
+    >
+      <form
+        role="dialog"
+        aria-modal="true"
+        className="teamForm"
+        onSubmit={submit}
+        onKeyDown={trap}
+      >
+        <header>
+          <TeamSymbol profile={{ id: 0, color }} size={34} />
+          <div>
+            <b>New agent</b>
+            <div>Give it a job – then the apps it may use</div>
+          </div>
+          {space}
+          <button type="button" aria-label="Close" onClick={dismiss}>
+            <G n={17} />
+          </button>
+        </header>
+        <label>
+          Name
+          <input
+            autoFocus
+            placeholder="e.g. Scout"
+            value={name}
+            onChange={(e) => rename(e.target.value)}
+          />
+        </label>
+        <label>
+          What does it do?
+          <textarea
+            placeholder="e.g. Finds leads that look like our best customers"
+            value={job}
+            onChange={(e) => describe(e.target.value)}
+          />
+        </label>
+        <div>
+          Model
+          <div className="teamModels" role="radiogroup" aria-label="Model">
+            {teamModels.map((m, j) => (
+              <button
+                type="button"
+                key={m}
+                role="radio"
+                aria-checked={model === j}
+                onClick={() => pick(j)}
+              >
+                <TeamModel model={j} />
+              </button>
+            ))}
+          </div>
+        </div>
+        <div>
+          Color
+          <div className="teamColors" role="radiogroup" aria-label="Color">
+            {teamColors.map((c) => (
+              <button
+                type="button"
+                role="radio"
+                aria-label={c}
+                key={c}
+                aria-checked={color === c}
+                style={{ background: c, color: c }}
+                onClick={() => tint(c)}
+              />
+            ))}
+          </div>
+        </div>
+        <footer>
+          {space}
+          <button type="button" onClick={dismiss}>
+            Cancel
+          </button>
+          <button
+            disabled={!name.trim() || !job.trim()}
+            className="teamSolid"
+            type="submit"
+          >
+            Create agent
+          </button>
+        </footer>
+      </form>
+    </div>
+  );
+}
+function TeamSeparator({ width, setWidth }) {
+  const start = useRef(null);
+  const set = (n) => setWidth(Math.round(Math.max(300, Math.min(520, n))));
+  return (
+    <div
+      className="railGrip teamResize"
+      tabIndex={0}
+      role="separator"
+      aria-orientation="vertical"
+      aria-label="Resize agent"
+      aria-valuemin={300}
+      aria-valuemax={520}
+      aria-valuenow={width}
+      onPointerDown={(e) => {
+        if (e.button !== 0) return;
+        const el = e.currentTarget;
+        e.preventDefault();
+        el.setPointerCapture(e.pointerId);
+        start.current = [
+          width,
+          e.clientX,
+          1440 / el.closest(".xdesktop").getBoundingClientRect().width,
+        ];
+      }}
+      onPointerMove={(e) => {
+        if (start.current) {
+          const [w, x, s] = start.current;
+          set(w + (x - e.clientX) * s);
+        }
+      }}
+      onLostPointerCapture={() => (start.current = null)}
+      onDoubleClick={() => set(360)}
+      onKeyDown={(e) => {
+        const step = e.shiftKey ? 48 : 16;
+        const n = {
+          Home: 300,
+          End: 520,
+          ArrowLeft: width + step,
+          ArrowRight: width - step,
+        }[e.key];
+        if (n != null) {
+          e.preventDefault();
+          set(n);
+        }
+      }}
+    />
+  );
+}
+function TeamPanel({
+  closed,
+  person: p,
+  width,
+  setWidth,
+  close,
+  visit,
+  change,
+  status,
+}) {
+  const [all, expand] = state(false);
+  const tab = useRef(null);
+  useEffect(() => expand(false), [p.id]);
+  return (
+    <section
+      className="teamPanel"
+      inert={closed || undefined}
+      style={{ width: (width * 1300) / 1440 - 12 }}
+    >
+      <TeamSeparator width={width} setWidth={setWidth} />
+      <header className="teamToolbar">
+        <div className="teamTab">
+          <button
+            ref={tab}
+            role="tab"
+            aria-keyshortcuts="Delete"
+            aria-selected="true"
+            onKeyDown={(e) => {
+              if (e.key === "Delete") {
+                e.preventDefault();
+                close(true);
+              }
+            }}
+          >
+            <G n={13} z={14} />
+            {p.name}
+          </button>
+          <button
+            aria-label={"Close " + p.name}
+            tabIndex={-1}
+            onClick={(e) => close(true, e.detail === 0)}
+          >
+            <G n={17} z={10} />
+          </button>
+        </div>
+        {space}
+        <TeamToggle onToggle={() => close(false)} />
+      </header>
+      <div className="teamDetails" key={p.id}>
+        <header>
+          <TeamSymbol profile={p} />
+          <div>
+            <b>{p.name}</b>
+            <div>{p.job}</div>
+          </div>
+          {space}
+          <button className="teamSolid" onClick={() => visit(220)}>
+            <G n={5} z={13} />
+            Message
+          </button>
+          <button
+            className="teamPause"
+            aria-label={p.status === 2 ? "Resume" : "Pause"}
+            onClick={change}
+          >
+            <G n={p.status === 2 ? 27 : 26} z={13} />
+          </button>
+        </header>
+        <dl>
+          <dt>Status</dt>
+          <dd>
+            {p.status === 0 && <i className="teamOnline" />}
+            {status}
+          </dd>
+          <dt>Model</dt>
+          <dd>
+            <TeamModel model={p.model} />
+          </dd>
+          {p.owner && (
+            <>
+              <dt>Reports to</dt>
+              <dd>
+                <span className="teamInitials">{p.owner.slice(0, 2)}</span>
+                {p.owner.slice(3)}
+              </dd>
+            </>
+          )}
+          {p.status !== 0 && p.when && (
+            <>
+              <dt>Last ran</dt>
+              <dd>{p.when}</dd>
+            </>
+          )}
+        </dl>
+        {!!p.runs && (
+          <section>
+            <header>
+              Runs{space}
+              {p.runs} this week · €{p.cost.toFixed(2)}
+            </header>
+            <div className="teamBars">
+              <div>{p.max}</div>
+              <div>{p.max / 2}</div>
+              <div>0</div>
+              <div className="teamPlot">
+                {p.bars.map((n, j) => (
+                  <i
+                    key={j}
+                    style={{
+                      height: (100 * n) / p.max + "%",
+                      opacity: j < 7 ? 0.23 : 0.83,
+                      animationDelay: j * 24 + "ms",
+                    }}
+                  />
+                ))}
+              </div>
+            </div>
+            <header>2 weeks ago{space}Today</header>
+          </section>
+        )}
+        <section>
+          Instructions
+          <div className="teamNotes">
+            <div className={p.id === 0 && !all ? "teamShort" : ""}>
+              {p.notes}
+            </div>
+            {p.id === 0 && (
+              <button aria-expanded={all} onClick={() => expand(!all)}>
+                {all ? "Show less" : "Show all"}
+              </button>
+            )}
+          </div>
+        </section>
+        {p.skills.length > 0 && (
+          <section>
+            <header>
+              Skills{space}
+              <button onClick={() => visit(217)}>
+                Skills
+                <G n={21} z={10} />
+              </button>
+            </header>
+            <div className="teamTags">
+              {p.skills.map((s) => (
+                <span key={s}>
+                  <G n={24} z={11} />
+                  {s}
+                </span>
+              ))}
+            </div>
+          </section>
+        )}
+        {p.apps.length > 0 && (
+          <section>
+            <header>
+              Can use{space}
+              <button onClick={() => visit(212)}>
+                Permissions
+                <G n={21} z={10} />
+              </button>
+            </header>
+            <div className="teamTags">
+              {p.apps.map((s) => (
+                <span key={s}>
+                  <TeamProduct name={s} />
+                  {s}
+                </span>
+              ))}
+            </div>
+          </section>
+        )}
+        <section>
+          Recent tasks
+          {p.tasks.length ? (
+            series(p.tasks.length / 2, (j) => (
+              <header className="teamTask" key={j}>
+                <i className={j === 0 && p.status === 0 ? "teamRunning" : ""} />
+                <b>{p.tasks[j * 2]}</b>
+                {space}
+                {p.tasks[j * 2 + 1]}
+              </header>
+            ))
+          ) : (
+            <div>Nothing yet – give it a first task in the Thread.</div>
+          )}
+        </section>
+      </div>
+    </section>
+  );
+}
+function TeamToggle({ button, onToggle, collapsed = false, keyboard = false }) {
+  const [tip, setTip] = state(false);
+  const timer = useRef(null);
+  function hide() {
+    clearTimeout(timer.current);
+    setTip(false);
+  }
+  function hint() {
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setTip(true), 400);
+  }
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const label = collapsed ? "Open agent" : "Close agent";
+  return (
+    <>
+      <button
+        ref={button}
+        className={collapsed ? "teamRestore" : "teamClosePanel"}
+        aria-label={label}
+        onClick={onToggle}
+        onMouseEnter={hint}
+        onMouseLeave={hide}
+        onFocus={keyboard ? hint : undefined}
+        onBlur={hide}
+      >
+        <G n={22} />
+      </button>
+      {tip && (
+        <span role="tooltip" className="teamTip">
+          {label}
+        </span>
+      )}
+    </>
+  );
+}
+function AgentWorkspace({ rail, visit }) {
+  const [profiles, update] = state(teamProfiles),
+    [selected, pick] = state(0),
+    [open, show] = state(true),
+    [width, resize] = state(360);
+  const [filter, filterBy] = state(0),
+    [view, display] = state(0),
+    [modal, create] = state(false),
+    [tick, advance] = state(0),
+    [notice, notify] = state("");
+  const trigger = useRef(null),
+    panelButton = useRef(null),
+    tabs = useRef(null),
+    cards = useRef(null),
+    restore = useRef(false),
+    timer = useRef(null);
+  const groups = ["All agents", "Working", "Idle", "Paused"];
+  const counts = groups.map((_, j) =>
+    j === 0
+      ? profiles.length
+      : profiles.filter((a) => a.status === j - 1).length,
+  );
+  const [removed, remove] = state(false),
+    keyboard = useRef(false);
+  const active = profiles[selected];
+  const rows = profiles.filter((a) => !filter || a.status === filter - 1);
+  function status(p) {
+    return p.status === 0
+      ? teamJobs[p.id][Math.floor((tick + 2 - p.id) / 3) % 3]
+      : groups[p.status + 1];
+  }
+  useEffect(() => {
+    let interval;
+    const first = setTimeout(() => {
+      advance(1);
+      interval = setInterval(() => advance((n) => n + 1), 2600);
+    }, 2600);
+    return () => {
+      clearTimeout(first);
+      clearInterval(interval);
+      clearTimeout(timer.current);
+    };
+  }, []);
+  useLayoutEffect(() => {
+    if (tick >= 7) {
+      const k = (tick - 7) % 9;
+      if (k > 2) return;
+      update((prev) =>
+        prev.map((p) =>
+          p.id === k && p.status === 0 ? { ...p, runs: p.runs + 1 } : p,
+        ),
+      );
+    }
+  }, [tick]);
+  function message(s) {
+    clearTimeout(timer.current);
+    notify(s);
+    timer.current = setTimeout(() => notify(""), 2200);
+  }
+  useLayoutEffect(() => {
+    if (restore.current) {
+      panelButton.current?.focus();
+      restore.current = false;
+    }
+  }, [open]);
+  function choose(j) {
+    pick(j);
+    remove(false);
+    show(true);
+  }
+  function change() {
+    const pause = active.status !== 2;
+    update((list) =>
+      list.map((p) =>
+        p.id === selected
+          ? {
+              ...p,
+              status: pause ? 2 : 1,
+              when: p.status === 0 ? "just now" : p.when,
+            }
+          : p,
+      ),
+    );
+    message(active.name + (pause ? " paused" : " is back"));
+  }
+  function save(p) {
+    update([...profiles, p]);
+    create(false);
+    filterBy(0);
+    choose(p.id);
+    message(p.name + " joined the team");
+  }
+  function move(e, n, j, select, vertical = false) {
+    if (
+      ![
+        "ArrowLeft",
+        "ArrowRight",
+        ...(vertical ? ["ArrowUp", "ArrowDown"] : []),
+      ].includes(e.key)
+    )
+      return;
+    e.preventDefault();
+    const k = (j + (["ArrowLeft", "ArrowUp"].includes(e.key) ? -1 : 1) + n) % n;
+    select(k);
+    e.currentTarget.parentElement.querySelectorAll("button")[k]?.focus();
+  }
+  return (
+    <>
+      {!open && (
+        <TeamToggle
+          collapsed
+          button={panelButton}
+          keyboard={keyboard.current}
+          onToggle={() => choose(selected)}
+        />
+      )}
+      {rail}
+      <section className="teamMain">
+        <header className="teamToolbar">
+          <div role="tablist" ref={tabs}>
+            <i
+              style={{
+                width: [86, 77, 51, 71][filter],
+                transform: "translateX(" + [0, 89, 169, 223][filter] + "px)",
+              }}
+            />
+            {groups.map((g, j) => (
+              <button
+                key={g}
+                role="tab"
+                aria-selected={filter === j}
+                tabIndex={filter === j ? 0 : -1}
+                onClick={() => filterBy(j)}
+                onKeyDown={(e) => move(e, 4, j, filterBy)}
+              >
+                {g}
+                <span>{counts[j]}</span>
+              </button>
+            ))}
+          </div>
+          {space}
+          <div role="radiogroup">
+            <i style={{ transform: "translateX(" + view * 27 + "px)" }} />
+            {["Grid", "List"].map((s, j) => (
+              <button
+                key={s}
+                role="radio"
+                aria-label={s}
+                tabIndex={view === j ? 0 : -1}
+                aria-checked={view === j}
+                onClick={() => display(j)}
+                onKeyDown={(e) => move(e, 2, j, display)}
+              >
+                <G n={j ? 10 : 22} z={13} />
+              </button>
+            ))}
+          </div>
+          <button
+            className="teamSolid"
+            aria-haspopup="dialog"
+            ref={trigger}
+            onClick={() => create(true)}
+          >
+            <G n={3} z={13} />
+            New agent
+          </button>
+          {!open && <span style={{ width: 28 }} />}
+        </header>
+        <div className="teamScroll">
+          <div
+            className={"teamCards " + (view ? "isList" : "")}
+            ref={cards}
+            key={filter + "-" + view}
+          >
+            {rows.map((p, j) => (
+              <div
+                key={p.id}
+                className={"teamItem" + (p.id >= 6 ? " teamAdded" : "")}
+                style={{ animationDelay: j * 35 + "ms" }}
+              >
+                <button
+                  className={"teamCard state" + p.status}
+                  aria-current={open && p.id === selected ? "true" : undefined}
+                  aria-label={p.name + ", " + p.job + ". " + status(p)}
+                  onClick={() => choose(p.id)}
+                  onKeyDown={(e) => {
+                    const d = {
+                      ArrowUp: -1,
+                      ArrowDown: 1,
+                      ArrowLeft: -1,
+                      ArrowRight: 1,
+                    }[e.key];
+                    if (d) {
+                      e.preventDefault();
+                      cards.current.children[j + d]?.firstElementChild?.focus();
+                    }
+                  }}
+                >
+                  <span className="teamName">
+                    <TeamSymbol profile={p} size={view ? 19 : 18} />
+                    <span>
+                      <b>{p.name}</b>
+                      <span>{p.job}</span>
+                    </span>
+                  </span>
+                  {!view && (
+                    <span className="teamBadge">{groups[p.status + 1]}</span>
+                  )}
+                  <span className="teamApps">
+                    {p.apps.map((name) => (
+                      <TeamProduct key={name} name={name} />
+                    ))}
+                    {p.apps.length
+                      ? "Access to " + p.apps.length + " apps"
+                      : "No app access yet"}
+                  </span>
+                  {!!view && (
+                    <span className="teamBadge">{groups[p.status + 1]}</span>
+                  )}
+                  <span className="teamMetrics">
+                    <span>
+                      <TeamModel model={p.model} />
+                    </span>
+                    {space}
+                    {p.runs}
+                    {view ? "" : " runs"}
+                    <span>€{Math.round(p.cost)}</span>
+                  </span>
+                </button>
+              </div>
+            ))}
+            {!rows.length && (
+              <div className="teamBlank">
+                No {groups[filter].toLowerCase()} agents right now.
+              </div>
+            )}
+          </div>
+        </div>
+        <span className="teamAnnounce">
+          {counts[1]} working, {counts[2]} idle, {counts[3]} paused
+        </span>
+        {notice && (
+          <div className="secNotice" role="status" key={notice}>
+            {notice}
+          </div>
+        )}
+      </section>
+      <div className={"teamSlot" + (open ? "" : " teamCollapsed")}>
+        <div className="teamClip">
+          {!removed && (
+            <TeamPanel
+              closed={!open}
+              person={active}
+              width={width}
+              setWidth={resize}
+              status={status(active)}
+              change={change}
+              visit={visit}
+              close={(back, key = true) => {
+                keyboard.current = back && key;
+                restore.current = back;
+                remove(back);
+                show(false);
+              }}
+            />
+          )}
+        </div>
+      </div>
+      {modal && (
+        <TeamCreate
+          next={profiles.length}
+          dismiss={() => {
+            create(false);
+            trigger.current?.focus();
+          }}
+          save={save}
+        />
+      )}
+    </>
+  );
+}
+
 function Mist({ i }) {
   const ref = useRef(null);
   useEffect(() => {
@@ -12262,6 +13214,41 @@ function Screen({ i }) {
     222, 225, 244,
   ].includes(page);
   if (i >= 248 && i <= 251) return <Welcome i={i} />;
+  if (i === 225 && page === i) {
+    const visit = (x) => {
+      if (document.querySelector(".detail .layout225"))
+        window.dispatchEvent(
+          new CustomEvent("gallery:navigate", { detail: x }),
+        );
+      else P(x);
+    };
+    return (
+      <R
+        c={
+          "xdesktop layout225" +
+          (theme === 2 ? " insideDark" : theme === 1 ? " insideLight" : "")
+        }
+        onKeyDown={(e) => {
+          if (e.key === "Escape") e.stopPropagation();
+        }}
+      >
+        <AgentWorkspace
+          visit={visit}
+          rail={
+            <WorkspaceRail
+              i={i}
+              page={page}
+              narrow={narrow}
+              N={N}
+              theme={theme}
+              Theme={Theme}
+              P={P}
+            />
+          }
+        />
+      </R>
+    );
+  }
   return (
     <R
       c={
@@ -18326,7 +19313,9 @@ function ResizeHandle({
 }
 function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
   const accountDelay = useRef(null),
-    settingsRail = i === 263,
+    settingsRail = i === 263 || i === 225,
+    teamRail = i === 225,
+    fromWorkspace = useRef(false),
     accountClick = useRef(false),
     connect = i === 227,
     restoreItem = useRef("");
@@ -18371,23 +19360,25 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
     i,
   );
   let nav = split(
-    i === 265
-      ? "Workflows|Runs|Templates|Integrations|Variables|Data tables|Knowledge|Settings"
-      : i >= 256 && i <= 264
-        ? "Profile|Preferences|Notifications|Privacy|General|Members|Models|Security|Billing"
-        : chat || i === 242 || i === 245
-          ? "New chat|Folders|Integrations"
-          : i === 197
-            ? "Research agent|Accounts|People|Investors|Launches|Lists|Dashboards"
-            : [198, 203, 208, 210, 212, 216, 217, 219].includes(i)
-              ? "Thread|Inbox|Coordination|Tasks|Memory|Skills|Schedules|Activity|Usage|Permissions|Settings"
-              : i === 199
-                ? "Overview|Agents|Model usage|Runs|Tools"
-                : i >= 204 && i <= 225
-                  ? "Overview|Agents|Executions|Runs|Workload|Guardrails|Workflows|Tools"
-                  : i >= 232 && i <= 235
-                    ? "New chat|Inbox|Projects|Files|Integrations|Settings"
-                    : "Overview|Inbox|Files|Mail|Calendar|Decisions|Analytics|Settings",
+    i === 225
+      ? "Thread|Inbox|Agents|Tasks|Memory|Skills|Schedules|Activity|Usage|Permissions|Settings"
+      : i === 265
+        ? "Workflows|Runs|Templates|Integrations|Variables|Data tables|Knowledge|Settings"
+        : i >= 256 && i <= 264
+          ? "Profile|Preferences|Notifications|Privacy|General|Members|Models|Security|Billing"
+          : chat || i === 242 || i === 245
+            ? "New chat|Folders|Integrations"
+            : i === 197
+              ? "Research agent|Accounts|People|Investors|Launches|Lists|Dashboards"
+              : [198, 203, 208, 210, 212, 216, 217, 219].includes(i)
+                ? "Thread|Inbox|Coordination|Tasks|Memory|Skills|Schedules|Activity|Usage|Permissions|Settings"
+                : i === 199
+                  ? "Overview|Agents|Model usage|Runs|Tools"
+                  : i >= 204 && i <= 225
+                    ? "Overview|Agents|Executions|Runs|Workload|Guardrails|Workflows|Tools"
+                    : i >= 232 && i <= 235
+                      ? "New chat|Inbox|Projects|Files|Integrations|Settings"
+                      : "Overview|Inbox|Files|Mail|Calendar|Decisions|Analytics|Settings",
   );
   const [archived, Archive] = state([]),
     [sections, Sections] = state({}),
@@ -18420,7 +19411,9 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
     "Upload files",
     "Switch to dark mode",
     ...(settingsRail
-      ? nav
+      ? teamRail
+        ? nav.slice(6)
+        : nav
       : ["New chat", ...projectIds.map((j) => threads[j])]),
   ];
   const hints = [
@@ -18438,7 +19431,12 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
   ];
   const detailedSearch = projects || settingsRail;
   const paths = (detailedSearch ? commands : Object.keys(choices)).filter((s) =>
-    (s + " " + (detailedSearch ? hints[commands.indexOf(s)] || "" : ""))
+    (
+      s +
+      " " +
+      (teamRail && [5, 6].includes(commands.indexOf(s)) ? "message " : "") +
+      (detailedSearch ? hints[commands.indexOf(s)] || "" : "")
+    )
       .toLowerCase()
       .includes(q.toLowerCase()),
   );
@@ -18540,7 +19538,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
         showPeek(menu);
       }
       M(
-        (connect || settingsRail) && menu === "Learn more"
+        (connect || settingsRail) && !teamSub && menu === "Learn more"
           ? "Account"
           : ["Switch workspace", "Learn more"].includes(menu)
             ? "Workspace"
@@ -18559,6 +19557,8 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
       );
   }
   function open(x) {
+    fromWorkspace.current = x === "Workspace";
+    accountClick.current = false;
     showPeek("");
     if (!menu) trigger.current = document.activeElement;
     M(menu === x ? "" : x);
@@ -18591,7 +19591,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
       return;
     }
     const buttons = entries();
-    if (settingsRail && accountSub && accountClick.current) {
+    if (settingsRail && (accountSub || teamSub) && accountClick.current) {
       root.current
         ?.querySelector('[role=menuitem][aria-label="' + menu + '"]')
         ?.focus();
@@ -18636,7 +19636,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
       Cmd(0);
       return;
     }
-    if (settingsRail && accountSub && accountClick.current) {
+    if (settingsRail && (accountSub || teamSub) && accountClick.current) {
       if (e.key === "Escape") {
         e.stopPropagation();
         e.preventDefault();
@@ -18651,16 +19651,18 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
       }
       if (["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) {
         e.preventDefault();
-        const k = [
-          "Language",
-          "Appearance",
-          "Integrations",
-          "Settings",
-          "Download apps",
-          "Changelog",
-          "Learn more",
-          "Log out",
-        ];
+        const k = teamSub
+          ? teamWorkspace
+          : [
+              "Language",
+              "Appearance",
+              "Integrations",
+              "Settings",
+              "Download apps",
+              "Changelog",
+              "Learn more",
+              "Log out",
+            ];
         restoreItem.current =
           k[
             e.key === "Home"
@@ -18669,7 +19671,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                 ? 7
                 : (k.indexOf(menu) + (e.key === "ArrowDown" ? 1 : 7)) % 8
           ];
-        M("Account");
+        M(teamSub ? "Workspace" : "Account");
         return;
       }
     }
@@ -18830,6 +19832,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
         <B
           key={s}
           role="menuitem"
+          tabIndex={settingsRail ? -1 : undefined}
           aria-label={s}
           onMouseEnter={(e) => accountHover(e, s, j)}
           onMouseLeave={() => clearTimeout(accountDelay.current)}
@@ -18845,9 +19848,11 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
           act={(e) => {
             clearTimeout(accountDelay.current);
             accountClick.current = e.detail > 0;
-            return j === 2 || j === 3 || j === 5
-              ? follow(j === 2 ? 245 : j === 3 ? 262 : 198)
-              : M(s);
+            return teamRail && j === 5
+              ? closeMenu()
+              : j === 2 || j === 3 || j === 5
+                ? follow(j === 2 ? 245 : j === 3 ? 262 : 198)
+                : M(s);
           }}
         >
           {settingsRail && <G n={[22, 30, 24, 4, 15, 23, 28, 25][j]} z={21} />}
@@ -18863,7 +19868,22 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
         </B>
       ),
     );
+  const teamSub =
+    teamRail &&
+    fromWorkspace.current &&
+    ["Switch workspace", "Learn more"].includes(menu);
+  const teamWorkspace = [
+    "Invite people",
+    "Workspace settings",
+    "Analytics",
+    "Billing",
+    "Usage & limits",
+    "Members",
+    "Learn more",
+    "Switch workspace",
+  ];
   const accountSub =
+    !teamSub &&
     (connect || settingsRail) &&
     ["Language", "Appearance", "Learn more"].includes(menu);
   const projectSub = connect && ["Section", "Project"].includes(menu);
@@ -19068,9 +20088,16 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                     aria-expanded={menu === "Workspace"}
                     aria-label={companies[org]}
                   >
-                    <Bot z={22} />
+                    {teamRail ? (
+                      <span aria-hidden="true" className="teamLogo">
+                        <G n={22} z={10} />
+                      </span>
+                    ) : (
+                      <Bot z={22} />
+                    )}
                     <b className="trunc">{companies[org]}</b>
-                    {space}⌄
+                    {space}
+                    {i === 225 ? <G n={15} z={11} /> : "⌄"}
                   </B>
                 )
               )}
@@ -19088,7 +20115,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
             <B
               c="row"
               aria-label={narrow ? "Search" : "Search… ⌘K"}
-              aria-keyshortcuts={i === 263 ? "Meta+K" : "Meta+K Control+K"}
+              aria-keyshortcuts={settingsRail ? "Meta+K" : "Meta+K Control+K"}
               aria-haspopup="dialog"
               aria-expanded={menu === "Search"}
               act={() => open("Search")}
@@ -19103,6 +20130,9 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
             </B>
             {nav.map((s, j) => (
               <React.Fragment key={s}>
+                {i === 225 && !narrow && j === 6 && (
+                  <span className="secGroup">Workspace</span>
+                )}
                 {i === 263 && !narrow && [0, 4].includes(j) && (
                   <span className="secGroup">
                     {j ? "Workspace" : "Personal"}
@@ -19111,9 +20141,11 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                 <B
                   key={s}
                   aria-current={
-                    i === 263 && pages[s] === page ? "page" : undefined
+                    (i === 263 || i === 225) && pages[s] === page
+                      ? "page"
+                      : undefined
                   }
-                  aria-label={s}
+                  aria-label={i === 225 && s === "Inbox" ? "Inbox 2" : s}
                   title={s}
                   c={"row " + (pages[s] === page ? "sel" : "")}
                   act={() => follow(pages[s] ?? i)}
@@ -19126,6 +20158,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                     }
                   />
                   {!narrow && <span className="trunc">{s}</span>}
+                  {i === 225 && s === "Inbox" && !narrow && <>{space}2</>}
                 </B>
               </React.Fragment>
             ))}
@@ -19258,7 +20291,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
               aria-expanded={menu === "Account" || accountSub}
               act={() => open("Account")}
             >
-              {connect || i === 263 ? (
+              {connect || i === 263 || i === 225 ? (
                 <span className="connectAM">AM</span>
               ) : (
                 <Face z={22} />
@@ -19266,7 +20299,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
               {!narrow && (
                 <>
                   Alex Morgan{space}
-                  {i === 263 ? <G n={15} z={11} /> : "···"}
+                  {i === 263 || i === 225 ? <G n={15} z={11} /> : "···"}
                 </>
               )}
             </B>
@@ -19275,6 +20308,50 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
         {detailedSearch && <input type="file" hidden ref={file} />}
       </V>
       {!narrow && <ResizeHandle label="sidebar" size={width} set={W} />}
+      {teamRail && (menu === "Workspace" || teamSub) && (
+        <Box
+          role="menu"
+          ref={menu === "Workspace" ? menuRef : undefined}
+          c="workspaceMenu secAccount teamWorkspace"
+        >
+          {teamWorkspace.map((s, j) => (
+            <B
+              role="menuitem"
+              key={s}
+              tabIndex={-1}
+              c="row"
+              aria-label={s}
+              aria-expanded={j > 5 ? menu === s : undefined}
+              aria-haspopup={j > 5 ? "menu" : undefined}
+              onMouseEnter={(e) => {
+                clearTimeout(accountDelay.current);
+                e.currentTarget.focus({ preventScroll: true });
+                if (j > 5)
+                  accountDelay.current = setTimeout(() => {
+                    accountClick.current = true;
+                    M(s);
+                  }, 110);
+                else if (teamSub) {
+                  restoreItem.current = s;
+                  M("Workspace");
+                }
+              }}
+              onMouseLeave={() => clearTimeout(accountDelay.current)}
+              act={(e) => {
+                clearTimeout(accountDelay.current);
+                accountClick.current = e.detail > 0;
+                if (j >= 6) M(s);
+                else follow([257, 257, 231, 264, 264, 257][j]);
+              }}
+            >
+              <G n={[13, 4, 8, 31, 22, 13, 23, 16][j]} z={20} />
+              {s}
+              {space}
+              {j > 5 && <G n={21} />}
+            </B>
+          ))}
+        </Box>
+      )}
       {settingsRail && (menu === "Account" || accountSub) && (
         <Box
           role="menu"
@@ -19302,342 +20379,388 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
           {accountOptions()}
         </Box>
       )}
-      {menu && !(settingsRail && menu === "Account") && (
-        <Box
-          key={menu}
-          id={panel}
-          ref={menuRef}
-          role={menu === "Search" ? "dialog" : "menu"}
-          aria-label={menu}
-          c={
-            "workspaceMenu appear" +
-            (settingsRail
-              ? menu === "Search"
-                ? " secSearch"
-                : accountSub
-                  ? " secNested"
-                  : ""
-              : "")
-          }
-          s={{
-            overflow: nested ? "visible" : undefined,
-            left: accountSub ? 310 : Math.min(24, w - 8),
-            top: [
-              "Workspace",
-              "Search",
-              "Switch workspace",
-              "Project filter",
-            ].includes(menu)
-              ? 52
-              : undefined,
-            bottom: [
-              "Workspace",
-              "Search",
-              "Switch workspace",
-              "Project filter",
-            ].includes(menu)
-              ? undefined
-              : 45,
-          }}
-        >
-          {!connect &&
-            !settingsRail &&
-            menu !== "Project filter" &&
-            !(projects && menu === "Search") && (
-              <Head a={menu}>
-                <B aria-label="Close" act={() => closeMenu()}>
-                  ×
-                </B>
-              </Head>
-            )}
-          {menu === "Project filter" ? (
-            [
-              "All projects",
-              ...projectIds.map((j) => threads[j]),
-              "New project",
-            ].map((s, j) => (
-              <B
-                c="row"
-                key={s}
-                role={j === 5 ? "menuitem" : "menuitemradio"}
-                aria-checked={j === 5 ? undefined : project === s}
-                act={() => (j === 5 ? closeMenu() : pickProject(s))}
-              >
-                {s}
-              </B>
-            ))
-          ) : menu === "Switch workspace" ? (
-            companies.map((s, j) => (
-              <B
-                role="menuitemradio"
-                aria-checked={j === org}
-                c="row"
-                key={s}
-                act={() => {
-                  O(j);
-                  closeMenu();
-                }}
-              >
-                <Bot n={j} />
-                {s}
-                {space}
-                {j === org ? "✓" : ""}
-              </B>
-            ))
-          ) : menu === "Workspace" ? (
-            map(
-              "Invite people|Workspace settings|Analytics|Billing|Usage & limits|Members|Learn more|Switch workspace",
-              (s, j) => (
-                <B
-                  c="row"
-                  role="menuitem"
-                  key={s}
-                  aria-haspopup={j >= 6 ? "menu" : undefined}
-                  act={() =>
-                    j === 7
-                      ? M(s)
-                      : j === 0 || j === 6
-                        ? M(s)
-                        : go([257, 256, 231, 264, 222, 257][j])
-                  }
-                >
-                  {s}
-                </B>
-              ),
-            )
-          ) : menu === "Search" ? (
-            <>
-              <input
-                autoFocus
-                aria-label="Command"
-                role="combobox"
-                aria-controls={panel + "-commands"}
-                aria-expanded={true}
-                aria-activedescendant={
-                  paths.length ? panel + "-cmd-" + command : undefined
-                }
-                placeholder={
-                  settingsRail ? "Type a command or search…" : "Search…"
-                }
-                value={q}
-                onChange={(e) => {
-                  Q(e.target.value);
-                  Cmd(0);
-                  if (settingsRail)
-                    menuRef.current
-                      ?.querySelector("[role=listbox]")
-                      ?.scrollTo(0, 0);
-                }}
-              />
-              <V role="listbox" id={panel + "-commands"} aria-label="Commands">
-                {paths.map((s, j) => (
-                  <React.Fragment key={s}>
-                    {settingsRail && !q && [0, 5, 7, 11].includes(j) && (
-                      <small className="secCommandsTitle">
-                        {
-                          {
-                            0: "Suggestions",
-                            5: "Share",
-                            7: "General",
-                            11: "Settings",
-                          }[j]
-                        }
-                      </small>
-                    )}
-                    <B
-                      key={s}
-                      onMouseMove={settingsRail ? () => Cmd(j) : undefined}
-                      id={panel + "-cmd-" + j}
-                      role="option"
-                      aria-selected={command === j}
-                      c={"row " + (command === j ? "sel" : "")}
-                      act={() => runCommand(s)}
-                    >
-                      {settingsRail && (
-                        <G
-                          n={
-                            [9, 22, 12, 13, 6, 5, 14, 14, 13, 7, 30][
-                              commands.indexOf(s)
-                            ] ?? 4
-                          }
-                        />
-                      )}
-                      {s}
-                      {detailedSearch && hints[commands.indexOf(s)] && (
-                        <small>{hints[commands.indexOf(s)]}</small>
-                      )}
-                      {(detailedSearch
-                        ? commands.indexOf(s) >= 0 && commands.indexOf(s) < 5
-                        : j < 5 && !q) && (
-                        <small>
-                          Ctrl {(detailedSearch ? commands.indexOf(s) : j) + 1}
-                        </small>
-                      )}
-                    </B>
-                  </React.Fragment>
-                ))}
-                {!paths.length && <small>No commands found</small>}
-              </V>
-              {settingsRail && (
-                <R c="secShortcut">
-                  <kbd>Tab</kbd> to jump between sections{space}
-                  <kbd>Ctrl</kbd>
-                  <kbd>K</kbd> to open
-                </R>
-              )}
-            </>
-          ) : menu === "Chat" || projectSub ? (
-            <>
-              {projectActions.map((s) => (
-                <React.Fragment key={s}>
-                  <B
-                    key={s}
-                    role="menuitem"
-                    c="row"
-                    onFocus={() => previewMenu(s)}
-                    onMouseMove={() => previewMenu(s)}
-                    aria-haspopup={
-                      ["Section", "Project"].includes(s) ? "menu" : undefined
-                    }
-                    act={() => {
-                      if (s === "Pin" || s === "Unpin") {
-                        pin(active);
-                        closeMenu();
-                      } else if (s.startsWith("Mark")) {
-                        Unread(
-                          unread.includes(active)
-                            ? unread.filter((n) => n !== active)
-                            : [...unread, active],
-                        );
-                        closeMenu();
-                      } else if (s === "Open project page") go(242);
-                      else if (
-                        s === "Archive" ||
-                        s === "Archive chats" ||
-                        s === "Remove project"
-                      ) {
-                        Archive([...archived, active]);
-                        closeMenu();
-                      } else M(s);
-                    }}
-                  >
-                    {actionName(s)}
-                    {space}
-                    {!connect && ["Section", "Project"].includes(s) ? "›" : ""}
+      {menu &&
+        !(teamRail && menu === "Workspace") &&
+        !(settingsRail && menu === "Account") && (
+          <Box
+            key={menu}
+            id={panel}
+            ref={menuRef}
+            role={menu === "Search" ? "dialog" : "menu"}
+            aria-label={menu}
+            c={
+              "workspaceMenu appear" +
+              (settingsRail
+                ? menu === "Search"
+                  ? " secSearch"
+                  : teamSub
+                    ? " secNested teamWorkspaceSub"
+                    : accountSub
+                      ? " secNested"
+                      : ""
+                : "")
+            }
+            s={{
+              overflow: nested ? "visible" : undefined,
+              left: accountSub ? 310 : Math.min(24, w - 8),
+              top: [
+                "Workspace",
+                "Search",
+                "Switch workspace",
+                "Project filter",
+              ].includes(menu)
+                ? 52
+                : undefined,
+              bottom: [
+                "Workspace",
+                "Search",
+                "Switch workspace",
+                "Project filter",
+              ].includes(menu)
+                ? undefined
+                : 45,
+            }}
+          >
+            {!connect &&
+              !settingsRail &&
+              menu !== "Project filter" &&
+              !(projects && menu === "Search") && (
+                <Head a={menu}>
+                  <B aria-label="Close" act={() => closeMenu()}>
+                    ×
                   </B>
-                  {nested && s === nested && (
-                    <V
-                      role="menu"
-                      c="connectChild"
-                      s={{
-                        position: "absolute",
-                        left: "100%",
-                        top: 22,
-                        background: paper,
-                        padding: 5,
-                        width: 212,
-                        boxShadow: "0 4px 16px #0002",
-                        borderRadius: 10,
-                      }}
-                    >
-                      {subItems.map((opt) => (
-                        <B
-                          key={opt}
-                          role="menuitemradio"
-                          aria-checked={opt === currentSub}
-                          c="row"
-                          act={() => changeSub(opt)}
-                        >
-                          {opt}
-                        </B>
-                      ))}
-                    </V>
-                  )}
-                </React.Fragment>
-              ))}
-            </>
-          ) : menu === "Rename" ? (
-            <input
-              autoFocus
-              aria-label="Rename chat"
-              value={threads[active]}
-              onChange={(e) =>
-                D(threads.map((s, j) => (active === j ? e.target.value : s)))
-              }
-              onKeyDown={(e) => {
-                if (e.key === "Enter") closeMenu();
-              }}
-            />
-          ) : menu === "Section" || menu === "Project" ? (
-            (menu === "Project"
-              ? ["No project", threads[1], threads[5], threads[6], threads[7]]
-              : ["Recent", "Pinned", "Personal", "Work"]
-            ).map((s) => (
-              <B
-                c="row"
-                key={s}
-                role="menuitemradio"
-                aria-checked={sections[active] === s}
-                act={() => {
-                  Sections({ ...sections, [active]: s });
-                  closeMenu();
-                }}
-              >
-                {s}
-              </B>
-            ))
-          ) : menu === "Learn more" ? (
-            map(
-              connect || settingsRail
-                ? "Documentation|Help & feedback"
-                : "Documentation|Changelog|Help & feedback",
-              (s, j) => (
+                </Head>
+              )}
+            {menu === "Project filter" ? (
+              [
+                "All projects",
+                ...projectIds.map((j) => threads[j]),
+                "New project",
+              ].map((s, j) => (
                 <B
-                  key={s}
                   c="row"
-                  role="menuitem"
-                  act={() => (j === 1 ? go(198) : M(s))}
+                  key={s}
+                  role={j === 5 ? "menuitem" : "menuitemradio"}
+                  aria-checked={j === 5 ? undefined : project === s}
+                  act={() => (j === 5 ? closeMenu() : pickProject(s))}
                 >
                   {s}
                 </B>
-              ),
-            )
-          ) : menu === "Language" || menu === "Appearance" ? (
-            (menu === "Language" ? langs : ["System", "Light", "Dark"]).map(
-              (s, j) => (
+              ))
+            ) : teamSub && menu === "Switch workspace" ? (
+              [
+                "affectui Pro · Personal",
+                "Personal Free",
+                "Create workspace",
+              ].map((s, j) => (
                 <B
                   key={s}
-                  role="menuitemradio"
-                  aria-label={s}
-                  aria-checked={(menu === "Language" ? lang : theme) === j}
                   c="row"
+                  tabIndex={-1}
+                  role={j === 2 ? "menuitem" : "menuitemradio"}
+                  aria-checked={j === 2 ? undefined : org === j}
+                  aria-label={s}
+                  act={() => closeMenu()}
+                >
+                  {j === 2 ? (
+                    <>
+                      <G n={3} />
+                      {s}
+                    </>
+                  ) : (
+                    <div>
+                      {s.split(" ")[0]}
+                      <small>{s.split(" ").slice(1).join(" ")}</small>
+                    </div>
+                  )}
+                  {space}
+                  {org === j && <G n={12} />}
+                </B>
+              ))
+            ) : menu === "Switch workspace" ? (
+              companies.map((s, j) => (
+                <B
+                  role="menuitemradio"
+                  aria-checked={j === org}
+                  c="row"
+                  key={s}
                   act={() => {
-                    if (menu === "Language") L(j);
-                    else Theme(j);
+                    O(j);
                     closeMenu();
                   }}
                 >
-                  {settingsRail && menu === "Language" && (
-                    <span aria-hidden="true" className={"secFlag flag" + j} />
-                  )}
+                  <Bot n={j} />
                   {s}
                   {space}
-                  {(menu === "Language" ? lang : theme) === j ? "✓" : ""}
+                  {j === org ? "✓" : ""}
                 </B>
-              ),
-            )
-          ) : menu === "Account" ? (
-            accountOptions()
-          ) : (
-            <>
-              <small>{menu} · Demo workspace</small>
-              <B role="menuitem" act={() => closeMenu()}>
-                Done
-              </B>
-            </>
-          )}
-        </Box>
-      )}
+              ))
+            ) : menu === "Workspace" ? (
+              map(
+                "Invite people|Workspace settings|Analytics|Billing|Usage & limits|Members|Learn more|Switch workspace",
+                (s, j) => (
+                  <B
+                    c="row"
+                    role="menuitem"
+                    key={s}
+                    aria-haspopup={j >= 6 ? "menu" : undefined}
+                    act={() =>
+                      j === 7
+                        ? M(s)
+                        : j === 0 || j === 6
+                          ? M(s)
+                          : go([257, 256, 231, 264, 222, 257][j])
+                    }
+                  >
+                    {s}
+                  </B>
+                ),
+              )
+            ) : menu === "Search" ? (
+              <>
+                <input
+                  autoFocus
+                  aria-label="Command"
+                  role="combobox"
+                  aria-controls={panel + "-commands"}
+                  aria-expanded={true}
+                  aria-activedescendant={
+                    paths.length ? panel + "-cmd-" + command : undefined
+                  }
+                  placeholder={
+                    settingsRail ? "Type a command or search…" : "Search…"
+                  }
+                  value={q}
+                  onChange={(e) => {
+                    Q(e.target.value);
+                    Cmd(0);
+                    if (settingsRail)
+                      menuRef.current
+                        ?.querySelector("[role=listbox]")
+                        ?.scrollTo(0, 0);
+                  }}
+                />
+                <V
+                  role="listbox"
+                  id={panel + "-commands"}
+                  aria-label="Commands"
+                >
+                  {paths.map((s, j) => (
+                    <React.Fragment key={s}>
+                      {settingsRail && !q && [0, 5, 7, 11].includes(j) && (
+                        <small className="secCommandsTitle">
+                          {
+                            {
+                              0: "Suggestions",
+                              5: "Share",
+                              7: "General",
+                              11: "Settings",
+                            }[j]
+                          }
+                        </small>
+                      )}
+                      <B
+                        key={s}
+                        onMouseMove={settingsRail ? () => Cmd(j) : undefined}
+                        id={panel + "-cmd-" + j}
+                        role="option"
+                        tabIndex={settingsRail ? -1 : undefined}
+                        aria-selected={command === j}
+                        c={"row " + (command === j ? "sel" : "")}
+                        act={() => runCommand(s)}
+                      >
+                        {settingsRail && (
+                          <G
+                            n={
+                              [9, 22, 12, 13, 6, 5, 14, 14, 13, 7, 30][
+                                commands.indexOf(s)
+                              ] ?? 4
+                            }
+                          />
+                        )}
+                        {s}
+                        {detailedSearch && hints[commands.indexOf(s)] && (
+                          <small>{hints[commands.indexOf(s)]}</small>
+                        )}
+                        {(detailedSearch
+                          ? commands.indexOf(s) >= 0 && commands.indexOf(s) < 5
+                          : j < 5 && !q) && (
+                          <small>
+                            Ctrl{" "}
+                            {(detailedSearch ? commands.indexOf(s) : j) + 1}
+                          </small>
+                        )}
+                      </B>
+                    </React.Fragment>
+                  ))}
+                  {!paths.length && <small>No commands found</small>}
+                </V>
+                {settingsRail && (
+                  <R c="secShortcut">
+                    <kbd>Tab</kbd> to jump between sections{space}
+                    <kbd>Ctrl</kbd>
+                    <kbd>K</kbd> to open
+                  </R>
+                )}
+              </>
+            ) : menu === "Chat" || projectSub ? (
+              <>
+                {projectActions.map((s) => (
+                  <React.Fragment key={s}>
+                    <B
+                      key={s}
+                      role="menuitem"
+                      c="row"
+                      onFocus={() => previewMenu(s)}
+                      onMouseMove={() => previewMenu(s)}
+                      aria-haspopup={
+                        ["Section", "Project"].includes(s) ? "menu" : undefined
+                      }
+                      act={() => {
+                        if (s === "Pin" || s === "Unpin") {
+                          pin(active);
+                          closeMenu();
+                        } else if (s.startsWith("Mark")) {
+                          Unread(
+                            unread.includes(active)
+                              ? unread.filter((n) => n !== active)
+                              : [...unread, active],
+                          );
+                          closeMenu();
+                        } else if (s === "Open project page") go(242);
+                        else if (
+                          s === "Archive" ||
+                          s === "Archive chats" ||
+                          s === "Remove project"
+                        ) {
+                          Archive([...archived, active]);
+                          closeMenu();
+                        } else M(s);
+                      }}
+                    >
+                      {actionName(s)}
+                      {space}
+                      {!connect && ["Section", "Project"].includes(s)
+                        ? "›"
+                        : ""}
+                    </B>
+                    {nested && s === nested && (
+                      <V
+                        role="menu"
+                        c="connectChild"
+                        s={{
+                          position: "absolute",
+                          left: "100%",
+                          top: 22,
+                          background: paper,
+                          padding: 5,
+                          width: 212,
+                          boxShadow: "0 4px 16px #0002",
+                          borderRadius: 10,
+                        }}
+                      >
+                        {subItems.map((opt) => (
+                          <B
+                            key={opt}
+                            role="menuitemradio"
+                            aria-checked={opt === currentSub}
+                            c="row"
+                            act={() => changeSub(opt)}
+                          >
+                            {opt}
+                          </B>
+                        ))}
+                      </V>
+                    )}
+                  </React.Fragment>
+                ))}
+              </>
+            ) : menu === "Rename" ? (
+              <input
+                autoFocus
+                aria-label="Rename chat"
+                value={threads[active]}
+                onChange={(e) =>
+                  D(threads.map((s, j) => (active === j ? e.target.value : s)))
+                }
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") closeMenu();
+                }}
+              />
+            ) : menu === "Section" || menu === "Project" ? (
+              (menu === "Project"
+                ? ["No project", threads[1], threads[5], threads[6], threads[7]]
+                : ["Recent", "Pinned", "Personal", "Work"]
+              ).map((s) => (
+                <B
+                  c="row"
+                  key={s}
+                  role="menuitemradio"
+                  aria-checked={sections[active] === s}
+                  act={() => {
+                    Sections({ ...sections, [active]: s });
+                    closeMenu();
+                  }}
+                >
+                  {s}
+                </B>
+              ))
+            ) : menu === "Learn more" ? (
+              map(
+                (connect || settingsRail) && !teamSub
+                  ? "Documentation|Help & feedback"
+                  : "Documentation|Changelog|Help & feedback",
+                (s, j) => (
+                  <B
+                    key={s}
+                    c="row"
+                    role="menuitem"
+                    tabIndex={settingsRail ? -1 : undefined}
+                    act={() =>
+                      teamRail ? closeMenu() : j === 1 ? go(198) : M(s)
+                    }
+                  >
+                    {s}
+                  </B>
+                ),
+              )
+            ) : menu === "Language" || menu === "Appearance" ? (
+              (menu === "Language" ? langs : ["System", "Light", "Dark"]).map(
+                (s, j) => (
+                  <B
+                    key={s}
+                    role="menuitemradio"
+                    tabIndex={settingsRail ? -1 : undefined}
+                    aria-label={s}
+                    aria-checked={(menu === "Language" ? lang : theme) === j}
+                    c="row"
+                    act={() => {
+                      if (menu === "Language") L(j);
+                      else Theme(j);
+                      closeMenu();
+                    }}
+                  >
+                    {settingsRail && menu === "Language" && (
+                      <span aria-hidden="true" className={"secFlag flag" + j} />
+                    )}
+                    {s}
+                    {space}
+                    {(menu === "Language" ? lang : theme) === j ? "✓" : ""}
+                  </B>
+                ),
+              )
+            ) : menu === "Account" ? (
+              accountOptions()
+            ) : (
+              <>
+                <small>{menu} · Demo workspace</small>
+                <B role="menuitem" act={() => closeMenu()}>
+                  Done
+                </B>
+              </>
+            )}
+          </Box>
+        )}
     </div>
   );
 }

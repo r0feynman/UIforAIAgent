@@ -37,7 +37,7 @@ const url = pathToFileURL(resolve(__dirname, "index.html")).href;
           assert.equal(await p.locator("[data-error]").count(), 0);
         }
         while (queue.length) {
-          const [from, name, to, account] = queue.shift();
+          const [from, name, to, account, occurrence = 0] = queue.shift();
           const log = { from, name, to, account };
           try {
             await p.goto(url + "#" + from);
@@ -53,7 +53,7 @@ const url = pathToFileURL(resolve(__dirname, "index.html")).href;
                   name,
                   exact: true,
                 })
-                .first();
+                .nth(occurrence);
               if (method === "Enter") await button.press("Enter");
               else await button.click();
               await check(to);

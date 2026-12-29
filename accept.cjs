@@ -124,10 +124,53 @@ const cat = require("./catalog.json");
     await page.mouse.up();
     assert.equal(await range.getAttribute("aria-valuenow"), "560");
     await go(225);
+    const teamPanel = root.locator(".teamPanel");
+    await tap("Show all");
+    await tap("Close agent");
+    await tap("Open agent");
+    await button("Show less").waitFor();
+    await root
+      .getByRole("tab", { name: "Builder", exact: true })
+      .press("Delete");
+    assert.ok(
+      await button("Open agent").evaluate((n) => n === document.activeElement),
+    );
+    await tap("Open agent");
+    await button("Show all").waitFor();
+    const teamDivider = root.getByRole("separator", { name: "Resize agent" });
+    await teamDivider.press("Shift+ArrowLeft");
+    assert.equal(await teamDivider.getAttribute("aria-valuenow"), "408");
+    await teamDivider.press("Home");
+    assert.equal(await teamDivider.getAttribute("aria-valuenow"), "300");
+    await root.getByRole("radio", { name: "List", exact: true }).press("Enter");
+    await root.getByRole("button", { name: /^Ops,/ }).press("ArrowDown");
+    assert.ok(
+      await root
+        .getByRole("button", { name: /^Researcher,/ })
+        .evaluate((n) => n === document.activeElement),
+    );
+    await page.keyboard.press("Enter");
+    await teamPanel.getByRole("tab", { name: "Researcher" }).waitFor();
+    await tap("Pause");
+    await tap("Resume");
+    await root.getByRole("button", { name: /^Researcher,.*Idle$/ }).waitFor();
     await tap("New agent");
-    await root.getByLabel("Name", { exact: true }).fill("Test agent");
-    await tap("Create");
-    await root.getByText("Test agent", { exact: true }).waitFor();
+    const teamDialog = root.getByRole("dialog");
+    await teamDialog.getByLabel("Name", { exact: true }).fill("Test agent");
+    assert.ok(await button("Create agent").isDisabled());
+    await teamDialog
+      .getByRole("textbox", { name: "What does it do?" })
+      .fill("Review examples");
+    await teamDialog
+      .getByRole("radio", { name: "GPT-6", exact: true })
+      .press("Space");
+    await tap("Create agent");
+    await teamPanel
+      .getByRole("tab", { name: "Test agent", exact: true })
+      .waitFor();
+    await root
+      .getByText("Test agent joined the team", { exact: true })
+      .waitFor();
     await go(232);
     await tap("Collapse sidebar");
     await tap("Expand sidebar");

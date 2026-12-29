@@ -59,5 +59,18 @@
   ["settings-profile", "Preferences", "settings-preferences", false],
   ["settings-security", "Billing", "settings-subscription", false],
   ["settings-security", "Profile", "settings-profile", false],
-  ["workflow-builder", "Settings", "settings-profile", false]
+  ["workflow-builder", "Settings", "settings-profile", false],
+  ["agents", "Thread", "agent-thread", false],
+  ["agents", "Inbox 2", "inbox", false],
+  ["agents", "Tasks", "agent-tasks", false],
+  ["agents", "Memory", "agent-memory", false],
+  ["agents", "Skills", "agent-skills", false],
+  ["agents", "Schedules", "agent-schedules", false],
+  ["agents", "Activity", "agent-activity", false],
+  ["agents", "Usage", "agent-usage", false],
+  ["agents", "Permissions", "agent-permissions", false],
+  ["agents", "Settings", "settings-profile", false],
+  ["agents", "Message", "agent-thread", false],
+  ["agents", "Skills", "agent-skills", false, 1],
+  ["agents", "Permissions", "agent-permissions", false, 1]
 ]

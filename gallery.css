@@ -7786,7 +7786,7 @@ main.wrap > footer {
   outline: 2px solid var(--blue);
   outline-offset: 2px;
 }
-.xu .layout263 .workspaceMenu:is(.secAccount, .secNested) {
+.xu :is(.layout263, .layout225) .workspaceMenu:is(.secAccount, .secNested) {
   left: 8px;
   bottom: 45px;
   width: 466px;
@@ -7796,8 +7796,8 @@ main.wrap > footer {
   border-radius: 20px;
   color: var(--sec-mid);
 }
-.xu .layout263 .secAccount .xbtn.row,
-.xu .layout263 .secNested .xbtn.row {
+.xu :is(.layout263, .layout225) .secAccount .xbtn.row,
+.xu :is(.layout263, .layout225) .secNested .xbtn.row {
   height: 46px;
   min-height: 46px;
   gap: 13px;
@@ -7811,7 +7811,7 @@ main.wrap > footer {
   color: inherit;
 }
 .xu
-  .layout263
+  :is(.layout263, .layout225)
   :is(.secAccount, .secNested)
   .xbtn.row:is(:hover, :focus, [aria-expanded="true"]) {
   color: var(--sec-dark);
@@ -7819,7 +7819,7 @@ main.wrap > footer {
   outline: none;
 }
 .xu
-  .layout263
+  :is(.layout263, .layout225)
   .secAccount
   .xbtn:is(
     [aria-label="Download apps"],
@@ -7830,7 +7830,7 @@ main.wrap > footer {
   position: relative;
 }
 .xu
-  .layout263
+  :is(.layout263, .layout225)
   .secAccount
   .xbtn:is(
     [aria-label="Download apps"],
@@ -7844,7 +7844,7 @@ main.wrap > footer {
   border-top: 1px solid var(--line);
   content: "";
 }
-.xu .layout263 .secIdentity {
+.xu :is(.layout263, .layout225) .secIdentity {
   font-size: 19px;
   height: 78px;
   padding: 0 15px;
@@ -7854,11 +7854,11 @@ main.wrap > footer {
   border-bottom: 1px solid var(--line);
   margin-bottom: 6px;
 }
-.xu .layout263 .secIdentity small {
+.xu :is(.layout263, .layout225) .secIdentity small {
   font-size: 17px;
   color: var(--sec-low);
 }
-.xu .layout263 .secIdentity span {
+.xu :is(.layout263, .layout225) .secIdentity span {
   display: grid;
   place-items: center;
   border-radius: 50%;
@@ -7869,42 +7869,46 @@ main.wrap > footer {
   font-size: 16px;
   font-weight: 520;
 }
-.xu .layout263 .workspaceMenu.secNested {
+.xu :is(.layout263, .layout225) .workspaceMenu.secNested {
   left: 478px !important;
   bottom: 281px !important;
   width: 245px;
 }
-.xu .layout263 .workspaceMenu.secNested[aria-label="Appearance"] {
+.xu
+  :is(.layout263, .layout225)
+  .workspaceMenu.secNested[aria-label="Appearance"] {
   bottom: 281px !important;
 }
-.xu .layout263 .workspaceMenu.secNested[aria-label="Learn more"] {
+.xu
+  :is(.layout263, .layout225)
+  .workspaceMenu.secNested[aria-label="Learn more"] {
   bottom: 76px !important;
 }
-.xu .layout263 .secFlag {
+.xu :is(.layout263, .layout225) .secFlag {
   width: 23px;
   height: 16px;
   border-radius: 3px;
   background: linear-gradient(#222 33%, #e92330 33% 66%, #ffd647 66%);
 }
-.xu .layout263 .flag0 {
+.xu :is(.layout263, .layout225) .flag0 {
   background:
     linear-gradient(transparent 40%, #ee2935 40% 60%, transparent 60%),
     linear-gradient(90deg, transparent 42%, #ee2935 42% 57%, transparent 57%),
     linear-gradient(35deg, #164584 42%, white 42% 58%, #164584 58%);
 }
-.xu .layout263 .flag2 {
+.xu :is(.layout263, .layout225) .flag2 {
   background: linear-gradient(90deg, #134493 33%, white 33% 66%, #e92330 66%);
 }
-.xu .layout263 .flag3 {
+.xu :is(.layout263, .layout225) .flag3 {
   background: linear-gradient(#c60024 25%, #ffd647 25% 75%, #c60024 75%);
 }
-.xu .layout263 .secBackdrop {
+.xu :is(.layout263, .layout225) .secBackdrop {
   position: absolute;
   inset: 0 auto 0 0;
   width: 1300px;
   background: #0002;
 }
-.xu .layout263 .workspaceMenu.secSearch {
+.xu :is(.layout263, .layout225) .workspaceMenu.secSearch {
   left: 380px !important;
   top: 86px !important;
   width: 540px;
@@ -7914,7 +7918,7 @@ main.wrap > footer {
   padding: 0;
   overflow: hidden;
 }
-.xu .layout263 .secSearch input:not([type]) {
+.xu :is(.layout263, .layout225) .secSearch input:not([type]) {
   width: 100%;
   height: 44px;
   min-height: 44px;
@@ -7924,14 +7928,14 @@ main.wrap > footer {
   font-size: 12px;
   border-bottom: 1px solid var(--line);
 }
-.xu .layout263 .secSearch [role="listbox"] {
+.xu :is(.layout263, .layout225) .secSearch [role="listbox"] {
   flex: 1;
   overflow: auto;
   scrollbar-width: none;
   padding: 6px;
   gap: 0;
 }
-.xu .layout263 .secSearch .xbtn.row {
+.xu :is(.layout263, .layout225) .secSearch .xbtn.row {
   height: 32px;
   min-height: 32px;
   font-size: 12px;
@@ -7940,25 +7944,1002 @@ main.wrap > footer {
   box-shadow: none;
   gap: 8px;
 }
-.xu .layout263 .secSearch .xbtn.row[aria-selected="true"] {
+.xu :is(.layout263, .layout225) .secSearch .xbtn.row[aria-selected="true"] {
   background: var(--hover);
 }
-.xu .layout263 .secSearch .xbtn.row small {
+.xu :is(.layout263, .layout225) .secSearch .xbtn.row small {
   font-size: 11px;
 }
-.xu .layout263 .secCommandsTitle {
+.xu :is(.layout263, .layout225) .secCommandsTitle {
   font-size: 9px;
   text-transform: uppercase;
   letter-spacing: 0.07em;
   padding: 6px;
 }
-.xu .layout263 .secShortcut {
+.xu :is(.layout263, .layout225) .secShortcut {
   height: 36px;
   padding: 0 12px;
   color: var(--sec-low);
   font-size: 11px;
   border-top: 1px solid var(--line);
   gap: 5px;
+}
+
+.xu .layout225 {
+  position: relative;
+  border: 0;
+  --tm: color-mix(in srgb, var(--ink) 52%, transparent);
+  --ta: color-mix(in srgb, var(--ink) 32%, transparent);
+  --tt: color-mix(in srgb, var(--ink) 4%, transparent);
+  --tb: color-mix(in srgb, var(--ink) 8%, transparent);
+  --ts: 0 0 0 1px var(--tb), 0 1px 3px #0001;
+  background: color-mix(in srgb, var(--card) 97%, var(--ink));
+  font-size: 12px;
+}
+.xu .layout225 .xnav {
+  background: transparent !important;
+  gap: 0 !important;
+  padding: 8px !important;
+}
+.xu .layout225 .xnav .xbtn {
+  height: 27px;
+  min-height: 27px;
+  gap: 7px;
+  padding: 3px 6px;
+  color: var(--tm);
+  transition:
+    background-color 0.14s,
+    color 0.14s;
+}
+.xu .layout225 .xnav .xbtn:hover,
+.xu .layout225 .xnav .xbtn.sel {
+  color: var(--ink);
+}
+.xu .layout225 .xnav [aria-label="Search… ⌘K"] {
+  margin: 10px 0;
+  box-shadow: var(--sh);
+  background: var(--card);
+  transition:
+    box-shadow 0.14s,
+    color 0.14s;
+}
+.xu .layout225 .xnav .secGroup {
+  font-size: 11px;
+  color: var(--ta);
+  padding: 12px 6px 4px;
+}
+.xu .layout225 .xnav [aria-label="affectui"] {
+  margin-right: auto;
+  flex: none;
+}
+.xu .layout225 .xnav [aria-label="AM Alex Morgan"] {
+  height: 30px;
+  color: var(--ink);
+}
+.xu .layout225 .xnav [aria-label="Collapse sidebar"] {
+  width: 24px;
+  padding: 4px;
+}
+.xu .layout225 :is(.teamMain, .teamPanel, .teamVeil) button,
+.xu .layout225 .teamRestore {
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+  padding: 0 6px;
+  min-height: 20px;
+  transition:
+    background-color 0.14s,
+    color 0.14s,
+    box-shadow 0.14s,
+    opacity 0.14s;
+}
+.xu .layout225 button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+.xu .layout225 :is(.teamMain, .teamPanel, .teamVeil) button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.xu
+  .layout225
+  :is(.teamMain, .teamPanel, .teamVeil)
+  button:not(:disabled):hover {
+  background: var(--tt);
+  color: var(--ink);
+}
+.xu .layout225 .teamMain,
+.xu .layout225 .teamPanel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 8px 0;
+  position: relative;
+  border-radius: 11px;
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--tt);
+}
+.xu .layout225 .teamMain {
+  flex: 1;
+  margin-right: 5px;
+}
+.xu .layout225 .teamPanel {
+  flex: none;
+  margin-right: 8px;
+  background: color-mix(in srgb, var(--card) 98%, var(--ink));
+}
+.xu .teamPanel .teamResize {
+  left: -8px;
+  width: 11px;
+}
+.xu .layout225 .teamRestore {
+  position: absolute;
+  top: 17px;
+  right: 16px;
+  z-index: 2;
+  color: var(--tm);
+}
+.xu .layout225 .teamToolbar,
+.xu .layout225 .teamDetails header,
+.xu .teamForm :is(header, footer) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.xu .teamToolbar {
+  height: 44px;
+  flex: none;
+  padding: 0 12px;
+  color: var(--tm);
+}
+.xu .layout225 .teamToolbar button {
+  height: 25px;
+  transition:
+    color 0.2s,
+    background-color 0.12s;
+}
+.xu .teamToolbar :is([role="tablist"], [role="radiogroup"]) {
+  position: relative;
+  display: flex;
+  gap: 3px;
+}
+.xu .teamToolbar :is([role="tablist"], [role="radiogroup"]) > i {
+  position: absolute;
+  background: var(--tt);
+  border-radius: 6px;
+  height: 25px;
+  width: 24px;
+  transition:
+    width 0.38s cubic-bezier(0.32, 0.72, 0, 1),
+    transform 0.38s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.xu .teamToolbar [role="tablist"] button {
+  width: 86px;
+  position: relative;
+}
+.xu .teamToolbar [role="tablist"] button:nth-of-type(2) {
+  width: 77px;
+}
+.xu .teamToolbar [role="tablist"] button:nth-of-type(3) {
+  width: 51px;
+}
+.xu .teamToolbar [role="tablist"] button:nth-of-type(4) {
+  width: 71px;
+}
+.xu .teamToolbar [role="tab"] span {
+  font-size: 11px;
+  color: var(--ta);
+}
+.xu .teamToolbar [role="radio"] {
+  width: 24px;
+  position: relative;
+}
+.xu .layout225 .teamToolbar [aria-selected="true"],
+.xu .layout225 .teamToolbar [aria-checked="true"] {
+  color: var(--ink);
+}
+.xu .layout225 :is(.teamMain, .teamPanel, .teamVeil) button.teamSolid {
+  background: var(--ink);
+  color: var(--card);
+  font-weight: 540;
+  min-height: 25px;
+  padding: 0 10px;
+}
+.xu
+  .layout225
+  :is(.teamMain, .teamPanel, .teamVeil)
+  button.teamSolid:hover:not(:disabled) {
+  background: var(--ink);
+  opacity: 0.87;
+  color: var(--card);
+}
+.xu .layout225 .teamScroll {
+  overflow: auto;
+  scrollbar-width: none;
+  min-height: 0;
+  flex: 1;
+}
+.xu .teamCards {
+  margin: 6px auto;
+  width: min(650px, calc(100% - 40px));
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding-bottom: 20px;
+}
+.xu .layout225 .teamCards .teamCard {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 5px;
+  text-align: left;
+  height: 114px;
+  width: 100%;
+  padding: 12px;
+  border-radius: 11px;
+  box-shadow: 0 0 0 1px var(--tb);
+  color: var(--tm);
+  background: var(--card);
+  transition: none;
+}
+.xu .layout225 .teamCards .teamCard:hover {
+  box-shadow:
+    0 0 0 1px var(--ta),
+    0 4px 9px #0001;
+  background: var(--card);
+}
+.xu .teamName,
+.xu .teamMetrics,
+.xu .teamApps,
+.xu .teamTags,
+.xu .teamTags > span,
+.xu .teamMetrics > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.xu .teamName > span:last-child {
+  min-width: 0;
+}
+.xu .teamName > span:last-child > span,
+.xu .teamName b {
+  display: block;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  font-size: 11px;
+}
+.xu .layout225 .teamName b,
+.xu .teamDetails b,
+.xu .teamForm b {
+  font-weight: 530;
+  color: var(--ink);
+  font-size: 12px;
+}
+.xu .teamBadge {
+  font-size: 10px;
+  font-weight: 530;
+  line-height: 18px;
+  border-radius: 6px;
+  padding: 0 7px;
+  align-self: start;
+  justify-self: end;
+  background: #0190fe18;
+  color: #0077d6;
+}
+.xu .state1 .teamBadge {
+  background: var(--tt);
+  color: var(--tm);
+}
+.xu .state2 .teamBadge {
+  background: #f8b00028;
+  color: #955900;
+}
+.xu .state2 .teamName {
+  opacity: 0.55;
+}
+.xu .teamMetrics,
+.xu .teamApps {
+  grid-column: 1/-1;
+  font-size: 11px;
+}
+.xu .teamMetrics {
+  color: var(--ta);
+  gap: 9px;
+}
+.xu .teamMetrics > span:first-child {
+  background: var(--tt);
+  font-size: 10px;
+  color: var(--tm);
+  line-height: 17px;
+  padding: 0 5px;
+  border-radius: 4px;
+  gap: 4px;
+}
+.xu .teamMetrics > span:last-child {
+  border-left: 1px solid var(--tb);
+  padding-left: 8px;
+}
+.xu .teamApps {
+  gap: 0;
+}
+.xu .teamProduct {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+}
+.xu .teamApps .teamProduct {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  margin-right: -4px;
+  background: var(--card);
+  box-shadow: var(--sh);
+}
+.xu .teamApps .teamProduct:last-child {
+  margin-right: 8px;
+}
+.xu .teamSymbol {
+  display: inline-grid;
+  flex: none;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  place-items: stretch;
+  gap: 1px;
+  box-shadow: var(--ts);
+  padding: 4px;
+  border-radius: 5px;
+}
+.xu .teamSymbol i {
+  background: currentColor;
+  border-radius: 1px;
+}
+.xu .teamModelMark {
+  width: 10px;
+  height: 10px;
+  background: currentColor;
+  clip-path: polygon(
+    50% 0,
+    65% 35%,
+    100% 50%,
+    65% 65%,
+    50% 100%,
+    35% 65%,
+    0 50%,
+    35% 35%
+  );
+  display: inline-block;
+}
+.xu .teamCards.isList {
+  grid-template-columns: 1fr;
+  gap: 2px;
+}
+.xu .layout225 .teamCards.isList .teamCard {
+  height: 38px;
+  grid-template-columns: 1.7fr 1fr 0.55fr 1.32fr;
+  border-radius: 6px;
+  padding: 0 9px;
+  box-shadow: none;
+  border-bottom: 1px solid var(--tt);
+}
+.xu .teamCards.isList :is(.teamMetrics, .teamApps) {
+  grid-column: auto;
+}
+.xu .teamCards.isList .teamBadge {
+  align-self: center;
+  justify-self: start;
+}
+.xu .teamBlank {
+  grid-column: 1/-1;
+  color: var(--tm);
+  text-align: center;
+  padding: 60px;
+}
+.xu .teamAnnounce {
+  position: absolute;
+  overflow: hidden;
+  clip-path: inset(100%);
+  height: 1px;
+  width: 1px;
+  white-space: nowrap;
+}
+.xu .teamTab {
+  display: flex;
+  background: var(--card);
+  box-shadow: var(--ts);
+  border-radius: 5px;
+}
+.xu .layout225 .teamTab [tabindex="-1"] {
+  padding: 0 3px;
+}
+.xu .teamDetails {
+  min-height: 0;
+  flex: 1;
+  border-radius: 10px;
+  box-shadow: var(--sh);
+  background: var(--card);
+  overflow: auto;
+  scrollbar-width: none;
+  padding: 20px 19px;
+  color: var(--tm);
+  font-size: 11.5px;
+}
+.xu .teamDetails > header > div {
+  min-width: 0;
+  font-size: 11px;
+}
+.xu .teamDetails > header > div > div {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.xu .teamDetails > header {
+  min-height: 30px;
+}
+.xu .layout225 .teamDetails .teamPause {
+  width: 25px;
+  height: 25px;
+  box-shadow: var(--sh);
+  flex: none;
+}
+.xu .teamDetails dl {
+  display: grid;
+  grid-template-columns: 68px 1fr;
+  row-gap: 8px;
+  margin: 29px 0 0;
+}
+.xu .teamDetails dd {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink);
+  margin: 0;
+}
+.xu .teamOnline,
+.xu .teamTask i {
+  height: 6px;
+  width: 6px;
+  background: #169766;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px #16976612;
+}
+.xu .teamInitials {
+  display: inline-grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: var(--tt);
+  font-size: 9px;
+}
+.xu .teamDetails section {
+  margin-top: 25px;
+}
+.xu .teamDetails section header {
+  height: 20px;
+}
+.xu .teamDetails section header button {
+  padding: 0;
+  font-size: 11px;
+  gap: 2px;
+}
+.xu .teamBars {
+  position: relative;
+  height: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 10px;
+  color: var(--ta);
+}
+.xu .teamBars > div:not(.teamPlot) {
+  background: repeating-linear-gradient(
+      to right,
+      var(--tb) 0 2px,
+      transparent 2px 4px
+    )
+    20px 50% / 100% 1px no-repeat;
+}
+.xu .teamPlot {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  position: absolute;
+  inset: 7px 6px 7px 23px;
+}
+.xu .teamPlot i {
+  width: 3.2%;
+  background: #269bff;
+  border-radius: 2px 2px 0 0;
+  transform-origin: 50% 100%;
+  animation: teamGrow 520ms linear both;
+}
+.xu .teamBars + header {
+  padding-left: 22px;
+  color: var(--ta);
+  font-size: 10px;
+}
+.xu .teamNotes {
+  margin-top: 7px;
+  padding: 10px 13px;
+  border-radius: 9px;
+  color: var(--ink);
+  background: var(--tt);
+  line-height: 1.5;
+}
+.xu .teamShort {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.xu .teamNotes button {
+  margin-top: 4px;
+  padding: 0 !important;
+  color: var(--tm) !important;
+}
+.xu .teamTags {
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 7px;
+}
+.xu .teamTags > span {
+  border-radius: 6px;
+  box-shadow: var(--sh);
+  padding: 3px 6px;
+  font-size: 10.5px;
+  gap: 5px;
+  color: var(--ink);
+}
+.xu .teamTask {
+  margin-top: 6px;
+  color: var(--ta);
+}
+.xu .teamTask b {
+  font-weight: 400;
+  font-size: 11.5px;
+}
+.xu .teamTask .teamRunning {
+  background: var(--card);
+  border: 1px solid #0190fe;
+}
+.xu .teamVeil {
+  position: absolute;
+  inset: 0;
+  z-index: 80;
+  background: #0002;
+  display: grid;
+  place-items: center;
+  animation: teamFade 0.18s linear both;
+}
+.xu .teamForm {
+  width: 416px;
+  padding: 18px 18px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-radius: 15px;
+  box-shadow: 0 20px 50px #0002;
+  background: var(--card);
+  color: var(--tm);
+  font-size: 11.5px;
+  animation: teamRise 0.24s linear both;
+}
+.xu .teamForm header {
+  line-height: 1.35;
+  margin-bottom: 5px;
+}
+.xu .teamForm header b {
+  font-size: 13px;
+}
+.xu .teamForm .teamSymbol {
+  padding: 8px;
+}
+.xu .teamForm input:not([type]),
+.xu .teamForm textarea {
+  outline: none;
+  border: none;
+  border-radius: 7px;
+  background: var(--tt);
+  color: var(--ink);
+  font-size: 12px;
+  padding: 7px 9px;
+  display: block;
+  width: 100%;
+  height: 32px;
+  margin-top: 6px;
+  transition:
+    background-color 0.14s,
+    box-shadow 0.14s;
+}
+.xu .teamForm textarea {
+  height: 50px;
+}
+.xu .teamForm input:not([type]):focus,
+.xu .teamForm textarea:focus {
+  box-shadow: var(--sh);
+  background: var(--card);
+}
+.xu .teamModels,
+.xu .teamColors {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-top: 5px;
+}
+.xu .layout225 .teamModels button {
+  height: 27px;
+  padding: 0 8px;
+}
+.xu .layout225 .teamModels button[aria-checked="true"] {
+  background: var(--tt);
+  color: var(--ink);
+  font-weight: 530;
+}
+.xu .layout225 .teamColors button {
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  margin-right: 2px;
+}
+.xu .teamColors button[aria-checked="true"] {
+  outline: 1.5px solid currentColor;
+  outline-offset: 2px;
+}
+.xu .teamForm footer {
+  margin-top: 15px;
+  gap: 10px;
+}
+.xu .teamForm footer button {
+  height: 29px;
+}
+@keyframes teamFade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes teamGrow {
+  from {
+    transform: scaleY(0);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes teamRise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.xu .layout225 .teamSlot {
+  display: grid;
+  flex: none;
+  grid-template-columns: 1fr;
+  transition: grid-template-columns 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.xu .layout225 .teamClip {
+  min-width: 0;
+  display: flex;
+  position: relative;
+  transition:
+    opacity 260ms 0ms ease,
+    translate 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.xu .layout225 .teamSlot.teamCollapsed {
+  grid-template-columns: 0fr;
+}
+.xu .layout225 .teamCollapsed .teamClip {
+  visibility: hidden;
+  opacity: 0;
+  translate: 32px 0;
+  transition:
+    opacity 0.2s,
+    translate 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s 0.42s;
+}
+.xu .layout225 .teamPanel {
+  height: calc(100% - 16px);
+  flex: none;
+}
+.xu .layout225 .teamItem {
+  animation: teamRise 0.42s linear both;
+}
+.xu .layout225 .teamCard.state0 .teamSymbol i {
+  animation: teamLit 1.2s infinite alternate;
+}
+.xu .layout225 .teamSymbol i:nth-child(2n) {
+  animation-delay: 0.12s;
+}
+.xu .layout225 .teamSymbol i:nth-child(3n) {
+  animation-delay: 0.24s;
+}
+@keyframes teamLit {
+  to {
+    scale: 0.82;
+    filter: brightness(1.3);
+  }
+}
+.xu .layout225 .teamMain .teamToolbar [role="tab"]:hover,
+.xu .layout225 .teamMain .teamToolbar [role="radio"]:hover,
+.xu .layout225 .teamTab [role="tab"]:hover {
+  background: transparent;
+}
+.xu .layout225 .teamMain .teamToolbar .teamSolid {
+  transition: opacity 0.14s;
+}
+.xu .layout225 .teamMain .teamToolbar .teamSolid:not(:disabled):hover {
+  opacity: 0.86;
+}
+.xu .layout225 .teamToolbar .teamTab [tabindex="-1"] {
+  transition: background-color 0.12s;
+}
+.xu .layout225 .teamToolbar .teamTab [tabindex="-1"]:hover {
+  color: var(--tm);
+}
+.xu .layout225 .teamToolbar .teamClosePanel {
+  width: 25px;
+  height: 25px;
+  transition:
+    background-color 0.14s,
+    color 0.14s;
+}
+.xu .layout225 .teamToolbar .teamTab [role="tab"] {
+  padding: 0 10px;
+}
+.xu .layout225 .teamTip {
+  position: absolute;
+  z-index: 10;
+  pointer-events: none;
+  right: 5px;
+  top: 48px;
+  padding: 7px 13px;
+  background: var(--ink);
+  color: var(--card);
+  border-radius: 7px;
+  font-size: 13px;
+  white-space: nowrap;
+  animation: teamFade 0.12s ease;
+}
+.xu .layout225 .teamRestore {
+  top: 17px;
+  right: 15px;
+  width: 25px;
+  height: 25px;
+}
+.xu .layout225 .teamDetails .teamPause:hover {
+  box-shadow: 0 0 0 1px var(--ta);
+  background: var(--card);
+  color: var(--tm);
+}
+.xu .layout225 .teamDetails .teamNotes button {
+  padding: 0 4px !important;
+}
+.xu .layout225 .teamDetails .teamNotes button:hover {
+  color: var(--ink) !important;
+}
+.xu .layout225 .teamDetails section + section {
+  margin-top: 22px;
+}
+.xu .layout225 .teamTags {
+  gap: 5px;
+}
+.xu .layout225 .teamDetails section header button {
+  gap: 1px;
+}
+.xu .layout225 .teamMain .teamToolbar .teamSolid {
+  padding: 0 9px;
+}
+.xu .layout225 .teamCards .teamCard.state2 .teamName {
+  opacity: 0.5;
+}
+
+.xu .layout225 .teamPanel .teamToolbar .teamTab [role="tab"]:hover {
+  background: transparent;
+  color: var(--ink);
+}
+.xu .layout225 .teamRestore {
+  animation: teamFade 260ms ease 160ms both;
+}
+.xu .layout225 .teamSlot .teamResize {
+  height: 100%;
+  width: 10px;
+  left: -7px;
+}
+.xu .layout225 .workspaceMenu.teamWorkspace {
+  top: 43px;
+  left: 8px;
+  bottom: auto;
+  width: 349px;
+}
+.xu .layout225 .teamWorkspace button:nth-child(2),
+.xu .layout225 .teamWorkspace button:nth-child(7),
+.xu .layout225 .teamWorkspace button:nth-child(8) {
+  margin-top: 14px;
+}
+.xu .layout225 .workspaceMenu.secNested.teamWorkspaceSub {
+  left: 363px !important;
+  top: 356px !important;
+  bottom: auto !important;
+}
+.xu
+  .layout225
+  .workspaceMenu.secNested.teamWorkspaceSub[aria-label="Switch workspace"] {
+  top: 422px !important;
+}
+.xu .teamWorkspaceSub .xbtn.row[role="menuitemradio"] {
+  height: 68px;
+}
+.xu .teamWorkspaceSub .xbtn.row small {
+  font-size: 17px;
+}
+.xu .layout225 .workspaceMenu.secAccount .xbtn.row {
+  justify-content: flex-start;
+}
+.xu .layout225 .xnav [aria-label="affectui"] {
+  width: 96px;
+}
+.xu .layout225 .teamItem .teamCard {
+  position: relative;
+}
+
+.xu .layout225 .teamPause {
+  position: relative;
+}
+.xu .layout225 :is(.teamPause, .teamToolbar [role="radio"]):after {
+  content: attr(aria-label);
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  translate: -50% 0;
+  transform: translateY(-3px);
+  opacity: 0;
+  z-index: 3;
+  color: var(--card);
+  background: var(--ink);
+  pointer-events: none;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 12px;
+  transition:
+    opacity 120ms,
+    transform 120ms;
+}
+.xu .layout225 :is(.teamPause, .teamToolbar [role="radio"]):hover:after {
+  opacity: 1;
+  transform: none;
+  transition-delay: 400ms;
+}
+.xu .layout225 .teamMain .teamToolbar [role="radio"]:hover {
+  transition: color 0.2s;
+}
+.xu .layout225 .teamDetails .teamPause:not(:disabled):hover {
+  background: transparent;
+  color: var(--tm);
+  box-shadow: 0 0 0 1px var(--ta);
+}
+.xu
+  .layout225
+  .teamPanel
+  .teamToolbar
+  .teamTab
+  [role="tab"]:not(:disabled):hover {
+  background: transparent;
+  color: var(--ink);
+}
+.xu .layout225 .teamPanel .teamToolbar .teamTab [tabindex="-1"]:hover {
+  background: var(--tt);
+}
+
+.xu .layout225 .teamDetails .teamPause:not(:disabled) {
+  transition: box-shadow 0.14s;
+}
+.xu .layout225 .teamVeil footer button:not(.teamSolid) {
+  transition: background-color 0.14s;
+}
+.xu .layout225 .teamMain .teamToolbar [role="radio"]:focus-visible:after,
+.xu .layout225 .teamPause:focus-visible:after {
+  opacity: 1;
+  transform: none;
+  transition-delay: 400ms;
+}
+.xu .layout225 .teamMain .teamToolbar [role="radiogroup"] > i {
+  background: transparent;
+  transition: transform 0.38s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.xu .layout225 .teamMain .teamToolbar [role="radio"]:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 5px;
+  transition: background-color 0.12s;
+}
+.xu
+  .layout225
+  .teamMain
+  .teamToolbar
+  [role="radio"][aria-checked="true"]:before {
+  background: var(--tb);
+}
+.xu .layout225 .teamItem.teamAdded {
+  animation: teamRise 560ms linear both !important;
+}
+.xu .layout225 .teamAdded .teamSymbol {
+  animation: teamWelcome 0.9s linear 0.22s both;
+}
+@keyframes teamWelcome {
+  0%,
+  100% {
+    transform: none;
+  }
+  35% {
+    transform: scale(1.15) rotate(8deg);
+  }
+  68% {
+    transform: rotate(-5deg);
+  }
+}
+
+.xu .layout225 .teamLogo {
+  width: 16px;
+  height: 16px;
+  background: var(--ink);
+  color: var(--card);
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  flex: none;
+}
+.xu .layout225 .xnav .xbtn[aria-label="affectui"] {
+  gap: 5px;
+  color: var(--ink);
+  padding: 0 5px;
+  font-size: 12px;
+}
+.xu .layout225 .xnav [aria-label="affectui"] b {
+  overflow: visible;
+  color: var(--ink);
+  font-weight: 500;
+}
+.xu .layout225 .teamWorkspaceSub .xbtn.row {
+  white-space: nowrap;
+  gap: 8px;
+  padding: 0 12px;
+}
+.xu .layout225 .teamWorkspaceSub .xbtn.row[role="menuitem"] {
+  border-top: 1px solid var(--tb);
+  border-radius: 0;
+  height: 58px;
+}
+.xu .layout225 .workspaceMenu:is(.teamWorkspaceSub, .secAccount) {
+  box-shadow:
+    0 0 0 1px var(--tb),
+    0 17px 42px #0002;
+}
+.xu .layout225 .workspaceMenu .xbtn.row:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+.xu .layout225 .secSearch .xbtn.row > small + small {
+  margin-left: auto;
+  border: 1px solid var(--tb);
+  padding: 1px 5px;
+  border-radius: 4px;
 }
 
 .xu {
