@@ -2815,6 +2815,67 @@ main.wrap > footer {
   opacity: 0;
 }
 
+.xu[data-motion="1"] .railDock .xbtn[aria-label="Settings"],
+.xu:is([data-motion="4"], [data-motion="14"])
+  .railDock
+  .xbtn[aria-label="Search"] {
+  background: var(--card);
+  color: rgba(0, 0, 0, 0.88);
+  border-color: transparent;
+  box-shadow:
+    0 0 0 0.5px #0000000f,
+    0 1px 1px -1px #0000001a,
+    0 1px 2px #0000000d;
+}
+.xu[data-motion="4"] .railDock .xbtn[aria-label="Search"] {
+  color: rgba(0, 0, 0, 0.45);
+  transition: color 150ms;
+}
+.xu[data-motion="4"] .railDock .xbtn[aria-label="Search"]:hover {
+  color: rgba(0, 0, 0, 0.88);
+}
+.xu[data-motion="4"] .railDock .railItem.flat[title="Connections"] {
+  color: rgba(0, 0, 0, 0.61);
+  background: transparent;
+  transition:
+    background-color 150ms,
+    color 150ms;
+}
+.xu[data-motion="4"] .railDock .railItem.flat[title="Connections"]:hover {
+  color: rgba(0, 0, 0, 0.88);
+  background: rgba(0, 0, 0, 0.035);
+}
+.xu .layout201:not(.insideDark) .xnav .xbtn[aria-label="Search"] {
+  color: rgba(0, 0, 0, 0.45);
+  background: transparent;
+  transition:
+    background-color 140ms,
+    color 140ms;
+}
+.xu .layout201:not(.insideDark) .xnav .xbtn[aria-label="Search"]:hover {
+  color: rgba(0, 0, 0, 0.88);
+  background: rgba(0, 0, 0, 0.03);
+}
+.xu[data-motion="4"] .railDock .railItem[title="Connections"] {
+  border-color: transparent;
+  box-shadow: none;
+  transform: none;
+  transition:
+    background-color 150ms,
+    color 150ms;
+}
+.xu[data-motion="4"] .railDock .railItem.sel[title="Connections"] {
+  color: rgba(0, 0, 0, 0.88);
+  background: rgba(0, 0, 0, 0.05);
+}
+.xu
+  .layout201:not(.insideDark)
+  .xnav
+  .xbtn[aria-label="Search"][aria-expanded="true"] {
+  background: transparent;
+  color: rgba(0, 0, 0, 0.45);
+}
+
 .xu {
   --in: 160ms;
   --out: 160ms;
