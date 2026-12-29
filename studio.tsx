@@ -4357,80 +4357,6 @@ function Edits() {
   );
 }
 
-function VoiceControl() {
-  const [open, O] = state(false),
-    [stop, P] = state(false),
-    [barge, A] = state(false),
-    [options, L] = state([true, true, false]),
-    [hover, H] = state(-1),
-    sec = useClock(stop ? 0 : 1000);
-  return (
-    <Box>
-      <Head
-        a="Billing support"
-        b={"00:" + String(sec % 60).padStart(2, "0")}
-        icon={<Bot />}
-      >
-        <B aria-expanded={open} aria-label="Call settings" act={() => O(!open)}>
-          <G n={4} />
-        </B>
-      </Head>
-      {open && (
-        <V c="soft appear">
-          {map("Show transcript|Noise reduction|Record call", (s, j) => (
-            <Head key={s} a={s}>
-              <Switch
-                aria-label={s}
-                checked={options[j]}
-                onChange={() => L(options.map((a, k) => (k === j ? !a : a)))}
-              />
-            </Head>
-          ))}
-        </V>
-      )}
-      {options[0] && (
-        <p>
-          {barge
-            ? "You · Please check the payment first."
-            : "Atlas · The renewal ran before the switch was applied."}
-        </p>
-      )}
-      <R>
-        <Face />
-        <Wave count={53} active={!stop && barge} />
-      </R>
-      <R c="blue">
-        <Bot />
-        <Wave count={53} active={!stop && !barge} />
-      </R>
-      <R c="wraps">
-        {map("Endpoint|Transcribe|Model|Voice|Network", (s, j) => (
-          <B
-            key={s}
-            onMouseEnter={() => H(j)}
-            onMouseLeave={() => H(-1)}
-            act={() => H(j)}
-          >
-            {s}
-          </B>
-        ))}
-      </R>
-      <small>
-        {hover < 0
-          ? "Answered in 625 ms"
-          : [55, 84, 285, 163, 38][hover] + " ms"}
-      </small>
-      <R>
-        <B aria-pressed={stop} act={() => P(!stop)}>
-          {stop ? "Resume" : "Pause"}
-        </B>
-        <B act={() => A(!barge)}>{barge ? "Continue call" : "Barge in"}</B>
-        {options[2] && <Tag>Demo recording</Tag>}
-      </R>
-    </Box>
-  );
-}
-
 function BillingChoice({ label, value, options, pick, extra = false }) {
   const [visible, O] = state(false),
     [cursor, J] = state(0);
@@ -4548,6 +4474,599 @@ function PriceDetails({ days }) {
         </p>
       )}
     </V>
+  );
+}
+
+const billingLabels = [
+  "Show transcript",
+  "Noise reduction",
+  "Record call",
+  "600 ms",
+  "800 ms",
+  "1,000 ms",
+  "Copy transcript",
+  "Download recording",
+];
+const billingHistory = [
+  "Hi, I have a question about my bill.",
+  "Of course, Maya. What would you like to know?",
+  "It shows a charge I don't recognise.",
+  "Let me look that up for you.",
+  "It's from March, around the fifth.",
+  "I found it – that is your annual plan renewal.",
+  "But I switched to monthly in February.",
+  "You're right, the switch went through on February 12.",
+  "So why was I charged for the year?",
+  "The renewal ran before the switch was applied. I'll fix that.",
+  "Thanks. I think April was charged twice too.",
+  "I can see both April charges. The second one is a duplicate, so I'll refund it right away.",
+  "Great. How long does the refund take?",
+  "Refunds usually land in three to five business days, depending on your bank. You'll also get an email as soon as it is on its way, and if nothing shows up by Friday just reply to it.",
+  "Sorry, could you send that email to my work address instead?",
+  "Of course. I've switched it to your work address and sent the confirmation there.",
+  "Perfect, thank you!",
+  "You're welcome. Have a great day!",
+];
+const billingCycle = [
+  { listen: 0, think: 0, talk: 0, stop: 900, parts: [175, 70, 220, 115, 45] },
+  {
+    listen: 900,
+    think: 4210,
+    talk: 4780,
+    stop: 10580,
+    parts: [180, 70, 210, 120, 45],
+  },
+  {
+    listen: 10580,
+    think: 13420,
+    talk: 14480,
+    stop: 20700,
+    parts: [190, 80, 560, 170, 60],
+  },
+  {
+    listen: 21090,
+    think: 25380,
+    talk: 25970,
+    stop: 30560,
+    parts: [170, 60, 230, 110, 40],
+  },
+  {
+    listen: 30560,
+    think: 31900,
+    talk: 32440,
+    stop: 35500,
+    parts: [160, 55, 190, 105, 40],
+  },
+];
+const billingMetrics = ["Endpoint", "Transcribe", "Model", "Voice", "Network"];
+const billingColors = ["#c2c2c2", "#5936ff", "#0496ff", "#f30074", "#ff85bd"];
+const billMs = (v: number) => Math.round(v).toLocaleString("en-US") + " ms";
+function BillingBadge({
+  parts,
+  x,
+  limit,
+  plain = false,
+}: {
+  parts: number[];
+  x: number;
+  limit: number;
+  plain?: boolean;
+}) {
+  const total = parts.reduce((a, b) => a + b, 0);
+  const fractions = parts.map((v) => (100 * v) / total);
+  const points = fractions.map(Math.floor);
+  const allocate = 100 - points.reduce((a, b) => a + b, 0);
+  const order = parts.map((_, j) => j);
+  order
+    .sort((a, b) => (fractions[b] % 1) - (fractions[a] % 1))
+    .slice(0, allocate)
+    .forEach((j) => points[j]++);
+  order.sort((a, b) => parts[b] - parts[a]);
+  const amount = billMs(total),
+    over = total > limit;
+  const diff = billMs(total - limit) + " over";
+  const info = order.map((j) => billingMetrics[j] + " " + points[j] + "%");
+  return (
+    <div className="bcAnswer" style={{ left: x }}>
+      <button
+        className="bcWait"
+        aria-label={
+          "Answered in " +
+          amount +
+          (over ? ", " + diff + " budget" : "") +
+          (plain ? "" : " – " + info.join(", "))
+        }
+      >
+        {amount}
+      </button>
+      <div className="bcTip">
+        <strong>{amount}</strong> {over ? diff : "voice to voice"}
+        {!plain && (
+          <>
+            <hr />
+            <div className="bcTipRows">
+              {order.map((k) => (
+                <div key={k}>
+                  <i style={{ background: billingColors[k] }} />
+                  {billingMetrics[k]} <strong>{points[k]}%</strong>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+function BillingDemo() {
+  const [ms, setMs] = state(0),
+    [paused, pause] = state(false),
+    [menu, expand] = state(false),
+    [enabled, toggle] = state([true, true, false]),
+    [limit, budget] = state(800);
+  const [cuts, cut] = state<Record<number, { at: number; count: number }>>({});
+  const [point, mark] = state(-1),
+    [cycle, repeat] = state(0);
+  const [hot, setHot] = state(0);
+  const root = useRef<HTMLDivElement>(null),
+    host = useRef<HTMLDivElement>(null),
+    next = useRef<HTMLButtonElement>(null),
+    trigger = useRef<HTMLButtonElement>(null);
+  const entries = useRef<HTMLButtonElement[]>([]),
+    last = useRef(0),
+    elapsed = useRef(0);
+  const at = useRef(0),
+    queued = useRef(false);
+  const turn = Math.max(
+      0,
+      billingCycle.findLastIndex((s) => s.listen <= ms),
+    ),
+    part = billingCycle[turn];
+  const stopped = ms >= 35500;
+  const interrupted = !!cuts[turn] || (turn === 2 && ms >= part.stop);
+  const speaking = turn > 0 && ms >= part.talk && !interrupted && !stopped;
+  const thinking = turn > 0 && ms >= part.think && ms < part.talk;
+  const mode = paused
+    ? "Paused"
+    : stopped
+      ? "Ended"
+      : thinking
+        ? "Thinking"
+        : speaking
+          ? "Speaking"
+          : "Listening";
+  const responding = turn === 0 || ms >= part.talk;
+  const latency = responding ? turn : Math.max(0, turn - 1);
+  const values = billingCycle[latency].parts;
+  const sum = values.reduce((v, x) => v + x, 0),
+    percent = values.map((n) => Math.round((n * 100) / sum));
+  const measured = thinking ? Math.round(ms - part.think) : sum;
+  const amount = billMs(measured),
+    diff = billMs(Math.abs(limit - sum)) + (sum > limit ? " over" : " under");
+  const progress =
+    latency === 0
+      ? 1
+      : Math.min(1, Math.max(0, (ms - billingCycle[latency].talk) / 420));
+  const displayValues = values.map((v, k) =>
+    Math.round(
+      v +
+        ((billingCycle[latency - 1]?.parts[k] ?? v) - v) * (1 - progress) ** 3,
+    ),
+  );
+  const starts = billingCycle.map((v, k) => {
+    const offset = Object.entries(cuts).reduce(
+      (s, [j, c]) =>
+        +j >= k ? s : s + billingCycle[+j + 1].listen - 390 - c.at,
+      0,
+    );
+    return v.talk - offset;
+  });
+  const badges = starts.flatMap((start, k) => {
+    if (k === 0) return [];
+    const age = elapsed.current - start;
+    const parts = billingCycle[k].parts;
+    const duration = parts.reduce((a, b) => a + b, 0);
+    const left = 304 - (duration - 625) * 0.034 - age * 0.049;
+    return k <= latency && age >= -40 && left >= -17
+      ? [<BillingBadge key={k} parts={parts} x={left} limit={limit} />]
+      : [];
+  });
+  const words = (s: string, n: number) => s.split(" ").slice(0, n).join(" ");
+  const line = 8 + turn * 2;
+  const prompt = words(
+    billingHistory[line],
+    1 +
+      Math.floor(Math.max(0, ms - part.listen - (turn === 1 ? 150 : 0)) / 360),
+  );
+  const spoken = Math.max(1, Math.floor((ms - part.talk) / 330) + 1);
+  const past = (n: number) => !!cuts[n] || n === 2;
+  const response = (n: number) =>
+    words(billingHistory[9 + n * 2], cuts[n]?.count ?? (n === 2 ? 19 : 100));
+  const question = responding ? billingHistory[line] : prompt;
+  const reply = responding
+    ? turn === 0 || stopped
+      ? billingHistory[line + 1]
+      : interrupted
+        ? response(turn)
+        : words(billingHistory[line + 1], spoken + 6)
+    : response(turn - 1);
+  const shortened = responding ? interrupted : past(turn - 1);
+  const announcement = responding
+    ? "Maya: " + question
+    : "Atlas: " + reply + (shortened ? " (interrupted)" : "");
+  const seconds = Math.floor(
+    (96000 + Math.min(35500, elapsed.current + 30)) / 1000,
+  );
+  const time =
+    String(Math.floor(seconds / 60)).padStart(2, "0") +
+    ":" +
+    String(seconds % 60).padStart(2, "0");
+  function reset(loop = false) {
+    queued.current = false;
+    repeat((n) => (loop ? n + 1 : 0));
+    elapsed.current = 0;
+    at.current = 0;
+    last.current = performance.now();
+    cut({});
+    setMs(0);
+    pause(false);
+    expand(false);
+  }
+  useEffect(() => {
+    last.current = performance.now();
+    if (paused) return;
+    const id = setInterval(() => {
+      const now = performance.now(),
+        dt = now - last.current;
+      last.current = now;
+      at.current += dt;
+      if (at.current < 35500) elapsed.current += dt;
+      if (at.current >= 39500) reset(true);
+      else setMs(Math.round(at.current));
+    }, 33);
+    return () => clearInterval(id);
+  }, [paused]);
+  useEffect(() => {
+    if (!menu) return;
+    entries.current[0]?.focus({ preventScroll: true });
+    function outside(e: PointerEvent) {
+      if (!host.current?.contains(e.target as Node)) expand(false);
+    }
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, [menu]);
+
+  function togglePause() {
+    if (paused && queued.current) {
+      queued.current = false;
+      interrupt(true);
+    }
+    pause(!paused);
+  }
+  function interrupt(resuming = false) {
+    if (!speaking) return;
+    if (paused && !resuming) {
+      queued.current = true;
+      return;
+    }
+    cut((a) => ({ ...a, [turn]: { at: ms, count: spoken } }));
+    at.current =
+      turn < 4 ? billingCycle[turn + 1].listen - 390 : part.stop - 390;
+    setMs(at.current);
+  }
+  function close(focus = true) {
+    expand(false);
+    if (focus) trigger.current?.focus({ preventScroll: true });
+  }
+  function option(j: number) {
+    if (j < 3) toggle((v) => v.map((x, k) => (k === j ? !x : x)));
+    else if (j < 6) budget((j - 3) * 200 + 600);
+    else {
+      if (j === 6) {
+        const lines = billingHistory.slice(0, line);
+        lines.push(question);
+        if (responding) lines.push(billingHistory[line + 1]);
+        navigator.clipboard?.writeText(lines.join("\n")).catch(() => {});
+      }
+      close();
+    }
+  }
+  function move(e: React.KeyboardEvent, j: number) {
+    const dest: Record<string, number> = {
+      ArrowUp: (j + 7) % 8,
+      ArrowDown: (j + 1) % 8,
+      Home: 0,
+      End: 7,
+    };
+    if (e.key in dest) {
+      e.preventDefault();
+      entries.current[dest[e.key]]?.focus({ preventScroll: true });
+    } else if (e.key === "Tab") {
+      e.preventDefault();
+      close(false);
+      if (e.shiftKey) trigger.current?.focus({ preventScroll: true });
+      else
+        root.current
+          ?.querySelector<HTMLElement>(".bcWait,.bcMetric")
+          ?.focus({ preventScroll: true });
+    }
+  }
+  const name = (human: boolean) => (
+    <span className="bcName">
+      {human ? (
+        <img width="16" height="16" src={portrait(0)} alt="" />
+      ) : (
+        <i className="bcLogo" />
+      )}
+      {human ? "Maya" : "Atlas"}
+    </span>
+  );
+  function chat(human: boolean) {
+    const fade = !human && responding && !interrupted && !stopped && turn !== 0;
+    const text = human ? question : reply;
+    const current = fade
+      ? text.split(" ").map((s, k) => (
+          <span key={line + "-" + k} data-new={k >= spoken}>
+            {k ? " " : ""}
+            {s}
+          </span>
+        ))
+      : text;
+    return (
+      <div key={human ? "maya" : "atlas"} className="bcRow">
+        {name(human)}
+        <div
+          ref={(el) => {
+            if (el) el.scrollTop = el.scrollHeight;
+          }}
+        >
+          {current}
+          {!human && shortened && <small>Interrupted</small>}
+        </div>
+      </div>
+    );
+  }
+  function wave(human: boolean) {
+    const position = ms - part.listen;
+    const stopTime = part.think - part.listen;
+    const speakTime = part.talk - part.listen;
+    return (
+      <div className="bcWave">
+        {name(human)}
+        <div>
+          {series(80, (k) => {
+            const time = position - (79 - k) * 93;
+            const on = human
+              ? (time >= 0 && time < stopTime) || (turn === 1 && time < -6150)
+              : (time >= speakTime && !interrupted) ||
+                (time < -1750 && time > -5250);
+            const level = on
+              ? 4 +
+                Math.floor(
+                  (human ? 19 : 22) *
+                    rnd(2 * (k - Math.floor(ms / 93)) + (human ? 13 : 24)) **
+                      0.54,
+                )
+              : 2;
+            return (
+              <i
+                key={k}
+                style={{
+                  height: level,
+                  background: on ? (human ? "#666" : "#5d9bff") : "#eee",
+                }}
+              />
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div
+      className="isDesk bcDesk"
+      ref={root}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") {
+          e.stopPropagation();
+          if (menu) close();
+        }
+        if (e.key === "r" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          e.preventDefault();
+          reset();
+          (e.target as HTMLElement).blur();
+        }
+      }}
+    >
+      <section className="bcCard">
+        <div className="bcHeader">
+          <i className="bcLogo" data-glow={thinking || speaking}>
+            {series(5, (j) => (
+              <b key={j} style={{ animationDelay: j * 120 + "ms" }} />
+            ))}
+          </i>
+          <strong>Atlas</strong>
+          <span>Billing support</span>
+          <div className="bcOptions" ref={host}>
+            <button
+              aria-label="Call settings"
+              aria-haspopup="menu"
+              aria-expanded={menu}
+              ref={trigger}
+              onClick={() => expand(!menu)}
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+              >
+                <path d="M1.5 4.5h13m-13 7h13" />
+                <circle cx="5.5" cy="4.5" r="1.5" fill="white" />
+                <circle cx="10.5" cy="11.5" r="1.5" fill="white" />
+              </svg>
+            </button>
+            <div
+              hidden={!menu}
+              role={menu ? "menu" : undefined}
+              aria-label="Call settings"
+              className="bcPopup"
+            >
+              {billingLabels.map((text, j) => {
+                const checked =
+                  j < 3 ? enabled[j] : limit === 600 + 200 * (j - 3);
+                return (
+                  <React.Fragment key={text}>
+                    {j === 0 && <div>Call</div>}
+                    {(j === 3 || j === 6) && <hr />}
+                    {j === 3 && <div>Latency budget</div>}
+                    <button
+                      role={j < 6 ? "menuitemcheckbox" : "menuitem"}
+                      tabIndex={-1}
+                      aria-checked={j < 6 ? checked : undefined}
+                      ref={(el) => {
+                        if (el) entries.current[j] = el;
+                      }}
+                      onClick={() => option(j)}
+                      onKeyDown={(e) => move(e, j)}
+                      onFocus={() => setHot(j)}
+                      onMouseEnter={() => setHot(j)}
+                      data-hot={hot === j}
+                    >
+                      <G n={[5, 19, 31, 8, 8, 8, 20, 15][j]} z={14} />
+                      <span>{text}</span>
+                      {j < 6 && checked && <G n={12} z={13} />}
+                    </button>
+                  </React.Fragment>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+        <div className="bcTurn">
+          <strong>Turn {turn + 5}</strong>
+          <span role="status" data-mode={mode}>
+            {mode}
+          </span>
+        </div>
+        <div
+          className="bcDialog"
+          style={{
+            height: enabled[0]
+              ? 76 + (turn === 3 && speaking && spoken >= 6 ? 20 : 0)
+              : 0,
+          }}
+        >
+          <div
+            style={{
+              opacity: enabled[0] ? 1 : 0,
+              transform: enabled[0] ? "none" : "translateY(-4px)",
+            }}
+          >
+            {enabled[0] &&
+              (responding
+                ? [chat(true), chat(false)]
+                : [chat(false), chat(true)])}
+          </div>
+        </div>
+        <div className="bcWaves">
+          {wave(true)}
+          {wave(false)}
+          <div className="bcMiddle">
+            {cycle > 0 && ms < 3600 && (
+              <BillingBadge
+                plain
+                x={160 - ms * 0.049}
+                limit={limit}
+                parts={[cycle === 1 ? 540 : 450]}
+              />
+            )}
+            {badges}
+            {thinking && <span className="bcPending">{amount}</span>}
+          </div>
+        </div>
+        <div className="bcBreakdown">
+          <div className="bcReadout">
+            <strong>{measured.toLocaleString("en-US")}</strong> ms{" "}
+            <span>voice to voice</span>
+            <span data-high={sum > limit} data-busy={thinking}>
+              {thinking ? "Measuring" : diff}
+            </span>
+          </div>
+          <div className="bcMeter">
+            {values.map((n, k) => (
+              <i
+                key={k}
+                style={{
+                  width: (n / Math.max(sum, 1000)) * 100 + "%",
+                  background: billingColors[k],
+                  opacity: point === -1 || point === k ? 1 : 0.27,
+                }}
+              />
+            ))}
+            <b style={{ left: (100 * limit) / Math.max(1000, sum) + "%" }} />
+          </div>
+          <div className="bcGrid">
+            {billingMetrics.map((s, j) => (
+              <div
+                className="bcMetric"
+                key={s}
+                tabIndex={0}
+                aria-label={
+                  s +
+                  ": " +
+                  billMs(values[j]) +
+                  ", " +
+                  percent[j] +
+                  "% of the wait"
+                }
+                data-active={point === j}
+                data-dim={point >= 0 && point !== j}
+                onMouseEnter={() => mark(j)}
+                onMouseLeave={() => mark(-1)}
+                onFocus={() => mark(j)}
+                onBlur={() => mark(-1)}
+              >
+                <span style={{ color: billingColors[j] }}>
+                  <G n={[31, 5, 30, 19, 0][j]} z={14} />
+                </span>
+                {s}
+                <strong>{billMs(displayValues[j])}</strong>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="isHidden" aria-live="polite">
+          {announcement}
+        </div>
+        <div className="bcFooter">
+          {stopped && <strong>Call ended</strong>}
+          {[
+            time,
+            turn + 5 + " turns",
+            "P50 " + billMs(latency === 0 || latency === 2 ? 630 : 625),
+          ].map((s, k) => (
+            <span key={k}>
+              <G n={[23, 6, 8][k]} z={13} />
+              {s}
+            </span>
+          ))}
+          {!stopped && (
+            <>
+              <button ref={next} aria-pressed={paused} onClick={togglePause}>
+                <G n={paused ? 27 : 26} z={14} />
+                {paused ? "Resume" : "Pause"}
+              </button>
+              <button onClick={() => interrupt()}>
+                <G n={19} z={14} />
+                Barge in
+              </button>
+            </>
+          )}
+        </div>
+      </section>
+    </div>
   );
 }
 
@@ -10792,7 +11311,8 @@ function Frame({ index, clean, big }) {
   const base = [
     0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 15, 18, 19, 31, 37, 38, 41, 42, 44, 48,
     52, 53, 54, 59, 60, 65, 67, 68, 71, 75, 77, 78, 79, 82, 84, 96, 116, 121,
-    123, 128, 132, 135, 144, 145, 150, 151, 155, 162, 163, 166, 167, 171, 175,
+    123, 128, 132, 135, 144, 145, 150, 151, 155, 162, 163, 166, 167, 171, 173,
+    175,
   ].includes(index)
     ? 894
     : screen
@@ -10914,7 +11434,7 @@ export function Preview({ i, clean = true }) {
   if (i === 67) return <ApprovalGates />;
   if (i === 68) return <Autonomy />;
   if (i === 116) return <Edits />;
-  if (i === 173) return <VoiceControl />;
+  if (i === 173) return <BillingDemo />;
   if (i === 82) return <ReviewComments />;
   if (i === 129) return <ModelPick />;
   if (i === 79) return <LiveSession solo />;
@@ -41100,7 +41620,7 @@ function Widget({ i, clean = true }) {
   if (i === 95) return <RangeSelect />;
   if (i === 75) return <DiaryCalendar />;
   if ([80, 81, 117, 129].includes(i)) return <Picker i={i} />;
-  if ([65, 77, 78, 122, 149, 160, 173].includes(i)) return <Chat i={i} />;
+  if ([65, 77, 78, 122, 149, 160].includes(i)) return <Chat i={i} />;
   if (i === 66) return <Approve i={i} clean={clean} />;
   if ([68, 104, 116, 118, 138, 151, 158].includes(i)) return <Form i={i} />;
   if (i === 94) return <Sheet i={i} />;
@@ -41269,7 +41789,6 @@ function Chat({ i = 77, initial = "", full = i === 77, screen = i }) {
     [model, A] = state(0),
     [hold, H] = state(false);
   const mail = i === 122,
-    voice = i === 173,
     answer = [78, 149].includes(i),
     feed = i === 79 || i === 82;
   const msg = mail
@@ -41344,27 +41863,6 @@ function Chat({ i = 77, initial = "", full = i === 77, screen = i }) {
           }
         </small>
       </V>
-    );
-  if (voice)
-    return (
-      <Box>
-        <Head a="Atlas　 ·　 Billing support" icon={<Bot />}>
-          <B act={() => H(!hold)}>{hold ? "Resume" : "Pause"}</B>
-        </Head>
-        <p>Atlas　　 The renewal ran before the switch was applied.</p>
-        <p>Maya　　 Thanks, I will check now.</p>
-        <R>
-          <Face />
-          <Wave active={!hold} />
-          <small>04.3s</small>
-        </R>
-        <R c="blue">
-          <Bot />
-          <Wave active={!hold} count={49} />
-          <small>02.8s</small>
-        </R>
-        <small>625 ms　 ·　 176 ms audio latency</small>
-      </Box>
     );
   if (mail)
     return (

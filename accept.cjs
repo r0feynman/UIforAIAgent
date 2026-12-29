@@ -3536,8 +3536,104 @@ const cat = require("./catalog.json");
       assert.equal(await root.locator(".qlThread").count(), 0);
     }
 
+    await go(173);
+    {
+      const pause = button("Pause"),
+        resume = button("Resume");
+      const settings = button("Call settings");
+      const menu = root.getByRole("menu", { name: "Call settings" });
+      const toggles = menu.getByRole("menuitemcheckbox");
+      const state = root.getByRole("status");
+      const metric = root.locator(".bcMetric");
+      await pause.press("Enter");
+      await root.getByText("Paused", { exact: true }).waitFor();
+      assert.equal(await resume.getAttribute("aria-pressed"), "true");
+      await settings.click();
+      assert.equal(await toggles.count(), 6);
+      assert.equal(await menu.getByRole("menuitem").count(), 2);
+      assert.ok(
+        await toggles.first().evaluate((el) => el === document.activeElement),
+      );
+      await page.keyboard.press("ArrowUp");
+      assert.ok(
+        await menu
+          .getByRole("menuitem", { name: "Download recording" })
+          .evaluate((el) => el === document.activeElement),
+      );
+      await page.keyboard.press("Home");
+      await page.keyboard.press("Space");
+      assert.equal(await toggles.first().getAttribute("aria-checked"), "false");
+      await page.keyboard.press("ArrowDown");
+      await page.keyboard.press("Enter");
+      assert.equal(await toggles.nth(1).getAttribute("aria-checked"), "false");
+      await toggles.nth(2).click();
+      await toggles.nth(3).click();
+      assert.equal(await toggles.nth(3).getAttribute("aria-checked"), "true");
+      assert.equal(await toggles.nth(4).getAttribute("aria-checked"), "false");
+      await root.getByText("25 ms over", { exact: true }).first().waitFor();
+      await page.keyboard.press("Escape");
+      assert.equal(await settings.getAttribute("aria-expanded"), "false");
+      assert.ok(await settings.evaluate((el) => el === document.activeElement));
+      await settings.press("Enter");
+      assert.deepEqual(
+        await toggles.evaluateAll((a) =>
+          a.map((n) => n.getAttribute("aria-checked")),
+        ),
+        ["false", "false", "true", "true", "false", "false"],
+      );
+      await toggles.first().click();
+      await page.keyboard.press("Tab");
+      assert.ok(
+        await metric.first().evaluate((el) => el === document.activeElement),
+      );
+      for (let k = 0; k < 5; k++) {
+        await metric.nth(k).focus();
+        assert.equal(await metric.nth(k).getAttribute("data-active"), "true");
+      }
+      await root.evaluate((el) => {
+        el.textWrites = [];
+        Object.defineProperty(navigator, "clipboard", {
+          configurable: true,
+          value: { writeText: async (text) => el.textWrites.push(text) },
+        });
+      });
+      await settings.click();
+      await menu.getByRole("menuitem", { name: "Copy transcript" }).click();
+      assert.match(
+        await root.evaluate((el) => el.textWrites[0]),
+        /annual plan renewal/,
+      );
+      await resume.click();
+      await root.getByText("Speaking", { exact: true }).waitFor();
+      await pause.click();
+      const answer = root.getByRole("button", { name: /^Answered in/ }).first();
+      await page.mouse.move(1, 1);
+      await answer.focus();
+      assert.match(await answer.getAttribute("aria-label"), /over budget/);
+      await answer.press("Escape");
+      const hint = root.locator(".bcTip").first();
+      await page.waitForTimeout(220);
+      assert.equal(
+        await hint.evaluate((el) => getComputedStyle(el).opacity),
+        "1",
+      );
+      await page.keyboard.press("Tab");
+      await page.waitForTimeout(220);
+      assert.equal(
+        await hint.evaluate((el) => getComputedStyle(el).opacity),
+        "0",
+      );
+      const before = await root.locator(".bcDialog").innerText();
+      await tap("Barge in");
+      assert.equal(await root.locator(".bcDialog").innerText(), before);
+      assert.equal(await state.innerText(), "Paused");
+      await tap("Resume");
+      await root.getByText("Interrupted", { exact: true }).first().waitFor();
+      await root.getByText("Turn 7", { exact: true }).waitFor();
+    }
+
     assert.deepEqual(errors, []);
-    console.log("329 interaction scenarios passed");
+    console.log("343 interaction scenarios passed");
   } finally {
     await browser.close();
   }
