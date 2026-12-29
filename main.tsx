@@ -361,7 +361,12 @@ function App() {
         document.querySelector("[role=dialog],dialog[open],[role=menu]")
       )
         return;
-      if (e.key === "Escape" && view) go("");
+      if (
+        e.key === "Escape" &&
+        view &&
+        !document.querySelector('.detail [data-recording="true"]')
+      )
+        go("");
       if (view && e.target === document.body && e.key === "ArrowRight") step(1);
       if (view && e.target === document.body && e.key === "ArrowLeft") step(-1);
       if (e.key === "/" && !view) {

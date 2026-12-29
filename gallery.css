@@ -2051,6 +2051,23 @@ main.wrap > footer {
   opacity: 0.85;
 }
 
+.xu .railBlock .railDock .xbtn {
+  min-width: 0;
+}
+.xu .railBlock .railItem .trunc {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  display: block;
+}
+.xu .railBlock .railItem .trunc small {
+  display: block;
+}
+.xu .xdesktop .xnav[style*="padding: 5px"] .xbtn {
+  padding-inline: 4px;
+  min-width: 0;
+  justify-content: center;
+}
+
 .xu {
   --in: 160ms;
   --out: 160ms;

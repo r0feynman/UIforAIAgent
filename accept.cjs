@@ -128,6 +128,18 @@ const cat = require("./catalog.json");
     await tap("Channels");
     await tap("Slack Connect");
     await go(77);
+    await tap("Voice input");
+    await tap("Discard recording");
+    const focusedMessage = () =>
+      root
+        .getByLabel("Message", { exact: true })
+        .evaluate((b) => document.activeElement === b);
+    assert.ok(await focusedMessage());
+    await tap("Voice input");
+    await page.keyboard.press("Escape");
+    await button("Discard recording").waitFor();
+    await button("Discard recording").press("Enter");
+    assert.ok(await focusedMessage());
     await button("Auto").focus();
     await page.keyboard.press("Enter");
     const popup = root.getByRole("listbox", { name: "Select a model" });
@@ -184,7 +196,7 @@ const cat = require("./catalog.json");
 
     await go(228);
     await tap("Expand sidebar");
-    await tap("Alex Morgan");
+    await tap("AM Alex Morgan");
     const menuItem = (name) =>
       root.getByRole("menuitem", { name, exact: true });
     await menuItem("Language").waitFor();
@@ -195,13 +207,18 @@ const cat = require("./catalog.json");
     await menuItem("Language").waitFor();
     await page.keyboard.press("Escape");
     assert.ok(
-      await button("Alex Morgan").evaluate((b) => document.activeElement === b),
+      await button("AM Alex Morgan").evaluate(
+        (b) => document.activeElement === b,
+      ),
     );
     await page.keyboard.press("Control+k");
     await root.getByRole("combobox", { name: "Command" }).fill("Billing");
     await page.keyboard.press("Enter");
     await button("Back to demo").waitFor();
     await go(265);
+    await tap("Zoom in");
+    await tap("Zoom 113%, reset to 100%");
+    await button("Zoom 100%, reset to 100%").waitFor();
     const canvas = root.getByLabel("Workflow canvas", { exact: true });
     const nodeCount = () => canvas.locator("[data-node]").count();
     assert.equal(await nodeCount(), 7);
@@ -224,6 +241,7 @@ const cat = require("./catalog.json");
     await go(265);
     const source = button("AI Agent");
     await source.dragTo(canvas);
+    await button("AI Agent, Agent, 0 tools").waitFor();
     assert.equal(await nodeCount(), 8);
     await page.keyboard.press("Control+z");
     assert.equal(await nodeCount(), 8);

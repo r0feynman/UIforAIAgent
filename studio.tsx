@@ -2908,6 +2908,11 @@ function Composer({ text, T, send, full = false }) {
     box = useRef(null),
     upload = useRef(null),
     ticks = useClock(rec ? 1000 : 0);
+  const recorded = useRef(false);
+  useLayoutEffect(() => {
+    if (!rec && recorded.current) ref.current?.focus({ preventScroll: true });
+    recorded.current = rec;
+  }, [rec]);
   const menus = {
     Add: [
       "Files and folders",
@@ -3012,7 +3017,7 @@ function Composer({ text, T, send, full = false }) {
     }
     Parent(false);
     M("");
-    requestAnimationFrame(() => opener.current?.focus({ preventScroll: true }));
+    opener.current?.focus({ preventScroll: true });
   }
   useLayoutEffect(() => {
     if (!menu) return;
@@ -3041,10 +3046,7 @@ function Composer({ text, T, send, full = false }) {
     if (e.key === "Escape" && (menu || rec)) {
       e.stopPropagation();
       e.preventDefault();
-      if (rec) {
-        Vc(false);
-        requestAnimationFrame(() => ref.current?.focus());
-      } else dismiss(true);
+      if (menu) dismiss(true);
       return;
     }
     if (!menu || e.nativeEvent.isComposing) return;
@@ -3108,7 +3110,12 @@ function Composer({ text, T, send, full = false }) {
   }
 
   return (
-    <div ref={box} onKeyDown={key} className="draftArea">
+    <div
+      ref={box}
+      onKeyDown={key}
+      className="draftArea"
+      data-recording={rec || undefined}
+    >
       <Box s={{ padding: 12, gap: 9 }}>
         <input
           ref={upload}
@@ -3128,13 +3135,67 @@ function Composer({ text, T, send, full = false }) {
             ))}
           </R>
         )}
-        {rec ? (
-          <V c="appear">
-            <Wave count={38} />
-            <R>
-              <small>{ticks}s · Demo</small>
-              {space}
-              <B aria-label="Discard recording" act={() => Vc(false)}>
+        <textarea
+          ref={ref}
+          aria-label="Message"
+          rows={2}
+          style={{
+            resize: "none",
+            border: 0,
+            width: "100%",
+            background: "transparent",
+          }}
+          placeholder="Start by typing…"
+          value={text}
+          onChange={(e) => T(e.target.value)}
+          onKeyDown={(e) => {
+            if (
+              !menu &&
+              !rec &&
+              !e.nativeEvent.isComposing &&
+              e.key === "Enter" &&
+              !e.shiftKey
+            ) {
+              e.preventDefault();
+              send();
+            }
+          }}
+        />
+        <R c="wraps" s={{ gap: 3 }}>
+          <B
+            c="flat"
+            aria-label="Add"
+            aria-expanded={menu === "Add"}
+            aria-haspopup="menu"
+            aria-controls={menu === "Add" ? uid : undefined}
+            act={(e) => openFrom(e, "Add")}
+          >
+            <G n={3} />
+          </B>
+          <B
+            c="flat"
+            style={{ "--in": "160ms", "--out": "160ms" }}
+            aria-label={policy}
+            aria-expanded={menu.startsWith("How")}
+            aria-haspopup="listbox"
+            aria-controls={
+              menu === "How should actions be approved?" ? uid : undefined
+            }
+            act={(e) => openFrom(e, "How should actions be approved?")}
+          >
+            <G n={28} />
+            <span className="trunc">{policy}</span>
+          </B>
+          {space}
+          {rec ? (
+            <R c="appear" s={{ gap: 5, maxWidth: "62%" }}>
+              <Wave count={16} />
+              <small>{ticks}s</small>
+              <B
+                aria-label="Discard recording"
+                act={() => Vc(false)}
+                style={{ transitionDuration: "160ms" }}
+              >
                 ×
               </B>
               <B
@@ -3147,63 +3208,11 @@ function Composer({ text, T, send, full = false }) {
                 ✓
               </B>
             </R>
-          </V>
-        ) : (
-          <>
-            <textarea
-              ref={ref}
-              aria-label="Message"
-              rows={2}
-              style={{
-                resize: "none",
-                border: 0,
-                width: "100%",
-                background: "transparent",
-              }}
-              placeholder="Start by typing…"
-              value={text}
-              onChange={(e) => T(e.target.value)}
-              onKeyDown={(e) => {
-                if (
-                  !menu &&
-                  !e.nativeEvent.isComposing &&
-                  e.key === "Enter" &&
-                  !e.shiftKey
-                ) {
-                  e.preventDefault();
-                  send();
-                }
-              }}
-            />
-            <R c="wraps" s={{ gap: 3 }}>
+          ) : (
+            <>
               <B
                 c="flat"
-                aria-label="Add"
-                aria-expanded={menu === "Add"}
-                aria-haspopup="menu"
-                aria-controls={menu === "Add" ? uid : undefined}
-                act={(e) => openFrom(e, "Add")}
-              >
-                <G n={3} />
-              </B>
-              <B
-                c="flat"
-                style={{ "--in": "160ms", "--out": "160ms" }}
-                aria-label={policy}
-                aria-expanded={menu.startsWith("How")}
-                aria-haspopup="listbox"
-                aria-controls={
-                  menu === "How should actions be approved?" ? uid : undefined
-                }
-                act={(e) => openFrom(e, "How should actions be approved?")}
-              >
-                <G n={28} />
-                <span className="trunc">{policy}</span>
-              </B>
-              {space}
-              <B
-                c="flat"
-                style={{ "--in": "160ms", "--out": "160ms" }}
+                style={{ transitionDuration: "160ms" }}
                 aria-label={model}
                 aria-expanded={menu === "Select a model"}
                 aria-haspopup="listbox"
@@ -3230,9 +3239,9 @@ function Composer({ text, T, send, full = false }) {
               >
                 <G n={7} />
               </B>
-            </R>
-          </>
-        )}
+            </>
+          )}
+        </R>
         {menu && (
           <V
             key={menu}
@@ -3276,7 +3285,9 @@ function Composer({ text, T, send, full = false }) {
                 tabIndex={-1}
                 aria-label={s}
                 onMouseDown={(e) => e.preventDefault()}
-                onMouseEnter={() => J(j)}
+                onMouseMove={(e) => {
+                  if (e.movementX || e.movementY) J(j);
+                }}
                 key={s}
                 c={"row " + (index === j ? "sel" : "")}
                 act={() => select(s, j)}
@@ -5764,7 +5775,10 @@ function FlowEditor() {
       "Ready",
       "Ready",
     ];
-  const [list, L] = state(initial),
+  const [nodes, L] = state(() =>
+      initial.map((name, orig) => ({ name, orig, type: name })),
+    ),
+    list = nodes.map((n) => n.name),
     [active, A] = state(-1),
     [history, H] = state([]),
     [redo, D] = state([]),
@@ -5790,7 +5804,7 @@ function FlowEditor() {
     opener = useRef(null),
     field = useRef(null);
   function change(next) {
-    H((h) => [...h, list]);
+    H((h) => [...h, nodes]);
     D([]);
     L(next);
     P(false);
@@ -5798,25 +5812,34 @@ function FlowEditor() {
     E(-1);
   }
   function add(s, idx = list.length) {
-    const next = list.slice();
-    next.splice(idx, 0, s);
+    const next = nodes.slice();
+    next.splice(
+      idx,
+      0,
+      typeof s === "string" ? { name: s, orig: -1, type: s } : { ...s },
+    );
     change(next);
     A(idx);
     J(idx);
     I(-1);
     Q("");
-    requestAnimationFrame(() =>
-      root.current?.querySelector('[data-node="' + idx + '"]')?.focus(),
-    );
+    const previous = document.activeElement;
+    requestAnimationFrame(() => {
+      if (
+        document.activeElement === previous ||
+        document.activeElement === document.body
+      )
+        root.current?.querySelector('[data-node="' + idx + '"]')?.focus();
+    });
   }
   function undo(forward = false) {
     const src = forward ? redo : history;
     if (!src.length) return;
     if (forward) {
-      H((h) => [...h, list]);
+      H((h) => [...h, nodes]);
       D(redo.slice(0, -1));
     } else {
-      D((d) => [...d, list]);
+      D((d) => [...d, nodes]);
       H(history.slice(0, -1));
     }
     L(src.at(-1));
@@ -5829,7 +5852,7 @@ function FlowEditor() {
   }
   function remove(j) {
     if (j < 0 || list.length === 1) return;
-    change(list.filter((_, k) => k !== j));
+    change(nodes.filter((_, k) => k !== j));
     A(-1);
     J(0);
   }
@@ -5853,7 +5876,12 @@ function FlowEditor() {
       ),
     );
   const zoom = (d) =>
-    Z((z) => Math.max(0.35, Math.min(1.6, Math.round((z + d) * 100) / 100)));
+    Z((z) =>
+      Math.max(
+        0.35,
+        Math.min(1.6, Math.round(z * (d > 0 ? 1.2 : 1 / 1.2) * 100) / 100),
+      ),
+    );
   const toggle = (e, title) => {
     opener.current = e.currentTarget;
     Me(menu === title ? "" : title);
@@ -5944,7 +5972,7 @@ function FlowEditor() {
     drag.current = null;
     if (typeof from === "string") add(from, j);
     else if (typeof from === "number" && from !== j) {
-      const n = [...list];
+      const n = [...nodes];
       n.splice(Math.min(j, n.length - 1), 0, ...n.splice(from, 1));
       change(n);
       A(Math.min(j, n.length - 1));
@@ -6037,9 +6065,32 @@ function FlowEditor() {
   const node = (j) => {
     if (j >= list.length) return null;
     let s = list[j],
-      orig = initial.indexOf(s),
-      kind = labels[orig] || "Action",
-      desc = status[orig] || "Not configured";
+      orig = nodes[j].orig,
+      k = types.indexOf(nodes[j].type),
+      kind =
+        labels[orig] ||
+        (k < 0
+          ? "Action"
+          : k < 4
+            ? "Trigger"
+            : k === 4
+              ? "Agent"
+              : k < 9
+                ? "Tool"
+                : k < 13
+                  ? "Logic"
+                  : "Action"),
+      desc =
+        status[orig] ||
+        (k < 4
+          ? "Not configured"
+          : k === 4
+            ? "0 tools"
+            : k === 5
+              ? "GET"
+              : k === 9
+                ? "2 paths"
+                : "Ready");
     return (
       <V
         key={j}
@@ -6294,10 +6345,14 @@ function FlowEditor() {
             aria-label="Name"
             value={list[active]}
             onChange={(e) =>
-              change(list.map((s, j) => (j === active ? e.target.value : s)))
+              change(
+                nodes.map((s, j) =>
+                  j === active ? { ...s, name: e.target.value } : s,
+                ),
+              )
             }
           />
-          <B act={() => add(list[active], active + 1)}>Duplicate</B>
+          <B act={() => add(nodes[active], active + 1)}>Duplicate</B>
           <B disabled={list.length === 1} act={() => remove(active)}>
             Remove
           </B>
@@ -6476,9 +6531,13 @@ function Setup() {
 function SettingsForm({ i }) {
   const [rows, L] = state(
       i === 257
-        ? ppls
+        ? split(
+            "Alex Morgan|Jonas Weber|Mara Klein|Lea Braun|Tom Fischer|sam@acme.com",
+          )
         : i === 258
-          ? split("Claude Opus|Claude Sonnet|Claude Haiku|GPT-5|Gemini|Imagen")
+          ? split(
+              "Claude Opus 5.5|Claude Sonnet 5.5|Claude Haiku 5.5|GPT-6|Gemini 3 Pro|GPT Image 2",
+            )
           : i === 263
             ? ["acme.com", "acme.io"]
             : ["Safari on iPhone", "Desktop app"],
@@ -6498,13 +6557,34 @@ function SettingsForm({ i }) {
   function toggle(s) {
     A(active.includes(s) ? active.filter((x) => x !== s) : active.concat(s));
   }
+  const [optionsByName, SetOption] = state({});
   function options(s, vals) {
+    let names = split(vals);
+    if (s === "Default chat model" || s === "Default model")
+      names = [
+        "Auto",
+        "Claude Opus 5.5",
+        "Claude Sonnet 5.5",
+        "Claude Haiku 5.5",
+        "GPT-6",
+        "GPT-6 mini",
+        "Gemini 3 Pro",
+      ];
+    if (s === "Default image model" || s === "Image model")
+      names = ["GPT Image 2"];
+    if (s.startsWith("Role of")) names = ["Admin", "Member", "Viewer"];
+    if (s.startsWith("Plan of")) names = ["Business", "Pro", "Free"];
+    if (s.startsWith("Who can use")) names = ["Everyone", "Admins only"];
     return (
-      <select aria-label={s}>
-        {map(vals, (a) => (
-          <option key={a}>{a}</option>
-        ))}
-      </select>
+      <BillingChoice
+        label={s}
+        options={names}
+        value={optionsByName[s] || names[0]}
+        pick={(j) => {
+          SetOption({ ...optionsByName, [s]: names[j] });
+          Save(false);
+        }}
+      />
     );
   }
   const lineItem = (s, child) => (
@@ -6636,6 +6716,7 @@ function SettingsForm({ i }) {
                           {options("Role of " + s, "Member|Admin|Viewer")}
                           {options("Plan of " + s, "Pro|Free|Team")}
                           <B
+                            aria-haspopup="menu"
                             aria-expanded={active.includes("show" + j)}
                             aria-label={"More for " + s}
                             act={() => toggle("show" + j)}
@@ -6643,9 +6724,29 @@ function SettingsForm({ i }) {
                             ···
                           </B>
                           {active.includes("show" + j) && (
-                            <B act={() => L(rows.filter((x) => x !== s))}>
-                              Remove
-                            </B>
+                            <Box
+                              role="menu"
+                              aria-label={"More for " + s}
+                              onKeyDown={(e) => {
+                                if (e.key === "Escape") {
+                                  e.stopPropagation();
+                                  toggle("show" + j);
+                                  e.currentTarget.previousElementSibling?.focus();
+                                }
+                              }}
+                              s={{ position: "absolute", right: 28, zIndex: 8 }}
+                            >
+                              <B
+                                role="menuitem"
+                                autoFocus
+                                act={() => {
+                                  L(rows.filter((x) => x !== s));
+                                  toggle("show" + j);
+                                }}
+                              >
+                                Remove from workspace
+                              </B>
+                            </Box>
                           )}
                         </>
                       )}
@@ -12083,12 +12184,22 @@ function BlockRail({ i }) {
     </B>
   );
   const search = action("Search", 0);
+  const toggleFocus = useRef(null),
+    restoreFocus = useRef(false);
+  useLayoutEffect(() => {
+    if (restoreFocus.current) {
+      toggleFocus.current?.focus({ preventScroll: true });
+      restoreFocus.current = false;
+    }
+  }, [closed]);
   const close = (
     <B
+      ref={toggleFocus}
       c="flat"
       aria-label={closed ? "Open sidebar" : "Close sidebar"}
       aria-expanded={!closed}
       act={() => {
+        restoreFocus.current = true;
         C(!closed);
         P("");
       }}
@@ -12119,6 +12230,8 @@ function BlockRail({ i }) {
         position: "relative",
         minHeight: 740,
         gap: 0,
+        width: "62%",
+        margin: "auto",
       }}
       onKeyDown={(e) => {
         if (e.key === "Escape") P("");
@@ -12130,10 +12243,10 @@ function BlockRail({ i }) {
     >
       <V
         c="railDock"
-        s={{ width: closed ? 0 : 272, opacity: closed ? 0 : 1 }}
+        s={{ width: closed ? 0 : 243, opacity: closed ? 0 : 1 }}
         inert={closed}
       >
-        <V s={{ width: 272, padding: 12, gap: 3, flex: 1 }}>
+        <V s={{ width: 243, padding: 12, gap: 3, flex: 1 }}>
           <R>
             <B
               c="flat"
@@ -12422,7 +12535,7 @@ function BlockRail({ i }) {
           </R>
         </V>
       </V>
-      <V c="grow" s={{ padding: 38, gap: 20, minWidth: 0 }}>
+      <V c="grow" s={{ padding: 25, gap: 20, minWidth: 0 }}>
         {closed && <R>{close}</R>}
         <small>
           {title(i)}　/　{tab}
@@ -13179,7 +13292,7 @@ function ResizeHandle({ label, size, set, side = 1, lo = 186, hi = 375 }) {
           apply(size + (e.key === "ArrowRight" ? 12 : -12) * side);
         }
       }}
-      onDoubleClick={() => apply(side === 1 ? 235 : 320)}
+      onDoubleClick={() => apply(side === 1 ? 254 : 320)}
       onPointerDown={(e) => {
         e.currentTarget.setPointerCapture(e.pointerId);
         start.current = [e.clientX, size];
@@ -13198,7 +13311,7 @@ function ResizeHandle({ label, size, set, side = 1, lo = 186, hi = 375 }) {
   );
 }
 function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
-  const [width, W] = state(235),
+  const [width, W] = state(254),
     [menu, M] = state(""),
     [q, Q] = state(""),
     [org, O] = state(0),
@@ -13206,12 +13319,12 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
     [star, F] = state([0]),
     [threads, D] = state(
       split(
-        "Q3 launch messaging|Q3 Campaign|Follow-up after sales|Ad hooks for the line|Q3 budget split|Brand assets|Hiring|Research|Onboarding email draft|August content calendar",
+        "Q3 launch messaging|Q3 Campaign|Follow-up after sales calls|Ad hooks for the linen overshirt|Q3 budget split by channel|Brand assets|Hiring|Research|Onboarding email draft|August content calendar",
       ),
     ),
     [active, A] = state(-1);
   const root = useRef(null),
-    companies = ["affectUI", "Northwind", "Northwind Labs"],
+    companies = ["affectui", "Northwind", "Northwind Labs"],
     langs = ["English", "Deutsch", "Français", "Español"];
   const chat = [200, 201, 202, 220, 226, 227, 228, 229, 230, 236, 237].includes(
     i,
@@ -13235,18 +13348,46 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                     ? "New chat|Inbox|Projects|Files|Integrations|Settings"
                     : "Overview|Inbox|Files|Mail|Calendar|Decisions|Analytics|Settings",
   );
-  const [folders, Fold] = state(["Q3 Campaign"]),
+  const [archived, Archive] = state([]),
+    [sections, Sections] = state({}),
+    [unread, Unread] = state([]),
+    [folders, Fold] = state(["Q3 Campaign", "Brand assets", "Research"]),
     [command, Cmd] = state(0);
   const trigger = useRef(null),
     menuRef = useRef(null),
     panel = useId();
-  const paths = Object.keys(destinations).filter((s) =>
+  const quick = {
+    "Write an email": 247,
+    "Ask assistant": 236,
+    "Create a task": 219,
+    "Add contact to CRM": 197,
+    "Schedule a meeting": 255,
+    "Post an update": 220,
+    "Save as page": 232,
+    "New document": 232,
+  };
+  const choices = { ...quick, ...destinations };
+  const paths = Object.keys(choices).filter((s) =>
     s.toLowerCase().includes(q.toLowerCase()),
   );
-  const submenu = ["Language", "Appearance", "Switch workspace"].includes(menu);
+  const submenu = [
+    "Language",
+    "Appearance",
+    "Switch workspace",
+    "Learn more",
+    "Project",
+    "Section",
+    "Rename",
+  ].includes(menu);
   function closeMenu(back = false) {
     if (back && submenu) {
-      M(menu === "Switch workspace" ? "Workspace" : "Account");
+      M(
+        ["Switch workspace", "Learn more"].includes(menu)
+          ? "Workspace"
+          : ["Rename", "Project", "Section"].includes(menu)
+            ? "Chat"
+            : "Account",
+      );
       return;
     }
     M("");
@@ -13283,6 +13424,15 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
   }, [menu]);
   function handle(e) {
     if (!menu) return;
+    if (
+      menu === "Search" &&
+      (e.ctrlKey || e.metaKey) &&
+      /^[1-5]$/.test(e.key)
+    ) {
+      e.preventDefault();
+      go(Object.values(quick)[Number(e.key) - 1]);
+      return;
+    }
     if (e.key === "Escape" || (e.key === "ArrowLeft" && submenu)) {
       e.stopPropagation();
       e.preventDefault();
@@ -13367,7 +13517,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
     window.addEventListener("keydown", trigger);
     return () => window.removeEventListener("keydown", trigger);
   }, []);
-  const w = narrow ? 58 : width;
+  const w = narrow ? 46 : width;
   return (
     <div
       ref={root}
@@ -13377,7 +13527,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
         width: w,
         flexShrink: 0,
         zIndex: 5,
-        transition: "width 320ms cubic-bezier(.22,1,.36,1)",
+        transition: "width 420ms cubic-bezier(.22,1,.36,1)",
       }}
       onKeyDown={handle}
     >
@@ -13388,14 +13538,14 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
           height: "100%",
           background: i === 233 ? paper : "var(--soft)",
           gap: 5,
-          padding: narrow ? 7 : 12,
+          padding: narrow ? 5 : 12,
           overflow: "auto",
           scrollbarWidth: "thin",
           borderRadius: i >= 233 && i <= 235 ? 14 : 0,
         }}
       >
-        <R>
-          {i >= 256 && i <= 264 ? (
+        <R s={{ justifyContent: narrow ? "center" : "unset" }}>
+          {i >= 256 && i <= 264 && !narrow ? (
             <B c="flat grow" aria-label="Back to app" act={() => go(236)}>
               ← {!narrow && "Back to app"}
             </B>
@@ -13417,7 +13567,9 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
           <B
             c="flat"
             aria-label={narrow ? "Expand sidebar" : "Collapse sidebar"}
-            aria-expanded={!narrow}
+            aria-description={
+              narrow ? "Sidebar is collapsed" : "Sidebar is expanded"
+            }
             act={() => N(!narrow)}
           >
             <G n={10} />
@@ -13483,6 +13635,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
             <small className="hr">Chats</small>
             {threads
               .map((s, j) => ({ s, j }))
+              .filter(({ j }) => !archived.includes(j))
               .filter(
                 ({ j }) =>
                   ![2, 3, 4, 8, 9].includes(j) ||
@@ -13512,7 +13665,11 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                       else go(i);
                     }}
                   >
-                    <span className="trunc">{s}</span>
+                    <span className="trunc">
+                      {unread.includes(j) ? "● " : ""}
+                      {s}
+                      {sections[j] ? " · " + sections[j] : ""}
+                    </span>
                   </B>
                   <B
                     c="flat"
@@ -13544,9 +13701,14 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
           </>
         )}
         {space}
+        {archived.length > 0 && !narrow && (
+          <B c="row" act={() => Archive([])}>
+            Restore archived · {archived.length}
+          </B>
+        )}
         <B
           c="row"
-          aria-label="Alex Morgan"
+          aria-label={narrow ? "Alex Morgan" : "AM Alex Morgan"}
           aria-haspopup="menu"
           aria-expanded={menu === "Account"}
           act={() => open("Account")}
@@ -13605,7 +13767,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                   c="row"
                   role="menuitem"
                   key={s}
-                  aria-haspopup={j === 7 ? "menu" : undefined}
+                  aria-haspopup={j >= 6 ? "menu" : undefined}
                   act={() =>
                     j === 7
                       ? M(s)
@@ -13644,9 +13806,10 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                     role="option"
                     aria-selected={command === j}
                     c={"row " + (command === j ? "sel" : "")}
-                    act={() => go(destinations[s])}
+                    act={() => go(choices[s])}
                   >
                     {s}
+                    {j < 5 && !q && <small>Ctrl {j + 1}</small>}
                   </B>
                 ))}
                 {!paths.length && <small>No commands found</small>}
@@ -13654,36 +13817,107 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
             </>
           ) : menu === "Chat" ? (
             <>
-              <input
-                aria-label="Rename chat"
-                value={threads[active]}
-                onChange={(e) =>
-                  D(threads.map((s, j) => (active === j ? e.target.value : s)))
-                }
-              />
-              <B
-                role="menuitem"
-                act={() => {
-                  D([...threads, threads[active] + " copy"]);
-                  closeMenu();
-                }}
-              >
-                Duplicate
-              </B>
-              <B
-                role="menuitem"
-                act={() => {
-                  F(
-                    star.includes(active)
-                      ? star.filter((x) => x !== active)
-                      : star.concat(active),
-                  );
-                  closeMenu();
-                }}
-              >
-                {star.includes(active) ? "Unpin" : "Pin"}
-              </B>
+              {([1, 5, 6, 7].includes(active)
+                ? [
+                    "Pin",
+                    "Rename",
+                    "Section",
+                    "Open project page",
+                    "Archive chats",
+                    "Remove project",
+                  ]
+                : [
+                    "Rename",
+                    star.includes(active) ? "Unpin" : "Pin",
+                    unread.includes(active) ? "Mark as read" : "Mark as unread",
+                    "Project",
+                    "Section",
+                    "Share",
+                    "Copy",
+                    "Open in new window",
+                    "Archive",
+                  ]
+              ).map((s) => (
+                <B
+                  key={s}
+                  role="menuitem"
+                  c="row"
+                  aria-haspopup={
+                    ["Section", "Project"].includes(s) ? "menu" : undefined
+                  }
+                  act={() => {
+                    if (s === "Pin" || s === "Unpin") {
+                      F(
+                        star.includes(active)
+                          ? star.filter((x) => x !== active)
+                          : star.concat(active),
+                      );
+                      closeMenu();
+                    } else if (s.startsWith("Mark")) {
+                      Unread(
+                        unread.includes(active)
+                          ? unread.filter((n) => n !== active)
+                          : [...unread, active],
+                      );
+                      closeMenu();
+                    } else if (s === "Open project page") go(242);
+                    else if (
+                      s === "Archive" ||
+                      s === "Archive chats" ||
+                      s === "Remove project"
+                    ) {
+                      Archive([...archived, active]);
+                      closeMenu();
+                    } else M(s);
+                  }}
+                >
+                  {s}
+                  {space}
+                  {["Section", "Project"].includes(s) ? "›" : ""}
+                </B>
+              ))}
             </>
+          ) : menu === "Rename" ? (
+            <input
+              autoFocus
+              aria-label="Rename chat"
+              value={threads[active]}
+              onChange={(e) =>
+                D(threads.map((s, j) => (active === j ? e.target.value : s)))
+              }
+              onKeyDown={(e) => {
+                if (e.key === "Enter") closeMenu();
+              }}
+            />
+          ) : menu === "Section" || menu === "Project" ? (
+            (menu === "Project"
+              ? ["No project", threads[1], threads[5], threads[6], threads[7]]
+              : ["Recent", "Pinned", "Personal", "Work"]
+            ).map((s) => (
+              <B
+                c="row"
+                key={s}
+                role="menuitemradio"
+                aria-checked={sections[active] === s}
+                act={() => {
+                  Sections({ ...sections, [active]: s });
+                  closeMenu();
+                }}
+              >
+                {s}
+              </B>
+            ))
+          ) : menu === "Learn more" ? (
+            map("Documentation|Changelog|Help & feedback", (s, j) => (
+              <B
+                key={s}
+                c="row"
+                role="menuitem"
+                act={() => (j === 1 ? go(198) : M(s))}
+              >
+                {s}
+              </B>
+            ))
           ) : menu === "Language" || menu === "Appearance" ? (
             (menu === "Language" ? langs : ["System", "Light", "Dark"]).map(
               (s, j) => (
