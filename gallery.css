@@ -6842,6 +6842,393 @@ main.wrap > footer {
   opacity: 0.65;
 }
 
+.xouter .xu[data-motion="96"] {
+  padding: 0;
+  display: block;
+}
+.xu .decisionStage {
+  height: 620px;
+  display: grid;
+  place-items: center;
+  background: #8888880a;
+  --dd: color-mix(in srgb, var(--ink) 47%, transparent);
+  --df: color-mix(in srgb, var(--ink) 65%, transparent);
+  --panelShadow: 0 0 0 1px #8882, 0 1px 2px #0001;
+}
+.xu .decisionInner {
+  width: 600px;
+  font:
+    13px/18px Inter,
+    system-ui,
+    sans-serif;
+}
+.xu .decisionPanel {
+  background: var(--card);
+  box-shadow:
+    var(--panelShadow),
+    0 10px 22px -3px #0001;
+  border-radius: 15px;
+  padding: 8px 6px 6px;
+  position: relative;
+  margin-bottom: 8px;
+  color: var(--ink);
+  animation: decIn 420ms both;
+}
+.xu .decisionStatus,
+.xu .decisionPanel header,
+.xu .decisionOption,
+.xu .decisionCustom {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.xu .decisionStatus {
+  padding: 0 12px 14px;
+  color: var(--dd);
+  height: 35px;
+}
+.xu .decisionStatus .streamGlyph {
+  height: 20px;
+  width: 20px;
+  background: var(--card);
+  border-radius: 5px;
+  padding: 3px;
+  box-shadow: var(--panelShadow);
+}
+.xu .decisionNotice {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+.xu .decisionPanel header {
+  margin-left: 6px;
+  gap: 7px;
+  color: var(--dd);
+  font-size: 12px;
+  height: 24px;
+}
+.xu .decisionPanel header > span {
+  flex: 1;
+}
+.xu .decisionPanel header b {
+  background: #f901;
+  color: #bf6500;
+  padding: 0 6px;
+  border-radius: 5px;
+  font-weight: 510;
+  font-size: 11px;
+}
+.xu .decisionPanel button {
+  border: 0;
+  min-height: 0;
+  color: var(--df);
+  background: none;
+  cursor: pointer;
+  box-shadow: none;
+  display: inline-grid;
+  place-items: center;
+  padding: 0 6px;
+  height: 23px;
+  border-radius: 6px;
+  font: inherit;
+  transition:
+    background-color 140ms,
+    color 140ms;
+}
+.xu .decisionPanel button:hover {
+  color: var(--ink);
+  background: #8882;
+}
+.xu .decisionBody {
+  animation: decIn 260ms both;
+}
+.xu .decisionPanel b {
+  font-weight: 510;
+}
+.xu .decisionBody > b {
+  display: block;
+  font-size: 14px;
+  margin: 9px 6px 7px;
+}
+.xu .decisionOption {
+  position: relative;
+  cursor: pointer;
+  height: 44px;
+  padding: 0 6px;
+  border-radius: 8px;
+  transition: background-color 120ms;
+}
+.xu .decisionPanel kbd,
+.xu .decisionPanel em {
+  display: grid;
+  place-items: center;
+  background: #8881;
+  box-shadow: 0 0 0 1px transparent;
+  color: var(--dd);
+  border-radius: 5px;
+  font:
+    500 11px/18px Inter,
+    system-ui,
+    sans-serif;
+  transition:
+    background-color 120ms,
+    box-shadow 120ms;
+}
+.xu .decisionPanel kbd {
+  width: 22px;
+  height: 22px;
+  font-size: 12px;
+}
+.xu .decisionPanel em {
+  margin-left: auto;
+  padding: 1px 5px;
+}
+.xu .decisionOption:hover {
+  background-color: #8881;
+}
+.xu .decisionOption:hover :is(kbd, em) {
+  box-shadow: 0 0 0 1px #8882;
+  background-color: var(--card);
+}
+.xu .decisionPanel :is(button, [role="option"]):focus-visible {
+  outline: 2px solid #448eff;
+  outline-offset: -1px;
+}
+.xu .decisionOption small {
+  font:
+    12px/17px Inter,
+    system-ui,
+    sans-serif;
+  display: block;
+  color: var(--dd);
+}
+.xu .decisionOptions.variant1 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+.xu .variant1 .decisionOption {
+  height: 160px;
+  padding: 130px 6px 4px;
+  gap: 7px;
+}
+.xu .decisionSample {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 184px;
+  height: 124px;
+  background: #8881;
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px #8882;
+}
+.xu .variant1 em {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  background: var(--card);
+  box-shadow: var(--panelShadow);
+}
+.xu .decisionMail {
+  display: grid;
+  grid-template-columns: 68px 1fr;
+  line-height: 22px;
+  margin: 0 6px 6px;
+}
+.xu .decisionMail > div {
+  color: var(--dd);
+}
+.xu .variant2 .decisionOption {
+  height: 36px;
+}
+.xu .decisionCustom {
+  height: 40px;
+  padding: 3px 8px 0 6px;
+}
+.xu .decisionCustom input {
+  font: inherit;
+  box-shadow: none !important;
+  background: none;
+  border: 0;
+  outline: 0;
+  height: 28px;
+  padding: 0;
+  flex: 1;
+}
+.xu .decisionCustom button {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--card);
+  padding: 0;
+  transition:
+    opacity 140ms,
+    transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.xu .decisionCustom button:disabled {
+  opacity: 0;
+  transform: scale(0.7);
+  pointer-events: none;
+}
+.xu .decisionInner .draftArea {
+  margin: 0;
+  width: 100%;
+}
+@keyframes decIn {
+  from {
+    transform: translateY(6px);
+    opacity: 0;
+  }
+}
+
+.xu .decisionWrap {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows 420ms cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 260ms;
+}
+.xu .decisionWrap > div {
+  min-height: 0;
+}
+.xu .decisionWrap[data-empty="true"] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  pointer-events: none;
+}
+.xu .decisionWrap[data-empty="true"] > div {
+  overflow: hidden;
+}
+.xu .decisionPanel header {
+  gap: 9px;
+  padding-right: 4px;
+}
+.xu .decisionCustom {
+  padding-right: 9px;
+}
+.xu .decisionCustom button:disabled {
+  opacity: 0;
+  transform: translateY(3px);
+}
+.xu .decisionCustom button {
+  margin-right: 2px;
+}
+.xu .decisionInner .messageBox {
+  padding: 14px 10px 10px !important;
+  gap: 14px !important;
+  min-height: 0 !important;
+  height: 106px;
+}
+.xu .decisionInner .messageBox textarea {
+  margin: 0 4px !important;
+  padding: 0 !important;
+  min-height: 40px !important;
+  height: 40px !important;
+  width: calc(100% - 8px) !important;
+}
+.xu .decisionInner .draftButtons {
+  margin-top: auto;
+}
+.xu .decisionInner .draftButtons button {
+  min-height: 28px !important;
+  height: 28px !important;
+  padding: 0 7px !important;
+}
+.xu
+  .decisionInner
+  .draftButtons
+  button:is(
+    [aria-label="Voice input"],
+    [aria-label="Send message"],
+    [aria-label="Add"]
+  ) {
+  width: 28px !important;
+  min-width: 28px !important;
+  padding: 0 !important;
+}
+.xu:is([data-motion="77"], [data-motion="96"], [data-motion="237"])
+  .draftArea
+  button[aria-label="Discard recording"] {
+  background: var(--card);
+  transition:
+    background-color 160ms ease,
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.xu:is([data-motion="77"], [data-motion="96"], [data-motion="237"])
+  .draftArea
+  button[aria-label="Discard recording"]:hover {
+  background: color-mix(in srgb, var(--ink) 2%, var(--card));
+}
+.xu:is([data-motion="77"], [data-motion="96"]) .draftArea .pop-models button,
+.xu[data-motion="96"] .draftArea .pop-Add button,
+.xu[data-motion="237"] .draftArea .composerFoot button {
+  transition: none !important;
+}
+.xu[data-motion="237"] .composerFoot button {
+  color: color-mix(in srgb, var(--ink) 45%, transparent);
+}
+.xu[data-motion="237"] .composerFoot button:hover {
+  color: var(--ink);
+  background: #8881;
+}
+.xu[data-motion="237"] button[aria-label="New chat"] {
+  background: #8882 !important;
+  color: var(--ink) !important;
+  transition:
+    background-color 140ms,
+    color 140ms !important;
+}
+.xu[data-motion="77"] .draftArea button[aria-label="Work in a folder"] {
+  color: color-mix(in srgb, var(--ink) 45%, transparent);
+  transition:
+    background-color 160ms,
+    color 160ms,
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.xu[data-motion="77"] .draftArea button[aria-label="Work in a folder"]:hover {
+  color: var(--ink);
+  background: #8881;
+}
+.xu .decisionWrap:not([data-empty="true"]) {
+  transition: none;
+}
+.xu .decisionPanel:has(header .decisionShow) header {
+  animation: decIn 200ms both;
+}
+.xu .decisionOption:focus-visible,
+.xu .decisionCustom:focus-within {
+  background-color: #8881;
+  box-shadow: 0 0 0 1px #8883;
+  outline: none;
+}
+.xu .decisionPanel [role="option"]:focus-visible {
+  outline: none;
+}
+.xu .decisionCustom,
+.xu .decisionOption {
+  transition:
+    background-color 120ms,
+    box-shadow 120ms;
+  border-radius: 8px;
+}
+.xu .decisionInner button[aria-label="Send message"] {
+  transition:
+    background-color 200ms,
+    color 200ms !important;
+}
+.xu .decisionInner .decisionWrap[data-empty="true"] .decisionPanel {
+  animation: none;
+}
+
+.xu .decisionPanel .variant1 .decisionOption:hover em {
+  box-shadow: var(--panelShadow);
+  background: var(--card);
+}
+
 .xu {
   --in: 160ms;
   --out: 160ms;

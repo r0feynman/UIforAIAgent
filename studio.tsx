@@ -4276,6 +4276,7 @@ function Composer({
         ? "Reply…"
         : "Help me brainstorm ideas for…"
       : "Start by typing...");
+
   const options = menus[menu] || [];
   const direct = home && (menu === "folder" || menu === "apps");
   const isList = !direct && ["folder", "models", "policy"].includes(menu);
@@ -4512,10 +4513,10 @@ function Composer({
         {menus[m].map((s, j) => {
           const hint = hints[m]?.[j],
             checked = selected(m, s, j),
-            checkbox = m === "apps" || (m === "Add" && j === 4);
+            checkbox = m === "apps" || (m === "Add" && s === "Plan mode");
           return (
             <React.Fragment key={s}>
-              {m === "Add" && j === 7 && <small>Plugins</small>}
+              {m === "Add" && s === "Documents" && <small>Plugins</small>}
               <B
                 role={
                   roving
@@ -4758,9 +4759,11 @@ function Composer({
         .filter((m) => m !== "folder" || full)
         .filter((m) => m !== "models" || screen !== 220)
         .map(list)}
-      <span className="draftAnnounce" role="status">
-        {announce}
-      </span>
+      {(screen !== 96 || announce) && (
+        <span className="draftAnnounce" role="status">
+          {announce}
+        </span>
+      )}
     </div>
   );
 }
@@ -6150,7 +6153,7 @@ function Frame({ index, clean, big }) {
     art = index >= 176 && index <= 196,
     el = useRef(null),
     inner = useRef(null);
-  const base = [0, 5, 8, 18, 44, 68, 77, 79, 82, 116].includes(index)
+  const base = [0, 5, 8, 18, 44, 68, 77, 79, 82, 96, 116].includes(index)
     ? 894
     : screen
       ? 1300
@@ -6260,6 +6263,7 @@ const compactIds = [
 export function Preview({ i, clean = true }) {
   if (i === 38) return <Issues />;
   if (i === 44) return <Monitor />;
+  if (i === 96) return <Decisions />;
   if (i === 67) return <ApprovalGates />;
   if (i === 68) return <Autonomy />;
   if (i === 116) return <Edits />;
@@ -6590,6 +6594,369 @@ function CasePanel({ i }) {
       </Box>
     );
 }
+const decisionItems = [
+  {
+    project: "Ingest pipeline",
+    question: "Which queue should the ingest service use?",
+    options: ["Kafka", "SQS", "Postgres queue", "NATS JetStream"],
+    notes: [
+      "A durable log – a day of events to replay after a bad deploy",
+      "Managed, nothing to run – but no replay",
+      "The database you already have – won't keep up with the bursts",
+      "Light, with replay – a smaller community",
+    ],
+    best: 0,
+  },
+  {
+    project: "Client dashboard",
+    question: "Which empty state for the dashboard?",
+    options: ["Illustration", "Setup checklist", "Sample data"],
+    best: 1,
+  },
+  {
+    project: "Weekly update",
+    question: "Send the weekly update to Northwind?",
+    options: ["Approve", "Decline"],
+    best: 0,
+  },
+];
+function DecisionExample({ n }) {
+  return (
+    <svg className="decisionSample" viewBox="0 0 184 124" aria-hidden="true">
+      <rect x="9" y="6" width="166" height="111" rx="8" fill="var(--card)" />
+      {n === 0 ? (
+        <>
+          <rect x="75" y="28" width="34" height="28" rx="7" fill="#8885" />
+          <rect x="56" y="67" width="73" height="6" rx="3" fill="#8885" />
+          <rect x="67" y="78" width="50" height="4" rx="2" fill="#8882" />
+          <rect x="78" y="91" width="28" height="10" rx="5" fill="#888c" />
+        </>
+      ) : n === 1 ? (
+        <>
+          <rect x="25" y="22" width="62" height="7" rx="3" fill="#8885" />
+          <rect x="25" y="36" width="135" height="4" rx="2" fill="#8882" />
+          <rect x="25" y="36" width="45" height="4" rx="2" fill="#888" />
+          {[0, 1, 2].map((j) => (
+            <g key={j} transform={"translate(0," + j * 20 + ")"}>
+              <circle cx="31" cy="59" r="6" fill={j ? "#8882" : "#888c"} />
+              <rect
+                x="45"
+                y="56"
+                width={75 - 11 * j}
+                height="6"
+                rx="3"
+                fill={j ? "#8882" : "#8885"}
+              />
+            </g>
+          ))}
+        </>
+      ) : (
+        <>
+          <rect x="56" y="22" width="73" height="17" rx="8" fill="#888c" />
+          {[31, 45, 39, 57, 40, 65].map((h, j) => (
+            <rect
+              key={j}
+              x={29 + j * 22}
+              y={101 - h}
+              width="14"
+              height={h}
+              rx="3"
+              fill="#8882"
+            />
+          ))}
+        </>
+      )}
+    </svg>
+  );
+}
+function Decisions() {
+  const greeting = "Three tasks wait on you – everything else keeps running.";
+  const [items, setItems] = state([0, 1, 2]),
+    [pos, move] = state(0),
+    [later, hide] = state(false),
+    [hot, mark] = state(0),
+    [message, notify] = state(greeting),
+    [live, say] = state(""),
+    [custom, write] = state(""),
+    [cycle, reset] = state(0),
+    [chat, type] = state(""),
+    [sent, sentNotice] = state(false);
+  const refs = useRef([]),
+    card = useRef(null),
+    focus = useRef(null),
+    other = useRef(null),
+    show = useRef(null),
+    last = useRef(0),
+    queue = useRef(null);
+  const id = items[pos] ?? last.current,
+    data = decisionItems[id],
+    len = data.options.length;
+  const waiting = (n) => n + " decision" + (n === 1 ? "" : "s") + " waiting";
+  function restart() {
+    setItems([0, 1, 2]);
+    move(0);
+    mark(0);
+    hide(false);
+    write("");
+    say("");
+    notify(greeting);
+    reset((j) => j + 1);
+  }
+  function answer(k, text = "", auto = false) {
+    const selected = decisionItems[k],
+      index = items.indexOf(k);
+    if (index < 0) return;
+    const label = text || selected.options[selected.best];
+    const remaining = items.filter((x) => x !== k),
+      n = Math.max(0, Math.min(index, remaining.length - 1)),
+      j = decisionItems[remaining[n]]?.best ?? 0;
+    notify(
+      (selected.options.includes(label)
+        ? label === "Approve"
+          ? "Approved"
+          : label === "Decline"
+            ? "Declined"
+            : label
+        : "“" + label + "”") + " – on it.",
+    );
+    if (!auto)
+      say(
+        "Answered: " +
+          label +
+          ". " +
+          (remaining.length ? waiting(remaining.length) : "Nothing else waits"),
+      );
+    last.current = items[pos];
+    if (
+      (!auto || card.current?.contains(document.activeElement)) &&
+      remaining.length
+    )
+      focus.current = j;
+    move(n);
+    mark(j);
+    setItems(remaining);
+    write("");
+  }
+  queue.current = () => answer(items[0], undefined, true);
+  useEffect(() => {
+    if (later) return;
+    const t = setTimeout(
+      () => {
+        if (!items.length) restart();
+        else queue.current();
+      },
+      !items.length ? 2600 : 3400,
+    );
+    return () => clearTimeout(t);
+  }, [items, later, cycle, live]);
+  useLayoutEffect(() => {
+    if (focus.current == null) return;
+    const j = focus.current;
+    focus.current = null;
+    const node =
+      j === "show" ? show.current : j === len ? other.current : refs.current[j];
+    node?.focus({ preventScroll: true });
+  }, [pos, items, later, hot]);
+  function flip(delta) {
+    const n = (pos + delta + items.length) % items.length;
+    move(n);
+    mark(decisionItems[items[n]].best);
+    write("");
+  }
+  function defer() {
+    mark(data.best);
+    focus.current = "show";
+    say("Later – " + waiting(items.length));
+    hide(true);
+  }
+  function navigate(e) {
+    if (e.nativeEvent.isComposing || later || !items.length) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      e.stopPropagation();
+      defer();
+      return;
+    }
+    const input = e.target === other.current;
+    if (!input && !e.target.closest("[role=option]")) return;
+    const index = input ? len : hot;
+    if (e.key === "Enter" || (!input && e.key === " ")) {
+      e.preventDefault();
+      if (!input || custom.trim())
+        answer(id, input ? custom.trim() : data.options[hot]);
+      return;
+    }
+    if (!input && /^[1-5]$/.test(e.key)) {
+      e.preventDefault();
+      const j = +e.key - 1;
+      if (j < len) answer(id, data.options[j]);
+      else if (j === len) other.current.focus();
+      return;
+    }
+    const j = {
+      ArrowDown: index + 1,
+      ArrowUp: index - 1,
+      ...(!input
+        ? {
+            End: len - 1,
+            Home: 0,
+            ...(id === 1
+              ? { ArrowRight: index + 1, ArrowLeft: index - 1 }
+              : {}),
+          }
+        : {}),
+    }[e.key];
+    if (j == null) return;
+    e.preventDefault();
+    const n = Math.max(0, Math.min(len, j));
+    if (n === len) other.current.focus();
+    else {
+      mark(n);
+      refs.current[n]?.focus();
+    }
+  }
+  return (
+    <div className="decisionStage">
+      <div className="decisionInner">
+        <div className="decisionStatus">
+          <StreamGlyph n={2} />
+          {message}
+        </div>
+        <span className="decisionNotice" role="status">
+          {live}
+        </span>
+        <div
+          className="decisionWrap"
+          data-empty={!items.length}
+          inert={!items.length}
+        >
+          <div>
+            <section ref={card} className="decisionPanel" onKeyDown={navigate}>
+              <header>
+                <b>Needs you</b>
+                {later ? waiting(items.length) : data.project}
+                <span />
+                {later ? (
+                  <button
+                    className="decisionShow"
+                    ref={show}
+                    onClick={() => {
+                      focus.current = hot;
+                      hide(false);
+                    }}
+                  >
+                    Show
+                  </button>
+                ) : (
+                  <>
+                    {items.length > 1 && (
+                      <>
+                        <button
+                          aria-label="Previous decision"
+                          onClick={() => flip(-1)}
+                        >
+                          <G n={25} z={10} />
+                        </button>
+                        {pos + 1} of {items.length}
+                        <button
+                          aria-label="Next decision"
+                          onClick={() => flip(1)}
+                        >
+                          <G n={21} z={10} />
+                        </button>
+                      </>
+                    )}
+                    <button aria-keyshortcuts="Escape" onClick={defer}>
+                      Later
+                    </button>
+                  </>
+                )}
+              </header>
+              {!later && (
+                <div className="decisionBody" key={id}>
+                  <b>{data.question}</b>
+                  {id === 2 && (
+                    <div className="decisionMail">
+                      <div>To</div>Dana Reyes, Northwind<div>Subject</div>Week
+                      45: ingest is live, dashboard in review<div>Body</div>
+                      Ingest runs on staging and took Tuesday's spike without
+                      losing an event…
+                    </div>
+                  )}
+                  <div
+                    role="listbox"
+                    className={"decisionOptions variant" + id}
+                    aria-label={data.question}
+                  >
+                    {data.options.map((name, j) => (
+                      <div
+                        key={j}
+                        className="decisionOption"
+                        role="option"
+                        aria-keyshortcuts={String(j + 1)}
+                        aria-selected={hot === j}
+                        tabIndex={hot === j ? 0 : -1}
+                        ref={(n) => (refs.current[j] = n)}
+                        onFocus={() => mark(j)}
+                        onClick={() => answer(id, name)}
+                      >
+                        {id === 1 && (
+                          <>
+                            <DecisionExample n={j} />
+                            {j === 1 && <em>Recommended</em>}
+                          </>
+                        )}
+                        <kbd>{j + 1}</kbd>
+                        <span>
+                          <b>{name}</b>
+                          {data.notes && <small>{data.notes[j]}</small>}
+                        </span>
+                        {id === 0 && j === 0 && <em>Recommended</em>}
+                      </div>
+                    ))}
+                  </div>
+                  <div className="decisionCustom">
+                    <kbd>{len + 1}</kbd>
+                    <input
+                      ref={other}
+                      aria-keyshortcuts={String(len + 1)}
+                      aria-label={"Something else: " + data.question}
+                      placeholder="Something else…"
+                      value={custom}
+                      onChange={(e) => write(e.target.value)}
+                    />
+                    <button
+                      title="Send"
+                      aria-label="Send"
+                      disabled={!custom.trim()}
+                      tabIndex={custom.trim() ? 0 : -1}
+                      onClick={() => answer(id, custom.trim())}
+                    >
+                      <G n={7} z={13} />
+                    </button>
+                  </div>
+                </div>
+              )}
+            </section>
+          </div>
+        </div>
+        <Composer
+          text={chat}
+          T={type}
+          screen={96}
+          send={() => {
+            if (chat.trim()) {
+              type("");
+              sentNotice(true);
+            }
+          }}
+        />
+        {sent && <span className="decisionNotice">Message sent.</span>}
+      </div>
+    </div>
+  );
+}
+
 const hair = "1px solid " + line;
 function MiniBars({ n = 18, h = 54, color = col[0], seed = 0 }) {
   return (

@@ -385,6 +385,24 @@ const cat = require("./catalog.json");
       await cancelledStep.evaluate((n) => document.activeElement === n),
     );
     assert.equal(await root.getByRole("dialog").count(), 0);
+    await go(96);
+    const decision = root.getByRole("option", { name: /^1 Kafka/ }).first();
+    await decision.press("5");
+    const custom = root.locator('input[aria-label^="Something else"]');
+    assert.equal(await custom.inputValue(), "");
+    await custom.fill("Manual choice");
+    await custom.press("Enter");
+    await root.getByText("“Manual choice” – on it.", { exact: true }).waitFor();
+    const checklist = root.locator(".decisionOption[aria-selected=true]");
+    assert.match(await checklist.innerText(), /Setup checklist/);
+    await checklist.press("Escape");
+    await button("Show").press("Enter");
+    await checklist.press("ArrowRight");
+    assert.match(await checklist.innerText(), /Sample data/);
+    await checklist.press("Enter");
+    await root
+      .getByText("Send the weekly update to Northwind?", { exact: true })
+      .waitFor();
     await go(79);
     const research = root
       .locator('div[aria-label^="Researcher to Orchestrator"]')
@@ -894,7 +912,7 @@ const cat = require("./catalog.json");
     assert.ok(leftNode.x + leftNode.width < rightNode.x);
 
     assert.deepEqual(errors, []);
-    console.log("50 interaction scenarios passed");
+    console.log("51 interaction scenarios passed");
   } finally {
     await browser.close();
   }
