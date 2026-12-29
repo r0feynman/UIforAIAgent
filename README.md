@@ -12,3 +12,10 @@ Node.js 22.20 이상에서 이 폴더를 열고 npm ci와 npm run build를 차�
 독립적으로 만든 학습 및 시연용 UI입니다. 공식 Pro 소스는 포함하지 않으며 실제 제품의 모든 기능, 모양, 접근성 지원과 일치하지 않습니다. 모의 데이터로 동작하며 메일 발송, 인증, 음성 처리, 서비스 연결은 실행하지 않습니다. 북마크는 브라우저에 저장됩니다.
 
 공개 소스와 목록은 https://github.com/flohoeller/affectui/tree/d822aaa098fdfc8d7406e5a753c3cc5449de6154 을 사용했습니다. 원작자는 Florian Höller입니다. 원본 라이선스는 affectui-source/LICENSE에 있습니다. 타사 상표와 로고는 각 소유자에게 귀속됩니다.
+
+## 상호작용 회귀 검사
+
+npm run build로 index.html을 만든 후 npm install --no-save playwright 및 npx playwright install chromium을 실행하고 node accept.cjs로 검사합니다. 설치된 Chrome을 쓰는 경우 CHROME_BIN에 실행 파일의 경로를 지정할 수 있습니다.
+
+패널 전환, 부분 환불, 작업 추가 및 이동, 에이전트 접기, 승인, 채팅, 댓글, 시간대 조정, 에이전트 생성, 사이드바와 탭을 검사합니다. 이 검사는 로컬 동작을 검증하며 공식 데모와의 완전한 일치를 보증하지 않습니다.
+

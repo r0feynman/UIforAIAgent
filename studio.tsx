@@ -726,70 +726,7 @@ function Block({ i }) {
         </V>
       </R>
     );
-  if (i === 0)
-    return (
-      <V c="center">
-        <b className="h">Agents that run your playbook</b>
-        <small>Choose an agent to explore its workspace</small>
-        <R s={{ height: 430, gap: 7, width: "100%" }}>
-          {series(5, (j) => (
-            <div
-              key={j}
-              role="button"
-              tabIndex={0}
-              aria-label={agents[j]}
-              aria-pressed={j === v}
-              onKeyDown={(e) => {
-                if (e.target === e.currentTarget && e.key === "Enter") S(j);
-              }}
-              onClick={() => S(j)}
-              style={{
-                height: "100%",
-                borderRadius: 17,
-                background:
-                  "linear-gradient(160deg," +
-                  col[j] +
-                  "60," +
-                  col[(j + 2) % 6] +
-                  "13)",
-                flex: v === j ? 14 : 1,
-                boxShadow: v === j ? "none" : undefined,
-                cursor: "pointer",
-                overflow: "hidden",
-                position: "relative",
-                transition: "flex .62s cubic-bezier(.2,.75,.18,1)",
-              }}
-            >
-              <b
-                style={{
-                  position: "absolute",
-                  top: 20,
-                  left: 18,
-                  opacity: v === j ? 1 : 0,
-                }}
-              >
-                {agents[j]}
-              </b>
-              {v === j && (
-                <div
-                  className="appear"
-                  style={{
-                    position: "absolute",
-                    top: 60,
-                    left: 20,
-                    width: 710,
-                  }}
-                >
-                  <Box>
-                    <Widget i={[63, 31, 44, 51, 114][v]} />
-                  </Box>
-                </div>
-              )}
-            </div>
-          ))}
-        </R>
-      </V>
-    );
+  if (i === 0) return <GalleryPanels />;
   if ([2, 7, 9].includes(i))
     return (
       <V>
@@ -874,65 +811,7 @@ function Block({ i }) {
         <DeskList rows={4} kind={198} />
       </V>
     );
-  if (i === 6)
-    return (
-      <V s={{ maxWidth: 940, margin: "auto" }}>
-        <Tabs labels="Invoice|Credit note" v={v} set={S} />
-        <Box
-          key={v}
-          c="invoiceFlip"
-          s={{
-            gap: 25,
-            padding: 45,
-            boxShadow: "0 10px 0 -3px var(--hover),var(--sh)",
-          }}
-        >
-          <Head
-            a={
-              <span className="big">
-                {v
-                  ? "−$" + (sel < 0 ? "0.00" : [6400, 3200, 1759][sel])
-                  : "$11,359.00"}
-              </span>
-            }
-            b={v ? "Credit note · CN-128" : "Invoice · INV-1182"}
-            icon={<Brand n={2} z={28} />}
-          />
-          <Grid>
-            <V>
-              <small>From</small>
-              <b>Fieldwork Studio</b>Berlin, DE
-              <br />
-              Germany
-              <br />
-              VAT DE 2591
-            </V>
-            <V>
-              <small>Bill to</small>
-              <b>Northwind Logistics</b>London, UK
-              <br />
-              United Kingdom
-              <br />
-              Due in 30 days
-            </V>
-          </Grid>
-          <R c="soft">Invoice number　 INV-1182{space}Issue date　　 June 21</R>
-          {map("Product design|Engineering|Support", (s, j) => (
-            <R key={s} c="hr click" onClick={() => P(j)}>
-              {!!v && <input type="radio" checked={sel === j} readOnly />}
-              {s}
-              {space}${[6400, 3200, 1759][j]}
-            </R>
-          ))}
-          <R>
-            {space}
-            <B dark act={() => S(1 - v)}>
-              {v ? "Back to invoice" : "Create credit note"}
-            </B>
-          </R>
-        </Box>
-      </V>
-    );
+  if (i === 6) return <InvoicePaper />;
   if (i === 8)
     return (
       <Grid s={{ gridTemplateColumns: "1fr 35%", gap: 40 }}>
@@ -1082,7 +961,7 @@ function Block({ i }) {
         <Chat />
       </V>
     );
-  if (i === 18) return <WorkBoard i={246} />;
+  if (i === 18) return <BoardPlus i={18} />;
   return (
     <V s={{ width: 760, margin: "auto" }}>
       <BrowserTask />
@@ -6014,8 +5893,11 @@ function Tree({ i = 63 }) {
 }
 
 function Conversation({ i }) {
-  const [prompt, L] = state(""),
+  const [helpful, Vt] = state(false),
+    [seed, Re] = state(0),
+    [prompt, L] = state(""),
     [v, S] = state(0);
+  const [cw, resize] = state(335);
   const splitView = [226, 227, 230].includes(i),
     money = [228, 229].includes(i),
     start = i === 236 || i === 237;
@@ -6032,7 +5914,8 @@ function Conversation({ i }) {
     <R s={{ alignItems: "stretch", height: "100%", gap: 0 }}>
       <V
         s={{
-          width: splitView ? 335 : "100%",
+          position: "relative",
+          width: splitView ? cw : "100%",
           maxWidth: i === 237 ? 790 : 710,
           margin: "0 auto",
           padding: "18px 22px",
@@ -6040,6 +5923,15 @@ function Conversation({ i }) {
           borderRight: splitView ? hair : 0,
         }}
       >
+        {splitView && (
+          <ResizeHandle
+            label="the chat"
+            size={cw}
+            set={resize}
+            lo={275}
+            hi={520}
+          />
+        )}
         {start ? (
           <>
             <div style={{ height: i === 236 ? 215 : 95 }} />
@@ -6088,7 +5980,7 @@ function Conversation({ i }) {
                         <small>Last quarter ⌄</small>
                       </Head>
                       {i === 228 ? (
-                        <Trends n={1} seed={98} h={194} up />
+                        <Trends n={1} seed={98 + seed} h={194} up />
                       ) : (
                         <R c="center" s={{ alignItems: "end", height: 185 }}>
                           {[138, 46, 24].map((h, j) => (
@@ -6151,6 +6043,22 @@ function Conversation({ i }) {
                   ))}
                 </R>
               </>
+            )}
+            {money && (
+              <R c="wraps">
+                <B c={helpful ? "sel" : ""} act={() => Vt(!helpful)}>
+                  Good answer
+                </B>
+                <B act={() => Re(seed + 1)}>Try again</B>
+                {map(
+                  "Split it by region|Forecast Q4|Why did week 3 jump?",
+                  (s) => (
+                    <B key={s} act={() => L(s)}>
+                      {s}
+                    </B>
+                  ),
+                )}
+              </R>
             )}
             {splitView && i !== 226 && (
               <p>
@@ -6505,11 +6413,12 @@ function Config({ i }) {
 function DeskBody({ i, v, S }) {
   const [t, T] = state(0),
     [steps, D] = state(5);
-  if ([197, 238, 239, 242, 243, 245, 247, 252, 253, 254].includes(i))
+  if (i === 197) return <AccountGrid />;
+  if ([238, 239, 242, 243, 245, 247, 252, 253, 254].includes(i))
     return <Pages i={i} />;
   if ([199, 204, 205, 207, 214, 215, 216, 222, 223, 224, 231, 241].includes(i))
     return <Dashboard i={i} />;
-  if ([203, 208, 246].includes(i)) return <WorkBoard i={i} />;
+  if ([203, 208, 246].includes(i)) return <BoardPlus i={i} />;
   if (i === 211 || i === 221)
     return (
       <V>
@@ -6672,51 +6581,7 @@ function DeskBody({ i, v, S }) {
         )}
       </Grid>
     );
-  if (i === 217 || i === 225)
-    return (
-      <V>
-        <Head a={i === 217 ? "My skills" : "Team agents"}>
-          <Tabs labels="All|Active|Available" v={t} set={T} />
-          <B dark>＋ New</B>
-        </Head>
-        <Grid n={i === 217 ? 3 : 2}>
-          {series(i === 217 ? 12 : 6, (j) =>
-            t && j % 2 !== t - 1 ? null : (
-              <Box
-                c="click"
-                key={j}
-                onClick={() => S(j % 9)}
-                s={{ padding: 14, gap: 11 }}
-              >
-                <Head
-                  icon={<Bot n={j} z={19} />}
-                  a={
-                    i === 217
-                      ? split(
-                          "Research|Weekly report|Write a post|Sales digest|Triage|Translate|Proofread|PR review|Analyze|Schedule|Invoices|Follow up",
-                        )[j]
-                      : agents[j]
-                  }
-                >
-                  {i === 217 ? (
-                    <Switch defaultChecked={j % 5 !== 2} />
-                  ) : (
-                    <Tag n={j % 3} />
-                  )}
-                </Head>
-                <small>{jobs[j % 9]}</small>
-                <R>
-                  <Brand n={j} z={14} />
-                  <small>{appNames[j]}</small>
-                  {space}
-                  <small>{j + 1}m</small>
-                </R>
-              </Box>
-            ),
-          )}
-        </Grid>
-      </V>
-    );
+  if (i === 217 || i === 225) return <DirectoryGrid i={i} S={S} />;
   if (i === 255)
     return (
       <V>
@@ -6864,7 +6729,8 @@ function DeskBody({ i, v, S }) {
   );
 }
 function Screen({ i }) {
-  const [right, U] = state(true),
+  const [theme, Theme] = state(0),
+    [right, U] = state(true),
     [wide, W] = state(307),
     [page, P] = state(i),
     [narrow, N] = state((i >= 226 && i <= 230) || i === 218),
@@ -6875,23 +6741,35 @@ function Screen({ i }) {
       page,
     );
   const panel = [
-    197, 198, 200, 201, 202, 204, 205, 208, 210, 212, 213, 214, 215, 216, 217,
-    219, 222, 225, 244,
+    198, 200, 201, 202, 204, 205, 208, 210, 212, 213, 214, 215, 216, 217, 219,
+    222, 225, 244,
   ].includes(page);
   if (i >= 248 && i <= 251) return <Welcome i={i} />;
   return (
-    <R c={"xdesktop layout" + i}>
-      {i === 201 && <Sidebar narrow />}
-      <Sidebar
+    <R
+      c={
+        "xdesktop layout" +
+        i +
+        (theme === 2 ? " insideDark" : theme === 1 ? " insideLight" : "")
+      }
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && page !== i) {
+          e.stopPropagation();
+          P(i);
+        }
+      }}
+    >
+      <WorkspaceRail
         i={i}
+        page={page}
         narrow={narrow}
-        choose={(label, j) => {
+        N={N}
+        theme={theme}
+        Theme={Theme}
+        P={(x) => {
           S(0);
-          P(
-            settings
-              ? [256, 257, 259, 258, 264, 262, 262, 260, 261, 263][j]
-              : [i, 244, 245, 242, 208, 239, 247, 231, 225][j] || i,
-          );
+          P(x);
+          U(true);
         }}
       />
       <V
@@ -6905,19 +6783,23 @@ function Screen({ i }) {
       >
         {!settings && !(i >= 226 && i <= 230) && (
           <R s={{ padding: "8px 12px", borderBottom: i === 233 ? 0 : hair }}>
-            <B
-              c="flat"
-              aria-label={narrow ? "Expand sidebar" : "Collapse sidebar"}
-              aria-expanded={!narrow}
-              act={() => N(!narrow)}
-            >
-              <G n={10} />
-            </B>
+            {page !== i && (
+              <B
+                aria-label="Back to demo"
+                act={() => {
+                  P(i);
+                  S(0);
+                  U(true);
+                }}
+              >
+                ←
+              </B>
+            )}
             <b>
               {shell || page === 236 || page === 237 ? "New chat" : title(page)}
             </b>
             {space}
-            {shell && (
+            {(panel || shell) && (
               <B c="flat" aria-label="Toggle tools" act={() => U(!right)}>
                 <G n={22} />
               </B>
@@ -6951,7 +6833,14 @@ function Screen({ i }) {
           ) : chat ? (
             <Conversation i={page} />
           ) : (
-            <DeskBody i={page} v={v} S={S} />
+            <DeskBody
+              i={page}
+              v={v}
+              S={(j) => {
+                U(true);
+                S(j);
+              }}
+            />
           )}
         </V>
       </V>
@@ -6971,78 +6860,48 @@ function Screen({ i }) {
                 boxShadow: i === 233 ? "var(--sh)" : "none",
               }}
             >
-              <div
-                role="separator"
-                aria-orientation="vertical"
-                aria-label="Resize tools"
-                tabIndex={0}
-                className="railGrip"
-                onKeyDown={(e) => {
-                  if (e.key.startsWith("Arrow"))
-                    W(
-                      Math.max(
-                        235,
-                        Math.min(
-                          530,
-                          wide + (e.key === "ArrowRight" ? -15 : 15),
-                        ),
-                      ),
-                    );
-                }}
-                onPointerDown={(e) => {
-                  e.currentTarget.setPointerCapture(e.pointerId);
-                  e.currentTarget.dataset.drag = e.clientX + "," + wide;
-                }}
-                onPointerMove={(e) => {
-                  if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
-                  let [x, w] = e.currentTarget.dataset.drag
-                    .split(",")
-                    .map(Number);
-                  W(
-                    Math.max(
-                      235,
-                      Math.min(
-                        530,
-                        w +
-                          ((x - e.clientX) * 1300) /
-                            e.currentTarget
-                              .closest(".xdesktop")
-                              .getBoundingClientRect().width,
-                      ),
-                    ),
-                  );
-                }}
+              <ResizeHandle
+                label="workspace"
+                side={-1}
+                size={wide}
+                set={W}
+                lo={250}
+                hi={510}
               />
-              <Head a="Browser" icon={<G n={22} />} />
-              <input placeholder="Search or enter a URL" />
-              <small>Tools</small>
-              {map("Terminal|Browser|Notes", (s, j) => (
-                <Head key={s} a={s} icon={<G n={14} />}>
-                  <small>⌘ {j + 1}</small>
-                </Head>
-              ))}
-              <small>Suggested</small>
-              <Box s={{ gap: 2, padding: 4 }}>
-                {jobs.slice(1, 5).map((s, j) => (
-                  <B key={s} c="row" act={() => P([242, 211, 225, 231][j])}>
-                    <Brand n={j} />
-                    {s}
-                  </B>
-                ))}
-              </Box>
+              <ToolTabs close={() => U(false)} />
             </V>
           )
-        : panel && (
+        : panel &&
+          right && (
             <V
+              c="paneSwap"
               s={{
-                width: page === 200 ? 265 : page === 201 ? 375 : 326,
+                width: wide,
+                position: "relative",
+                flexShrink: 0,
                 borderLeft: hair,
-                padding: 17,
-                overflow: "auto",
-                scrollbarWidth: "thin",
+                padding: 13,
               }}
             >
-              <V c="paneSwap" key={page + "-" + v}>
+              <ResizeHandle
+                size={wide}
+                set={W}
+                label="details"
+                lo={250}
+                hi={490}
+                side={-1}
+              />
+              <R>
+                {space}
+                <B c="flat" aria-label="Close details" act={() => U(false)}>
+                  ×
+                </B>
+              </R>
+              <V
+                s={{ overflow: "auto", scrollbarWidth: "thin" }}
+                c="paneSwap"
+                key={page + "-" + v}
+              >
                 <Panel i={page} v={v} />
               </V>
             </V>
@@ -9958,6 +9817,547 @@ function Stats({ i, number = 3, range = 0 }) {
   );
 }
 
+const destinations = {
+  Overview: 199,
+  Thread: 220,
+  Inbox: 208,
+  Tasks: 219,
+  Memory: 210,
+  Skills: 217,
+  Schedules: 216,
+  Activity: 198,
+  Usage: 222,
+  Permissions: 212,
+  Settings: 256,
+  Tools: 221,
+  Guardrails: 205,
+  Agents: 225,
+  Executions: 204,
+  Workflows: 265,
+  Accounts: 197,
+  People: 239,
+  Lists: 239,
+  Dashboards: 231,
+  "New chat": 236,
+  Folders: 242,
+  Integrations: 245,
+  Runs: 214,
+  Coordination: 203,
+  Investigation: 209,
+  Models: 258,
+  "Model usage": 222,
+  Workload: 223,
+  Projects: 242,
+  Files: 242,
+  Calendar: 255,
+  Mail: 247,
+  Issues: 254,
+  Decisions: 240,
+  Analytics: 231,
+  General: 256,
+  Members: 257,
+  Notifications: 259,
+  Billing: 264,
+  Profile: 262,
+  Preferences: 260,
+  Privacy: 261,
+  Security: 263,
+  Deployments: 213,
+  "Research agent": 200,
+  Investors: 239,
+  Launches: 242,
+};
+function ResizeHandle({ label, size, set, side = 1, lo = 186, hi = 375 }) {
+  const start = useRef(null),
+    apply = (v) => set(Math.max(lo, Math.min(hi, Math.round(v))));
+  return (
+    <div
+      role="separator"
+      tabIndex={0}
+      aria-label={"Resize " + label}
+      aria-orientation="vertical"
+      aria-valuemin={lo}
+      aria-valuemax={hi}
+      aria-valuenow={size}
+      className="railGrip"
+      style={side === 1 ? { left: "auto", right: -5 } : {}}
+      onKeyDown={(e) => {
+        if (["ArrowLeft", "ArrowRight"].includes(e.key)) {
+          e.preventDefault();
+          apply(size + (e.key === "ArrowRight" ? 12 : -12) * side);
+        }
+      }}
+      onDoubleClick={() => apply(side === 1 ? 235 : 320)}
+      onPointerDown={(e) => {
+        e.currentTarget.setPointerCapture(e.pointerId);
+        start.current = [e.clientX, size];
+      }}
+      onPointerMove={(e) => {
+        if (start.current)
+          apply(
+            start.current[1] +
+              ((e.clientX - start.current[0]) * side * 1300) /
+                e.currentTarget.closest(".xdesktop").getBoundingClientRect()
+                  .width,
+          );
+      }}
+      onLostPointerCapture={() => (start.current = null)}
+    />
+  );
+}
+function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
+  const [width, W] = state(235),
+    [menu, M] = state(""),
+    [q, Q] = state(""),
+    [org, O] = state(0),
+    [lang, L] = state(0),
+    [star, F] = state([0]),
+    [threads, D] = state(
+      split(
+        "Q3 launch messaging|Q3 Campaign|Follow-up after sales|Ad hooks for the line|Q3 budget split|Brand assets|Hiring|Research|Onboarding email draft|August content calendar",
+      ),
+    ),
+    [active, A] = state(-1);
+  const root = useRef(null),
+    companies = ["affectUI", "Northwind", "Northwind Labs"],
+    langs = ["English", "Deutsch", "Français", "Español"];
+  const chat = [200, 201, 202, 220, 226, 227, 228, 229, 230, 236, 237].includes(
+    i,
+  );
+  let nav = split(
+    i >= 256 && i <= 264
+      ? "General|Members|Models|Notifications|Preferences|Privacy|Profile|Security|Billing"
+      : chat
+        ? "New chat|Folders|Integrations"
+        : i === 197
+          ? "Research agent|Accounts|People|Investors|Launches|Lists|Dashboards"
+          : [198, 203, 208, 210, 212, 216, 217, 219].includes(i)
+            ? "Thread|Inbox|Coordination|Tasks|Memory|Skills|Schedules|Activity|Usage|Permissions|Settings"
+            : i === 199
+              ? "Overview|Agents|Model usage|Runs|Tools"
+              : i >= 204 && i <= 225
+                ? "Overview|Agents|Executions|Runs|Workload|Guardrails|Workflows|Tools"
+                : i >= 232 && i <= 235
+                  ? "New chat|Inbox|Projects|Files|Integrations|Settings"
+                  : "Overview|Inbox|Files|Mail|Calendar|Decisions|Analytics|Settings",
+  );
+  const open = (x) => M(menu === x ? "" : x),
+    go = (x) => {
+      M("");
+      P(x);
+    };
+  useEffect(() => {
+    if (!menu) return;
+    const close = (e) => {
+      if (!root.current?.contains(e.target)) M("");
+    };
+    document.addEventListener("pointerdown", close);
+    return () => document.removeEventListener("pointerdown", close);
+  }, [menu]);
+  useEffect(() => {
+    const trigger = (e) => {
+      if (
+        root.current?.closest(".detail") &&
+        (e.metaKey || e.ctrlKey) &&
+        e.key.toLowerCase() === "k"
+      ) {
+        e.preventDefault();
+        M("Search");
+        Q("");
+      }
+    };
+    window.addEventListener("keydown", trigger);
+    return () => window.removeEventListener("keydown", trigger);
+  }, []);
+  const w = narrow ? 58 : width;
+  return (
+    <div
+      ref={root}
+      style={{
+        position: "relative",
+        height: "100%",
+        width: w,
+        flexShrink: 0,
+        zIndex: 5,
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && menu) {
+          e.stopPropagation();
+          M("");
+        }
+      }}
+    >
+      <V
+        c="xnav"
+        s={{
+          width: "100%",
+          height: "100%",
+          background: i === 233 ? paper : "var(--soft)",
+          gap: 5,
+          padding: narrow ? 7 : 12,
+          overflow: "auto",
+          scrollbarWidth: "thin",
+          borderRadius: i >= 233 && i <= 235 ? 14 : 0,
+        }}
+      >
+        <R>
+          {!narrow && (
+            <B
+              c="flat grow"
+              act={() => open("Workspace")}
+              aria-label={companies[org]}
+            >
+              <Bot z={22} />
+              <b className="trunc">{companies[org]}</b>
+              {space}⌄
+            </B>
+          )}
+          <B
+            c="flat"
+            aria-label={narrow ? "Expand sidebar" : "Collapse sidebar"}
+            aria-expanded={!narrow}
+            act={() => N(!narrow)}
+          >
+            <G n={10} />
+          </B>
+        </R>
+        <B c="row" aria-label="Search" act={() => open("Search")}>
+          <G n={0} />
+          {!narrow && (
+            <>
+              Search…{space}
+              <small>⌘K</small>
+            </>
+          )}
+        </B>
+        {nav.map((s, j) => (
+          <B
+            key={s}
+            aria-label={s}
+            title={s}
+            c={"row " + (destinations[s] === page ? "sel" : "")}
+            act={() => go(destinations[s] || i)}
+          >
+            <G
+              n={
+                s === "Settings" ? 4 : [2, 9, 22, 1, 14, 1, 8, 23, 4, 30, 31][j]
+              }
+            />
+            {!narrow && <span className="trunc">{s}</span>}
+          </B>
+        ))}
+        {chat && !narrow && (
+          <>
+            <small className="hr">Chats</small>
+            {threads
+              .map((s, j) => ({ s, j }))
+              .sort(
+                (a, b) =>
+                  Number(star.includes(b.j)) - Number(star.includes(a.j)),
+              )
+              .map(({ s, j }) => (
+                <R key={j} c="threadLine" s={{ gap: 0 }}>
+                  <B
+                    c={"row grow " + (active === j ? "sel" : "")}
+                    act={() => {
+                      A(j);
+                      go(i);
+                    }}
+                  >
+                    <span className="trunc">{s}</span>
+                  </B>
+                  <B
+                    c="flat"
+                    aria-label={(star.includes(j) ? "Unpin " : "Pin ") + s}
+                    act={() =>
+                      F(
+                        star.includes(j)
+                          ? star.filter((x) => x !== j)
+                          : [...star, j],
+                      )
+                    }
+                  >
+                    {star.includes(j) ? "★" : "☆"}
+                  </B>
+                  <B
+                    c="flat"
+                    aria-label={"Options for " + s}
+                    act={() => {
+                      A(j);
+                      open("Chat");
+                    }}
+                  >
+                    ···
+                  </B>
+                </R>
+              ))}
+          </>
+        )}
+        {space}
+        <B c="row" aria-label="Alex Morgan" act={() => open("Account")}>
+          <Face z={22} />
+          {!narrow && <>Alex Morgan{space}···</>}
+        </B>
+      </V>
+      {!narrow && <ResizeHandle label="sidebar" size={width} set={W} />}
+      {menu && (
+        <Box
+          role="menu"
+          c="workspaceMenu appear"
+          s={{
+            left: Math.min(24, w - 8),
+            top: menu === "Workspace" || menu === "Search" ? 52 : undefined,
+            bottom: menu === "Workspace" || menu === "Search" ? undefined : 45,
+          }}
+        >
+          <Head a={menu}>
+            <B aria-label="Close" act={() => M("")}>
+              ×
+            </B>
+          </Head>
+          {menu === "Workspace" ? (
+            companies.map((s, j) => (
+              <B
+                c="row"
+                key={s}
+                act={() => {
+                  O(j);
+                  M("");
+                }}
+              >
+                <Bot n={j} />
+                {s}
+                {space}
+                {j === org ? "✓" : ""}
+              </B>
+            ))
+          ) : menu === "Search" ? (
+            <>
+              <input
+                autoFocus
+                aria-label="Command"
+                placeholder="Search…"
+                value={q}
+                onChange={(e) => Q(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    const x = Object.keys(destinations).find((s) =>
+                      s.toLowerCase().includes(q.toLowerCase()),
+                    );
+                    if (x) go(destinations[x]);
+                  }
+                }}
+              />
+              {Object.keys(destinations)
+                .filter((s) => s.toLowerCase().includes(q.toLowerCase()))
+                .map((s) => (
+                  <B key={s} c="row" act={() => go(destinations[s])}>
+                    {s}
+                  </B>
+                ))}
+            </>
+          ) : menu === "Chat" ? (
+            <>
+              <input
+                aria-label="Rename chat"
+                value={threads[active]}
+                onChange={(e) =>
+                  D(threads.map((s, j) => (active === j ? e.target.value : s)))
+                }
+              />
+              <B
+                act={() => {
+                  D([...threads, threads[active] + " copy"]);
+                  M("");
+                }}
+              >
+                Duplicate
+              </B>
+              <B
+                act={() => {
+                  F(
+                    star.includes(active)
+                      ? star.filter((x) => x !== active)
+                      : star.concat(active),
+                  );
+                  M("");
+                }}
+              >
+                {star.includes(active) ? "Unpin" : "Pin"}
+              </B>
+            </>
+          ) : menu === "Language" ? (
+            langs.map((s, j) => (
+              <B
+                key={s}
+                c="row"
+                act={() => {
+                  L(j);
+                  M("");
+                }}
+              >
+                {s}
+                {space}
+                {lang === j ? "✓" : ""}
+              </B>
+            ))
+          ) : menu === "Appearance" ? (
+            <Tabs labels="System|Light|Dark" v={theme} set={Theme} />
+          ) : (
+            map(
+              "Language|Appearance|Integrations|Settings|Changelog",
+              (s, j) => (
+                <B
+                  key={s}
+                  c="row"
+                  act={() => (j < 2 ? M(s) : go([0, 0, 245, 256, 198][j]))}
+                >
+                  {s}
+                  {space}
+                  {j === 0 ? langs[lang] : j < 2 ? "›" : ""}
+                </B>
+              ),
+            )
+          )}
+        </Box>
+      )}
+    </div>
+  );
+}
+function AccountGrid() {
+  const data = split(
+      "Bluepeak|Lumen Health|Orbit Freight|Fernway|Quanta Retail|Halcyon AI|Kestrel Pay|Mosaic Learning|Tidepool|Ardent Robotics|Corvid Security|Sundial Energy",
+    ),
+    countries = split(
+      "Canada|United States|France|Germany|India|Japan|Singapore|Australia|Portugal|Israel|Netherlands|Spain",
+    ),
+    signals = split(
+      "Hiring surge|New funding|Product launch|New market|Team growth|New leadership",
+    );
+  const [sort, S] = state(-1),
+    [dir, D] = state(1),
+    [v, Vv] = state(-1),
+    [filter, F] = state([]),
+    [open, O] = state(false),
+    [pg, P] = state(0),
+    [saved, Save] = state([]);
+  const items = data
+    .map((s, j) => [s, signals[j % 6], 2010 + j, 98 - j * 3, countries[j], j])
+    .filter((a) => !filter.length || filter.some((x) => a.includes(x)))
+    .sort((a, b) =>
+      sort < 0 ? 0 : dir * String(a[sort]).localeCompare(String(b[sort])),
+    );
+  return (
+    <V s={{ position: "relative" }}>
+      <Head a="Accounts" b={items.length + " companies"}>
+        <B act={() => O(!open)}>
+          Filter{filter.length ? " · " + filter.length : ""}
+        </B>
+      </Head>
+      {open && (
+        <Box
+          c="appear"
+          s={{ position: "absolute", right: 0, top: 46, width: 340, zIndex: 3 }}
+        >
+          <Head a="Filter">
+            <B act={() => F([])}>Clear all</B>
+            <B act={() => O(false)}>×</B>
+          </Head>
+          {[signals, countries].map((arr, j) => (
+            <V key={j}>
+              <small>{j ? "Country" : "Signal"}</small>
+              <R c="wraps">
+                {arr.map((s) => (
+                  <B
+                    key={s}
+                    c={filter.includes(s) ? "sel" : ""}
+                    act={() => {
+                      P(0);
+                      F(
+                        filter.includes(s)
+                          ? filter.filter((x) => x !== s)
+                          : [...filter, s],
+                      );
+                    }}
+                  >
+                    {s}
+                  </B>
+                ))}
+              </R>
+            </V>
+          ))}
+        </Box>
+      )}
+      <Grid n={4} s={{ gridTemplateColumns: "1.25fr 1.2fr .7fr .6fr" }}>
+        {map("Company|Signal|Found|Fit", (s, j) => (
+          <B
+            c="flat"
+            key={s}
+            act={() => {
+              S(j);
+              D(j === sort ? -dir : 1);
+            }}
+          >
+            {s}
+            {sort === j ? (dir === 1 ? " ↑" : " ↓") : ""}
+          </B>
+        ))}
+      </Grid>
+      {items.slice(pg * 6, pg * 6 + 6).map((a, k) => (
+        <Grid
+          n={4}
+          key={a[0]}
+          role="button"
+          className={"click " + (a[5] === v ? "sel" : "")}
+          s={{ padding: 7, gridTemplateColumns: "1.25fr 1.2fr .7fr .6fr" }}
+          onClick={() => Vv(a[5])}
+        >
+          <R>
+            <Brand n={a[5]} />
+            {a[0]}
+          </R>
+          <small>{a[1]}</small>
+          <small>{a[2]}</small>
+          <b>{a[3]}%</b>
+        </Grid>
+      ))}
+      <R>
+        <B disabled={pg === 0} act={() => P(pg - 1)}>
+          Previous page
+        </B>
+        {space}
+        {pg + 1}
+        {space}
+        <B disabled={(pg + 1) * 6 >= items.length} act={() => P(pg + 1)}>
+          Next page
+        </B>
+      </R>
+      {v >= 0 && (
+        <Box c="taskSheet">
+          <Head a={data[v]} b={countries[v]} icon={<Brand n={v} />}>
+            <B aria-label="Close account" act={() => Vv(-1)}>
+              ×
+            </B>
+          </Head>
+          <b>{signals[v % 6]}</b>
+          <MiniBars seed={v} />
+          <B
+            act={() =>
+              Save(
+                saved.includes(v)
+                  ? saved.filter((x) => x !== v)
+                  : [...saved, v],
+              )
+            }
+          >
+            {saved.includes(v) ? "Remove from list" : "Add to list"}
+          </B>
+        </Box>
+      )}
+    </V>
+  );
+}
+
 function Timelines({ i }) {
   const [v, S] = state(0),
     [hold, A] = state(false),
@@ -10661,6 +11061,117 @@ function Dialogues({ i }) {
       </Box>
     );
   return <Form i={i} />;
+}
+
+function ToolTabs({ close }) {
+  const [tabs, L] = state([{ name: "New tab", url: "", type: 0 }]),
+    [v, S] = state(0),
+    [q, Q] = state(""),
+    [more, M] = state(false);
+  function add(name, type = 0, url = "") {
+    L([...tabs, { name, type, url }]);
+    S(tabs.length);
+    Q(url);
+    M(false);
+  }
+  function remove(j) {
+    if (tabs.length === 1) {
+      close();
+      return;
+    }
+    const next = tabs.filter((_, k) => k !== j),
+      idx = Math.min(next.length - 1, j < v ? v - 1 : v);
+    L(next);
+    S(idx);
+    Q(next[idx].url);
+  }
+  function visit() {
+    if (!q.trim()) return;
+    L(tabs.map((t, j) => (v === j ? { name: q, url: q, type: 1 } : t)));
+  }
+  const item = tabs[v];
+  return (
+    <>
+      <R>
+        <div className="xr grow" style={{ overflowX: "auto" }}>
+          {tabs.map((t, j) => (
+            <R key={j} s={{ gap: 1 }}>
+              <B
+                c={j === v ? "sel" : "flat"}
+                act={() => {
+                  S(j);
+                  Q(t.url);
+                }}
+              >
+                {t.name.slice(0, 14)}
+              </B>
+              <B c="flat" aria-label={"Close " + t.name} act={() => remove(j)}>
+                ×
+              </B>
+            </R>
+          ))}
+        </div>
+        <B aria-label="New tab" act={() => add("New tab")}>
+          ＋
+        </B>
+        <B aria-label="Close workspace" act={close}>
+          ×
+        </B>
+      </R>
+      <input
+        placeholder="Search or enter URL"
+        value={q}
+        onChange={(e) => Q(e.target.value)}
+        onKeyDown={(e) => e.key === "Enter" && visit()}
+      />
+      {item.type === 2 ? (
+        <V key={v} c="soft appear">
+          <code>Demo terminal</code>
+          <input
+            placeholder="›"
+            onKeyDown={(e) => {
+              if (e.key === "Enter") {
+                Q("Preview · " + e.target.value);
+                e.target.value = "";
+              }
+            }}
+          />
+        </V>
+      ) : item.type === 1 ? (
+        <V c="soft appear">
+          <G n={14} />
+          <b>{item.name}</b>
+          <small>Local preview</small>
+        </V>
+      ) : (
+        <>
+          <small>Tools</small>
+          <B c="row" act={() => add("Terminal", 2)}>
+            Terminal{space}⌃ `
+          </B>
+          <B c="row" act={() => M(!more)}>
+            More tools{space}⌄
+          </B>
+          {more && (
+            <R>
+              {["Browser", "Notes"].map((x) => (
+                <B key={x} act={() => add(x, 1)}>
+                  {x}
+                </B>
+              ))}
+            </R>
+          )}
+          <small>Suggested</small>
+          {jobs.slice(1, 5).map((s, j) => (
+            <B key={s} c="row" act={() => add(s, 1, s)}>
+              <Brand n={j} />
+              {s}
+            </B>
+          ))}
+        </>
+      )}
+    </>
+  );
 }
 
 function Widget({ i, clean = true }) {
@@ -11535,5 +12046,573 @@ function Approve({ i, clean }) {
         )}
       </Box>
     </div>
+  );
+}
+
+function BoardPlus({ i }) {
+  const labels = split(
+    {
+      18: "Todo|In review|In progress|Done",
+      203: "Builder|Reviewer|Writer|Ops|Researcher",
+      208: "Needs you|Running|Done",
+      246: "No priority|Low priority|Medium priority|High priority",
+    }[i],
+  );
+  const tags = split("Website|Billing|Mobile|Bug|Feature");
+  const [list, L] = state(
+      series(11, (j) => ({
+        id: j,
+        lane: j % labels.length,
+        name: jobs[j % 9],
+        tag: j % 5,
+        note: "",
+        owner: j % 6,
+      })),
+    ),
+    [compact, C] = state(false),
+    [fav, F] = state(false),
+    [tab, T] = state(0),
+    [pick, S] = state(-1),
+    [filter, P] = state(-1),
+    [menu, M] = state(false),
+    [q, Q] = state(""),
+    [view, Vw] = state(0),
+    [draft, A] = state(-1),
+    [title, D] = state(""),
+    [drag, Gh] = state(-1);
+  const board = useRef(null),
+    item = list.find((x) => x.id === pick);
+  function edit(id, data) {
+    L((rows) => rows.map((x) => (x.id === id ? { ...x, ...data } : x)));
+  }
+  function add() {
+    if (!title.trim()) return;
+    L([
+      ...list,
+      {
+        name: title.trim(),
+        id: list.length,
+        lane: draft,
+        tag: filter < 0 ? 0 : filter,
+        note: "",
+        owner: 0,
+      },
+    ]);
+    D("");
+    A(-1);
+  }
+  function drop(e, j, k) {
+    e.preventDefault();
+    e.stopPropagation();
+    if (drag < 0) return;
+    const rows = list.filter((x) => x.id !== drag),
+      at = rows.findIndex((x) => x.id === k);
+    rows.splice(at < 0 ? rows.length : at, 0, {
+      ...list.find((x) => x.id === drag),
+      lane: j,
+    });
+    L(rows);
+    Gh(-1);
+  }
+  function visible(x) {
+    return (
+      x.name.toLowerCase().includes(q.toLowerCase()) &&
+      (filter < 0 || x.tag === filter)
+    );
+  }
+  return (
+    <div
+      ref={board}
+      style={{ position: "relative" }}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") {
+          e.stopPropagation();
+          A(-1);
+          M(false);
+          S(-1);
+        }
+      }}
+    >
+      <V>
+        <R c="wraps">
+          {i === 18 && (
+            <B
+              aria-label={fav ? "Remove from favorites" : "Add to favorites"}
+              aria-pressed={fav}
+              act={() => F(!fav)}
+            >
+              {fav ? "★" : "☆"}
+            </B>
+          )}
+          {i === 208 ? (
+            <Tabs labels="All tasks|Needs you|Running|Done" v={tab} set={T} />
+          ) : (
+            <input
+              className="grow"
+              placeholder="Search tasks"
+              value={q}
+              onChange={(e) => Q(e.target.value)}
+            />
+          )}
+          <B act={() => M(!menu)} aria-expanded={menu}>
+            Filter by label
+          </B>
+          <B
+            act={() => C(!compact)}
+            aria-pressed={compact}
+            c={compact ? "sel" : ""}
+          >
+            Compact cards
+          </B>
+          {space}
+          <Tabs labels="Board|List" v={view} set={Vw} />
+          <B dark act={() => A(0)}>
+            {i === 203 ? "New goal" : "New task"}
+          </B>
+        </R>
+        {menu && (
+          <R c="wraps appear">
+            {tags.map((s, j) => (
+              <B key={j} c={filter === j ? "sel" : ""} act={() => P(j)}>
+                {s}
+              </B>
+            ))}
+            <B act={() => P(-1)}>Clear filter</B>
+          </R>
+        )}
+        <Grid
+          n={view || tab ? 1 : labels.length}
+          s={{ gap: 7, alignItems: "start" }}
+        >
+          {labels.map((name, j) =>
+            tab && tab - 1 !== j ? null : (
+              <V
+                c="soft"
+                key={name}
+                s={{ padding: 7, gap: 8, minHeight: view ? 0 : 380 }}
+                onDragOver={(e) => e.preventDefault()}
+                onDrop={(e) => drop(e, j, -1)}
+              >
+                <Head a={name}>
+                  <small>
+                    {list.filter((x) => x.lane === j && visible(x)).length}
+                  </small>
+                </Head>
+                {list
+                  .filter((x) => x.lane === j && visible(x))
+                  .map((x) => (
+                    <Box
+                      className="xb xv click"
+                      role="button"
+                      tabIndex={0}
+                      key={x.id}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") S(x.id);
+                      }}
+                      onClick={() => S(x.id)}
+                      draggable
+                      onDragStart={(e) => {
+                        e.dataTransfer.setData("text/plain", String(x.id));
+                        Gh(x.id);
+                      }}
+                      onDragEnd={() => Gh(-1)}
+                      onDragOver={(e) => e.preventDefault()}
+                      onDrop={(e) => drop(e, j, x.id)}
+                      s={{
+                        padding: 10,
+                        fontSize: 12,
+                        gap: 7,
+                        opacity: drag === x.id ? 0.55 : 1,
+                      }}
+                    >
+                      <b>{x.name}</b>
+                      {!compact && (
+                        <>
+                          <small>
+                            {x.note ||
+                              "Review the latest changes with the team."}
+                          </small>
+                          <R>
+                            <Tag n={x.tag}>{tags[x.tag]}</Tag>
+                            {space}
+                            <Face n={x.owner} z={16} />
+                          </R>
+                        </>
+                      )}
+                      <small>NW-{41 + x.id}</small>
+                    </Box>
+                  ))}
+                {draft === j ? (
+                  <V>
+                    <input
+                      autoFocus
+                      placeholder={"New task in " + name}
+                      value={title}
+                      onChange={(e) => D(e.target.value)}
+                      onKeyDown={(e) => e.key === "Enter" && add()}
+                    />
+                    <R>
+                      <B act={() => A(-1)}>Cancel</B>
+                      <B act={add} disabled={!title.trim()}>
+                        Add
+                      </B>
+                    </R>
+                  </V>
+                ) : (
+                  <B
+                    c="flat"
+                    aria-label={"Add task to " + name}
+                    act={() => A(j)}
+                  >
+                    ＋ Add task
+                  </B>
+                )}
+              </V>
+            ),
+          )}
+        </Grid>
+      </V>
+      {item && (
+        <Box
+          role="dialog"
+          c="taskSheet"
+          s={{ minHeight: 310, overflow: "auto" }}
+        >
+          <Head a={"NW-" + (41 + item.id)}>
+            <B aria-label="Close" act={() => S(-1)}>
+              ×
+            </B>
+          </Head>
+          <input
+            aria-label="Title"
+            value={item.name}
+            onChange={(e) => edit(pick, { name: e.target.value })}
+          />
+          {[
+            ["Status", labels, "lane"],
+            ["Label", tags, "tag"],
+            ["Assignee", ppls, "owner"],
+          ].map(([name, options, k]) => (
+            <Head a={name} key={name}>
+              <select
+                aria-label={name}
+                value={item[k]}
+                onChange={(e) => edit(pick, { [k]: +e.target.value })}
+              >
+                {options.map((s, j) => (
+                  <option value={j} key={j}>
+                    {s}
+                  </option>
+                ))}
+              </select>
+            </Head>
+          ))}
+          <textarea
+            rows={3}
+            placeholder="Add a note"
+            value={item.note}
+            onChange={(e) => edit(pick, { note: e.target.value })}
+          />
+          <B dark act={() => S(-1)}>
+            Done
+          </B>
+        </Box>
+      )}
+    </div>
+  );
+}
+function DirectoryGrid({ i, S }) {
+  const skill = i === 217,
+    cats = skill
+      ? "All|Writing|Research|Engineering|Data|Documents"
+      : "All agents|Working|Idle|Paused";
+  const [items, L] = state(
+      split(
+        skill
+          ? "Brand voice|Weekly report|Write a post|Sales digest|Triage|Translate|Proofread|PR review|Analyze|Schedule|Invoices|Follow up"
+          : "Builder|Reviewer|Writer|Ops|Researcher|Support",
+      ).map((name, j) => ({
+        name,
+        status: (j % (skill ? 5 : 3)) + 1,
+        on: j % 4 !== 2,
+      })),
+    ),
+    [q, Q] = state(""),
+    [tag, T] = state(0),
+    [view, Vw] = state(0),
+    [newItem, A] = state(false),
+    [name, N] = state("");
+  function create() {
+    if (!name.trim()) return;
+    L(items.concat({ name, status: tag || 1, on: true }));
+    T(0);
+    A(false);
+    N("");
+    Q("");
+  }
+  return (
+    <V>
+      <R>
+        <input
+          className="grow"
+          placeholder={skill ? "Search skills" : "Search agents"}
+          value={q}
+          onChange={(e) => Q(e.target.value)}
+        />
+        {!skill && <Tabs labels="Grid|List" v={view} set={Vw} />}
+        <B dark act={() => A(!newItem)}>
+          {skill ? "New skill" : "New agent"}
+        </B>
+      </R>
+      {newItem && (
+        <R c="appear">
+          <input
+            aria-label="Name"
+            autoFocus
+            className="grow"
+            value={name}
+            onChange={(e) => N(e.target.value)}
+            onKeyDown={(e) => e.key === "Enter" && create()}
+          />
+          <B act={() => A(false)}>Cancel</B>
+          <B act={create}>Create</B>
+        </R>
+      )}
+      <Tabs labels={cats} v={tag} set={T} />
+      <Grid n={view ? 1 : skill ? 3 : 2}>
+        {items.map(
+          (x, j) =>
+            x.name.toLowerCase().includes(q.toLowerCase()) &&
+            (!tag || tag === x.status) && (
+              <Box
+                key={j}
+                c="click"
+                onClick={() => S(j % 9)}
+                s={{ padding: 12, fontSize: 12 }}
+              >
+                <Head a={x.name} icon={<Bot n={j} z={18} />}>
+                  <span onClick={(e) => e.stopPropagation()}>
+                    <Switch
+                      aria-label={x.name}
+                      checked={x.on}
+                      onChange={() =>
+                        L(
+                          items.map((r, k) =>
+                            j === k
+                              ? {
+                                  ...r,
+                                  on: !r.on,
+                                  status: skill ? r.status : r.on ? 3 : 1,
+                                }
+                              : r,
+                          ),
+                        )
+                      }
+                    />
+                  </span>
+                </Head>
+                <small>{jobs[j % 9]}</small>
+                {!skill && (
+                  <R>
+                    <Tag n={[4, 0, 1, 4][x.status]}>
+                      {split(cats)[x.status]}
+                    </Tag>
+                    {space}
+                    <MiniBars n={12} h={21} seed={j} />
+                  </R>
+                )}
+              </Box>
+            ),
+        )}
+      </Grid>
+    </V>
+  );
+}
+function InvoicePaper() {
+  const [v, S] = state(0),
+    [cost, P] = state([6400, 3200, 1759]),
+    [picked, C] = state([true, false, false]),
+    [sent, O] = state(false),
+    [paid, Y] = state(false);
+  const lines = ["Growth plan", "Extra seats", "API calls"],
+    max = [6400, 3200, 1759],
+    value = cost.reduce((s, n, j) => s + (picked[j] ? +n : 0), 0);
+  return (
+    <V s={{ width: 890, margin: "auto" }}>
+      <Tabs labels="Invoice|Credit note" v={v} set={S} />
+      <Box
+        key={v}
+        c="invoiceFlip"
+        s={{
+          gap: 20,
+          padding: 40,
+          boxShadow: "0 10px 0 -3px var(--hover),var(--sh)",
+        }}
+      >
+        <Head
+          a={
+            <b className="big">
+              {v ? "−" : ""}$
+              {(v ? value : 11359).toLocaleString("en-US", {
+                minimumFractionDigits: 2,
+              })}
+            </b>
+          }
+          b={v ? "Credit note · CN-128" : "Invoice · INV-2041"}
+          icon={<Brand n={2} z={32} />}
+        >
+          {v ? (
+            <B act={() => S(0)}>INV-2041</B>
+          ) : (
+            <Tag n={paid ? 1 : 2}>{paid ? "Paid" : "Due in 30 days"}</Tag>
+          )}
+        </Head>
+        <Grid>
+          <V>
+            <small>From</small>
+            <b>Fieldwork Studio</b>Berlin, Germany
+          </V>
+          <V>
+            <small>Bill to</small>
+            <b>Northwind Logistics</b>London, UK
+          </V>
+        </Grid>
+        <R c="soft">Invoice number　 INV-2041{space}Issue date　　 June 21</R>
+        {lines.map((s, j) => (
+          <R key={s} c="hr">
+            {!!v && (
+              <input
+                type="checkbox"
+                aria-label={"Credit " + s}
+                disabled={sent}
+                checked={picked[j]}
+                onChange={() => C(picked.map((x, k) => (k === j ? !x : x)))}
+              />
+            )}
+            {s}
+            {space}${max[j]}
+            {v === 1 && (
+              <input
+                type="number"
+                aria-label={"Credit amount for " + s}
+                disabled={sent || !picked[j]}
+                style={{ width: 122 }}
+                min={0}
+                max={max[j]}
+                value={cost[j]}
+                onChange={(e) =>
+                  P(
+                    cost.map((n, k) =>
+                      k === j
+                        ? Math.min(max[k], Math.max(0, +e.target.value))
+                        : n,
+                    ),
+                  )
+                }
+              />
+            )}
+          </R>
+        ))}
+        <R>
+          {space}
+          {!v ? (
+            <>
+              <B act={() => S(1)}>Credit invoice</B>
+              <B dark disabled={paid} act={() => Y(true)}>
+                {paid ? "Paid" : "Pay online"}
+              </B>
+            </>
+          ) : (
+            <>
+              <B act={() => S(0)}>Back to invoice</B>
+              <B dark disabled={value === 0} act={() => O(!sent)}>
+                {sent ? "Issued · Undo" : "Issue credit note"}
+              </B>
+            </>
+          )}
+        </R>
+      </Box>
+    </V>
+  );
+}
+function GalleryPanels() {
+  const [v, S] = state(3),
+    names = split(
+      "Support triage|Lead enrichment|Meeting recap|Churn watch|Onboarding coach|Content review|Release notes",
+    );
+  return (
+    <V c="center">
+      <b className="h">Agents that run your playbook</b>
+      <small>Choose an agent to explore its workspace</small>
+      <R
+        tabIndex={0}
+        role="group"
+        aria-label={"Agents, " + (v + 1) + " of 7"}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+            e.preventDefault();
+            S((v + (e.key === "ArrowRight" ? 1 : 6)) % 7);
+          }
+        }}
+        s={{ height: 430, gap: 7, width: "100%" }}
+      >
+        {names.map((name, j) => (
+          <div
+            key={name}
+            role={j === v ? "group" : "button"}
+            aria-label={j === v ? name : "Show " + name}
+            tabIndex={0}
+            aria-pressed={j === v}
+            onKeyDown={(e) => e.key === "Enter" && S(j)}
+            onClick={() => S(j)}
+            style={{
+              height: "100%",
+              borderRadius: 17,
+              background:
+                "linear-gradient(160deg," +
+                col[j] +
+                "60," +
+                col[(j + 2) % 6] +
+                "13)",
+              flex: v === j ? 17 : 1,
+              cursor: "pointer",
+              overflow: "hidden",
+              position: "relative",
+            }}
+          >
+            <b
+              style={{
+                position: "absolute",
+                top: 20,
+                left: 18,
+                opacity: v === j ? 1 : 0,
+              }}
+            >
+              {name}
+            </b>
+            {v === j && (
+              <div
+                className="appear"
+                inert
+                style={{ position: "absolute", top: 60, left: 18, width: 680 }}
+              >
+                <Box>
+                  <Widget i={[37, 31, 44, 51, 114, 62, 44][v]} />
+                </Box>
+              </div>
+            )}
+          </div>
+        ))}
+      </R>
+      <R>
+        <B aria-label="Previous agent" act={() => S((v + 6) % 7)}>
+          ←
+        </B>
+        <small>{v + 1} / 7</small>
+        <B aria-label="Next agent" act={() => S((v + 1) % 7)}>
+          →
+        </B>
+      </R>
+    </V>
   );
 }

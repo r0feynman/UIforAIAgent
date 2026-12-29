@@ -1386,6 +1386,46 @@ main.wrap > footer {
     transform-origin: top left;
   }
 }
+.xu .xdesktop .workspaceMenu {
+  position: absolute;
+  width: 278px;
+  max-height: 440px;
+  overflow: auto;
+  scrollbar-width: thin;
+  z-index: 60;
+  background: var(--card);
+  box-shadow: 0 16px 42px #09142728;
+  border: 1px solid var(--line);
+}
+.xu .xdesktop .threadLine .xbtn.flat {
+  padding: 2px 3px;
+}
+.xu .xdesktop .threadLine:not(:hover, :focus-within) .xbtn.flat:last-child {
+  opacity: 0;
+}
+.xu .xdesktop .xnav .xbtn.row:hover {
+  background: var(--hover);
+}
+.xu .xdesktop.insideDark {
+  --ink: #f4f6fc;
+  --card: #1e2025;
+  --soft: #282a31;
+  --line: #383b47;
+  --hover: #323541;
+  --muted: #abb1c0;
+  color: var(--ink);
+  color-scheme: dark;
+}
+.xu .xdesktop.insideLight {
+  --ink: #191c22;
+  --card: #fff;
+  --soft: #f5f6f8;
+  --line: #eaebee;
+  --hover: #edeef4;
+  --muted: #76787c;
+  color: var(--ink);
+  color-scheme: light;
+}
 .xu .xdesktop {
   height: 813px;
   width: 1300px;
