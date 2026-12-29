@@ -2068,6 +2068,50 @@ main.wrap > footer {
   justify-content: center;
 }
 
+.xu .appStatus {
+  display: grid;
+  line-height: 1.35;
+}
+.xu .appStatus span {
+  grid-area: 1/1;
+  transition:
+    opacity 320ms,
+    transform 320ms;
+}
+.xu .appStatus span + span {
+  opacity: 0;
+  transform: translateY(3px);
+}
+.xu .xbtn:is(:hover, :focus-visible) .appStatus span:first-child {
+  opacity: 0;
+  transform: translateY(-3px);
+}
+.xu .xbtn:is(:hover, :focus-visible) .appStatus span + span {
+  opacity: 1;
+  transform: none;
+}
+.xu .connectingRing {
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: connectTurn 700ms linear infinite;
+}
+@keyframes connectTurn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xu .connectingRing {
+    animation: none;
+  }
+  .xu .appStatus span {
+    transition: none;
+  }
+}
+
 .xu {
   --in: 160ms;
   --out: 160ms;

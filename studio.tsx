@@ -1508,12 +1508,74 @@ function Integrations({ i }) {
   const groups = split(
     "Analytics|Automation|Billing|Communication|CRM|Design|Development|Docs|Product|Scheduling|Storage",
   );
-  const names = split(
-    "Slack|Notion|Linear|Figma|GitHub|Stripe|Zapier|HubSpot|Zoom|Discord|Calendly|Google Calendar|Make|Mixpanel|Google Analytics|Airtable|Miro|Asana|Google Drive|Dropbox|Intercom|GitLab",
+  const names =
+    i === 3
+      ? split(
+          "Slack|Notion|Linear|Figma|GitHub|Stripe|Zapier|HubSpot|Zoom|Discord|Calendly|Google Calendar|Make|Mixpanel|Google Analytics|Paddle|Dropbox|Google Drive|Typeform|Jira|Intercom|Airtable",
+        )
+      : split(
+          "Slack|Notion|Linear|Figma|GitHub|Stripe|Zapier|HubSpot|Zoom|Discord|Calendly|Google Calendar|Make|Mixpanel|Google Analytics|Airtable|Miro|Asana|Google Drive|Dropbox|Intercom|GitLab",
+        );
+  const category =
+    i === 3
+      ? [
+          [3],
+          [7],
+          [8],
+          [5],
+          [6],
+          [2],
+          [1],
+          [4],
+          [3, 9],
+          [3],
+          [9],
+          [9],
+          [1],
+          [0],
+          [0],
+          [2],
+          [10],
+          [7, 10],
+          [8],
+          [6, 8],
+          [3, 4],
+          [10],
+        ]
+      : [
+          3, 7, 8, 5, 6, 2, 1, 4, 3, 3, 9, 9, 1, 0, 0, 7, 5, 8, 10, 10, 4, 6,
+        ].map((n) => [n]);
+  const [busy, Busy] = state([]),
+    timers = useRef(new Map()),
+    filterButton = useRef(null);
+  useEffect(
+    () => () => {
+      for (const id of timers.current.values()) clearTimeout(id);
+      timers.current.clear();
+    },
+    [],
   );
-  const category = [
-    3, 7, 8, 5, 6, 2, 1, 4, 3, 3, 9, 9, 1, 0, 0, 7, 5, 8, 10, 10, 4, 6,
-  ];
+  const mark = (s) => {
+    let n = appNames.indexOf(s.replace(/^Google /, ""));
+    return n >= 0 ? (
+      <Brand n={n} z={22} />
+    ) : (
+      <b
+        aria-hidden="true"
+        style={{
+          width: 22,
+          height: 22,
+          borderRadius: 6,
+          textAlign: "center",
+          lineHeight: "22px",
+          color: "white",
+          background: col[names.indexOf(s) % 7],
+        }}
+      >
+        {s[0]}
+      </b>
+    );
+  };
   const [cat, C] = state(i === 3 ? -2 : -1),
     [filter, F] = state(0),
     [menu, M] = state(false),
@@ -1524,10 +1586,21 @@ function Integrations({ i }) {
     [requested, Y] = state([]),
     [app, A] = state("");
   function toggle(s) {
-    L((x) => (x.includes(s) ? x.filter((a) => a !== s) : x.concat(s)));
+    if (timers.current.has(s)) return;
+    if (links.includes(s)) return L((x) => x.filter((a) => a !== s));
+    if (i !== 3) return L((x) => x.concat(s));
+    Busy((x) => x.concat(s));
+    timers.current.set(
+      s,
+      setTimeout(() => {
+        timers.current.delete(s);
+        Busy((x) => x.filter((a) => a !== s));
+        L((x) => x.concat(s));
+      }, 900),
+    );
   }
   const visible = (s, j) =>
-    (!q && cat === -2 ? j < 8 : cat < 0 || category[j] === cat) &&
+    (!q && cat === -2 ? j < 8 : cat < 0 || category[j].includes(cat)) &&
     s.toLowerCase().includes(q.toLowerCase()) &&
     (!filter || links.includes(s) === (filter === 1));
   const body = (
@@ -1582,7 +1655,12 @@ function Integrations({ i }) {
           onChange={(e) => Q(e.target.value)}
         />
         {i === 3 ? (
-          <B aria-haspopup="menu" aria-expanded={menu} act={() => M(!menu)}>
+          <B
+            ref={filterButton}
+            aria-haspopup="menu"
+            aria-expanded={menu}
+            act={() => M(!menu)}
+          >
             Filter
           </B>
         ) : (
@@ -1611,6 +1689,7 @@ function Integrations({ i }) {
             set={(j) => {
               F(j);
               M(false);
+              filterButton.current?.focus({ preventScroll: true });
             }}
           />
         </R>
@@ -1625,6 +1704,7 @@ function Integrations({ i }) {
           <V s={{ gap: 2 }}>
             {["Essentials", "All apps", ...groups].map((s, j) => (
               <B
+                style={{ transitionDuration: "140ms" }}
                 c={"row " + (cat === j - 2 ? "sel" : "")}
                 key={s}
                 act={() => {
@@ -1639,7 +1719,7 @@ function Integrations({ i }) {
                     ? 8
                     : j === 1
                       ? 22
-                      : category.filter((a) => a === j - 2).length}
+                      : category.filter((a) => a.includes(j - 2)).length}
                 </small>
               </B>
             ))}
@@ -1656,18 +1736,32 @@ function Integrations({ i }) {
                   <Box key={s} c="appear">
                     <Head
                       a={s}
-                      b={groups[category[j]]}
-                      icon={
-                        <Brand n={Math.max(0, appNames.indexOf(s))} z={22} />
+                      b={
+                        groups[category[j].includes(cat) ? cat : category[j][0]]
                       }
+                      icon={mark(s)}
                     />
                     <B
+                      style={{ transitionDuration: "160ms" }}
+                      aria-busy={busy.includes(s) || undefined}
                       aria-label={
                         (links.includes(s) ? "Disconnect " : "Connect ") + s
                       }
                       act={() => toggle(s)}
                     >
-                      {links.includes(s) ? "✓ Disconnect" : "Connect"}
+                      {busy.includes(s) ? (
+                        <>
+                          <i className="connectingRing" aria-hidden="true" />
+                          Connecting…
+                        </>
+                      ) : links.includes(s) ? (
+                        <span className="appStatus">
+                          <span>✓ Connected</span>
+                          <span>Disconnect</span>
+                        </span>
+                      ) : (
+                        "Connect"
+                      )}
                     </B>
                   </Box>
                 ),

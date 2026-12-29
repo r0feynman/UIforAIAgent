@@ -324,8 +324,33 @@ const cat = require("./catalog.json");
       await button("Hide details").getAttribute("aria-expanded"),
       "true",
     );
+    await go(3);
+    await tap("Scheduling 3");
+    await tap("Connect Calendly");
+    assert.equal(
+      await button("Connect Calendly").getAttribute("aria-busy"),
+      "true",
+    );
+    await button("Disconnect Calendly").waitFor();
+    await button("Disconnect Calendly").press("Enter");
+    assert.ok(
+      await button("Connect Calendly").evaluate(
+        (b) => b === document.activeElement,
+      ),
+    );
+    await tap("Filter");
+    await root
+      .getByRole("menuitemradio", { name: "All apps", exact: true })
+      .press("Enter");
+    assert.ok(
+      await button("Filter").evaluate((b) => b === document.activeElement),
+    );
+    await tap("Product 3");
+    await button("Connect Jira").waitFor();
+    await tap("Development 2");
+    await button("Connect Jira").waitFor();
     assert.deepEqual(errors, []);
-    console.log("31 interaction scenarios passed");
+    console.log("32 interaction scenarios passed");
   } finally {
     await browser.close();
   }
