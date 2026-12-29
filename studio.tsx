@@ -1039,7 +1039,7 @@ function VoiceControl() {
         b={"00:" + String(sec % 60).padStart(2, "0")}
         icon={<Bot />}
       >
-        <B aria-label="Call settings" act={() => O(!open)}>
+        <B aria-expanded={open} aria-label="Call settings" act={() => O(!open)}>
           <G n={4} />
         </B>
       </Head>
@@ -1089,11 +1089,290 @@ function VoiceControl() {
           : [55, 84, 285, 163, 38][hover] + " ms"}
       </small>
       <R>
-        <B act={() => P(!stop)}>{stop ? "Resume" : "Pause"}</B>
+        <B aria-pressed={stop} act={() => P(!stop)}>
+          {stop ? "Resume" : "Pause"}
+        </B>
         <B act={() => A(!barge)}>{barge ? "Continue call" : "Barge in"}</B>
         {options[2] && <Tag>Demo recording</Tag>}
       </R>
     </Box>
+  );
+}
+
+function BillingChoice({ label, value, options, pick, extra = false }) {
+  const [visible, O] = state(false),
+    [cursor, J] = state(0);
+  const trigger = useRef(null),
+    box = useRef(null),
+    id = useId();
+  useEffect(() => {
+    if (!visible) return;
+    const out = (e) => {
+      if (!box.current?.contains(e.target)) O(false);
+    };
+    document.addEventListener("pointerdown", out);
+    return () => document.removeEventListener("pointerdown", out);
+  }, [visible]);
+  function close() {
+    O(false);
+    trigger.current?.focus();
+  }
+  function select(j) {
+    pick(j);
+    close();
+  }
+  function key(e) {
+    if (e.key === "Escape" && visible) {
+      e.stopPropagation();
+      e.preventDefault();
+      close();
+      return;
+    }
+    if (!visible) return;
+    if (e.key === "Tab") {
+      O(false);
+      return;
+    }
+    if (["Enter", " ", "ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.key === "Enter" || e.key === " ") select(cursor);
+      else
+        J(
+          e.key === "Home"
+            ? 0
+            : e.key === "End"
+              ? options.length - 1
+              : (cursor + (e.key === "ArrowDown" ? 1 : -1) + options.length) %
+                options.length,
+        );
+    }
+  }
+  return (
+    <div ref={box} style={{ position: "relative" }} onKeyDown={key}>
+      <B
+        ref={trigger}
+        aria-label={label}
+        aria-haspopup="listbox"
+        aria-controls={visible ? id : undefined}
+        aria-expanded={visible}
+        act={() => {
+          J(Math.max(0, options.indexOf(value)));
+          O(!visible);
+        }}
+      >
+        {extra ? "＋ " : ""}
+        {value} ⌄
+      </B>
+      {visible && (
+        <Box
+          id={id}
+          role="listbox"
+          tabIndex={-1}
+          aria-label={label}
+          aria-activedescendant={id + "-" + cursor}
+          ref={(e) => e?.focus({ preventScroll: true })}
+          c="appear"
+          s={{
+            position: "absolute",
+            left: 0,
+            bottom: extra ? "100%" : undefined,
+            top: extra ? undefined : "100%",
+            minWidth: extra ? 305 : 175,
+            zIndex: 9,
+            gap: 4,
+            padding: 6,
+          }}
+        >
+          {options.map((s, j) => (
+            <B
+              key={s}
+              id={id + "-" + j}
+              role="option"
+              tabIndex={-1}
+              c={"row " + (j === cursor ? "sel" : "")}
+              aria-selected={value === s}
+              onMouseEnter={() => J(j)}
+              act={() => select(j)}
+            >
+              {s}
+            </B>
+          ))}
+        </Box>
+      )}
+    </div>
+  );
+}
+function BillingSchedule() {
+  const products = [
+      "Set-up fee",
+      "Platform licence",
+      "Premium support",
+      "Extra seats (10)",
+      "Onboarding workshop",
+    ],
+    prices = [4999, 1200, 350, 240, 1500],
+    frequencies = ["Once", "Monthly", "Quarterly", "Yearly"],
+    durations = ["Milestone", "1 month", "3 months", "6 months", "12 months"];
+  const item = (j) => ({
+    name: products[j],
+    price: prices[j],
+    freq: [0, 4].includes(j) ? 0 : 1,
+    advance: true,
+  });
+  const [rows, L] = state([item(0)]),
+    [length, D] = state(0),
+    [discount, S] = state(null),
+    [minimum, M] = state(null),
+    [start, T] = state("2026-01-01");
+  const amount = rows.reduce(
+    (a, b) =>
+      a +
+      Number(b.price || 0) *
+        (b.freq
+          ? Math.ceil([1, 1, 3, 6, 12][length] / [1, 1, 3, 12][b.freq])
+          : 1),
+    0,
+  );
+  const money = (n) =>
+    n.toLocaleString("en-US", { style: "currency", currency: "USD" });
+  const change = (j, patch) =>
+    L(rows.map((r, k) => (j === k ? { ...r, ...patch } : r)));
+  return (
+    <Box>
+      <Head a="Create a billing schedule" b="Basic plan · 3 phases" />
+      <input aria-label="Phase name" defaultValue="Milestone" />
+      <Grid>
+        <V>
+          <small>Start date</small>
+          <input
+            type="date"
+            aria-label="Start date"
+            value={start}
+            onChange={(e) => T(e.target.value)}
+          />
+        </V>
+        <V>
+          <small>Duration</small>
+          <BillingChoice
+            label={durations[length]}
+            value={durations[length]}
+            options={durations}
+            pick={D}
+          />
+        </V>
+      </Grid>
+      {rows.map((r, j) => (
+        <V c="hr" key={r.name + j}>
+          <R>
+            <b>{r.name}</b>
+            {space}
+            <BillingChoice
+              label={r.name + " repeats: " + frequencies[r.freq]}
+              value={frequencies[r.freq]}
+              options={frequencies}
+              pick={(freq) => change(j, { freq })}
+            />
+            <input
+              style={{ width: 94 }}
+              aria-label={r.name + " price"}
+              inputMode="decimal"
+              value={r.price}
+              onChange={(e) => {
+                if (/^\d*\.?\d{0,2}$/.test(e.target.value))
+                  change(j, { price: e.target.value });
+              }}
+            />
+            <B
+              aria-label={"Remove " + r.name}
+              act={() => L(rows.filter((_, k) => k !== j))}
+            >
+              ×
+            </B>
+          </R>
+          <BillingChoice
+            label={
+              r.name + " billed: " + (r.advance ? "in advance" : "in arrears")
+            }
+            value={r.advance ? "Billed in advance" : "Billed in arrears"}
+            options={["Billed in advance", "Billed in arrears"]}
+            pick={(n) => change(j, { advance: n === 0 })}
+          />
+        </V>
+      ))}
+      <R c="wraps">
+        <BillingChoice
+          label="Add product"
+          value="Add product"
+          options={products.map(
+            (s, j) =>
+              s +
+              " " +
+              money(prices[j]) +
+              " · " +
+              frequencies[item(j).freq].toLowerCase(),
+          )}
+          pick={(j) => L([...rows, item(j)])}
+          extra
+        />
+        {discount == null ? (
+          <B act={() => S(10)}>Add discount</B>
+        ) : (
+          <R>
+            <input
+              aria-label="Discount"
+              style={{ width: 62 }}
+              type="number"
+              min={0}
+              max={100}
+              value={discount}
+              onChange={(e) => S(Math.min(100, Math.max(0, +e.target.value)))}
+            />
+            %
+            <B aria-label="Remove discount" act={() => S(null)}>
+              ×
+            </B>
+          </R>
+        )}
+        {minimum == null ? (
+          <B act={() => M(0)}>Add minimum</B>
+        ) : (
+          <R>
+            <input
+              aria-label="Minimum"
+              type="number"
+              min={0}
+              style={{ width: 80 }}
+              value={minimum}
+              onChange={(e) => M(Math.max(0, +e.target.value))}
+            />
+            <B aria-label="Remove minimum" act={() => M(null)}>
+              ×
+            </B>
+          </R>
+        )}
+      </R>
+      <Head a="Phase total">
+        <b>
+          {money(Math.max(minimum || 0, amount * (1 - (discount || 0) / 100)))}
+        </b>
+      </Head>
+    </Box>
+  );
+}
+function PriceDetails({ days }) {
+  const [open, O] = state(true);
+  return (
+    <V>
+      <B c="flat" aria-expanded={open} act={() => O(!open)}>
+        {open ? "Hide details" : "Show details"}
+      </B>
+      {open && (
+        <p className="appear">
+          Includes team support and {days} days of history.
+        </p>
+      )}
+    </V>
   );
 }
 
@@ -1195,13 +1474,7 @@ function Block({ i }) {
               </R>
               <small>✓　Priority support</small>
               <small>✓　Project history</small>
-              <details open>
-                <summary style={{ cursor: "pointer" }}>
-                  <span className="expandPrice">Show details</span>
-                  <span className="foldPrice">Hide details</span>
-                </summary>
-                <p>Includes team support and {7 * (j + 1)} days of history.</p>
-              </details>
+              <PriceDetails days={7 * (j + 1)} />
             </Box>
           ))}
         </Grid>
@@ -1264,7 +1537,9 @@ function Integrations({ i }) {
         b="Connect apps to your workspace."
       >
         {i === 245 ? (
-          <B act={() => P(!pending)}>Request</B>
+          <B aria-expanded={pending} act={() => P(!pending)}>
+            Request
+          </B>
         ) : (
           <B act={() => O(open ? "" : "help")}>Learn more</B>
         )}
@@ -1593,7 +1868,7 @@ function ClientPage() {
   );
 }
 function MetricBlock({ i }) {
-  const [range, Rg] = state(i === 7 ? 1 : 0),
+  const [range, Rg] = state(1),
     [menu, M] = state(""),
     [segment, P] = state(0),
     [more, O] = state(false);
@@ -1611,10 +1886,24 @@ function MetricBlock({ i }) {
             <B act={() => M(menu === "Segment" ? "" : "Segment")}>Segment</B>
           </>
         ) : (
-          <Tabs labels="Week|Month|Quarter" v={range} set={Rg} />
+          <>
+            <Tabs labels="Week|Month|Quarter" v={range} set={Rg} />
+            <B
+              aria-expanded={menu === "Export"}
+              act={() => M(menu === "Export" ? "" : "Export")}
+            >
+              Export
+            </B>
+          </>
         )}
       </Head>
-      {menu && (
+      {menu === "Export" && (
+        <R className="soft appear">
+          <B act={() => M("")}>CSV</B>
+          <B act={() => M("")}>PDF</B>
+        </R>
+      )}
+      {menu && menu !== "Export" && (
         <R c="soft appear">
           <Tabs
             labels={
@@ -1631,7 +1920,9 @@ function MetricBlock({ i }) {
         </R>
       )}
       <Stats i={i} number={i === 7 ? 3 : 4} range={range} segment={segment} />
-      <B act={() => O(!more)}>{more ? "Close" : "See full analytics"}</B>
+      {i !== 9 && (
+        <B act={() => O(!more)}>{more ? "Close" : "See full analytics"}</B>
+      )}
       {more && (
         <Box c="appear">
           <Trends n={3} seed={segment + range} />
@@ -1712,6 +2003,305 @@ function Mission({ i }) {
   );
 }
 
+function RangeSelect() {
+  const now = new Date(),
+    year = now.getFullYear(),
+    month = now.getMonth(),
+    day = now.getDate();
+  const stamp = (y, m, d) => Math.floor(Date.UTC(y, m, d) / 86400000);
+  const today = stamp(year, month, day),
+    date = (n) => new Date(n * 86400000);
+  const fmt = (n, opts = { month: "short", day: "numeric", year: "numeric" }) =>
+    date(n).toLocaleDateString("en-US", { ...opts, timeZone: "UTC" });
+  const base = (n) => date(n).getUTCFullYear() * 12 + date(n).getUTCMonth();
+  const startMonth = (m) => stamp(Math.floor(m / 12), m % 12, 1);
+  const names = split(
+    "Today|Yesterday|Last 7 days|Last 30 days|Last 90 days|This month|Last month|This quarter|Year to date",
+  );
+  const ranges = [
+    [today, today],
+    [today - 1, today - 1],
+    [today - 6, today],
+    [today - 29, today],
+    [today - 89, today],
+    [stamp(year, month, 1), today],
+    [stamp(year, month - 1, 1), stamp(year, month, 0)],
+    [stamp(year, 3 * Math.floor(month / 3), 1), today],
+    [stamp(year, 0, 1), today],
+  ];
+  const initial = { a: today - 29, b: today, p: 3, c: 0 };
+  const [stored, save] = state(initial),
+    [v, set] = state(initial),
+    [open, O] = state(true),
+    [left, L] = state(base(today) - 1),
+    [cursor, C] = state(today),
+    [hover, H] = state(null);
+  const area = useRef(null),
+    btn = useRef(null),
+    dialog = useId();
+  const short = (a, b) =>
+    a === b
+      ? fmt(a)
+      : fmt(a, {
+          month: "short",
+          day: "numeric",
+          ...(date(a).getUTCFullYear() !== date(b).getUTCFullYear()
+            ? { year: "numeric" }
+            : {}),
+        }) +
+        " – " +
+        fmt(b);
+  const compare =
+    v.c === 1
+      ? [v.a - (v.b - v.a + 1), v.a - 1]
+      : [v.a, v.b].map((n) => {
+          let a = date(n);
+          return stamp(a.getUTCFullYear() - 1, a.getUTCMonth(), a.getUTCDate());
+        });
+  function reset(next) {
+    set(next);
+    C(next.b);
+    L(base(next.b) - 1);
+    H(null);
+  }
+  function close(apply) {
+    if (apply && v.b != null) save(v);
+    else reset(stored);
+    O(false);
+    btn.current?.focus();
+  }
+  function preset(j) {
+    const [a, b] = ranges[j];
+    reset({ ...v, a, b, p: j });
+  }
+  function seek(n) {
+    C(n);
+    const m = base(n);
+    if (m < left) L(m);
+    if (m > left + 1) L(m - 1);
+    requestAnimationFrame(() =>
+      area.current?.querySelector('[data-day="' + n + '"]')?.focus(),
+    );
+  }
+  function shift(d, n = cursor) {
+    const m = base(n) + d;
+    return Math.min(
+      startMonth(m) + date(n).getUTCDate() - 1,
+      startMonth(m + 1) - 1,
+    );
+  }
+  function key(e, n) {
+    const day = (date(n).getUTCDay() + 6) % 7;
+    const next = {
+      ArrowLeft: n - 1,
+      ArrowRight: n + 1,
+      ArrowUp: n - 7,
+      ArrowDown: n + 7,
+      Home: n - day,
+      End: n + 6 - day,
+      PageUp: shift(e.shiftKey ? -12 : -1, n),
+      PageDown: shift(e.shiftKey ? 12 : 1, n),
+    }[e.key];
+    if (next != null) {
+      e.preventDefault();
+      e.stopPropagation();
+      seek(next);
+    }
+  }
+  function choose(n) {
+    C(n);
+    H(null);
+    if (v.b != null) set({ ...v, a: n, b: null, p: -1 });
+    else set({ ...v, a: Math.min(n, v.a), b: Math.max(n, v.a), p: -1 });
+  }
+  function grid(m) {
+    const first = startMonth(m),
+      offset = (date(first).getUTCDay() + 6) % 7;
+    return (
+      <V c="grow" s={{ gap: 8 }}>
+        <b style={{ textAlign: "center" }}>
+          {fmt(first, { month: "long", year: "numeric" })}
+        </b>
+        <Grid n={7} role="grid" s={{ gap: 2, textAlign: "center" }}>
+          {split("Mo|Tu|We|Th|Fr|Sa|Su").map((t) => (
+            <small key={t}>{t}</small>
+          ))}
+          {series(42, (k) => {
+            const n = first + k - offset;
+            if (base(n) !== m) return <span key={k} role="gridcell" />;
+            const b = v.b ?? hover ?? v.a,
+              mid = n >= Math.min(b, v.a) && n <= Math.max(b, v.a);
+            return (
+              <div key={k} role="gridcell" aria-selected={mid}>
+                <B
+                  data-day={n}
+                  aria-label={fmt(n, {
+                    weekday: "long",
+                    month: "long",
+                    day: "numeric",
+                    year: "numeric",
+                  })}
+                  tabIndex={cursor === n ? 0 : -1}
+                  onKeyDown={(e) => key(e, n)}
+                  onFocus={() => {
+                    C(n);
+                    H(n);
+                  }}
+                  onMouseEnter={() => H(n)}
+                  onMouseLeave={() => H(null)}
+                  act={() => choose(n)}
+                  c={mid ? "sel" : "flat"}
+                  dark={n === v.a || n === v.b}
+                  style={{ padding: 0, width: "100%", height: 32 }}
+                >
+                  {date(n).getUTCDate()}
+                </B>
+              </div>
+            );
+          })}
+        </Grid>
+      </V>
+    );
+  }
+  return (
+    <V
+      s={{ gap: 12 }}
+      onKeyDown={(e) => {
+        if (open && e.key === "Escape") {
+          e.stopPropagation();
+          e.preventDefault();
+          close(false);
+        }
+      }}
+    >
+      <R>
+        <B
+          ref={btn}
+          aria-haspopup="dialog"
+          aria-controls={dialog}
+          aria-expanded={open}
+          act={() => {
+            if (open) close(false);
+            else {
+              reset(stored);
+              O(true);
+            }
+          }}
+        >
+          <G n={6} />
+          {short(stored.a, stored.b)}
+        </B>
+      </R>
+      {open && (
+        <Box
+          id={dialog}
+          role="dialog"
+          aria-label="Select date range"
+          ref={area}
+          c="appear"
+        >
+          <R s={{ gap: 17, alignItems: "stretch" }}>
+            <V role="listbox" aria-label="Presets" s={{ width: 138, gap: 3 }}>
+              {names.map((s, j) => (
+                <B
+                  key={s}
+                  role="option"
+                  aria-selected={v.p === j}
+                  c={"row " + (v.p === j ? "sel" : "flat")}
+                  act={() => preset(j)}
+                  onKeyDown={(e) => {
+                    if (
+                      ["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)
+                    ) {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      let k =
+                        e.key === "Home"
+                          ? 0
+                          : e.key === "End"
+                            ? 8
+                            : (j + (e.key === "ArrowDown" ? 1 : 8)) % 9;
+                      e.currentTarget.parentElement.children[k].focus();
+                      preset(k);
+                    }
+                  }}
+                >
+                  {s}
+                </B>
+              ))}
+            </V>
+            <V c="grow" s={{ gap: 8 }}>
+              <R>
+                <B
+                  c="flat"
+                  aria-label="Previous month"
+                  act={() => {
+                    L(left - 1);
+                    C(shift(-1));
+                  }}
+                >
+                  ‹
+                </B>
+                {space}
+                <B
+                  c="flat"
+                  aria-label="Next month"
+                  act={() => {
+                    L(left + 1);
+                    C(shift(1));
+                  }}
+                >
+                  ›
+                </B>
+              </R>
+              <R s={{ gap: 16 }}>
+                {grid(left)}
+                {grid(left + 1)}
+              </R>
+            </V>
+          </R>
+          <R c="hr">
+            <small>Compare</small>
+            {["Off", "Previous period", "Previous year"].map((s, j) => (
+              <B
+                key={s}
+                role="radio"
+                aria-checked={v.c === j}
+                c={v.c === j ? "sel" : "flat"}
+                act={() => set({ ...v, c: j })}
+                onKeyDown={(e) => {
+                  if (["ArrowLeft", "ArrowRight"].includes(e.key)) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const k = (j + (e.key === "ArrowLeft" ? 2 : 1)) % 3;
+                    e.currentTarget.parentElement
+                      .querySelectorAll("[role=radio]")
+                      [k].focus();
+                    set({ ...v, c: k });
+                  }
+                }}
+              >
+                {s}
+              </B>
+            ))}
+          </R>
+          {v.c > 0 && v.b != null && (
+            <small>{short(compare[0], compare[1])}</small>
+          )}
+          <R>
+            <small>{v.b != null ? short(v.a, v.b) : fmt(v.a) + " – …"}</small>
+            {space}
+            <B act={() => close(false)}>Cancel</B>
+            <B dark disabled={v.b == null} act={() => close(true)}>
+              Apply
+            </B>
+          </R>
+        </Box>
+      )}
+    </V>
+  );
+}
+
 const nets = {
   21: [
     "Launch|Pricing|Docs|Sales",
@@ -1788,9 +2378,9 @@ const nets = {
     "Answer|Cached|Context",
   ],
   166: [
-    "Gmail|Terminal|Browser|Figma|Database",
+    "GitHub|Terminal|Stripe|Figma|Database",
     "Coder",
-    "Web search|Notion|Slack",
+    "Web search|Notion|Slack|HubSpot",
   ],
 };
 function Circuit({ i }) {
@@ -2036,7 +2626,7 @@ function Circuit({ i }) {
                 ? "Run again"
                 : "Stop test"}
           </B>
-        ) : (
+        ) : i === 166 ? null : (
           <B act={() => A(!run)}>{run ? "Pause" : "Run"}</B>
         )}
       </Head>
@@ -2051,13 +2641,12 @@ function Circuit({ i }) {
         />
       )}
       {i === 166 && (
-        <R>
-          {agents.slice(0, 4).map((a, j) => (
-            <B key={a} act={() => Q(j)} c={q === j ? "sel" : ""}>
-              {a}
-            </B>
-          ))}
-        </R>
+        <Tabs
+          kind="tab"
+          labels="Researcher|Coder|Writer|Analyst"
+          v={q}
+          set={Q}
+        />
       )}
       <div
         style={{ width: "100%", position: "relative", aspectRatio: "746/" + h }}
@@ -2126,7 +2715,7 @@ function Circuit({ i }) {
                       <Brand n={l} z={14} />
                     ))}
                   <b className="trunc">
-                    {i === 166 && j === 1 ? agents[q] : name}
+                    {i === 166 && j === 1 ? agents[q + 1] : name}
                   </b>
                   {space}
                   {active && width > 140 && <i className="dot" />}
@@ -2599,6 +3188,7 @@ function Composer({ text, T, send, full = false }) {
               </B>
               <B
                 c="flat"
+                style={{ "--in": "160ms", "--out": "160ms" }}
                 aria-label={policy}
                 aria-expanded={menu.startsWith("How")}
                 aria-haspopup="listbox"
@@ -2613,6 +3203,7 @@ function Composer({ text, T, send, full = false }) {
               {space}
               <B
                 c="flat"
+                style={{ "--in": "160ms", "--out": "160ms" }}
                 aria-label={model}
                 aria-expanded={menu === "Select a model"}
                 aria-haspopup="listbox"
@@ -2834,11 +3425,36 @@ function LiveThread() {
           {space}
           <B act={() => Rp("")}>×</B>
         </R>
-      )}
+      )}{" "}
       {menu && (
-        <R c="wraps appear">
-          {agents.slice(0, 4).map((a) => (
+        <R
+          c="wraps appear"
+          role="listbox"
+          aria-label="Agents"
+          onKeyDown={(e) => {
+            if (e.key === "Escape") {
+              e.stopPropagation();
+              M(false);
+              e.currentTarget.parentElement
+                .querySelector('button[aria-label="Name an agent"]')
+                ?.focus();
+            } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+              e.preventDefault();
+              const all = [...e.currentTarget.querySelectorAll("button")];
+              all[
+                (all.indexOf(e.target) +
+                  (e.key === "ArrowDown" ? 1 : -1) +
+                  all.length) %
+                  all.length
+              ].focus();
+            }
+          }}
+        >
+          {agents.slice(0, 4).map((a, j) => (
             <B
+              role="option"
+              autoFocus={j === 0 && !msg.endsWith("@")}
+              aria-selected={false}
               key={a}
               act={() => {
                 Q(msg + "@" + a + " ");
@@ -2864,7 +3480,12 @@ function LiveThread() {
             if (e.key === "Enter") send();
           }}
         />
-        <B aria-label="Name an agent" act={() => M(!menu)}>
+        <B
+          aria-label="Name an agent"
+          aria-haspopup="listbox"
+          aria-expanded={menu}
+          act={() => M(!menu)}
+        >
           @
         </B>
         <B aria-label="Send" disabled={!msg.trim()} act={send}>
@@ -2907,19 +3528,39 @@ function ReviewComments() {
       <R>
         <Tabs labels="All|Questions|Edits" v={tab} set={T} />
         {space}
-        <B aria-label="Sort comments" act={() => M(!menu)}>
+        <B
+          aria-label="Sort comments"
+          aria-haspopup="menu"
+          aria-expanded={menu}
+          act={() => M(!menu)}
+        >
           ⇅
         </B>
       </R>
       {menu && (
-        <Tabs
-          labels="Newest first|Oldest first"
-          v={+sort}
-          set={(j) => {
-            S(!!j);
-            M(false);
+        <R
+          role="menu"
+          aria-label="Sort comments"
+          onKeyDown={(e) => {
+            if (e.key === "Escape") {
+              e.stopPropagation();
+              e.currentTarget.parentElement
+                .querySelector('button[aria-label="Sort comments"]')
+                ?.focus();
+              M(false);
+            }
           }}
-        />
+        >
+          <Tabs
+            kind="menuitemradio"
+            labels="Newest first|Oldest first"
+            v={+sort}
+            set={(j) => {
+              S(!!j);
+              M(false);
+            }}
+          />
+        </R>
       )}
       {(sort ? [...list].reverse() : list).map((s, j) => {
         let edit = /^(Add|Shorten)/.test(s);
@@ -2928,6 +3569,7 @@ function ReviewComments() {
             <V key={s + j} c="hr">
               <Head a={ppls[j % 6]} icon={<Face n={j} />}>
                 <B
+                  aria-pressed={done.includes(s)}
                   aria-label={done.includes(s) ? "Reopen" : "Resolve comment"}
                   act={() =>
                     D(
@@ -3258,7 +3900,10 @@ function B({
   const label = (props["aria-label"] || props.title || controlLabel(children))
     .trim()
     .toLowerCase();
-  const ms = timings[label] ?? timings[label.replace(/\s*⌄$/, " ⌄")];
+  const ms =
+    timings[label] ??
+    timings[label + " ⌄"] ??
+    timings[label.replace(/\s*⌄$/, " ⌄")];
   if (typeof ms === "number")
     props.style = { ...props.style, "--in": ms + "ms", "--out": ms + "ms" };
   return (
@@ -3338,14 +3983,19 @@ function Tabs({
       {values.map((a, j) => (
         <B
           key={j}
+          aria-label={
+            labels === "All|Questions|Edits" && j === 2 ? "Edits 2" : undefined
+          }
           role={kind}
           autoFocus={kind === "menuitemradio" && j === v}
           tabIndex={
-            tab || radio
-              ? j === v || (j === 0 && !(v >= 0 && v < values.length))
-                ? 0
-                : -1
-              : 0
+            labels === "All|Questions|Edits"
+              ? 0
+              : tab || radio
+                ? j === v || (j === 0 && !(v >= 0 && v < values.length))
+                  ? 0
+                  : -1
+                : 0
           }
           aria-checked={radio ? v === j : undefined}
           aria-selected={tab ? v === j : undefined}
@@ -3919,60 +4569,7 @@ function CasePanel({ i }) {
         </V>
       </V>
     );
-  if (i === 71)
-    return (
-      <Box>
-        <Head
-          a="Create a billing schedule"
-          b="Basic plan　 ·　 3 phases　 ·　 Milestone"
-        />
-        <Grid>
-          <V>
-            <small>Start date</small>
-            <input type="date" defaultValue="2026-06-01" />
-          </V>
-          <V>
-            <small>Duration</small>
-            <select onChange={(e) => S(+e.target.value)}>
-              <option value="0">3 months</option>
-              <option value="1">6 months</option>
-              <option value="2">12 months</option>
-            </select>
-          </V>
-        </Grid>
-        <R c="soft">Item{space}Quantity　　　　Amount</R>
-        {series(q + 1, (j) => (
-          <R key={j}>
-            <input
-              style={{ width: "42%" }}
-              defaultValue={j ? "Design services" : "Setup fee"}
-            />
-            <input
-              type="number"
-              style={{ width: 63 }}
-              min={1}
-              defaultValue={1}
-              onChange={(e) =>
-                D({ ...done, [j]: Math.max(1, +e.target.value) })
-              }
-            />
-            {space}${(done[j] || 1) * 1200}
-          </R>
-        ))}
-        <Grid>
-          <B act={() => Q(Math.min(5, q + 1))}>＋ Add product</B>
-          <B act={() => Q(Math.max(0, q - 1))}>− Remove</B>
-        </Grid>
-        <Head a="Phase total">
-          <b>
-            $
-            {series(q + 1, (j) => (done[j] || 1) * 1200).reduce(
-              (a, b) => a + b,
-            ) * [1, 2, 4][v]}
-          </b>
-        </Head>
-      </Box>
-    );
+  if (i === 71) return <BillingSchedule />;
   if (i === 99)
     return (
       <Box>
@@ -4026,7 +4623,6 @@ function CasePanel({ i }) {
       </Box>
     );
 }
-
 const hair = "1px solid " + line;
 function MiniBars({ n = 18, h = 54, color = col[0], seed = 0 }) {
   return (
@@ -5004,7 +5600,9 @@ function Steps({ i }) {
         </R>
       ))}
       {!plan ? (
-        <B act={() => O(!on)}>{on ? "Show less" : "Show all"}</B>
+        <B aria-expanded={on} act={() => O(!on)}>
+          {on ? "Show less" : "Show all"}
+        </B>
       ) : (
         <R>
           <input
@@ -5920,7 +6518,16 @@ function SettingsForm({ i }) {
     map(labels, (s) =>
       lineItem(
         s,
-        <Switch aria-label={s} defaultChecked={s.length % 3 !== 0} />,
+        <Switch
+          aria-label={s}
+          defaultChecked={
+            ![
+              "Ad measurement",
+              "Weekly usage report",
+              "Analytics cookies",
+            ].includes(s) && s.length % 3 !== 0
+          }
+        />,
       ),
     );
   function submit() {
@@ -5943,7 +6550,12 @@ function SettingsForm({ i }) {
     >
       <Head a={<b className="h">{title(i)}</b>}>
         {[257, 258, 263].includes(i) && (
-          <B dark act={() => M(local)}>
+          <B
+            dark
+            aria-haspopup="dialog"
+            aria-expanded={modal === local}
+            act={() => M(local)}
+          >
             {local}
           </B>
         )}
@@ -6024,6 +6636,7 @@ function SettingsForm({ i }) {
                           {options("Role of " + s, "Member|Admin|Viewer")}
                           {options("Plan of " + s, "Pro|Free|Team")}
                           <B
+                            aria-expanded={active.includes("show" + j)}
                             aria-label={"More for " + s}
                             act={() => toggle("show" + j)}
                           >
@@ -6178,11 +6791,23 @@ function SettingsForm({ i }) {
             "Session length",
             options("Session length", "7 days|30 days|90 days"),
           )}
-          <input placeholder="https://idp.example.com" />
-          <B aria-pressed={more} act={() => O(!more)}>
-            Add range
-          </B>
-          {more && <input placeholder="IP range" />}
+          <input placeholder="https://idp.example.com" />{" "}
+          {!more ? (
+            <B act={() => O(true)}>Add range</B>
+          ) : (
+            <R>
+              <input autoFocus aria-label="IP range" placeholder="IP range" />
+              <B act={() => O(false)}>Cancel</B>
+              <B
+                act={() => {
+                  O(false);
+                  Save(true);
+                }}
+              >
+                Add
+              </B>
+            </R>
+          )}
         </>
       )}
       <R>
@@ -7386,6 +8011,46 @@ function Form({ i }) {
   );
 }
 function Cal({ i }) {
+  const label = (d) =>
+    new Date(Date.UTC(2026, 11, d)).toLocaleDateString("en-US", {
+      timeZone: "UTC",
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+    });
+  function seek(e, d) {
+    let day = new Date(Date.UTC(2026, 11, d));
+    const jump = {
+      ArrowLeft: -1,
+      ArrowRight: 1,
+      ArrowUp: -7,
+      ArrowDown: 7,
+      Home: -day.getUTCDay(),
+      End: 6 - day.getUTCDay(),
+    };
+    if (e.key === "PageUp" || e.key === "PageDown") {
+      const delta = (e.key === "PageUp" ? -1 : 1) * (e.shiftKey ? 12 : 1),
+        last = new Date(
+          Date.UTC(day.getUTCFullYear(), day.getUTCMonth() + delta + 1, 0),
+        ).getUTCDate();
+      day.setUTCMonth(
+        day.getUTCMonth() + delta,
+        Math.min(last, day.getUTCDate()),
+      );
+    } else if (e.key in jump) day.setUTCDate(day.getUTCDate() + jump[e.key]);
+    else return;
+    e.preventDefault();
+    e.stopPropagation();
+    const n =
+      Math.round((day.getTime() - Date.UTC(2026, 11, 1)) / 86400000) + 1;
+    const m = (day.getUTCFullYear() - 2026) * 12 + day.getUTCMonth() - 11;
+    const root = e.currentTarget.closest(".xb");
+    if (m < month || m > month + (i === 95 ? 1 : 0)) M(m);
+    An(n);
+    requestAnimationFrame(() =>
+      root?.querySelector('[data-date="' + n + '"]')?.focus(),
+    );
+  }
   const [preview, H] = state(null),
     [start, S] = state(11),
     [end, E] = state(17),
@@ -7422,25 +8087,18 @@ function Cal({ i }) {
               <B
                 key={k}
                 data-date={d}
+                aria-label={label(d)}
+                tabIndex={anchor === d ? 0 : -1}
+                aria-pressed={
+                  d >= Math.min(start, final) && d <= Math.max(start, final)
+                }
                 onMouseEnter={() => H(d)}
                 onMouseLeave={() => H(null)}
-                onFocus={() => H(d)}
-                onKeyDown={(e) => {
-                  const inc = {
-                    ArrowLeft: -1,
-                    ArrowRight: 1,
-                    ArrowUp: -7,
-                    ArrowDown: 7,
-                  }[e.key];
-                  if (inc) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    e.currentTarget
-                      .closest(".xb")
-                      .querySelector('[data-date="' + (d + inc) + '"]')
-                      ?.focus();
-                  }
+                onFocus={() => {
+                  An(d);
+                  H(d);
                 }}
+                onKeyDown={(e) => seek(e, d)}
                 dark={d === start || d === end}
                 c={
                   d > Math.min(start, final) && d < Math.max(start, final)
@@ -7467,44 +8125,10 @@ function Cal({ i }) {
   }
   return (
     <Box>
-      <Head a={i === 75 ? "Calendar" : "Select date range"} icon={<G n={6} />}>
-        {i === 75 ? (
-          <Tabs labels="Day|Week|Month" v={mode} set={X} />
-        ) : (
-          <B
-            act={() => {
-              S(1);
-              E(7);
-              M(0);
-            }}
-          >
-            First week
-          </B>
-        )}
+      <Head a="Calendar" icon={<G n={6} />}>
+        <Tabs labels="Day|Week|Month" v={mode} set={X} />
       </Head>
-      {i === 95 ? (
-        <Grid s={{ gridTemplateColumns: "120px 1fr 1fr" }}>
-          <V>
-            {map(
-              "Today|Yesterday|Last 7 days|Last 14 days|This month|Last month",
-              (s, j) => (
-                <B
-                  key={s}
-                  c="flat"
-                  act={() => {
-                    S(1);
-                    E([1, 2, 7, 14, 30, 31][j]);
-                  }}
-                >
-                  {s}
-                </B>
-              ),
-            )}
-          </V>
-          {calendar(month)}
-          {calendar(month + 1)}
-        </Grid>
-      ) : mode === 2 ? (
+      {mode === 2 ? (
         calendar(month)
       ) : (
         <Grid n={mode ? 5 : 1}>
@@ -7538,13 +8162,11 @@ function Cal({ i }) {
         </Grid>
       )}
       <R c="hr">
-        <small>
-          {i === 95
-            ? "Range　 " + start + " – " + (end ?? preview ?? "…")
-            : "All times local"}
-        </small>
+        <small>All times local</small>
         {space}
-        <B dark>{i === 95 ? "Apply" : "Join meeting"}</B>
+        <B dark act={() => toast("Joined demo meeting")}>
+          Join meeting
+        </B>
       </R>
     </Box>
   );
@@ -10615,7 +11237,7 @@ const times = {
   39: "Planner|Researcher|Writer|Coder|Reviewer",
   43: "Planning|Research|Writing|Design|QA",
   51: "Discovery|Design system|API integration|Implementation|Release",
-  53: "You|Atlas|Search|Files|GitHub",
+  53: "You|Lead|Researcher|Coder|GitHub|Vercel",
   56: "Researcher|Designer|Developer",
   61: "Planner|Claude|Gemini|GPT|Llama",
   72: "Copy review|Budget|Deploy|Contacts|Send",
@@ -10678,19 +11300,23 @@ function Timing({ i }) {
       )}
       {colV ? (
         <>
-          <Grid n={5}>
+          <Grid n={n}>
             {rows.map((s, j) => (
-              <B key={s} act={() => P(j)}>
+              <B
+                key={s}
+                aria-expanded={pick === j}
+                act={() => P(pick === j ? -1 : j)}
+              >
                 <Bot n={j} />
                 {s}
               </B>
             ))}
           </Grid>
           <svg viewBox="0 0 700 287">
-            {series(5, (j) => (
+            {series(n, (j) => (
               <path
                 key={j}
-                d={"M" + (70 + 140 * j) + " 0v278"}
+                d={"M" + (350 / n + (700 / n) * j) + " 0v278"}
                 stroke={line}
                 strokeWidth="2"
                 strokeDasharray="5 4"
@@ -11511,6 +12137,7 @@ function BlockRail({ i }) {
           <R>
             <B
               c="flat"
+              tabIndex={i === 17 || i === 14 ? -1 : 0}
               aria-label={
                 i === 4 ? "affectUI, Pro. Switch workspace" : "affectUI"
               }
@@ -12223,12 +12850,14 @@ function Sidebar({ i = 235, narrow = false, choose }) {
 }
 function Stats({ i, number = 3, range = 0, segment = 0 }) {
   const [pick, S] = state(0),
-    [mode, T] = state(0);
+    [mode, T] = state(0),
+    [point, Pt] = state(null),
+    [compare, Cp] = state(true);
   let labels = split(
     {
       2: "Tool activity|Context|Latency|Cost per run|Model usage|Token budget",
       7: "Total revenue|Average order|Customers|Orders",
-      9: "Revenue|Orders|Avg. order|Conversion",
+      9: "Revenue|Orders|Avg. order|Refund rate",
       199: "Runs|Success rate|Tokens|Spend",
       222: "Total spend|Forecast|Remaining|Requests",
       231: "Net revenue|New customers|Recurring|Conversion",
@@ -12238,6 +12867,7 @@ function Stats({ i, number = 3, range = 0, segment = 0 }) {
   );
   const vals =
     {
+      9: ["$292,444", "4,434", "$65.95", "2.1%"],
       199: ["1,243", "99.7%", "32.5M", "$231"],
       222: ["$874.20", "$1,126", "$625.80", "1,237"],
       241: ["94.2%", "1,210", "1.3 s", "32"],
@@ -12310,10 +12940,38 @@ function Stats({ i, number = 3, range = 0, segment = 0 }) {
     );
   return (
     <V>
-      <Grid n={number}>
+      <Grid n={number} role={i === 9 ? "tablist" : "group"}>
         {series(number, (j) => (
           <Box
             key={j}
+            role={i === 9 ? "tab" : "button"}
+            aria-selected={i === 9 ? pick === j : undefined}
+            tabIndex={i === 9 && pick !== j ? -1 : 0}
+            aria-label={
+              i === 9
+                ? labels[j] +
+                  ": " +
+                  vals[j] +
+                  ", " +
+                  ["up 6.7%", "up 5.8%", "up 0.76%", "down 0.0 pts"][j]
+                : undefined
+            }
+            onKeyDown={(e) => {
+              let k = {
+                Home: 0,
+                End: number - 1,
+                ArrowRight: (j + 1) % number,
+                ArrowLeft: (j + number - 1) % number,
+                Enter: j,
+                " ": j,
+              }[e.key];
+              if (k != null) {
+                e.preventDefault();
+                e.stopPropagation();
+                S(k);
+                e.currentTarget.parentNode.children[k].focus();
+              }
+            }}
             c="click"
             s={{
               padding: 13,
@@ -12341,7 +12999,13 @@ function Stats({ i, number = 3, range = 0, segment = 0 }) {
               )}
             </b>
             <R>
-              <Tag n={j === 1 ? 3 : 1}>{j === 1 ? "↘ 2.8%" : "↗ 10.6%"}</Tag>
+              <Tag n={j === 1 ? 3 : 1}>
+                {i === 9
+                  ? ["↗ 6.7%", "↗ 5.8%", "↗ 0.76%", "↘ 0.0 pts"][j]
+                  : j === 1
+                    ? "↘ 2.8%"
+                    : "↗ 10.6%"}
+              </Tag>
               <small>vs last month</small>
             </R>
             {[7, 5].includes(i) && <Plot h={55} seed={j * 3} />}
@@ -12357,11 +13021,75 @@ function Stats({ i, number = 3, range = 0, segment = 0 }) {
             >
               <Tabs labels="Line chart|Bar chart" v={mode} set={T} />
             </Head>
-            <Plot
-              i={mode ? 126 : 120}
-              seed={i + pick + range + segment}
-              h={i === 9 ? 287 : 193}
-            />
+            {i === 9 && (
+              <label>
+                <input
+                  type="checkbox"
+                  checked={compare}
+                  onChange={(e) => Cp(e.target.checked)}
+                />{" "}
+                Compare previous period
+              </label>
+            )}
+            <div
+              role="group"
+              tabIndex={0}
+              aria-label={
+                labels[pick] +
+                " over the last " +
+                [7, 30, 90][range] +
+                " days – use the arrow keys to inspect"
+              }
+              style={{ position: "relative" }}
+              onBlur={() => Pt(null)}
+              onMouseLeave={() => Pt(null)}
+              onMouseMove={(e) => {
+                let b = e.currentTarget.getBoundingClientRect();
+                Pt(
+                  Math.max(
+                    0,
+                    Math.min(
+                      29,
+                      Math.floor(((e.clientX - b.x) / b.width) * 30),
+                    ),
+                  ),
+                );
+              }}
+              onKeyDown={(e) => {
+                const k = {
+                  ArrowRight: Math.min(29, (point ?? -1) + 1),
+                  ArrowLeft: Math.max(0, (point ?? 30) - 1),
+                  Home: 0,
+                  End: 29,
+                  Escape: null,
+                };
+                if (e.key in k) {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  Pt(k[e.key]);
+                }
+              }}
+            >
+              <Plot
+                i={mode ? 126 : 120}
+                seed={i + pick + range + segment}
+                h={i === 9 ? 287 : 193}
+              />
+              {point != null && (
+                <small
+                  className="soft"
+                  role="status"
+                  style={{
+                    position: "absolute",
+                    left: Math.min(75, (point / 29) * 100) + "%",
+                    top: 6,
+                  }}
+                >
+                  Day {point + 1} · {labels[pick]}{" "}
+                  {compare ? "· vs previous period" : ""}
+                </small>
+              )}
+            </div>
             <R s={{ justifyContent: "space-between" }}>
               {map("Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec", (s) => (
                 <small key={s}>{s}</small>
@@ -12492,7 +13220,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
     i === 265
       ? "Workflows|Runs|Templates|Integrations|Variables|Data tables|Knowledge|Settings"
       : i >= 256 && i <= 264
-        ? "General|Members|Models|Notifications|Preferences|Privacy|Profile|Security|Billing"
+        ? "Profile|Preferences|Notifications|Privacy|General|Members|Models|Security|Billing"
         : chat
           ? "New chat|Folders|Integrations"
           : i === 197
@@ -12667,22 +13395,27 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
         }}
       >
         <R>
-          {!narrow && (
-            <B
-              c="flat grow"
-              act={() => open("Workspace")}
-              aria-haspopup="menu"
-              aria-expanded={menu === "Workspace"}
-              aria-label={companies[org]}
-            >
-              <Bot z={22} />
-              <b className="trunc">{companies[org]}</b>
-              {space}⌄
+          {i >= 256 && i <= 264 ? (
+            <B c="flat grow" aria-label="Back to app" act={() => go(236)}>
+              ← {!narrow && "Back to app"}
             </B>
+          ) : (
+            !narrow && (
+              <B
+                c="flat grow"
+                act={() => open("Workspace")}
+                aria-haspopup="menu"
+                aria-expanded={menu === "Workspace"}
+                aria-label={companies[org]}
+              >
+                <Bot z={22} />
+                <b className="trunc">{companies[org]}</b>
+                {space}⌄
+              </B>
+            )
           )}
           <B
             c="flat"
-            style={{ visibility: "visible" }}
             aria-label={narrow ? "Expand sidebar" : "Collapse sidebar"}
             aria-expanded={!narrow}
             act={() => N(!narrow)}
@@ -12692,7 +13425,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
         </R>
         <B
           c="row"
-          aria-label="Search"
+          aria-label={narrow ? "Search" : "Search… ⌘K"}
           aria-keyshortcuts="Meta+K Control+K"
           aria-haspopup="dialog"
           aria-expanded={menu === "Search"}
@@ -13777,7 +14510,11 @@ function Dialogues({ i }) {
           "Set up your workspace|Set up billing|Verify your domain",
           (s, j) => (
             <V key={s} c="hr">
-              <B c="row" act={() => S(j)}>
+              <B
+                c="row"
+                aria-expanded={v === j}
+                act={() => S(v === j ? -1 : j)}
+              >
                 {s}
                 {space}⌄
               </B>
@@ -14479,7 +15216,8 @@ function Widget({ i, clean = true }) {
   if (times[i] || [22, 125, 147, 150].includes(i)) return <Timelines i={i} />;
   if ([25, 33, 46, 63, 148].includes(i)) return <Tree i={i} />;
   if (i === 35) return <Board i={i} />;
-  if ([75, 95].includes(i)) return <Cal i={i} />;
+  if (i === 95) return <RangeSelect />;
+  if (i === 75) return <Cal i={i} />;
   if ([80, 81, 117, 129].includes(i)) return <Picker i={i} />;
   if ([65, 77, 78, 122, 145, 149, 160, 173, 175].includes(i))
     return <Chat i={i} />;
@@ -15848,7 +16586,7 @@ function GalleryPanels() {
             key={name}
             role={j === v ? "group" : "button"}
             aria-label={j === v ? name : "Show " + name}
-            tabIndex={0}
+            tabIndex={-1}
             aria-pressed={j === v}
             onKeyDown={(e) => {
               if (e.key === "Enter" || e.key === " ") {

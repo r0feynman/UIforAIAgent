@@ -230,8 +230,84 @@ const cat = require("./catalog.json");
     await tap("Undo");
     assert.equal(await nodeCount(), 7);
 
+    await go(95);
+    const calendarToggle = root.locator("button[aria-haspopup=dialog]").first();
+    const prior = await calendarToggle.innerText();
+    await root.getByRole("option", { name: "Yesterday", exact: true }).click();
+    await root.getByRole("radio", { name: "Previous period" }).click();
+    await tap("Cancel");
+    assert.equal(await calendarToggle.innerText(), prior);
+    await calendarToggle.click();
+    const day = root.locator('button[data-day][tabindex="0"]');
+    const originalDay = Number(await day.getAttribute("data-day"));
+    await day.press("PageUp");
+    assert.ok(Number(await day.getAttribute("data-day")) < originalDay - 25);
+    await day.press("Home");
+    await day.press("Enter");
+    assert.equal(await button("Apply").isDisabled(), true);
+    await day.press("ArrowRight");
+    await day.press("Enter");
+    await tap("Apply");
+    assert.notEqual(await calendarToggle.innerText(), prior);
+    assert.equal(await calendarToggle.getAttribute("aria-expanded"), "false");
+    await go(82);
+    await tap("Sort comments");
+    await root
+      .getByRole("menuitemradio", { name: "Newest first" })
+      .press("ArrowDown");
+    await page.keyboard.press("Enter");
+    assert.equal(
+      await button("Sort comments").getAttribute("aria-expanded"),
+      "false",
+    );
+    await go(9);
+    await root.getByRole("tab", { name: /Revenue:/ }).press("ArrowRight");
+    assert.equal(
+      await root
+        .getByRole("tab", { name: /Orders:/ })
+        .getAttribute("aria-selected"),
+      "true",
+    );
+    await root.getByRole("group", { name: /Orders over/ }).press("End");
+    await root.getByRole("status").filter({ hasText: "Day 30" }).waitFor();
+    await go(166);
+    await root.getByRole("tab", { name: "Coder" }).press("ArrowLeft");
+    assert.equal(
+      await root
+        .getByRole("tab", { name: "Researcher" })
+        .getAttribute("aria-selected"),
+      "true",
+    );
+    await go(155);
+    const billing = root.getByRole("button", { name: /Set up billing/ });
+    await billing.click();
+    assert.equal(await billing.getAttribute("aria-expanded"), "true");
+    await billing.click();
+    assert.equal(await billing.getAttribute("aria-expanded"), "false");
+
+    await go(71);
+    await tap("Add product");
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Enter");
+    await root.getByLabel("Platform licence price").waitFor();
+    await tap("Add discount");
+    await root.getByLabel("Discount", { exact: true }).fill("10");
+    await root.getByText("$5,579.10", { exact: true }).waitFor();
+    await tap("Remove Platform licence");
+    await root.getByText("$4,499.10", { exact: true }).waitFor();
+    await go(13);
+    await tap("Hide details");
+    assert.equal(
+      await button("Show details").getAttribute("aria-expanded"),
+      "false",
+    );
+    await tap("Show details");
+    assert.equal(
+      await button("Hide details").getAttribute("aria-expanded"),
+      "true",
+    );
     assert.deepEqual(errors, []);
-    console.log("23 interaction scenarios passed");
+    console.log("31 interaction scenarios passed");
   } finally {
     await browser.close();
   }

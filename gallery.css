@@ -2036,6 +2036,21 @@ main.wrap > footer {
   --out: 140ms;
 }
 
+.xu
+  .draftArea
+  button[aria-haspopup="listbox"]:not([aria-label="Work in a folder"]) {
+  --in: 160ms;
+  --out: 160ms;
+}
+.xu .draftArea button[aria-haspopup="listbox"] span.trunc {
+  transition:
+    color 200ms,
+    opacity 200ms;
+}
+.xu .draftArea button[aria-haspopup="listbox"]:hover span.trunc {
+  opacity: 0.85;
+}
+
 .xu {
   --in: 160ms;
   --out: 160ms;
