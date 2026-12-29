@@ -63,11 +63,12 @@ const cat = require("./catalog.json");
     await tap("Replay");
     await go(77);
     await tap("Add");
-    await choose("Work in a folder");
+    await root.getByRole("menuitem", { name: /^Work in a folder/ }).click();
     await choose("Research");
     await tap("Request approval");
-    await choose("Full access");
+    await root.getByRole("option", { name: /^Full access/ }).click();
     await tap("Voice input");
+    await page.waitForTimeout(420);
     await tap("Use recording");
     await tap("Send message");
     await root.getByText("Draft ready").waitFor();
@@ -163,13 +164,79 @@ const cat = require("./catalog.json");
     await page.keyboard.press("ArrowDown");
     await page.keyboard.press("ArrowDown");
     await page.keyboard.press("ArrowRight");
-    await root.getByRole("listbox", { name: "Work in a folder" }).waitFor();
-    await page.keyboard.press("ArrowLeft");
-    await root.getByRole("menu", { name: "Add to the chat" }).waitFor();
+    const addMenu = root.getByRole("menu", { name: "Add to the chat" });
+    await addMenu.waitFor();
+    await page.keyboard.press("Enter");
+    const folders = root.getByRole("listbox", { name: "Work in a folder" });
+    await folders.waitFor();
+    await page.keyboard.press("End");
+    await page.keyboard.press("ArrowDown");
+    assert.equal(
+      await folders.evaluate((el) =>
+        document
+          .getElementById(el.getAttribute("aria-activedescendant"))
+          .innerText.trim(),
+      ),
+      "Research",
+    );
+    await page.keyboard.press("Escape");
+    assert.ok(
+      await button("Work in a folder").evaluate(
+        (p) => p === document.activeElement,
+      ),
+    );
+    await button("Add").press("Enter");
+    await root.getByRole("menuitemcheckbox", { name: /Plan mode/ }).click();
+    await button("Add").press("Enter");
+    assert.equal(
+      await root
+        .getByRole("menuitemcheckbox", { name: /Plan mode/ })
+        .getAttribute("aria-checked"),
+      "true",
+    );
     await page.keyboard.press("Escape");
     assert.ok(
       await button("Add").evaluate((p) => p === document.activeElement),
     );
+    await tap("Auto");
+    await root
+      .getByRole("option", { name: "Claude Fable 5.1", exact: true })
+      .press("Enter");
+    assert.ok(
+      await button("Claude Fable 5.1").evaluate(
+        (b) => b === document.activeElement,
+      ),
+    );
+    await go(220);
+    assert.equal(await button("Auto").count(), 0);
+    await button("Add").press("Enter");
+    await root.getByRole("menuitem", { name: /^Connect apps/ }).click();
+    const appMenu = root.getByRole("menu", { name: "Apps" });
+    await appMenu.waitFor();
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Enter");
+    assert.ok(
+      await button("Add").evaluate((p) => p === document.activeElement),
+    );
+    await button("Add").press("Enter");
+    await root.getByRole("menuitem", { name: /^Connect apps/ }).click();
+    assert.equal(
+      await appMenu
+        .getByRole("menuitemcheckbox", { name: "Slack" })
+        .getAttribute("aria-checked"),
+      "true",
+    );
+    await page.keyboard.press("Escape");
+    await go(236);
+    await tap("Work in a folder");
+    await page.keyboard.press("End");
+    await page.keyboard.press("ArrowDown");
+    assert.ok(
+      await root
+        .getByRole("menuitemradio", { name: "Q3 Campaign" })
+        .evaluate((b) => b === document.activeElement),
+    );
+    await page.keyboard.press("Escape");
     await go(9);
     await root.getByRole("radio", { name: "Week" }).press("End");
     assert.equal(
@@ -350,7 +417,7 @@ const cat = require("./catalog.json");
     await tap("Development 2");
     await button("Connect Jira").waitFor();
     assert.deepEqual(errors, []);
-    console.log("32 interaction scenarios passed");
+    console.log("34 interaction scenarios passed");
   } finally {
     await browser.close();
   }

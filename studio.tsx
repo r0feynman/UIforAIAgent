@@ -1493,7 +1493,7 @@ function Block({ i }) {
           <b>Weekly revenue</b>
           <RevenueRange />
         </Box>
-        <Chat full={false} />
+        <Chat full={false} screen={15} />
       </V>
     );
   if (i === 18) return <BoardPlus i={18} />;
@@ -2989,36 +2989,57 @@ function Subway() {
   );
 }
 
-function Composer({ text, T, send, full = false }) {
+function Composer({
+  text,
+  T,
+  send,
+  full = false,
+  screen = 77,
+  replied = false,
+}) {
   const [menu, M] = state(""),
     [model, S] = state("Auto"),
     [policy, P] = state("Request approval"),
     [folder, F] = state(""),
-    [links, L] = state([4, 6, 14]),
-    [files, D] = state([]),
+    [links, L] = state([0]),
     [rec, Vc] = state(false),
-    [index, J] = state(0);
+    [index, J] = state(0),
+    [plan, Plan] = state(false),
+    [announce, Announce] = state("");
   const ref = useRef(null),
     box = useRef(null),
-    upload = useRef(null),
+    recorded = useRef(false),
+    started = useRef(0),
+    uid = useId(),
+    popup = useRef(null),
+    opener = useRef(null),
+    folderButton = useRef(null),
     ticks = useClock(rec ? 1000 : 0);
-  const recorded = useRef(false);
-  useLayoutEffect(() => {
-    if (!rec && recorded.current) ref.current?.focus({ preventScroll: true });
-    recorded.current = rec;
-  }, [rec]);
+  const home = [236, 237].includes(screen),
+    upload = useRef(null);
+  const [attachments, Attach] = state([]),
+    [moved, Move] = state(false);
+  const supportsFiles = screen === 201 || screen === 220;
+  const titles = {
+    Add: "Add to the chat",
+    models: "Select a model",
+    policy: "How should actions be approved?",
+    folder: "Work in a folder",
+    apps: "Apps",
+  };
   const menus = {
     Add: [
       "Files and folders",
       "Attach Claude",
       full ? "Work in a folder" : "Connect apps",
       "Goal",
+      "Plan mode",
       "Record a skill",
       "Draw",
       "Documents",
       "PDF",
     ],
-    "Select a model": [
+    models: [
       "Auto",
       "Claude Fable 5.1",
       "Claude Opus 5.5",
@@ -3027,127 +3048,157 @@ function Composer({ text, T, send, full = false }) {
       "GPT-5",
       "GPT-5 mini",
     ],
-    "How should actions be approved?": [
-      "Request approval",
-      "Approve for me",
-      "Full access",
-    ],
-    "Work in a folder": ["Q3 Campaign", "Brand assets", "Hiring", "Research"],
-    "Connect apps": split(
-      "Gmail|Slack|Google Drive|Google Calendar|Notion|Linear|GitHub|Figma|Asana|Dropbox|Trello|ClickUp",
-    ),
+    policy: ["Request approval", "Approve for me", "Full access"],
+    folder: ["Q3 Campaign", "Brand assets", "Hiring", "Research"],
+    apps: ["Gmail", "Slack", "ClickUp"],
   };
-  function choose(name) {
-    M((m) => (m === name ? "" : name));
-    J(0);
+  const hints = {
+    Add: [
+      "",
+      "",
+      full ? "Choose a folder for this chat" : links.length + " connected",
+      "Set a goal to keep working toward",
+      plan ? "Turn off plan mode" : "Turn on plan mode",
+      "",
+      "Sketch a drawing",
+      "Create and edit documents",
+      "Read, create and verify PDFs",
+    ],
+    policy: [
+      "Always ask before editing outside files or using the internet",
+      "Only ask for potentially unsafe actions",
+      "Unrestricted access to the internet and all files on your computer",
+    ],
+  };
+  const placeholder =
+    {
+      15: "Ask about revenue, customers or plans…",
+      77: "Start by typing...",
+      96: "Ask for anything…",
+      200: "Reply…",
+      201: "Ask anything – it searches the web",
+      202: "Ask anything or @ to add context",
+      220: "Ask for anything…",
+      226: "Ask anything or use / for commands…",
+      227: "Ask about the connection…",
+      228: "Ask about revenue, customers or plans…",
+      229: "Ask about spend, models or teams…",
+      230: "Ask anything or use / for commands…",
+    }[screen] ||
+    (home
+      ? replied
+        ? "Reply…"
+        : "Help me brainstorm ideas for…"
+      : "Start by typing...");
+  const options = menus[menu] || [];
+  const direct = home && (menu === "folder" || menu === "apps");
+  const isList = !direct && ["folder", "models", "policy"].includes(menu);
+  const selected = (m, s, j) =>
+    m === "apps"
+      ? links.includes(j)
+      : m === "models"
+        ? s === model
+        : m === "folder"
+          ? s === folder
+          : m === "policy"
+            ? s === policy
+            : s === "Plan mode" && plan;
+  function open(name, from) {
+    if (from) opener.current = from;
+    Move(false);
+    J(
+      name === "apps"
+        ? Math.max(
+            0,
+            menus.apps.findIndex((s, j) => links.includes(j)),
+          )
+        : name === "Add" && plan
+          ? 4
+          : ["folder", "models", "policy"].includes(name)
+            ? Math.max(
+                0,
+                menus[name].findIndex((s, j) => selected(name, s, j)),
+              )
+            : 0,
+    );
+    M(name);
+  }
+  function openFrom(e, name) {
+    if (menu === name) dismiss();
+    else open(name, e.currentTarget);
+  }
+  function dismiss(restore = true) {
+    M("");
+    if (restore) opener.current?.focus({ preventScroll: true });
   }
   function select(s, j) {
-    if (menu === "Connect apps") {
+    if (menu === "apps")
       L((a) => (a.includes(j) ? a.filter((u) => u !== j) : [...a, j]));
-      return;
-    }
-    if (menu === "Select a model") S(s);
-    if (menu === "How should actions be approved?") P(s);
-    if (menu === "Work in a folder") F(folder === s ? "" : s);
+    if (menu === "models") S(s);
+    if (menu === "policy") P(s);
+    if (menu === "folder") F(s);
     if (menu === "Add") {
-      if (s === "Files and folders") upload.current.click();
-      else if (menus[s]) {
-        Parent(true);
-        choose(s);
+      if (s === "Files and folders" && supportsFiles) upload.current?.click();
+      if (s === "Connect apps") {
+        open("apps");
         return;
-      } else if (s === "Attach Claude")
-        D((a) => [...new Set([...a, "Claude"])]);
-      else
-        T(
-          {
-            Goal: "Set a goal: ",
-            Draw: "Draw ",
-            Documents: "Create a document about ",
-            PDF: "Summarize this PDF: ",
-            "Record a skill": "Record the steps to ",
-          }[s] + text,
-        );
+      }
+      if (s === "Work in a folder" && !home) {
+        open("folder", folderButton.current);
+        return;
+      }
+      if (s === "Plan mode") {
+        Plan(!plan);
+        Announce(plan ? "Plan mode off." : "Plan mode on.");
+      }
     }
-    if (menu === "Add") {
-      M("");
-      ref.current?.focus();
-    } else dismiss();
+    dismiss();
   }
+  useLayoutEffect(() => {
+    if (!rec && recorded.current) ref.current?.focus({ preventScroll: true });
+    recorded.current = rec;
+  }, [rec]);
   useEffect(() => {
     if (!menu) return;
     const outside = (e) => {
-      if (!box.current?.contains(e.target)) M("");
+      if (
+        !popup.current?.contains(e.target) &&
+        !opener.current?.contains(e.target)
+      )
+        dismiss(false);
     };
     document.addEventListener("pointerdown", outside);
     return () => document.removeEventListener("pointerdown", outside);
   }, [menu]);
-  const options = menus[menu] || [];
-  const uid = useId(),
-    popup = useRef(null),
-    opener = useRef(null);
-  const isList = [
-    "Work in a folder",
-    "Select a model",
-    "How should actions be approved?",
-  ].includes(menu);
-  const title =
-    menu === "Add"
-      ? "Add to the chat"
-      : menu === "Connect apps"
-        ? "Apps"
-        : menu;
-  const [parent, Parent] = state(false);
-  const openFrom = (e, name) => {
-    opener.current = e.currentTarget;
-    Parent(false);
-    choose(name);
-  };
-  function dismiss(back = false) {
-    if (back && parent) {
-      Parent(false);
-      M("Add");
-      J(2);
-      return;
-    }
-    Parent(false);
-    M("");
-    opener.current?.focus({ preventScroll: true });
-  }
   useLayoutEffect(() => {
-    if (!menu) return;
-    popup.current?.focus({ preventScroll: true });
-    if (isList)
-      J(
-        Math.max(
-          0,
-          options.indexOf(
-            menu === "Select a model"
-              ? model
-              : menu === "Work in a folder"
-                ? folder
-                : policy,
-          ),
-        ),
-      );
+    const el = popup.current;
+    if (!menu || !el) return;
+    el.scrollTop = 0;
+    if (!direct) el.focus({ preventScroll: true });
   }, [menu]);
   useLayoutEffect(() => {
-    if (menu)
-      popup.current
-        ?.querySelector('[data-option="' + index + '"]')
-        ?.scrollIntoView({ block: "nearest" });
+    if (!menu) return;
+    let choice = popup.current?.querySelector('[data-option="' + index + '"]');
+    if (!choice) return;
+    if (direct) choice.focus({ preventScroll: true });
+    const el = popup.current;
+    const y = choice.offsetTop,
+      h = choice.offsetHeight;
+    if (index === 0) el.scrollTop = 0;
+    else if (y < el.scrollTop) el.scrollTop = y;
+    else if (y + h > el.scrollTop + el.clientHeight)
+      el.scrollTop = y + h - el.clientHeight + 4;
   }, [index, menu]);
   function key(e) {
     if (e.key === "Escape" && (menu || rec)) {
       e.stopPropagation();
       e.preventDefault();
-      if (menu) dismiss(true);
+      if (menu) dismiss();
       return;
     }
     if (!menu || e.nativeEvent.isComposing) return;
     if (e.key === "Tab") {
-      opener.current?.focus({ preventScroll: true });
-      Parent(false);
-      M("");
+      dismiss();
       return;
     }
     if (
@@ -3169,77 +3220,226 @@ function Composer({ text, T, send, full = false }) {
     ) {
       e.preventDefault();
       e.stopPropagation();
-      if (e.key === "ArrowLeft") {
-        if (parent) dismiss(true);
-        return;
-      }
-      if (e.key === "ArrowRight") {
-        if (menu === "Add" && menus[options[index]])
-          select(options[index], index);
-        return;
-      }
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") return;
       if (e.key === "Enter" || e.key === " ") {
-        select(options[index], index);
+        const j = Number(e.target.dataset.option ?? index);
+        select(options[j], j);
         return;
       }
+      Move(true);
+      const next = index + (e.key === "ArrowUp" ? -1 : 1);
       J(
         e.key === "Home"
           ? 0
           : e.key === "End"
             ? options.length - 1
-            : (index + (e.key === "ArrowUp" ? -1 : 1) + options.length) %
-              options.length,
+            : direct
+              ? (next + options.length) % options.length
+              : Math.min(options.length - 1, Math.max(0, next)),
       );
-    } else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
-      let j = options.findIndex((_, o) =>
-        options[(index + 1 + o) % options.length]
-          .toLowerCase()
-          .startsWith(e.key.toLowerCase()),
-      );
-      if (j >= 0) {
-        e.preventDefault();
-        J((index + 1 + j) % options.length);
-      }
     }
   }
-
+  const appLogo = (j) =>
+    j === 0 ? (
+      <Brand n={4} z={16} />
+    ) : j === 1 ? (
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden>
+        {["#28b8ec", "#2ab482", "#ecb42e", "#d52659"].map((c, k) => (
+          <g key={k} fill={c} transform={"rotate(" + 90 * k + " 8 8)"}>
+            <rect x="1" y="4.5" rx="1.5" width="6.6" height="3" />
+            <circle cx="6.1" cy="2.4" r="1.45" />
+          </g>
+        ))}
+      </svg>
+    ) : (
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 16 16"
+        fill="none"
+        strokeWidth="3"
+        aria-hidden
+      >
+        <path d="M2 7L8 2L14 7" stroke="#ff487e" />
+        <path d="M2 11Q8 18 14 11" stroke="#7a49fc" />
+      </svg>
+    );
+  const icon = (m, j) =>
+    m === "apps" ? (
+      appLogo(j)
+    ) : m === "models" ? (
+      j === 0 ? (
+        <G n={22} />
+      ) : (
+        <Brand n={j > 4 ? 10 : 0} />
+      )
+    ) : m === "Add" && j === 1 ? (
+      <Brand n={0} />
+    ) : (
+      <G
+        n={
+          m === "folder"
+            ? 1
+            : m === "Add"
+              ? [24, 24, 1, 22, 14, 19, 33, 14, 31][j]
+              : [28, 12, 28][j]
+        }
+        z={17}
+      />
+    );
+  function list(m) {
+    const on = menu === m,
+      roving = home && ["folder", "apps"].includes(m),
+      asList = !roving && ["folder", "models", "policy"].includes(m);
+    const activeId = uid + "-" + m;
+    return (
+      <V
+        key={m}
+        id={activeId}
+        ref={on ? popup : undefined}
+        role={asList ? "listbox" : "menu"}
+        tabIndex={-1}
+        aria-label={roving ? undefined : titles[m]}
+        aria-hidden={!on}
+        inert={!on}
+        aria-activedescendant={
+          on && !roving ? activeId + "-" + index : undefined
+        }
+        c={
+          "draftMenu pop-" +
+          m +
+          (on ? " popShown" : "") +
+          (roving ? " popDirect" : "")
+        }
+      >
+        {m === "Add" && <small>Add</small>}
+        {m === "apps" && !roving && <small>Apps</small>}
+        {m === "policy" && (
+          <R c="policyTitle">
+            <small>{titles[m]}</small>
+            {space}
+            <B c="flat" act={() => {}}>
+              Learn more
+            </B>
+          </R>
+        )}
+        {menus[m].map((s, j) => {
+          const hint = hints[m]?.[j],
+            checked = selected(m, s, j),
+            checkbox = m === "apps" || (m === "Add" && j === 4);
+          return (
+            <React.Fragment key={s}>
+              {m === "Add" && j === 7 && <small>Plugins</small>}
+              <B
+                role={
+                  roving
+                    ? "menuitemradio"
+                    : asList
+                      ? "option"
+                      : checkbox
+                        ? "menuitemcheckbox"
+                        : "menuitem"
+                }
+                aria-checked={checkbox || roving ? checked : undefined}
+                aria-selected={asList ? checked : undefined}
+                data-option={j}
+                id={activeId + "-" + j}
+                tabIndex={-1}
+                aria-label={!hint ? s : undefined}
+                onMouseDown={(e) => e.preventDefault()}
+                onMouseMove={(e) => {
+                  if (on && (e.movementX || e.movementY)) {
+                    Move(true);
+                    J(j);
+                  }
+                }}
+                c={
+                  "row " +
+                  (on && index === j && (moved || direct) ? "current" : "")
+                }
+                act={() => select(s, j)}
+              >
+                <span className="composerIcon" aria-hidden="true">
+                  {icon(m, j)}
+                </span>
+                <span className="composerLabel">
+                  <span>{s}</span>
+                  {hint && <small> {hint}</small>}
+                </span>
+                {space}
+                {checked && <G n={12} />}
+              </B>
+            </React.Fragment>
+          );
+        })}
+      </V>
+    );
+  }
+  function trigger(m) {
+    return {
+      "aria-haspopup":
+        (home && ["folder", "apps"].includes(m)) || ["Add", "apps"].includes(m)
+          ? "menu"
+          : "listbox",
+      "aria-expanded": menu === m,
+      "aria-controls": uid + "-" + m,
+      act: (e) => openFrom(e, m),
+    };
+  }
+  function finish() {
+    const words =
+      "Draft a short update for the team about this week's progress".split(" ");
+    const count = Math.floor((performance.now() - started.current) / 320);
+    if (!count) {
+      Vc(false);
+      return;
+    }
+    T(
+      text +
+        (text && !/\s$/.test(text) ? " " : "") +
+        words.slice(0, count).join(" "),
+    );
+    Vc(false);
+  }
   return (
     <div
       ref={box}
       onKeyDown={key}
-      className="draftArea"
+      className={"draftArea" + (full ? " draftFull" : "")}
       data-recording={rec || undefined}
     >
-      <Box s={{ padding: 12, gap: 9 }}>
+      {supportsFiles && (
         <input
+          type="file"
           ref={upload}
           hidden
-          type="file"
           multiple
-          onChange={(e) =>
-            D((a) => a.concat([...e.target.files].map((f) => f.name)))
-          }
+          onChange={(e) => {
+            Attach((a) => [...a, ...Array.from(e.target.files, (f) => f.name)]);
+            e.target.value = "";
+          }}
         />
-        {!!files.length && (
-          <R c="wraps">
-            {files.map((s, j) => (
-              <B key={j} act={() => D(files.filter((_, k) => j !== k))}>
-                {s} ×
-              </B>
-            ))}
-          </R>
-        )}
+      )}
+      {attachments.length > 0 && (
+        <R c="wraps">
+          {attachments.map((s, j) => (
+            <B
+              key={s + j}
+              aria-label={"Remove " + s}
+              act={() => Attach((a) => a.filter((_, k) => k !== j))}
+            >
+              <G n={14} />
+              {s} ×
+            </B>
+          ))}
+        </R>
+      )}
+      <Box c="messageBox">
         <textarea
           ref={ref}
           aria-label="Message"
           rows={2}
-          style={{
-            resize: "none",
-            border: 0,
-            width: "100%",
-            background: "transparent",
-          }}
-          placeholder="Start by typing…"
+          placeholder={placeholder}
           value={text}
           onChange={(e) => T(e.target.value)}
           onKeyDown={(e) => {
@@ -3251,38 +3451,24 @@ function Composer({ text, T, send, full = false }) {
               !e.shiftKey
             ) {
               e.preventDefault();
-              send();
+              if (text.trim()) {
+                send();
+                Attach([]);
+              }
             }
           }}
         />
-        <R c="wraps" s={{ gap: 3 }}>
-          <B
-            c="flat"
-            aria-label="Add"
-            aria-expanded={menu === "Add"}
-            aria-haspopup="menu"
-            aria-controls={menu === "Add" ? uid : undefined}
-            act={(e) => openFrom(e, "Add")}
-          >
-            <G n={3} />
+        <R c="draftButtons">
+          <B c="flat" aria-label="Add" {...trigger("Add")}>
+            <G n={3} z={18} />
           </B>
-          <B
-            c="flat"
-            style={{ "--in": "160ms", "--out": "160ms" }}
-            aria-label={policy}
-            aria-expanded={menu.startsWith("How")}
-            aria-haspopup="listbox"
-            aria-controls={
-              menu === "How should actions be approved?" ? uid : undefined
-            }
-            act={(e) => openFrom(e, "How should actions be approved?")}
-          >
-            <G n={28} />
+          <B c="flat" aria-label={policy} {...trigger("policy")}>
+            <G n={policy === "Approve for me" ? 12 : 28} />
             <span className="trunc">{policy}</span>
           </B>
           {space}
-          {rec ? (
-            <R c="appear" s={{ gap: 5, maxWidth: "62%" }}>
+          {rec && (
+            <R c="recordControls">
               <Wave count={16} />
               <small>{ticks}s</small>
               <B
@@ -3294,159 +3480,79 @@ function Composer({ text, T, send, full = false }) {
               </B>
               <B
                 aria-label="Use recording"
-                act={() => {
-                  T(text + " Please summarize the project.");
-                  Vc(false);
-                }}
+                act={finish}
+                style={{ transitionDuration: "160ms" }}
               >
                 ✓
               </B>
             </R>
-          ) : (
-            <>
-              <B
-                c="flat"
-                style={{ transitionDuration: "160ms" }}
-                aria-label={model}
-                aria-expanded={menu === "Select a model"}
-                aria-haspopup="listbox"
-                aria-controls={menu === "Select a model" ? uid : undefined}
-                act={(e) => openFrom(e, "Select a model")}
-              >
-                <span className="trunc">{model}</span>⌄
-              </B>
-              <B
-                c="flat"
-                aria-label="Voice input"
-                act={() => {
-                  M("");
-                  Vc(true);
-                }}
-              >
-                <G n={19} />
-              </B>
-              <B
-                aria-label="Send message"
-                disabled={!text.trim()}
-                dark={!!text.trim()}
-                act={send}
-              >
-                <G n={7} />
-              </B>
-            </>
           )}
-        </R>
-        {menu && (
-          <V
-            key={menu}
-            id={uid}
-            tabIndex={-1}
-            ref={popup}
-            role={isList ? "listbox" : "menu"}
-            aria-label={title}
-            aria-activedescendant={uid + "-" + index}
-            c="draftMenu appear"
-          >
-            <Head a={title}>
-              <B c="flat" aria-label="Close" act={() => dismiss()}>
-                ×
-              </B>
-            </Head>
-            {options.map((s, j) => (
-              <B
-                role={
-                  isList
-                    ? "option"
-                    : menu === "Connect apps"
-                      ? "menuitemcheckbox"
-                      : "menuitem"
-                }
-                aria-checked={
-                  menu === "Connect apps" ? links.includes(j) : undefined
-                }
-                aria-selected={
-                  isList ? [folder, model, policy].includes(s) : undefined
-                }
-                aria-haspopup={
-                  menu === "Add" && menus[s]
-                    ? s === "Connect apps"
-                      ? "menu"
-                      : "listbox"
-                    : undefined
-                }
-                data-option={j}
-                id={uid + "-" + j}
-                tabIndex={-1}
-                aria-label={s}
-                onMouseDown={(e) => e.preventDefault()}
-                onMouseMove={(e) => {
-                  if (e.movementX || e.movementY) J(j);
-                }}
-                key={s}
-                c={"row " + (index === j ? "sel" : "")}
-                act={() => select(s, j)}
-              >
-                {menu === "Connect apps" ? (
-                  <Brand
-                    n={Math.max(
-                      0,
-                      appNames.findIndex(
-                        (a) => a.toLowerCase() === s.toLowerCase(),
-                      ),
-                    )}
-                  />
-                ) : menu === "Select a model" ? (
-                  <Brand n={j > 4 ? 10 : 0} />
-                ) : (
-                  <G
-                    n={
-                      menu === "Work in a folder"
-                        ? 1
-                        : menu === "Add"
-                          ? [1, 24, 1, 22, 12, 19, 33, 14, 14][j]
-                          : 28
-                    }
-                  />
-                )}
-                {s}
-                {space}
-                {(menu === "Connect apps"
-                  ? links.includes(j)
-                  : [folder, model, policy].includes(s)) && <G n={12} />}
-              </B>
-            ))}
-          </V>
-        )}
-      </Box>
-      {(full || folder) && (
-        <R c="wraps">
+          {screen !== 220 && (
+            <B
+              hidden={rec}
+              c="flat modelButton"
+              style={{ transitionDuration: "160ms" }}
+              aria-label={model}
+              {...trigger("models")}
+            >
+              <span className="trunc">{model}</span>
+              <G n={15} z={13} />
+            </B>
+          )}
           <B
+            hidden={rec}
             c="flat"
-            aria-label="Work in a folder"
-            aria-expanded={menu === "Work in a folder"}
-            aria-haspopup="listbox"
-            aria-controls={menu === "Work in a folder" ? uid : undefined}
-            act={(e) => openFrom(e, "Work in a folder")}
+            aria-label="Voice input"
+            act={() => {
+              M("");
+              started.current = performance.now();
+              Vc(true);
+            }}
+          >
+            <G n={19} z={17} />
+          </B>
+          <B
+            hidden={rec}
+            aria-label="Send message"
+            disabled={!text.trim()}
+            dark={!!text.trim()}
+            act={() => {
+              send();
+              Attach([]);
+              ref.current?.focus({ preventScroll: true });
+            }}
+          >
+            <G n={7} z={17} />
+          </B>
+        </R>
+      </Box>
+      {full && (
+        <R c="composerFoot">
+          <B
+            ref={folderButton}
+            c="flat"
+            aria-label={folder || "Work in a folder"}
+            {...trigger("folder")}
           >
             <G n={1} />
             {folder || "Work in a folder"}
           </B>
           {space}
-          <B
-            c="flat"
-            aria-label="Connect apps"
-            aria-expanded={menu === "Connect apps"}
-            aria-haspopup="menu"
-            aria-controls={menu === "Connect apps" ? uid : undefined}
-            act={(e) => openFrom(e, "Connect apps")}
-          >
+          <B c="flat" aria-label="Connect apps" {...trigger("apps")}>
             Connect apps{" "}
-            {links.slice(0, 3).map((n) => (
-              <Brand n={n} key={n} z={15} />
+            {menus.apps.map((s, j) => (
+              <React.Fragment key={s}>{appLogo(j)}</React.Fragment>
             ))}
           </B>
         </R>
       )}
+      {Object.keys(menus)
+        .filter((m) => m !== "folder" || full)
+        .filter((m) => m !== "models" || screen !== 220)
+        .map(list)}
+      <span className="draftAnnounce" role="status">
+        {announce}
+      </span>
     </div>
   );
 }
@@ -4290,28 +4396,31 @@ function Frame({ index, clean, big }) {
     art = index >= 176 && index <= 196,
     el = useRef(null),
     inner = useRef(null);
-  const base = screen
-    ? 1300
-    : block
-      ? 1040
-      : art
-        ? 620
-        : [
-              19, 27, 31, 48, 51, 52, 53, 54, 64, 74, 79, 85, 89, 90, 95, 101,
-              102, 106, 107, 109, 117, 119, 123, 128, 136, 140, 143, 146, 153,
-              156, 161, 164, 166, 169,
-            ].includes(index)
-          ? 800
-          : [
-                26, 32, 44, 45, 55, 57, 58, 59, 69, 78, 80, 82, 88, 91, 124,
-                133, 135, 138, 155, 158, 172, 175,
-              ].includes(index)
-            ? 450
-            : wideIds.includes(index)
+  const base =
+    index === 77
+      ? 894
+      : screen
+        ? 1300
+        : block
+          ? 1040
+          : art
+            ? 620
+            : [
+                  19, 27, 31, 48, 51, 52, 53, 54, 64, 74, 79, 85, 89, 90, 95,
+                  101, 102, 106, 107, 109, 117, 119, 123, 128, 136, 140, 143,
+                  146, 153, 156, 161, 164, 166, 169,
+                ].includes(index)
               ? 800
-              : compactIds.includes(index)
+              : [
+                    26, 32, 44, 45, 55, 57, 58, 59, 69, 78, 80, 82, 88, 91, 124,
+                    133, 135, 138, 155, 158, 172, 175,
+                  ].includes(index)
                 ? 450
-                : 580;
+                : wideIds.includes(index)
+                  ? 800
+                  : compactIds.includes(index)
+                    ? 450
+                    : 580;
   const [zoom, z] = state(0),
     [height, size] = state(0),
     [live, toggle] = state(big);
@@ -8818,7 +8927,7 @@ function Conversation({ i }) {
         )}
         {start ? (
           <>
-            <div style={{ height: i === 236 ? 215 : 95 }} />
+            <div style={{ height: i === 236 ? 262 : 142 }} />
             <b style={{ textAlign: "center", fontSize: 24 }}>
               {i === 236
                 ? "Good afternoon! What’s next on your list?"
@@ -8958,7 +9067,12 @@ function Conversation({ i }) {
           className={splitView ? "tightcomposer" : ""}
           style={{ width: start ? 595 : "100%", alignSelf: "center" }}
         >
-          <Chat key={prompt} initial={prompt} full={i === 236 || i === 237} />
+          <Chat
+            key={prompt}
+            screen={i}
+            initial={prompt}
+            full={i === 236 || i === 237}
+          />
         </div>
         {i === 236 ? (
           <R c="center">
@@ -9671,7 +9785,11 @@ function Screen({ i }) {
         }}
       >
         {(page !== i ||
-          (!settings && page !== 265 && !(i >= 226 && i <= 230))) && (
+          (!settings &&
+            page !== 265 &&
+            page !== 236 &&
+            page !== 237 &&
+            !(i >= 226 && i <= 230))) && (
           <R s={{ padding: "8px 12px", borderBottom: i === 233 ? 0 : hair }}>
             {page !== i && (
               <B
@@ -14744,7 +14862,7 @@ function Dialogues({ i }) {
         ) : (
           <B act={() => O(false)}>{text}　　 Undo</B>
         )}
-        {i === 96 && <Chat full={false} />}
+        {i === 96 && <Chat full={false} screen={96} />}
       </V>
     );
   if (i === 82)
@@ -15712,7 +15830,7 @@ function Board({ i }) {
     </V>
   );
 }
-function Chat({ i = 77, initial = "", full = i === 77 }) {
+function Chat({ i = 77, initial = "", full = i === 77, screen = i }) {
   const [links, U] = state(false),
     [text, T] = state(initial),
     [entries, E] = state([]),
@@ -15754,7 +15872,16 @@ function Chat({ i = 77, initial = "", full = i === 77 }) {
     C(0);
     H(false);
   }
-  const compose = <Composer text={text} T={T} send={send} full={full} />;
+  const compose = (
+    <Composer
+      text={text}
+      T={T}
+      send={send}
+      full={full}
+      screen={screen}
+      replied={entries.length > 0}
+    />
+  );
   useEffect(() => {
     if (i !== 145) return;
     const key = (e) => {
