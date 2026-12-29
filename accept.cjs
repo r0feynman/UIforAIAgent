@@ -328,6 +328,30 @@ const cat = require("./catalog.json");
       "true",
     );
 
+    await go(79);
+    const research = root
+      .locator('div[aria-label^="Researcher to Orchestrator"]')
+      .first();
+    for (const key of ["Enter", "Space"]) {
+      await research.press(key);
+      await root.locator(".streamInsight[data-open=true]").waitFor();
+      assert.match(await research.innerText(), /web_search/);
+      await page.keyboard.press("Escape");
+      assert.equal(
+        await root.locator(".streamInsight[data-open=true]").count(),
+        0,
+      );
+      assert.ok(await research.evaluate((n) => document.activeElement === n));
+    }
+    await tap("Name an agent");
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Enter");
+    assert.match(
+      await root
+        .getByRole("textbox", { name: "Message the agents" })
+        .inputValue(),
+      /^@/,
+    );
     await go(8);
     const streamInput = root.getByRole("textbox", {
       name: "Message the agents",
@@ -813,7 +837,7 @@ const cat = require("./catalog.json");
     assert.ok(leftNode.x + leftNode.width < rightNode.x);
 
     assert.deepEqual(errors, []);
-    console.log("48 interaction scenarios passed");
+    console.log("49 interaction scenarios passed");
   } finally {
     await browser.close();
   }

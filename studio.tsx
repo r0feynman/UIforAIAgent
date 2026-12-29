@@ -6203,7 +6203,7 @@ function Frame({ index, clean, big }) {
     art = index >= 176 && index <= 196,
     el = useRef(null),
     inner = useRef(null);
-  const base = [0, 5, 8, 68, 77, 82, 116].includes(index)
+  const base = [0, 5, 8, 68, 77, 79, 82, 116].includes(index)
     ? 894
     : screen
       ? 1300
@@ -6319,7 +6319,7 @@ export function Preview({ i, clean = true }) {
   if (i === 173) return <VoiceControl />;
   if (i === 82) return <ReviewComments />;
   if (i === 129) return <ModelPick />;
-  if (i === 79) return <LiveThread />;
+  if (i === 79) return <LiveSession solo />;
   if ([32, 34, 36, 56, 57, 58, 105, 138].includes(i))
     return <Disclosure i={i} />;
   if (i === 37) return <Island />;
@@ -12537,7 +12537,73 @@ function StreamMeter({ step, time, filter, added }) {
     </div>
   );
 }
-function LiveSession() {
+const streamInsights = {
+  3: {
+    data: [
+      ["MODEL", "Gemini 3.8 Flash"],
+      ["TOKENS", "41.2k"],
+      ["COST", "$0.02"],
+      ["TOOK", "1m 48s"],
+    ],
+    links: [
+      ["web_search", "6 searches – per-seat pricing 2026"],
+      ["notion.com/pricing", "Plus $12 · Business $18 per seat"],
+      ["figma.com/pricing", "Professional $15 per editor"],
+      ["linear.app/pricing", "Basic $10 per user"],
+    ],
+  },
+  8: {
+    data: [
+      ["FROM", "Orchestrator"],
+      ["TO", "Coder"],
+      ["CONTEXT", "18.4k tokens"],
+    ],
+    links: [
+      ["Pricing / Desktop", "Figma – 3 frames"],
+      ["plans-copy.md", "Notion – Launch / Pricing copy"],
+      ["feat/pricing-page", "GitHub – branch to build on"],
+    ],
+  },
+  11: {
+    data: [
+      ["MODEL", "Opus 5.5"],
+      ["WAITING", "2m"],
+      ["HOLDS", "Deploy"],
+    ],
+    links: [
+      ["price_team_12", "Stripe – $12 per seat, test mode"],
+      ["price_team_15", "Stripe – $15 per seat, test mode"],
+    ],
+  },
+};
+function StreamInsight({ item, expanded }) {
+  return (
+    <div className="streamInsight" data-open={expanded} aria-hidden={!expanded}>
+      <div>
+        {item.data.map(([title, val]) => (
+          <div key={title}>
+            <small>{title}</small>
+            <b>{val}</b>
+          </div>
+        ))}
+      </div>
+      {item.links.map(([label, caption], j) => (
+        <div key={label}>
+          <span>
+            <G n={[0, 1, 24, 8][j]} z={11} />
+          </span>
+          {label}
+          <small>{caption}</small>
+        </div>
+      ))}
+    </div>
+  );
+}
+function LiveSession({ solo = false }) {
+  const [detail, inspect] = state(-1),
+    [since, noteSince] = state(-1);
+  const previousLast = useRef(4);
+
   const [elapsed, tick] = state(0),
     [filter, pick] = state(0),
     [chip, focusChip] = state(0),
@@ -12590,6 +12656,8 @@ function LiveSession() {
       }
       const ms = Math.floor((now - start.current) % 18000);
       if (ms < prior && prior > 15000) {
+        inspect(-1);
+        noteSince(-1);
         mark(-1);
         focusChip((j) => (j > 3 ? 0 : j));
         pick((j) => (j > 3 ? 0 : j));
@@ -12621,7 +12689,31 @@ function LiveSession() {
   }, [paused]);
   useLayoutEffect(() => {
     const node = feed.current;
-    if (!node || focusRow >= 0 || preview) return;
+    if (!node) return;
+    const previous = previousLast.current;
+    previousLast.current = latest;
+    if (preview || since >= 0) return;
+    const prior = refs.current[previous];
+    if (latest > previous && prior && !messages.length) {
+      const gap =
+        prior.offsetTop +
+        prior.offsetHeight +
+        25 -
+        node.scrollTop -
+        node.clientHeight;
+      if (gap > 44) {
+        noteSince(previous);
+        return;
+      }
+    }
+    const reading = refs.current[focusRow];
+    if (
+      reading &&
+      focusRow < latest &&
+      reading.offsetTop < node.scrollHeight - node.clientHeight + 12
+    )
+      return;
+    if (detail >= 0 && latest - detail > 2 && streamInsights[detail]) return;
     node.scrollTo({
       top: node.scrollHeight,
       behavior: elapsed < 100 ? "instant" : "smooth",
@@ -12662,6 +12754,8 @@ function LiveSession() {
   }
   function send() {
     if (!draft.trim() || waiting) return;
+    noteSince(-1);
+    inspect(-1);
     const stamp = new Date().toTimeString().slice(0, 5);
     const body = [
       "Got it – I’ll pass that on and keep everyone on it.",
@@ -12717,7 +12811,26 @@ function LiveSession() {
       send();
     }
   }
+  function jumpLatest() {
+    noteSince(-1);
+    mark(-1);
+    inspect(-1);
+    const node = feed.current;
+    if (!node) return;
+    const start = performance.now(),
+      from = node.scrollTop;
+    function advance(now) {
+      if (!node.isConnected) return;
+      const t = Math.max(0, Math.min(1, (now - start) / 380));
+      node.scrollTop =
+        from +
+        (node.scrollHeight - node.clientHeight - from) * (1 - (1 - t) ** 3);
+      if (t < 1) requestAnimationFrame(advance);
+    }
+    requestAnimationFrame(advance);
+  }
   function select(j) {
+    inspect(-1);
     pick(j === filter ? 0 : j);
     focusChip(j);
   }
@@ -12728,7 +12841,30 @@ function LiveSession() {
     show(j);
     later(1350, () => show((x) => (x === j ? -1 : x)));
   }
+  function toggleRow(j) {
+    const opening = detail !== j;
+    inspect(opening ? j : -1);
+  }
+  useLayoutEffect(() => {
+    if (detail < 0) return;
+    const row = refs.current[detail],
+      parent = feed.current;
+    const card = row?.querySelector(".streamInsight");
+    if (!parent || !card) return;
+    const bottom = row.offsetTop + row.offsetHeight + card.offsetHeight + 36;
+    if (bottom > parent.scrollTop + parent.clientHeight)
+      parent.scrollTo({
+        top: bottom - parent.clientHeight,
+        behavior: "smooth",
+      });
+  }, [detail]);
   function roam(e, j) {
+    if (e.key === "Escape" && detail >= 0) {
+      e.preventDefault();
+      e.stopPropagation();
+      inspect(-1);
+      return;
+    }
     if (e.target.closest(".streamFiles")) return;
     const k = { Home: 0, End: latest, ArrowUp: j - 1, ArrowDown: j + 1 }[e.key];
     if (k != null) {
@@ -12737,20 +12873,22 @@ function LiveSession() {
       mark(n);
       refs.current[n]?.focus({ preventScroll: true });
       refs.current[n]?.scrollIntoView({ block: "nearest" });
-    } else if (e.target === e.currentTarget && e.key === "Enter") {
-      pick(0);
+    } else if (e.target === e.currentTarget && ["Enter", " "].includes(e.key)) {
+      e.preventDefault();
+      toggleRow(j);
     }
   }
   useEffect(() => {
     const outside = (e) => {
       if (!picker.current?.contains(e.target)) menu(false);
+      if (!e.target.closest(".streamLine,.streamStarted")) inspect(-1);
     };
     document.addEventListener("pointerdown", outside);
     return () => document.removeEventListener("pointerdown", outside);
   }, []);
   return (
     <div
-      className="streamShell"
+      className={solo ? "streamShell streamSolo" : "streamShell"}
       onKeyDown={(e) => {
         if (e.key === "Escape") e.stopPropagation();
       }}
@@ -12796,6 +12934,22 @@ function LiveSession() {
         <div
           className="streamFeed"
           ref={feed}
+          onWheel={(e) => {
+            const node = e.currentTarget;
+            if (e.deltaY < 0 && node.scrollHeight > node.clientHeight) {
+              node.scrollTo({ top: node.scrollTop, behavior: "instant" });
+              if (since < 0) noteSince(latest);
+            }
+          }}
+          onScroll={(e) => {
+            const node = e.currentTarget;
+            if (
+              node.scrollHeight - node.clientHeight - node.scrollTop < 16 &&
+              since >= 0 &&
+              latest > since
+            )
+              noteSince(-1);
+          }}
           onBlur={(e) => {
             if (!e.currentTarget.contains(e.relatedTarget)) mark(-1);
           }}
@@ -12804,7 +12958,10 @@ function LiveSession() {
             const fromName = names[from],
               q = streamLines[quote],
               pending = writing(j),
-              dim = !!filter && from !== filter && dest !== filter;
+              dim =
+                detail >= 0
+                  ? j !== detail
+                  : !!filter && from !== filter && dest !== filter;
             const name = stamp
               ? fromName +
                 " to " +
@@ -12818,6 +12975,12 @@ function LiveSession() {
               ref: (e) => (refs.current[j] = e),
               tabIndex: active === j ? 0 : -1,
               "aria-label": name,
+              onClick: (e) => {
+                if (!e.target.closest("button,.streamInsight")) {
+                  e.currentTarget.focus({ preventScroll: true });
+                  toggleRow(j);
+                }
+              },
               onKeyDown: (e) => roam(e, j),
               onFocus: () => mark(j),
               "data-dim": dim,
@@ -12836,7 +12999,7 @@ function LiveSession() {
                 {...attr}
               >
                 {from !== 1 && <StreamGlyph n={from} />}
-                <div className="streamNote">
+                <div className="streamNote" data-inspect={detail === j}>
                   <div>
                     <b>{fromName}</b>
                     {j === 8 && j <= last && <em>Handoff</em>}
@@ -12916,11 +13079,22 @@ function LiveSession() {
                       )}
                     </>
                   )}
+                  {j <= last && !pending && streamInsights[j] && (
+                    <StreamInsight
+                      item={streamInsights[j]}
+                      expanded={detail === j}
+                    />
+                  )}
                 </div>
               </div>
             );
           })}
         </div>
+        {since >= 0 && latest > since && (
+          <button className="streamNew" onClick={jumpLatest}>
+            {latest - since} new ↓
+          </button>
+        )}
         <div ref={picker} className="streamEditor">
           {target && (
             <div className="streamResponse">
@@ -13064,12 +13238,14 @@ function LiveSession() {
           </div>
         )}
       </div>
-      <StreamMeter
-        added={messages.length}
-        time={time}
-        step={step}
-        filter={filter}
-      />
+      {!solo && (
+        <StreamMeter
+          added={messages.length}
+          time={time}
+          step={step}
+          filter={filter}
+        />
+      )}
     </div>
   );
 }
