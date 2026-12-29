@@ -2875,6 +2875,927 @@ main.wrap > footer {
   background: transparent;
   color: rgba(0, 0, 0, 0.45);
 }
+/* review35 */
+.xu:is([data-motion="82"], [data-motion="0"], [data-motion="116"]) {
+  padding: 0;
+}
+.xu .commentStage {
+  height: 520px;
+  display: grid;
+  place-items: center;
+}
+.xu .commentPanel {
+  background: var(--card);
+  width: 400px;
+  border-radius: 10px;
+  box-shadow: var(--sh);
+  font-size: 13px;
+  letter-spacing: -0.01em;
+}
+.xu .commentPanel button,
+.xu .suggestionBox button,
+.xu .agentStage button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-shrink: 0;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  outline-offset: 1px;
+  background: none;
+  cursor: pointer;
+  letter-spacing: inherit;
+  font: inherit;
+}
+.xu .commentPanel button {
+  color: color-mix(in srgb, currentColor 58%, transparent);
+  height: 28px;
+  min-width: 28px;
+  border-radius: 6px;
+  transition:
+    color 120ms,
+    background-color 120ms;
+}
+.xu .commentPanel button:hover,
+.xu .commentPanel [aria-expanded="true"] {
+  background: var(--soft);
+  color: var(--ink);
+}
+.xu .commentBar,
+.xu .commentControls,
+.xu .commentPerson,
+.xu .commentEntry,
+.xu .commentAction,
+.xu .commentControls [role="tablist"] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.xu .commentBar,
+.xu .commentControls {
+  padding: 12px 12px 12px 16px;
+  justify-content: space-between;
+}
+.xu .commentBar b {
+  font-size: 15px;
+  font-weight: 520;
+}
+.xu .commentControls {
+  position: relative;
+  padding-top: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.xu .commentControls [role="tab"] {
+  font-weight: 450;
+  padding: 0 10px;
+  box-shadow: 0 0 0 1px #8080801a inset;
+  transition:
+    color 90ms,
+    background-color 90ms;
+}
+.xu .commentControls [role="tab"][aria-selected="true"] {
+  background: color-mix(in srgb, currentColor 6%, var(--card));
+  color: var(--ink);
+  font-weight: 520;
+}
+.xu .commentControls [role="tab"] span {
+  border-radius: 4px;
+  background: #8882;
+  padding: 0 5px;
+  font-size: 11px;
+}
+.xu .commentOrder {
+  position: absolute;
+  z-index: 5;
+  right: 12px;
+  top: 44px;
+  display: grid;
+  gap: 0;
+  width: 160px;
+  padding: 3px;
+  background: var(--card);
+  box-shadow:
+    var(--sh),
+    0 12px 23px #0001;
+  border-radius: 10px;
+  animation: commentMenu 180ms ease-out;
+}
+.xu .commentOrder button {
+  padding: 0 10px;
+  height: 30px;
+  justify-content: space-between;
+  color: inherit;
+}
+.xu .commentOrder button[aria-checked="true"]:after {
+  content: "";
+  display: block;
+  width: 10px;
+  height: 5px;
+  transform: rotate(-45deg) translateY(-2px);
+  border-bottom: 1.5px solid #1784fe;
+  border-left: 1.5px solid #1784fe;
+}
+@keyframes commentMenu {
+  from {
+    opacity: 0;
+    transform: translateY(-3px) scale(0.97);
+  }
+}
+.xu .commentScroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  transition: height 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.xu .commentItem {
+  padding: 10px 12px 14px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.xu .commentItem:last-child {
+  border-bottom: 0;
+}
+.xu .commentPerson b {
+  font-weight: 530;
+}
+.xu .commentPerson time {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12px;
+  opacity: 0.65;
+}
+.xu .commentPerson > :first-child,
+.xu .commentEntry > :first-child {
+  width: 20px !important;
+  height: 20px !important;
+  flex-shrink: 0;
+}
+.xu .commentPanel .commentCheck {
+  opacity: 0;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  transition:
+    color 120ms,
+    opacity 120ms,
+    background-color 120ms;
+}
+.xu .commentItem:hover .commentCheck,
+.xu .commentCheck:focus-visible,
+.xu .resolved .commentCheck {
+  opacity: 1;
+}
+.xu .resolved .commentCheck {
+  color: #21a563;
+}
+.xu .commentCopy {
+  margin: 4px 8px 0 28px;
+  overflow-wrap: anywhere;
+  line-height: 20px;
+}
+.xu .commentCopy span {
+  color: var(--muted);
+}
+.xu .resolved .commentCopy {
+  text-decoration: line-through;
+}
+.xu .resolved .commentCopy,
+.xu .resolved .commentPerson {
+  opacity: 0.53;
+}
+.xu .commentAction {
+  margin: 10px 0 0 28px;
+}
+.xu .commentAction button,
+.xu .commentAction span {
+  padding: 0 10px;
+}
+.xu .commentAction .runTask {
+  color: inherit;
+  box-shadow: var(--sh);
+  font-weight: 500;
+}
+.xu .commentAction .runTask:before {
+  content: "";
+  border-left: 8px solid #888;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  margin: 0 3px;
+}
+.xu .commentAction span {
+  display: flex;
+  align-items: center;
+  height: 28px;
+  border-radius: 6px;
+  background: #1b9d590e;
+  color: #12934a;
+  font-weight: 520;
+}
+.xu .commentAction span:before {
+  content: "✓";
+  font-size: 9px;
+  background: #13964c;
+  color: white;
+  border-radius: 8px;
+  text-align: center;
+  width: 13px;
+  margin-right: 7px;
+}
+.xu .commentEntry {
+  padding: 8px 8px 8px 16px;
+  border-top: 1px solid var(--line);
+}
+.xu .commentEntry input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  padding: 0;
+  outline: none;
+  box-shadow: none;
+}
+.xu .commentEntry input::placeholder {
+  opacity: 0.55;
+}
+.xu .commentEntry button,
+.xu .commentEntry button:hover {
+  background: var(--ink);
+  color: var(--card);
+}
+.xu .commentEntry button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.xu .commentBar {
+  padding-bottom: 0;
+}
+.xu .commentEntry input {
+  height: 28px;
+}
+.xu .commentCopy {
+  font-size: 13.4px;
+  letter-spacing: 0.006em;
+}
+.xu .commentControls [role="tab"] {
+  padding: 0 10.5px;
+}
+.xu .commentControls [role="tab"] span {
+  padding: 0 4px;
+}
+.xu .commentPanel .commentOrder button {
+  transition:
+    background-color 90ms,
+    color 90ms;
+}
+.xu .commentPanel .commentOrder button:hover {
+  background: #80808012;
+}
+
+.xu .commentPanel .commentEntry button {
+  transition: opacity 160ms ease;
+}
+
+.xu .suggestionStage {
+  height: 440px;
+  padding-top: 140px;
+}
+.xu .suggestionBox {
+  width: 520px;
+  margin: 0 auto;
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: var(--sh);
+  position: relative;
+  font-size: 15px;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+.xu .suggestionTitle {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  padding: 17px 18px 7px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+.xu .suggestionText {
+  line-height: 25px;
+  letter-spacing: 0.005em;
+  padding: 0 18px 22px;
+}
+.xu .suggestion {
+  cursor: pointer;
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+.xu .suggestion :is(del, ins) {
+  border-radius: 4px;
+  padding: 1px 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition-property: background-color, color, font-size, opacity, padding;
+  transition-duration: 360ms, 360ms, 460ms, 300ms, 460ms;
+  transition-timing-function:
+    ease, ease, cubic-bezier(0.22, 1, 0.36, 1), ease,
+    cubic-bezier(0.22, 1, 0.36, 1);
+}
+.xu .suggestion del {
+  color: var(--muted);
+  text-decoration-color: #ef4438;
+  background: #e43f3511;
+}
+.xu .suggestion ins {
+  text-decoration: none;
+  background: #12885411;
+  margin-left: 3px;
+}
+.xu .suggestion[data-current="true"] del {
+  background: #f35c4a26;
+}
+.xu .suggestion[data-current="true"] ins {
+  background: #20b96326;
+}
+.xu .suggestion:not([data-decision="0"]) {
+  cursor: text;
+}
+.xu .suggestion:not([data-decision="0"]) :is(del, ins) {
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  text-decoration: none;
+  margin: 0;
+}
+.xu .suggestion[data-decision="1"] del,
+.xu .suggestion[data-decision="-1"] ins {
+  font-size: 0;
+  opacity: 0;
+  line-height: 0;
+}
+.xu .suggestionBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px 9px 18px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  animation: suggestionFade 300ms ease;
+}
+.xu .suggestionBar.complete {
+  font-weight: 500;
+  color: var(--ink);
+}
+.xu .suggestionBar.complete i {
+  width: 11px;
+  height: 6px;
+  border: solid #199554;
+  border-width: 0 0 1.6px 1.6px;
+  transform: rotate(-45deg);
+  margin: 0 5px 2px;
+}
+.xu .suggestionBar > span:first-child {
+  background: #8080801e;
+  border-radius: 5px;
+  padding: 1px 7px;
+  color: var(--ink);
+  font-weight: 500;
+}
+.xu .suggestionBox button {
+  font-weight: 500;
+  font-size: 15px;
+  height: 32px;
+  color: var(--ink);
+  gap: 7px;
+  padding: 0 12px;
+  border-radius: 7px;
+  box-shadow: 0 0 0 1px #8882;
+  transition:
+    background-color 160ms,
+    color 160ms;
+}
+.xu .suggestionBox .stepSuggestion {
+  color: var(--muted);
+  width: 32px;
+  padding: 0;
+  box-shadow: none;
+  margin-right: -4px;
+}
+.xu .suggestionBox .stepSuggestion + .stepSuggestion {
+  margin-right: 0;
+}
+.xu .suggestionBox button:hover {
+  background: var(--soft);
+}
+.xu .suggestionBox .yes {
+  color: var(--card);
+  background: var(--ink);
+  font-weight: 550;
+}
+.xu .suggestionBox .yes:hover {
+  background: color-mix(in srgb, var(--ink) 90%, var(--card));
+}
+.xu .suggestionActions {
+  position: absolute;
+  z-index: 4;
+  background: var(--card);
+  box-shadow:
+    var(--sh),
+    0 7px 24px #1015220c;
+  border-radius: 11px;
+  padding: 4px;
+  display: flex;
+  gap: 5px;
+  animation: appearSuggestion 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.xu .suggestionActions button {
+  width: 111px;
+}
+.xu .suggestionActions button.yes {
+  width: 118px;
+}
+.xu .suggestionBox kbd {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: #8883;
+  font: 12px/17px inherit;
+}
+.xu .suggestionStatus {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@keyframes appearSuggestion {
+  from {
+    transform: translateY(-5px) scale(0.94);
+    opacity: 0;
+  }
+}
+@keyframes suggestionFade {
+  from {
+    opacity: 0.16;
+    filter: blur(2px);
+  }
+}
+.xu .suggestionBar.prevBar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  opacity: 0;
+  filter: blur(2px);
+  pointer-events: none;
+}
+.xu .suggestionBar {
+  transition:
+    opacity 300ms ease,
+    filter 300ms ease;
+}
+.xu .suggestionText {
+  padding-top: 3px;
+  letter-spacing: -0.002em;
+  line-height: 25.5px;
+}
+.xu .suggestion ins {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+}
+.xu .suggestion :is(del, ins) {
+  transition-property:
+    background-color, color, font-size, opacity, padding, margin-left,
+    text-decoration-color;
+  transition-duration: 360ms, 360ms, 460ms, 300ms, 460ms, 460ms, 300ms;
+}
+.xu .suggestion[data-decision="1"] del {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-color: #ef4438;
+}
+.xu .suggestion[data-decision="-1"] del {
+  text-decoration: line-through;
+  text-decoration-color: transparent;
+}
+.xu .suggestion[data-decision="1"] ins {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+}
+.xu .suggestion[data-decision="0"] ins,
+.xu .suggestion[data-decision="-1"] ins {
+  text-decoration: underline;
+  text-decoration-color: #21aa69;
+}
+.xu .suggestionActions {
+  transition:
+    left 90ms,
+    top 90ms;
+}
+.xu .suggestionActions button {
+  transition:
+    background-color 140ms,
+    color 140ms,
+    opacity 140ms;
+}
+.xu .suggestionActions button:hover {
+  opacity: 0.86;
+}
+.xu .suggestionBox kbd {
+  font-size: 12px;
+  font-family: inherit;
+  line-height: 17px;
+}
+.xu .suggestionBox .stepSuggestion {
+  transition:
+    background-color 160ms,
+    color 160ms,
+    opacity 160ms;
+  opacity: 0.8;
+}
+.xu .suggestionBox .stepSuggestion:hover {
+  opacity: 1;
+}
+
+.xu .suggestionActions {
+  transition:
+    left 90ms,
+    top 90ms,
+    opacity 160ms,
+    visibility 0s;
+  animation: none;
+}
+.xu .suggestionActions[aria-hidden="true"] {
+  transition-delay: 0ms, 0ms, 0ms, 160ms;
+}
+.xu .suggestionActions[aria-hidden="false"] {
+  animation: appearSuggestion 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.xu .suggestionActions kbd {
+  font-size: 12px;
+  line-height: 17px;
+}
+.xu .suggestionBox:has(.suggestion:hover) .suggestionActions {
+  transition-property: opacity, visibility;
+  transition-duration: 160ms, 0s;
+}
+
+.xu .suggestionActions button {
+  transition: opacity 140ms;
+}
+.xu .suggestionActions button:hover {
+  background: inherit;
+}
+.xu .suggestionActions .yes:hover {
+  background: var(--ink);
+}
+.xu
+  .suggestionBox:has(.suggestion[data-current="true"]:focus)
+  .suggestionActions:not(.switchRow) {
+  transition-property: opacity, visibility;
+  transition-duration: 160ms, 0s;
+}
+.xu
+  .suggestionBox:has(
+    .suggestion[data-decision="1"],
+    .suggestion[data-decision="-1"]
+  )
+  .stepSuggestion {
+  opacity: 1;
+}
+
+.xu .suggestionText ins {
+  margin-left: 2px;
+}
+.xu .suggestionText .suggestion[data-decision="0"]:first-child del {
+  letter-spacing: 0.002em;
+}
+
+.xu .agentStage {
+  width: 894px;
+  height: 623px;
+  padding-top: 38px;
+  text-align: center;
+  --slide: cubic-bezier(0.65, 0, 0.25, 1);
+  position: relative;
+  overflow: hidden;
+}
+.xu .agentStage h3 {
+  font-weight: 550;
+  letter-spacing: -0.024em;
+  line-height: 25px;
+  font-size: 18px;
+  margin: 0 0 2px;
+}
+.xu .agentIntro {
+  font-size: 10px;
+  line-height: 14.5px;
+  color: var(--muted);
+}
+.xu .sceneWindow {
+  margin-top: 24px;
+  overflow: clip;
+  width: 100%;
+  height: 419px;
+  position: relative;
+  outline-offset: -2px;
+}
+.xu .sceneTrack {
+  display: flex;
+  height: 100%;
+  gap: 9px;
+  transition: transform 620ms var(--slide);
+}
+.xu .sceneCard {
+  flex: 0 0 77.25px;
+  overflow: hidden;
+  border-radius: 9px;
+  position: relative;
+  background:
+    radial-gradient(
+      ellipse at 0 0,
+      color-mix(in srgb, var(--tone) 53%, transparent),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at 90% 100%,
+      color-mix(in srgb, var(--tone) 26%, transparent),
+      transparent 64%
+    ),
+    var(--soft);
+  filter: saturate(0.25);
+  transition:
+    flex-basis 620ms var(--slide),
+    filter 500ms ease;
+}
+.xu .sceneCard.current {
+  flex-basis: 626px;
+  filter: saturate(1);
+}
+.xu .sceneCard:has(> button:hover) {
+  filter: saturate(0.8);
+}
+.xu .sceneCard > button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 9px;
+  justify-content: flex-start;
+  align-items: flex-end;
+  transition:
+    box-shadow 160ms,
+    color 200ms;
+  color: var(--muted);
+  background: linear-gradient(
+    135deg,
+    transparent 7%,
+    #ffffffab 50%,
+    transparent
+  );
+}
+.xu .sceneCard > button:hover {
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px #7772;
+}
+.xu .sceneCard > button span {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  writing-mode: vertical-rl;
+  transform: translateX(-50%) rotate(180deg);
+  font-size: 10px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.xu .agentPaper {
+  position: absolute;
+  top: 33px;
+  left: 33px;
+  width: 560px;
+  min-height: 500px;
+  color: var(--ink);
+  background: var(--card);
+  box-shadow:
+    0 0 0 1px #00000007,
+    0 15px 30px #1111;
+  border-radius: 9px;
+  text-align: left;
+  font-size: 10px;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+  transform: translateY(12px);
+  opacity: 0;
+  transition:
+    opacity 260ms ease,
+    transform 420ms var(--slide);
+}
+.xu .current .agentPaper {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 420ms ease 260ms,
+    transform 620ms var(--slide) 220ms;
+}
+.xu .sceneSnap,
+.xu .sceneSnap * {
+  transition: none !important;
+}
+.xu .agentPaperTop,
+.xu .agentPaperTop div,
+.xu .sceneMeta,
+.xu .sceneSearch,
+.xu .sceneStats,
+.xu .sceneInput,
+.xu .sceneInput > div > div,
+.xu .sceneFoot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.xu .agentPaperTop {
+  height: 39px;
+  border-bottom: 1px solid var(--line);
+  padding: 0 12px;
+}
+.xu .agentPaperTop > i {
+  width: 15px;
+  height: 15px;
+  background: var(--ink);
+  border-radius: 5px;
+}
+.xu .agentPaperTop div,
+.xu .sceneSearch span,
+.xu .sceneInput > div,
+.xu .sceneInput b {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 3px 6px;
+}
+.xu .sceneTone {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  background: linear-gradient(
+    135deg,
+    var(--tone),
+    color-mix(in srgb, var(--tone) 30%, white)
+  );
+  border-radius: 3px;
+}
+.xu .agentPaperTop b {
+  border-radius: 5px;
+  padding: 4px 7px;
+  background: var(--ink);
+  color: var(--card);
+}
+.xu .agentPaper small {
+  width: 21px;
+  height: 21px;
+  line-height: 21px;
+  text-align: center;
+  border-radius: 50%;
+  background: var(--soft);
+  font-size: 8px;
+}
+.xu .agentPaper section {
+  width: 418px;
+  margin: 18px auto;
+}
+.xu .sceneMeta,
+.xu .agentPaper span {
+  color: var(--muted);
+  font-size: 9px;
+}
+.xu .sceneMeta i {
+  width: 23px;
+  height: 23px;
+  border-radius: 6px;
+}
+.xu .agentPaper strong {
+  font-size: 18px;
+  font-weight: 530;
+  display: block;
+  margin-top: 9px;
+}
+.xu .sceneStats {
+  margin: 17px 0 20px;
+  gap: 15px;
+}
+.xu .sceneStats div {
+  position: relative;
+  flex: 1;
+  font-weight: 500;
+}
+.xu .sceneStats span {
+  display: block;
+  text-transform: uppercase;
+  font-size: 8px;
+  letter-spacing: 0.025em;
+  margin-bottom: 3px;
+}
+.xu .sceneStats svg {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  color: #aaa9;
+}
+.xu .sceneTabs {
+  background: var(--soft);
+  display: inline-block;
+  border-radius: 6px;
+  padding: 4px 9px;
+}
+.xu .sceneTabs b {
+  padding: 3px 7px;
+  background: var(--card);
+  border-radius: 4px;
+  box-shadow: var(--sh);
+  font-weight: 500;
+}
+.xu .agentPaper h4 {
+  margin: 21px 0 2px;
+  font-size: 10px;
+  font-weight: 550;
+}
+.xu .sceneSearch {
+  margin: 11px 0 12px;
+}
+.xu .sceneSearch span:first-child {
+  flex: 1;
+}
+.xu .sceneInput {
+  align-items: flex-start;
+}
+.xu .sceneInput > div {
+  flex: 1;
+  min-height: 60px;
+}
+.xu .sceneInput > div > div {
+  margin-top: 15px;
+}
+.xu .sceneFoot {
+  margin: 18px auto 0;
+  width: 626px;
+  text-align: left;
+  align-items: flex-start;
+  font-size: 10px;
+  color: var(--muted);
+}
+.xu .sceneFoot > div {
+  width: 348px;
+  animation: sceneCaption 420ms both;
+}
+.xu .sceneFoot b {
+  font-weight: 550;
+  color: var(--ink);
+}
+.xu .sceneFoot button {
+  height: 21px;
+  width: 21px;
+  background: var(--card);
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px #7772;
+  transition: box-shadow 160ms;
+}
+.xu .sceneFoot button:hover {
+  box-shadow: var(--sh);
+}
+@keyframes sceneCaption {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+.xu .agentPaper p {
+  margin-top: 24px;
+}
+.xu .sceneCard > button {
+  animation: agentLabel 400ms 200ms both;
+  transition: none;
+  color: inherit;
+}
+.xu .sceneCard > button:hover {
+  box-shadow: none;
+}
+.xu .sceneCard > button span {
+  color: var(--muted);
+  transition: color 200ms ease;
+}
+.xu .sceneCard > button:hover span {
+  color: var(--ink);
+}
+@keyframes agentLabel {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
 
 .xu {
   --in: 160ms;

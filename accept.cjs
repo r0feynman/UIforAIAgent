@@ -36,7 +36,7 @@ const cat = require("./catalog.json");
     };
     await go(0);
     await tap("Next agent");
-    await root.getByText("5 / 7", { exact: true }).waitFor();
+    await root.getByRole("group", { name: /Agents, 5 of 7/ }).waitFor();
     await go(6);
     await tap("Credit invoice");
     await root.getByLabel("Credit amount for Growth plan").fill("2345");
@@ -426,8 +426,83 @@ const cat = require("./catalog.json");
     await button("Connect Jira").waitFor();
     await tap("Development 2");
     await button("Connect Jira").waitFor();
+    const cards = root.getByRole("group", { name: /Agents, / });
+    await go(0);
+    await cards.press("End");
+    await root.getByRole("group", { name: /Agents, 7 of 7/ }).waitFor();
+    await cards.press("ArrowRight");
+    await root.getByRole("group", { name: /Agents, 1 of 7/ }).waitFor();
+    await cards.press("ArrowLeft");
+    await root.getByRole("group", { name: /Agents, 7 of 7/ }).waitFor();
+    await cards.press("Home");
+    await root.getByRole("group", { name: /Agents, 1 of 7/ }).waitFor();
+    await go(82);
+    await tap("Sort comments");
+    await root
+      .getByRole("menuitemradio", { name: "Oldest first" })
+      .press("Enter");
+    await tap("Sort comments");
+    assert.equal(
+      await root
+        .getByRole("menuitemradio", { name: "Oldest first" })
+        .getAttribute("aria-checked"),
+      "true",
+    );
+    await tap("Sort comments");
+    for (let j = 0; j < 5; j++) {
+      await root
+        .getByRole("button", { name: "Resolve comment" })
+        .nth(j)
+        .press("Enter");
+      await button("Reopen comment").press("Enter");
+    }
+    await root.getByRole("tab", { name: /Edits/ }).click();
+    for (let j = 0; j < 2; j++) {
+      await root.getByRole("button", { name: "Run edit" }).nth(j).click();
+      await root
+        .getByRole("status")
+        .getByText("Edit applied")
+        .or(root.getByText("Edit applied", { exact: true }))
+        .first()
+        .waitFor();
+      await button("Undo").press("Enter");
+    }
+    await root.getByRole("textbox").fill("/edit Shorten this?");
+    await root.getByRole("textbox").press("Enter");
+    await root.getByRole("tab", { name: /Edits/ }).click();
+    assert.equal(
+      await root.getByRole("button", { name: "Run edit" }).count(),
+      3,
+    );
+    await page.mouse.move(1390, 1270);
+    await go(116);
+    const suggest = (j) =>
+      root.getByRole("button", {
+        name: new RegExp("^Suggestion " + j + " of"),
+      });
+    await suggest(1).focus();
+    for (let j = 1; j <= 4; j++) {
+      assert.ok(await suggest(j).evaluate((b) => b === document.activeElement));
+      await page.keyboard.press(j % 2 ? "y" : "n");
+    }
+    await button("Undo").press("Enter");
+    assert.ok(await suggest(4).evaluate((b) => b === document.activeElement));
+    await suggest(4).press("Enter");
+    await button("Undo").waitFor();
+    await page.goto("about:blank");
+    await go(116);
+    await tap("Reject all");
+    await tap("Undo");
+    await suggest(1).waitFor();
+    await tap("Accept all");
+    await button("Undo").waitFor();
+    assert.match(
+      await root.getByRole("status").textContent(),
+      /Accepted: 4 suggestions/,
+    );
+
     assert.deepEqual(errors, []);
-    console.log("34 interaction scenarios passed");
+    console.log("39 interaction scenarios passed");
   } finally {
     await browser.close();
   }

@@ -845,95 +845,419 @@ function Autonomy() {
     </Box>
   );
 }
+const copyEdits = [
+  ["we are very excited to announce that", ""],
+  ["available", "live"],
+  ["a lot faster than before", "twice as fast"],
+  ["with just a single", "in one"],
+];
 function Edits() {
-  const [v, S] = state(-1),
-    [stateList, L] = state([0, 0, 0, 0]),
-    [before, U] = state(null);
-  function edit(a) {
-    U(stateList);
-    L(a);
-    S(-1);
+  const [changes, apply] = state([0, 0, 0, 0]),
+    [current, show] = state(0),
+    [history, save] = state(null),
+    [status, announce] = state(""),
+    [demo, play] = state(true);
+  const refs = useRef([]),
+    box = useRef(null),
+    actions = useRef(null),
+    undoButton = useRef(null),
+    focusNext = useRef(-1),
+    hideTimer = useRef(null),
+    hovering = useRef(false);
+  const last = useRef(0);
+  useLayoutEffect(() => {
+    if (current >= 0) last.current = current;
+  }, [current]);
+  const [transitioning, changing] = state(false);
+  const [position, place] = state({ left: 126, top: 75, switchRow: false });
+  const left = changes.map((x, j) => (x ? -1 : j)).filter((j) => j >= 0);
+  const pending = (n) =>
+    n
+      ? n + (n === 1 ? " suggestion" : " suggestions") + " left."
+      : "All changes reviewed.";
+  const describe = (j) => {
+    const [a, b] = copyEdits[j];
+    return b ? "replace “" + a + "” with “" + b + "”" : "remove “" + a + "”";
+  };
+  function stop() {
+    play(false);
+    clearTimeout(hideTimer.current);
   }
-  const original = split(
-    "are thrilled to|announce|a brand new|for all of our customers",
-  );
-  const next = split("will|launch|our new|for everyone");
-  return (
-    <Box>
-      <Head a="Suggested by AI" b="Pricing announcement">
-        <B aria-label="Previous suggestion" act={() => S(v < 1 ? 3 : v - 1)}>
-          ←
-        </B>
-        <B aria-label="Next suggestion" act={() => S((v + 1) % 4)}>
-          →
-        </B>
-      </Head>
-      <p style={{ fontSize: 18, lineHeight: 2.4 }}>
-        We{" "}
-        {original.map((s, j) => (
-          <React.Fragment key={j}>
-            {j === 3 ? " dashboard " : ""}
-            {stateList[j] === 0 ? (
-              <button
-                className="click"
-                aria-label={"Suggestion " + (j + 1) + " of 4"}
-                onClick={() => S(j)}
-                style={{
-                  font: "inherit",
-                  color: "inherit",
-                  border: 0,
-                  outline: v === j ? "2px solid " + col[0] : "none",
-                  background: "none",
-                }}
-              >
-                <del style={{ background: "#ff709933" }}>{s}</del>{" "}
-                <span style={{ background: "#65de9e40" }}>{next[j]}</span>
-              </button>
-            ) : stateList[j] === 1 ? (
-              next[j]
-            ) : (
-              s
-            )}{" "}
-          </React.Fragment>
-        ))}
-        this week.
-      </p>
-      {v >= 0 && (
-        <R c="soft appear">
-          <b>{v + 1} of 4</b>
-          {space}
-          {["Reject suggestion", "Accept suggestion"].map((s, j) => (
-            <B
-              key={s}
-              act={() =>
-                edit(stateList.map((a, k) => (k === v ? (j ? 1 : -1) : a)))
+  function jump(j) {
+    focusNext.current = j;
+    show(j);
+    refs.current[j]?.focus({ preventScroll: true });
+    focusNext.current = -1;
+  }
+  function advance(delta) {
+    stop();
+    const focused = refs.current.indexOf(document.activeElement);
+    const at = left.indexOf(
+      focused >= 0 ? focused : current < 0 ? last.current : current,
+    );
+    const next =
+      left[
+        at < 0
+          ? delta === 1
+            ? 0
+            : left.length - 1
+          : (at + delta + left.length) % left.length
+      ];
+    if (next !== undefined) {
+      if (refs.current.includes(document.activeElement)) jump(next);
+      else show(next);
+    }
+  }
+  function review(j, yes, automated = false, fromTool = false) {
+    if (!automated) stop();
+    const all = j === null;
+    if (!left.length || (!all && changes[j])) return;
+    const before = all ? left[0] : j;
+    const after = changes.map(
+      (x, k) => x || (!all && j !== k ? 0 : yes ? 1 : -1),
+    );
+    const remaining = after.filter((x) => !x).length;
+    const next = all
+      ? -1
+      : (left.find((k) => k > j) ?? left.find((k) => k !== j) ?? -1);
+    const description = all
+      ? left.length + (left.length === 1 ? " suggestion" : " suggestions")
+      : describe(j).replace(/^./, (c) => c.toUpperCase());
+    save({ before, changes });
+    announce(
+      (yes ? "Accepted: " : "Rejected: ") +
+        description +
+        ". " +
+        pending(remaining),
+    );
+    if (!automated && !all && !fromTool)
+      focusNext.current = next === -1 ? 4 : next;
+    if (all || fromTool) {
+      document.activeElement?.blur?.();
+    }
+    show(automated || fromTool ? -1 : next);
+    apply(after);
+  }
+  function undo() {
+    stop();
+    if (!history) return;
+    const { before, changes: prev } = history;
+    announce("Undone. " + pending(prev.filter((x) => !x).length));
+    save(null);
+    focusNext.current = before;
+    apply(prev);
+    show(before);
+  }
+  useLayoutEffect(() => {
+    const idx = focusNext.current;
+    if (idx !== -1) {
+      focusNext.current = -1;
+      const el = idx === 4 ? undoButton.current : refs.current[idx];
+      el?.focus({ preventScroll: true });
+    }
+  }, [changes]);
+  useEffect(() => {
+    if (!demo) return;
+    const jobs = [];
+    let index = 0;
+    const tick = () => {
+      if (index === 4) {
+        apply([0, 0, 0, 0]);
+        announce("");
+        save(null);
+        show(-1);
+        index = 0;
+        jobs.push(setTimeout(() => show(0), 850));
+        jobs.push(setTimeout(tick, 2050));
+        return;
+      }
+      const j = index++;
+      update.current(j);
+      if (index < 4) jobs.push(setTimeout(() => show(index), 400));
+      jobs.push(setTimeout(tick, index === 4 ? 3300 : 1650));
+    };
+    jobs.push(setTimeout(tick, 2050));
+    return () => jobs.forEach(clearTimeout);
+  }, [demo]);
+  const update = useRef(null),
+    doneBefore = useRef(false);
+  useLayoutEffect(() => {
+    if (doneBefore.current !== !left.length) {
+      doneBefore.current = !left.length;
+      changing(true);
+      const timer = setTimeout(() => changing(false), 330);
+      return () => clearTimeout(timer);
+    }
+  }, [!left.length]);
+  update.current = (j) => review(j, j !== 1, true);
+  useEffect(() => () => clearTimeout(hideTimer.current), []);
+  useLayoutEffect(() => {
+    if (current < 0 || !refs.current[current]) return;
+    const positionMenu = () => {
+      const r = refs.current[current]?.getClientRects()[0],
+        b = box.current?.getBoundingClientRect();
+      if (!b?.width || !r) return;
+      const scale = b.width / box.current.offsetWidth;
+      const x = (r.x - b.x + r.width / 2) / scale;
+      const y = (r.y - b.y) / scale;
+      const l = Math.min(box.current.offsetWidth - 252, Math.max(12, x - 121));
+      const t = y < 65 ? y + r.height / scale + 6 : y - 48;
+      place((prev) =>
+        Math.abs(prev.top - t) + Math.abs(prev.left - l) < 0.2
+          ? prev
+          : { left: l, top: t, switchRow: Math.abs(prev.top - t) > 3 },
+      );
+    };
+    positionMenu();
+    const observer = new ResizeObserver(positionMenu);
+    observer.observe(box.current);
+    const later = [100, 240, 490, 600].map((ms) =>
+      setTimeout(positionMenu, ms),
+    );
+    return () => {
+      observer.disconnect();
+      later.forEach(clearTimeout);
+    };
+  }, [current, changes]);
+  const close = () => {
+    clearTimeout(hideTimer.current);
+    hideTimer.current = setTimeout(() => {
+      if (!hovering.current && !refs.current.includes(document.activeElement))
+        show(-1);
+    }, 170);
+  };
+  function select(j) {
+    stop();
+    show(j);
+  }
+  function key(e, j) {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.nativeEvent.isComposing) return;
+    const k = e.key.toLowerCase();
+    if (k === "escape") {
+      e.stopPropagation();
+      e.currentTarget.blur();
+      stop();
+      if (!hovering.current) show(-1);
+      return;
+    }
+    if (k === "y" || k === "n" || k === "enter") {
+      e.preventDefault();
+      review(j, k !== "n");
+    }
+  }
+  function phrase(j) {
+    const [old, next] = copyEdits[j],
+      choice = changes[j];
+    return (
+      <span
+        ref={(el) => {
+          refs.current[j] = el;
+        }}
+        className="suggestion"
+        data-decision={choice}
+        data-current={current === j}
+        role={choice ? undefined : "button"}
+        tabIndex={choice ? undefined : 0}
+        aria-label={
+          choice
+            ? undefined
+            : "Suggestion " +
+              (j + 1) +
+              " of 4: " +
+              describe(j) +
+              ". Press Y to accept, N to reject"
+        }
+        onClick={
+          choice
+            ? undefined
+            : (e) => {
+                select(j);
+                e.currentTarget.focus({ preventScroll: true });
               }
-            >
-              {s}
-            </B>
-          ))}
-        </R>
-      )}
-      <R>
-        {before && (
-          <B
-            act={() => {
-              L(before);
-              U(null);
-            }}
+        }
+        onFocus={
+          choice
+            ? undefined
+            : () => {
+                select(j);
+              }
+        }
+        onBlur={choice ? undefined : close}
+        onPointerEnter={
+          choice
+            ? undefined
+            : () => {
+                hovering.current = true;
+                select(j);
+              }
+        }
+        onPointerLeave={() => {
+          hovering.current = false;
+          close();
+        }}
+        onKeyDown={choice ? undefined : (e) => key(e, j)}
+      >
+        <del>{old}</del>
+        {next && <ins>{next}</ins>}
+      </span>
+    );
+  }
+  return (
+    <div className="suggestionStage">
+      <div
+        className="suggestionBox"
+        ref={box}
+        onPointerDownCapture={stop}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") {
+            e.stopPropagation();
+            stop();
+            show(-1);
+          }
+        }}
+      >
+        <div className="suggestionTitle">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 18 18"
+            aria-hidden
+            fill="#478dff"
           >
+            <path d="M7 2Q7 7 12 7Q7 7 7 12Q7 7 2 7Q7 7 7 2m6 7q0 3 3 3-3 0-3 3 0-3-3-3 3 0 3-3" />
+          </svg>
+          Suggested by AI · Make it shorter
+        </div>
+        <div className="suggestionText">
+          Hi everyone, {phrase(0)} the new dashboard is now {phrase(1)} for all
+          users. It loads {phrase(2)}, and you can now export any report to CSV{" "}
+          {phrase(3)} click. Let us know what you think!
+        </div>
+        <div
+          className={"suggestionBar" + (left.length ? "" : " prevBar")}
+          inert={!left.length}
+          aria-hidden={!left.length}
+          style={{
+            visibility: !left.length && !transitioning ? "hidden" : undefined,
+          }}
+        >
+          <span>{left.length}</span>
+          {left.length === 1 ? "suggestion" : "suggestions"}
+          {space}
+          {[-1, 1].map((d) => (
+            <button
+              className="stepSuggestion"
+              key={d}
+              aria-label={d < 0 ? "Previous suggestion" : "Next suggestion"}
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={(e) => {
+                if (e.detail === 0) {
+                  const at = left.indexOf(current < 0 ? last.current : current);
+                  select(
+                    left[
+                      at < 0
+                        ? d === 1
+                          ? 0
+                          : left.length - 1
+                        : (at + d + left.length) % left.length
+                    ],
+                  );
+                } else advance(d);
+              }}
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                style={{ transform: d < 0 ? "rotate(180deg)" : "" }}
+              >
+                <path d="m6 3 5 5-5 5" stroke="currentColor" fill="none" />
+              </svg>
+            </button>
+          ))}
+          <button onClick={() => review(null, false)}>Reject all</button>
+          <button className="yes" onClick={() => review(null, true)}>
+            Accept all
+          </button>
+        </div>
+        <div
+          className={
+            "suggestionBar complete" + (!left.length ? "" : " prevBar")
+          }
+          inert={!!left.length}
+          aria-hidden={!!left.length}
+          style={{
+            visibility: left.length && !transitioning ? "hidden" : undefined,
+          }}
+        >
+          <i />
+          All changes reviewed{space}
+          <button ref={undoButton} onClick={undo}>
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 15 15"
+              fill="none"
+              stroke="currentColor"
+            >
+              <path d="M5 2 1 6l4 4M1 6h8a4 4 0 0 1 0 8H7" />
+            </svg>
             Undo
-          </B>
-        )}
-        {space}
-        <B act={() => edit(original.map(() => -1))}>Reject all</B>
-        <B dark act={() => edit(original.map(() => 1))}>
-          Accept all
-        </B>
-      </R>
-    </Box>
+          </button>
+        </div>
+        <div
+          ref={actions}
+          className={
+            "suggestionActions" + (position.switchRow ? " switchRow" : "")
+          }
+          aria-hidden={!left.includes(current)}
+          inert={!left.includes(current)}
+          style={{
+            left: position.left,
+            top: position.top,
+            visibility: left.includes(current) ? "visible" : "hidden",
+            opacity: left.includes(current) ? 1 : 0,
+          }}
+          onPointerEnter={() => {
+            hovering.current = true;
+            stop();
+          }}
+          onPointerLeave={() => {
+            hovering.current = false;
+            close();
+          }}
+        >
+          {[true, false].map((yes) => (
+            <button
+              className={yes ? "yes" : ""}
+              key={String(yes)}
+              tabIndex={-1}
+              aria-label={(yes ? "Accept" : "Reject") + " suggestion"}
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={(e) => review(current, yes, false, e.detail === 0)}
+            >
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 14 14"
+                stroke="currentColor"
+                fill="none"
+              >
+                <path d={yes ? "m2 7 3 3 7-7" : "m3 3 8 8M11 3l-8 8"} />
+              </svg>
+              {yes ? "Accept" : "Reject"}
+              <kbd>{yes ? "Y" : "N"}</kbd>
+            </button>
+          ))}
+        </div>
+        <span className="suggestionStatus" role="status">
+          {status}
+        </span>
+      </div>
+    </div>
   );
 }
+
 function ApprovalGates() {
   const [j, J] = state(0),
     [tab, T] = state(0),
@@ -3706,126 +4030,299 @@ function LiveThread() {
     </V>
   );
 }
+const commentSeeds = [
+  [
+    "Mara Lindqvist",
+    "2min ago",
+    "Rename every “customers” to “members” on the pricing page.",
+    "edit",
+  ],
+  [
+    "Jonas Weber",
+    "5min ago",
+    "Should we mention the launch discount in the hero too?",
+    "question",
+  ],
+  [
+    "Lena Hart",
+    "11min ago",
+    "The new illustrations look great on mobile.",
+    "note",
+  ],
+  [
+    "Theo Brandt",
+    "18min ago",
+    "Shorten every FAQ answer to two sentences.",
+    "edit",
+  ],
+  ["Sofia Marin", "26min ago", "Can we ship this before Friday?", "question"],
+];
 function ReviewComments() {
   const [tab, T] = state(0),
     [sort, S] = state(false),
     [menu, M] = state(false),
-    [shut, H] = state(false),
-    [msg, Q] = state(""),
-    [list, L] = state([
-      "Can we ship on Friday?",
-      "Shorten the headline",
-      "Please use a simpler example",
-      "What about the mobile view?",
-      "Add a sentence about pricing",
-    ]),
-    [done, D] = state([]),
-    [edits, E] = state([]);
-  if (shut) return <B act={() => H(false)}>Comments · {list.length}</B>;
-  function send() {
-    if (msg.trim()) {
-      L([msg, ...list]);
-      Q("");
-      T(0);
-    }
+    [msg, Q] = state("");
+  const [notes, L] = state(() =>
+    commentSeeds.map(([author, age, text, kind], id) => ({
+      author,
+      age,
+      text,
+      kind,
+      id,
+      done: false,
+      edit: 0,
+    })),
+  );
+  const panel = useRef(null),
+    scroll = useRef(null),
+    order = useRef(null),
+    seq = useRef(5),
+    pending = useRef(new Map());
+  const clock = useClock(60000);
+  const [height, size] = state(260);
+  useLayoutEffect(() => {
+    const body = scroll.current.firstElementChild;
+    const measure = () => size(Math.min(260, body.offsetHeight));
+    const watch = new ResizeObserver(measure);
+    watch.observe(body);
+    measure();
+    return () => watch.disconnect();
+  }, []);
+  useEffect(() => () => pending.current.forEach(clearTimeout), []);
+  useEffect(() => {
+    if (!menu) return;
+    const dismiss = (e) => {
+      if (!order.current?.contains(e.target)) M(false);
+    };
+    document.addEventListener("pointerdown", dismiss);
+    return () => document.removeEventListener("pointerdown", dismiss);
+  }, [menu]);
+  function moveTop() {
+    scroll.current.scrollTop = 0;
   }
+  function update(id, fn) {
+    L((old) => old.map((n) => (n.id === id ? { ...n, ...fn(n) } : n)));
+  }
+  function run(n) {
+    if (n.edit) return;
+    update(n.id, () => ({ edit: 1 }));
+    pending.current.set(
+      n.id,
+      setTimeout(() => {
+        update(n.id, () => ({ edit: 2 }));
+        pending.current.delete(n.id);
+      }, 1100),
+    );
+  }
+  function send() {
+    const raw = msg.trim();
+    if (!raw) return;
+    const task = raw.match(/^\/edit\b\s*(.+)$/i);
+    const note = {
+      id: seq.current++,
+      author: "Noah Keller",
+      age: "just now",
+      created: clock,
+      text: task ? task[1] : raw,
+      kind: task ? "edit" : raw.endsWith("?") ? "question" : "note",
+      done: false,
+      edit: 0,
+    };
+    L((l) => [note, ...l]);
+    Q("");
+    T(0);
+    S(false);
+    moveTop();
+  }
+  const edits = notes.filter(
+    (n) => !n.done && n.kind === "edit" && n.edit !== 2,
+  ).length;
+  const visible = (sort ? [...notes].reverse() : notes).filter(
+    (n) => !tab || n.kind === (tab === 1 ? "question" : "edit"),
+  );
   return (
-    <Box>
-      <Head a="Comments">
-        <B aria-label="Close comments" act={() => H(true)}>
-          ×
-        </B>
-      </Head>
-      <R>
-        <Tabs labels="All|Questions|Edits" v={tab} set={T} />
-        {space}
-        <B
-          aria-label="Sort comments"
-          aria-haspopup="menu"
-          aria-expanded={menu}
-          act={() => M(!menu)}
-        >
-          ⇅
-        </B>
-      </R>
-      {menu && (
-        <R
-          role="menu"
-          aria-label="Sort comments"
-          onKeyDown={(e) => {
-            if (e.key === "Escape") {
-              e.stopPropagation();
-              e.currentTarget.parentElement
-                .querySelector('button[aria-label="Sort comments"]')
-                ?.focus();
-              M(false);
-            }
-          }}
-        >
-          <Tabs
-            kind="menuitemradio"
-            labels="Newest first|Oldest first"
-            v={+sort}
-            set={(j) => {
-              S(!!j);
-              M(false);
+    <div className="commentStage">
+      <div
+        className="commentPanel"
+        ref={panel}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") e.stopPropagation();
+        }}
+      >
+        <div className="commentBar">
+          <b>Comments</b>
+          <button aria-label="Close comments">
+            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden>
+              <path
+                d="M4 4l8 8m0-8-8 8"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.25"
+              />
+            </svg>
+          </button>
+        </div>
+        <div className="commentControls">
+          <div role="tablist" aria-label="Comment filters">
+            {["All", "Questions", "Edits"].map((s, j) => (
+              <button
+                key={s}
+                role="tab"
+                aria-selected={tab === j}
+                onClick={() => {
+                  T(j);
+                  moveTop();
+                }}
+              >
+                {s}
+                {j === 2 && edits > 0 && (
+                  <>
+                    {" "}
+                    <span>{edits}</span>
+                  </>
+                )}
+              </button>
+            ))}
+          </div>
+          <div ref={order}>
+            <button
+              aria-label="Sort comments"
+              aria-haspopup="menu"
+              aria-expanded={menu}
+              onClick={() => M(!menu)}
+            >
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden>
+                <path
+                  d="M2 4h12M4 7.5h8M6 11h4"
+                  fill="none"
+                  stroke="currentColor"
+                />
+              </svg>
+            </button>
+            {menu && (
+              <div className="commentOrder" role="menu">
+                {["Newest first", "Oldest first"].map((s, j) => (
+                  <button
+                    role="menuitemradio"
+                    aria-checked={sort === !!j}
+                    key={s}
+                    onClick={() => {
+                      S(!!j);
+                      M(false);
+                      moveTop();
+                    }}
+                  >
+                    {s}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+        <div className="commentScroll" ref={scroll} style={{ height }}>
+          <div>
+            {visible.map((n) => (
+              <div
+                key={n.id}
+                className={"commentItem" + (n.done ? " resolved" : "")}
+              >
+                <div className="commentPerson">
+                  <Face n={n.id} z={20} />
+                  <b>{n.author}</b>
+                  <time>
+                    {n.age === "just now"
+                      ? clock === n.created
+                        ? "just now"
+                        : clock - n.created + "min ago"
+                      : parseInt(n.age) + clock + "min ago"}
+                  </time>
+                  <button
+                    className="commentCheck"
+                    title={n.done ? "Reopen" : "Resolve"}
+                    aria-label={n.done ? "Reopen comment" : "Resolve comment"}
+                    aria-pressed={n.done}
+                    onClick={() => update(n.id, (a) => ({ done: !a.done }))}
+                  >
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      aria-hidden
+                    >
+                      <circle cx="8" cy="8" r="6" />
+                      <path d="m5.4 8 1.8 1.8 3.5-3.6" />
+                    </svg>
+                  </button>
+                </div>
+                <div className="commentCopy">
+                  {n.kind === "edit" && <span>/Edit </span>}
+                  {n.text}
+                </div>
+                {n.kind === "edit" && !n.done && (
+                  <div className="commentAction">
+                    {n.edit === 2 ? (
+                      <>
+                        <span role="status">Edit applied</span>
+                        <button
+                          onClick={() => update(n.id, () => ({ edit: 0 }))}
+                        >
+                          Undo
+                        </button>
+                      </>
+                    ) : (
+                      <button
+                        className="runTask"
+                        disabled={n.edit === 1}
+                        onClick={() => run(n)}
+                      >
+                        {n.edit === 1 ? "Running…" : "Run edit"}
+                      </button>
+                    )}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="commentEntry">
+          <Face n={5} z={20} />
+          <input
+            aria-label="Add a comment"
+            placeholder="Add a comment or /edit…"
+            value={msg}
+            onChange={(e) => Q(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && !e.nativeEvent.isComposing) {
+                e.preventDefault();
+                send();
+              }
             }}
           />
-        </R>
-      )}
-      {(sort ? [...list].reverse() : list).map((s, j) => {
-        let edit = /^(Add|Shorten)/.test(s);
-        return (
-          (!tab || (tab === 1 && s.endsWith("?")) || (tab === 2 && edit)) && (
-            <V key={s + j} c="hr">
-              <Head a={ppls[j % 6]} icon={<Face n={j} />}>
-                <B
-                  aria-pressed={done.includes(s)}
-                  aria-label={done.includes(s) ? "Reopen" : "Resolve comment"}
-                  act={() =>
-                    D(
-                      done.includes(s)
-                        ? done.filter((a) => a !== s)
-                        : done.concat(s),
-                    )
-                  }
-                >
-                  {done.includes(s) ? "Reopen" : "Resolve"}
-                </B>
-              </Head>
-              {done.includes(s) ? <del>{s}</del> : s}
-              {edit && (
-                <B
-                  act={() =>
-                    E(
-                      edits.includes(s)
-                        ? edits.filter((a) => a !== s)
-                        : [...edits, s],
-                    )
-                  }
-                >
-                  {edits.includes(s) ? "Undo" : "Run edit"}
-                </B>
-              )}
-            </V>
-          )
-        );
-      })}
-      <R>
-        <input
-          className="grow"
-          placeholder="Add a comment"
-          value={msg}
-          onChange={(e) => Q(e.target.value)}
-          onKeyDown={(e) => e.key === "Enter" && send()}
-        />
-        <B aria-label="Send comment" disabled={!msg.trim()} act={send}>
-          ↑
-        </B>
-      </R>
-    </Box>
+          <button
+            aria-label="Send comment"
+            disabled={!msg.trim()}
+            onClick={send}
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.45"
+              aria-hidden
+            >
+              <path d="M8 13V3m-5 5 5-5 5 5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
   );
 }
+
 function ModelPick() {
   const [open, O] = state(false),
     [v, S] = state(1),
@@ -4396,31 +4893,30 @@ function Frame({ index, clean, big }) {
     art = index >= 176 && index <= 196,
     el = useRef(null),
     inner = useRef(null);
-  const base =
-    index === 77
-      ? 894
-      : screen
-        ? 1300
-        : block
-          ? 1040
-          : art
-            ? 620
+  const base = [0, 77, 82, 116].includes(index)
+    ? 894
+    : screen
+      ? 1300
+      : block
+        ? 1040
+        : art
+          ? 620
+          : [
+                19, 27, 31, 48, 51, 52, 53, 54, 64, 74, 79, 85, 89, 90, 95, 101,
+                102, 106, 107, 109, 117, 119, 123, 128, 136, 140, 143, 146, 153,
+                156, 161, 164, 166, 169,
+              ].includes(index)
+            ? 800
             : [
-                  19, 27, 31, 48, 51, 52, 53, 54, 64, 74, 79, 85, 89, 90, 95,
-                  101, 102, 106, 107, 109, 117, 119, 123, 128, 136, 140, 143,
-                  146, 153, 156, 161, 164, 166, 169,
+                  26, 32, 44, 45, 55, 57, 58, 59, 69, 78, 80, 82, 88, 91, 124,
+                  133, 135, 138, 155, 158, 172, 175,
                 ].includes(index)
-              ? 800
-              : [
-                    26, 32, 44, 45, 55, 57, 58, 59, 69, 78, 80, 82, 88, 91, 124,
-                    133, 135, 138, 155, 158, 172, 175,
-                  ].includes(index)
-                ? 450
-                : wideIds.includes(index)
-                  ? 800
-                  : compactIds.includes(index)
-                    ? 450
-                    : 580;
+              ? 450
+              : wideIds.includes(index)
+                ? 800
+                : compactIds.includes(index)
+                  ? 450
+                  : 580;
   const [zoom, z] = state(0),
     [height, size] = state(0),
     [live, toggle] = state(big);
@@ -17495,92 +17991,274 @@ function InvoicePaper() {
     </V>
   );
 }
-function GalleryPanels() {
-  const [v, S] = state(3),
-    names = split(
-      "Support triage|Lead enrichment|Meeting recap|Churn watch|Onboarding coach|Content review|Release notes",
-    );
+const agentScenes = [
+  [
+    "Support triage",
+    "Ticket created",
+    41,
+    97,
+    "6.1",
+    7,
+    "#b070ff",
+    "Sorts new tickets by urgency and routes them to the right team.",
+    "Read the ticket and detect the product area.",
+    "Set priority from customer plan and sentiment. Assign the team and post a summary in the thread.",
+  ],
+  [
+    "Lead enrichment",
+    "Lead added",
+    64,
+    98,
+    "6.4",
+    3,
+    "#6c9edc",
+    "Fills in company data for every new lead before sales picks it up.",
+    "Look up the company by email domain.",
+    "Add size, industry and location to the record. Score the lead and notify the owner above 80.",
+  ],
+  [
+    "Meeting recap",
+    "Call ended",
+    163,
+    95,
+    "8.3",
+    1,
+    "#e56cac",
+    "Turns call transcripts into notes, decisions and next steps.",
+    "Pull the transcript from the recording.",
+    "Write a short recap with decisions and owners. Create follow-up tasks and share the notes.",
+  ],
+  [
+    "Churn watch",
+    "Usage drops 30%",
+    183,
+    97,
+    "3.3",
+    7,
+    "#ff963d",
+    "Spots accounts that go quiet and suggests a save play.",
+    "Compare weekly usage against the last quarter.",
+    "Check open tickets and recent NPS answers. Draft a check-in for the account manager.",
+  ],
+  [
+    "Onboarding coach",
+    "Workspace created",
+    124,
+    98,
+    "4.4",
+    4,
+    "#38bdad",
+    "Guides new customers through setup and nudges when they get stuck.",
+    "Send a welcome note with the first three steps.",
+    "Watch for steps that stay open for two days. Offer a short call when setup stalls.",
+  ],
+  [
+    "Content review",
+    "Draft submitted",
+    182,
+    94,
+    "5.2",
+    5,
+    "#64b9fa",
+    "Checks drafts for tone, claims and brand terms before they ship.",
+    "Check tone against the brand guide.",
+    "Flag claims that need a source. Suggest fixes inline and tag the author.",
+  ],
+  [
+    "Release notes",
+    "Release tagged",
+    127,
+    99,
+    "6.7",
+    6,
+    "#ce805e",
+    "Writes customer-facing notes from merged pull requests.",
+    "Collect merged pull requests since the last tag.",
+    "Group them into features, fixes and changes. Draft notes in plain language for review.",
+  ],
+];
+function AgentPaper({ j }) {
+  const [name, trigger, runs, rate, hours, risk, , , first, last] =
+    agentScenes[j];
   return (
-    <V c="center">
-      <b className="h">Agents that run your playbook</b>
-      <small>Choose an agent to explore its workspace</small>
-      <R
-        tabIndex={0}
+    <div className="agentPaper" inert>
+      <div className="agentPaperTop">
+        <i />
+        <div>
+          <i className="sceneTone" />
+          {name}
+          <span>⌄</span>
+        </div>
+        {space}
+        <b>＋　New agent</b>
+        <small>LH</small>
+      </div>
+      <section>
+        <div className="sceneMeta">
+          <i className="sceneTone" />
+          {space}3m ago　↻
+        </div>
+        <strong>{name}</strong>
+        <span>Triggered by “{trigger}” · Owner Lena Hart</span>
+        <div className="sceneStats">
+          {["Runs", "Success", "Time saved", "Escalated"].map((s, m) => (
+            <div key={m}>
+              <span>{s}</span>
+              {[runs, rate + "%", hours + "h", risk][m]}
+              <svg width="34" height="13" viewBox="0 0 34 13">
+                <polyline
+                  points={Array.from(
+                    { length: 8 },
+                    (_, k) => k * 4.6 + "," + (2 + rnd(21 * j + 7 * m + k) * 8),
+                  ).join(" ")}
+                  stroke="currentColor"
+                  fill="none"
+                />
+              </svg>
+            </div>
+          ))}
+        </div>
+        <div className="sceneTabs">
+          Runs　 Tools　 <b>Context</b>　 Settings
+        </div>
+        <h4>Agent context</h4>
+        <span>Goals, files and rules the agent uses on every run.</span>
+        <div className="sceneSearch">
+          <span>⚲　Search context…</span>
+          <span>☰　 All</span>
+        </div>
+        <div className="sceneInput">
+          <small>LH</small>
+          <div>
+            <span>Add context, e.g. “Cannot offer discounts”</span>
+            <div>
+              <G n={21} z={13} />
+              {space}
+              <b>Add context</b>
+            </div>
+          </div>
+        </div>
+        <p>JW　 Jonas Weber added context · today　{first}</p>
+        <p>ML　 Mara Lindqvist generated a Weekly summary · 1d ago</p>
+        <p>
+          ML　 Mara Lindqvist added playbook.pdf PDF and accounts.csv CSV · 2d
+          ago
+        </p>
+        <p>JW　 Jonas Weber added context · 2d ago　{last}</p>
+        <p>Connected Slack and HubSpot · 3d ago</p>
+      </section>
+    </div>
+  );
+}
+function GalleryPanels() {
+  const [position, go] = state(10),
+    [instant, snap] = state(false);
+  const v = (position + 21) % 7,
+    stage = useRef(null);
+  useLayoutEffect(() => {
+    if (position >= 7 && position < 14) return;
+    const id = setTimeout(() => {
+      snap(true);
+      go(v + 7);
+    }, 670);
+    return () => clearTimeout(id);
+  }, [position]);
+  useLayoutEffect(() => {
+    if (!instant) return;
+    stage.current?.getBoundingClientRect();
+    const id = requestAnimationFrame(() => snap(false));
+    return () => cancelAnimationFrame(id);
+  }, [instant]);
+  function move(n) {
+    snap(false);
+    go((old) => {
+      let k = old + n;
+      return k < 1 ? k + 7 : k > 19 ? k - 7 : k;
+    });
+  }
+  function key(e) {
+    const n = { Home: -v, End: 6 - v, ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (n == null) return;
+    e.preventDefault();
+    e.stopPropagation();
+    move(n);
+  }
+  return (
+    <div className="agentStage">
+      <h3>Agents that run your playbook</h3>
+      <div className="agentIntro">
+        Give each agent its steps, tools and limits – then
+        <br />
+        let it work inside the tools your team already uses.
+      </div>
+      <div
+        className="sceneWindow"
         role="group"
         aria-label={
           "Agents, " + (v + 1) + " of 7 – use the arrow keys to switch"
         }
-        onKeyDown={(e) => {
-          if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-            e.preventDefault();
-            S((v + (e.key === "ArrowRight" ? 1 : 6)) % 7);
-          }
-        }}
-        s={{ height: 430, gap: 7, width: "100%" }}
+        tabIndex={0}
+        onKeyDown={key}
       >
-        {names.map((name, j) => (
-          <div
-            key={name}
-            role={j === v ? "group" : "button"}
-            aria-label={j === v ? name : "Show " + name}
-            tabIndex={-1}
-            aria-pressed={j === v}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                S(j);
-              }
-            }}
-            onClick={() => S(j)}
-            style={{
-              height: "100%",
-              borderRadius: 17,
-              background:
-                "linear-gradient(160deg," +
-                col[j] +
-                "60," +
-                col[(j + 2) % 6] +
-                "13)",
-              flex: v === j ? 17 : 1,
-              transition: "flex-grow 620ms cubic-bezier(.22,1,.36,1)",
-              cursor: "pointer",
-              overflow: "hidden",
-              position: "relative",
-            }}
-          >
-            <b
-              style={{
-                position: "absolute",
-                top: 20,
-                left: 18,
-                opacity: v === j ? 1 : 0,
-              }}
-            >
-              {name}
-            </b>
-            {v === j && (
+        <div
+          ref={stage}
+          className={"sceneTrack" + (instant ? " sceneSnap" : "")}
+          style={{
+            transform: "translateX(" + (134 - position * 86.25) + "px)",
+          }}
+        >
+          {series(21, (k) => {
+            const j = k % 7,
+              name = agentScenes[j][0],
+              active = k === position;
+            return (
               <div
-                className="appear"
-                inert
-                style={{ position: "absolute", top: 60, left: 18, width: 680 }}
+                className={"sceneCard" + (active ? " current" : "")}
+                key={k}
+                style={{ "--tone": agentScenes[j][6] }}
               >
-                <Box>
-                  <Widget i={[37, 31, 44, 51, 114, 62, 44][v]} />
-                </Box>
+                {(k >= 7 && k < 14) ||
+                active ||
+                instant ||
+                Math.abs(k - position) <= 1 ? (
+                  <AgentPaper j={j} />
+                ) : null}
+                {!active && (
+                  <button
+                    tabIndex={-1}
+                    aria-label={"Show " + name}
+                    onClick={() => move(k - position)}
+                  >
+                    <span>{name}</span>
+                  </button>
+                )}
               </div>
-            )}
-          </div>
+            );
+          })}
+        </div>
+      </div>
+      <div className="sceneFoot">
+        <div key={v}>
+          <b>{agentScenes[v][0]}.</b> {agentScenes[v][7]}
+        </div>
+        {space}
+        {[-1, 1].map((n) => (
+          <button
+            key={n}
+            aria-label={n === 1 ? "Next agent" : "Previous agent"}
+            onClick={() => move(n)}
+          >
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 12 12"
+              style={{ transform: n < 0 ? "rotate(180deg)" : "" }}
+            >
+              <path d="M5 3l3 3-3 3" stroke="currentColor" fill="none" />
+            </svg>
+          </button>
         ))}
-      </R>
-      <R>
-        <B aria-label="Previous agent" act={() => S((v + 6) % 7)}>
-          ←
-        </B>
-        <small>{v + 1} / 7</small>
-        <B aria-label="Next agent" act={() => S((v + 1) % 7)}>
-          →
-        </B>
-      </R>
-    </V>
+      </div>
+    </div>
   );
 }
