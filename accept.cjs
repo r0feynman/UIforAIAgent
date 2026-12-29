@@ -385,6 +385,69 @@ const cat = require("./catalog.json");
       await cancelledStep.evaluate((n) => document.activeElement === n),
     );
     assert.equal(await root.getByRole("dialog").count(), 0);
+    await go(263);
+    const secMenu = root.getByRole("combobox", { name: "Session length" });
+    await secMenu.click();
+    await page.keyboard.press("Home");
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Enter");
+    assert.equal((await secMenu.innerText()).trim(), "1 day");
+    const idp = root.locator("input[placeholder^=https]");
+    await idp.fill("https://example.test/metadata");
+    await idp.press("Enter");
+    assert.ok(await idp.evaluate((el) => el === document.activeElement));
+    await idp.press("Tab");
+    await root.getByText("Metadata URL saved", { exact: true }).waitFor();
+    await tap("Remove acme.com");
+    const join = root.getByRole("switch", { name: "Join by domain" });
+    assert.equal(await join.isChecked(), false);
+    assert.ok(await join.isDisabled());
+    assert.equal(await idp.count(), 0);
+    await tap("Verify");
+    await root.getByText("acme.io verified", { exact: true }).waitFor();
+    assert.equal(await join.isDisabled(), false);
+    await join.press("Space");
+    assert.ok(await join.isChecked());
+    await tap("Remove acme.io");
+    const adds = root.getByRole("button", { name: "Add domain", exact: true });
+    assert.ok(await adds.last().evaluate((n) => n === document.activeElement));
+    await adds.last().press("Enter");
+    await page.keyboard.press("Escape");
+    assert.ok(await adds.first().evaluate((n) => n === document.activeElement));
+    await root.getByRole("button", { name: "Add range" }).last().click();
+    const ip = root.getByLabel("IP range");
+    await ip.fill("192.0.2.0/24");
+    await ip.press("Enter");
+    await tap("Remove 192.0.2.0/24");
+    await tap("Sign out everyone");
+    await page.keyboard.press("Escape");
+    assert.ok(
+      await button("Sign out everyone").evaluate(
+        (n) => n === document.activeElement,
+      ),
+    );
+    await tap("AM Alex Morgan");
+    await page.keyboard.press("Enter");
+    await page.keyboard.press("ArrowDown");
+    assert.ok(
+      await root
+        .getByRole("menuitemradio", { name: "Deutsch" })
+        .evaluate((n) => n === document.activeElement),
+    );
+    await page.keyboard.press("Enter");
+    await page.keyboard.press("Escape");
+    assert.ok(
+      await button("AM Alex Morgan").evaluate(
+        (n) => n === document.activeElement,
+      ),
+    );
+    await tap("Search… ⌘K");
+    const cmd263 = root.getByRole("combobox", { name: "Command" });
+    await cmd263.fill("sec");
+    assert.equal(await root.getByRole("option").count(), 2);
+    await cmd263.press("Escape");
+    assert.equal(await cmd263.inputValue(), "");
+    await cmd263.press("Escape");
     await go(96);
     const decision = root.getByRole("option", { name: /^1 Kafka/ }).first();
     await decision.press("5");
@@ -912,7 +975,7 @@ const cat = require("./catalog.json");
     assert.ok(leftNode.x + leftNode.width < rightNode.x);
 
     assert.deepEqual(errors, []);
-    console.log("51 interaction scenarios passed");
+    console.log("52 interaction scenarios passed");
   } finally {
     await browser.close();
   }

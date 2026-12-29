@@ -7229,6 +7229,738 @@ main.wrap > footer {
   background: var(--card);
 }
 
+.xu .layout263 {
+  --sec-low: rgb(0 0 0/0.45);
+  --sec-mid: rgb(0 0 0/0.61);
+  --sec-dark: rgb(0 0 0/0.88);
+  --sec-soft: rgb(0 0 0/0.03);
+  --sec-bg: #f8f8f8;
+  --sec-text: #000;
+  background: var(--sec-bg);
+  border: none;
+}
+.dark .xu .layout263:not(.insideLight),
+.xu .layout263.insideDark {
+  --sec-low: #9b9ba1;
+  --sec-mid: #bfbfc8;
+  --sec-dark: #f7f7fa;
+  --sec-text: #fff;
+  --sec-soft: #ffffff12;
+  --sec-bg: #16171a;
+}
+.xu .layout263 > .grow {
+  border-radius: 11px;
+  margin: 8px 8px 8px 0;
+  height: calc(100% - 16px) !important;
+  box-shadow: var(--sh);
+  overflow: hidden;
+}
+.xu .layout263 .xnav {
+  background: inherit !important;
+  padding: 8px !important;
+  gap: 1px !important;
+}
+.xu .layout263 .xnav .xbtn {
+  height: 27px;
+  min-height: 27px;
+  transition:
+    background-color 0.14s,
+    color 0.14s;
+  color: var(--sec-mid);
+  padding: 4px 7px;
+  gap: 8px;
+}
+.xu .layout263 .xnav .xbtn:hover {
+  background-color: var(--sec-soft) !important;
+  color: var(--sec-dark);
+}
+.xu .layout263 .xnav .xbtn.sel {
+  background-color: rgb(0 0 0/0.055) !important;
+  color: var(--sec-dark);
+}
+.xu .layout263 .xnav [aria-label="Back to app"] {
+  color: var(--sec-text);
+  transition: all 0s;
+  justify-content: flex-start;
+}
+.xu .layout263 .xnav [aria-label="Collapse sidebar"] {
+  color: var(--sec-low);
+}
+.xu .layout263 .xnav [aria-label="Search… ⌘K"] {
+  margin: 10px 0 11px;
+  box-shadow: var(--sh);
+  background: var(--card) !important;
+  transition:
+    box-shadow 0.14s,
+    color 0.14s;
+  color: var(--sec-low);
+}
+.xu .layout263 .xnav [aria-label="Search… ⌘K"]:hover {
+  color: var(--sec-mid);
+  box-shadow: 0 0 0 1px #8885;
+}
+.xu .layout263 .xnav [aria-label="AM Alex Morgan"] {
+  color: var(--sec-dark);
+  transition: all 0s;
+}
+.xu .layout263 .xnav .secGroup {
+  padding: 11px 6px 2px;
+  color: var(--sec-low);
+  font-size: 11px;
+}
+.xu .securityDemo {
+  width: min(628px, 100%);
+  margin: 0 auto;
+  padding: 25px 0 55px;
+  font:
+    12px/1.46 Inter,
+    system-ui,
+    sans-serif;
+  color: var(--sec-mid);
+  letter-spacing: -0.01em;
+}
+.xu .securityDemo b,
+.xu .securityDemo strong {
+  color: var(--sec-dark);
+  font-weight: 530;
+}
+.xu .securityDemo .secTitle {
+  font-size: 22px;
+  letter-spacing: -0.035em;
+  font-weight: 570;
+  color: var(--sec-text);
+  margin-bottom: 2px;
+}
+.xu .securityDemo .secHeading {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  margin: 31px 0 10px;
+  color: var(--sec-low);
+}
+.xu .securityDemo .secHeading > div {
+  flex: 1;
+}
+.xu .securityDemo .secHeading strong {
+  display: block;
+  font-size: 13px;
+  color: var(--sec-text);
+}
+.xu .securityDemo .secHeading strong + div {
+  margin-top: 2px;
+}
+.xu .securityDemo .secBox {
+  border-radius: 12px;
+  box-shadow: var(--sh);
+  background: var(--card);
+  color: var(--sec-low);
+}
+.xu .secBox + .secBox {
+  margin-top: 8px;
+}
+.xu .securityDemo .secLine,
+.xu .securityDemo .secHint {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  padding: 8px 11px 8px 14px;
+  min-height: 54.8px;
+  line-height: 1.34;
+  font-size: 11.5px;
+}
+.xu .secLine + .secLine,
+.xu .secLine + .secHint {
+  border-top: 1px solid var(--sec-soft);
+}
+.xu .securityDemo .secLabel {
+  flex: 1;
+}
+.xu .securityDemo .secLine b {
+  font-size: 12px;
+}
+.xu .securityDemo .secLine.secAddress {
+  min-height: 47px;
+}
+.xu .securityDemo .secGlobe {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  box-shadow: var(--sh);
+  border-radius: 6px;
+  color: var(--sec-mid);
+  margin-right: 3px;
+}
+.xu .securityDemo .secOk,
+.xu .securityDemo .secPending {
+  border-radius: 12px;
+  font-size: 10px;
+  padding: 2px 7px;
+  background: #8881;
+}
+.xu .securityDemo .secOk {
+  background: #16b07c14;
+  color: #00836a;
+}
+.xu .securityDemo .secHint {
+  min-height: 35px;
+  font-size: 11px;
+}
+.xu .securityDemo code {
+  background: var(--sec-soft);
+  color: var(--sec-dark);
+  padding: 1px 4px;
+  font-size: 10px;
+}
+.xu .securityDemo button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  height: 22px;
+  border: 0;
+  border-radius: 6px;
+  font:
+    500 11px Inter,
+    system-ui,
+    sans-serif;
+  background: var(--card);
+  color: var(--sec-text);
+  box-shadow: var(--sh);
+  padding: 0 7px;
+  transition:
+    background-color 0.14s,
+    color 0.14s,
+    box-shadow 0.14s,
+    transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.14s;
+}
+.xu .securityDemo button:hover {
+  box-shadow:
+    0 0 0 1px #8886,
+    0 1px 3px #0001;
+}
+.xu .securityDemo button:active {
+  transform: scale(0.96);
+}
+.xu .securityDemo button:disabled {
+  cursor: default;
+  opacity: 0.42;
+}
+.xu .securityDemo button svg {
+  opacity: 0.6;
+}
+.xu .securityDemo button[data-remove] {
+  height: 24px;
+  width: 24px;
+  padding: 0;
+  opacity: 0;
+  transition: opacity 0.14s;
+  background: transparent;
+  box-shadow: none;
+  color: var(--sec-low);
+}
+.xu .secAddress:is(:hover, :focus-within) button[data-remove] {
+  opacity: 1;
+}
+.xu .securityDemo button[data-remove]:hover {
+  background: var(--sec-soft);
+  color: var(--sec-dark);
+}
+.xu .securityDemo button.secPrimary {
+  color: var(--card);
+  background: var(--sec-dark);
+}
+.xu .securityDemo button.secDanger {
+  background: none;
+  color: #f04438;
+  height: 28px;
+  padding: 0 10px;
+  box-shadow: 0 0 0 1px #f0443830;
+  transition:
+    background-color 0.14s,
+    opacity 0.14s;
+}
+.xu .securityDemo button.secDanger:hover {
+  background: color-mix(in srgb, #f04438 6%, transparent);
+}
+.xu .secToggle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 30px;
+  margin-right: -5px;
+}
+.xu .secToggle input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+}
+.xu .secToggle span {
+  width: 29px;
+  height: 18px;
+  background: #ddd;
+  border-radius: 15px;
+  transition: background-color 0.2s;
+  pointer-events: none;
+  padding: 1.5px;
+}
+.xu .secToggle span:before {
+  content: "";
+  display: block;
+  background: var(--card);
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.xu .secToggle input:checked + span {
+  background: var(--sec-dark);
+}
+.xu .secToggle input:checked + span:before {
+  transform: translateX(11px);
+}
+.xu .secToggle input:focus-visible + span {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.xu .secToggle input:disabled + span {
+  opacity: 0.45;
+}
+.xu .securityDemo .secLine input[type="text"],
+.xu .securityDemo .secLine input:not([type]) {
+  color: var(--sec-dark);
+  width: 234px;
+  font: inherit;
+  padding: 0 9px;
+  border: 0;
+  height: 29px;
+  border-radius: 6px;
+  text-overflow: ellipsis;
+  box-shadow: 0 0 0 1px #8882;
+  transition: box-shadow 0.14s;
+}
+.xu .securityDemo .secLine input:not([type]):focus {
+  box-shadow: 0 0 0 1px #8888;
+  outline: none;
+}
+.xu .securityDemo .secLine input[readonly]:not([type]) {
+  width: 199px;
+  background: var(--sec-soft);
+}
+.xu .securityDemo form.secLine input:not([type]) {
+  margin-right: auto;
+  width: 290px;
+}
+.xu .secLength {
+  position: relative;
+}
+.xu .secLength button {
+  width: 144px;
+  height: 29px;
+  padding: 0 10px;
+  font-size: 12px;
+  color: var(--sec-dark);
+  font-weight: 400;
+  transition:
+    box-shadow 0.14s,
+    background-color 0.14s;
+}
+.xu .secLength button svg:last-child {
+  margin-left: auto;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.xu .secLength button[aria-expanded="true"] svg:last-child {
+  transform: rotate(180deg);
+}
+.xu .secLength [role="listbox"] {
+  width: 100%;
+  position: absolute;
+  top: calc(100% + 5px);
+  z-index: 5;
+  background: var(--card);
+  box-shadow:
+    0 6px 24px #0002,
+    var(--sh);
+  border-radius: 9px;
+  padding: 5px;
+  color: var(--sec-dark);
+  animation: secReveal 0.2s linear both;
+}
+.xu .secLength [role="option"] {
+  display: flex;
+  justify-content: space-between;
+  height: 30px;
+  padding: 7px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.xu .secLength button[aria-expanded="true"] {
+  box-shadow: 0 0 0 1px #8889;
+}
+.xu .secLength .secOptions {
+  position: relative;
+}
+.xu .secLength [role="option"] svg path {
+  animation: secReveal 0.28s linear 40ms both;
+}
+.xu .secLength .secHighlight {
+  position: absolute;
+  left: 5px;
+  right: 5px;
+  height: 30px;
+  border-radius: 5px;
+  background: var(--hover);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.xu .layout263 .xnav [aria-label="Back to app"] {
+  flex: none !important;
+  width: 80px;
+  margin-right: auto;
+  padding: 4px;
+}
+.xu .layout263 .xnav [aria-label="Collapse sidebar"] {
+  min-width: 24px;
+  width: 24px;
+  padding: 3px;
+}
+.xu .securityDemo .secLine input:not([type]) {
+  padding: 0 9px;
+  background-clip: padding-box;
+}
+.xu .securityDemo .secLine input[readonly]:not([type]) {
+  margin: 0 9px;
+  width: 181px;
+  box-shadow: 0 0 0 8px var(--sec-soft);
+  background: none;
+}
+.xu .securityDemo .secLine input[placeholder^="https"] {
+  width: 217px;
+  margin: 0 9px;
+}
+
+.xu .securityDemo .secEmpty {
+  min-height: 222px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+.xu .securityDemo .secEmpty button {
+  margin-top: 6px;
+}
+.xu .secNotice {
+  position: absolute;
+  z-index: 10;
+  left: 50%;
+  bottom: 28px;
+  translate: -50% 0;
+  padding: 9px 15px;
+  background: var(--ink);
+  color: var(--card);
+  box-shadow: var(--sh);
+  border-radius: 10px;
+  animation: secNotice 2200ms linear both;
+  pointer-events: none;
+}
+@keyframes secReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+}
+@keyframes secNotice {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  10%,
+  90% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.xu .layout263 .xnav .xbtn[aria-label="Back to app"]:hover {
+  color: var(--sec-text);
+}
+.xu .xdesktop.layout263 .xnav .xbtn.row[aria-label="Search… ⌘K"]:hover {
+  background: var(--card) !important;
+}
+.xu .xdesktop.layout263 .xnav .xbtn.row.sel {
+  background: rgb(0 0 0/0.055) !important;
+}
+.xu .layout263 [aria-label="Resize sidebar"] {
+  color: var(--sec-mid);
+  background: transparent !important;
+}
+.xu .securityDemo .secField {
+  display: flex;
+  align-items: center;
+  padding: 0 9px;
+  width: 234px;
+  height: 29px;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px #8882;
+  transition: box-shadow 0.14s;
+}
+.xu .securityDemo .secField.secStatic {
+  width: 199px;
+  background: var(--sec-soft);
+}
+.xu .securityDemo .secField:not(.secStatic):focus-within {
+  box-shadow: 0 0 0 1px #8888;
+}
+.xu .securityDemo .secLine .secField input:not([type]) {
+  background: transparent;
+  box-shadow: none;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+}
+.xu .securityDemo .secLine .secField input:not([type]),
+.xu .securityDemo .secToggle input {
+  color: var(--sec-dark);
+  transition: all 0s;
+}
+.xu .securityDemo .secIcon {
+  display: flex;
+  animation: secScaleIn 0.52s linear both;
+}
+.xu .securityDemo .secText {
+  display: block;
+  animation: secSlideIn 0.48s linear both;
+}
+.xu .securityDemo .secIntro {
+  animation: secSectionIn 0.26s linear both;
+}
+@keyframes secSectionIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes secSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(25%);
+    animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes secScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+    animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.xu .securityDemo .secChanged {
+  display: block;
+  animation: secSlideIn 0.48s cubic-bezier(0.25, 1, 0.5, 1) both;
+}
+.xu .securityDemo .secField.secStatic {
+  transition: none;
+}
+.xu .securityDemo button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.xu .layout263 .workspaceMenu:is(.secAccount, .secNested) {
+  left: 8px;
+  bottom: 45px;
+  width: 466px;
+  max-height: none;
+  padding: 6px;
+  gap: 1px;
+  border-radius: 20px;
+  color: var(--sec-mid);
+}
+.xu .layout263 .secAccount .xbtn.row,
+.xu .layout263 .secNested .xbtn.row {
+  height: 46px;
+  min-height: 46px;
+  gap: 13px;
+  padding: 0 15px;
+  font-size: 19px;
+  font-weight: 400;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+}
+.xu
+  .layout263
+  :is(.secAccount, .secNested)
+  .xbtn.row:is(:hover, :focus, [aria-expanded="true"]) {
+  color: var(--sec-dark);
+  background: var(--sec-soft);
+  outline: none;
+}
+.xu
+  .layout263
+  .secAccount
+  .xbtn:is(
+    [aria-label="Download apps"],
+    [aria-label="Changelog"],
+    [aria-label="Log out"]
+  ) {
+  margin-top: 13px;
+  position: relative;
+}
+.xu
+  .layout263
+  .secAccount
+  .xbtn:is(
+    [aria-label="Download apps"],
+    [aria-label="Changelog"],
+    [aria-label="Log out"]
+  ):before {
+  position: absolute;
+  top: -7px;
+  left: 10px;
+  right: 10px;
+  border-top: 1px solid var(--line);
+  content: "";
+}
+.xu .layout263 .secIdentity {
+  font-size: 19px;
+  height: 78px;
+  padding: 0 15px;
+  gap: 14px;
+  line-height: 1.27;
+  color: var(--sec-dark);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 6px;
+}
+.xu .layout263 .secIdentity small {
+  font-size: 17px;
+  color: var(--sec-low);
+}
+.xu .layout263 .secIdentity span {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  background: #eaf3ff;
+  color: #0083ee;
+  font-size: 16px;
+  font-weight: 520;
+}
+.xu .layout263 .workspaceMenu.secNested {
+  left: 478px !important;
+  bottom: 281px !important;
+  width: 245px;
+}
+.xu .layout263 .workspaceMenu.secNested[aria-label="Appearance"] {
+  bottom: 281px !important;
+}
+.xu .layout263 .workspaceMenu.secNested[aria-label="Learn more"] {
+  bottom: 76px !important;
+}
+.xu .layout263 .secFlag {
+  width: 23px;
+  height: 16px;
+  border-radius: 3px;
+  background: linear-gradient(#222 33%, #e92330 33% 66%, #ffd647 66%);
+}
+.xu .layout263 .flag0 {
+  background:
+    linear-gradient(transparent 40%, #ee2935 40% 60%, transparent 60%),
+    linear-gradient(90deg, transparent 42%, #ee2935 42% 57%, transparent 57%),
+    linear-gradient(35deg, #164584 42%, white 42% 58%, #164584 58%);
+}
+.xu .layout263 .flag2 {
+  background: linear-gradient(90deg, #134493 33%, white 33% 66%, #e92330 66%);
+}
+.xu .layout263 .flag3 {
+  background: linear-gradient(#c60024 25%, #ffd647 25% 75%, #c60024 75%);
+}
+.xu .layout263 .secBackdrop {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 1300px;
+  background: #0002;
+}
+.xu .layout263 .workspaceMenu.secSearch {
+  left: 380px !important;
+  top: 86px !important;
+  width: 540px;
+  height: 404px;
+  border-radius: 14px;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.xu .layout263 .secSearch input:not([type]) {
+  width: 100%;
+  height: 44px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: none;
+  outline: none;
+  font-size: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.xu .layout263 .secSearch [role="listbox"] {
+  flex: 1;
+  overflow: auto;
+  scrollbar-width: none;
+  padding: 6px;
+  gap: 0;
+}
+.xu .layout263 .secSearch .xbtn.row {
+  height: 32px;
+  min-height: 32px;
+  font-size: 12px;
+  background: none;
+  border: none;
+  box-shadow: none;
+  gap: 8px;
+}
+.xu .layout263 .secSearch .xbtn.row[aria-selected="true"] {
+  background: var(--hover);
+}
+.xu .layout263 .secSearch .xbtn.row small {
+  font-size: 11px;
+}
+.xu .layout263 .secCommandsTitle {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  padding: 6px;
+}
+.xu .layout263 .secShortcut {
+  height: 36px;
+  padding: 0 12px;
+  color: var(--sec-low);
+  font-size: 11px;
+  border-top: 1px solid var(--line);
+  gap: 5px;
+}
+
 .xu {
   --in: 160ms;
   --out: 160ms;

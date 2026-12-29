@@ -9324,9 +9324,7 @@ function SettingsForm({ i }) {
           ? split(
               "Claude Opus 5.5|Claude Sonnet 5.5|Claude Haiku 5.5|GPT-6|Gemini 3 Pro|GPT Image 2",
             )
-          : i === 263
-            ? ["acme.com", "acme.io"]
-            : ["Safari on iPhone", "Desktop app"],
+          : ["Safari on iPhone", "Desktop app"],
     ),
     [q, Q] = state(""),
     [tag, T] = state(0),
@@ -9415,7 +9413,7 @@ function SettingsForm({ i }) {
       }}
     >
       <Head a={<b className="h">{title(i)}</b>}>
-        {[257, 258, 263].includes(i) && (
+        {[257, 258].includes(i) && (
           <B
             dark
             aria-haspopup="dialog"
@@ -9651,50 +9649,6 @@ function SettingsForm({ i }) {
           {lineItem("Start week on", options("Start week on", "Monday|Sunday"))}
           <textarea placeholder="Personal context" />
           <B act={() => M("Change email")}>Change email</B>
-        </>
-      )}
-      {i === 263 && (
-        <>
-          {rows.map((s) =>
-            lineItem(
-              s,
-              <>
-                <B act={() => toggle(s)}>
-                  {active.includes(s) ? "Verified" : "Verify"}
-                </B>
-                <B
-                  aria-label={"Remove " + s}
-                  act={() => L(rows.filter((x) => x !== s))}
-                >
-                  ×
-                </B>
-              </>,
-            ),
-          )}
-          {switches(
-            "Join by domain|Require single sign-on|Two-step verification",
-          )}
-          {lineItem(
-            "Session length",
-            options("Session length", "7 days|30 days|90 days"),
-          )}
-          <input placeholder="https://idp.example.com" />{" "}
-          {!more ? (
-            <B act={() => O(true)}>Add range</B>
-          ) : (
-            <R>
-              <input autoFocus aria-label="IP range" placeholder="IP range" />
-              <B act={() => O(false)}>Cancel</B>
-              <B
-                act={() => {
-                  O(false);
-                  Save(true);
-                }}
-              >
-                Add
-              </B>
-            </R>
-          )}
         </>
       )}
       <R>
@@ -11742,7 +11696,8 @@ function Conversation({ i }) {
   );
 }
 function Config({ i }) {
-  if ([257, 258, 259, 260, 261, 262, 263].includes(i))
+  if (i === 263) return <SecuritySettings />;
+  if ([257, 258, 259, 260, 261, 262].includes(i))
     return <SettingsForm key={i} i={i} />;
   const [v, S] = state(0),
     [save, A] = state(false),
@@ -17708,6 +17663,540 @@ function Stats({ i, number = 3, range = 0, segment = 0 }) {
   );
 }
 
+function SecurityDuration({ notify }) {
+  const labels = ["12 hours", "1 day", "7 days", "30 days", "90 days"];
+  const [chosen, choose] = state(3),
+    [active, activate] = state(-1),
+    id = useId(),
+    button = useRef(null);
+  const open = active !== -1;
+  function select(j) {
+    if (j !== chosen) notify("Sessions last " + labels[j]);
+    choose(j);
+    activate(-1);
+    button.current?.focus();
+  }
+  function key(e) {
+    const k = e.key;
+    if (open && /^[0-9]$/.test(k)) {
+      const match = labels.findIndex((s) => s.startsWith(k));
+      if (match >= 0) activate(match);
+      e.preventDefault();
+      e.stopPropagation();
+      return;
+    }
+    if (k === "Tab") {
+      activate(-1);
+      return;
+    }
+    if (
+      !["Enter", " ", "Escape", "Home", "End", "ArrowUp", "ArrowDown"].includes(
+        k,
+      )
+    )
+      return;
+    e.stopPropagation();
+    e.preventDefault();
+    if (k === "Escape") return activate(-1);
+    if (k === "Home" || k === "End") return activate(k === "Home" ? 0 : 4);
+    if (!open) return activate(chosen);
+    if (k === "Enter" || k === " ") return select(active);
+    activate(Math.max(0, Math.min(4, active + (k === "ArrowUp" ? -1 : 1))));
+  }
+  return (
+    <div className="secLength" onBlur={() => activate(-1)}>
+      <button
+        ref={button}
+        type="button"
+        aria-haspopup="listbox"
+        role="combobox"
+        aria-label="Session length"
+        aria-controls={open ? id : undefined}
+        aria-expanded={open}
+        aria-activedescendant={open ? id + active : undefined}
+        onKeyDown={key}
+        onClick={() => activate(open ? -1 : chosen)}
+      >
+        <G n={23} />
+        {labels[chosen]}
+        <G n={15} z={12} />
+      </button>
+      {open && (
+        <div
+          id={id}
+          role="listbox"
+          aria-label="Session length"
+          onMouseDown={(e) => e.preventDefault()}
+        >
+          <span
+            aria-hidden="true"
+            className="secHighlight"
+            style={{ transform: "translateY(" + active * 100 + "%)" }}
+          />
+          <div className="secOptions">
+            {labels.map((l, j) => (
+              <div
+                role="option"
+                key={l}
+                id={id + j}
+                aria-selected={j === chosen}
+                data-current={j === active}
+                onMouseMove={() => activate(j)}
+                onClick={() => select(j)}
+              >
+                {l}
+                {j === chosen && <G n={12} />}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+function SecurityEditor({ ip, values, onAdd, onCancel, notify }) {
+  const [text, setText] = state("");
+  const clean = text.trim().toLowerCase();
+  function submit(e) {
+    e.preventDefault();
+    if (!clean) return;
+    const valid = ip
+      ? /^(\d{1,3}\.){3}\d{1,3}\/\d{1,2}$/.test(clean) &&
+        clean
+          .split("/")[0]
+          .split(".")
+          .every((x) => +x <= 255) &&
+        +clean.split("/")[1] <= 32
+      : /^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/.test(clean);
+    if (!valid || values.includes(clean)) {
+      notify(
+        !valid
+          ? ip
+            ? "Enter a range like 203.0.113.0/24"
+            : "Enter a domain like acme.com"
+          : clean + " is already on the list",
+      );
+
+      return;
+    }
+    onAdd(clean);
+  }
+  return (
+    <form
+      className="secLine"
+      onSubmit={submit}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          e.stopPropagation();
+          onCancel();
+        }
+      }}
+    >
+      <input
+        autoFocus
+        aria-label={ip ? "IP range" : "Domain"}
+        placeholder={ip ? "203.0.113.0/24" : "acme.com"}
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+      />
+      <button type="button" onClick={onCancel}>
+        Cancel
+      </button>
+      <button disabled={!clean} type="submit" className="secPrimary">
+        Add
+      </button>
+    </form>
+  );
+}
+function SecuritySettings() {
+  const [domains, setDomains] = state(["acme.com", "acme.io"]),
+    [verified, verify] = state(["acme.com"]),
+    [pending, check] = state([]),
+    [ips, setIps] = state([]);
+  const [enabled, toggle] = state([true, true, false]),
+    [editing, edit] = state([false, false]),
+    [danger, confirm] = state(false),
+    [copied, copy] = state(-1),
+    [notice, show] = state(null);
+  const [metadata, setMetadata] = state(
+    "https://acme.okta.com/app/exk4p2/sso/saml/metadata",
+  );
+  const timers = useRef(new Map()),
+    root = useRef(null),
+    restore = useRef(""),
+    serial = useRef(0);
+  useEffect(
+    () => () => {
+      timers.current.forEach((t) => clearTimeout(t));
+      timers.current.clear();
+    },
+    [],
+  );
+  useLayoutEffect(() => {
+    if (restore.current) {
+      root.current.querySelector(restore.current)?.focus();
+      restore.current = "";
+    }
+  });
+  function after(key, ms, fn) {
+    clearTimeout(timers.current.get(key));
+    timers.current.set(
+      key,
+      setTimeout(() => {
+        timers.current.delete(key);
+        fn();
+      }, ms),
+    );
+  }
+  function notify(text) {
+    show({ id: ++serial.current, text });
+    after("notice", 2200, () => show(null));
+  }
+  function testDomain(name) {
+    check((a) => [...a, name]);
+    after("check" + name, 1400, () => {
+      check((a) => a.filter((s) => s !== name));
+      verify((a) => [...a, name]);
+      notify(name + " verified");
+    });
+  }
+  function section(j) {
+    const ip = !!j,
+      list = ip ? ips : domains,
+      set = ip ? setIps : setDomains,
+      label = ip ? "Add range" : "Add domain";
+    const open = editing[j],
+      change = (v) => edit((a) => a.map((b, k) => (k === j ? v : b)));
+    function cancel() {
+      restore.current = ".secTop" + j;
+      change(false);
+    }
+    function add(name) {
+      set([...list, name]);
+      cancel();
+      notify(ip ? "Range added" : name + " added – verify it next");
+    }
+    function remove(name, k) {
+      const next = list.filter((s) => s !== name);
+      set(next);
+      if (!ip) {
+        const left = verified.filter((s) => s !== name);
+        verify(left);
+        clearTimeout(timers.current.get("check" + name));
+        check((a) => a.filter((s) => s !== name));
+        if (!left.length) toggle((a) => [false, false, a[2]]);
+      }
+      restore.current = next.length
+        ? '[data-remove="' + next[Math.min(k, next.length - 1)] + '"]'
+        : ".secEmpty" + j;
+      notify(ip ? "Range removed" : name + " removed");
+    }
+    function trigger(empty = false) {
+      return (
+        <button
+          className={(empty ? "secEmpty" : "secTop") + j}
+          onClick={() => change(true)}
+        >
+          <span className="secIcon">
+            <G n={3} z={13} />
+          </span>
+          <span className="secText">{label}</span>
+        </button>
+      );
+    }
+    return (
+      <>
+        <div className="secHeading">
+          <div>
+            <strong>{ip ? "IP allowlist" : "Email domains"}</strong>
+            <div>
+              {ip
+                ? "Only let people in from these ranges. With none, every network can reach the workspace."
+                : "Verify the domains your team signs in with. Verified domains unlock joining by domain and single sign-on."}
+            </div>
+          </div>
+          {!open && trigger()}
+        </div>
+        <div className="secBox">
+          {list.map((name, k) => {
+            const ok = verified.includes(name),
+              busy = pending.includes(name);
+            return (
+              <div className="secLine secAddress" key={name}>
+                <span className="secGlobe">
+                  {ip ? (
+                    <G n={28} />
+                  ) : (
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                    >
+                      <circle cx="8" cy="8" r="7" />
+                      <ellipse cx="8" cy="8" rx="3" ry="7" />
+                      <path d="M1 8h14M2 5h12M2 11h12" />
+                    </svg>
+                  )}
+                </span>
+                <b>{name}</b>
+                {!ip && (
+                  <span className={ok ? "secOk" : "secPending"}>
+                    {ok ? "Verified" : busy ? "Checking…" : "Pending"}
+                  </span>
+                )}
+                <span style={{ flex: 1 }} />
+                {!ip && !ok && (
+                  <button disabled={busy} onClick={() => testDomain(name)}>
+                    {busy ? (
+                      <span
+                        className="secChanged"
+                        role="status"
+                        aria-label="Checking"
+                      >
+                        <G n={16} z={13} />
+                      </span>
+                    ) : (
+                      <span className="secText">Verify</span>
+                    )}
+                  </button>
+                )}
+                <button
+                  data-remove={name}
+                  aria-label={"Remove " + name}
+                  onClick={() => remove(name, k)}
+                >
+                  <G n={17} />
+                </button>
+              </div>
+            );
+          })}
+          {!list.length && !open && (
+            <div className="secEmpty">
+              <G n={ip ? 28 : 24} z={24} />
+              <b>{ip ? "No IP ranges" : "No domains yet"}</b>
+              {ip
+                ? "Every network can reach the workspace until you add a range."
+                : "Add your company's domain to unlock joining by domain and SSO."}
+              {trigger(true)}
+            </div>
+          )}
+          {open && (
+            <SecurityEditor
+              ip={ip}
+              values={list}
+              onAdd={add}
+              onCancel={cancel}
+              notify={notify}
+            />
+          )}
+          {!ip && domains.some((s) => !verified.includes(s)) && (
+            <div className="secHint">
+              <G n={23} z={13} />
+              Add a TXT record <code>workspace-verify=7f3a9c</code> to the
+              domain's DNS, then press Verify.
+            </div>
+          )}
+        </div>
+      </>
+    );
+  }
+  const line = (title, sub, control) => (
+    <div className="secLine" key={title}>
+      <div className="secLabel">
+        <b>{title}</b>
+        <div>{sub}</div>
+      </div>
+      {control}
+    </div>
+  );
+  function option(j) {
+    const label = [
+        "Join by domain",
+        "Require single sign-on (SAML)",
+        "Two-step verification",
+      ][j],
+      locked = !verified.length && j < 2;
+    const sub = locked
+      ? j
+        ? "Verify a domain before turning on SSO"
+        : "Verify a domain first"
+      : [
+          "Anyone with a verified address joins as a member without an invite",
+          "Members at a verified domain sign in through your identity provider",
+          "Everyone without SSO adds a code from an authenticator app",
+        ][j];
+    return line(
+      label,
+      sub,
+      <label className="secToggle">
+        <input
+          type="checkbox"
+          role="switch"
+          aria-label={label}
+          disabled={locked}
+          checked={enabled[j]}
+          onChange={(e) => {
+            const v = e.target.checked;
+            toggle((a) => a.map((b, k) => (k === j ? v : b)));
+            notify(
+              [
+                v ? "Joining by domain on" : "Joining by domain off",
+                v ? "Single sign-on required" : "Single sign-on off",
+                v
+                  ? "Two-step verification required"
+                  : "Two-step verification optional",
+              ][j],
+            );
+          }}
+        />
+        <span />
+      </label>,
+    );
+  }
+  function close() {
+    confirm(false);
+    restore.current = ".secDanger";
+  }
+  return (
+    <div className="securityDemo" ref={root}>
+      <div className="secTitle">Security</div>Decide who can sign in to your
+      workspace and how.
+      {section(0)}
+      <div className="secBox">{option(0)}</div>
+      <div className="secHeading">
+        <strong>Sign-in</strong>
+      </div>
+      <div className="secBox">
+        {option(1)}
+        {option(2)}
+        {line(
+          "Session length",
+          "How long people stay signed in without activity",
+          <SecurityDuration notify={notify} />,
+        )}
+      </div>
+      {enabled[1] && (
+        <>
+          <div className="secHeading secIntro">
+            <div>
+              <strong>Identity provider</strong>
+              <div>
+                Copy these into Okta, Entra ID or Google Workspace, then paste
+                the metadata URL they give you.
+              </div>
+            </div>
+          </div>
+          <div className="secBox secIntro">
+            {["Audience URI", "ACS URL"].map((title, j) => {
+              const url =
+                "https://app.workspace.ai/saml/acme" + (j ? "/acs" : "");
+              return line(
+                title,
+                j ? "Assertion consumer service" : "SP entity ID",
+                <>
+                  <span className="secField secStatic">
+                    <input
+                      aria-label={title}
+                      value={url}
+                      readOnly
+                      onFocus={(e) => e.target.select()}
+                    />
+                  </span>
+                  <button
+                    onClick={async () => {
+                      try {
+                        await navigator.clipboard.writeText(url);
+                        copy(j);
+                        notify("Copied");
+                        after("copy", 1600, () => copy(-1));
+                      } catch {
+                        notify("Copy failed");
+                      }
+                    }}
+                  >
+                    <span className="secIcon" key={String(copied === j)}>
+                      <G n={copied === j ? 12 : 20} z={13} />
+                    </span>
+                    <span
+                      key={copied === j ? "done" : "idle"}
+                      className={copied === j ? "secChanged" : "secText"}
+                    >
+                      {copied === j ? "Copied" : "Copy"}
+                    </span>
+                  </button>
+                </>,
+              );
+            })}
+            {line(
+              "Metadata URL",
+              "From your identity provider",
+              <span className="secField">
+                <input
+                  aria-label="https://idp.example.com/metadata"
+                  placeholder="https://idp.example.com/metadata"
+                  defaultValue={metadata}
+                  onBlur={(e) => {
+                    if (e.target.value !== metadata) {
+                      setMetadata(e.target.value);
+                      notify("Metadata URL saved");
+                    }
+                  }}
+                />
+              </span>,
+            )}
+          </div>
+        </>
+      )}
+      {section(1)}
+      <div className="secHeading">
+        <strong>Danger zone</strong>
+      </div>
+      <div
+        className="secBox"
+        onKeyDown={(e) => {
+          if (danger && e.key === "Escape") {
+            e.stopPropagation();
+            close();
+          }
+        }}
+      >
+        {line(
+          "Sign out everyone",
+          "Ends every session in the workspace, yours included. People sign in again.",
+          danger ? (
+            <>
+              <button onClick={close}>Cancel</button>
+              <button
+                className="secDanger"
+                autoFocus
+                onClick={() => {
+                  close();
+                  notify("Everyone signed out");
+                }}
+              >
+                Sign out now
+              </button>
+            </>
+          ) : (
+            <button className="secDanger" onClick={() => confirm(true)}>
+              <G n={25} />
+              Sign out everyone
+            </button>
+          ),
+        )}
+      </div>
+      {notice && (
+        <div role="status" className="secNotice" key={notice.id}>
+          {notice.text}
+        </div>
+      )}
+    </div>
+  );
+}
+
 const destinations = {
   Overview: 199,
   Thread: 220,
@@ -17836,7 +18325,10 @@ function ResizeHandle({
   );
 }
 function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
-  const connect = i === 227,
+  const accountDelay = useRef(null),
+    settingsRail = i === 263,
+    accountClick = useRef(false),
+    connect = i === 227,
     restoreItem = useRef("");
   const [order, sortChats] = state([2, 3, 4, 8, 9, 10, 11, 12, 13]),
     [parents, reparent] = state({
@@ -17927,8 +18419,9 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
     "Invite teammates",
     "Upload files",
     "Switch to dark mode",
-    "New chat",
-    ...projectIds.map((j) => threads[j]),
+    ...(settingsRail
+      ? nav
+      : ["New chat", ...projectIds.map((j) => threads[j])]),
   ];
   const hints = [
     "Gmail",
@@ -17943,18 +18436,22 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
     "U",
     "⇧ D",
   ];
-  const paths = (projects ? commands : Object.keys(choices)).filter((s) =>
-    (s + " " + (projects ? hints[commands.indexOf(s)] || "" : ""))
+  const detailedSearch = projects || settingsRail;
+  const paths = (detailedSearch ? commands : Object.keys(choices)).filter((s) =>
+    (s + " " + (detailedSearch ? hints[commands.indexOf(s)] || "" : ""))
       .toLowerCase()
       .includes(q.toLowerCase()),
   );
+  if (settingsRail && q.trim())
+    paths.unshift("Ask assistant about “" + q.trim() + "”");
   function pickProject(s) {
     Project(s);
     if (s !== "All projects") Fold([s]);
     closeMenu();
   }
   function runCommand(s) {
-    if (!projects) return go(choices[s]);
+    if (!detailedSearch) return go(choices[s]);
+    if (settingsRail && s.startsWith("Ask assistant about")) return follow(236);
     if (s === "Invite teammates") return follow(257);
     if (s === "Upload files") {
       file.current?.click();
@@ -18034,14 +18531,16 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
     "Section",
     "Rename",
   ].includes(menu);
+  useEffect(() => () => clearTimeout(accountDelay.current), [menu]);
   function closeMenu(back = false) {
+    clearTimeout(accountDelay.current);
     if (back && submenu) {
-      if (connect) {
+      if (connect || settingsRail) {
         restoreItem.current = menu;
         showPeek(menu);
       }
       M(
-        connect && menu === "Learn more"
+        (connect || settingsRail) && menu === "Learn more"
           ? "Account"
           : ["Switch workspace", "Learn more"].includes(menu)
             ? "Workspace"
@@ -18052,7 +18551,8 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
       return;
     }
     M("");
-    if (connect) trigger.current?.focus({ preventScroll: true });
+    if (connect || settingsRail)
+      trigger.current?.focus({ preventScroll: true });
     else
       requestAnimationFrame(() =>
         trigger.current?.focus({ preventScroll: true }),
@@ -18091,6 +18591,12 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
       return;
     }
     const buttons = entries();
+    if (settingsRail && accountSub && accountClick.current) {
+      root.current
+        ?.querySelector('[role=menuitem][aria-label="' + menu + '"]')
+        ?.focus();
+      return;
+    }
     const preferred =
       connect && ["Language", "Appearance"].includes(menu)
         ? buttons[0]
@@ -18103,7 +18609,17 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
     (item || preferred)?.focus({ preventScroll: true });
   }, [menu]);
   function handle(e) {
+    if (
+      !menu &&
+      settingsRail &&
+      e.key === "Escape" &&
+      e.target.getAttribute("aria-label") === "AM Alex Morgan"
+    ) {
+      e.stopPropagation();
+      return;
+    }
     if (!menu) return;
+    clearTimeout(accountDelay.current);
     if (
       menu === "Search" &&
       (e.ctrlKey || e.metaKey) &&
@@ -18113,23 +18629,69 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
       go(Object.values(quick)[Number(e.key) - 1]);
       return;
     }
+    if (settingsRail && menu === "Search" && e.key === "Escape" && q) {
+      e.preventDefault();
+      e.stopPropagation();
+      Q("");
+      Cmd(0);
+      return;
+    }
+    if (settingsRail && accountSub && accountClick.current) {
+      if (e.key === "Escape") {
+        e.stopPropagation();
+        e.preventDefault();
+        accountClick.current = false;
+        return closeMenu();
+      }
+      if (["ArrowRight", "Enter", " "].includes(e.key)) {
+        e.preventDefault();
+        accountClick.current = false;
+        entries()[0]?.focus();
+        return;
+      }
+      if (["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) {
+        e.preventDefault();
+        const k = [
+          "Language",
+          "Appearance",
+          "Integrations",
+          "Settings",
+          "Download apps",
+          "Changelog",
+          "Learn more",
+          "Log out",
+        ];
+        restoreItem.current =
+          k[
+            e.key === "Home"
+              ? 0
+              : e.key === "End"
+                ? 7
+                : (k.indexOf(menu) + (e.key === "ArrowDown" ? 1 : 7)) % 8
+          ];
+        M("Account");
+        return;
+      }
+    }
     if (e.key === "Escape" || (e.key === "ArrowLeft" && submenu)) {
       e.stopPropagation();
       e.preventDefault();
       closeMenu(true);
       return;
     }
-    if (projects && menu === "Search" && ["Home", "End"].includes(e.key))
+
+    if (detailedSearch && menu === "Search" && ["Home", "End"].includes(e.key))
       return;
-    if (e.key === "Tab" && projects && menu === "Search") {
+    if (e.key === "Tab" && detailedSearch && menu === "Search") {
       e.preventDefault();
       e.stopPropagation();
-      const starts = [0, 5, 7, 11, 12]
+      const starts = (settingsRail ? [0, 5, 7, 11] : [0, 5, 7, 11, 12])
         .map((a, j) =>
           paths.findIndex(
             (s) =>
               commands.indexOf(s) >= a &&
-              commands.indexOf(s) < [5, 7, 11, 12, 16][j],
+              commands.indexOf(s) <
+                (settingsRail ? [5, 7, 11, 20] : [5, 7, 11, 12, 16])[j],
           ),
         )
         .filter((n) => n >= 0);
@@ -18247,6 +18809,20 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
       );
     previous.current = narrow;
   }, [narrow, w, width]);
+  function accountHover(e, s, j) {
+    if (!settingsRail) return;
+    clearTimeout(accountDelay.current);
+    e.currentTarget.focus({ preventScroll: true });
+    if (j === 0 || j === 1 || j === 6) {
+      accountDelay.current = setTimeout(() => {
+        accountClick.current = true;
+        M(s);
+      }, 110);
+    } else if (accountSub) {
+      restoreItem.current = s;
+      M("Account");
+    }
+  }
   const accountOptions = () =>
     map(
       "Language|Appearance|Integrations|Settings|Download apps|Changelog|Learn more|Log out",
@@ -18255,23 +18831,41 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
           key={s}
           role="menuitem"
           aria-label={s}
-          aria-expanded={connect && (j < 2 || j === 6) ? menu === s : undefined}
-          aria-haspopup={j < 2 || (connect && j === 6) ? "menu" : undefined}
-          c="row"
-          act={() =>
-            j === 2 || j === 3 || j === 5
-              ? follow(j === 2 ? 245 : j === 3 ? 262 : 198)
-              : M(s)
+          onMouseEnter={(e) => accountHover(e, s, j)}
+          onMouseLeave={() => clearTimeout(accountDelay.current)}
+          aria-expanded={
+            (connect || settingsRail) && (j < 2 || j === 6)
+              ? menu === s
+              : undefined
           }
+          aria-haspopup={
+            j < 2 || ((connect || settingsRail) && j === 6) ? "menu" : undefined
+          }
+          c="row"
+          act={(e) => {
+            clearTimeout(accountDelay.current);
+            accountClick.current = e.detail > 0;
+            return j === 2 || j === 3 || j === 5
+              ? follow(j === 2 ? 245 : j === 3 ? 262 : 198)
+              : M(s);
+          }}
         >
+          {settingsRail && <G n={[22, 30, 24, 4, 15, 23, 28, 25][j]} z={21} />}
           {s}
           {space}
-          {j === 0 ? langs[lang] : j === 1 ? "›" : ""}
+          {settingsRail
+            ? [0, 1, 6].includes(j) && <G n={21} />
+            : j === 0
+              ? langs[lang]
+              : j === 1
+                ? "›"
+                : ""}
         </B>
       ),
     );
   const accountSub =
-    connect && ["Language", "Appearance", "Learn more"].includes(menu);
+    (connect || settingsRail) &&
+    ["Language", "Appearance", "Learn more"].includes(menu);
   const projectSub = connect && ["Section", "Project"].includes(menu);
   const [peek, showPeek] = state("");
   const nested = projectSub ? menu : connect && menu === "Chat" ? peek : "";
@@ -18456,7 +19050,14 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
             <R s={{ justifyContent: narrow ? "center" : "unset" }}>
               {i >= 256 && i <= 264 && !narrow ? (
                 <B c="flat grow" aria-label="Back to app" act={() => go(236)}>
-                  ← {!narrow && "Back to app"}
+                  {i === 263 ? (
+                    <>
+                      <G n={25} />
+                      Settings
+                    </>
+                  ) : (
+                    <>← Back to app</>
+                  )}
                 </B>
               ) : (
                 !narrow && (
@@ -18487,7 +19088,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
             <B
               c="row"
               aria-label={narrow ? "Search" : "Search… ⌘K"}
-              aria-keyshortcuts="Meta+K Control+K"
+              aria-keyshortcuts={i === 263 ? "Meta+K" : "Meta+K Control+K"}
               aria-haspopup="dialog"
               aria-expanded={menu === "Search"}
               act={() => open("Search")}
@@ -18501,22 +19102,32 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
               )}
             </B>
             {nav.map((s, j) => (
-              <B
-                key={s}
-                aria-label={s}
-                title={s}
-                c={"row " + (pages[s] === page ? "sel" : "")}
-                act={() => follow(pages[s] ?? i)}
-              >
-                <G
-                  n={
-                    s === "Settings"
-                      ? 4
-                      : [2, 9, 22, 1, 14, 1, 8, 23, 4, 30, 31][j]
+              <React.Fragment key={s}>
+                {i === 263 && !narrow && [0, 4].includes(j) && (
+                  <span className="secGroup">
+                    {j ? "Workspace" : "Personal"}
+                  </span>
+                )}
+                <B
+                  key={s}
+                  aria-current={
+                    i === 263 && pages[s] === page ? "page" : undefined
                   }
-                />
-                {!narrow && <span className="trunc">{s}</span>}
-              </B>
+                  aria-label={s}
+                  title={s}
+                  c={"row " + (pages[s] === page ? "sel" : "")}
+                  act={() => follow(pages[s] ?? i)}
+                >
+                  <G
+                    n={
+                      s === "Settings"
+                        ? 4
+                        : [2, 9, 22, 1, 14, 1, 8, 23, 4, 30, 31][j]
+                    }
+                  />
+                  {!narrow && <span className="trunc">{s}</span>}
+                </B>
+              </React.Fragment>
             ))}
             {chat &&
               narrow &&
@@ -18647,19 +19258,42 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
               aria-expanded={menu === "Account" || accountSub}
               act={() => open("Account")}
             >
-              {connect ? (
+              {connect || i === 263 ? (
                 <span className="connectAM">AM</span>
               ) : (
                 <Face z={22} />
               )}
-              {!narrow && <>Alex Morgan{space}···</>}
+              {!narrow && (
+                <>
+                  Alex Morgan{space}
+                  {i === 263 ? <G n={15} z={11} /> : "···"}
+                </>
+              )}
             </B>
           </>
         )}
-        {projects && <input type="file" hidden ref={file} />}
+        {detailedSearch && <input type="file" hidden ref={file} />}
       </V>
       {!narrow && <ResizeHandle label="sidebar" size={width} set={W} />}
-      {accountSub && (
+      {settingsRail && (menu === "Account" || accountSub) && (
+        <Box
+          role="menu"
+          ref={menu === "Account" ? menuRef : undefined}
+          c="workspaceMenu secAccount"
+        >
+          <R c="secIdentity">
+            <span>AM</span>
+            <div>
+              Alex Morgan<small>alex@affectui.com</small>
+            </div>
+          </R>
+          {accountOptions()}
+        </Box>
+      )}
+      {settingsRail && menu === "Search" && (
+        <div className="secBackdrop" onClick={() => closeMenu()} />
+      )}
+      {accountSub && !settingsRail && (
         <Box
           role="menu"
           c="workspaceMenu"
@@ -18668,14 +19302,23 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
           {accountOptions()}
         </Box>
       )}
-      {menu && (
+      {menu && !(settingsRail && menu === "Account") && (
         <Box
           key={menu}
           id={panel}
           ref={menuRef}
           role={menu === "Search" ? "dialog" : "menu"}
           aria-label={menu}
-          c="workspaceMenu appear"
+          c={
+            "workspaceMenu appear" +
+            (settingsRail
+              ? menu === "Search"
+                ? " secSearch"
+                : accountSub
+                  ? " secNested"
+                  : ""
+              : "")
+          }
           s={{
             overflow: nested ? "visible" : undefined,
             left: accountSub ? 310 : Math.min(24, w - 8),
@@ -18698,6 +19341,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
           }}
         >
           {!connect &&
+            !settingsRail &&
             menu !== "Project filter" &&
             !(projects && menu === "Search") && (
               <Head a={menu}>
@@ -18772,34 +19416,75 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                 aria-activedescendant={
                   paths.length ? panel + "-cmd-" + command : undefined
                 }
-                placeholder="Search…"
+                placeholder={
+                  settingsRail ? "Type a command or search…" : "Search…"
+                }
                 value={q}
                 onChange={(e) => {
                   Q(e.target.value);
                   Cmd(0);
+                  if (settingsRail)
+                    menuRef.current
+                      ?.querySelector("[role=listbox]")
+                      ?.scrollTo(0, 0);
                 }}
               />
               <V role="listbox" id={panel + "-commands"} aria-label="Commands">
                 {paths.map((s, j) => (
-                  <B
-                    key={s}
-                    id={panel + "-cmd-" + j}
-                    role="option"
-                    aria-selected={command === j}
-                    c={"row " + (command === j ? "sel" : "")}
-                    act={() => runCommand(s)}
-                  >
-                    {s}
-                    {projects && <small>{hints[commands.indexOf(s)]}</small>}
-                    {(projects ? commands.indexOf(s) < 5 : j < 5 && !q) && (
-                      <small>
-                        Ctrl {(projects ? commands.indexOf(s) : j) + 1}
+                  <React.Fragment key={s}>
+                    {settingsRail && !q && [0, 5, 7, 11].includes(j) && (
+                      <small className="secCommandsTitle">
+                        {
+                          {
+                            0: "Suggestions",
+                            5: "Share",
+                            7: "General",
+                            11: "Settings",
+                          }[j]
+                        }
                       </small>
                     )}
-                  </B>
+                    <B
+                      key={s}
+                      onMouseMove={settingsRail ? () => Cmd(j) : undefined}
+                      id={panel + "-cmd-" + j}
+                      role="option"
+                      aria-selected={command === j}
+                      c={"row " + (command === j ? "sel" : "")}
+                      act={() => runCommand(s)}
+                    >
+                      {settingsRail && (
+                        <G
+                          n={
+                            [9, 22, 12, 13, 6, 5, 14, 14, 13, 7, 30][
+                              commands.indexOf(s)
+                            ] ?? 4
+                          }
+                        />
+                      )}
+                      {s}
+                      {detailedSearch && hints[commands.indexOf(s)] && (
+                        <small>{hints[commands.indexOf(s)]}</small>
+                      )}
+                      {(detailedSearch
+                        ? commands.indexOf(s) >= 0 && commands.indexOf(s) < 5
+                        : j < 5 && !q) && (
+                        <small>
+                          Ctrl {(detailedSearch ? commands.indexOf(s) : j) + 1}
+                        </small>
+                      )}
+                    </B>
+                  </React.Fragment>
                 ))}
                 {!paths.length && <small>No commands found</small>}
               </V>
+              {settingsRail && (
+                <R c="secShortcut">
+                  <kbd>Tab</kbd> to jump between sections{space}
+                  <kbd>Ctrl</kbd>
+                  <kbd>K</kbd> to open
+                </R>
+              )}
             </>
           ) : menu === "Chat" || projectSub ? (
             <>
@@ -18903,7 +19588,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
             ))
           ) : menu === "Learn more" ? (
             map(
-              connect
+              connect || settingsRail
                 ? "Documentation|Help & feedback"
                 : "Documentation|Changelog|Help & feedback",
               (s, j) => (
@@ -18932,6 +19617,9 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                     closeMenu();
                   }}
                 >
+                  {settingsRail && menu === "Language" && (
+                    <span aria-hidden="true" className={"secFlag flag" + j} />
+                  )}
                   {s}
                   {space}
                   {(menu === "Language" ? lang : theme) === j ? "✓" : ""}
