@@ -493,8 +493,20 @@ const cat = require("./catalog.json");
     }
     await go(60);
     const statRows = root.locator("li[aria-label]");
+    await page.mouse.move(2, 2);
     await statRows.nth(1).hover();
-    await page.waitForTimeout(260);
+    assert.ok(await statRows.nth(1).evaluate((el) => el.matches(":hover")));
+    assert.equal(
+      await statRows
+        .first()
+        .evaluate((el) => getComputedStyle(el).transitionDuration),
+      "0.2s",
+    );
+    await page.waitForFunction(
+      (el) => getComputedStyle(el).opacity === "0.4",
+      await statRows.first().elementHandle(),
+      { timeout: 1400 },
+    );
     assert.equal(
       await statRows.first().evaluate((el) => getComputedStyle(el).opacity),
       "0.4",
@@ -1745,8 +1757,57 @@ const cat = require("./catalog.json");
       await root.evaluate(() => document.activeElement === document.body),
     );
 
+    await go(54);
+    const states = root.locator(".atNode");
+    const transitions = root.locator(".atCount");
+    assert.equal(await states.count(), 10);
+    assert.equal(await transitions.count(), 16);
+    await states.first().click();
+    assert.ok(
+      await states.first().evaluate((el) => el === document.activeElement),
+    );
+    assert.equal(
+      await root.getByRole("dialog").getAttribute("aria-label"),
+      "Planning",
+    );
+    await states.first().click();
+    assert.equal(await root.getByRole("dialog").count(), 0);
+    await states.nth(3).press("Enter");
+    assert.ok(
+      await button("Close").evaluate((el) => el === document.activeElement),
+    );
+    await page.keyboard.press("Escape");
+    assert.ok(
+      await states.nth(3).evaluate((el) => el === document.activeElement),
+    );
+    for (let j = 0; j < 16; j++) {
+      const route = transitions.nth(j);
+      const title = (await route.getAttribute("aria-label")).split(":")[0];
+      await route.press(j % 2 ? "Space" : "Enter");
+      const panel = root.getByRole("dialog");
+      assert.equal(await panel.getAttribute("aria-label"), title);
+      assert.ok(
+        await button("Close").evaluate((el) => el === document.activeElement),
+      );
+      assert.equal(await route.getAttribute("aria-expanded"), "true");
+      assert.match(await panel.innerText(), /Share of exits/);
+      await button("Close").press(j % 2 ? "Enter" : "Space");
+      assert.equal(await route.getAttribute("aria-expanded"), "false");
+      assert.ok(await route.evaluate((el) => el === document.activeElement));
+    }
+    await states.nth(9).press("Enter");
+    await page.keyboard.press("Shift+Tab");
+    assert.ok(
+      await transitions.last().evaluate((el) => el === document.activeElement),
+    );
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Escape");
+    assert.ok(
+      await states.nth(9).evaluate((el) => el === document.activeElement),
+    );
+
     assert.deepEqual(errors, []);
-    console.log("115 interaction scenarios passed");
+    console.log("118 interaction scenarios passed");
   } finally {
     await browser.close();
   }

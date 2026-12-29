@@ -14074,6 +14074,583 @@ main.wrap > footer {
   }
 }
 
+.xcomp .xu[data-motion="54"] {
+  padding: 0;
+}
+.xu .atDesk {
+  position: relative;
+  width: 894px;
+  height: 700px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #fafafa;
+  color: #222;
+  box-shadow: inset 0 0 0 1px #0001;
+  font:
+    12px/16px Inter,
+    sans-serif;
+  letter-spacing: -0.01em;
+  text-align: left;
+}
+.atDesk * {
+  box-sizing: border-box;
+}
+.atFrame {
+  position: absolute;
+  inset: 124px 45px;
+  border-radius: 14px;
+  background: white;
+  box-shadow:
+    0 0 0 1px #0001,
+    0 1px 2px #0001;
+}
+.atFrame header,
+.atNode b,
+.atPanel header,
+.atPanel footer > div,
+.atToolRow,
+.atDestination {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.atFrame header {
+  padding: 20px 22px;
+  gap: 6px;
+}
+.atFrame header > span {
+  color: #969696;
+}
+.atFrame header > span + span {
+  margin-left: auto;
+  margin-right: 4px;
+}
+.atFrame strong {
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 7px;
+  border-radius: 5px;
+}
+.atFrame strong:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.atDesk b,
+.atDesk strong {
+  font-weight: 500;
+}
+.atDots {
+  display: inline-block;
+  background: radial-gradient(currentColor 1.4px, transparent 1.6px) center/4px
+    4px;
+  width: 12px;
+  height: 12px;
+  color: #358aff;
+}
+.atFrame .atDots {
+  margin: 0 4px 0 2px;
+}
+.atFrame header b {
+  font-size: 13px;
+  padding-right: 2px;
+}
+.atDesk button {
+  background: white;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  padding: 0;
+  cursor: pointer;
+  outline: 0;
+}
+.atDesk button:focus-visible {
+  outline: 2px solid #5c9aff;
+  outline-offset: 2px;
+}
+.atNode,
+.atCount,
+.atPanel,
+.atPaths {
+  position: absolute;
+}
+.atPaths {
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+.atPaths g {
+  transition:
+    opacity 0.28s ease,
+    stroke 0.28s ease;
+}
+.atTravel {
+  stroke-dasharray: 30 105;
+  animation: atTraverse 0.56s 0.14s ease both;
+}
+.atDesk .atNode {
+  width: 150px;
+  height: 58px;
+  padding: 10px 12px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-radius: 9px;
+  color: #666;
+  box-shadow:
+    0 0 0 1px #0001,
+    0 1px 2px #0001;
+  transition:
+    box-shadow 0.2s ease,
+    color 0.28s ease,
+    opacity 0.28s ease;
+  animation: atAppear 0.3s var(--delay) backwards;
+}
+.atDesk .atNode:is(:hover, [aria-expanded="true"]) {
+  box-shadow:
+    0 0 0 1px #0002,
+    0 2px 5px #0001;
+  color: #222;
+}
+.atDesk .atNode[data-live="true"] {
+  color: #171717;
+  background: linear-gradient(
+    125deg,
+    color-mix(in srgb, var(--color) 14%, white),
+    white 49%,
+    #f8fbff
+  );
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color) 55%, white),
+    0 5px 14px #2b76ff27;
+}
+.atNode b {
+  font-size: 13px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+.atNode i:not(.atTool) {
+  width: 10px;
+  height: 10px;
+  display: grid;
+  place-items: center;
+  color: var(--color);
+}
+.atNode b > i:not(.atDots):before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  border: 1.3px solid currentColor;
+}
+.atNode > span {
+  font-size: 11px;
+  color: #999;
+  margin-left: 17px;
+  line-height: 14px;
+}
+.atNode[data-live="true"] > span {
+  color: var(--color);
+}
+.atNode > div {
+  position: absolute;
+  right: 11px;
+  bottom: 10px;
+  display: flex;
+}
+.atTool {
+  width: 17px;
+  height: 17px;
+  display: grid;
+  place-items: center;
+  background: white;
+  border-radius: 5px;
+  box-shadow:
+    0 0 0 1px #0001,
+    0 1px 3px #0001;
+  flex: none;
+}
+.atTool + .atTool {
+  margin-left: -4px;
+}
+.atSlack {
+  background: conic-gradient(
+    #27bd81 25%,
+    #f0b224 25% 50%,
+    #e01e5a 50% 75%,
+    #36c5f0 75%
+  );
+  width: 10px;
+  height: 10px;
+  border-radius: 45%;
+}
+.atDesk .atCount {
+  width: 24px;
+  height: 18px;
+  border-radius: 12px;
+  font-size: 11px;
+  color: #b8b8b8;
+  box-shadow: 0 0 0 1px #0001;
+  transition:
+    color 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.28s ease;
+  animation: atAppear 0.24s var(--delay) backwards;
+}
+.atDesk .atCount[data-used="true"] {
+  color: #666;
+}
+.atDesk .atCount:is(:hover, [aria-expanded="true"]) {
+  color: #222;
+  box-shadow:
+    0 0 0 1px #0002,
+    0 1px 4px #0001;
+}
+.atPanel {
+  width: 256px;
+  z-index: 3;
+  padding: 10px;
+  border-radius: 8px;
+  background: white;
+  box-shadow:
+    0 0 0 1px #0001,
+    0 12px 28px -6px #0002,
+    0 1px 3px #0001;
+  animation: atIn 0.18s ease both;
+}
+.atPanel header {
+  height: 20px;
+  margin-bottom: 9px;
+  gap: 5px;
+}
+.atPanel small {
+  font-size: 11px;
+  background: #f5f5f5;
+  color: #666;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+.atPanel button {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  margin-left: auto;
+  margin-right: -4px;
+  display: grid;
+  place-items: center;
+  color: #777;
+}
+.atPanel button:hover {
+  color: #222;
+  background: #f4f4f4;
+}
+.atPanel > b {
+  font-size: 13px;
+  line-height: 18px;
+}
+.atPanel p {
+  margin: 7px 0 8px;
+  line-height: 16px;
+  color: #666;
+}
+.atToolRow {
+  height: 22px;
+}
+.atToolRow span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.atDestination {
+  margin-top: 8px;
+  font-weight: 500;
+}
+.atStats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  color: #979797;
+  font-size: 11px;
+  line-height: 15px;
+  border-top: 1px solid #eee;
+  margin-top: 7px;
+  padding-top: 7px;
+}
+.atStats b {
+  display: block;
+  color: #222;
+  font-size: 12px;
+}
+.atPanel footer {
+  border-top: 1px solid #eee;
+  padding-top: 6px;
+  margin-top: 8px;
+  color: #666;
+}
+.atPanel footer > div {
+  height: 20px;
+  white-space: nowrap;
+  gap: 5px;
+}
+.atArrow {
+  display: flex;
+  color: #999;
+}
+.atPanel footer b {
+  color: #282828;
+}
+.atPanel footer > div > span:last-child {
+  margin-left: auto;
+  color: #999;
+}
+@keyframes atIn {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+    scale: 0.98;
+  }
+  to {
+    opacity: 1;
+    translate: 0;
+    scale: 1;
+  }
+}
+@keyframes atAppear {
+  from {
+    filter: opacity(0);
+  }
+  to {
+    filter: opacity(1);
+  }
+}
+@keyframes atTraverse {
+  from {
+    stroke-dashoffset: 30;
+  }
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+.atFrame strong {
+  justify-content: center;
+  white-space: nowrap;
+}
+.atFrame strong:not([data-running="true"]):before {
+  display: none;
+}
+.atDesk .atNode[data-reached="true"] {
+  color: #252525;
+}
+.atDesk .atNode[data-live="true"]:not([data-special]) {
+  animation: atBreath 1.8s linear infinite;
+}
+.atDesk .atNode[data-live="true"][data-special] {
+  background-color: #fff;
+  background-image: linear-gradient(var(--tone), var(--tone));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color) 53%, white);
+}
+.atNode[data-special] b > i:before {
+  display: none;
+}
+.atNode[data-special] b > i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.2px var(--color);
+  position: relative;
+}
+.atNode[data-special]:not([data-special="3"]) b > i:after {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--color);
+}
+.atNode[data-special="3"] b > i:after {
+  content: "";
+  width: 2px;
+  height: 3px;
+  transform: skewY(28deg) translate(0.6px, -0.5px);
+  border: solid var(--color);
+  border-width: 0 0 1px 1px;
+}
+.atPorts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.atFrame strong[data-running="true"]:before {
+  animation: atPulse 1.6s linear infinite;
+}
+.atNode > span.atCurrent {
+  animation: atCount 0.42s linear;
+}
+.atPanel footer {
+  margin-top: 6px;
+  padding-top: 5px;
+}
+.atPanel footer.atEnd {
+  margin-top: 5px;
+  padding-top: 4px;
+}
+.atSlack {
+  background: none;
+  position: relative;
+}
+.atSlack:before,
+.atSlack:after {
+  content: "";
+  position: absolute;
+  border-radius: 2px;
+  background: #e01e5a;
+  width: 5px;
+  height: 2px;
+  top: 6px;
+  left: 0;
+  box-shadow: 5px -4px #36c5f0;
+}
+.atSlack:after {
+  rotate: 90deg;
+  left: 4px;
+  top: 6px;
+  background: #ecb22e;
+  box-shadow: -4px 4px #2eb67d;
+}
+.atTravel {
+  animation: atLine 0.56s 0.14s linear;
+}
+@keyframes atPulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+@keyframes atLine {
+  from {
+    stroke-dashoffset: 30;
+  }
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes atBreath {
+  50% {
+    box-shadow:
+      0 0 0 1px #8dc0ff,
+      0 4px 15px #2680ff36;
+  }
+}
+@keyframes atCount {
+  from {
+    opacity: 0.3;
+    translate: 0 2px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.atDesk .atDots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  align-items: stretch;
+  place-items: stretch;
+  background: none;
+}
+.atDesk .atDots i {
+  width: auto;
+  height: auto;
+  background: currentColor;
+  animation: atLight 1.2s linear infinite;
+}
+.atDesk .atNode .atDots i:before {
+  display: none;
+}
+.atDesk .atNode .atDots {
+  grid-template-rows: repeat(3, 1fr);
+  place-items: stretch;
+}
+.atPaths .atTravel {
+  opacity: 0;
+  animation: atLine 0.56s linear;
+}
+@keyframes atLine {
+  from {
+    opacity: 0;
+    stroke-dashoffset: 30;
+  }
+  35% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes atLight {
+  0%,
+  100% {
+    opacity: 0.36;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+.atDesk .atNode {
+  background-color: #fff;
+  color: rgba(0, 0, 0, 0.61);
+  transition:
+    box-shadow 0.2s ease,
+    opacity 0.28s ease,
+    background-color 0.3s ease;
+}
+.atDesk .atNode[data-reached="true"] {
+  color: rgba(0, 0, 0, 0.88);
+}
+.atDesk .atNode[data-live="true"] {
+  color: #000;
+  background-color: #fff;
+}
+.atDesk .atCount {
+  transition:
+    color 0.2s ease,
+    opacity 0.28s ease,
+    box-shadow 0.2s ease;
+  color: rgba(0, 0, 0, 0.27);
+}
+.atDesk .atCount[data-used="true"] {
+  color: rgba(0, 0, 0, 0.61);
+}
+.atDesk .atCount[data-used="true"]:is(:hover, [aria-expanded="true"]) {
+  color: rgba(0, 0, 0, 0.88);
+}
+.atDesk .atCount[data-used="false"] {
+  color: rgba(0, 0, 0, 0.27);
+}
+.atPaths .atTravel {
+  animation: none;
+}
+.atDesk .atPanel button {
+  color: rgba(0, 0, 0, 0.45);
+  background: transparent;
+}
+.atPanel button:hover {
+  color: rgba(0, 0, 0, 0.88);
+}
+
+.atDesk .atNode[data-reached="false"]:is(:hover, [aria-expanded="true"]) {
+  color: rgba(0, 0, 0, 0.61);
+}
+
 .xu {
   --in: 160ms;
   --out: 160ms;

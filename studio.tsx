@@ -1651,6 +1651,637 @@ function Art({ i }) {
   );
 }
 
+function AtlasMachine() {
+  const [phase, stage] = state(0),
+    [selected, select] = state(-1),
+    [over, hover] = state(-1);
+  const [focused, focus] = state(-1);
+  const currentLine = useRef(null),
+    trails = useRef(null),
+    panel = useRef(null),
+    origin = useRef(null),
+    closeBtn = useRef(null),
+    keyOpen = useRef(false);
+  const uid = useId().replace(/:/g, "");
+  const points = [
+    [111, 246],
+    [111, 362],
+    [298, 246],
+    [298, 362],
+    [298, 478],
+    [486, 246],
+    [486, 362],
+    [486, 478],
+    [673, 246],
+    [673, 362],
+  ];
+  const nodes = [
+    [
+      "Planning",
+      "#976bff",
+      "Works out the next step from the task and what it has found so far.",
+      [
+        [2, "Linear – the task"],
+        [3, "Notion – the runbook"],
+      ],
+    ],
+    [
+      "Recalling memory",
+      "#6863ff",
+      "Looks up what it learned the last time it touched billing.",
+      [[3, "Notion – notes from past runs"]],
+    ],
+    [
+      "Calling tool",
+      "#15acfe",
+      "Runs search_code, read_file or the test suite – retries once on a timeout.",
+      [
+        [1, "GitHub – search_code, read_file"],
+        [2, "Linear – related issues"],
+        [-1, "Slack – #billing"],
+      ],
+    ],
+    [
+      "Waiting for you",
+      "#f89c00",
+      "Needs your OK before it changes billing code.",
+      [[-1, "Slack – asks you in a DM"]],
+    ],
+    [
+      "Delegating",
+      "#ff7140",
+      "Hands the search through old invoices to Scout and waits for its findings.",
+      [
+        [0, "Scout – a sub-agent on Claude Sonnet"],
+        [1, "GitHub – the repo it may read"],
+      ],
+    ],
+    [
+      "Reading results",
+      "#00c8ad",
+      "Decides whether what came back is enough to go on.",
+      [
+        [1, "GitHub – the matches"],
+        [3, "Notion – billing rules"],
+      ],
+    ],
+    [
+      "Running tests",
+      "#80d600",
+      "Runs the billing tests against the change.",
+      [[1, "GitHub Actions – the test suite"]],
+    ],
+    [
+      "Fixing error",
+      "#ff4444",
+      "A test failed – reads the error and patches the change.",
+      [
+        [1, "GitHub – the failing test"],
+        [2, "Linear – files a note"],
+      ],
+    ],
+    [
+      "Writing answer",
+      "#ff62b0",
+      "Drafts the fix and the summary for the pull request.",
+      [
+        [1, "GitHub – opens the pull request"],
+        [-1, "Slack – posts the summary"],
+      ],
+    ],
+    ["Done", "#06be4c", "", []],
+  ];
+  const links = [
+    [0, 1, "recall", 192, 324, "M204 304V357"],
+    [1, 0, "found notes", 156, 325, "M168 362V309"],
+    [0, 2, "needs data", 267, 266, "M261 275H292"],
+    [
+      2,
+      2,
+      "timeout, retry",
+      361,
+      217,
+      "M400 246V230Q400 226 396 226H350Q346 226 346 230V240",
+      "The test runner timed out after 30s – tried once more.",
+    ],
+    [2, 5, "tool result", 455, 266, "M448 275H480"],
+    [
+      5,
+      0,
+      "not enough",
+      361,
+      189,
+      "M547 246V202Q547 198 543 198H204Q200 198 200 202V240",
+      "The first search found the caller, not the rounding itself.",
+    ],
+    [
+      0,
+      3,
+      "needs approval",
+      268,
+      324,
+      "M261 275H276Q280 275 280 279V387Q280 391 284 391H292",
+    ],
+    [3, 2, "approved", 343, 325, "M355 362V310"],
+    [
+      0,
+      4,
+      "too big alone",
+      268,
+      382,
+      "M261 275H276Q280 275 280 279V503Q280 507 284 507H292",
+    ],
+    [
+      4,
+      5,
+      "Scout reported",
+      455,
+      382,
+      "M448 507H463Q467 507 467 503V279Q467 275 471 275H480",
+    ],
+    [5, 6, "code changed", 567, 324, "M579 304V356"],
+    [
+      6,
+      7,
+      "failing",
+      567,
+      440,
+      "M579 420V472",
+      "test_invoice_totals: expected 104.99, got 105.00",
+    ],
+    [7, 6, "patched", 531, 441, "M543 478V426"],
+    [
+      6,
+      8,
+      "all green",
+      642,
+      324,
+      "M636 391H650Q654 391 654 387V279Q654 275 658 275H667",
+    ],
+    [5, 8, "has the answer", 642, 266, "M636 275H667"],
+    [8, 9, "sent", 754, 324, "M766 304V356"],
+  ];
+  const route = [0, 1, 2, 4, 5, 8, 9, 5, 6, 7, 3, 4, 10, 11, 12, 13, 15];
+  const seconds = [2, 3, 1, 4, 2, 2, 38, 3, 1, 41, 4, 4, 2, 13, 9, 13, 12, 0];
+  const times = [
+    0, 2000, 3600, 5020, 6630, 8240, 9660, 11670, 13290, 14710, 18110, 19530,
+    21140, 22750, 24560, 26370, 27980, 30150, 34450,
+  ];
+  useEffect(() => {
+    let timer;
+    const started = performance.now() - 510;
+    function update() {
+      const elapsed = (performance.now() - started) % times[18];
+      const next = times.findIndex((v) => v > elapsed);
+      stage(next - 1);
+      timer = setTimeout(update, times[next] - elapsed + 1);
+    }
+    update();
+    return () => clearTimeout(timer);
+  }, []);
+  const visits = nodes.map(() => 0),
+    duration = nodes.map(() => 0),
+    counts = links.map(() => 0);
+  let here = 0;
+  for (let step = 0; step <= phase; step++) {
+    if (step > 0) {
+      const e = route[step - 1];
+      here = links[e][1];
+      counts[e]++;
+    }
+    visits[here]++;
+    duration[here] += seconds[step];
+  }
+  const status =
+    { 3: "Waiting for you", 7: "Failed", 9: "Done" }[here] ||
+    "Running · " + nodes[here][0];
+  const fly =
+    {
+      5: 1300,
+      8: 1166.9364624023438,
+      9: 1166.9364624023438,
+      6: 644.9364624023438,
+      13: 644.9362564086914,
+    }[route[phase - 1]] || 520;
+  const special = (j) => ([3, 7, 9].includes(j) ? j : undefined);
+  const shade = (j) => ({ 3: "#fff0d6", 7: "#ffebe7", 9: "#e4f7eb" })[j];
+  const color = { 3: "#d57100", 7: "#fe4326", 9: "#09a542" }[here] || "#1684ff";
+  const time = (n) => n + " time" + (n === 1 ? "" : "s");
+  const active =
+    over >= 0 && over < 10
+      ? over
+      : focused >= 0 && focused < 10
+        ? focused
+        : selected < 10
+          ? selected
+          : -1;
+  const tone = (k) =>
+    active < 0 ||
+    active === k ||
+    (active >= 10 && links[active - 10]?.slice(0, 2).includes(k)) ||
+    (active < 10 &&
+      links.some(
+        (e) => e.slice(0, 2).includes(active) && e.slice(0, 2).includes(k),
+      ));
+  const connected = (j) => links[j].slice(0, 2).includes(active);
+  useLayoutEffect(() => {
+    if (selected >= 0 && keyOpen.current)
+      closeBtn.current?.focus({ preventScroll: true });
+  }, [selected]);
+  function close(restore = true) {
+    select(-1);
+    if (restore) origin.current?.focus({ preventScroll: true });
+  }
+  useEffect(() => {
+    if (selected < 0) return;
+    function outside(e) {
+      if (
+        !panel.current?.contains(e.target) &&
+        !origin.current?.contains(e.target)
+      )
+        close(false);
+    }
+    function onKey(e) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
+        close();
+      }
+    }
+    document.addEventListener("pointerdown", outside);
+    window.addEventListener("keydown", onKey, true);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      window.removeEventListener("keydown", onKey, true);
+    };
+  }, [selected]);
+  const props = (id, label) => ({
+    "aria-label": label,
+    "aria-expanded": selected === id,
+    onFocus: () => focus(id),
+    onBlur: () => focus(-1),
+    onPointerEnter: () => hover(id),
+    onPointerLeave: () => hover(-1),
+    onClick: (e) => {
+      origin.current = e.currentTarget;
+      keyOpen.current = e.detail === 0;
+      select(selected === id ? -1 : id);
+    },
+  });
+  const brand = (j) => (
+    <i aria-hidden="true" className="atTool">
+      {j === -1 ? <span className="atSlack" /> : <Brand n={j} z={10} />}
+    </i>
+  );
+  const dots = (
+    <i aria-hidden="true" className="atDots">
+      {Array.from({ length: 9 }, (_, k) => (
+        <i
+          key={k}
+          style={{ animationDelay: ((k % 3) + Math.floor(k / 3)) * 120 + "ms" }}
+        />
+      ))}
+    </i>
+  );
+  const edge = links[selected - 10],
+    node = nodes[selected];
+  const label = edge ? edge[2] : node?.[0];
+  const total = edge
+    ? links.reduce((sum, x, j) => sum + (x[0] === edge[0] ? counts[j] : 0), 0)
+    : 0;
+  const lastPath = links[route[phase - 1]];
+  const [cycled, setCycled] = state(false);
+  useLayoutEffect(() => {
+    if (phase === 17) setCycled(true);
+  }, [phase]);
+  useLayoutEffect(() => {
+    if ((!lastPath && !cycled) || !trails.current) return;
+    const anim = Array.from(trails.current.children, (p, j) =>
+      p.animate(
+        [
+          { strokeDashoffset: 6 + j * 2, opacity: 0 },
+          { opacity: 1, offset: 0.12 },
+          { opacity: 1, offset: 0.84 },
+          { strokeDashoffset: -101 + j * 2, opacity: 0 },
+        ],
+        { duration: fly, easing: "cubic-bezier(.45,0,.3,1)", fill: "forwards" },
+      ),
+    );
+    if (!phase) anim.forEach((a) => a.finish());
+    if (currentLine.current)
+      anim.push(
+        currentLine.current.animate(
+          [
+            { strokeDashoffset: 30, opacity: 0 },
+            { opacity: 0.9, offset: 0.35 },
+            { strokeDashoffset: -100, opacity: 0 },
+          ],
+          {
+            duration: 560,
+            delay: (0.14 + 0.05 * route[phase - 1]) * 1000,
+            easing: "linear",
+          },
+        ),
+      );
+    return () => anim.forEach((a) => a.cancel());
+  }, [phase]);
+  const [x, y] = edge
+    ? [edge[3] + 12, edge[4] + 26]
+    : node
+      ? [points[selected][0] + 75, points[selected][1] + 66]
+      : [0, 0];
+  const size = edge
+    ? edge[6]
+      ? 178
+      : 138
+    : [295, 213, 277, 213, 235, 275, 217, 235, 235, 138][selected];
+  const group = edge
+    ? { 13: "Retry", 15: "Back" }[selected] || "Transition"
+    : { 3: "Waits for a person", 7: "Error", 9: "Final state" }[selected] ||
+      "State";
+  const arrow = (
+    <span className="atArrow" aria-hidden="true">
+      <G n={21} z={11} />
+    </span>
+  );
+  return (
+    <div
+      className="atDesk"
+      onKeyDown={(e) => {
+        if (e.key === "Escape") e.stopPropagation();
+      }}
+    >
+      <div className="atFrame">
+        <header>
+          {dots}
+          <b>Atlas</b>
+          {brand(0)}
+          <span>Claude Opus 5.5</span>
+          <span>
+            {phase} transition{phase === 1 ? "" : "s"}
+          </span>
+          <strong
+            role="status"
+            data-running={!special(here)}
+            style={{
+              width: [129, 181, 143, 98, 141, 167, 157, 47, 165, 44][here],
+              color,
+              background: shade(here) || color + "18",
+            }}
+          >
+            {status}
+          </strong>
+        </header>
+      </div>
+      <svg
+        className="atPaths"
+        width="894"
+        height="700"
+        viewBox="0 0 894 700"
+        fill="none"
+        aria-hidden="true"
+      >
+        <defs>
+          {["#d6d6d6", "#b5b5b5", "#858585", "#73aaff"].map((fill, i) => (
+            <marker
+              id={uid + "tri" + i}
+              key={i}
+              markerWidth="8"
+              markerHeight="8"
+              refX="4"
+              refY="4"
+              orient="auto"
+              markerUnits="userSpaceOnUse"
+            >
+              <path fill={fill} d="M0 0L7 4L0 8Z" />
+            </marker>
+          ))}
+        </defs>
+        <circle cx="75" cy="275" r="6" fill="#808080" />
+        <path
+          d="M81 275H107"
+          stroke="#b5b5b5"
+          strokeWidth="1.5"
+          markerEnd={"url(#" + uid + "tri1)"}
+        />
+        {links.map(([a, b, s, l, t, d], j) => {
+          const latest = route[phase - 1] === j;
+          const kind = connected(j) ? 2 : latest ? 3 : counts[j] ? 1 : 0;
+          const c = ["#d6d6d6", "#b5b5b5", "#858585", "#73aaff"][kind];
+          return (
+            <g
+              key={j}
+              stroke={c}
+              opacity={active === -1 || connected(j) ? 1 : 0.35}
+              strokeWidth="1.5"
+            >
+              <path d={d} markerEnd={"url(#" + uid + "tri" + kind + ")"} />
+              {latest && counts[j] === 1 && (
+                <path
+                  key={phase}
+                  d={d}
+                  pathLength="100"
+                  className="atTravel"
+                  stroke="#71a8ff"
+                  ref={currentLine}
+                />
+              )}
+            </g>
+          );
+        })}
+        <g ref={trails}>
+          {(lastPath || cycled) &&
+            Array.from({ length: 8 }, (_, j) => (
+              <path
+                key={j}
+                d={(lastPath || links[15])[5]}
+                stroke="#338dff"
+                strokeLinecap="round"
+                strokeWidth={2.5 - j * 0.21}
+                strokeDasharray="2 125"
+                pathLength="100"
+              />
+            ))}
+        </g>
+      </svg>
+      {nodes.map(([s, c, desc, tools], j) => {
+        const [left, top] = points[j],
+          on = here === j;
+        const name =
+          s +
+          (on ? " – current state" : "") +
+          (visits[j]
+            ? ", entered " + time(visits[j]) + ", " + duration[j] + "s"
+            : ", not reached yet");
+        return (
+          <button
+            key={j}
+            {...props(j, name)}
+            className="atNode"
+            data-live={on}
+            data-reached={!!visits[j]}
+            data-special={special(j)}
+            style={{
+              left,
+              top,
+              "--tone": shade(j),
+              animationName: !on && (phase > 0 || cycled) ? "none" : undefined,
+              opacity: tone(j) ? 1 : 0.45,
+              "--color": on ? color : c,
+              "--delay": j * 50 + 250 + "ms",
+            }}
+          >
+            <b>
+              {on && !special(j) ? dots : <i />}
+              {s}
+            </b>
+            <span className={on ? "atCurrent" : undefined} key={visits[j]}>
+              {visits[j]
+                ? duration[j] + "s · " + visits[j] + "×"
+                : "Not reached"}
+            </span>
+            <div>
+              {tools.map(([n], i) => (
+                <React.Fragment key={i}>{brand(n)}</React.Fragment>
+              ))}
+            </div>
+          </button>
+        );
+      })}
+      <svg className="atPorts" width="894" height="700" aria-hidden="true">
+        {links.map(([a, b, s, l, t, d], j) => {
+          const [cx, cy] = d.match(/\d+/g).slice(0, 2);
+          return (
+            <circle
+              key={j}
+              cx={cx}
+              cy={cy}
+              r={3.2}
+              fill="white"
+              stroke={connected(j) ? "#888" : counts[j] ? "#b8b8b8" : "#dadada"}
+              strokeWidth="1.5"
+              opacity={active < 0 || connected(j) ? 1 : 0.35}
+            />
+          );
+        })}
+      </svg>
+      {links.map(([a, b, s, left, top], j) => {
+        const name =
+          s +
+          ": " +
+          nodes[a][0] +
+          " to " +
+          nodes[b][0] +
+          ", " +
+          (counts[j] ? time(counts[j]) : "never");
+        return (
+          <button
+            {...props(j + 10, name)}
+            key={j}
+            className="atCount"
+            data-used={!!counts[j]}
+            style={{
+              left,
+              top,
+              opacity: active === -1 || connected(j) ? 1 : 0.35,
+              "--delay": 560 + j * 50 + "ms",
+            }}
+          >
+            {counts[j]}×
+          </button>
+        );
+      })}
+      {selected >= 0 && (
+        <section
+          ref={panel}
+          className="atPanel"
+          role="dialog"
+          aria-label={label}
+          key={selected}
+          style={{
+            left: Math.max(45, Math.min(593, x - 128)),
+            top: y,
+            minHeight: size,
+          }}
+        >
+          <header>
+            <small>{group}</small>
+            {selected === here && (
+              <small style={{ color, background: color + "16" }}>Now</small>
+            )}
+            <button ref={closeBtn} aria-label="Close" onClick={() => close()}>
+              <G n={17} z={11} />
+            </button>
+          </header>
+          <b>{label}</b>
+          {edge ? (
+            <>
+              <div className="atDestination">
+                {nodes[edge[0]][0]}
+                {arrow}
+                {nodes[edge[1]][0]}
+              </div>
+              {edge[6] && <p>{edge[6]}</p>}
+            </>
+          ) : (
+            <>
+              {node[2] && <p>{node[2]}</p>}
+              {node[3].map(([j, s]) => (
+                <div key={s} className="atToolRow">
+                  {brand(j)}
+                  <span>{s}</span>
+                </div>
+              ))}
+            </>
+          )}
+          <div className="atStats">
+            <div>
+              {edge ? "Taken" : "Time here"}
+              <b>
+                {edge
+                  ? counts[selected - 10]
+                    ? counts[selected - 10] + "×"
+                    : "Never"
+                  : visits[selected]
+                    ? duration[selected] + "s"
+                    : "–"}
+              </b>
+            </div>
+            <div>
+              {edge ? "Share of exits" : "Entered"}
+              <b>
+                {edge
+                  ? total
+                    ? Math.round((100 * counts[selected - 10]) / total) + "%"
+                    : "–"
+                  : visits[selected]
+                    ? visits[selected] + "×"
+                    : "Not yet"}
+              </b>
+            </div>
+          </div>
+          {node && (
+            <footer className={selected === 9 ? "atEnd" : undefined}>
+              {selected === 9
+                ? "The run ends here"
+                : links.map(([a, b, s], j) =>
+                    a !== selected ? null : (
+                      <div key={j}>
+                        {s}
+                        {arrow}
+                        <b>{nodes[b][0]}</b>
+                        <span>{counts[j]}×</span>
+                      </div>
+                    ),
+                  )}
+            </footer>
+          )}
+        </section>
+      )}
+    </div>
+  );
+}
+
 function Autonomy() {
   const labels = split(
     "Read files and docs|Draft emails|Update CRM records|Send emails|Delete files|Spend money",
@@ -7587,8 +8218,8 @@ function Frame({ index, clean, big }) {
     el = useRef(null),
     inner = useRef(null);
   const base = [
-    0, 2, 3, 5, 8, 15, 18, 38, 42, 44, 52, 53, 60, 68, 77, 79, 82, 96, 116, 121,
-    150, 151, 163, 167,
+    0, 2, 3, 5, 8, 15, 18, 38, 42, 44, 52, 53, 54, 60, 68, 77, 79, 82, 96, 116,
+    121, 150, 151, 163, 167,
   ].includes(index)
     ? 894
     : screen
@@ -7697,6 +8328,7 @@ const compactIds = [
   138, 152, 157, 162, 175,
 ];
 export function Preview({ i, clean = true }) {
+  if (i === 54) return <AtlasMachine />;
   if (i === 42) return <Mailroom />;
   if (i === 52) return <TicketRouter />;
   if (i === 53) return <SequenceTimeline />;
