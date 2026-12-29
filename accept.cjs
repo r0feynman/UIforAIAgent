@@ -2333,8 +2333,63 @@ const cat = require("./catalog.json");
     await root.locator(".agCanvas").click({ position: { x: 48, y: 308 } });
     assert.equal(await root.getByRole("dialog").count(), 0);
 
+    await go(37);
+    const islandToggle = root.locator(".isToggle");
+    await islandToggle.press("Enter");
+    await button("Pause").press("Space");
+    await button("Resume").waitFor();
+    const frozen = await islandToggle.innerText();
+    await page.waitForTimeout(1150);
+    assert.equal(await islandToggle.innerText(), frozen);
+    await page.keyboard.press("Escape");
+    assert.equal(await islandToggle.getAttribute("aria-expanded"), "false");
+    assert.ok(await islandToggle.evaluate((n) => n === document.activeElement));
+    await islandToggle.press("Space");
+    await button("Resume").press("Enter");
+    await button("Pause").waitFor();
+    await button("Stop").press("Enter");
+    await root.getByText("No steps yet").waitFor();
+    await page.keyboard.press("Escape");
+    assert.equal(await islandToggle.getAttribute("aria-expanded"), "false");
+    await islandToggle.click();
+    await root.getByText("No steps yet").waitFor();
+    await root.click({ position: { x: 40, y: 320 } });
+    assert.equal(await islandToggle.getAttribute("aria-expanded"), "false");
+
+    await go(59);
+    await button("Show all").press("Enter");
+    const queuePanel = root.locator(".sqDeck");
+    await queuePanel.hover();
+    await root.getByText("Paused while you look").waitFor();
+    const queueTime = await root.locator(".sqMeta time").first().innerText();
+    await page.waitForTimeout(420);
+    assert.equal(
+      await root.locator(".sqMeta time").first().innerText(),
+      queueTime,
+    );
+    await button("Run Update a shipping address next").press("Space");
+    await button("Run Reply about a late delivery next").waitFor();
+    await button("Run Reply about a late delivery next").press("Enter");
+    await button("Remove Reply about a late delivery").press("Enter");
+    assert.equal(await root.getByRole("button", { name: /^Run / }).count(), 0);
+    await button("Remove Update a shipping address").press("Space");
+    await page.keyboard.press("Escape");
+    await root.getByText("0 waiting", { exact: true }).waitFor();
+    assert.equal(await root.getByRole("button").count(), 0);
+    await root
+      .getByText("Summarize the refund policy", { exact: true })
+      .waitFor();
+    await page.reload();
+    await tap("Show all");
+    await button("Stack").press("Escape");
+    await button("Stack").press("Space");
+    assert.equal(
+      await button("Show all").getAttribute("aria-expanded"),
+      "false",
+    );
+
     assert.deepEqual(errors, []);
-    console.log("159 interaction scenarios passed");
+    console.log("165 interaction scenarios passed");
   } finally {
     await browser.close();
   }

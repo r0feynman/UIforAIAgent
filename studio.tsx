@@ -8027,8 +8027,8 @@ function Frame({ index, clean, big }) {
     el = useRef(null),
     inner = useRef(null);
   const base = [
-    0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 15, 18, 19, 31, 38, 41, 42, 44, 52, 53,
-    54, 60, 68, 77, 79, 82, 96, 116, 121, 123, 150, 151, 163, 167,
+    0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 15, 18, 19, 31, 37, 38, 41, 42, 44, 52,
+    53, 54, 59, 60, 68, 77, 79, 82, 96, 116, 121, 123, 150, 151, 163, 167,
   ].includes(index)
     ? 894
     : screen
@@ -8157,7 +8157,8 @@ export function Preview({ i, clean = true }) {
     return <Disclosure i={i} />;
   if (i === 31) return <AgentGraph />;
   if (i === 37) return <Island />;
-  if ([48, 59].includes(i)) return <Steps i={i} />;
+  if (i === 59) return <SupportQueue />;
+  if (i === 48) return <Steps i={i} />;
   if (i === 2 || insightIds.includes(i)) return <AgentInsights i={i} />;
   if (i === 86) return <Gate />;
   if (i === 162) return <ToastDemo />;
@@ -10625,45 +10626,6 @@ function Disclosure({ i }) {
         </div>
       </div>
     </div>
-  );
-}
-function Island() {
-  const [open, O] = state(false),
-    [run, Ru] = state(0),
-    t = useClock(run ? 0 : 1000);
-  return (
-    <V c="center">
-      <B
-        style={{ borderRadius: 40, padding: 14 }}
-        aria-expanded={open}
-        act={() => O(!open)}
-      >
-        <Bot />
-        <span key={Math.floor(t / 3)} className="appear">
-          {
-            ["Reading files", "Building the page", "Checking changes"][
-              Math.floor(t / 3) % 3
-            ]
-          }
-        </span>{" "}
-        · {t}s
-      </B>
-      {open && (
-        <Box c="appear" s={{ width: 352 }}>
-          {series(3, (j) => (
-            <Head key={j} a={jobs[j + 1]} icon={<Bot n={j + 1} />} />
-          ))}
-          <R>
-            <Tag n={[0, 4, 3][run]}>
-              {["Running", "Paused", "Stopped"][run]}
-            </Tag>
-            {space}
-            <B act={() => Ru(run ? 0 : 1)}>{run ? "Resume" : "Pause"}</B>
-            <B act={() => Ru(2)}>Stop</B>
-          </R>
-        </Box>
-      )}
-    </V>
   );
 }
 function Steps({ i }) {
@@ -16288,6 +16250,248 @@ function InvoicePaper() {
             </div>
           </article>
         </div>
+      </div>
+    </div>
+  );
+}
+
+const islandTasks = [
+  "Thinking about the logout bug",
+  "Searching for “session expired”",
+  "Reading session.ts",
+  "Reading middleware.ts",
+  "Editing session.ts",
+  "Running the tests",
+  "Fixed the logout bug",
+];
+function LumenLight({ square = false, still = false }) {
+  return (
+    <i className="isLamp" aria-hidden="true" data-still={still}>
+      {Array.from({ length: 9 }, (_, j) => (
+        <i
+          key={j}
+          style={{
+            animationDelay: ((j % 3) + Math.floor(j / 3)) * 120 + "ms",
+            visibility:
+              square || [0, 2, 3, 5, 7].includes(j) ? "visible" : "hidden",
+          }}
+        />
+      ))}
+    </i>
+  );
+}
+function LumenGauge({ value, done = false }) {
+  return (
+    <svg
+      className="isGauge"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke={done ? "#00af80" : "#3388ff"}
+      strokeWidth="2"
+    >
+      {done ? (
+        <path d="m3 8 3 3 7-7" />
+      ) : (
+        <>
+          <circle cx="8" cy="8" r="6" opacity=".2" />
+          <circle
+            cx="8"
+            cy="8"
+            r="6"
+            strokeLinecap="round"
+            pathLength="100"
+            transform="rotate(-90 8 8)"
+            strokeDasharray={100 * value + " 100"}
+          />
+        </>
+      )}
+    </svg>
+  );
+}
+function Island() {
+  const host = useRef(null);
+  useLumenEscape(host, false);
+  const [opened, show] = state(false),
+    [mode, setMode] = state("active"),
+    [ms, clock] = state(0),
+    [old, setOld] = state(""),
+    island = useRef(null),
+    toggle = useRef(null);
+  const paused = mode === "paused",
+    reset = mode === "ready",
+    step = Math.min(6, Math.floor(ms / 2200)),
+    done = step === 6,
+    run = !reset && !done;
+  const status = reset
+      ? "Ready"
+      : paused
+        ? "Paused"
+        : done
+          ? "Done"
+          : "Working",
+    label = reset || paused ? status : islandTasks[step],
+    previous = useRef(label);
+  useEffect(() => {
+    if (mode !== "active") return;
+    let last = performance.now();
+    const timer = setInterval(() => {
+      const now = performance.now(),
+        diff = now - last;
+      last = now;
+      clock((v) => (v + diff) % 17400);
+    }, 40);
+    return () => clearInterval(timer);
+  }, [mode]);
+  useLayoutEffect(() => {
+    const oldTitle = previous.current;
+    previous.current = label;
+    setOld(!opened && mode === "active" && oldTitle !== label ? oldTitle : "");
+    const id = setTimeout(() => setOld(""), 300);
+    return () => clearTimeout(id);
+  }, [label, opened]);
+  useEffect(() => {
+    if (!opened) return;
+    function close(e) {
+      if (e.key !== "Escape") return;
+      e.stopPropagation();
+      e.preventDefault();
+      if (island.current.contains(document.activeElement))
+        toggle.current.focus({ preventScroll: true });
+      show(false);
+    }
+    function away(e) {
+      if (!island.current.contains(e.target)) show(false);
+    }
+    window.addEventListener("keydown", close, true);
+    window.addEventListener("pointerdown", away, true);
+    return () => {
+      window.removeEventListener("keydown", close, true);
+      window.removeEventListener("pointerdown", away, true);
+    };
+  }, [opened]);
+  const end = Math.min(6, step + 1);
+  return (
+    <div ref={host} className="isDesk">
+      <span className="isHidden" aria-live="polite">
+        Lumen: {label}
+      </span>
+      <div
+        className="isBox"
+        ref={island}
+        data-open={opened}
+        style={{
+          width: opened
+            ? 340
+            : reset
+              ? 83
+              : paused
+                ? 151
+                : [290.8, 300.8, 222, 246, 214, 213.2, 232][step],
+          height: opened ? (run ? 194 : 150) : 36,
+        }}
+      >
+        <button
+          className="isToggle"
+          ref={toggle}
+          aria-expanded={opened}
+          aria-label={
+            opened ? undefined : "Agent Lumen: " + label + ". Show details"
+          }
+          onClick={() => show((o) => !o)}
+        >
+          <LumenLight still={mode !== "active" || done} />
+          {opened ? (
+            <>
+              <b>Lumen</b>
+              <span>{status}</span>
+            </>
+          ) : (
+            <b key={label} className="isTicker">
+              {label}
+              {old && <span>{old}</span>}
+            </b>
+          )}
+          {!reset && (
+            <time>
+              0:{String(Math.min(13, Math.floor(ms / 1000))).padStart(2, "0")}
+            </time>
+          )}
+          {paused ? (
+            <i className="isPause" />
+          ) : (
+            !reset && <LumenGauge value={Math.min(ms / 13200, 1)} done={done} />
+          )}
+        </button>
+        {opened && (
+          <div className="isBody">
+            {reset ? (
+              <div className="isEmpty">No steps yet</div>
+            ) : (
+              islandTasks.slice(0, 6).map(
+                (name, j) =>
+                  j < end &&
+                  j >= end - 3 && (
+                    <div className="isRow" key={j} data-checked={j < step}>
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        stroke={
+                          j < step ? "#909090" : j === 4 ? "#fe8b37" : "#3388ff"
+                        }
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path
+                          d={
+                            j < step
+                              ? "M3 8l3 3 7-7"
+                              : [
+                                  "M4 8h.1M8 8h.1M12 8h.1",
+                                  "M13 7a5.6 5.6 0 1 0-11.2 0A5.6 5.6 0 0 0 13 7M11.5 11.5l3 3",
+                                  "M3 2h7l3 3v9H3zM6 7h4M6 10h3",
+                                  "M3 2h7l3 3v9H3zM6 7h4M6 10h3",
+                                  "M2 14l1-4 8-8 3 3-8 8z",
+                                  "M5 3l8 5-8 5z",
+                                ][j]
+                          }
+                        />
+                      </svg>
+                      <div>{name}</div>
+                      <span>
+                        {
+                          [
+                            "",
+                            "7 hits",
+                            "212 lines",
+                            "88 lines",
+                            "+12 −4",
+                            "48 passed",
+                          ][j]
+                        }
+                      </span>
+                    </div>
+                  ),
+              )
+            )}
+            {run && (
+              <div className="isActions">
+                <button onClick={() => setMode(paused ? "active" : "paused")}>
+                  {paused ? "Resume" : "Pause"}
+                </button>
+                <button
+                  onClick={() => {
+                    setMode("ready");
+                    clock(0);
+                  }}
+                >
+                  Stop
+                </button>
+              </div>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );
@@ -25141,6 +25345,320 @@ function Gate() {
       </V>
     </Grid>
   );
+}
+
+const supportTickets = [
+  [
+    "Refund order #4821",
+    "The parcel came back damaged. Check the return photos, refund $84.20 to the card and tell Arjun when it lands.",
+    28,
+    4,
+  ],
+  [
+    "Reply about a late delivery",
+    "Maya's order is three days late. Look up the carrier scan and answer with a new date and a 10% code.",
+    25,
+    2,
+  ],
+  [
+    "Update a shipping address",
+    "Sofia moved before her order shipped. Change the address with the carrier and confirm by email.",
+    40,
+    3,
+  ],
+  [
+    "Summarize the refund policy",
+    "Turn the six-page policy into a short help-center answer the chat can quote from.",
+    20,
+    1,
+  ],
+  [
+    "Cancel a subscription",
+    "Ben wants to stop his plan at the end of the month. Cancel, keep his data and send the receipt.",
+    35,
+    3,
+  ],
+  [
+    "Answer a sizing question",
+    "Lena is between an M and an L for the rain jacket. Compare her past orders with the size chart.",
+    18,
+    2,
+  ],
+  [
+    "Resend invoice #1093",
+    "Tomás never got his invoice. Find it, check the email on file and send it again as a PDF.",
+    15,
+    2,
+  ],
+  [
+    "Book a return pickup",
+    "Ines is sending back two pairs of shoes. Book a courier for Thursday and print the label.",
+    30,
+    3,
+  ],
+];
+function SupportNumber({ n, label }) {
+  return (
+    <span className="sqNumber">
+      <span aria-hidden="true">
+        {String(n)
+          .split("")
+          .map((d, j) => (
+            <i key={j}>
+              <span style={{ transform: "translateY(-" + d + "0%)" }}>
+                {Array.from({ length: 10 }, (_, k) => (
+                  <span key={k}>{k}</span>
+                ))}
+              </span>
+            </i>
+          ))}{" "}
+        {label}
+      </span>
+      <span className="isHidden">
+        {n} {label}
+      </span>
+    </span>
+  );
+}
+function SupportQueue() {
+  const [open, expand] = state(false),
+    [looking, inspect] = state(false),
+    [jobs, setJobs] = state({
+      order: [0, 1, 2],
+      elapsed: 0,
+      count: 7,
+      last: null,
+    });
+  const { order, elapsed, count, last } = jobs,
+    paused = open && looking,
+    done = elapsed >= 3930;
+  const host = useRef(null);
+  useLumenEscape(host, open);
+  useEffect(() => {
+    if (paused) return;
+    let time = performance.now();
+    const id = setInterval(() => {
+      const now = performance.now(),
+        dt = now - time;
+      time = now;
+      setJobs((j) => {
+        const next = j.elapsed + dt;
+        if (next >= 4830)
+          return {
+            last: j.order[0],
+            count: j.count + 1,
+            elapsed: next - 4830,
+            order: [...j.order.slice(1), 3 + ((j.count - 7) % 5)],
+          };
+        return { ...j, elapsed: next, last: next > 380 ? null : j.last };
+      });
+    }, 50);
+    return () => clearInterval(id);
+  }, [paused]);
+  function remove(n) {
+    setJobs((j) => ({ ...j, order: j.order.filter((k) => k !== n) }));
+    if (order.length === 2) {
+      inspect(false);
+      expand(false);
+    }
+  }
+  const current = supportTickets[order[0]][0];
+  return (
+    <div className="isDesk" ref={host}>
+      <section className="sqBox">
+        <div className="sqTop">
+          <span className="isHidden">Support queue:</span>
+          <LumenLight square />
+          <b>Lumen</b>
+          <SupportNumber n={order.length - 1} label="waiting" />
+          {order.length > 1 && (
+            <button aria-expanded={open} onClick={() => expand((o) => !o)}>
+              {open ? "Stack" : "Show all"}
+              <svg
+                width="10"
+                height="10"
+                viewBox="0 0 10 10"
+                stroke="currentColor"
+                fill="none"
+              >
+                <path d="M2 4l3 3 3-3" />
+              </svg>
+            </button>
+          )}
+        </div>
+        <div
+          className="sqDeck"
+          data-open={open}
+          onPointerEnter={() => inspect(true)}
+          onPointerLeave={() => inspect(false)}
+          style={{
+            height: open
+              ? 116 * order.length - 8
+              : 108 + Math.max(0, order.length - 1) * 8,
+          }}
+        >
+          {(last == null ? order : [last, ...order]).map((n, index) => {
+            const j = index - (last == null ? 0 : 1),
+              [name, text, seconds, tools] = supportTickets[n],
+              finished = j < 0 || (j === 0 && done),
+              front = j === 0,
+              back = !open && j > 0;
+            return (
+              <div
+                className="sqCard"
+                key={n}
+                data-back={back}
+                data-gone={j < 0}
+                style={{
+                  zIndex: 4 - j,
+                  transform:
+                    j < 0
+                      ? "translateY(-24px) scale(.97)"
+                      : open
+                        ? "translateY(" + j * 116 + "px)"
+                        : "translateY(" +
+                          j * 10 +
+                          "px) scale(" +
+                          (1 - 0.038 * j) +
+                          ")",
+                }}
+              >
+                {front && !finished ? (
+                  <LumenLight square />
+                ) : (
+                  <svg
+                    viewBox="0 0 16 16"
+                    width="14"
+                    height="14"
+                    fill={finished ? "#12b981" : "#919191"}
+                  >
+                    <path
+                      d={
+                        finished
+                          ? "m2 8 4 4 8-8-1-1-7 7-3-3z"
+                          : n === 2 || n === 7
+                            ? "M1 3h9v8H1zM10 6h2l2 3v2h-4zM3 12a1.4 1.4 0 1 1 2.8 0 1.4 1.4 0 1 1-2.8 0M10 12a1.4 1.4 0 1 1 2.8 0 1.4 1.4 0 1 1-2.8 0"
+                            : "M2 3h12v10H2zM3 5v1l5 3 5-3V5L8 8z"
+                      }
+                      fillRule="evenodd"
+                    />
+                  </svg>
+                )}
+                <div className="sqTicket">
+                  <b>{name}</b>
+                  <p>{text}</p>
+                  <div className="sqMeta">
+                    {j <= 0 ? (
+                      <LumenGauge done={finished} value={elapsed / 3930} />
+                    ) : (
+                      <i className={j === 1 ? "sqNext" : "sqWait"} />
+                    )}
+                    {finished
+                      ? "Done"
+                      : front
+                        ? "Working now"
+                        : j === 1
+                          ? "Up next"
+                          : "Queued · #3"}
+                    <time>
+                      {finished
+                        ? seconds
+                        : front
+                          ? Math.round((elapsed / 3930) * Number(seconds))
+                          : "~" + seconds}
+                      s
+                    </time>
+                    <span>{tools}</span>
+                  </div>
+                </div>
+                {open && j > 0 && (
+                  <div className="sqEdit">
+                    {j > 1 && (
+                      <button
+                        title="Run next"
+                        aria-label={"Run " + name + " next"}
+                        onClick={() =>
+                          setJobs((q) => ({
+                            ...q,
+                            order: [
+                              q.order[0],
+                              n,
+                              ...q.order.slice(1).filter((k) => k !== n),
+                            ],
+                          }))
+                        }
+                      >
+                        <svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 14 14"
+                          stroke="currentColor"
+                          fill="none"
+                        >
+                          <path d="M7 12V2M3 6l4-4 4 4" />
+                        </svg>
+                      </button>
+                    )}
+                    <button
+                      title="Remove"
+                      aria-label={"Remove " + name}
+                      onClick={() => remove(n)}
+                    >
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 14 14"
+                        stroke="currentColor"
+                        fill="none"
+                      >
+                        <path d="m3 3 8 8m0-8-8 8" />
+                      </svg>
+                    </button>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+        <div className="sqFoot">
+          <SupportNumber n={count} label="done today" />
+          <span data-paused={paused}>
+            {paused ? "Paused while you look" : "Runs one at a time"}
+          </span>
+        </div>
+        <span aria-live="polite" className="isHidden">
+          {done ? current + " done" : "Working on " + current}
+        </span>
+      </section>
+    </div>
+  );
+}
+function useLumenEscape(host, active) {
+  const recent = useRef(false);
+  useEffect(() => {
+    const root = host.current;
+    if (!root.closest(".detail")) return;
+
+    const check = (e) => {
+      recent.current = root.contains(e.target);
+    };
+    const esc = (e) => {
+      if (
+        e.key === "Escape" &&
+        (root.contains(e.target) ||
+          (e.target === document.body && (recent.current || active)))
+      )
+        e.stopPropagation();
+    };
+    document.addEventListener("pointerdown", check, true);
+    document.addEventListener("focusin", check, true);
+    window.addEventListener("keydown", esc, true);
+    return () => {
+      document.removeEventListener("pointerdown", check, true);
+      document.removeEventListener("focusin", check, true);
+      window.removeEventListener("keydown", esc, true);
+    };
+  }, [active]);
 }
 
 const railMenus = {
