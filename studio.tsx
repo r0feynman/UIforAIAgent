@@ -699,59 +699,6 @@ function Art({ i }) {
   );
 }
 
-function Monitor() {
-  const [fold, F] = state(false),
-    [paused, P] = state(false),
-    [cancelled, C] = state(false),
-    [log, L] = state(false),
-    t = useClock(paused || cancelled ? 0 : 1000);
-  const tasks = split(
-    "Read the release notes|Collect open issues|Check dependencies|Prepare draft",
-  );
-  return (
-    <Box>
-      <Head
-        a="Claude Opus 5.5"
-        b={"Release agent · " + t + "s"}
-        icon={<Brand />}
-      >
-        <Tag n={cancelled ? 3 : paused ? 4 : 0} />
-        <B aria-label={fold ? "Expand" : "Fold away"} act={() => F(!fold)}>
-          <G n={fold ? 15 : 7} />
-        </B>
-      </Head>
-      {!fold && (
-        <V c="appear">
-          <R c="soft">
-            <Brand n={1} />
-            {tasks[Math.floor(t / 4) % 4]}
-            {space}0:{String(t % 60).padStart(2, "0")}
-          </R>
-          <Bar v={(t * 6) % 100} h={4} />
-          <small>✓　Compared 32 commits</small>
-          <small>✓　Collected 14 issues</small>
-          <R>
-            <B disabled={cancelled} act={() => P(!paused)}>
-              {paused ? "Resume" : "Pause"}
-            </B>
-            <B act={() => C(!cancelled)}>{cancelled ? "Restart" : "Cancel"}</B>
-            {space}
-            <B act={() => L(!log)}>{log ? "Close" : "Log"}</B>
-          </R>
-          {log && (
-            <V c="soft appear">
-              {tasks.map((s, j) => (
-                <small key={s}>
-                  00:{j * 4} · {s}
-                </small>
-              ))}
-            </V>
-          )}
-        </V>
-      )}
-    </Box>
-  );
-}
 function Issues() {
   const [v, S] = state(0),
     [mode, M] = state(0),
@@ -6203,7 +6150,7 @@ function Frame({ index, clean, big }) {
     art = index >= 176 && index <= 196,
     el = useRef(null),
     inner = useRef(null);
-  const base = [0, 5, 8, 18, 68, 77, 79, 82, 116].includes(index)
+  const base = [0, 5, 8, 18, 44, 68, 77, 79, 82, 116].includes(index)
     ? 894
     : screen
       ? 1300
@@ -14011,6 +13958,547 @@ function Measurement({ i }) {
         </Grid>
       )}
     </V>
+  );
+}
+
+const supportFlow = [
+  [
+    "Reading the customer thread",
+    "Read the customer thread",
+    "Slack",
+    -2,
+    2000,
+    "12 messages describe a duplicate charge on one order.",
+    "#support › Maria Lopez",
+  ],
+  [
+    "Looking up the refund policy",
+    "Found the refund policy",
+    "Notion",
+    3,
+    2100,
+    "Duplicate charges qualify for a full refund without approval.",
+    "Policies / Refunds",
+  ],
+  [
+    "Checking the orders sheet",
+    "Orders sheet was locked",
+    "Google Drive",
+    14,
+    2250,
+    "The sheet was in use when the lookup started.",
+    "Orders 2026 › October",
+  ],
+  [
+    "Checking the orders sheet",
+    "Matched order #20931",
+    "Google Drive",
+    14,
+    2050,
+    "Order #20931 shows two charges of $129 one minute apart.",
+    "Orders 2026 › October",
+  ],
+  [
+    "Writing the reply",
+    "Wrote the reply",
+    "Edit",
+    -1,
+    2780,
+    "Apologized and explained that the $129 refund should arrive in 3 to 5 days.",
+    "",
+  ],
+  [
+    "Closing SUP-4821",
+    "Closed SUP-4821",
+    "Linear",
+    2,
+    1320,
+    "Closed the refund ticket after sending the reply.",
+    "SUP-4821",
+  ],
+];
+
+const releaseFlow = [
+  [
+    "Collecting the v3.2 issues",
+    "Collected 14 issues",
+    "Linear",
+    2,
+    1700,
+    "14 completed issues in v3.2 cover 9 features and 5 fixes. Two remain for v3.3.",
+    "cycle:v3.2 status:done",
+  ],
+  [
+    "Comparing v3.1…main",
+    "Compared 38 commits",
+    "GitHub",
+    1,
+    2350,
+    "Matched all 38 commits by 6 contributors since v3.1 to their corresponding issues.",
+    "git log v3.1..main --oneline",
+  ],
+  [
+    "Drafting the release notes",
+    "Drafted the release notes",
+    "Notion",
+    3,
+    2840,
+    "The notes lead with two breaking changes and group the rest by area.",
+    "Releases / v3.2",
+  ],
+  [
+    "Building the preview",
+    "Built the preview in 41s",
+    "Terminal",
+    -1,
+    2650,
+    "The build passed without warnings. All three high-traffic routes passed the preview checks.",
+    "npm run build && npm run smoke",
+  ],
+  [
+    "Publishing v3.2.0",
+    "Published v3.2.0",
+    "GitHub",
+    1,
+    1640,
+    "Tagged the main branch and attached the notes to the published release.",
+    "gh release create v3.2.0 --latest",
+  ],
+  [
+    "Announcing in #releases",
+    "Announced in #releases",
+    "Slack",
+    -2,
+    1330,
+    "Shared and pinned the highlights with a link to the full notes.",
+    "#releases",
+  ],
+];
+function ReleaseIcon({ n, steps: releaseSteps }) {
+  const icon = releaseSteps[n]?.[3];
+  return (
+    <span className="rmIcon">
+      {icon >= 0 ? (
+        <Brand n={icon} z={12} />
+      ) : icon === -2 ? (
+        <i className="rmSlack" />
+      ) : (
+        <G n={22} z={12} />
+      )}
+    </span>
+  );
+}
+function Monitor() {
+  const [time, tick] = state(0),
+    [pause, stop] = state(false),
+    [fold, pack] = state(false),
+    [cancel, abort] = state(false),
+    [grant, allow] = state(null),
+    [detail, show] = state(-1),
+    [idle, rest] = state(false);
+  const base = useRef(null),
+    toggle = useRef(null),
+    steps = useRef(null),
+    opener = useRef(null),
+    dismiss = useRef(null),
+    returning = useRef(false);
+  const [support, second] = state(false);
+  const releaseSteps = support ? supportFlow : releaseFlow,
+    model = support ? "GPT-5" : "Claude Opus 5.5";
+  const checkAt = support ? 6350 : 9540,
+    launch = grant ?? (support ? 10450 : 16160),
+    finish = launch + (support ? 6150 : 2970);
+  const ends = support
+    ? [2000, 4100, checkAt, launch + 2050, launch + 4830, finish]
+    : [1700, 4050, 6890, checkAt, launch + 1640, finish];
+  const n = ends.filter((x) => time >= x).length;
+  const failed = support && n === 3 && time < launch && !cancel,
+    gate = !support && n === 4 && time < launch && !cancel,
+    done = n === 6,
+    active = !cancel && !done && !idle;
+  const status = failed
+    ? "Failed"
+    : idle
+      ? "Idle"
+      : cancel
+        ? "Cancelled"
+        : done
+          ? "Finished"
+          : pause
+            ? "Paused"
+            : gate
+              ? "Needs you"
+              : "Running";
+  const stamp = (t) =>
+    Math.floor(t / 60000) +
+    ":" +
+    String(Math.floor(t / 1000) % 60).padStart(2, "0");
+  const start = (j) => (j === (support ? 3 : 4) ? launch : j ? ends[j - 1] : 0);
+  const cost = support
+    ? (
+        (Math.min(time, checkAt) + Math.max(0, time - launch)) *
+        0.00000362
+      ).toFixed(3)
+    : (
+        Math.min(time, checkAt) * 0.00000585 +
+        Math.max(0, Math.min(time, launch) - checkAt) * 0.00000077 +
+        Math.max(0, time - launch) * 0.0000058
+      ).toFixed(3);
+  const current = failed
+    ? "The orders sheet is locked"
+    : idle
+      ? "No task yet"
+      : cancel
+        ? "Cancelled after " + Math.floor(time / 1000) + "s"
+        : done
+          ? "Finished in " + Math.floor(time / 1000) + "s"
+          : gate
+            ? "Ready to ship"
+            : releaseSteps[n][0];
+  const declined = !support && cancel && n === 4 && time < launch;
+  const count = idle ? 0 : cancel && !declined ? n + 1 : n;
+  const total = cancel && !declined ? count : support && time < launch ? 5 : 6;
+  const title = (j) => releaseSteps[j][j < n ? 1 : 0],
+    took = (j) => Math.max(0, Math.min(time, ends[j]) - start(j));
+  const seconds = (ms) => (ms / 1000).toFixed(1) + "s";
+  const indices = Array.from({ length: count }, (_, k) => count - 1 - k);
+  const tool = detail >= 0 && releaseSteps[detail];
+  function reset() {
+    second((v) => !v);
+    rest(false);
+    abort(false);
+    stop(false);
+    show(-1);
+    allow(null);
+    tick(0);
+  }
+  useEffect(() => {
+    if (pause || !active) return;
+    let last = performance.now();
+    let timer;
+    const update = (now) => {
+      const delta = now - last;
+      last = now;
+      tick((t) => Math.min(finish, t + Math.max(0, delta)));
+      timer = requestAnimationFrame(update);
+    };
+    timer = requestAnimationFrame(update);
+    return () => cancelAnimationFrame(timer);
+  }, [pause, active, finish]);
+  useEffect(() => {
+    if (active) return;
+    const timer = setTimeout(
+      () => {
+        if (idle) reset();
+        else {
+          rest(true);
+          show(-1);
+          abort(false);
+          tick(0);
+          allow(null);
+        }
+      },
+      idle ? 2430 : cancel ? 4460 : 5360,
+    );
+    return () => clearTimeout(timer);
+  }, [active, idle, cancel]);
+  useLayoutEffect(() => {
+    if (returning.current) {
+      toggle.current?.focus({ preventScroll: true });
+      returning.current = false;
+    }
+  }, [fold]);
+  useLayoutEffect(() => {
+    if (detail >= 0) dismiss.current?.focus({ preventScroll: true });
+  }, [detail]);
+  function flip() {
+    show(-1);
+    returning.current = true;
+    pack(!fold);
+  }
+  function close() {
+    show(-1);
+    opener.current?.focus({ preventScroll: true });
+  }
+  function decide(ok) {
+    show(-1);
+    if (ok) allow(time);
+    else abort(true);
+  }
+  function keys(e) {
+    if (e.key === "Escape") {
+      e.stopPropagation();
+      if (detail >= 0) {
+        e.preventDefault();
+        close();
+      } else if (gate) {
+        e.preventDefault();
+        decide(false);
+      }
+    } else if (gate && e.key === "Enter" && e.target === e.currentTarget) {
+      e.preventDefault();
+      decide(true);
+    }
+  }
+  useEffect(() => {
+    function outside(e) {
+      if (!e.target.closest(".rmInfo,.rmHistory button")) show(-1);
+    }
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, []);
+  const progress =
+    failed || cancel || gate || done ? count : Math.min(6, n + 1);
+  return (
+    <div className="rmStage">
+      {fold ? (
+        <button
+          ref={toggle}
+          className={pause ? "rmFold paused" : "rmFold"}
+          title={
+            model +
+            ": " +
+            status +
+            (status === "Running" ? " – " + current : "")
+          }
+          aria-label={
+            model +
+            ": " +
+            status +
+            (status === "Running" ? " – " + current : "") +
+            " – open"
+          }
+          aria-expanded={false}
+          onClick={flip}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") e.stopPropagation();
+          }}
+        >
+          <span className="rmBrand">
+            {support ? <i className="rmModel" /> : <Brand z={14} />}
+          </span>
+          <b>{model}</b>
+          <span className="rmFoldIcon">
+            <ReleaseIcon steps={releaseSteps} n={Math.min(5, n)} />
+          </span>
+          <span className="rmPeek">
+            {[
+              ...indices.slice(0, 1),
+              ...(!done && !cancel && !idle ? [n] : []),
+            ].map((j) => (
+              <span key={j}>
+                {title(j)}
+                <span>
+                  {releaseSteps[j][2]} · {seconds(took(j))}
+                </span>
+              </span>
+            ))}
+          </span>
+          {stamp(time)}
+        </button>
+      ) : (
+        <section
+          ref={base}
+          className="rmPanel"
+          data-state={status}
+          tabIndex={gate ? 0 : undefined}
+          aria-label={gate ? model + ": Needs you – Ready to ship" : undefined}
+          onKeyDown={keys}
+        >
+          <header>
+            <span className="rmBrand">
+              {support ? <i className="rmModel" /> : <Brand z={14} />}
+            </span>
+            <div>
+              <b>{model}</b>
+              <small>
+                {support
+                  ? "Support agent · ticket #4821"
+                  : "Release agent · web-app v3.2"}
+              </small>
+            </div>
+            {!idle && <span className="rmCost">${cost}</span>}
+            <span
+              className="rmState"
+              style={{
+                width: {
+                  Running: 66,
+                  Paused: 62,
+                  Cancelled: 73,
+                  Finished: 67,
+                  Failed: 53,
+                  Idle: 39,
+                  "Needs you": 79,
+                }[status],
+              }}
+            >
+              <span key={status}>{status}</span>
+            </span>
+            <button
+              ref={toggle}
+              aria-expanded={true}
+              aria-label="Fold away"
+              onClick={flip}
+            >
+              <G n={15} z={11} />
+            </button>
+          </header>
+          <div className="rmAction">
+            {(gate || active) && (
+              <ReleaseIcon steps={releaseSteps} n={Math.min(5, n)} />
+            )}
+            <b key={String(current) + status}>
+              {pause ? "Paused · " : ""}
+              {current}
+            </b>
+            {gate && <code>{releaseSteps[4][6]}</code>}
+            {done && (
+              <span>
+                {support
+                  ? "Refund sent · ticket closed"
+                  : "v3.2.0 is live · 14 changes"}
+              </span>
+            )}
+            {active && <time>{stamp(time)}</time>}
+          </div>
+          <div className="rmProgress">
+            {!idle &&
+              Array.from({ length: Math.min(6, n + 1) }, (_, j) => (
+                <i
+                  key={j}
+                  style={{
+                    flexGrow:
+                      j < n
+                        ? releaseSteps[j][4]
+                        : gate
+                          ? 440
+                          : Math.max(time - start(j), 45),
+                  }}
+                />
+              ))}
+          </div>
+          <ol
+            className="rmHistory"
+            ref={steps}
+            tabIndex={count > 3 ? 0 : undefined}
+            aria-label="Finished steps"
+            style={{ height: Math.min(3, count) * 26 }}
+          >
+            {indices.map((j) => (
+              <li key={j}>
+                <button
+                  aria-label={title(j) + " – details"}
+                  aria-expanded={detail === j}
+                  onClick={(e) => {
+                    if (detail === j) close();
+                    else {
+                      opener.current = e.currentTarget;
+                      show(j);
+                    }
+                  }}
+                >
+                  <ReleaseIcon steps={releaseSteps} n={j} />
+                  {title(j)}
+                  <span>
+                    {support && j === 2 ? "Failed" : seconds(took(j))}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ol>
+          {tool && (
+            <div
+              className="rmInfo"
+              role="dialog"
+              aria-label={title(detail)}
+              tabIndex={-1}
+              style={{ top: 152 + Math.min(2, indices.indexOf(detail)) * 26 }}
+            >
+              <header>
+                <ReleaseIcon steps={releaseSteps} n={detail} />
+                <div>
+                  <b>{title(detail)}</b>
+                  <small>{tool[2]}</small>
+                </div>
+                <button ref={dismiss} aria-label="Close" onClick={close}>
+                  <G n={17} z={10} />
+                </button>
+              </header>
+              <div>
+                {[
+                  ["Started", "+" + stamp(start(detail))],
+                  ["Took", seconds(took(detail))],
+                  [
+                    "Share",
+                    Math.round(
+                      (100 * took(detail)) /
+                        Math.max(
+                          1,
+                          Math.min(time, checkAt) + Math.max(0, time - launch),
+                        ),
+                    ) + "%",
+                  ],
+                  ["State", support && detail === 2 ? "Failed" : "Done"],
+                ].map(([k, v]) => (
+                  <span key={k}>
+                    <small>{k}</small>
+                    <b>{v}</b>
+                  </span>
+                ))}
+              </div>
+              <p>{tool[5]}</p>
+              {tool[6] && <code>{tool[6]}</code>}
+            </div>
+          )}
+          <footer>
+            {failed ? (
+              <button key="retry" className="rmRun" onClick={() => allow(time)}>
+                Try again
+              </button>
+            ) : gate ? (
+              <>
+                <button key="decline" onClick={() => decide(false)}>
+                  Decline <kbd>Esc</kbd>
+                </button>
+                <button
+                  key="allow"
+                  className="rmAllow"
+                  onClick={() => decide(true)}
+                >
+                  Allow <kbd>⏎</kbd>
+                </button>
+              </>
+            ) : active ? (
+              <>
+                <button
+                  className="rmRun"
+                  onClick={() => {
+                    stop(!pause);
+                  }}
+                >
+                  <G n={pause ? 27 : 26} z={10} />
+                  {pause ? "Resume" : "Pause"}
+                </button>
+                <button
+                  className="rmRun"
+                  onClick={() => {
+                    stop(false);
+                    abort(true);
+                  }}
+                >
+                  <G n={17} z={10} />
+                  Cancel
+                </button>
+              </>
+            ) : null}
+            <span>{!idle && progress + "/" + total}</span>
+            <button className="rmLog">
+              Log <G n={7} z={11} />
+            </button>
+          </footer>
+        </section>
+      )}
+    </div>
   );
 }
 

@@ -364,6 +364,27 @@ const cat = require("./catalog.json");
       "true",
     );
 
+    await go(44);
+    await tap("Pause");
+    await tap("Fold away");
+    const pausedMonitor = button("Claude Opus 5.5: Paused – open");
+    await pausedMonitor.waitFor();
+    assert.ok(
+      await pausedMonitor.evaluate((n) => n === document.activeElement),
+    );
+    await pausedMonitor.press("Enter");
+    await button("Resume").press("Space");
+    await button("Cancel").press("Enter");
+    const cancelledStep = root
+      .getByRole("button", { name: / – details$/ })
+      .first();
+    await cancelledStep.press("Enter");
+    await root.locator('button[aria-label="Close"]:focus').waitFor();
+    await page.keyboard.press("Escape");
+    assert.ok(
+      await cancelledStep.evaluate((n) => document.activeElement === n),
+    );
+    assert.equal(await root.getByRole("dialog").count(), 0);
     await go(79);
     const research = root
       .locator('div[aria-label^="Researcher to Orchestrator"]')
@@ -873,7 +894,7 @@ const cat = require("./catalog.json");
     assert.ok(leftNode.x + leftNode.width < rightNode.x);
 
     assert.deepEqual(errors, []);
-    console.log("49 interaction scenarios passed");
+    console.log("50 interaction scenarios passed");
   } finally {
     await browser.close();
   }
