@@ -9893,7 +9893,7 @@ function Frame({ index, clean, big }) {
   const base = [
     0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 15, 18, 19, 31, 37, 38, 41, 42, 44, 48,
     52, 53, 54, 59, 60, 65, 67, 68, 71, 75, 77, 78, 79, 82, 84, 96, 116, 121,
-    123, 128, 132, 135, 144, 145, 150, 151, 155, 163, 167,
+    123, 128, 132, 135, 144, 145, 150, 151, 155, 162, 163, 167,
   ].includes(index)
     ? 894
     : screen
@@ -9999,7 +9999,7 @@ const wideIds = [
 ];
 const compactIds = [
   32, 34, 36, 37, 38, 44, 56, 57, 58, 59, 66, 69, 80, 84, 105, 117, 118, 129,
-  138, 152, 157, 162, 175,
+  138, 152, 157, 175,
 ];
 export function Preview({ i, clean = true }) {
   if (i === 123) return <MemoryMap />;
@@ -12492,87 +12492,6 @@ function Disclosure({ i }) {
         </div>
       </div>
     </div>
-  );
-}
-function ToastDemo() {
-  const [list, L] = state([{ id: 1, text: "Draft saved" }]),
-    [open, O] = state(false),
-    x = useRef(0);
-  const drop = (id) => L((a) => a.filter((b) => b.id !== id));
-  function add(sync) {
-    let id = Date.now();
-    L((a) => [
-      { id, text: sync ? "Syncing…" : "Draft saved" },
-      ...a.slice(0, 3),
-    ]);
-    if (sync)
-      setTimeout(
-        () =>
-          L((a) =>
-            a.map((b) => (b.id === id ? { id, text: "Sync complete" } : b)),
-          ),
-        760,
-      );
-  }
-  useEffect(() => {
-    if (!list.length || open) return;
-    let t = setTimeout(() => drop(list.at(-1).id), 4000);
-    return () => clearTimeout(t);
-  }, [open, list]);
-  return (
-    <V>
-      <R c="center">
-        <B act={() => add(false)}>Save draft</B>
-        <B act={() => add(true)}>Sync</B>
-      </R>
-      <div
-        style={{
-          height: open ? Math.max(100, list.length * 66) : 105,
-          position: "relative",
-          transition: "height 320ms",
-        }}
-        onMouseEnter={() => O(true)}
-        onMouseLeave={() => O(false)}
-      >
-        {list.map(({ id, text }, j) => (
-          <Box
-            key={id}
-            c="appear"
-            s={{
-              position: "absolute",
-              width: "100%",
-              touchAction: "pan-y",
-              top: j * (open ? 66 : 11),
-              zIndex: 5 - j,
-              padding: 10,
-              scale: open ? 1 : 1 - j * 0.045,
-              transition: "scale 440ms,top 320ms,translate 160ms",
-            }}
-            onPointerDown={(e) => {
-              if (!e.target.closest("button")) {
-                x.current = e.clientX;
-                e.currentTarget.setPointerCapture(e.pointerId);
-              }
-            }}
-            onPointerMove={(e) => {
-              if (e.currentTarget.hasPointerCapture(e.pointerId))
-                e.currentTarget.style.translate =
-                  e.clientX - x.current + "px 0";
-            }}
-            onPointerUp={(e) => {
-              if (e.currentTarget.hasPointerCapture(e.pointerId)) {
-                if (Math.abs(e.clientX - x.current) > 68) drop(id);
-                e.currentTarget.style.translate = "0 0";
-              }
-            }}
-          >
-            <Head a={text} icon={<G n={text.includes("…") ? 16 : 12} />}>
-              <B act={() => drop(id)}>×</B>
-            </Head>
-          </Box>
-        ))}
-      </div>
-    </V>
   );
 }
 
@@ -38719,6 +38638,419 @@ function controlLabel(children: React.ReactNode): string {
     .join("")
     .trim();
 }
+const toastMessages = [
+  ["Draft saved", "Q3 Board Report · all changes kept"],
+  ["File moved to trash", "Budget-2027.xlsx"],
+  ["Uploading report…", "Q3-Board-Report.pdf · 4.2 MB"],
+  ["Syncing with Google Drive…", ""],
+  ["Report uploaded", "Shared with 4 people in Finance"],
+  ["Couldn't sync", "Google Drive didn't respond. Try again in a minute."],
+  ["File restored", "Budget-2027.xlsx is back in Reports"],
+];
+type ToastEntry = {
+  id: number;
+  kind: number;
+  life: number;
+  old?: number;
+  closing?: boolean;
+};
+function ToastDemo() {
+  const [items, set] = state<ToastEntry[]>([]),
+    [over, hover] = state(false),
+    [focus, aim] = state(false),
+    [say, speak] = state(""),
+    [error, alertUser] = state("");
+  const panel = useRef<HTMLElement | null>(null),
+    previous = useRef<HTMLElement | null>(null);
+  const next = useRef(0),
+    ids = useRef(new Set<ReturnType<typeof setTimeout>>()),
+    available = useRef(new Set<number>());
+  const clock = useRef(
+    new Map<
+      number,
+      { left: number; at: number; task?: ReturnType<typeof setTimeout> }
+    >(),
+  );
+  const expanded = over || focus,
+    paused = useRef(false);
+  const pending = useRef<number | null>(null),
+    drag = useRef<{ x: number; y: number; id: number } | null>(null);
+  function later(delay: number, fn: () => void) {
+    const t = setTimeout(() => {
+      ids.current.delete(t);
+      fn();
+    }, delay);
+    ids.current.add(t);
+    return t;
+  }
+  function remove(id: number) {
+    if (!available.current.delete(id)) return;
+    clearTimeout(clock.current.get(id)?.task);
+    clock.current.delete(id);
+    set((rows) => rows.map((t) => (t.id === id ? { ...t, closing: true } : t)));
+    later(430, () => set((rows) => rows.filter((t) => t.id !== id)));
+  }
+  function expire(id: number, left: number) {
+    const entry = {
+      left,
+      at: performance.now(),
+      task: paused.current ? undefined : later(left, () => remove(id)),
+    };
+    clock.current.set(id, entry);
+  }
+  function announce(k: number) {
+    const line = toastMessages[k].join("");
+    if (k === 5) alertUser(line);
+    else speak(line);
+  }
+  function push(kind: number, automatic = false) {
+    const id = ++next.current;
+    const life = automatic ? 9000 : 4000;
+    available.current.add(id);
+    set((rows) => [{ id, kind, life }, ...rows]);
+    announce(kind);
+    if (kind === 2 || kind === 3) {
+      later(kind === 2 ? 2400 : 2200, () => {
+        if (!available.current.has(id)) return;
+        const changed = kind + 2;
+        set((rows) =>
+          rows.map((t) =>
+            t.id === id ? { ...t, kind: changed, old: kind } : t,
+          ),
+        );
+        announce(changed);
+        expire(id, life);
+        later(340, () =>
+          set((rows) =>
+            rows.map((t) => (t.id === id ? { ...t, old: undefined } : t)),
+          ),
+        );
+      });
+    } else expire(id, life);
+  }
+  useEffect(() => {
+    paused.current = expanded;
+    const visible = new Set(
+      items
+        .filter((t) => !t.closing)
+        .slice(0, 3)
+        .map((t) => t.id),
+    );
+    for (const [id, t] of clock.current) {
+      if (expanded || !visible.has(id)) {
+        if (t.task) {
+          clearTimeout(t.task);
+          ids.current.delete(t.task);
+          t.left = Math.max(1, t.left - (performance.now() - t.at));
+          t.task = undefined;
+        }
+      } else if (!t.task) expire(id, t.left);
+    }
+    if (pending.current !== null) {
+      const el = panel.current?.querySelector<HTMLElement>(
+        'li[data-note="' + pending.current + '"]:not([inert])',
+      );
+      if (el) {
+        pending.current = null;
+        el.focus({ preventScroll: true });
+      }
+    }
+  }, [expanded, items]);
+  useEffect(() => {
+    const timers = ids.current;
+    [0, 1, 2].forEach((k) => later(500 + k * 800, () => push(k, true)));
+    return () => {
+      timers.forEach(clearTimeout);
+      timers.clear();
+      available.current.clear();
+      clock.current.clear();
+    };
+  }, []);
+  function moveToAlert() {
+    const root = panel.current;
+    if (!root) return;
+    if (!root.contains(document.activeElement))
+      previous.current = document.activeElement as HTMLElement;
+    root
+      .querySelector<HTMLElement>("li:not([inert])")
+      ?.focus({ preventScroll: true });
+  }
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => {
+      const root = panel.current;
+      if (!root?.closest(".detail")) return;
+      if (e.key === "F8") {
+        e.preventDefault();
+        moveToAlert();
+      }
+      if (e.key === "Escape") {
+        if (
+          items.some((t) => !t.closing) ||
+          root.parentElement?.contains(e.target as Node)
+        )
+          e.preventDefault();
+        const row = (e.target as HTMLElement).closest("li[data-note]");
+        if (row && root.contains(row)) {
+          e.preventDefault();
+          const id = Number(row.getAttribute("data-note")),
+            pos = items.filter((t) => !t.closing).findIndex((t) => t.id === id);
+          const left = items.filter((t) => t.id !== id && !t.closing);
+          const dest = left[Math.min(pos, left.length - 1, 2)];
+          remove(id);
+          if (dest) pending.current = dest.id;
+          else if (previous.current && previous.current !== document.body)
+            previous.current.focus({ preventScroll: true });
+          else (document.activeElement as HTMLElement)?.blur();
+        }
+      }
+    };
+    document.addEventListener("keydown", key, true);
+    return () => document.removeEventListener("keydown", key, true);
+  }, [items]);
+  const open = items.filter((t) => !t.closing).slice(0, 3);
+  const height = (kind: number) => (kind === 3 ? 48 : kind === 5 ? 92 : 70);
+  const size = open.length
+    ? expanded
+      ? open.reduce((n, t) => n + height(t.kind), 0) + 11.5 * (open.length - 1)
+      : height(open[0].kind) + 11 * (open.length - 1)
+    : 0;
+  function glyph(k: number) {
+    return (
+      <svg
+        width="17"
+        height="17"
+        viewBox="0 0 18 18"
+        stroke="currentColor"
+        strokeWidth="1.25"
+        strokeLinejoin="round"
+        strokeLinecap="round"
+        fill="none"
+        aria-hidden="true"
+      >
+        {k === 0 ? (
+          <path d="M3 3h10l2 2v10H3zM6 3v5h6V3M6 15v-4h6v4" />
+        ) : k === 1 ? (
+          <path d="M3 5h12M5 5l1 10h6l1-10M7 5V3h4v2M8 8v4m2-4v4" />
+        ) : k === 2 ? (
+          <path d="M3 11v4h12v-4M9 12V3M5 7l4-4 4 4" />
+        ) : k === 3 ? (
+          <path d="M3 9a6 6 0 0 1 10-4l2 2m0-4v4h-4m4 2a6 6 0 0 1-10 4l-2-2m0 4v-4h4" />
+        ) : k === 7 ? (
+          <path d="M4 2h7l3 3v11H4zM10 2v4h4M7 9h4m-4 3h3" />
+        ) : k === 8 ? (
+          <path className="ntSpin" d="M16 9a7 7 0 0 1-7 7" />
+        ) : (
+          <>
+            <circle cx="9" cy="9" r="7" opacity=".23" />
+            <path d={k === 5 ? "M9 5v4m0 3h.1" : "M6 9l2 2 4-4"} />
+          </>
+        )}
+      </svg>
+    );
+  }
+  function message(k: number) {
+    const [title, description] = toastMessages[k];
+    return (
+      <div className="ntText" data-kind={k} key={k}>
+        <span data-icon={k}>
+          {glyph(k === 1 ? 1 : k === 2 || k === 3 ? 8 : k === 5 ? 5 : 4)}
+        </span>
+        <div>
+          <strong>{title}</strong>
+          {description && <div>{description}</div>}
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div className="isDesk ntDemo">
+      <div className="ntFile">
+        <div className="ntHead">
+          <i>{glyph(7)}</i>
+          <div>
+            <strong>Q3 Board Report</strong>
+            <div>Finance · edited 2 min ago</div>
+          </div>
+        </div>
+        <div className="ntActions">
+          {["Save draft", "Delete file", "Upload report", "Sync"].map(
+            (label, j) => (
+              <button key={j} onClick={() => push(j)}>
+                {glyph(j)}
+                {label}
+              </button>
+            ),
+          )}
+        </div>
+      </div>
+      <div className="ntHint">
+        Press <kbd>F8</kbd> to jump to notifications
+      </div>
+      <section
+        className="ntStack"
+        aria-label="Notifications (F8)"
+        tabIndex={-1}
+        ref={panel}
+        data-expanded={expanded}
+        style={{ height: size }}
+        onMouseEnter={() => hover(true)}
+        onMouseLeave={() => hover(false)}
+        onFocus={() => aim(true)}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node)) aim(false);
+        }}
+      >
+        <ol>
+          {items.map((row, j) => {
+            const { id, kind, life, closing } = row;
+            const index = closing
+              ? j
+              : items.slice(0, j).filter((t) => !t.closing).length;
+            const top = expanded
+              ? open
+                  .slice(0, index)
+                  .reduce((n, t) => n + height(t.kind) + 11.49, 0)
+              : index * (11 + height(open[0]?.kind ?? kind) * 0.05);
+            const zoom = expanded ? 1 : Math.max(0.85, 1 - index * 0.049);
+            const h =
+              expanded || !open.length ? height(kind) : height(open[0].kind);
+            return (
+              <li
+                key={id}
+                data-note={id}
+                data-closing={!!closing}
+                inert={index > 2 || closing || undefined}
+                tabIndex={0}
+                style={{
+                  height: h,
+                  zIndex: Math.max(1, 90 - j),
+                  transform:
+                    "translate(" +
+                    (index && !expanded ? 0.14 : 0) +
+                    "px," +
+                    top +
+                    "px) scale(" +
+                    (closing ? zoom * 0.98 : zoom) +
+                    ")",
+                  opacity: closing || index > 2 ? 0 : 1,
+                }}
+                onPointerDown={(e) => {
+                  if (
+                    e.button !== 0 ||
+                    (e.target as HTMLElement).closest("button")
+                  )
+                    return;
+                  drag.current = { id, x: e.clientX, y: e.clientY };
+                  e.currentTarget.setPointerCapture(e.pointerId);
+                }}
+                onPointerMove={(e) => {
+                  const d = drag.current;
+                  if (!d || d.id !== id) return;
+                  const x = e.clientX - d.x,
+                    y = e.clientY - d.y;
+                  const el = e.currentTarget.firstElementChild as HTMLElement;
+                  const side = Math.abs(x) > Math.abs(y);
+                  el.style.transform = side
+                    ? "translateX(" + x * 1.1 + "px)"
+                    : "translateY(" +
+                      (y < 0 ? y * 1.1 : Math.pow(y, 0.617)) +
+                      "px)";
+                  el.style.opacity = String(
+                    1 -
+                      Math.min(
+                        0.65,
+                        Math.max(0, side ? Math.abs(x) : -y) / 420,
+                      ),
+                  );
+                }}
+                onPointerCancel={(e) => {
+                  drag.current = null;
+                  const el = e.currentTarget.firstElementChild as HTMLElement;
+                  el.style.transform = "";
+                  el.style.opacity = "";
+                }}
+                onPointerUp={(e) => {
+                  const d = drag.current;
+                  if (!d || d.id !== id) return;
+                  drag.current = null;
+                  const x = e.clientX - d.x,
+                    y = e.clientY - d.y;
+                  const el = e.currentTarget.firstElementChild as HTMLElement;
+                  if (
+                    (Math.abs(x) > Math.abs(y) && Math.abs(x) > 64) ||
+                    (Math.abs(x) <= Math.abs(y) && y < -64)
+                  ) {
+                    el.dataset.swipe = "true";
+                    el.style.transform =
+                      Math.abs(x) > Math.abs(y)
+                        ? "translateX(" + Math.sign(x) * 480 + "px)"
+                        : "translateY(-180px)";
+                    el.style.opacity = "0";
+                    remove(id);
+                  } else {
+                    el.style.transform = "";
+                    el.style.opacity = "";
+                  }
+                }}
+              >
+                <div className="ntCard">
+                  {message(kind)}
+                  {row.old !== undefined && (
+                    <div className="ntOld">{message(row.old)}</div>
+                  )}
+                  {kind === 1 && (
+                    <button
+                      className="ntUndo"
+                      title="Undo"
+                      onClick={() => {
+                        remove(id);
+                        push(6);
+                      }}
+                    >
+                      <span>Undo</span>
+                    </button>
+                  )}
+                  <button
+                    className="ntClose"
+                    aria-label="Dismiss notification"
+                    onClick={() => remove(id)}
+                  >
+                    <span style={{ display: "flex", pointerEvents: "none" }}>
+                      <svg
+                        width="14"
+                        height="14"
+                        stroke="currentColor"
+                        strokeWidth="1.4"
+                      >
+                        <path d="m3 3 8 8m0-8-8 8" />
+                      </svg>
+                    </span>
+                  </button>
+                  {kind !== 2 && kind !== 3 && (
+                    <i
+                      style={{
+                        animationDuration: life + "ms",
+                        animationPlayState:
+                          expanded || index > 2 ? "paused" : "running",
+                      }}
+                    />
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+        <div role="status" className="ntLive">
+          {say}
+        </div>
+        <div role="alert" className="ntLive">
+          {error}
+        </div>
+      </section>
+    </div>
+  );
+}
+
 function ToolTabs({ close }) {
   const [tabs, L] = state([{ name: "New tab", url: "", type: 0 }]),
     [v, S] = state(0),
@@ -39206,7 +39538,7 @@ function Widget({ i, clean = true }) {
   if (nets[i]) return <Circuit i={i} />;
   if (i === 43) return <Subway />;
   if (i === 85) return <BrowserTask />;
-  if ([38, 67, 82, 87, 96, 113, 162].includes(i)) return <Dialogues i={i} />;
+  if ([38, 67, 82, 87, 96, 113].includes(i)) return <Dialogues i={i} />;
   if (
     [
       20, 23, 27, 28, 32, 37, 40, 44, 45, 48, 49, 55, 57, 58, 59, 62, 69, 79,

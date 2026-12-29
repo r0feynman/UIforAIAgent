@@ -3268,8 +3268,80 @@ const cat = require("./catalog.json");
       );
     }
 
+    await go(162);
+    {
+      const stack = root.getByRole("region", { name: "Notifications (F8)" });
+      const alerts = stack.locator("li:not([inert])");
+      const first = alerts.first();
+      const active = () =>
+        first.evaluate((el) => el === document.activeElement);
+      const current = async (title) => {
+        await first.getByText(title, { exact: true }).waitFor();
+      };
+      await current("Report uploaded");
+      await page.waitForTimeout(480);
+      assert.equal(await alerts.count(), 3);
+      await button("Sync").press("Enter");
+      await current("Syncing with Google Drive…");
+      await page.keyboard.press("F8");
+      assert.ok(await active());
+      await page.keyboard.press("Tab");
+      assert.equal(
+        await first
+          .getByRole("button")
+          .evaluate((el) => el === document.activeElement),
+        true,
+      );
+      await page.keyboard.press("Shift+Tab");
+      await current("Couldn't sync");
+      await page.keyboard.press("Escape");
+      await current("Report uploaded");
+      await page.waitForTimeout(490);
+      assert.ok(await active());
+      await page.keyboard.press("Escape");
+      await current("File moved to trash");
+      await page.waitForTimeout(510);
+      assert.ok(await active());
+      await page.keyboard.press("Tab");
+      assert.ok(
+        await button("Undo").evaluate((el) => el === document.activeElement),
+      );
+      await page.keyboard.press("Enter");
+      await current("File restored");
+      await page.waitForTimeout(640);
+      await first.hover();
+      const b = await first.boundingBox();
+      const slide = async (dx) => {
+        await page.mouse.move(b.x + 120, b.y + 28);
+        await page.mouse.down();
+        await page.mouse.move(b.x + 120 + dx, b.y + 28, { steps: 10 });
+        await page.mouse.up();
+        await page.waitForTimeout(550);
+      };
+      await slide(64);
+      await current("File restored");
+      await slide(68);
+      await current("Draft saved");
+      await tap("Delete file");
+      await current("File moved to trash");
+      await tap("Save draft");
+      await current("Draft saved");
+      await tap("Upload report");
+      await current("Uploading report…");
+      await page.keyboard.press("F8");
+      await page.keyboard.press("Tab");
+      await page.keyboard.press("Space");
+      await page.waitForTimeout(2600);
+      assert.equal(
+        await stack.getByText("Report uploaded", { exact: true }).count(),
+        0,
+      );
+      await current("Draft saved");
+      assert.equal(await alerts.count(), 3);
+    }
+
     assert.deepEqual(errors, []);
-    console.log("284 interaction scenarios passed");
+    console.log("294 interaction scenarios passed");
   } finally {
     await browser.close();
   }
