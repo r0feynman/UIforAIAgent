@@ -147,6 +147,135 @@ const cat = require("./catalog.json");
         .click();
       await page.waitForURL("**#assistant-home");
     }
+    for (const screen of [228, 229]) {
+      await go(screen);
+      const research = root.locator('button[title="Research"]').first();
+      await research.press("Enter");
+      await page.keyboard.press("Tab");
+      await page.keyboard.press("ArrowDown");
+      await root
+        .getByRole("menuitem", { name: "Language", exact: true })
+        .waitFor();
+      await page.keyboard.press("Escape");
+      assert.ok(
+        await root
+          .locator('button[title="Alex Morgan"]')
+          .evaluate((n) => document.activeElement === n),
+      );
+      await tap("Expand sidebar");
+      for (const name of [
+        "Q3 launch messaging",
+        "Q3 Campaign",
+        screen === 228 ? "Q3 revenue review" : "AI spend in November",
+        "Ad hooks for the linen overshirt",
+        "Q3 budget split by channel",
+        "Brand assets",
+        "Hiring",
+        "Research",
+        "Onboarding email draft",
+        "August content calendar",
+      ]) {
+        const options = button("Options for " + name);
+        for (const child of [
+          "Q3 Campaign",
+          "Brand assets",
+          "Hiring",
+          "Research",
+        ].includes(name)
+          ? ["Section"]
+          : ["Project", "Section"]) {
+          await options.press("Enter");
+          await root
+            .getByRole("menuitem", { name: child, exact: true })
+            .press("ArrowRight");
+          const items = root.getByRole("menuitemradio");
+          await items.first().waitFor();
+          assert.equal(await items.count(), child === "Section" ? 2 : 5);
+          await page.keyboard.press("End");
+          assert.ok(
+            await items.last().evaluate((n) => n === document.activeElement),
+          );
+          await page.keyboard.press("Home");
+          assert.ok(
+            await items.first().evaluate((n) => n === document.activeElement),
+          );
+          assert.equal(await items.first().getAttribute("tabindex"), "-1");
+          await page.keyboard.press("Escape");
+          assert.ok(
+            await options.evaluate((n) => n === document.activeElement),
+          );
+        }
+      }
+    }
+    {
+      await go(228);
+      await button("Split it by region").press("Enter");
+      const europe = button("Europe: $613k");
+      await europe.press("End");
+      await page.keyboard.press("ArrowLeft");
+      assert.ok(
+        await button("Asia-Pacific: $161k").evaluate(
+          (n) => document.activeElement === n,
+        ),
+      );
+      await page.keyboard.press("Enter");
+      await root
+        .getByRole("dialog", { name: "Ask about Asia-Pacific" })
+        .waitFor();
+      await page.keyboard.press("Escape");
+      await button("Forecast Q4").press("Enter");
+      const month = root.getByRole("group", { name: /^Monthly revenue/ });
+      await month.press("End");
+      await root.getByText("Dec", { exact: true }).first().waitFor();
+      await button("Good answer").nth(0).press("Enter");
+    }
+    {
+      await go(229);
+      await button("Where can we save?").press("Enter");
+      const plan = root.locator(".costPlan");
+      await plan.waitFor();
+      assert.match(await plan.innerText(), /\$260K instead of \$357K/);
+      const slide = plan.getByRole("slider");
+      await slide.first().press("Home");
+      await slide.first().press("ArrowRight");
+      assert.match(await plan.innerText(), /−\$765/);
+      await slide.last().press("End");
+      await page.keyboard.press("Tab");
+      await page.keyboard.press("Space");
+      assert.equal(
+        await plan.getByRole("switch").getAttribute("aria-checked"),
+        "false",
+      );
+      await page.keyboard.press("Tab");
+      await page.keyboard.press("End");
+      await page.keyboard.press("ArrowLeft");
+      await page.keyboard.press("Escape");
+      assert.match(await plan.getByRole("status").last().innerText(), /51\.9K/);
+      await button("Turn into rules").press("Enter");
+      await root.getByText("Permissions", { exact: true }).last().waitFor();
+    }
+    {
+      await go(229);
+      await button("Show the trend").press("Enter");
+      const weeks = root.getByRole("group", { name: /^Weekly AI spend/ });
+      await weeks.press("Home");
+      for (const key of [
+        "ArrowRight",
+        "Enter",
+        "ArrowRight",
+        "ArrowRight",
+        "Enter",
+      ])
+        await page.keyboard.press(key);
+      const ask = root.getByRole("dialog", { name: "Ask about W37 – W39" });
+      await ask.waitFor();
+      await page.keyboard.type("Why?");
+      await page.keyboard.press("Enter");
+      await root
+        .getByRole("group", { name: /^Weekly AI spend · W37/ })
+        .waitFor();
+      assert.match(await root.locator(".revTurn").last().innerText(), /22\.9K/);
+    }
     await go(0);
     await tap("Next agent");
     await root.getByRole("group", { name: /Agents, 5 of 7/ }).waitFor();
@@ -1286,7 +1415,7 @@ const cat = require("./catalog.json");
     assert.ok(leftNode.x + leftNode.width < rightNode.x);
 
     assert.deepEqual(errors, []);
-    console.log("95 interaction scenarios passed");
+    console.log("100 interaction scenarios passed");
   } finally {
     await browser.close();
   }

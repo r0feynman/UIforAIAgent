@@ -11277,6 +11277,323 @@ main.wrap > footer {
   height: 25px;
 }
 
+.xu .revDesktop {
+  height: 100%;
+  width: 730px;
+  max-width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding: 0 22px 18px;
+  background: #fff;
+  font-size: 13px;
+  line-height: 20px;
+}
+.revDesktop .costTitle {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.revDesktop .revScroll {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+  padding-bottom: 22px;
+}
+.revDesktop .revQ {
+  background: #f5f5f5;
+}
+.revDesktop .revTurn:first-child .revQ {
+  margin-top: 29px;
+}
+.revDesktop .revStats > div {
+  height: 79px;
+  padding: 9px 12px;
+}
+.revDesktop .revStats strong {
+  font-size: 19px;
+  line-height: 27px;
+}
+.revDesktop .revenuePlot {
+  height: 265px;
+}
+.revDesktop .revData {
+  margin-left: 41px;
+  width: 619px;
+  height: 172px;
+}
+.revDesktop .revScale > svg {
+  max-width: 100%;
+}
+.revDesktop .revTicks,
+.revDesktop .revScale {
+  width: 660px;
+  transform: scale(0.938);
+  transform-origin: top left;
+}
+.revDesktop .revScale {
+  height: 183px;
+  margin-bottom: -11px;
+}
+.revDesktop .revTicks {
+  position: absolute;
+  top: 180px;
+}
+.revDesktop .revTip {
+  font-size: 12px;
+}
+.revDesktop .revBars {
+  height: 280px;
+}
+.revDesktop .revColumns {
+  height: 174px;
+}
+.revDesktop .revActions {
+  gap: 2px;
+}
+.xu .revDesktop .revActions button {
+  height: 25px;
+  width: 25px;
+}
+.xu .revDesktop .revChips button {
+  height: 27px;
+}
+.xu .revDesktop .draftArea .messageBox {
+  height: 97px;
+}
+.costLevers {
+  border: 1px solid #ededed;
+  border-radius: 12px;
+  padding: 0 13px;
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 17px;
+}
+.costLevers > div {
+  padding: 14px 0;
+}
+.costLevers > div + div {
+  border-top: 1px solid #eee;
+}
+.costLevers > div > div,
+.costSummary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.costLevers > div > div + div {
+  margin-top: 7px;
+}
+.costLevers b,
+.costSummary b {
+  font-weight: 500;
+  color: #171717;
+}
+.costLevers small {
+  display: block;
+  color: #929292;
+  font-size: 11.5px;
+}
+.costLevers span {
+  margin-left: auto;
+  color: #008352;
+}
+.costLevers output {
+  color: #888;
+  width: 28px;
+  text-align: right;
+}
+.costLevers input[type="range"] {
+  appearance: none;
+  flex: 1;
+  margin: 0;
+  cursor: pointer;
+  height: 18px;
+  background: linear-gradient(
+      to right,
+      #008aff var(--cost-fill),
+      #e8e8e8 var(--cost-fill)
+    )
+    center/100% 3px no-repeat;
+}
+.costLevers input::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 1px solid #ccc;
+  background: white;
+  border-radius: 50%;
+}
+.costLevers button[role="switch"] {
+  background: #ddd;
+  border: 0;
+  width: 28px;
+  height: 16px;
+  padding: 2px;
+  display: flex;
+  cursor: pointer;
+  border-radius: 20px;
+  transition: background-color 0.18s;
+}
+.costLevers button[aria-checked="true"] {
+  background: #008aff;
+}
+.costLevers button:before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.18s;
+}
+.costLevers button[aria-checked="true"]:before {
+  transform: translateX(12px);
+}
+.costPlan .revStats > div:not(:last-child) span {
+  color: #888;
+}
+.costPlan .revenuePlot {
+  height: 220px;
+  margin-top: 12px;
+}
+.costPlan .revData {
+  height: 152px;
+}
+.costPlan .revScale {
+  height: 154px;
+  margin-bottom: -10px;
+  cursor: default;
+}
+.costPlan .revScale svg {
+  width: 100%;
+  height: 100%;
+}
+.costPlan .revTicks {
+  top: 157px;
+}
+.costPlan .revLegend span:before {
+  border-top: 2px dotted #aaa;
+}
+.costPlan .revLegend span + span:before {
+  border-top: 3px solid #008aff;
+}
+.costSummary {
+  justify-content: space-between;
+  margin-top: 12px;
+  color: #888;
+  font-size: 12px;
+}
+.costSummary button {
+  padding: 6px 12px;
+  background: #222;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font:
+    500 12px Inter,
+    sans-serif;
+  cursor: pointer;
+  transition: background-color 0.14s;
+}
+.costSummary button:hover {
+  background: #444;
+}
+.xu .revDesktop {
+  left: -4px;
+  padding-bottom: 25px;
+}
+.revDesktop .revTurn:first-child .revQ {
+  margin-top: 31px;
+}
+.revDesktop .revStats {
+  margin-top: 15px;
+}
+.revDesktop .revTicks {
+  top: 168px;
+}
+.revDesktop .revHint {
+  margin-top: 26px;
+}
+.revDesktop .revBars + .revHint {
+  margin-top: 8px;
+}
+.revDesktop .revActions {
+  margin-top: 13px;
+}
+.revDesktop .revActions > span {
+  background: #f5f5f5;
+}
+.revDesktop .revColumns {
+  height: 181px;
+  margin-top: 26px;
+}
+.revDesktop .revColumns button > span {
+  width: 58px;
+}
+.revDesktop .revColumns em b {
+  font-size: 13px;
+}
+.revDesktop .revChips {
+  margin-top: 15px;
+}
+.revDesktop .costPlan .revTicks {
+  top: 146px;
+}
+.layout229 .revDesktop .revTurn:first-child .revStats span {
+  color: #d94a32;
+}
+.revDesktop .revAnswer {
+  color: #151515;
+}
+.revDesktop .revTip > div {
+  white-space: nowrap;
+}
+.revDesktop .revColumns .revTip {
+  width: 244px;
+}
+
+.costPlan .revTip {
+  width: 166px;
+}
+.revDesktop .revActions {
+  gap: 2.5px;
+  margin-top: 15px;
+}
+.revDesktop .revColumns {
+  gap: 10px;
+}
+
+.xu .railSet {
+  display: contents;
+}
+.xu .xnav .costCollapsed > .xbtn:first-child {
+  justify-content: center;
+  min-width: 0;
+  padding: 0;
+  width: 100%;
+  height: 26px;
+}
+.xu .xnav .costCollapsed > .xbtn:not(:first-child) {
+  display: none;
+}
+.xu .xnav .costMember .xbtn:first-child {
+  padding-left: 28px;
+}
+.xu :is(.layout228, .layout229) .xnav .threadLine:not(.costCollapsed) .xbtn {
+  height: 27px;
+  min-height: 27px;
+  font-size: 12px;
+}
+.xu
+  :is(.layout228, .layout229)
+  .xnav
+  .threadLine:not(:hover):not(:focus-within)
+  .xbtn:not(:first-child) {
+  opacity: 0;
+}
+
 .xu {
   --in: 160ms;
   --out: 160ms;

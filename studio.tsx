@@ -13609,6 +13609,7 @@ function Issues() {
 }
 
 function Conversation({ i }) {
+  if (i === 228 || i === 229) return <RevenueConversation screen={i} />;
   if (i === 226) return <ReportFlow />;
   if (i === 227) return <ConnectionDemo />;
   const [helpful, Vt] = state(false),
@@ -19556,40 +19557,70 @@ function RevenueRange({
   monthly = false,
   send,
   initial = true,
+  spend = false,
+  plan = 0,
 }) {
+  const [pointed, Pointed] = state(false);
   const uid = useId(),
     group = useRef(null),
     anchor = useRef(null),
     moved = useRef(false);
-  const last = monthly ? 5 : end - start;
-  const baseline = initial ? (monthly ? 2 : 8) : 0;
+  const last = monthly || plan ? 5 : end - start;
+  const baseline = plan ? 0 : initial ? (monthly ? 2 : 8) : 0;
   const [index, SetIndex] = state(baseline),
     [range, Select] = state(null),
     [ask, Ask] = state(null),
     [keyboard, Keys] = state(false);
-  const items = (monthly ? monthlyValues : weeklyNow).slice(
-    start,
-    start + last + 1,
-  );
-  const prior = monthly
-    ? items.map(() => 450)
-    : weeklyPrior.slice(start, end + 1);
+  const items = plan
+    ? costTimeline(plan)
+    : (spend ? costsNow : monthly ? monthlyValues : weeklyNow).slice(
+        start,
+        start + last + 1,
+      );
+  const prior = plan
+    ? costTimeline(48.2)
+    : spend
+      ? costsBefore.slice(start, end + 1)
+      : monthly
+        ? items.map(() => 450)
+        : weeklyPrior.slice(start, end + 1);
   const title = (j) =>
-    monthly ? monthNames[start + j] : "W" + (27 + start + j);
+    plan
+      ? ["Dec", "Jan", "Feb", "Mar", "Apr", "May"][j]
+      : spend
+        ? "W" + (36 + start + j)
+        : monthly
+          ? monthNames[start + j]
+          : "W" + (27 + start + j);
   const point = (j) => (j / last) * 660;
-  const interval = monthly
-    ? 150
-    : initial
-      ? 50
-      : Math.max(
-          10,
-          Math.ceil((Math.max(...items) - Math.min(...prior)) / 20) * 5,
-        );
-  const max = monthly
-    ? 600
-    : initial
-      ? 150
-      : Math.ceil(Math.max(...items) / 10) * 10;
+  const interval = plan
+    ? 40
+    : spend
+      ? initial
+        ? 15
+        : Math.max(
+            1,
+            Math.ceil((Math.max(...items) - Math.min(...prior)) / 2) + 1,
+          )
+      : monthly
+        ? 150
+        : initial
+          ? 50
+          : Math.max(
+              10,
+              Math.ceil((Math.max(...items) - Math.min(...prior)) / 20) * 5,
+            );
+  const max = plan
+    ? 80
+    : spend
+      ? initial
+        ? 30
+        : Math.ceil(Math.max(...items) / interval) * interval
+      : monthly
+        ? 600
+        : initial
+          ? 150
+          : Math.ceil(Math.max(...items) / 10) * 10;
   const y = (v) => (183 * (max - v)) / (interval * 2);
   const path = (values, from = 0, to = last) =>
     values
@@ -19599,11 +19630,17 @@ function RevenueRange({
           : "",
       )
       .join("");
-  const heading = monthly
-    ? "Monthly revenue · forecast from 18 months of history"
-    : initial
-      ? "Weekly revenue · Q3 2026 against Q3 2025 · back to school in W35"
-      : "Weekly revenue · " + title(0) + " – " + title(last);
+  const heading = plan
+    ? "Monthly AI spend · today's path against the plan"
+    : spend
+      ? initial
+        ? "Weekly AI spend · the last 12 weeks against the 12 before · eval run in W44"
+        : "Weekly AI spend · " + title(0) + " – " + title(last)
+      : monthly
+        ? "Monthly revenue · forecast from 18 months of history"
+        : initial
+          ? "Weekly revenue · Q3 2026 against Q3 2025 · back to school in W35"
+          : "Weekly revenue · " + title(0) + " – " + title(last);
   const at = (e) => {
     const r = e.currentTarget.getBoundingClientRect();
     return Math.min(
@@ -19629,13 +19666,14 @@ function RevenueRange({
       series.slice(lo, hi + 1).reduce((a, v) => a + v, 0);
     const n = total(items),
       old = total(prior);
-    const sub =
-      dollars(n) +
-      (monthly
-        ? hi > 2
-          ? " · partly forecast"
-          : ""
-        : " · " + changePct(n, old) + " on last year");
+    const sub = spend
+      ? costK(n) + " · " + changePct(n, old) + " on the weeks before"
+      : dollars(n) +
+        (monthly
+          ? hi > 2
+            ? " · partly forecast"
+            : ""
+          : " · " + changePct(n, old) + " on last year");
     anchor.current = null;
     SetIndex(baseline);
     Select([lo, hi]);
@@ -19651,6 +19689,7 @@ function RevenueRange({
     });
   }
   const key = (e) => {
+    if (plan && ["Escape", "Enter"].includes(e.key)) return;
     if (
       !["Escape", "Home", "End", "ArrowRight", "ArrowLeft", "Enter"].includes(
         e.key,
@@ -19680,22 +19719,32 @@ function RevenueRange({
     SetIndex(j);
     if (range) Select([range[0], j]);
   };
-  const rows = monthly
-    ? index > 2
+  const rows = plan
+    ? [
+        ["With the plan", costK(items[index])],
+        ["Today's path", costK(prior[index])],
+      ]
+    : spend
       ? [
-          ["Revenue", "—"],
-          ["Forecast", dollars(items[index])],
-          ["Target", "$450K"],
+          ["Now", costK(items[index])],
+          ["Before", costK(prior[index])],
         ]
-      : [
-          ["Revenue", dollars(items[index])],
-          ["Target", "$450K"],
-          ["Forecast", index === 2 ? "$430K" : "—"],
-        ]
-    : [
-        ["This year", dollars(items[index])],
-        ["Last year", dollars(prior[index])],
-      ];
+      : monthly
+        ? index > 2
+          ? [
+              ["Revenue", "—"],
+              ["Forecast", dollars(items[index])],
+              ["Target", "$450K"],
+            ]
+          : [
+              ["Revenue", dollars(items[index])],
+              ["Target", "$450K"],
+              ["Forecast", index === 2 ? "$430K" : "—"],
+            ]
+        : [
+            ["This year", dollars(items[index])],
+            ["Last year", dollars(prior[index])],
+          ];
   const pos = point(index),
     top = y(items[index]),
     ticks = [0, Math.round(last / 2), last];
@@ -19704,9 +19753,13 @@ function RevenueRange({
       <div className="revLegend">
         {heading}
         <i />
-        {(monthly
-          ? ["Revenue", "Forecast", "Target"]
-          : ["This year", "Last year"]
+        {(plan
+          ? ["Today's path", "With the plan"]
+          : spend
+            ? ["Now", "Before"]
+            : monthly
+              ? ["Revenue", "Forecast", "Target"]
+              : ["This year", "Last year"]
         ).map((s) => (
           <span key={s}>{s}</span>
         ))}
@@ -19714,7 +19767,7 @@ function RevenueRange({
       <div className="revData">
         {[0, 1, 2].map((j) => (
           <span key={j} style={{ top: j * 50 + "%" }}>
-            {dollars(max - j * interval)}
+            {(plan || spend ? costK : dollars)(max - j * interval)}
           </span>
         ))}
         <div
@@ -19734,7 +19787,7 @@ function RevenueRange({
           }}
           onBlur={() => Keys(false)}
           onPointerDown={(e) => {
-            if (e.button !== 0) return;
+            if (plan || e.button !== 0) return;
             e.currentTarget.setPointerCapture(e.pointerId);
             const j = at(e);
             anchor.current = j;
@@ -19743,6 +19796,7 @@ function RevenueRange({
             Keys(false);
           }}
           onPointerMove={(e) => {
+            if (plan) Pointed(true);
             if (ask) return;
             const j = at(e);
             moved.current = true;
@@ -19750,7 +19804,8 @@ function RevenueRange({
             else if (!range) SetIndex(j);
           }}
           onPointerLeave={() => {
-            if (anchor.current === null && !range) {
+            if (plan) Pointed(false);
+            if (!plan && anchor.current === null && !range) {
               moved.current = false;
               SetIndex(baseline);
             }
@@ -19760,7 +19815,11 @@ function RevenueRange({
             if (anchor.current !== null) open(anchor.current, at(e));
           }}
         >
-          <svg viewBox="0 0 660 183" aria-hidden="true">
+          <svg
+            preserveAspectRatio={plan ? "none" : undefined}
+            viewBox="0 0 660 183"
+            aria-hidden="true"
+          >
             <defs>
               <linearGradient id={uid} x1="0" y1="0" x2="0" y2="1">
                 <stop stopColor="#298eff" stopOpacity=".21" />
@@ -19796,7 +19855,7 @@ function RevenueRange({
                 strokeDasharray="4 2"
               />
             )}
-            {!range && (
+            {!range && (!plan || keyboard || pointed) && (
               <g>
                 <path d={"M" + pos + " -4v191"} stroke="#0002" />
                 {[prior, items].map((values, j) => (
@@ -19826,7 +19885,7 @@ function RevenueRange({
             className="revTip"
             role="status"
             style={{
-              opacity: range ? 0 : 1,
+              opacity: range || (plan && !keyboard && !pointed) ? 0 : 1,
               left: pos + 13,
               transform: pos > 390 ? "translateX(-173px)" : "translateX(0)",
               top: Math.min(87, Math.max(-8, top - 53)),
@@ -19857,10 +19916,13 @@ function RevenueRange({
           ))}
         </div>
       </div>
-      <div className="revHint">
-        Drag across the chart to ask about those {monthly ? "months" : "weeks"}
-        {keyboard ? " – or press Enter, move with ← →, then Enter again" : ""}
-      </div>
+      {!plan && (
+        <div className="revHint">
+          Drag across the chart to ask about those{" "}
+          {monthly ? "months" : "weeks"}
+          {keyboard ? " – or press Enter, move with ← →, then Enter again" : ""}
+        </div>
+      )}
     </div>
   );
 }
@@ -19979,16 +20041,24 @@ function revenueReply(question, selection) {
     time: 550,
   };
 }
-function RevenueBars({ rows, label, send }) {
+function RevenueBars({ rows, label, send, spend, desktop }) {
   const [active, SetActive] = state(0),
     [tip, Tip] = state(-1),
     [ask, Ask] = state(null);
   const refs = useRef([]),
     total = rows.reduce((a, x) => a + x.total, 0),
-    max =
-      [12, 24, 40, 60, 80, 120, 160, 240, 400, 800].find(
-        (x) => x >= rows[0].total,
-      ) || 800;
+    max = spend
+      ? [2000, 4000, 6000, 8000, 10000, 15000, 20000, 30000, 40000].find(
+          (n) => n >= rows[0].total,
+        ) || 40000
+      : [12, 24, 40, 60, 80, 120, 160, 240, 400, 800].find(
+          (x) => x >= rows[0].total,
+        ) || 800;
+  const amount = spend ? costFull : revenueLabel;
+  const compact = (n) =>
+    spend
+      ? "$" + (n >= 10000 ? Math.round(n / 1000) : n / 1000) + "k"
+      : "$" + n + "k";
   const selected = rows[tip];
   const x = (j) => (100 * (j + 0.5)) / rows.length;
   const back = (focus) => {
@@ -20019,21 +20089,36 @@ function RevenueBars({ rows, label, send }) {
   return (
     <>
       <div className="revBars">
-        <div>
-          {label || "Q3 2026"} <b>{label ? revenueLabel(total) : "$1.24M"}</b>{" "}
-          {!label && <span>+18% since Q2</span>}
-        </div>
-        <div className="revColumns">
+        {spend ? (
+          <div>
+            {label || "November"} <b>{costFull(total)}</b>{" "}
+            {rows === costProviders && <span>+ 22% since October</span>}
+          </div>
+        ) : (
+          <div>
+            {label || "Q3 2026"} <b>{label ? revenueLabel(total) : "$1.24M"}</b>{" "}
+            {!label && <span>+18% since Q2</span>}
+          </div>
+        )}
+        <div
+          className="revColumns"
+          role={desktop ? "group" : undefined}
+          aria-label={desktop ? "Cost per company" : undefined}
+        >
           {[max, max / 2, 0].map((n, j) => (
             <span key={n} style={{ top: 50 * j + "%" }}>
-              {n ? "$" + n + "k" : "$0"}
+              {n
+                ? spend
+                  ? costK(n / 1000).toLowerCase()
+                  : "$" + n + "k"
+                : "$0"}
             </span>
           ))}
           {rows.map(({ name, total: n, parts }, j) => (
             <button
               key={name}
               ref={(el) => (refs.current[j] = el)}
-              aria-label={name + ": " + revenueLabel(n)}
+              aria-label={name + ": " + amount(n)}
               tabIndex={active === j ? 0 : -1}
               onFocus={() => {
                 SetActive(j);
@@ -20054,17 +20139,24 @@ function RevenueBars({ rows, label, send }) {
                   n,
                   parts,
                   parent: label,
-                  sub: dollars(n) + " · " + pct(n, total) + " of revenue",
+                  sub:
+                    (spend ? costK(n / 1000) : dollars(n)) +
+                    " · " +
+                    pct(n, total) +
+                    (spend ? " of spend" : " of revenue"),
                 });
               }}
             >
               <span
                 style={{
                   height: (n / max) * 100 + "%",
-                  background: ["#0088ff", "#a050e9", "#0ab6a5", "#ffb100"][j],
+                  background:
+                    rows === costProviders
+                      ? ["#d97757", "#10b5a0", "#0088ff"][j]
+                      : ["#0088ff", "#a050e9", "#0ab6a5", "#ffb100"][j],
                 }}
               >
-                <i>{"$" + n + "k"}</i>
+                <i>{compact(n)}</i>
                 {parts
                   .slice()
                   .reverse()
@@ -20075,13 +20167,27 @@ function RevenueBars({ rows, label, send }) {
                         height: (v.total / n) * 100 + "%",
                         background:
                           "rgba(255,255,255," +
-                          (parts.length - k - 1) * 0.35 +
+                          Math.min(
+                            0.86,
+                            (parts.length - k - 1) *
+                              (parts.length > 3 ? 0.18 : 0.35),
+                          ) +
                           ")",
                       }}
                     />
                   ))}
               </span>
-              <em>{name}</em>
+              <em>
+                {rows === costProviders && (
+                  <b
+                    aria-hidden="true"
+                    style={{ color: ["#d97757", "#777", "#0088ff"][j] }}
+                  >
+                    {["✳ ", "◎ ", "✦ "][j]}
+                  </b>
+                )}
+                {name}
+              </em>
             </button>
           ))}
           {selected && !ask && (
@@ -20096,11 +20202,11 @@ function RevenueBars({ rows, label, send }) {
               {selected.parts.map(({ name, total: n }) => (
                 <div key={name}>
                   {name} <span>{pct(n, selected.total)}</span>{" "}
-                  <span>{revenueLabel(n)}</span>
+                  <span>{amount(n)}</span>
                 </div>
               ))}
               <div>
-                Total <span>{revenueLabel(selected.total)}</span>
+                Total <span>{amount(selected.total)}</span>
               </div>
             </div>
           )}
@@ -20140,7 +20246,7 @@ function RevenueActions({ answer }) {
       )}
       <i />
       {names.map((s, j) =>
-        j === 1 && !answer.line && !answer.bars ? null : (
+        j === 1 && !answer.line && !answer.bars && !answer.plan ? null : (
           <button
             key={s}
             aria-label={s}
@@ -20201,12 +20307,15 @@ const revenueStart = {
   options: baseQuestions,
   sources: ["Stripe", "HubSpot"],
 };
-function RevenueConversation() {
+function RevenueConversation({ screen = 15 }) {
+  const spend = screen === 229;
   const [turns, Turns] = state([
-      {
-        question: "How did revenue develop last quarter?",
-        answer: revenueStart,
-      },
+      spend
+        ? { question: "Where does our AI spend go?", answer: costStart }
+        : {
+            question: "How did revenue develop last quarter?",
+            answer: revenueStart,
+          },
     ]),
     [text, Text] = state(""),
     [progress, Progress] = state(-1),
@@ -20245,10 +20354,13 @@ function RevenueConversation() {
       followTimer.current = setTimeout(glide, 260);
   }
   useEffect(() => {
-    scheduled.current = setTimeout(() => {
-      send(baseQuestions[0]);
-      followUntil.current = performance.now() + 5300;
-    }, 2200);
+    scheduled.current = setTimeout(
+      () => {
+        send(spend ? costQuestions[0] : baseQuestions[0]);
+        followUntil.current = performance.now() + 5300;
+      },
+      screen === 15 ? 2200 : 2010,
+    );
     return () => {
       cancelAuto();
       cancelAnimationFrame(frame.current);
@@ -20264,12 +20376,12 @@ function RevenueConversation() {
     if (active.current || !question.trim()) return;
     cancelAuto();
     active.current = true;
-    const answer = revenueReply(question, selection);
+    const answer = (spend ? costResponse : revenueReply)(question, selection);
     Turns((a) => [...a, { question, answer, selection }]);
     Progress(0);
     const start = performance.now();
     const update = (now) => {
-      const elapsed = now - start - 1400;
+      const elapsed = now - start - (spend ? 1230 : 1400);
       if (elapsed >= (answer.time || 660)) {
         Progress(-1);
         active.current = false;
@@ -20288,10 +20400,16 @@ function RevenueConversation() {
   }
   return (
     <div
-      className="revPage"
+      className={screen === 15 ? "revPage" : "revPage revDesktop"}
       onPointerDownCapture={cancelAuto}
       onKeyDownCapture={cancelAuto}
     >
+      {" "}
+      {screen !== 15 && (
+        <div className="costTitle">
+          {spend ? "AI spend in November" : "Q3 revenue review"}
+        </div>
+      )}
       <div className="revScroll" ref={scroll} onWheel={wheel}>
         {turns.map(({ question, answer, selection }, j) => {
           const loading = j === turns.length - 1 && progress >= 0;
@@ -20300,7 +20418,8 @@ function RevenueConversation() {
               <div className="revQ">
                 {selection && (
                   <small>
-                    {selection.title} · {selection.sub}
+                    {selection.title}
+                    {selection.sub ? " · " + selection.sub : ""}
                   </small>
                 )}
                 {question}
@@ -20309,7 +20428,11 @@ function RevenueConversation() {
                 <i aria-hidden="true" />
                 {loading ? (
                   progress === 0 ? (
-                    <span role="status">Reading Stripe and HubSpot…</span>
+                    <span role="status">
+                      {spend
+                        ? "Reading your usage…"
+                        : "Reading Stripe and HubSpot…"}
+                    </span>
                   ) : (
                     answer.body
                       .split(" ")
@@ -20336,11 +20459,14 @@ function RevenueConversation() {
                   {answer.line && <RevenueRange {...answer.line} send={send} />}
                   {answer.bars && (
                     <RevenueBars
+                      desktop={screen !== 15}
+                      spend={spend}
                       rows={answer.bars}
                       label={answer.label}
                       send={send}
                     />
                   )}
+                  {answer.plan && <SavingsPlan send={send} />}
                   <RevenueActions answer={answer} />
                   <div className="revChips">
                     {answer.options.map((n) => (
@@ -20359,7 +20485,7 @@ function RevenueConversation() {
         })}
       </div>
       <Composer
-        screen={15}
+        screen={screen}
         text={text}
         T={Text}
         send={() => {
@@ -21601,11 +21727,13 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
     teamRail = i === 225,
     fromWorkspace = useRef(false),
     accountClick = useRef(false),
-    connect = i === 227,
+    analytics = [228, 229].includes(i),
+    connect = i === 227 || analytics,
     restoreItem = useRef("");
   const [order, sortChats] = state([2, 3, 4, 8, 9, 10, 11, 12, 13]),
     [parents, reparent] = state({
-      2: 1,
+      0: analytics ? 1 : undefined,
+      2: i === 229 ? undefined : 1,
       3: 1,
       4: 1,
       10: 5,
@@ -21630,13 +21758,19 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
     [threads, D] = state(
       split(
         connect
-          ? "Q3 launch messaging|Q3 Campaign|Fix the OpenAI connection|Ad hooks for the linen overshirt|Q3 budget split by channel|Brand assets|Hiring|Research|Onboarding email draft|August content calendar|Logo usage on partner sites|Interview questions for designers|Competitor pricing comparison|Summary of last week's reviews"
+          ? "Q3 launch messaging|Q3 Campaign|" +
+              (i === 228
+                ? "Q3 revenue review"
+                : i === 229
+                  ? "AI spend in November"
+                  : "Fix the OpenAI connection") +
+              "|Ad hooks for the linen overshirt|Q3 budget split by channel|Brand assets|Hiring|Research|Onboarding email draft|August content calendar|Logo usage on partner sites|Interview questions for designers|Competitor pricing comparison|Summary of last week's reviews"
           : projects
             ? "Tone of voice, in five rules|Summer collection|Best fabric for a summer overshirt|Colour names for the linen line|Size chart for relaxed fits|Brand|Hiring|Research|Packing list for Lisbon|Reply to the agency|Interview questions for a designer|Linen suppliers in Portugal|Why people return shirts"
             : "Q3 launch messaging|Q3 Campaign|Follow-up after sales calls|Ad hooks for the linen overshirt|Q3 budget split by channel|Brand assets|Hiring|Research|Onboarding email draft|August content calendar",
       ),
     ),
-    [active, A] = state(projects ? 2 : -1);
+    [active, A] = state(projects || analytics ? 2 : -1);
   const settingsRail =
     i === 263 ||
     i === 225 ||
@@ -21687,7 +21821,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
   );
   const [archived, Archive] = state([]),
     [sections, Sections] = state({}),
-    [unread, Unread] = state([]),
+    [unread, Unread] = state(analytics ? [3] : []),
     [folders, Fold] = state(
       connect
         ? ["Q3 Campaign"]
@@ -21785,10 +21919,22 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
     const s = threads[j],
       folder = projectIds.includes(j);
     return (
-      <R key={j} c="threadLine" s={{ gap: 0 }}>
+      <R
+        key={j}
+        c={
+          "threadLine" +
+          (analytics && narrow ? " costCollapsed" : "") +
+          (analytics && !folder && parents[j] ? " costMember" : "")
+        }
+        s={{
+          gap: 0,
+          display: analytics && narrow && !folder ? "none" : undefined,
+        }}
+      >
         <B
           c={"row grow " + (active === j ? "sel" : "")}
-          aria-label={s}
+          title={analytics && narrow ? s : undefined}
+          aria-label={analytics && narrow ? undefined : s}
           aria-expanded={folder ? folders.includes(s) : undefined}
           act={() => {
             if (folder)
@@ -21801,7 +21947,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
           }}
         >
           {folder && <G n={1} z={14} />}
-          <span className="trunc">{s}</span>
+          {(!analytics || !narrow) && <span className="trunc">{s}</span>}
         </B>
         <B
           c="flat"
@@ -21817,6 +21963,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
         </B>
         <B
           c="flat"
+          tabIndex={analytics ? -1 : undefined}
           aria-label={(star.includes(j) ? "Unpin " : "Pin ") + s}
           act={() => pin(j)}
         >
@@ -21916,6 +22063,17 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
   function handle(e) {
     if (
       !menu &&
+      analytics &&
+      e.key === "ArrowDown" &&
+      e.target.closest('[aria-label="AM Alex Morgan"],[title="Alex Morgan"]')
+    ) {
+      e.preventDefault();
+      e.stopPropagation();
+      open("Account");
+      return;
+    }
+    if (
+      !menu &&
       (settingsRail || fullAccount) &&
       e.key === "Escape" &&
       e.target.getAttribute("aria-label") === "AM Alex Morgan"
@@ -21983,7 +22141,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
     if (e.key === "Escape" || (e.key === "ArrowLeft" && submenu)) {
       e.stopPropagation();
       e.preventDefault();
-      closeMenu(true);
+      closeMenu(!(analytics && projectSub && e.key === "Escape"));
       return;
     }
 
@@ -22259,7 +22417,9 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
       : ["Pinned", projectIds.includes(active) ? "Projects" : "Chats"];
   const currentSub =
     nested === "Project"
-      ? threads[parents[active]] || "No project"
+      ? i === 229 && active === 2 && parents[2] === undefined
+        ? ""
+        : threads[parents[active]] || "No project"
       : star.includes(active)
         ? "Pinned"
         : subItems[1];
@@ -22549,6 +22709,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
             ))}
             {chat &&
               narrow &&
+              !analytics &&
               map("Q3 Campaign|Brand assets|Hiring|Research", (s, j) => (
                 <B
                   key={s}
@@ -22568,24 +22729,34 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                   <G n={1} />
                 </B>
               ))}
-            {connect && !narrow && (
+            {connect && (!narrow || analytics) && (
               <>
-                <small className="hr">Pinned</small>
-                {star.map(projectRow)}
-                <small className="hr">Projects</small>
-                {projectIds.map((j, k) => (
-                  <React.Fragment key={j}>
-                    {!star.includes(j) && projectRow(j)}
-                    {folders.includes(threads[j]) &&
-                      members[k]
-                        .filter((id) => !star.includes(id))
-                        .map(projectRow)}
-                  </React.Fragment>
-                ))}
-                <small className="hr">Chats</small>
-                {order
-                  .filter((id) => !parents[id] && !star.includes(id))
-                  .map(projectRow)}
+                {!narrow && (
+                  <div role="group" aria-label="Pinned" className="railSet">
+                    <small className="hr">Pinned</small>
+                    {star.map(projectRow)}
+                  </div>
+                )}
+                <div role="group" aria-label="Projects" className="railSet">
+                  {!narrow && <small className="hr">Projects</small>}
+                  {projectIds.map((j, k) => (
+                    <React.Fragment key={j}>
+                      {!star.includes(j) && projectRow(j)}
+                      {folders.includes(threads[j]) &&
+                        members[k]
+                          .filter((id) => !star.includes(id))
+                          .map(projectRow)}
+                    </React.Fragment>
+                  ))}
+                </div>
+                {!narrow && (
+                  <div role="group" aria-label="Chats" className="railSet">
+                    <small className="hr">Chats</small>
+                    {order
+                      .filter((id) => !parents[id] && !star.includes(id))
+                      .map(projectRow)}
+                  </div>
+                )}
               </>
             )}
             {chat && !connect && !narrow && (
@@ -22633,6 +22804,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                       </B>
                       <B
                         c="flat"
+                        tabIndex={analytics ? -1 : undefined}
                         aria-label={(star.includes(j) ? "Unpin " : "Pin ") + s}
                         act={() => pin(j)}
                       >
@@ -23001,6 +23173,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                     <B
                       key={s}
                       role="menuitem"
+                      tabIndex={analytics ? -1 : undefined}
                       c="row"
                       onFocus={() => previewMenu(s)}
                       onMouseMove={() => previewMenu(s)}
@@ -23054,6 +23227,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                           <B
                             key={opt}
                             role="menuitemradio"
+                            tabIndex={analytics ? -1 : undefined}
                             aria-checked={opt === currentSub}
                             c="row"
                             act={() => changeSub(opt)}
@@ -23287,6 +23461,257 @@ function AccountGrid() {
         </Box>
       )}
     </V>
+  );
+}
+
+const costUnits = split(
+  "Opus 5.5|Sonnet 5.5|Haiku 5.5|GPT-6|GPT-6 mini|Gemini 3.8 Pro|Gemini 3.8 Flash",
+);
+function costRows(names, values) {
+  return split(names).map((name, i) => {
+    const parts = values[i]
+      .map((total, j) => ({ name: costUnits[j], total }))
+      .filter((p) => p.total)
+      .sort((a, b) => b.total - a.total);
+    return { name, parts, total: parts.reduce((a, b) => a + b.total, 0) };
+  });
+}
+const costProviders = costRows("Anthropic|OpenAI|Google", [
+  [26100, 9800, 1400],
+  [0, 0, 0, 5900, 1100],
+  [0, 0, 0, 0, 0, 3000, 900],
+]);
+const costTeams = costRows("Engineering|Research|Marketing|Support", [
+  [21000, 4200],
+  [5100, 0, 200, 1800, 0, 3000, 900],
+  [0, 2800, 0, 4100],
+  [0, 2800, 1200, 0, 1100],
+]);
+const costsNow = [
+  7.1, 7.4, 7.6, 7.9, 8.3, 8.1, 8.8, 9.2, 17.6, 10.1, 10.6, 11.2,
+];
+const costsBefore = [5.2, 5.4, 5.3, 5.6, 5.9, 6, 6.1, 6.4, 6.6, 6.9, 7, 7.2];
+const costQuestions = split(
+  "Where can we save?|Show the trend|Which team spends most?",
+);
+const costStart = {
+  body: "AI spending reached $48.2K in November, up 22% from October. Long agent runs on Opus 5.5 accounted for more than half. GPT-6 and Gemini usage stayed steady.",
+  numbers: [
+    ["Spend this month", "$48.2K", "+22.0% vs. October"],
+    ["Per active user", "$3.10", "+4.2% vs. October"],
+    ["Runs", "18.4K", "+31.5% vs. October"],
+  ],
+  bars: costProviders,
+  sources: ["Usage API", "Billing"],
+  options: costQuestions,
+};
+const costK = (n) =>
+  n > 0 && n < 1
+    ? "$" + Math.round(n * 1000)
+    : n
+      ? "$" + Math.round(n * 10) / 10 + "K"
+      : "$0";
+const costFull = (n) =>
+  n >= 1000 ? "$" + n.toLocaleString("en-US") : "$" + n.toFixed(2);
+const costTimeline = (base) =>
+  Array.from(
+    { length: 6 },
+    (_, j) =>
+      Math.round((base * Math.round(482 * 1.06 ** (j + 1))) / 48.2) / 10,
+  );
+function costResponse(question, selection) {
+  const [save, trend, teams] = costQuestions;
+  const sources = ["Usage API"];
+  if (selection?.kind === "rules")
+    return {
+      body: "Three rules are ready for review in Permissions. Use Haiku for routine work, cache shared prompts for one hour and batch overnight evaluations. You can change the Monday start date.",
+      sources: ["Permissions"],
+      options: [trend],
+      time: 820,
+    };
+  if (selection?.kind === "bar") {
+    const { title, n, parts } = selection;
+    return {
+      body:
+        title +
+        " cost " +
+        costK(n / 1000) +
+        " in November. " +
+        parts[0].name +
+        " accounts for " +
+        Math.round((parts[0].total / n) * 100) +
+        "% of that amount.",
+      numbers: parts.map((p) => [p.name, costK(p.total / 1000)]),
+      bars: parts.map((p) => ({ ...p, parts: [p] })),
+      label: title + " · November",
+      sources,
+      options: [save],
+      time: 650,
+    };
+  }
+  if (selection?.kind === "weeks") {
+    const { title, n, old, lo, hi } = selection;
+    const pct = changePct(n, old);
+    return {
+      body:
+        title +
+        " cost " +
+        costK(n) +
+        ", a change of " +
+        pct +
+        " from the earlier period. " +
+        (lo <= 8 && hi >= 8
+          ? "The evaluation run accounts for the peak in W44."
+          : "Spending was steady during this period."),
+      numbers: [
+        ["Now", costK(n)],
+        ["Before", costK(old)],
+        ["Change", pct],
+      ],
+      line:
+        lo < hi ? { spend: true, start: lo, end: hi, initial: false } : null,
+      sources,
+      options: [save, teams],
+      time: 660,
+    };
+  }
+  if (question === trend)
+    return {
+      body: "Costs rose about 4% per week. Running the full evaluation twice on Opus in W44 caused a spike. Without that spike, November spending would have been about $40K.",
+      numbers: [
+        ["Weekly average", "$9.3K", "+51.0% vs. the 12 weeks before"],
+        ["Biggest week", "$17.6K"],
+        ["Growth per week", "+4.1%"],
+      ],
+      line: { spend: true, end: 11 },
+      sources,
+      options: [save, teams],
+      time: 790,
+    };
+  if (question === teams)
+    return {
+      body: "Engineering accounts for about half of spending. Its review agents run long Opus sessions on pull requests. Research comes next and uses all three providers.",
+      bars: costTeams,
+      sources,
+      options: [save],
+      time: 715,
+    };
+  if (question === save)
+    return {
+      body: "Three changes could save about a quarter of monthly spending. Adjust the settings to compare your savings and the six-month forecast.",
+      plan: true,
+      sources,
+      options: [trend, teams],
+      time: 720,
+    };
+  return {
+    body: "This demo covers the sample questions. Connect usage data to explore your own spending.",
+    options: [save, trend],
+    time: 540,
+  };
+}
+function SavingsPlan({ send }) {
+  const [route, Route] = state(40),
+    [cache, Cache] = state(30),
+    [batch, Batch] = state(true);
+  const uid = useId();
+  const names = split(
+    "Route routine work to Haiku|Cache shared prompts|Run overnight evals as a batch",
+  );
+  const amounts = [route * 0.153, cache * 0.108, batch ? 3.7 : 0];
+  const saved = amounts.reduce((a, b) => a + b, 0),
+    base = 48.2 - saved;
+  const forecast = (b) =>
+    "$" +
+    Math.round(
+      costTimeline(b).reduce((a, x) => a + Math.round(x * 10), 0) / 10,
+    ) +
+    "K";
+  const labels = names
+    .map((s, j) => (j < 2 ? s + " " + [route, cache][j] + "%" : batch ? s : ""))
+    .filter(Boolean);
+  return (
+    <div className="costPlan">
+      <div className="revStats">
+        {["Now", "With the plan", "You save"].map((s, j) => (
+          <div key={s}>
+            {s}
+            <strong>{costK([48.2, base, saved][j])}</strong>
+            <span>
+              {j === 2 ? "−" + Math.round((saved / 48.2) * 100) + "% " : ""}a
+              month
+            </span>
+          </div>
+        ))}
+      </div>
+      <div className="costLevers" role="group" aria-label="What to change">
+        {names.map((name, j) => {
+          const v = [route, cache][j],
+            max = j ? 80 : 100,
+            id = uid + "-" + j;
+          return (
+            <div key={name}>
+              <div>
+                <div>
+                  <b id={id}>{name}</b>
+                  <small>
+                    {
+                      [
+                        "Use a smaller model for tagging, checks and summaries",
+                        "Reuse system prompts and tool documentation",
+                        "Save half on jobs that can wait until morning",
+                      ][j]
+                    }
+                  </small>
+                </div>
+                <span>{amounts[j] ? "−" + costK(amounts[j]) : "—"}</span>
+                {j === 2 && (
+                  <button
+                    role="switch"
+                    aria-labelledby={id}
+                    aria-checked={batch}
+                    onClick={() => Batch(!batch)}
+                  />
+                )}
+              </div>
+              {j < 2 && (
+                <div>
+                  <input
+                    type="range"
+                    min={0}
+                    max={max}
+                    step={5}
+                    value={v}
+                    aria-labelledby={id}
+                    style={{ "--cost-fill": (v * 100) / max + "%" }}
+                    onChange={(e) =>
+                      (j ? Cache : Route)(Number(e.target.value))
+                    }
+                  />
+                  <output>{v}%</output>
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+      <RevenueRange plan={base} send={send} />
+      <div className="costSummary">
+        <span>
+          Over 6 months: <b>{forecast(base)}</b> instead of {forecast(48.2)}
+        </span>
+        <button
+          onClick={() =>
+            send("Turn the plan into rules", {
+              kind: "rules",
+              title: labels.join(" · "),
+            })
+          }
+        >
+          Turn into rules
+        </button>
+      </div>
+    </div>
   );
 }
 
