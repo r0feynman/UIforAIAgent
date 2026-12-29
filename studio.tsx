@@ -5847,6 +5847,7 @@ function Composer({
       />
     );
   function list(m) {
+    if (screen === 236 && m !== menu) return null;
     if (screen === 15 && m !== menu && m !== closing) return null;
     const on = menu === m,
       roving = home && ["folder", "apps"].includes(m),
@@ -5907,6 +5908,9 @@ function Composer({
                 tabIndex={-1}
                 aria-label={!hint ? s : undefined}
                 onMouseDown={(e) => e.preventDefault()}
+                onMouseLeave={() => {
+                  if (screen === 236 && on && roving) Move(null);
+                }}
                 onMouseMove={(e) => {
                   if (on && (e.movementX || e.movementY)) {
                     Move(true);
@@ -5915,7 +5919,9 @@ function Composer({
                 }}
                 c={
                   "row " +
-                  (on && index === j && (moved || direct) ? "current" : "")
+                  (on && index === j && (moved || (direct && moved !== null))
+                    ? "current"
+                    : "")
                 }
                 act={() => select(s, j)}
               >
@@ -5927,7 +5933,26 @@ function Composer({
                   {hint && <small> {hint}</small>}
                 </span>
                 {space}
-                {checked && <G n={12} />}
+                {checked &&
+                  (screen === 236 && roving ? (
+                    <svg
+                      width="15"
+                      height="15"
+                      aria-hidden="true"
+                      viewBox="0 0 16 16"
+                    >
+                      <path
+                        d="m3 8 3 3 7-7"
+                        stroke="currentColor"
+                        strokeWidth="1.6"
+                        fill="none"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  ) : (
+                    <G n={12} />
+                  ))}
               </B>
             </React.Fragment>
           );
@@ -5957,6 +5982,10 @@ function Composer({
           ([226, 230].includes(screen) ? 12 : 0),
       ) / 320,
     );
+    if (screen === 201)
+      Announce(
+        count ? "Recording added to your message." : "Recording discarded.",
+      );
     if (!count) {
       Vc(false);
       return;
@@ -6034,7 +6063,7 @@ function Composer({
             <span className="trunc">{policy}</span>
           </B>
           {space}
-          {(rec || [15, 226, 227, 230].includes(screen)) && (
+          {(rec || [15, 201, 226, 227, 230].includes(screen)) && (
             <R
               c="recordControls"
               inert={!rec}
@@ -6054,12 +6083,13 @@ function Composer({
                 aria-label="Discard recording"
                 act={() => {
                   Vc(false);
-                  if (screen === 15) Announce("Recording discarded.");
+                  if (screen === 15 || screen === 201)
+                    Announce("Recording discarded.");
                 }}
                 style={
                   screen === 15
                     ? undefined
-                    : [226, 230].includes(screen)
+                    : [201, 226, 230].includes(screen)
                       ? { transition: "background-color 160ms ease" }
                       : { transitionDuration: "160ms" }
                 }
@@ -6070,7 +6100,7 @@ function Composer({
                 aria-label="Use recording"
                 act={finish}
                 style={
-                  [226, 230].includes(screen)
+                  [201, 226, 230].includes(screen)
                     ? {
                         transition: "none",
                         background: "#161616",
@@ -6111,6 +6141,7 @@ function Composer({
             aria-label="Voice input"
             act={() => {
               M("");
+              if (screen === 201) Announce("");
               started.current = performance.now();
               Vc(true);
             }}
@@ -6143,6 +6174,7 @@ function Composer({
             <G n={1} />
             {folder || "Work in a folder"}
           </B>
+          {screen === 236 && list("folder")}
           {space}
           <B c="flat" aria-label="Connect apps" {...trigger("apps")}>
             Connect apps{" "}
@@ -6153,10 +6185,10 @@ function Composer({
         </R>
       )}
       {Object.keys(menus)
-        .filter((m) => m !== "folder" || full)
+        .filter((m) => m !== "folder" || (full && screen !== 236))
         .filter((m) => m !== "models" || screen !== 220)
         .map(list)}
-      {((screen !== 96 && screen !== 15) || announce) && (
+      {((screen !== 236 && screen !== 96 && screen !== 15) || announce) && (
         <span
           className="draftAnnounce"
           role={screen === 15 ? undefined : "status"}
@@ -13668,6 +13700,215 @@ function Tree({ i = 63 }) {
   );
 }
 
+function AssistantLanding() {
+  const options = [
+    "Company knowledge",
+    "Create document",
+    "Create presentation",
+    "Create table",
+    "Generate image",
+    "Deep research",
+    "Visualize data",
+  ];
+  const [text, T] = state(""),
+    [items, Items] = state([]),
+    [expanded, Expand] = state(true),
+    [phase, Phase] = state(-1),
+    [waiting, Wait] = state(false);
+  const panel = useRef(null),
+    next = useRef(null);
+  const started = items.length > 0;
+  const [shown, Shown] = state(0),
+    [history, History] = state([]);
+  useEffect(() => {
+    if (phase !== 3) return;
+    const start = performance.now();
+    const id = setInterval(() => {
+      const elapsed = performance.now() - start;
+      const progress = Math.min(
+        1,
+        Math.max(
+          0,
+          (elapsed - 170) /
+            ([0, 2, 4].includes(options.indexOf(items.at(-1))) ? 2450 : 1570),
+        ),
+      );
+      Shown(progress);
+      if (progress === 1) clearInterval(id);
+    }, 32);
+    return () => clearInterval(id);
+  }, [phase]);
+  function run(value) {
+    if (!value.trim() || waiting) return;
+    T("");
+    Wait(true);
+    next.current = setTimeout(() => {
+      Items((a) => [...a, value]);
+      Shown(0);
+      Phase(0);
+      Expand(true);
+      Wait(false);
+    }, 215);
+  }
+  useEffect(() => () => clearTimeout(next.current), []);
+  useEffect(() => {
+    if (!started) return;
+    const ids = [670, 1370, 1940].map((ms, j) =>
+      setTimeout(() => {
+        Phase(j + 1);
+        if (j === 2) Expand(false);
+      }, ms),
+    );
+    return () => ids.forEach(clearTimeout);
+  }, [items]);
+  useLayoutEffect(() => {
+    if (panel.current) panel.current.scrollTop = panel.current.scrollHeight;
+  }, [phase, items]);
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? "morning" : hour < 18 ? "afternoon" : "evening";
+  const mode = (s) =>
+    s === options[1]
+      ? 1
+      : s === options[3] || s === options[6]
+        ? 2
+        : s === options[5]
+          ? 3
+          : 0;
+  const steps = [
+    [
+      "Reading your message",
+      "Reviewing the campaign and brand files",
+      "Ranking ideas by impact",
+    ],
+    [
+      "Reading your request",
+      "Checking the brand voice",
+      "Outlining the document",
+    ],
+    [
+      "Reading Media-Budget and Results-Q2",
+      "Matching spend to results",
+      "Preparing the breakdown",
+    ],
+    [
+      "Planning the research",
+      "Reviewing market and survey data",
+      "Identifying common themes",
+    ],
+  ];
+  const answer = [
+    "Three directions to explore",
+    "Draft outline",
+    "Channel breakdown",
+    "Research plan",
+  ];
+  const details = [
+    [
+      "Start with the main customer question.",
+      "Show how the product solves it.",
+      "Invite readers to try a concrete next step.",
+    ],
+    [
+      "Summarize the purpose and audience.",
+      "Explain the recommendation and evidence.",
+      "List next steps with owners and dates.",
+    ],
+    [
+      "Compare spend and conversion by channel.",
+      "Highlight changes from last quarter.",
+      "Flag channels with room to improve.",
+    ],
+    [
+      "Define a question for the campaign.",
+      "Compare market data with survey responses.",
+      "Check findings against the original sources.",
+    ],
+  ];
+  return (
+    <div className={"home269" + (started ? " homeThread" : "")}>
+      {!started ? (
+        <h2>Good {greeting}! What's next on your list?</h2>
+      ) : (
+        <div className="homeHistory" ref={panel}>
+          {items.map((s, j) => {
+            const k = mode(s),
+              ratio = j === items.length - 1 ? shown : 1,
+              stage = j === items.length - 1 ? phase : 3;
+            return (
+              <div key={j}>
+                <div className="homePost">{s}</div>
+                <button
+                  aria-label={
+                    stage === 3
+                      ? "Worked for 2s"
+                      : "Thinking " + (stage === 0 ? 0 : 1) + "s"
+                  }
+                  aria-expanded={
+                    j === items.length - 1 ? expanded : history.includes(j)
+                  }
+                  onClick={(e) => {
+                    if (j === items.length - 1) Expand(!expanded);
+                    else
+                      History((a) =>
+                        a.includes(j) ? a.filter((x) => x !== j) : [...a, j],
+                      );
+                  }}
+                >
+                  {stage === 3
+                    ? "Worked for 2s"
+                    : "Thinking " + (stage === 0 ? 0 : 1) + "s"}
+                </button>
+                <div className="homeSteps">
+                  {steps[k].slice(0, stage + 1).map((line) => (
+                    <div key={line}>{line}</div>
+                  ))}
+                  {stage === 3 && <div>Ready</div>}
+                </div>
+                {stage === 3 && (
+                  <div className="homeReply">
+                    <b>
+                      {answer[k].slice(
+                        0,
+                        Math.ceil(ratio * 8 * answer[k].length),
+                      )}
+                    </b>
+                    <ol>
+                      {details[k].map((l, n) => {
+                        const t = ((ratio - 0.125) * 3) / 0.875 - n;
+                        return t > 0 ? (
+                          <li key={l}>{l.slice(0, Math.ceil(l.length * t))}</li>
+                        ) : null;
+                      })}
+                    </ol>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      )}
+      <Composer
+        text={text}
+        T={T}
+        send={() => run(text)}
+        full={!started}
+        screen={236}
+        replied={started}
+      />
+      {!started && (
+        <div className="homeQuick">
+          {options.map((s, j) => (
+            <button key={s} onClick={() => run(s)}>
+              <G n={[22, 14, 23, 10, 33, 0, 19][j]} z={14} />
+              {s}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 const insightIds = [167, 60, 163, 121, 150, 151];
 const insightNames = [
   "Research agent activity",
@@ -15043,7 +15284,7 @@ function Screen({ i }) {
     222, 225, 244,
   ].includes(page);
   if (i >= 248 && i <= 251) return <Welcome i={i} />;
-  if (shell && i === page)
+  if ((shell || i === 236) && i === page)
     return (
       <R
         c={
@@ -22353,11 +22594,15 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
     fromWorkspace = useRef(false),
     accountClick = useRef(false),
     analytics = [228, 229].includes(i),
-    connect = i === 227 || analytics,
+    connect = i === 227 || analytics || i === 236,
     restoreItem = useRef("");
-  const [order, sortChats] = state([2, 3, 4, 8, 9, 10, 11, 12, 13]),
+  const [order, sortChats] = state(
+      i === 236
+        ? [0, 3, 4, 8, 9, 10, 11, 12, 13]
+        : [2, 3, 4, 8, 9, 10, 11, 12, 13],
+    ),
     [parents, reparent] = state({
-      0: analytics ? 1 : undefined,
+      0: analytics || i === 236 ? 1 : undefined,
       2: i === 229 ? undefined : 1,
       3: 1,
       4: 1,
@@ -22446,7 +22691,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
   );
   const [archived, Archive] = state([]),
     [sections, Sections] = state({}),
-    [unread, Unread] = state(analytics ? [3] : []),
+    [unread, Unread] = state(analytics || i === 236 ? [3] : []),
     [folders, Fold] = state(
       connect
         ? ["Q3 Campaign"]
@@ -22549,7 +22794,9 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
         c={
           "threadLine" +
           (analytics && narrow ? " costCollapsed" : "") +
-          (analytics && !folder && parents[j] ? " costMember" : "")
+          ((analytics || i === 236) && !folder && parents[j]
+            ? " costMember"
+            : "")
         }
         s={{
           gap: 0,
@@ -22588,8 +22835,9 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
         </B>
         <B
           c="flat"
-          tabIndex={analytics ? -1 : undefined}
+          tabIndex={analytics || i === 236 ? -1 : undefined}
           aria-label={(star.includes(j) ? "Unpin " : "Pin ") + s}
+          aria-pressed={i === 236 ? star.includes(j) : undefined}
           act={() => pin(j)}
         >
           {star.includes(j) ? "★" : "☆"}
@@ -22597,15 +22845,17 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
       </R>
     );
   }
-  const submenu = [
-    "Language",
-    "Appearance",
-    "Switch workspace",
-    "Learn more",
-    "Project",
-    "Section",
-    "Rename",
-  ].includes(menu);
+  const submenu =
+    (i === 236 && menu === "Copy") ||
+    [
+      "Language",
+      "Appearance",
+      "Switch workspace",
+      "Learn more",
+      "Project",
+      "Section",
+      "Rename",
+    ].includes(menu);
   useEffect(() => () => clearTimeout(accountDelay.current), [menu]);
   function closeMenu(back = false) {
     clearTimeout(accountDelay.current);
@@ -22619,7 +22869,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
           ? "Account"
           : ["Switch workspace", "Learn more"].includes(menu)
             ? "Workspace"
-            : ["Rename", "Project", "Section"].includes(menu)
+            : ["Rename", "Project", "Section", "Copy"].includes(menu)
               ? "Chat"
               : "Account",
       );
@@ -23009,12 +23259,14 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
     !teamSub &&
     (connect || settingsRail) &&
     ["Language", "Appearance", "Learn more"].includes(menu);
-  const projectSub = connect && ["Section", "Project"].includes(menu);
+  const children =
+    i === 236 ? ["Section", "Project", "Copy"] : ["Section", "Project"];
+  const projectSub = connect && children.includes(menu);
   const [peek, showPeek] = state("");
   const nested = projectSub ? menu : connect && menu === "Chat" ? peek : "";
   function previewMenu(name) {
     if (connect && menu === "Chat")
-      showPeek(["Project", "Section"].includes(name) ? name : "");
+      showPeek(children.includes(name) ? name : "");
   }
   const projectActions = projectIds.includes(active)
     ? [
@@ -23037,9 +23289,11 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
         "Archive",
       ];
   const subItems =
-    nested === "Project"
-      ? [...projectIds.map((j) => threads[j]), "No project"]
-      : ["Pinned", projectIds.includes(active) ? "Projects" : "Chats"];
+    nested === "Copy"
+      ? ["Copy link", "Copy as Markdown", "Copy chat ID"]
+      : nested === "Project"
+        ? [...projectIds.map((j) => threads[j]), "No project"]
+        : ["Pinned", projectIds.includes(active) ? "Projects" : "Chats"];
   const currentSub =
     nested === "Project"
       ? i === 229 && active === 2 && parents[2] === undefined
@@ -23049,6 +23303,19 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
         ? "Pinned"
         : subItems[1];
   function changeSub(s) {
+    if (nested === "Copy") {
+      const ref = new URL(location.href);
+      ref.searchParams.set("chat", String(active));
+      const value =
+        s === "Copy link"
+          ? ref.href
+          : s === "Copy chat ID"
+            ? String(active)
+            : "# " + threads[active];
+      navigator.clipboard?.writeText(value).catch(() => {});
+      closeMenu();
+      return;
+    }
     if (nested === "Project") {
       const target = threads.indexOf(s);
       reparent((old) => ({ ...old, [active]: target < 0 ? null : target }));
@@ -23473,8 +23740,9 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                       </B>
                       <B
                         c="flat"
-                        tabIndex={analytics ? -1 : undefined}
+                        tabIndex={analytics || i === 236 ? -1 : undefined}
                         aria-label={(star.includes(j) ? "Unpin " : "Pin ") + s}
+                        aria-pressed={i === 236 ? star.includes(j) : undefined}
                         act={() => pin(j)}
                       >
                         {star.includes(j) ? "★" : "☆"}
@@ -23498,7 +23766,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
               </>
             )}
             {space}
-            {demoShell && !narrow && <ShellGuide />}
+            {(demoShell || i === 236) && !narrow && <ShellGuide />}
             {archived.length > 0 && !narrow && (
               <B c="row" act={() => Archive([])}>
                 Restore archived · {archived.length}
@@ -23620,7 +23888,9 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
             id={panel}
             ref={menuRef}
             role={menu === "Search" ? "dialog" : "menu"}
-            aria-label={menu}
+            aria-label={
+              i === 236 && (menu === "Chat" || projectSub) ? undefined : menu
+            }
             c={
               "workspaceMenu appear" +
               (settingsRail
@@ -23843,13 +24113,11 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                     <B
                       key={s}
                       role="menuitem"
-                      tabIndex={analytics ? -1 : undefined}
+                      tabIndex={analytics || i === 236 ? -1 : undefined}
                       c="row"
                       onFocus={() => previewMenu(s)}
                       onMouseMove={() => previewMenu(s)}
-                      aria-haspopup={
-                        ["Section", "Project"].includes(s) ? "menu" : undefined
-                      }
+                      aria-haspopup={children.includes(s) ? "menu" : undefined}
                       act={() => {
                         if (s === "Pin" || s === "Unpin") {
                           pin(active);
@@ -23896,9 +24164,13 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                         {subItems.map((opt) => (
                           <B
                             key={opt}
-                            role="menuitemradio"
-                            tabIndex={analytics ? -1 : undefined}
-                            aria-checked={opt === currentSub}
+                            role={
+                              nested === "Copy" ? "menuitem" : "menuitemradio"
+                            }
+                            tabIndex={analytics || i === 236 ? -1 : undefined}
+                            aria-checked={
+                              nested === "Copy" ? undefined : opt === currentSub
+                            }
                             c="row"
                             act={() => changeSub(opt)}
                           >
@@ -28519,7 +28791,7 @@ function ShellGuide() {
   );
 }
 function PanelDemo({ i, rail }) {
-  const [open, SetOpen] = state(true),
+  const [open, SetOpen] = state(i !== 236),
     [width, W] = state(i === 232 ? 325 : 322);
   const [tip, Tip] = state(""),
     back = useRef(null),
@@ -28562,16 +28834,20 @@ function PanelDemo({ i, rail }) {
       {rail}
       <div className="wtMain">
         {i === 232 && <div style={{ height: 43 }} />}
-        <div className="wtCenter">
-          <i>
-            <G n={23} />
-          </i>
-          <b>Your page goes here</b>
-          <small>
-            Use the sidebars to organize your work and open tools alongside this
-            page.
-          </small>
-        </div>
+        {i === 236 ? (
+          <AssistantLanding />
+        ) : (
+          <div className="wtCenter">
+            <i>
+              <G n={23} />
+            </i>
+            <b>Your page goes here</b>
+            <small>
+              Use the sidebars to organize your work and open tools alongside
+              this page.
+            </small>
+          </div>
+        )}
       </div>
       <ToolPanel
         back={back}

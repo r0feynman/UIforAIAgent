@@ -1506,8 +1506,110 @@ const cat = require("./catalog.json");
     const rightNode = await button("AI Agent, Agent, 0 tools").boundingBox();
     assert.ok(leftNode.x + leftNode.width < rightNode.x);
 
+    await go(236);
+    await button("Work in a folder").press("Enter");
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Space");
+    assert.equal(
+      await page.evaluate(() =>
+        document.activeElement.getAttribute("aria-label"),
+      ),
+      "Brand assets",
+    );
+    await page.keyboard.press("Enter");
+    assert.equal(
+      await root
+        .getByRole("menuitemradio", { name: "Brand assets" })
+        .getAttribute("aria-checked"),
+      "true",
+    );
+    await page.keyboard.press("Tab");
+    assert.ok(
+      await button("Connect apps").evaluate(
+        (n) => n === document.activeElement,
+      ),
+    );
+    await page.keyboard.press("Enter");
+    await page.keyboard.press("End");
+    await page.keyboard.press("Space");
+    await button("Connect apps").press("Enter");
+    assert.equal(
+      await root
+        .getByRole("menuitemradio", { name: "ClickUp" })
+        .getAttribute("aria-checked"),
+      "true",
+    );
+    await page.keyboard.press("Tab");
+    assert.ok(
+      await button("Company knowledge").evaluate(
+        (n) => n === document.activeElement,
+      ),
+    );
+    await button("Options for Q3 launch messaging").press("Enter");
+    for (let k of ["ArrowDown", "ArrowDown", "ArrowDown", "ArrowRight"])
+      await page.keyboard.press(k);
+    assert.ok(
+      await root
+        .getByRole("menuitemradio", { name: "Q3 Campaign" })
+        .evaluate(
+          (n) =>
+            n === document.activeElement &&
+            n.getAttribute("aria-checked") === "true",
+        ),
+    );
+    for (let k of [
+      "ArrowLeft",
+      "ArrowDown",
+      "ArrowDown",
+      "ArrowDown",
+      "ArrowRight",
+      "End",
+    ])
+      await page.keyboard.press(k);
+    assert.ok(
+      await root
+        .getByRole("menuitem", { name: "Copy chat ID", exact: true })
+        .evaluate((n) => n === document.activeElement),
+    );
+    await page.keyboard.press("ArrowLeft");
+    await page.keyboard.press("Escape");
+    await tap("Open workspace");
+    const address236 = root.getByPlaceholder("Search or enter URL");
+    await address236.fill("notes");
+    await tap("Close workspace");
+    await tap("Open workspace");
+    assert.equal(await address236.inputValue(), "notes");
+    await tap("Close workspace");
+    await button("Create document").press("Enter");
+    await button("Thinking 0s").waitFor();
+    const done236 = button("Worked for 2s");
+    await done236.waitFor();
+    assert.equal(await done236.getAttribute("aria-expanded"), "false");
+    await done236.press("Enter");
+    assert.equal(await done236.getAttribute("aria-expanded"), "true");
+    await go(201);
+    await button("Voice input").press("Enter");
+    await button("Discard recording").press("Enter");
+    assert.ok(
+      await root
+        .locator('textarea[aria-label="Message"]')
+        .evaluate((n) => n === document.activeElement && n.value === ""),
+    );
+    assert.ok((await root.textContent()).includes("Recording discarded."));
+    await button("Voice input").press("Enter");
+    await page.waitForTimeout(760);
+    await button("Use recording").press("Enter");
+    assert.ok(
+      (
+        await root.locator('textarea[aria-label="Message"]').inputValue()
+      ).startsWith("Draft"),
+    );
+    assert.ok(
+      (await root.textContent()).includes("Recording added to your message."),
+    );
+
     assert.deepEqual(errors, []);
-    console.log("104 interaction scenarios passed");
+    console.log("108 interaction scenarios passed");
   } finally {
     await browser.close();
   }
