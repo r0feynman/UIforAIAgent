@@ -9893,7 +9893,7 @@ function Frame({ index, clean, big }) {
   const base = [
     0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 15, 18, 19, 31, 37, 38, 41, 42, 44, 48,
     52, 53, 54, 59, 60, 65, 67, 68, 71, 75, 77, 78, 79, 82, 84, 96, 116, 121,
-    123, 128, 132, 135, 144, 145, 150, 151, 155, 162, 163, 167,
+    123, 128, 132, 135, 144, 145, 150, 151, 155, 162, 163, 167, 171,
   ].includes(index)
     ? 894
     : screen
@@ -10027,6 +10027,7 @@ export function Preview({ i, clean = true }) {
   if (i === 48) return <BoardPlan />;
   if (i === 2 || insightIds.includes(i)) return <AgentInsights i={i} />;
   if (i === 86) return <Gate />;
+  if (i === 171) return <SpendTrend />;
   if (i === 162) return <ToastDemo />;
   if (i >= 197) return <Screen i={i} />;
   if (i >= 176) return <Art i={i} />;
@@ -39159,6 +39160,418 @@ function ToolTabs({ close }) {
         </>
       )}
     </>
+  );
+}
+
+// Daily values from tooltips in the public chart, in display order.
+const spendPoints: number[][] = [
+  [435, 378, 40.3, 20.2, 21.58],
+  [415, 343, 36.8, 14.6, 28.39],
+  [365, 270, 37.5, 16.7, 21.83],
+  [403, 284, 31.8, 22.4, 17.96],
+  [334, 343, 31.9, 20.5, 16.3],
+  [317, 321, 39.0, 23.4, 13.54],
+  [420, 370, 40.4, 26.7, 15.72],
+  [482, 382, 44.6, 25.0, 19.31],
+  [508, 343, 40.8, 17.1, 29.79],
+  [444, 263, 36.6, 19.3, 23.05],
+  [427, 305, 30.1, 27.4, 15.6],
+  [347, 408, 33.4, 23.6, 14.73],
+  [340, 363, 42.8, 23.3, 14.6],
+  [416, 389, 42.6, 27.0, 15.42],
+  [454, 415, 49.6, 26.8, 16.97],
+  [529, 365, 50.2, 17.5, 30.15],
+  [508, 243, 43.7, 19.6, 25.86],
+  [475, 282, 31.7, 31.3, 15.17],
+  [384, 414, 35.4, 29.4, 13.07],
+  [408, 375, 46.0, 27.1, 15.05],
+  [495, 389, 41.1, 30.1, 16.43],
+  [465, 451, 46.6, 31.2, 14.88],
+  [528, 437, 52.7, 19.5, 27.13],
+  [531, 275, 49.1, 18.9, 28.06],
+  [471, 289, 34.2, 30.8, 15.31],
+  [364, 435, 39.3, 31.3, 11.62],
+  [428, 390, 55.8, 28.5, 15.03],
+  [578, 357, 48.2, 31.1, 18.56],
+  [529, 414, 47.5, 35.8, 14.77],
+  [581, 448, 53.6, 24.3, 23.9],
+];
+function SpendTrend() {
+  const [days, range] = state(7),
+    [style, display] = state(1);
+  const [selected, point] = state(0),
+    [shown, reveal] = state(false);
+  const prefix = "spend-" + useId().replace(/[^a-zA-Z0-9]/g, "");
+  const daily = spendPoints.slice(0, days),
+    week = days === 7,
+    top = week ? 500 : 600;
+  const selectedDay = Math.min(selected, days - 1);
+  const lastPeriod = useRef(days),
+    [progress, tween] = state(1);
+  function changePeriod(next: number) {
+    if (days === next) return;
+    lastPeriod.current = days;
+    tween(0);
+    range(next);
+  }
+  useEffect(() => {
+    if (days === lastPeriod.current) return;
+    const start = performance.now();
+    let id = 0;
+    const frame = (at: number) => {
+      const x = Math.max(0, Math.min(1, (at - start) / 680));
+      tween(x);
+      if (x < 1) id = requestAnimationFrame(frame);
+    };
+    id = requestAnimationFrame(frame);
+    return () => cancelAnimationFrame(id);
+  }, [days]);
+  function stamp(i: number) {
+    const k = i + (week ? 23 : 0);
+    return k < 21 ? "Feb " + (8 + k) : "Mar " + (k - 20);
+  }
+  function choose(i: number) {
+    point(Math.min(days - 1, Math.max(0, i)));
+    reveal(true);
+  }
+  function controls(names: string[], key: number, fn: (j: number) => void) {
+    return (
+      <div className="spChoices">
+        {names.map((n, j) => (
+          <button
+            key={n}
+            role="radio"
+            aria-checked={key === j}
+            onClick={() => {
+              fn(j);
+              reveal(false);
+            }}
+          >
+            {n}
+          </button>
+        ))}
+      </div>
+    );
+  }
+  const columns = ["AI spend", "Tokens", "Requests", "Cost per 1k requests"];
+  const totals = week
+    ? ["$2.7k", "257.7M", "144.6k", "$18.60"]
+    : ["$13.4k", "1.3B", "740.4k", "$18.07"];
+  function plot(j: number) {
+    const large = j === 0,
+      bars = large && style === 2,
+      w = large ? 510 : 157.33,
+      h = large ? 152 : 40;
+    const series = daily.map((row) => row[j ? j + 1 : 0]),
+      previous = daily.map((row) => row[1]);
+    const lo = large ? 0 : Math.min(...series),
+      hi = large ? top : Math.max(...series);
+    const x = (k: number) =>
+      bars ? (w * (k + 0.5)) / days : (w * k) / (days - 1);
+    const y = (v: number) =>
+      large ? h * (1 - v / top) : h - 4 - ((v - lo) / (hi - lo)) * (h - 8);
+    const old = spendPoints.slice(0, lastPeriod.current);
+    function points(a: number[]) {
+      const prior = old.map((row) => row[a === previous ? 1 : j ? j + 1 : 0]);
+      const size = progress < 1 ? Math.max(prior.length, a.length) : a.length;
+      const min = large ? 0 : Math.min(...prior),
+        max = large ? (old.length === 7 ? 500 : 600) : Math.max(...prior);
+      const read = (values: number[], fraction: number) => {
+        const p = (values.length - 1) * fraction,
+          idx = Math.floor(p);
+        return (
+          values[idx] +
+          ((values[idx + 1] ?? values[idx]) - values[idx]) * (p - idx)
+        );
+      };
+      return Array.from({ length: size }, (_, k) => {
+        const f = k / (size - 1),
+          v = read(prior, f);
+        const from = large
+          ? h * (1 - v / max)
+          : h - 4 - ((v - min) / (max - min)) * (h - 8);
+        const t = 1 - Math.pow(1 - progress, 5);
+        return w * f + "," + (from * (1 - t) + y(read(a, f)) * t);
+      }).join(" ");
+    }
+    const n = selectedDay,
+      xx = x(n),
+      yy = y(series[n]),
+      label = stamp(n);
+    const priorValues = old.map((row) => row[j + 1]);
+    const priorLow = Math.min(...priorValues),
+      priorHigh = Math.max(...priorValues);
+    const priorY =
+      h -
+      4 -
+      ((priorValues[Math.min(n, priorValues.length - 1)] - priorLow) /
+        (priorHigh - priorLow)) *
+        (h - 8);
+    const tagY = !shown && progress < 1 ? priorY : yy;
+    const value =
+      j === 3 ? "$" + series[n].toFixed(2) : series[n] + (j === 1 ? "M" : "k");
+    const grad = prefix + j;
+    const place = (el: HTMLElement, a: number) => {
+      const b = el.getBoundingClientRect(),
+        f = (a - b.x) / b.width;
+      choose(bars ? Math.floor(f * days) : Math.round(f * (days - 1)));
+    };
+    const fade = shown ? 1 : 0;
+    const edge = xx > w / 2;
+    const delta = edge
+      ? xx >= w * 0.65
+        ? "-100% - 8px"
+        : "max(-" + xx + "px, calc(-100% - 8px))"
+      : xx <= w * 0.35
+        ? "8px"
+        : "min(8px,calc(" + (w - xx) + "px - 100%))";
+    return (
+      <div
+        role="group"
+        aria-label={
+          columns[j] + " per day – use the arrow keys to read the values"
+        }
+        tabIndex={0}
+        className={"spPlot " + (large ? "spLarge" : "spSmall")}
+        onPointerMove={(e) => place(e.currentTarget, e.clientX)}
+        onPointerDown={(e) => place(e.currentTarget, e.clientX)}
+        onPointerLeave={() => reveal(false)}
+        onBlur={() => reveal(false)}
+        onKeyDown={(e) => {
+          const moves: Record<string, number> = {
+            ArrowLeft: shown ? n - 1 : days - 1,
+            ArrowRight: shown ? n + 1 : 0,
+            Home: 0,
+            End: days - 1,
+          };
+          if (e.key === "Escape") {
+            e.preventDefault();
+            e.stopPropagation();
+            reveal(false);
+          } else if (e.key in moves) {
+            e.preventDefault();
+            choose(moves[e.key]);
+          }
+        }}
+      >
+        <svg
+          key={bars ? "bars" + days : "line"}
+          className="spLines"
+          viewBox={"0 0 " + w + " " + h}
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id={grad} x1="0" y1="0" x2="0" y2="1">
+              <stop stopColor="#008fff" stopOpacity=".19" />
+              <stop offset="1" stopColor="#008fff" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          {large &&
+            [0, h / 2, h].map((k) => (
+              <line
+                key={k}
+                x2={w}
+                y1={k + 0.5}
+                y2={k + 0.5}
+                stroke="#000"
+                strokeOpacity=".06"
+              />
+            ))}
+          {bars ? (
+            series.map((v, k) => {
+              const width = week ? 16 : 4,
+                offset = week ? 9 : 2.5;
+              return (
+                <g
+                  key={k}
+                  className="spPair"
+                  style={{ animationDelay: k * 18 + "ms" }}
+                >
+                  <rect
+                    x={x(k) - offset - width / 2}
+                    rx="2"
+                    y={y(v)}
+                    width={width}
+                    height={h - y(v)}
+                    fill="#0091ff"
+                    opacity={shown && k !== n ? 0.4 : 1}
+                  />
+                  <rect
+                    x={x(k) + offset - width / 2}
+                    rx="2"
+                    y={y(previous[k])}
+                    width={width}
+                    height={h - y(previous[k])}
+                    fill="#111"
+                    opacity={shown && k !== n ? 0.045 : 0.1}
+                  />
+                </g>
+              );
+            })
+          ) : (
+            <g className="spDraw">
+              {(!large || style === 1) && (
+                <polygon
+                  points={"0," + h + " " + points(series) + " " + w + "," + h}
+                  fill={"url(#" + grad + ")"}
+                />
+              )}
+              {large && (
+                <polyline
+                  points={points(previous)}
+                  fill="none"
+                  stroke="#111"
+                  strokeOpacity=".35"
+                  strokeWidth="1.2"
+                  strokeDasharray="3 3"
+                  strokeLinecap="round"
+                />
+              )}
+              <polyline
+                points={points(series)}
+                fill="none"
+                stroke="#0091ff"
+                strokeLinejoin="round"
+                strokeLinecap="round"
+                strokeWidth="1.4"
+              />
+              <g opacity={fade} className="spMarker">
+                {large && (
+                  <>
+                    <line
+                      x1={xx}
+                      x2={xx}
+                      y2={h}
+                      stroke="#000"
+                      strokeOpacity=".12"
+                    />
+                    <circle
+                      cx={xx}
+                      cy={y(previous[n])}
+                      r="4"
+                      fill="#000"
+                      fillOpacity=".25"
+                      stroke="white"
+                      strokeWidth="1.6"
+                    />
+                  </>
+                )}
+                <circle
+                  cx={xx}
+                  cy={yy}
+                  r={large ? 5 : 4}
+                  fill="#0091ff"
+                  stroke="white"
+                  strokeWidth="1.8"
+                />
+              </g>
+            </g>
+          )}
+        </svg>
+        {large ? (
+          <div
+            role="status"
+            className="spTip spPopup"
+            style={{
+              opacity: fade,
+              left: xx + 0.28 + (edge ? -14 : 14),
+              top: Math.max(-8, yy - 85),
+              transform:
+                "translateX(" +
+                (edge ? "-100%" : "0") +
+                ") scale(" +
+                (shown ? 1 : 0.98) +
+                ")",
+              transformOrigin: edge ? "right top" : "left top",
+            }}
+          >
+            <strong>
+              {
+                ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][
+                  (n + (week ? 2 : 0)) % 7
+                ]
+              }
+              , {label}
+            </strong>
+            <div>
+              <i />
+              This period <span>{"$" + series[n]}</span>
+            </div>
+            <div>
+              <i />
+              Last period <span>{"$" + previous[n]}</span>
+            </div>
+          </div>
+        ) : (
+          <div
+            className="spTip spTag"
+            role="status"
+            style={{
+              opacity: fade,
+              left: xx,
+              top: tagY - 10,
+              transformOrigin: edge ? "right center" : "left center",
+              transform:
+                "translateX(" +
+                (delta.startsWith("-") ? "calc(" + delta + ")" : delta) +
+                ") scale(" +
+                (shown ? 1 : 0.96) +
+                ")",
+            }}
+          >
+            {value} <span>{label}</span>
+          </div>
+        )}
+      </div>
+    );
+  }
+  return (
+    <div className="isDesk spDemo">
+      <section className="spMain">
+        <div className="spTop">
+          <strong>AI spend</strong>
+          <div className="spPrice">
+            {totals[0]}
+            <b>{week ? "+16.5%" : "+24.6%"}</b>
+          </div>
+          {controls(["Line", "Area", "Bar"], style, display)}
+          {controls(["7D", "30D"], week ? 0 : 1, (j) =>
+            changePeriod(j ? 30 : 7),
+          )}
+        </div>
+
+        <div className="spScale">
+          {[top, top / 2, 0].map((n) => (
+            <span key={n}>{"$" + n}</span>
+          ))}
+        </div>
+        {plot(0)}
+        <div className="spDates">
+          {[0, Math.floor(days / 2), days - 1].map((k, j) => (
+            <span
+              key={k}
+              style={{
+                left:
+                  (style === 2 ? (k + 0.5) / days : k / (days - 1)) * 100 + "%",
+                transform: "translateX(-" + (style === 2 ? 50 : j * 50) + "%)",
+              }}
+            >
+              {stamp(k)}
+            </span>
+          ))}
+        </div>
+      </section>
+      <div className="spMinis">
+        {[1, 2, 3].map((j) => (
+          <section key={j}>
+            <div>{columns[j]}</div>
+            <strong>{totals[j]}</strong>
+            {plot(j)}
+          </section>
+        ))}
+      </div>
+    </div>
   );
 }
 

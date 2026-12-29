@@ -3340,8 +3340,67 @@ const cat = require("./catalog.json");
       assert.equal(await alerts.count(), 3);
     }
 
+    await go(171);
+    {
+      const graphs = root.locator("[role=group][tabindex]");
+      const tips = root.getByRole("status");
+      const radio = (name) => root.getByRole("radio", { name, exact: true });
+      const date = async (text) => {
+        await page.waitForFunction(
+          (text) =>
+            Array.from(document.querySelectorAll(".detail .spTip")).filter(
+              (n) => n.innerText.includes(text),
+            ).length === 4,
+          text,
+        );
+      };
+      assert.equal(await graphs.count(), 4);
+      assert.equal(await radio("Area").getAttribute("aria-checked"), "true");
+      await radio("Bar").press("Space");
+      assert.equal(await radio("Bar").getAttribute("aria-checked"), "true");
+      await radio("Bar").press("ArrowLeft");
+      assert.equal(
+        await radio("Bar").evaluate((el) => el === document.activeElement),
+        true,
+      );
+      await radio("30D").click();
+      await date("Feb 8");
+      const g = graphs.first();
+      await g.focus();
+      await page.keyboard.press("ArrowLeft");
+      await date("Mar 9");
+      assert.ok((await tips.first().innerText()).includes("$581"));
+      await page.keyboard.press("Home");
+      await date("Feb 8");
+      await page.keyboard.press("ArrowRight");
+      await date("Feb 9");
+      await page.keyboard.press("Escape");
+      await page.waitForTimeout(260);
+      assert.equal(
+        await tips.first().evaluate((el) => getComputedStyle(el).opacity),
+        "0",
+      );
+      await graphs.nth(3).press("ArrowRight");
+      await date("Feb 8");
+      await graphs.nth(3).press("End");
+      await date("Mar 9");
+      await radio("7D").press("Enter");
+      await date("Mar 9");
+      assert.ok((await tips.first().innerText()).includes("$420"));
+      await radio("Line").click();
+      await graphs.nth(1).hover();
+      await date("Mar 6");
+      await radio("Area").click();
+      await graphs.nth(2).press("Home");
+      await date("Mar 3");
+      await graphs.nth(2).press("ArrowRight");
+      await date("Mar 4");
+      await radio("30D").click();
+      await date("Feb 9");
+    }
+
     assert.deepEqual(errors, []);
-    console.log("294 interaction scenarios passed");
+    console.log("305 interaction scenarios passed");
   } finally {
     await browser.close();
   }
