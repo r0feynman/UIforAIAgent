@@ -1806,8 +1806,46 @@ const cat = require("./catalog.json");
       await states.nth(9).evaluate((el) => el === document.activeElement),
     );
 
+    await go(41);
+    const loopNodes = root.locator(".dlNode"),
+      loopBack = root.locator(".dlBack"),
+      loopFiles = root.locator(".dlOutput"),
+      loopPanel = root.locator(".dlPopup");
+    assert.equal(await loopNodes.count(), 5);
+    assert.equal(await loopBack.count(), 3);
+    assert.equal(await loopFiles.count(), 5);
+    const loopFocused = (el) =>
+      el.evaluate((b) => b === document.activeElement);
+    await loopNodes.first().press("End");
+    assert.ok(await loopFocused(loopNodes.last()));
+    await page.keyboard.press("ArrowRight");
+    assert.ok(await loopFocused(loopNodes.last()));
+    await page.keyboard.press("Home");
+    assert.ok(await loopFocused(loopNodes.first()));
+    await page.keyboard.press("Enter");
+    assert.equal(await loopPanel.getAttribute("aria-label"), "Plan");
+    assert.ok(await loopFocused(button("Close")));
+    await page.keyboard.press("Shift+Tab");
+    assert.ok(await loopFocused(loopFiles.last()));
+    await page.keyboard.press("Escape");
+    assert.ok(await loopFocused(loopNodes.first()));
+    await loopBack.first().press("Space");
+    assert.match(await loopPanel.innerText(), /Went back/);
+    await button("Close").click();
+    assert.ok(await loopFocused(loopBack.first()));
+    await loopFiles.nth(3).press("Enter");
+    assert.equal(await loopPanel.getAttribute("aria-label"), "Build log");
+    await button("Close").press("Enter");
+    assert.ok(await loopFocused(loopFiles.nth(3)));
+    await button("Checkout · 375px, from QA, failed").press("Enter", {
+      timeout: 13000,
+    });
+    assert.match(await loopPanel.innerText(), /Fail/);
+    await page.keyboard.press("Escape");
+    assert.ok(await loopFocused(loopFiles.first()));
+
     assert.deepEqual(errors, []);
-    console.log("118 interaction scenarios passed");
+    console.log("121 interaction scenarios passed");
   } finally {
     await browser.close();
   }

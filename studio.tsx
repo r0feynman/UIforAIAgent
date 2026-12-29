@@ -8218,8 +8218,8 @@ function Frame({ index, clean, big }) {
     el = useRef(null),
     inner = useRef(null);
   const base = [
-    0, 2, 3, 5, 8, 15, 18, 38, 42, 44, 52, 53, 54, 60, 68, 77, 79, 82, 96, 116,
-    121, 150, 151, 163, 167,
+    0, 2, 3, 5, 8, 15, 18, 38, 41, 42, 44, 52, 53, 54, 60, 68, 77, 79, 82, 96,
+    116, 121, 150, 151, 163, 167,
   ].includes(index)
     ? 894
     : screen
@@ -8328,6 +8328,7 @@ const compactIds = [
   138, 152, 157, 162, 175,
 ];
 export function Preview({ i, clean = true }) {
+  if (i === 41) return <DevLoop />;
   if (i === 54) return <AtlasMachine />;
   if (i === 42) return <Mailroom />;
   if (i === 52) return <TicketRouter />;
@@ -9689,6 +9690,706 @@ function Welcome({ i }) {
         </V>
       </R>
     </Grid>
+  );
+}
+
+function DevLoop() {
+  const names = ["Plan", "Build", "QA", "Review", "Security"];
+  const jobs = [
+    [
+      "Planner",
+      "Opus 5.5",
+      0,
+      "#ae62ff",
+      [
+        [2, "Linear – the issue"],
+        [3, "Notion – the spec"],
+      ],
+    ],
+    [
+      "Builder",
+      "GPT-5.1 Codex",
+      10,
+      "#22c965",
+      [
+        [1, "GitHub – the repo"],
+        [13, "Vercel – preview deploys"],
+      ],
+    ],
+    [
+      "",
+      "Gemini 3 Pro",
+      7,
+      "#ff9822",
+      [
+        [6, "Chrome – browser checks"],
+        [13, "Vercel – the preview"],
+      ],
+    ],
+    [
+      "Reviewer",
+      "Sonnet 5.5",
+      0,
+      "#1cb2ff",
+      [[1, "GitHub – the pull request"]],
+    ],
+    [
+      "",
+      "Haiku 5.5",
+      0,
+      "#fb58b0",
+      [
+        [20, "Sentry – recent errors"],
+        [1, "GitHub – Dependabot"],
+      ],
+    ],
+  ];
+  const runs = [
+    [
+      0,
+      66,
+      15400,
+      "Reading the issue and the checkout code",
+      "Split the coupon feature into 4 changes",
+    ],
+    [
+      1,
+      78,
+      41600,
+      "Writing the coupon field and its API route",
+      "Changed 6 files, +214 −38",
+    ],
+    [2, 66, 19800, "Running 6 browser checks", "2 of 6 checks failed"],
+    [
+      1,
+      60,
+      32000,
+      "Moving Pay out of the sticky footer",
+      "Pay no longer overlaps on mobile",
+    ],
+    [2, 57, 17100, "Running 6 browser checks", "1 of 6 checks failed"],
+    [
+      1,
+      54,
+      28800,
+      "Rounding the discount before tax",
+      "Totals match to the cent",
+    ],
+    [2, 54, 16200, "Running 6 browser checks", "6 of 6 checks passed"],
+    [3, 66, 13200, "Reading the diff", "Asked for an error state"],
+    [
+      1,
+      51,
+      27200,
+      "Adding an error state for bad codes",
+      "Added the error state and a test",
+    ],
+    [2, 48, 14400, "Running 6 browser checks", "6 of 6 checks passed"],
+    [3, 54, 10800, "Reading the diff", "Approved – 2 small nits"],
+    [
+      4,
+      66,
+      11000,
+      "Scanning the new route and the deps",
+      "No issues found – PR #482 is ready",
+    ],
+  ];
+  const feedback = ["checks failed", "changes requested", "vulnerability"];
+  const reasons = [
+    [
+      "Pay button overlaps the sticky footer at 375px",
+      "Coupon total is off by one cent",
+    ],
+    ["No error state when the coupon code is invalid"],
+    [],
+  ];
+  const files = [
+    "Checkout · 375px",
+    "Checkout · 1440px",
+    "Coupon applied",
+    "Build log",
+    "Security scan",
+  ];
+  const [now, update] = state(0),
+    [opened, open] = state(-1),
+    [over, hover] = state(-1),
+    [focus, point] = state(-1);
+  const flash = useRef(null),
+    pulse = useRef([]),
+    nodes = useRef([]),
+    back = useRef(null),
+    popup = useRef(null),
+    byKey = useRef(false);
+  useEffect(() => {
+    const start = performance.now() - 473;
+    const tick = () =>
+      update(
+        Math.min(720, (((performance.now() - start) % 28850) * 720) / 24180),
+      );
+    tick();
+    const t = setInterval(tick, 70);
+    return () => clearInterval(t);
+  }, []);
+  const fmt = (s) => {
+    let v = Math.round(s);
+    return v < 60
+      ? v + "s"
+      : Math.floor(v / 60) + "m " + String(v % 60).padStart(2, "0") + "s";
+  };
+  const tokens = (n) =>
+    n < 1000
+      ? Math.round(n) + ""
+      : (n < 10000 ? Math.round(n / 100) / 10 : Math.round(n / 1000)) + "K";
+  const records = names.map(() => ({ time: 0, total: 0, count: 0, note: "" }));
+  let left = now,
+    phase = 0,
+    progress = 0;
+  for (let [j, seconds, size, doing, done] of runs) {
+    const current = records[j],
+      fraction = Math.min(1, left / seconds);
+    current.time += seconds * fraction;
+    current.total += size * fraction;
+    current.note = fraction < 1 ? doing : done;
+    current.count++;
+    if (fraction < 1) {
+      progress = fraction;
+      break;
+    }
+    left -= seconds;
+    phase++;
+  }
+  const complete = phase === runs.length,
+    idx = complete ? 5 : runs[phase][0];
+  const status = complete ? "Done" : "Running · " + names[idx];
+  const iteration =
+    1 + Number(phase >= 3) + Number(phase >= 5) + Number(phase >= 8);
+  const total = records.reduce((v, s) => v + s.total, 0);
+  const rollbacks = [
+    Number(phase >= 3) + Number(phase >= 5),
+    Number(phase >= 8),
+    0,
+  ];
+  const stage = (j) => (idx === j ? "Running" : j < idx ? "Done" : "Queued");
+  const result = (j) => {
+    if (j === 3) return phase < 2 ? "pending" : "passed";
+    if (j === 4) return complete ? "passed" : "pending";
+    if (phase < 3) return "pending";
+    if ((j === 0 && phase < 5) || (j === 2 && phase < 7)) return "failed";
+    return "passed";
+  };
+  const source = (j) => (j < 3 ? 2 : j === 3 ? 1 : 4);
+  const details = (j) =>
+    j === 3
+      ? "Build · Vercel · npm run build"
+      : j === 4
+        ? "Security · GitHub · npm audit, semgrep"
+        : j === 0
+          ? "QA · iPhone 15 viewport · Chrome"
+          : "QA · Desktop · Chrome";
+  const log = (j) =>
+    j === 3
+      ? "vite v7.2 building for production…\n✓ 412 modules transformed\ndist/checkout.js 84.1 kB\n✓ built in 3.8s"
+      : "$ npm audit --omit=dev\nfound 0 vulnerabilities\n$ semgrep --config auto src/api\n✓ 0 findings in 18 files";
+  const taskLabel = (j) => {
+    const m = records[j];
+    return (
+      names[j] +
+      ", step " +
+      (j + 1) +
+      " of 5: " +
+      stage(j) +
+      ", " +
+      jobs[j][1] +
+      (m.note ? ". " + m.note : "") +
+      (m.time >= 0.5
+        ? ". " + fmt(m.time) + ", " + tokens(m.total) + " tokens"
+        : "") +
+      (m.count > 1 ? ", ran " + m.count + " times" : "") +
+      ". Tools: " +
+      jobs[j][4].map((t) => t[1]).join(", ")
+    );
+  };
+  const active = over >= 0 && over < 8 ? over : focus >= 0 ? focus : opened;
+  const related = (j) =>
+    active < 0 ||
+    active >= 8 ||
+    (active < 5 && active === j) ||
+    (active >= 5 && (j === 1 || j === active - 3));
+  const linkHot = (j) =>
+    active < 0 ||
+    active >= 8 ||
+    active === 1 ||
+    active === 2 + j ||
+    active === 5 + j;
+  const ic = (n, k = 0) => (
+    <i className="dlIcon" key={k} aria-hidden="true">
+      {n === 6 ? (
+        <i className="dlChrome" />
+      ) : n === 10 ? (
+        <i className="dlCog" />
+      ) : (
+        <Brand n={n} z={10} />
+      )}
+    </i>
+  );
+  const badge = (j) => (
+    <i
+      aria-hidden="true"
+      className={"dlDots dlD" + j}
+      style={{ color: jobs[j][3] }}
+    />
+  );
+  useLayoutEffect(() => {
+    if (opened >= 0 && byKey.current)
+      back.current?.focus({ preventScroll: true });
+  }, [opened]);
+  function close() {
+    open(-1);
+    nodes.current[opened]?.focus({ preventScroll: true });
+  }
+  useEffect(() => {
+    if (opened === -1) return;
+    const outside = (e) => {
+      if (
+        !popup.current?.contains(e.target) &&
+        !nodes.current[opened]?.contains(e.target)
+      )
+        open(-1);
+    };
+    const key = (e) => {
+      if (e.key === "Escape") {
+        e.stopPropagation();
+        e.preventDefault();
+        close();
+      }
+    };
+    window.addEventListener("keydown", key, true);
+    document.addEventListener("pointerdown", outside);
+    return () => {
+      window.removeEventListener("keydown", key, true);
+      document.removeEventListener("pointerdown", outside);
+    };
+  }, [opened]);
+  function props(id, label) {
+    return {
+      "aria-label": label,
+      "aria-expanded": opened === id,
+      ref: (b) => {
+        nodes.current[id] = b;
+      },
+      onClick: (e) => {
+        byKey.current = e.detail === 0;
+        open(opened === id ? -1 : id);
+      },
+      onPointerEnter: () => hover(id),
+      onPointerLeave: () => hover(-1),
+      onFocus: () => point(id),
+      onBlur: () => point(-1),
+      onKeyDown: (e) => {
+        if (e.key === "Escape") e.stopPropagation();
+        if (id > 4) return;
+        const next = {
+          ArrowLeft: id - 1,
+          ArrowUp: id - 1,
+          ArrowRight: id + 1,
+          ArrowDown: id + 1,
+          Home: 0,
+          End: 4,
+        }[e.key];
+        if (next !== undefined) {
+          e.preventDefault();
+          nodes.current[Math.max(0, Math.min(4, next))]?.focus({
+            preventScroll: true,
+          });
+        }
+      },
+    };
+  }
+  useLayoutEffect(() => {
+    if (phase === 0 || complete) return;
+    if ([3, 5, 8].includes(phase)) {
+      const k = phase === 8 ? 1 : 0;
+      if (phase !== 5)
+        pulse.current[k]?.animate(
+          [
+            { strokeDashoffset: 9, opacity: 0 },
+            { opacity: 1, offset: 0.18 },
+            { strokeDashoffset: -105, opacity: 0 },
+          ],
+          { duration: 560, delay: (0.36 + k * 0.05) * 1000 },
+        );
+    } else
+      flash.current?.animate(
+        [
+          { opacity: 0, strokeDashoffset: 11 },
+          { opacity: 1, offset: 0.3 },
+          { opacity: 0, strokeDashoffset: -100 },
+        ],
+        { duration: 240, delay: (0.56 + (idx - 1) * 0.05) * 1000 },
+      );
+  }, [phase]);
+  const item = opened - 8,
+    curve = opened - 5,
+    selected = records[opened];
+  const title = names[opened] || feedback[curve] || files[item];
+  const w = item >= 0 ? 360 : 264;
+  const h = selected
+    ? [206, 279, 239, 219, 239][opened] - (selected.note ? 0 : 24)
+    : item >= 0
+      ? item < 3 || result(item) === "pending"
+        ? 314
+        : item === 3
+          ? 211
+          : 194
+      : rollbacks[curve]
+        ? [160, 140, 91][curve]
+        : 91;
+  const pos = [28, 153, 315, 477, 602, 234, 310, 386, 28, 107, 267, 427, 506][
+    opened
+  ];
+  const checkpoint = (j) =>
+    result(j) === "pending" ? null : (
+      <small data-result={result(j)}>
+        {result(j) === "passed" ? "Pass" : "Fail"}
+      </small>
+    );
+  const art = (j) =>
+    result(j) === "pending" ? null : j > 2 ? (
+      <pre>
+        {log(j)
+          .split("\n")
+          .map((line, k) => (
+            <React.Fragment key={k}>
+              <span data-ok={line.includes("✓") || line.startsWith("found 0")}>
+                {line}
+              </span>
+              {k < 3 ? "\n" : ""}
+            </React.Fragment>
+          ))}
+      </pre>
+    ) : (
+      <div
+        data-failed={result(j) === "failed"}
+        className={"dlSite " + (j === 0 ? "dlPhone" : "")}
+        aria-hidden="true"
+      >
+        <i />
+        <div>
+          <section>
+            <i />
+            <b />
+            <i />
+            <i />
+          </section>
+          <section>
+            <i />
+            <b />
+            <b />
+          </section>
+        </div>
+      </div>
+    );
+  return (
+    <div className="dlDesk">
+      <div className="dlFrame" />
+      <header className="dlTitle">
+        <b>Dev loop</b>
+        {ic(1)}shop · feat/coupons
+        <span />
+        Iteration {iteration}
+        {now >= 0.5 && (
+          <>
+            <span>{fmt(now)}</span>
+            <span>{tokens(total)} tokens</span>
+          </>
+        )}
+        <strong
+          role="status"
+          data-done={complete}
+          style={{ width: [105, 108, 98, 121, 127, 44][idx] }}
+        >
+          {status}
+        </strong>
+      </header>
+      {records.map((m, j) => (
+        <React.Fragment key={j}>
+          <button
+            {...props(j, taskLabel(j))}
+            className="dlNode"
+            data-state={stage(j)}
+            style={{
+              left: [52, 214, 375, 537, 698][j],
+              opacity: active >= 5 && active < 8 && !related(j) ? 0.45 : 1,
+            }}
+          >
+            <header>
+              {badge(j)}
+              <b>{names[j]}</b>
+              {ic(jobs[j][2])}
+              <i className="dlFlag">{j < idx && <G n={12} z={8} />}</i>
+            </header>
+            <span>{m.note || "Waiting for its turn"}</span>
+            <footer>
+              {m.total >= 1 ? tokens(m.total) + " tokens" : "–"}
+              <div>{jobs[j][4].map(([n], k) => ic(n, k))}</div>
+            </footer>
+            {idx === j && (
+              <div className="dlProgress">
+                <i style={{ width: progress * 100 + "%" }} />
+              </div>
+            )}
+          </button>
+          {j < 4 && <i className="dlArrow" style={{ left: 202 + 161.5 * j }} />}
+        </React.Fragment>
+      ))}
+      <svg
+        className="dlWires"
+        width="894"
+        height="323"
+        fill="none"
+        strokeWidth="1.5"
+      >
+        {[0, 1, 2].map((j) => {
+          const y = 239 + j * 26,
+            x = 271.5 - j * 10,
+            end = 461 + 161.5 * j;
+          const d =
+            "M" +
+            end +
+            " 215V" +
+            (y - 4) +
+            "Q" +
+            end +
+            " " +
+            y +
+            " " +
+            (end - 4) +
+            " " +
+            y +
+            "H" +
+            (x + 4) +
+            "Q" +
+            x +
+            " " +
+            y +
+            " " +
+            x +
+            " " +
+            (y - 4) +
+            "V219";
+          const color =
+            curve === j || over === j + 5
+              ? "#888"
+              : rollbacks[j]
+                ? "#b5b5b5"
+                : "#d7d7d7";
+          return (
+            <g
+              key={j}
+              stroke="currentColor"
+              style={{ color }}
+              opacity={linkHot(j) ? 1 : 0.35}
+            >
+              <path d={d} />
+              <path
+                ref={(p) => {
+                  pulse.current[j] = p;
+                }}
+                opacity="0"
+                d={d}
+                stroke="#1789ff"
+                pathLength="100"
+                strokeDasharray="12 115"
+              />
+              <path
+                d={"M" + (x - 3.5) + " 221l3.5 -6 3.5 6Z"}
+                fill={color}
+                stroke="none"
+              />
+            </g>
+          );
+        })}
+        {idx > 0 && idx < 5 && (
+          <path
+            ref={flash}
+            stroke="#278dff"
+            d={"M" + (56 + 161.5 * idx - 20) + " 163h14"}
+            opacity="0"
+            pathLength="100"
+            strokeDasharray="12 115"
+          />
+        )}
+      </svg>
+      {feedback.map((s, j) => (
+        <button
+          key={s}
+          className="dlBack"
+          style={{
+            left: [316, 377, 471][j],
+            width: [100, 130, 94][j],
+            top: 229 + 26 * j,
+            opacity: linkHot(j) ? 1 : 0.35,
+          }}
+          data-used={!!rollbacks[j]}
+          {...props(
+            5 + j,
+            s +
+              ": " +
+              names[j + 2] +
+              " back to Build, " +
+              (rollbacks[j]
+                ? rollbacks[j] + " time" + (rollbacks[j] > 1 ? "s" : "")
+                : "never"),
+          )}
+        >
+          {s}{" "}
+          <b
+            key={rollbacks[j]}
+            className={rollbacks[j] ? "dlBounce" : undefined}
+          >
+            {rollbacks[j]}×
+          </b>
+        </button>
+      ))}
+      <div className="dlArtifacts">
+        <b>Artifacts</b> 5
+      </div>
+      {files.map((s, j) => (
+        <button
+          key={s}
+          {...props(j + 8, s + ", from " + names[source(j)] + ", " + result(j))}
+          className="dlOutput"
+          style={{ left: 52 + 160 * j, opacity: related(source(j)) ? 1 : 0.4 }}
+        >
+          <div className="dlThumb">
+            {art(j)}
+            {checkpoint(j)}
+          </div>
+          <b>
+            {ic([6, 6, 6, 13, 1][j])}
+            {s}
+          </b>
+          <span>
+            {result(j) === "pending" ? "Pending" : j < 3 ? "Screenshot" : "Log"}{" "}
+            · {names[source(j)]}
+          </span>
+        </button>
+      ))}
+      {opened >= 0 && (
+        <section
+          ref={popup}
+          className="dlPopup"
+          role="dialog"
+          aria-label={title}
+          key={opened}
+          data-file={item >= 0}
+          data-route={curve >= 0 && curve < 3}
+          style={{
+            width: w,
+            height: h,
+            left: pos,
+            top: item >= 0 ? 533 : selected ? 217 : 257 + curve * 26,
+          }}
+        >
+          <header>
+            {selected ? (
+              <>
+                <small data-result={stage(opened)}>{stage(opened)}</small>Step{" "}
+                {opened + 1} of 5
+              </>
+            ) : item >= 0 ? (
+              <>
+                <small>{item < 3 ? "Screenshot" : "Log"}</small>
+                {checkpoint(item)}
+              </>
+            ) : (
+              <>
+                <small>Went back</small>
+                {rollbacks[curve] ? rollbacks[curve] + "×" : "Never"}
+              </>
+            )}
+            <button ref={back} aria-label="Close" onClick={close}>
+              <G n={17} z={12} />
+            </button>
+          </header>
+          <b>{title}</b>
+          {selected ? (
+            <>
+              <div className="dlModel">
+                {badge(opened)}
+                {jobs[opened][0]} {ic(jobs[opened][2])}
+                {jobs[opened][1]}
+              </div>
+              {selected.note && <p>{selected.note}</p>}
+              {jobs[opened][4].map(([n, txt]) => (
+                <div key={txt} className="dlTool">
+                  {ic(n)}
+                  {txt}
+                </div>
+              ))}
+              <footer>
+                <div>
+                  Time<b>{selected.time >= 0.5 ? fmt(selected.time) : "–"}</b>
+                </div>
+                <div>
+                  Tokens
+                  <b>
+                    {selected.total >= 1
+                      ? Math.round(selected.total).toLocaleString("en-US")
+                      : "–"}
+                  </b>
+                </div>
+                <div>
+                  Ran<b>{selected.count ? selected.count + "×" : "Not yet"}</b>
+                </div>
+              </footer>
+              {opened !== 0 && (
+                <div className="dlHistory">
+                  {feedback.map((s, j) =>
+                    opened === 1 || opened === j + 2 ? (
+                      <div key={s}>
+                        {names[j + 2]} <G n={21} z={11} /> Build
+                        <span>{rollbacks[j]}×</span>
+                      </div>
+                    ) : null,
+                  )}
+                </div>
+              )}
+            </>
+          ) : item >= 0 ? (
+            <>
+              <p>{details(item)}</p>
+              <div
+                className="dlFull"
+                data-log={item > 2 && result(item) === "passed"}
+              >
+                {item === 3 && result(3) === "passed" && (
+                  <pre>$ npm run build</pre>
+                )}
+                {art(item)}
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="dlTool">
+                {names[curve + 2]} <G n={21} z={11} /> Build
+              </div>
+              {rollbacks[curve] > 0 && (
+                <div className="dlHistory">
+                  {reasons[curve]
+                    .slice(0, rollbacks[curve])
+                    .map((reason, j) => (
+                      <div key={j}>
+                        #{j + 1} {reason}
+                      </div>
+                    ))}
+                </div>
+              )}
+            </>
+          )}
+        </section>
+      )}
+    </div>
   );
 }
 
