@@ -394,6 +394,59 @@ const cat = require("./catalog.json");
       .first()
       .waitFor();
     assert.equal(await streamInput.inputValue(), "");
+    await go(227);
+    const provider = page.getByRole("button", {
+      name: "Test connection",
+      exact: true,
+    });
+    const projectName = root.getByTitle("Brand assets", { exact: true });
+    await projectName.press("Enter");
+    assert.equal(await projectName.getAttribute("aria-expanded"), "true");
+    assert.ok(await button("Expand sidebar").isVisible());
+    await tap("Expand sidebar");
+    await button("Logo usage on partner sites").waitFor();
+    await tap("Options for Fix the OpenAI connection");
+    for (let n = 0; n < 3; n++) await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("ArrowRight");
+    await root.getByRole("menuitemradio", { name: "Q3 Campaign" }).waitFor();
+    await page.keyboard.press("ArrowLeft");
+    assert.ok(
+      await root
+        .getByRole("menuitem", { name: "Project", exact: true })
+        .evaluate((e) => e === document.activeElement),
+    );
+    await page.keyboard.press("Escape");
+    await tap("Collapse sidebar");
+    const grip = root.getByRole("separator", { name: "Resize the chat" });
+    await grip.press("Home");
+    const minimum = +(await grip.getAttribute("aria-valuenow"));
+    await grip.press("End");
+    assert.ok(+(await grip.getAttribute("aria-valuenow")) > minimum);
+    await grip.dblclick();
+    await root
+      .getByText(/^Found it:/)
+      .first()
+      .waitFor();
+    await provider.click();
+    await button("Apply and test").waitFor();
+    await tap("Apply and test");
+    await tap("Not yet");
+    await tap("Save the connection");
+    await root
+      .getByText(/Saved – it's live for the next run/)
+      .first()
+      .waitFor();
+    assert.equal(await button("Re-run the 3 failed posts").count(), 0);
+    await page.goto("about:blank");
+    await go(227);
+    await tap("Not now");
+    await tap("Apply the fix");
+    await tap("Save connection");
+    await tap("Test the Slack connection");
+    await root
+      .getByText(/Slack is fine/)
+      .first()
+      .waitFor();
     await go(228);
     await tap("Expand sidebar");
     await tap("AM Alex Morgan");
@@ -760,7 +813,7 @@ const cat = require("./catalog.json");
     assert.ok(leftNode.x + leftNode.width < rightNode.x);
 
     assert.deepEqual(errors, []);
-    console.log("47 interaction scenarios passed");
+    console.log("48 interaction scenarios passed");
   } finally {
     await browser.close();
   }

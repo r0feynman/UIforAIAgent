@@ -4706,8 +4706,20 @@ function Composer({
             <span className="trunc">{policy}</span>
           </B>
           {space}
-          {rec && (
-            <R c="recordControls">
+          {(rec || screen === 227) && (
+            <R
+              c="recordControls"
+              inert={!rec}
+              s={
+                !rec
+                  ? {
+                      visibility: "hidden",
+                      position: "absolute",
+                      pointerEvents: "none",
+                    }
+                  : {}
+              }
+            >
               <Wave count={16} />
               <small>{ticks}s</small>
               <B
@@ -4739,7 +4751,17 @@ function Composer({
             </B>
           )}
           <B
-            hidden={rec}
+            hidden={rec && screen !== 227}
+            inert={rec && screen === 227}
+            style={
+              rec && screen === 227
+                ? {
+                    visibility: "hidden",
+                    position: "absolute",
+                    pointerEvents: "none",
+                  }
+                : undefined
+            }
             c="flat"
             aria-label="Voice input"
             act={() => {
@@ -5301,6 +5323,379 @@ function ModelPick() {
         </Box>
       )}
     </V>
+  );
+}
+
+function ConnectionDemo() {
+  const [width, resize] = state(342),
+    [run, test] = state(0),
+    [stage, setStage] = state(-1),
+    [attempt, restart] = state(0),
+    [fixed, fix] = state(false),
+    [declined, decline] = state(false);
+  const [pending, prompt] = state(""),
+    [log, append] = state([]),
+    [saved, save] = state(false),
+    [copy, type] = state(""),
+    [message, write] = state(""),
+    [sent, confirm] = state(false);
+  const feed = useRef(null),
+    timer = useRef(null),
+    sequence = useRef(0);
+  const org = "org-Nw7cKp4R",
+    old = "org-8FqLx2mT";
+  const running = stage >= 0 && stage < 10,
+    passed = stage >= 10 && run === 2 && sequence.current === 2;
+  const checks = [
+    ["Reached the server", "200 OK from api.openai.com", "142ms"],
+    ["API key is active", "Project key, created Oct 2", "96ms"],
+    [
+      "Key and organization match",
+      run === 2
+        ? "Northwind · " + org
+        : "The key is in Northwind, the field says " + old,
+      "88ms",
+    ],
+    [
+      "The model answers",
+      run === 2
+        ? "gpt-5.1 answered a test call · 9 tokens"
+        : "Skipped – needs the organization check",
+      run === 2 ? "1.2s" : "",
+    ],
+    ["Usage left", "$412 of $500 left this month", "64ms"],
+  ];
+  const results = checks.map((_, j) =>
+    stage < j * 2
+      ? "wait"
+      : stage === j * 2
+        ? "busy"
+        : run !== 2 && j === 2
+          ? "failed"
+          : run !== 2 && j === 3
+            ? "skip"
+            : "ok",
+  );
+  const errorText =
+    "Found it: the Organization field still says " +
+    old +
+    ", the workspace you left on Nov 12. The key belongs to Northwind (" +
+    org +
+    "). OpenAI turns down every call where the two don't match – that's the 401.";
+  const passText =
+    "All 5 checks pass – a test call to gpt-5.1 answered in 1.2s.";
+  function add(...lines) {
+    append((list) => list.concat(lines));
+  }
+  function stream(line, next) {
+    clearInterval(timer.current);
+    const parts = line.split(" "),
+      interval = 26;
+    const delay =
+      next === "fix" || next === "save"
+        ? 0
+        : next === "defer" || next === "hold"
+          ? 300
+          : 400;
+    let count = -Math.floor(delay / interval);
+    type("");
+    timer.current = setInterval(() => {
+      count++;
+      if (count < 1) return;
+      if (count >= parts.length) {
+        clearInterval(timer.current);
+        type("");
+        add(line);
+        prompt(next);
+      } else type(parts.slice(0, count).join(" "));
+    }, interval);
+  }
+  function start(good = fixed, automatic = false) {
+    if (!automatic && results.includes("busy")) return;
+    setStage(0);
+    test(good ? 2 : 1);
+    restart((n) => n + 1);
+  }
+  useEffect(() => {
+    if (attempt) return;
+    const t = setTimeout(() => start(false, true), 1350);
+    return () => clearTimeout(t);
+  }, [attempt]);
+  useEffect(() => {
+    if (!attempt) return;
+    const scheduled = [];
+    for (let k = 0; k < 5; k++) {
+      if (k) scheduled.push(setTimeout(() => setStage(k * 2), 620 * k));
+      scheduled.push(setTimeout(() => setStage(k * 2 + 1), 620 * k + 550));
+    }
+    scheduled.push(
+      setTimeout(() => {
+        setStage(10);
+        if (
+          !sequence.current ||
+          (run === 2 && sequence.current === 1 && fixed)
+        ) {
+          sequence.current = run;
+          stream(run === 2 ? passText : errorText, run === 2 ? "save" : "fix");
+        }
+      }, 3210),
+    );
+    return () => scheduled.forEach(clearTimeout);
+  }, [attempt]);
+  useEffect(() => () => clearInterval(timer.current), []);
+  useLayoutEffect(() => {
+    if (feed.current) feed.current.scrollTop = feed.current.scrollHeight;
+  }, [log, copy, pending]);
+  function choose(action) {
+    prompt("");
+    if (action === "Not now") {
+      decline(true);
+      add({ tag: action });
+      stream(
+        "Okay – nothing changed. The connection keeps failing until the organization matches the key.",
+        "defer",
+      );
+    } else if (action === "Apply and test" || action === "Apply the fix") {
+      fix(true);
+      add(declined ? { tag: action } : { tag: "Applied – testing again" });
+      if (declined) stream("Applying it and testing again.", "");
+      clearTimeout(delayed.current);
+      delayed.current = setTimeout(() => start(true, true), 510);
+    } else if (action === "Not yet") {
+      add({ tag: action });
+      stream(
+        "Okay – it stays unsaved for now. Save it here or from the chat whenever you're ready.",
+        "hold",
+      );
+    } else if (action === "Save the connection") {
+      save(true);
+      add({ tag: action });
+      stream("Saved – it's live for the next run.", "");
+    } else if (action === "Save connection") {
+      save(true);
+      add({ tag: "Saved" });
+      stream(
+        "Saved. Write post uses it from its next run – the 3 posts that failed since Monday can run again now.",
+        "after",
+      );
+    } else {
+      add({ tag: action });
+      stream(
+        action.startsWith("Re-run")
+          ? "Started – the 3 posts run again now. I'll tell you if one fails."
+          : "Slack is fine – all 4 checks pass, the last message went out 12 minutes ago.",
+        "",
+      );
+    }
+  }
+  const delayed = useRef(null);
+  useEffect(() => () => clearTimeout(delayed.current), []);
+  const buttons = {
+    fix: ["Apply and test", "Not now"],
+    defer: ["Apply the fix"],
+    save: ["Save connection", "Not yet"],
+    hold: ["Save the connection"],
+    after: ["Re-run the 3 failed posts", "Test the Slack connection"],
+  };
+  const send = () => {
+    if (!message.trim()) return;
+    const value = message.trim();
+    const apply = /\b(fix|apply)\b/i.test(value);
+    add({ mine: value });
+    write("");
+    confirm(true);
+    const phrase = apply
+      ? "Applying it and testing again."
+      : "Testing it again.";
+    if (copy || pending) {
+      add(phrase);
+    } else stream(phrase, "");
+    if (apply) fix(true);
+    if (running && apply) {
+      test(2);
+    } else if (!running) {
+      clearTimeout(delayed.current);
+      delayed.current = setTimeout(() => start(apply || fixed, true), 510);
+    }
+  };
+  return (
+    <div className="connectCanvas">
+      <div className="connectChat" style={{ width }}>
+        <div className="connectTop">
+          <Bot z={22} /> Assistant
+          <span style={{ flex: 1 }} />
+          <button aria-label="History">
+            <G n={16} z={13} />
+          </button>
+          <button aria-label="New chat">
+            <G n={3} z={13} />
+          </button>
+        </div>
+        <div ref={feed} className="connectThread">
+          <div className="connectMine">
+            Write post fails with a 401 since Monday – can you fix the OpenAI
+            connection?
+          </div>
+          <p>
+            I'll test the connection step by step – nothing changes until you
+            say so.
+          </p>
+          {log.map((m, j) =>
+            m.tag ? (
+              <div key={j} className="connectTag">
+                {m.tag}
+              </div>
+            ) : m.mine ? (
+              <div className="connectMine" key={j}>
+                {m.mine}
+              </div>
+            ) : (
+              <p key={j}>{m}</p>
+            ),
+          )}
+          {copy && <p>{copy}</p>}
+          {pending && (
+            <div className={"connectDecide " + pending}>
+              {pending === "fix" && (
+                <>
+                  <b>Use {org} and test again?</b>
+                  <small>
+                    Nothing is saved until every check passes and you say so
+                  </small>
+                </>
+              )}
+              {pending === "save" && (
+                <>
+                  <b>Save the connection?</b>
+                  <small>
+                    Write post and 2 other workflows use it from their next run
+                  </small>
+                </>
+              )}
+              {buttons[pending].map((label, j) => (
+                <button
+                  className={
+                    !j && ["fix", "save"].includes(pending) ? "primary" : ""
+                  }
+                  key={label}
+                  disabled={running}
+                  onClick={() => choose(label)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+        <div className="tightcomposer">
+          <Composer
+            text={message}
+            T={write}
+            screen={227}
+            send={send}
+            replied={sent}
+          />
+        </div>
+        <ResizeHandle
+          label="the chat"
+          size={width}
+          set={resize}
+          lo={269}
+          hi={503}
+          home={342}
+        />
+      </div>
+      <div className="connectWork">
+        <div className="connectSheet">
+          <div className="connectTop">
+            <span className="connectLogo">
+              <Brand n={0} />
+            </span>
+            <div>
+              OpenAI<small>API key · used by 3 workflows</small>
+            </div>
+            <span
+              className={
+                "connectBadge " +
+                (saved ? "ok" : passed ? "blue" : running ? "busy" : "failed")
+              }
+            >
+              {running
+                ? "Testing…"
+                : saved
+                  ? "Connected"
+                  : passed
+                    ? "Works – not saved"
+                    : "Couldn't connect"}
+            </span>
+          </div>
+          <small>Settings</small>
+          <div className="connectSpecs">
+            {[
+              ["API key", "sk-proj-••••••••••••3fQa"],
+              [
+                "Organization",
+                !fixed ? (
+                  old
+                ) : saved ? (
+                  org
+                ) : (
+                  <>
+                    <del>{old}</del> <ins>{org}</ins>
+                  </>
+                ),
+              ],
+              ["Base URL", "https://api.openai.com/v1"],
+            ].map(([label, value], j) => (
+              <div key={j}>
+                <G n={[4, 8, 24][j]} z={13} />
+                <span>{label}</span>
+                <code>{value}</code>
+              </div>
+            ))}
+          </div>
+          <small>
+            Checks
+            <span>
+              {stage < 0
+                ? "Not tested yet"
+                : results.includes("busy")
+                  ? "Testing…"
+                  : results.filter((r) => r === "ok").length + " of 5 passed"}
+            </span>
+          </small>
+          <div className="connectChecks">
+            {checks.map(([label, detail, ms], j) => {
+              const status = results[j];
+              return (
+                <div key={j} className={status}>
+                  <i />
+                  <div>
+                    {label}
+                    <small>
+                      {status === "busy"
+                        ? "Checking…"
+                        : status === "wait"
+                          ? "Not run yet"
+                          : detail}
+                    </small>
+                  </div>
+                  {!["wait", "busy"].includes(status) && <small>{ms}</small>}
+                </div>
+              );
+            })}
+          </div>
+          <button
+            className="connectTest"
+            disabled={results.includes("busy")}
+            onClick={() => start()}
+          >
+            <G n={16} z={12} />
+            Test connection
+          </button>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -10760,18 +11155,18 @@ function Tree({ i = 63 }) {
 }
 
 function Conversation({ i }) {
+  if (i === 227) return <ConnectionDemo />;
   const [helpful, Vt] = state(false),
     [seed, Re] = state(0),
     [prompt, L] = state(""),
     [v, S] = state(0);
   const [cw, resize] = state(335);
-  const splitView = [226, 227, 230].includes(i),
+  const splitView = [226, 230].includes(i),
     money = [228, 229].includes(i),
     start = i === 236 || i === 237;
   const ask =
     {
       226: "Prepare a launch report and assign the research.",
-      227: "Can you fix my OpenAI connection?",
       228: "How did revenue develop last quarter?",
       229: "Where does our AI spend go?",
       230: "Build a workflow to triage customer issues.",
@@ -10929,9 +11324,8 @@ function Conversation({ i }) {
             )}
             {splitView && i !== 226 && (
               <p>
-                {i === 227
-                  ? "I’ll test your credentials, scopes and connection to the model."
-                  : "I’ll connect a new message to the classifier and draft a reply for the support team."}
+                I’ll connect a new message to the classifier and draft a reply
+                for the support team.
               </p>
             )}
             {space}
@@ -11007,50 +11401,27 @@ function Conversation({ i }) {
         ) : null}
       </V>
       {splitView && (
-        <V
-          c={i === 227 ? "" : "xgrid"}
-          s={{ flex: 1, justifyContent: "center" }}
-        >
-          {i === 227 ? (
-            <V s={{ margin: "0 auto auto", width: "62%", paddingTop: 32 }}>
-              <Head a="OpenAI" icon={<Brand />}>
-                <Tag n={v ? 1 : 2} />
-              </Head>
-              <V c="soft">
-                <small>API key　　sk-••••••••</small>
-                <small>Organization　　acme</small>
-                <small>Access　　read and write</small>
+        <V c="xgrid" s={{ flex: 1, justifyContent: "center" }}>
+          <>
+            <Fan i={i} />
+            {i === 230 && (
+              <V
+                s={{
+                  padding: 20,
+                  background: paper,
+                  borderTop: hair,
+                  height: 208,
+                }}
+              >
+                <Head a="Logs　　 Output">
+                  <B act={() => S(v + 1)}>Test workflow</B>
+                </Head>
+                <small>
+                  {v ? "Run " + v + " completed" : "Waiting for a test run"}
+                </small>
               </V>
-              <DeskList
-                labels={split(
-                  "Reach API server|API key is valid|Verify organization|List models|Test request",
-                )}
-                rows={5}
-              />
-              <B act={() => S(1)}>Test connection</B>
-            </V>
-          ) : (
-            <>
-              <Fan i={i} />
-              {i === 230 && (
-                <V
-                  s={{
-                    padding: 20,
-                    background: paper,
-                    borderTop: hair,
-                    height: 208,
-                  }}
-                >
-                  <Head a="Logs　　 Output">
-                    <B act={() => S(v + 1)}>Test workflow</B>
-                  </Head>
-                  <small>
-                    {v ? "Run " + v + " completed" : "Waiting for a test run"}
-                  </small>
-                </V>
-              )}
-            </>
-          )}
+            )}
+          </>
         </V>
       )}
     </R>
@@ -16356,7 +16727,15 @@ const destinations = {
   Investors: 239,
   Launches: 242,
 };
-function ResizeHandle({ label, size, set, side = 1, lo = 220, hi = 380 }) {
+function ResizeHandle({
+  label,
+  size,
+  set,
+  side = 1,
+  lo = 220,
+  hi = 380,
+  home,
+}) {
   const start = useRef(null),
     apply = (v) => set(Math.max(lo, Math.min(hi, Math.round(v))));
   const sidebar = label === "sidebar",
@@ -16364,9 +16743,17 @@ function ResizeHandle({ label, size, set, side = 1, lo = 220, hi = 380 }) {
   function key(e) {
     if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
       e.preventDefault();
-      const step = sidebar ? (e.shiftKey ? 48 : 16) : 12;
+      const step = home
+        ? e.shiftKey
+          ? 42
+          : 14
+        : sidebar
+          ? e.shiftKey
+            ? 48
+            : 16
+          : 12;
       apply(size + (e.key === "ArrowRight" ? step : -step) * side);
-    } else if (sidebar && (e.key === "Home" || e.key === "End")) {
+    } else if ((home || sidebar) && (e.key === "Home" || e.key === "End")) {
       e.preventDefault();
       apply(e.key === "Home" ? lo : hi);
     }
@@ -16385,13 +16772,15 @@ function ResizeHandle({ label, size, set, side = 1, lo = 220, hi = 380 }) {
         side === 1
           ? {
               left: "auto",
-              right: sidebar ? -5.5 : -5,
+              right: home ? -6.5 : sidebar ? -5.5 : -5,
               width: sidebar ? 11 : 10,
             }
           : {}
       }
       onKeyDown={key}
-      onDoubleClick={() => apply(sidebar ? 272 : side === 1 ? 254 : 320)}
+      onDoubleClick={() =>
+        apply(home ?? (sidebar ? 272 : side === 1 ? 254 : 320))
+      }
       onPointerDown={(e) => {
         if (e.button !== 0) return;
         e.preventDefault();
@@ -16416,9 +16805,23 @@ function ResizeHandle({ label, size, set, side = 1, lo = 220, hi = 380 }) {
   );
 }
 function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
+  const connect = i === 227,
+    restoreItem = useRef("");
+  const [order, sortChats] = state([2, 3, 4, 8, 9, 10, 11, 12, 13]),
+    [parents, reparent] = state({
+      2: 1,
+      3: 1,
+      4: 1,
+      10: 5,
+      11: 6,
+      12: 7,
+      13: 7,
+    });
   const projects = i === 201,
     projectIds = [1, 5, 6, 7],
-    members = [[2, 3, 4], [], [10], [11, 12]];
+    members = connect
+      ? projectIds.map((p) => order.filter((j) => parents[j] === p))
+      : [[2, 3, 4], [], [10], [11, 12]];
   const [project, Project] = state("All projects"),
     searchTrigger = useRef(null),
     file = useRef(null);
@@ -16430,9 +16833,11 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
     [star, F] = state([0]),
     [threads, D] = state(
       split(
-        projects
-          ? "Tone of voice, in five rules|Summer collection|Best fabric for a summer overshirt|Colour names for the linen line|Size chart for relaxed fits|Brand|Hiring|Research|Packing list for Lisbon|Reply to the agency|Interview questions for a designer|Linen suppliers in Portugal|Why people return shirts"
-          : "Q3 launch messaging|Q3 Campaign|Follow-up after sales calls|Ad hooks for the linen overshirt|Q3 budget split by channel|Brand assets|Hiring|Research|Onboarding email draft|August content calendar",
+        connect
+          ? "Q3 launch messaging|Q3 Campaign|Fix the OpenAI connection|Ad hooks for the linen overshirt|Q3 budget split by channel|Brand assets|Hiring|Research|Onboarding email draft|August content calendar|Logo usage on partner sites|Interview questions for designers|Competitor pricing comparison|Summary of last week's reviews"
+          : projects
+            ? "Tone of voice, in five rules|Summer collection|Best fabric for a summer overshirt|Colour names for the linen line|Size chart for relaxed fits|Brand|Hiring|Research|Packing list for Lisbon|Reply to the agency|Interview questions for a designer|Linen suppliers in Portugal|Why people return shirts"
+            : "Q3 launch messaging|Q3 Campaign|Follow-up after sales calls|Ad hooks for the linen overshirt|Q3 budget split by channel|Brand assets|Hiring|Research|Onboarding email draft|August content calendar",
       ),
     ),
     [active, A] = state(projects ? 2 : -1);
@@ -16465,9 +16870,11 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
     [sections, Sections] = state({}),
     [unread, Unread] = state([]),
     [folders, Fold] = state(
-      projects
-        ? ["Summer collection"]
-        : ["Q3 Campaign", "Brand assets", "Research"],
+      connect
+        ? ["Q3 Campaign"]
+        : projects
+          ? ["Summer collection"]
+          : ["Q3 Campaign", "Brand assets", "Research"],
     ),
     [command, Cmd] = state(0);
   const trigger = useRef(null),
@@ -16529,6 +16936,19 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
     if (projectIds.some((j) => threads[j] === s)) return pickProject(s);
     follow(choices[s]);
   }
+  function pin(j) {
+    if (connect)
+      sortChats((list) =>
+        list.includes(j) ? [j, ...list.filter((x) => x !== j)] : list,
+      );
+    F(
+      star.includes(j)
+        ? star.filter((x) => x !== j)
+        : connect
+          ? [j, ...star]
+          : [...star, j],
+    );
+  }
   function projectRow(j) {
     if (archived.includes(j)) return null;
     const s = threads[j],
@@ -16555,7 +16975,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
         <B
           c="flat"
           aria-haspopup="menu"
-          aria-expanded={menu === "Chat" && active === j}
+          aria-expanded={(menu === "Chat" || projectSub) && active === j}
           aria-label={"Options for " + s}
           act={() => {
             A(j);
@@ -16567,9 +16987,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
         <B
           c="flat"
           aria-label={(star.includes(j) ? "Unpin " : "Pin ") + s}
-          act={() =>
-            F(star.includes(j) ? star.filter((x) => x !== j) : [...star, j])
-          }
+          act={() => pin(j)}
         >
           {star.includes(j) ? "★" : "☆"}
         </B>
@@ -16587,21 +17005,30 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
   ].includes(menu);
   function closeMenu(back = false) {
     if (back && submenu) {
+      if (connect) {
+        restoreItem.current = menu;
+        showPeek(menu);
+      }
       M(
-        ["Switch workspace", "Learn more"].includes(menu)
-          ? "Workspace"
-          : ["Rename", "Project", "Section"].includes(menu)
-            ? "Chat"
-            : "Account",
+        connect && menu === "Learn more"
+          ? "Account"
+          : ["Switch workspace", "Learn more"].includes(menu)
+            ? "Workspace"
+            : ["Rename", "Project", "Section"].includes(menu)
+              ? "Chat"
+              : "Account",
       );
       return;
     }
     M("");
-    requestAnimationFrame(() =>
-      trigger.current?.focus({ preventScroll: true }),
-    );
+    if (connect) trigger.current?.focus({ preventScroll: true });
+    else
+      requestAnimationFrame(() =>
+        trigger.current?.focus({ preventScroll: true }),
+      );
   }
   function open(x) {
+    showPeek("");
     if (!menu) trigger.current = document.activeElement;
     M(menu === x ? "" : x);
     Q("");
@@ -16617,11 +17044,15 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
     } else go(x);
   }
   const pages = { ...destinations, Inbox: 244, Settings: 262, Runs: 215 };
-  const entries = () => [
-    ...(menuRef.current?.querySelectorAll(
-      "[role^=menuitem],[role=option],.row:not([role]),[role=radio]",
-    ) || []),
-  ];
+  const entries = () =>
+    [
+      ...((projectSub
+        ? menuRef.current?.querySelector(".connectChild")
+        : menuRef.current
+      )?.querySelectorAll(
+        "[role^=menuitem],[role=option],.row:not([role]),[role=radio]",
+      ) || []),
+    ].filter((el) => projectSub || !el.closest(".connectChild"));
   useLayoutEffect(() => {
     if (!menu) return;
     if (menu === "Search") {
@@ -16630,9 +17061,15 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
     }
     const buttons = entries();
     const preferred =
-      buttons.find((b) => b.getAttribute("aria-checked") === "true") ||
-      buttons[0];
-    preferred?.focus({ preventScroll: true });
+      connect && ["Language", "Appearance"].includes(menu)
+        ? buttons[0]
+        : buttons.find((b) => b.getAttribute("aria-checked") === "true") ||
+          buttons[0];
+    const item =
+      restoreItem.current &&
+      buttons.find((b) => b.textContent.trim().startsWith(restoreItem.current));
+    restoreItem.current = "";
+    (item || preferred)?.focus({ preventScroll: true });
   }, [menu]);
   function handle(e) {
     if (!menu) return;
@@ -16760,7 +17197,11 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
     window.addEventListener("keydown", trigger);
     return () => window.removeEventListener("keydown", trigger);
   }, []);
-  const w = narrow ? 46 : ((width + (projects ? 52 : 0)) * 1300) / 1440;
+  const w = narrow
+    ? connect
+      ? 44
+      : 46
+    : ((width + (projects ? 52 : 0)) * 1300) / 1440;
   const previous = useRef(narrow);
   useLayoutEffect(() => {
     if (previous.current === narrow) return;
@@ -16775,6 +17216,88 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
       );
     previous.current = narrow;
   }, [narrow, w, width]);
+  const accountOptions = () =>
+    map(
+      "Language|Appearance|Integrations|Settings|Download apps|Changelog|Learn more|Log out",
+      (s, j) => (
+        <B
+          key={s}
+          role="menuitem"
+          aria-label={s}
+          aria-expanded={connect && (j < 2 || j === 6) ? menu === s : undefined}
+          aria-haspopup={j < 2 || (connect && j === 6) ? "menu" : undefined}
+          c="row"
+          act={() =>
+            j === 2 || j === 3 || j === 5
+              ? follow(j === 2 ? 245 : j === 3 ? 262 : 198)
+              : M(s)
+          }
+        >
+          {s}
+          {space}
+          {j === 0 ? langs[lang] : j === 1 ? "›" : ""}
+        </B>
+      ),
+    );
+  const accountSub =
+    connect && ["Language", "Appearance", "Learn more"].includes(menu);
+  const projectSub = connect && ["Section", "Project"].includes(menu);
+  const [peek, showPeek] = state("");
+  const nested = projectSub ? menu : connect && menu === "Chat" ? peek : "";
+  function previewMenu(name) {
+    if (connect && menu === "Chat")
+      showPeek(["Project", "Section"].includes(name) ? name : "");
+  }
+  const projectActions = projectIds.includes(active)
+    ? [
+        star.includes(active) ? "Unpin" : "Pin",
+        "Rename",
+        "Section",
+        "Open project page",
+        "Archive chats",
+        "Remove project",
+      ]
+    : [
+        "Rename",
+        star.includes(active) ? "Unpin" : "Pin",
+        unread.includes(active) ? "Mark as read" : "Mark as unread",
+        "Project",
+        "Section",
+        "Share",
+        "Copy",
+        "Open in new window",
+        "Archive",
+      ];
+  const subItems =
+    nested === "Project"
+      ? [...projectIds.map((j) => threads[j]), "No project"]
+      : ["Pinned", projectIds.includes(active) ? "Projects" : "Chats"];
+  const currentSub =
+    nested === "Project"
+      ? threads[parents[active]] || "No project"
+      : star.includes(active)
+        ? "Pinned"
+        : subItems[1];
+  function changeSub(s) {
+    if (nested === "Project") {
+      const target = threads.indexOf(s);
+      reparent((old) => ({ ...old, [active]: target < 0 ? null : target }));
+      sortChats((rows) => [active, ...rows.filter((j) => j !== active)]);
+    } else if ((s === "Pinned") !== star.includes(active)) pin(active);
+    closeMenu();
+  }
+  const actionName = (s) =>
+    !connect || projectIds.includes(active)
+      ? s
+      : s +
+        ({
+          Rename: " ⌥⌘R",
+          Pin: " ⌥⌘P",
+          Unpin: " ⌥⌘P",
+          "Mark as unread": " ⇧⌘U",
+          "Mark as read": " ⇧⌘U",
+          Archive: " ⇧⌘A",
+        }[s] || "");
   return (
     <div
       ref={root}
@@ -16969,9 +17492,9 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
               map("Q3 Campaign|Brand assets|Hiring|Research", (s, j) => (
                 <B
                   key={s}
-                  c="flat"
+                  c={connect ? "flat connectFolder" : "flat"}
                   title={s}
-                  aria-label={s}
+                  aria-label={connect ? undefined : s}
                   aria-expanded={folders.includes(s)}
                   act={() => {
                     Fold(
@@ -16979,13 +17502,33 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                         ? folders.filter((x) => x !== s)
                         : [...folders, s],
                     );
-                    N(false);
+                    if (!connect) N(false);
                   }}
                 >
                   <G n={1} />
                 </B>
               ))}
-            {chat && !narrow && (
+            {connect && !narrow && (
+              <>
+                <small className="hr">Pinned</small>
+                {star.map(projectRow)}
+                <small className="hr">Projects</small>
+                {projectIds.map((j, k) => (
+                  <React.Fragment key={j}>
+                    {!star.includes(j) && projectRow(j)}
+                    {folders.includes(threads[j]) &&
+                      members[k]
+                        .filter((id) => !star.includes(id))
+                        .map(projectRow)}
+                  </React.Fragment>
+                ))}
+                <small className="hr">Chats</small>
+                {order
+                  .filter((id) => !parents[id] && !star.includes(id))
+                  .map(projectRow)}
+              </>
+            )}
+            {chat && !connect && !narrow && (
               <>
                 <small className="hr">Chats</small>
                 {threads
@@ -17031,20 +17574,16 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                       <B
                         c="flat"
                         aria-label={(star.includes(j) ? "Unpin " : "Pin ") + s}
-                        act={() =>
-                          F(
-                            star.includes(j)
-                              ? star.filter((x) => x !== j)
-                              : [...star, j],
-                          )
-                        }
+                        act={() => pin(j)}
                       >
                         {star.includes(j) ? "★" : "☆"}
                       </B>
                       <B
                         c="flat"
                         aria-haspopup="menu"
-                        aria-expanded={menu === "Chat" && active === j}
+                        aria-expanded={
+                          (menu === "Chat" || projectSub) && active === j
+                        }
                         aria-label={"Options for " + s}
                         act={() => {
                           A(j);
@@ -17064,13 +17603,24 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
               </B>
             )}
             <B
-              c="row"
-              aria-label={narrow ? "Alex Morgan" : "AM Alex Morgan"}
+              c={connect && narrow ? "row connectAccount" : "row"}
+              title={connect && narrow ? "Alex Morgan" : undefined}
+              aria-label={
+                connect && narrow
+                  ? undefined
+                  : narrow
+                    ? "Alex Morgan"
+                    : "AM Alex Morgan"
+              }
               aria-haspopup="menu"
-              aria-expanded={menu === "Account"}
+              aria-expanded={menu === "Account" || accountSub}
               act={() => open("Account")}
             >
-              <Face z={22} />
+              {connect ? (
+                <span className="connectAM">AM</span>
+              ) : (
+                <Face z={22} />
+              )}
               {!narrow && <>Alex Morgan{space}···</>}
             </B>
           </>
@@ -17078,6 +17628,15 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
         {projects && <input type="file" hidden ref={file} />}
       </V>
       {!narrow && <ResizeHandle label="sidebar" size={width} set={W} />}
+      {accountSub && (
+        <Box
+          role="menu"
+          c="workspaceMenu"
+          s={{ left: 15, bottom: 45, width: 290 }}
+        >
+          {accountOptions()}
+        </Box>
+      )}
       {menu && (
         <Box
           key={menu}
@@ -17087,7 +17646,8 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
           aria-label={menu}
           c="workspaceMenu appear"
           s={{
-            left: Math.min(24, w - 8),
+            overflow: nested ? "visible" : undefined,
+            left: accountSub ? 310 : Math.min(24, w - 8),
             top: [
               "Workspace",
               "Search",
@@ -17106,13 +17666,15 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
               : 45,
           }}
         >
-          {menu !== "Project filter" && !(projects && menu === "Search") && (
-            <Head a={menu}>
-              <B aria-label="Close" act={() => closeMenu()}>
-                ×
-              </B>
-            </Head>
-          )}
+          {!connect &&
+            menu !== "Project filter" &&
+            !(projects && menu === "Search") && (
+              <Head a={menu}>
+                <B aria-label="Close" act={() => closeMenu()}>
+                  ×
+                </B>
+              </Head>
+            )}
           {menu === "Project filter" ? (
             [
               "All projects",
@@ -17208,66 +17770,74 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                 {!paths.length && <small>No commands found</small>}
               </V>
             </>
-          ) : menu === "Chat" ? (
+          ) : menu === "Chat" || projectSub ? (
             <>
-              {([1, 5, 6, 7].includes(active)
-                ? [
-                    "Pin",
-                    "Rename",
-                    "Section",
-                    "Open project page",
-                    "Archive chats",
-                    "Remove project",
-                  ]
-                : [
-                    "Rename",
-                    star.includes(active) ? "Unpin" : "Pin",
-                    unread.includes(active) ? "Mark as read" : "Mark as unread",
-                    "Project",
-                    "Section",
-                    "Share",
-                    "Copy",
-                    "Open in new window",
-                    "Archive",
-                  ]
-              ).map((s) => (
-                <B
-                  key={s}
-                  role="menuitem"
-                  c="row"
-                  aria-haspopup={
-                    ["Section", "Project"].includes(s) ? "menu" : undefined
-                  }
-                  act={() => {
-                    if (s === "Pin" || s === "Unpin") {
-                      F(
-                        star.includes(active)
-                          ? star.filter((x) => x !== active)
-                          : star.concat(active),
-                      );
-                      closeMenu();
-                    } else if (s.startsWith("Mark")) {
-                      Unread(
-                        unread.includes(active)
-                          ? unread.filter((n) => n !== active)
-                          : [...unread, active],
-                      );
-                      closeMenu();
-                    } else if (s === "Open project page") go(242);
-                    else if (
-                      s === "Archive" ||
-                      s === "Archive chats" ||
-                      s === "Remove project"
-                    ) {
-                      Archive([...archived, active]);
-                      closeMenu();
-                    } else M(s);
-                  }}
-                >
-                  {s}
-                  {space}
-                  {["Section", "Project"].includes(s) ? "›" : ""}
-                </B>
+              {projectActions.map((s) => (
+                <React.Fragment key={s}>
+                  <B
+                    key={s}
+                    role="menuitem"
+                    c="row"
+                    onFocus={() => previewMenu(s)}
+                    onMouseMove={() => previewMenu(s)}
+                    aria-haspopup={
+                      ["Section", "Project"].includes(s) ? "menu" : undefined
+                    }
+                    act={() => {
+                      if (s === "Pin" || s === "Unpin") {
+                        pin(active);
+                        closeMenu();
+                      } else if (s.startsWith("Mark")) {
+                        Unread(
+                          unread.includes(active)
+                            ? unread.filter((n) => n !== active)
+                            : [...unread, active],
+                        );
+                        closeMenu();
+                      } else if (s === "Open project page") go(242);
+                      else if (
+                        s === "Archive" ||
+                        s === "Archive chats" ||
+                        s === "Remove project"
+                      ) {
+                        Archive([...archived, active]);
+                        closeMenu();
+                      } else M(s);
+                    }}
+                  >
+                    {actionName(s)}
+                    {space}
+                    {!connect && ["Section", "Project"].includes(s) ? "›" : ""}
+                  </B>
+                  {nested && s === nested && (
+                    <V
+                      role="menu"
+                      c="connectChild"
+                      s={{
+                        position: "absolute",
+                        left: "100%",
+                        top: 22,
+                        background: paper,
+                        padding: 5,
+                        width: 212,
+                        boxShadow: "0 4px 16px #0002",
+                        borderRadius: 10,
+                      }}
+                    >
+                      {subItems.map((opt) => (
+                        <B
+                          key={opt}
+                          role="menuitemradio"
+                          aria-checked={opt === currentSub}
+                          c="row"
+                          act={() => changeSub(opt)}
+                        >
+                          {opt}
+                        </B>
+                      ))}
+                    </V>
+                  )}
+                </React.Fragment>
               ))}
             </>
           ) : menu === "Rename" ? (
@@ -17301,22 +17871,28 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
               </B>
             ))
           ) : menu === "Learn more" ? (
-            map("Documentation|Changelog|Help & feedback", (s, j) => (
-              <B
-                key={s}
-                c="row"
-                role="menuitem"
-                act={() => (j === 1 ? go(198) : M(s))}
-              >
-                {s}
-              </B>
-            ))
+            map(
+              connect
+                ? "Documentation|Help & feedback"
+                : "Documentation|Changelog|Help & feedback",
+              (s, j) => (
+                <B
+                  key={s}
+                  c="row"
+                  role="menuitem"
+                  act={() => (j === 1 ? go(198) : M(s))}
+                >
+                  {s}
+                </B>
+              ),
+            )
           ) : menu === "Language" || menu === "Appearance" ? (
             (menu === "Language" ? langs : ["System", "Light", "Dark"]).map(
               (s, j) => (
                 <B
                   key={s}
                   role="menuitemradio"
+                  aria-label={s}
                   aria-checked={(menu === "Language" ? lang : theme) === j}
                   c="row"
                   act={() => {
@@ -17332,27 +17908,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
               ),
             )
           ) : menu === "Account" ? (
-            map(
-              "Language|Appearance|Integrations|Settings|Download apps|Changelog|Learn more|Log out",
-              (s, j) => (
-                <B
-                  key={s}
-                  role="menuitem"
-                  aria-label={s}
-                  aria-haspopup={j < 2 ? "menu" : undefined}
-                  c="row"
-                  act={() =>
-                    j === 2 || j === 3 || j === 5
-                      ? follow(j === 2 ? 245 : j === 3 ? 262 : 198)
-                      : M(s)
-                  }
-                >
-                  {s}
-                  {space}
-                  {j === 0 ? langs[lang] : j === 1 ? "›" : ""}
-                </B>
-              ),
-            )
+            accountOptions()
           ) : (
             <>
               <small>{menu} · Demo workspace</small>
