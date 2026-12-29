@@ -9893,7 +9893,7 @@ function Frame({ index, clean, big }) {
   const base = [
     0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 15, 18, 19, 31, 37, 38, 41, 42, 44, 48,
     52, 53, 54, 59, 60, 65, 67, 68, 71, 75, 77, 78, 79, 82, 84, 96, 116, 121,
-    123, 128, 150, 151, 163, 167,
+    123, 128, 132, 150, 151, 163, 167,
   ].includes(index)
     ? 894
     : screen
@@ -37452,7 +37452,372 @@ function ToolTabs({ close }) {
   );
 }
 
+const usageTeams = ["Anthropic", "OpenAI", "Google", "xAI"];
+const usageModels = [
+  ["Claude Sonnet 5.5", "Claude Opus 5.5", "Claude Haiku 5.5"],
+  ["GPT-5.5", "GPT-5.5 mini", "GPT-5.5 Pro"],
+  ["Gemini 3 Flash", "Gemini 3 Pro"],
+  ["Grok 5", "Grok 5 Fast"],
+];
+const usageModes = [
+  {
+    number: "9.76M",
+    delta: "+ 38%",
+    axis: ["5M", "2.5M", "0"],
+    captions: ["4.06M", "2.76M", "1.98M", "960k"],
+    bars: [81.2, 55.2, 39.6, 19.2],
+    models: [
+      ["54% 2.18M", "31% 1.24M", "16% 640k", "4.06M"],
+      ["55% 1.52M", "34% 930k", "11% 310k", "2.76M"],
+      ["59% 1.16M", "41% 820k", "1.98M"],
+      ["56% 540k", "44% 420k", "960k"],
+    ],
+    tasks: [
+      ["40% 3.89M", "24% 2.36M", "23% 2.21M", "13% 1.3M"],
+      ["25% 1.01M", "21% 846k", "39% 1.59M", "15% 622k"],
+      ["40% 1.11M", "27% 749k", "23% 625k", "10% 279k"],
+      ["63% 1.26M", "25% 492k", "0% 0", "12% 232k"],
+      ["54% 522k", "28% 270k", "0% 0", "18% 168k"],
+    ],
+  },
+  {
+    number: "$60.36",
+    delta: "-1%",
+    axis: ["$30", "$15", "$0"],
+    captions: ["$26", "$25", "$6.2", "$3.5"],
+    bars: [85.5, 83.5333, 20.6667, 11.5],
+    models: [
+      ["25% $6.54", "73% $18.60", "2% $0.51", "$25.65"],
+      ["61% $15.20", "2% $0.56", "37% $9.30", "$25.06"],
+      ["7% $0.46", "93% $5.74", "$6.20"],
+      ["94% $3.24", "6% $0.21", "$3.45"],
+    ],
+    tasks: [
+      ["23% $13.77", "39% $23.33", "31% $18.82", "7% $4.44"],
+      ["17% $4.41", "25% $6.44", "42% $10.71", "16% $4.10"],
+      ["20% $4.95", "47% $11.83", "32% $8.11", "1% $0.17"],
+      ["43% $2.67", "56% $3.44", "0% $0.00", "1% $0.09"],
+      ["51% $1.75", "47% $1.62", "0% $0.00", "2% $0.08"],
+    ],
+  },
+  {
+    number: "3,754",
+    delta: "+ 34%",
+    axis: ["1.6k", "800", "0"],
+    captions: ["1.6k", "1.1k", "761", "370"],
+    bars: [97.5625, 66.375, 47.5625, 23.125],
+    models: [
+      ["54% 838", "31% 477", "16% 246", "1,561"],
+      ["55% 585", "34% 358", "11% 119", "1,062"],
+      ["59% 446", "41% 315", "761"],
+      ["56% 208", "44% 162", "370"],
+    ],
+    tasks: [
+      ["40% 1,497", "24% 906", "23% 851", "13% 501"],
+      ["25% 388", "21% 325", "39% 610", "15% 240"],
+      ["40% 425", "27% 288", "23% 241", "10% 107"],
+      ["63% 483", "25% 189", "0% 0", "12% 89"],
+      ["54% 201", "28% 104", "0% 0", "18% 65"],
+    ],
+  },
+];
+function UsageValue({ value }: { value: string }) {
+  const saved = useRef(value),
+    [before, keep] = state("");
+  useLayoutEffect(() => {
+    if (saved.current === value) return;
+    keep(saved.current);
+    saved.current = value;
+    const timer = setTimeout(() => keep(""), 520);
+    return () => clearTimeout(timer);
+  }, [value]);
+  return (
+    <span className="muValues">
+      {before && <span key={"was" + before}>{before} </span>}
+      <span key={value} data-shift={!!before}>
+        {value}
+      </span>
+    </span>
+  );
+}
+function ModelUsage() {
+  const [metric, setMetric] = state(0),
+    [hot, show] = state(-1),
+    [stop, setStop] = state(0),
+    [last, setLast] = state(0);
+  const refs = useRef<(HTMLButtonElement | null)[]>([]),
+    over = useRef(-1);
+  const data = usageModes[metric],
+    task = data.tasks[hot + 1],
+    detail = data.models[last];
+  const total = (j: number) => data.models[j].at(-1);
+  function reveal(j: number) {
+    show(j);
+    if (j >= 0) setLast(j);
+  }
+  function logo(j: number) {
+    return (
+      <i aria-hidden="true" data-mark={j}>
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 14 14"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.1"
+        >
+          {j === 0 ? (
+            Array.from({ length: 7 }, (_, k) => (
+              <path
+                key={k}
+                d="M1 7h12"
+                transform={"rotate(" + k * 26 + " 7 7)"}
+              />
+            ))
+          ) : j === 1 ? (
+            Array.from({ length: 6 }, (_, k) => (
+              <ellipse
+                key={k}
+                cx="7"
+                cy="5"
+                rx="3"
+                ry="4"
+                transform={"rotate(" + k * 60 + " 7 7)"}
+              />
+            ))
+          ) : j === 2 ? (
+            <path
+              d="M7 0Q8 6 14 7Q8 8 7 14Q6 8 0 7Q6 6 7 0"
+              fill="currentColor"
+              stroke="none"
+            />
+          ) : (
+            <>
+              <circle cx="7" cy="7" r="4.5" />
+              <path d="M1 13L13 1" />
+            </>
+          )}
+        </svg>
+      </i>
+    );
+  }
+  const widths = metric === 1 ? [232, 200, 203, 200] : [232, 204, 211, 200];
+  return (
+    <div
+      className="isDesk muDesk"
+      onKeyDown={(e) => {
+        if (e.key === "Escape") {
+          reveal(-1);
+          e.stopPropagation();
+        }
+      }}
+    >
+      <div className="muCard">
+        <div className="muTop">
+          This week{" "}
+          <strong>
+            <UsageValue value={data.number} />
+          </strong>
+          <span data-loss={metric === 1}>
+            {metric === 1 ? "" : "+ "}
+            <UsageValue value={data.delta.replace("+ ", "")} /> since last week
+          </span>
+          <div>
+            {["Tokens", "Cost", "Requests"].map((name, j) => (
+              <button
+                key={j}
+                aria-pressed={j === metric}
+                onClick={() => {
+                  setMetric(j);
+                  reveal(-1);
+                }}
+              >
+                {name}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="muGraph">
+          <div className="muAxis">
+            {data.axis.map((value, j) => (
+              <div key={j}>
+                <UsageValue value={value} />
+              </div>
+            ))}
+          </div>
+          <div className="muColumns">
+            {usageTeams.map((name, j) => {
+              const a = data.models[j];
+              return (
+                <button
+                  ref={(el) => {
+                    refs.current[j] = el;
+                  }}
+                  key={name}
+                  data-brand={j}
+                  aria-label={name + ": " + total(j)}
+                  tabIndex={j === stop ? 0 : -1}
+                  data-dim={hot >= 0 && j !== hot}
+                  data-on={hot === j}
+                  onPointerMove={() => {
+                    if (over.current !== j) {
+                      over.current = j;
+                      reveal(j);
+                    }
+                  }}
+                  onPointerLeave={() => {
+                    over.current = -1;
+                    reveal(-1);
+                  }}
+                  onFocus={() => {
+                    setStop(j);
+                    reveal(j);
+                  }}
+                  onBlur={() => reveal(-1)}
+                  onKeyDown={(e) => {
+                    const to =
+                      e.key === "Home"
+                        ? 0
+                        : e.key === "End"
+                          ? 3
+                          : e.key === "ArrowLeft"
+                            ? Math.max(0, j - 1)
+                            : e.key === "ArrowRight"
+                              ? Math.min(3, j + 1)
+                              : -1;
+                    if (to >= 0) {
+                      e.preventDefault();
+                      refs.current[to]?.focus();
+                    }
+                  }}
+                >
+                  <span
+                    className="muAmount"
+                    style={{ bottom: "calc(" + data.bars[j] + "% + 6px)" }}
+                  >
+                    <UsageValue value={data.captions[j]} />
+                  </span>
+                  <span
+                    className="muHeight"
+                    style={{ height: data.bars[j] + "%" }}
+                  >
+                    <span style={{ animationDelay: j * 60 + "ms" }}>
+                      {a.slice(0, -1).map((model, k) => (
+                        <i key={k} style={{ flexBasis: model.split(" ")[0] }} />
+                      ))}
+                    </span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          <div
+            className="muHover"
+            style={{
+              left:
+                hot < 0
+                  ? 0
+                  : [148, 267, 297 - widths[2], 417 - widths[3]][last],
+              width: widths[last],
+            }}
+            data-active={hot >= 0}
+          >
+            {hot >= 0 && (
+              <div role="tooltip" data-brand={last}>
+                <strong>
+                  {logo(last)}
+                  {usageTeams[last]}
+                </strong>
+                {usageModels[last].map((model, k) => (
+                  <div key={model}>
+                    <i data-order={k} />
+                    {model} <span>{detail[k].split(" ")[0]}</span>{" "}
+                    <b>{detail[k].split(" ")[1]}</b>
+                  </div>
+                ))}
+                <div>
+                  Total <b>{total(last)}</b>
+                </div>
+              </div>
+            )}
+          </div>
+          <div className="muLegend">
+            {usageTeams.map((name, j) => (
+              <span
+                key={name}
+                data-dim={hot >= 0 && j !== hot}
+                data-on={hot === j}
+              >
+                {logo(j)}
+                {name}
+              </span>
+            ))}
+          </div>
+        </div>
+        <div className="muTasks">
+          <div>
+            Tasks{" "}
+            {hot === -1 ? (
+              "across all models"
+            ) : (
+              <strong>
+                {logo(hot)}
+                {usageTeams[hot]}
+              </strong>
+            )}
+          </div>
+          <div>
+            {["Search", "Analyze", "Code", "Test"].map((name, j) => {
+              const [fraction, num] = task[j].split(" ");
+              return (
+                <div data-brand={j} key={j}>
+                  <i>
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 14 14"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.1"
+                    >
+                      {j === 0 ? (
+                        <>
+                          <circle cx="6" cy="6" r="4" />
+                          <path d="M9 9l3 3" />
+                        </>
+                      ) : (
+                        <path
+                          d={
+                            j === 1
+                              ? "M2 2v10h10M5 5v5m3-3v3m3-5v5"
+                              : j === 2
+                                ? "M4 4L1 7l3 3m6-6 3 3-3 3M8 1L6 13"
+                                : "M5 1h4M6 1v4l-4 7h10L8 5V1M4 9h6"
+                          }
+                        />
+                      )}
+                    </svg>
+                  </i>
+                  {name}
+                  <span>
+                    <i style={{ width: fraction }} />
+                  </span>
+                  <b>
+                    <UsageValue value={fraction} />
+                  </b>{" "}
+                  <span className="isHidden">{num}</span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Widget({ i, clean = true }) {
+  if (i === 132) return <ModelUsage />;
   if (i === 128) return <DeviceFit />;
   if (i === 84) return <ChannelBreakdown />;
   if ([71, 76, 90, 99, 106, 147, 156].includes(i)) return <CasePanel i={i} />;

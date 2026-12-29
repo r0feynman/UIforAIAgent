@@ -2974,8 +2974,51 @@ const cat = require("./catalog.json");
     await page.keyboard.press("Escape");
     await checkMetric("Q4");
 
+    await go(132);
+    const suppliers = ["Anthropic", "OpenAI", "Google", "xAI"];
+    const metrics = ["Tokens", "Cost", "Requests"];
+    const expectedTotals = [
+      ["4.06M", "2.76M", "1.98M", "960k"],
+      ["$25.65", "$25.06", "$6.20", "$3.45"],
+      ["1,561", "1,062", "761", "370"],
+    ];
+    const tip = root.getByRole("tooltip");
+    for (const [i, metric] of metrics.entries()) {
+      await button(metric).press("Enter");
+      assert.equal(await button(metric).getAttribute("aria-pressed"), "true");
+      for (const [j, provider] of suppliers.entries()) {
+        const total = expectedTotals[i][j];
+        const column = button(provider + ": " + total);
+        await column.hover();
+        await tip.waitFor();
+        assert.ok((await tip.innerText()).includes(provider));
+        assert.ok((await tip.innerText()).includes(total));
+        await column.click();
+        assert.equal(await column.getAttribute("tabindex"), "0");
+        await page.keyboard.press("Escape");
+        assert.equal(await tip.count(), 0);
+        await page.keyboard.press("Enter");
+        assert.equal(await tip.count(), 0);
+        await page.keyboard.press(j === 3 ? "ArrowLeft" : "ArrowRight");
+        const next = j === 3 ? 2 : j + 1;
+        assert.equal(
+          await button(
+            suppliers[next] + ": " + expectedTotals[i][next],
+          ).evaluate((e) => e === document.activeElement),
+          true,
+        );
+        assert.ok((await tip.innerText()).includes(suppliers[next]));
+      }
+      await page.keyboard.press("Home");
+      assert.ok((await tip.innerText()).includes("Anthropic"));
+      await page.keyboard.press("End");
+      assert.ok((await tip.innerText()).includes("xAI"));
+      await page.keyboard.press("Escape");
+      assert.equal(await tip.count(), 0);
+    }
+
     assert.deepEqual(errors, []);
-    console.log("231 interaction scenarios passed");
+    console.log("243 interaction scenarios passed");
   } finally {
     await browser.close();
   }

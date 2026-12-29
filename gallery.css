@@ -24279,6 +24279,371 @@ main.wrap > footer {
   }
 }
 
+.xu[data-motion="132"] {
+  padding: 0;
+}
+.xu .muDesk {
+  height: 640px;
+  display: grid;
+  place-items: center;
+  color: rgba(0, 0, 0, 0.61);
+  --muCurve: cubic-bezier(0.65, 0, 0.35, 1);
+  --muMove: cubic-bezier(0.32, 0.72, 0.24, 1);
+}
+.muCard {
+  width: 560px;
+  padding: 18px 20px;
+  background: white;
+  border-radius: 13px;
+  box-shadow:
+    0 0 0 1px #0001,
+    0 1px 3px #0001;
+}
+.muCard [data-brand="0"] {
+  --muTone: #ef4437;
+}
+.muCard [data-brand="1"] {
+  --muTone: #e9b100;
+}
+.muCard [data-brand="2"] {
+  --muTone: #5fc689;
+}
+.muCard [data-brand="3"] {
+  --muTone: #0092ff;
+}
+.muTop,
+.muTop > div,
+.muColumns,
+.muLegend,
+.muLegend span,
+.muHover strong,
+.muHover [role] > div,
+.muTasks > div:first-child,
+.muTasks strong,
+.muTasks > div:last-child > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.muTop > strong {
+  color: #171717;
+  font-weight: 550;
+}
+.muTop > span {
+  padding: 2px 6px;
+  background: #e9f7ef;
+  color: #008f40;
+  border-radius: 6px;
+}
+.muTop > span[data-loss="true"] {
+  color: #ef3929;
+  background: #fff0ee;
+}
+.muTop > div {
+  margin-left: auto;
+  gap: 2px;
+}
+.xu .muTop button {
+  width: 64px;
+  height: 26px;
+  border-radius: 6px;
+  font-weight: 400;
+  transition: color 0.16s;
+}
+.xu .muTop button:nth-child(2) {
+  width: 48px;
+}
+.xu .muTop button:nth-child(3) {
+  width: 77px;
+}
+.xu .muTop button[aria-pressed="true"],
+.xu .muTop button:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: #000;
+}
+.xu .muCard button:focus-visible {
+  outline-offset: -2px;
+}
+.muGraph {
+  margin-top: 30px;
+  height: 246px;
+  position: relative;
+  font-size: 12px;
+}
+.muAxis {
+  color: #999;
+  height: 200px;
+}
+.muAxis > div {
+  height: 100px;
+  text-align: right;
+  padding-right: 486px;
+  line-height: 16px;
+  position: relative;
+  top: -8px;
+}
+.muAxis > div:after {
+  content: "";
+  height: 1px;
+  position: absolute;
+  top: 7px;
+  left: 44px;
+  right: 0;
+  background: #ededed;
+}
+.muColumns,
+.muLegend {
+  position: absolute;
+  left: 52px;
+  right: 8px;
+  gap: 12px;
+  top: 0;
+}
+.xu .muColumns button {
+  height: 200px;
+  position: relative;
+  flex: 1;
+  font-weight: 400;
+  transition:
+    opacity 0.2s,
+    color 0.2s;
+}
+.muCard [data-dim="true"] {
+  opacity: 0.35;
+}
+.muAmount,
+.muHeight {
+  position: absolute;
+  width: 64px;
+  left: 50%;
+  margin-left: -32px;
+}
+.muAmount {
+  transition:
+    bottom 0.76s var(--muCurve),
+    color 0.2s;
+  color: #999;
+}
+
+.muHeight {
+  bottom: 0;
+  transition: height 0.76s var(--muCurve);
+}
+.muHeight > span {
+  height: 100%;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+  overflow: hidden;
+  border-radius: 5px 5px 0 0;
+  animation: muGrow 0.76s both;
+  transform-origin: bottom;
+}
+.muHeight i {
+  transition: flex-basis 0.76s var(--muCurve);
+  background: var(--muTone);
+}
+.muHeight i:nth-child(2),
+.muHover i[data-order="1"] {
+  opacity: 0.5;
+}
+.muHeight i:nth-child(3),
+.muHover i[data-order="2"] {
+  opacity: 0.25;
+}
+.muLegend {
+  top: 210px;
+}
+.muLegend span {
+  transition:
+    opacity 0.2s,
+    color 0.2s;
+  justify-content: center;
+  flex: 1;
+  gap: 6px;
+}
+.muCard i[data-mark] {
+  display: inline-flex;
+  color: #171717;
+}
+.muCard i[data-mark="0"] {
+  color: #ef6331;
+}
+.muCard i[data-mark="2"] {
+  color: #395fff;
+}
+.muLegend span[data-on="true"],
+.muColumns button[data-on="true"] .muAmount {
+  color: #111;
+  font-weight: 550;
+}
+.muHover {
+  position: absolute;
+  top: 99.5px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 1;
+  transition:
+    opacity 0.14s,
+    transform 0.18s var(--muMove),
+    left 0.22s var(--muMove);
+}
+.muHover[data-active="false"] {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-45%);
+  transition:
+    opacity 0.14s,
+    transform 0.18s var(--muMove),
+    left 0.22s var(--muMove),
+    visibility 0s 0.18s;
+}
+.muHover [role] {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px #00000009,
+    0 6px 24px #0001,
+    0 2px 4px #0001;
+}
+.muHover strong,
+.muHover [role] > div {
+  height: 20px;
+  gap: 6px;
+  white-space: nowrap;
+}
+.muHover strong {
+  color: #171717;
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+.muHover [role] > div:last-child {
+  margin-top: 6px;
+  height: 22px;
+  padding-top: 6px;
+  border-top: 1px solid #eee;
+}
+.muHover [role] > div > i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--muTone);
+}
+.muHover span {
+  margin-left: auto;
+  color: #999;
+}
+.muHover b {
+  font-weight: 500;
+  color: #171717;
+  min-width: 47px;
+  text-align: right;
+}
+.muHover [role] > div:last-child b {
+  margin-left: auto;
+}
+.muTasks {
+  border-top: 1px solid #eee;
+  padding: 12px 8px 0;
+  margin: 0 -8px;
+}
+.muTasks > div:first-child {
+  font-size: 12px;
+  color: #999;
+  height: 20px;
+}
+.muTasks strong {
+  color: #171717;
+  font-weight: 500;
+}
+.muTasks > div:last-child {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 32px;
+  margin-top: 11px;
+}
+.muTasks > div:last-child > div > i {
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  color: var(--muTone);
+  background: color-mix(in srgb, var(--muTone) 10%, white);
+  border-radius: 5px;
+}
+.muTasks > div:last-child > div > span:not(.isHidden) {
+  width: 56px;
+  height: 4px;
+  border-radius: 3px;
+  background: #f5f5f5;
+  margin-left: auto;
+}
+.muTasks > div:last-child i[style] {
+  display: block;
+  height: 4px;
+  border-radius: 3px;
+  background: var(--muTone);
+  transition: width 0.76s var(--muCurve);
+}
+.muTasks b {
+  width: 34px;
+  font-weight: 400;
+  text-align: right;
+  color: #333;
+}
+@keyframes muGrow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.muValues {
+  display: inline-block;
+  position: relative;
+  white-space: nowrap;
+}
+.muValues span {
+  display: inline-block;
+}
+.muValues span:first-child:not(:only-child) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  animation: muFade 0.52s both;
+}
+.muValues span[data-shift="true"] {
+  animation: muIn 0.52s both;
+}
+.muHeight > span {
+  background: white;
+}
+@keyframes muFade {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  40%,
+  to {
+    opacity: 0;
+    transform: translateY(-7px);
+  }
+}
+@keyframes muIn {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  70%,
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .xu {
   --in: 160ms;
   --out: 160ms;
