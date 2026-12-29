@@ -17100,6 +17100,494 @@ main.wrap > footer {
   }
 }
 
+.xblock .xu[data-motion="9"] {
+  padding: 0;
+}
+.xu .sdDesk {
+  position: relative;
+  width: 894px;
+  height: 654px;
+  box-shadow: inset 0 0 0 1px #0002;
+  border-radius: 18px;
+  background: #fafafa;
+  color: rgba(0, 0, 0, 0.61);
+  font:
+    10.5px/15px Inter,
+    sans-serif;
+  letter-spacing: -0.01em;
+  text-align: left;
+  --sdShadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 1px -1px rgba(0, 0, 0, 0.1),
+    0 1px 2px rgba(0, 0, 0, 0.05);
+}
+.sdDesk * {
+  box-sizing: border-box;
+}
+.sdDesk button {
+  padding: 0;
+  background: transparent;
+  color: rgba(0, 0, 0, 0.88);
+  font: inherit;
+  border: 0;
+  cursor: pointer;
+  box-shadow: none;
+}
+.sdDesk button:focus-visible,
+.sdChart:focus-visible {
+  outline: 1px solid #2687ff;
+  outline-offset: 2px;
+}
+.sdDesk header {
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+  color: #080808;
+}
+.sdDesk > header {
+  position: absolute;
+  left: 86px;
+  right: 86px;
+  top: 33px;
+  height: 31px;
+  gap: 7px;
+  font-size: 12px;
+}
+.sdDesk > header > div:first-child {
+  display: grid;
+  gap: 2px;
+}
+.sdDesk > header > div:first-child span {
+  color: #999;
+  font-size: 9.5px;
+  font-weight: 400;
+}
+.sdDesk button.sdExport {
+  width: 80px;
+  height: 23px;
+  border-radius: 6px;
+  background: white;
+  color: black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font:
+    500 10.5px/16px Inter,
+    sans-serif;
+  box-shadow: var(--sdShadow);
+  transition: background-color 0.16s;
+}
+.sdDesk button.sdExport:hover {
+  background: #fafafa;
+}
+.sdExport svg {
+  opacity: 0.5;
+}
+.sdOptions {
+  height: 23px;
+  border-radius: 7px;
+  display: flex;
+  padding: 1.5px;
+  background: #0000000b;
+  margin-left: auto;
+  position: relative;
+}
+.sdPeriod {
+  width: 161px;
+}
+.sdTypes {
+  width: 49px;
+}
+.sdOptions button {
+  border-radius: 5px;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  position: relative;
+  color: rgba(0, 0, 0, 0.61);
+  transition: color 0.2s;
+  font:
+    500 10.5px/16px Inter,
+    sans-serif;
+}
+.sdOptions button:hover {
+  color: rgba(0, 0, 0, 0.88);
+}
+.sdOptions button[aria-checked="true"] {
+  color: black;
+}
+.sdOptions > i {
+  position: absolute;
+  height: 20px;
+  width: 52.4px;
+  border-radius: 5px;
+  background: white;
+  box-shadow:
+    0 1px 2px #0001,
+    0 0 0 0.5px #0001;
+  transition: transform 0.38s cubic-bezier(0.32, 0.72, 0.24, 1);
+}
+.sdTypes > i {
+  width: 23px;
+}
+.sdDesk .sdPeriod button {
+  flex: 0 0 52.4px;
+}
+.sdTabs {
+  position: absolute;
+  left: 86px;
+  right: 86px;
+  top: 75px;
+  height: 89px;
+  display: flex;
+  gap: 10px;
+}
+.sdTabs button {
+  flex: 1;
+  position: relative;
+  text-align: left;
+  border-radius: 10px;
+  isolation: isolate;
+}
+.sdTabs button:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: white;
+  border-radius: inherit;
+  box-shadow: var(--sdShadow);
+  transition: box-shadow 0.16s;
+  z-index: -1;
+}
+.sdTabs button:hover:before {
+  box-shadow:
+    0 0 0 0.5px #0002,
+    0 2px 4px #0001;
+}
+.sdTabs button > div {
+  padding: 10px 13px 13px;
+  color: #707070;
+  opacity: 0.44;
+  transition: opacity 0.26s;
+}
+.sdTabs button:hover > div {
+  opacity: 0.74;
+}
+.sdTabs button[aria-selected="true"] > div {
+  opacity: 1;
+}
+.sdTotal {
+  font:
+    500 20px/27px Inter,
+    sans-serif;
+  color: black;
+  letter-spacing: -0.02em;
+  margin: 3px 0;
+}
+.sdTabs b {
+  font-weight: 500;
+  font-size: 9.5px;
+  color: #118a4a;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: #edf9f1;
+  padding: 0 5px;
+  border-radius: 4px;
+  line-height: 16px;
+}
+.sdTabs b:before {
+  content: "";
+  border-style: solid;
+  border-width: 0 2.5px 4px;
+  border-color: transparent transparent currentColor;
+}
+.sdTabs b[data-direction="down"]:before {
+  transform: rotate(180deg);
+}
+.sdDesk .sdAlt {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.sdPanel,
+.sdRanks article {
+  background: white;
+  border-radius: 11px;
+  box-shadow: var(--sdShadow);
+}
+.sdPanel {
+  position: absolute;
+  left: 86px;
+  top: 173px;
+  width: 722px;
+  height: 249px;
+}
+.sdPanel header {
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  right: 13px;
+  gap: 6px;
+}
+.sdPanel header > i {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid #007aff;
+}
+.sdPanel label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  color: rgba(0, 0, 0, 0.61);
+  font-weight: 400;
+  cursor: pointer;
+  gap: 6px;
+  margin-left: 8px;
+  letter-spacing: 0;
+  width: 170px;
+}
+.sdPanel input {
+  position: absolute;
+  left: 3px;
+  top: 2px;
+  appearance: none;
+  background: transparent;
+  border: none;
+  margin: 0;
+  color: inherit;
+  width: 11px;
+  height: 11px;
+  opacity: 0;
+  pointer-events: none;
+}
+.xu .sdDesk .sdPanel input {
+  transition: all 0s ease;
+}
+.sdPanel label > i {
+  width: 23px;
+  height: 13px;
+  border-radius: 10px;
+  background: #e0e0e0;
+  transition: background-color 0.2s;
+}
+.sdPanel label > i:after {
+  display: block;
+  content: "";
+  border-radius: 50%;
+  height: 10px;
+  width: 10px;
+  background: white;
+  box-shadow: 0 1px 2px #0002;
+  transform: translate(1.5px, 1.5px);
+  transition: transform 0.3s cubic-bezier(0.32, 0.72, 0.24, 1);
+}
+.sdPanel input:checked + i {
+  background: #0072dd;
+}
+.sdPanel input:checked + i:after {
+  transform: translate(11.5px, 1.5px);
+}
+.sdPanel input:focus-visible + i {
+  outline: 1px solid #2687ff;
+  outline-offset: 1px;
+}
+.sdAxis,
+.sdDates {
+  position: absolute;
+  color: #999;
+  font-size: 9px;
+  line-height: 12px;
+  display: flex;
+  justify-content: space-between;
+}
+.sdAxis {
+  left: 2px;
+  width: 35px;
+  top: 46px;
+  flex-direction: column;
+  align-items: end;
+  height: 176px;
+}
+.sdDates {
+  left: 45px;
+  right: 13px;
+  bottom: 13px;
+}
+.sdDates span:nth-child(2) {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.sdChart {
+  position: absolute;
+  left: 45px;
+  top: 52px;
+  width: 664px;
+  height: 164px;
+  cursor: crosshair;
+  touch-action: pan-y;
+  user-select: none;
+  border-radius: 5px;
+  outline: none;
+}
+.sdChart > svg {
+  display: block;
+  overflow: visible;
+}
+.sdCurve {
+  animation: kbDraw 1.1s linear both;
+}
+.sdBars {
+  transform-origin: bottom;
+  animation: sdRise 0.7s linear both;
+}
+@keyframes sdRise {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+.sdBars rect {
+  transition: opacity 0.16s;
+}
+.sdDesk .sdPeriod button:last-child {
+  left: 0.6px;
+}
+.sdDot {
+  width: 8px;
+  height: 8px;
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px solid white;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition:
+    opacity 0.14s,
+    left 0.09s ease-out,
+    top 0.09s ease-out;
+}
+.sdTip {
+  position: absolute;
+  top: -6px;
+  min-width: 124px;
+  white-space: nowrap;
+  font-size: 10px;
+  line-height: 16px;
+  border-radius: 9px;
+  background: white;
+  padding: 5px 8px 6px;
+  box-shadow:
+    var(--sdShadow),
+    0 10px 22px -4px #0001;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.98);
+  transform-origin: top left;
+  transition:
+    opacity 0.14s,
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    left 0.09s ease-out,
+    top 0.09s ease-out;
+}
+.sdTip[data-right="true"] {
+  transform: translateX(-100%) scale(0.98);
+  transform-origin: right top;
+}
+.sdTip[data-active="true"] {
+  opacity: 1;
+  transform: none;
+}
+.sdTip[data-active="true"][data-right="true"] {
+  transform: translateX(-100%);
+}
+.sdTip b {
+  display: block;
+  color: #111;
+  font-weight: 500;
+  font-size: 10.5px;
+  line-height: 20px;
+  border-bottom: 1px solid #0001;
+  margin-bottom: 4px;
+}
+.sdTip div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sdTip i {
+  display: block;
+  background: #0874d6;
+  width: 7px;
+  height: 6px;
+  border-radius: 1px;
+}
+.sdTip div + div i {
+  height: 0;
+  border-top: 1px dashed #bbb;
+  background: none;
+}
+.sdTip span {
+  margin-left: auto;
+  color: #111;
+  padding-left: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.sdRanks {
+  position: absolute;
+  top: 432px;
+  left: 86px;
+  right: 86px;
+  display: flex;
+  gap: 10px;
+}
+.sdRanks article {
+  padding: 10px;
+  flex: 1;
+  height: 191px;
+}
+.sdRanks header {
+  justify-content: space-between;
+  height: 22px;
+  margin-bottom: 4px;
+  padding: 0 6px;
+}
+.sdRanks header span {
+  color: #999;
+  font-size: 8px;
+  letter-spacing: 0.04em;
+}
+.sdRanks article > div > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+  height: 26px;
+  position: relative;
+  margin-bottom: 3.5px;
+}
+.sdRanks article > div > div > i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  background: #f0f6fd;
+  border-radius: 5px;
+}
+.sdRanks article > div > div > span {
+  position: relative;
+}
+.sdRanks article > div > div > span:first-of-type {
+  color: rgba(0, 0, 0, 0.88);
+}
+
 .xu {
   --in: 160ms;
   --out: 160ms;

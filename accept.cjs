@@ -1148,7 +1148,7 @@ const cat = require("./catalog.json");
       "true",
     );
     await root.getByRole("group", { name: /Orders over/ }).press("End");
-    await root.getByRole("status").filter({ hasText: "Day 30" }).waitFor();
+    await root.getByRole("status").filter({ hasText: "Wed, Dec 30" }).waitFor();
     await go(166);
     await root.getByRole("tab", { name: "Coder" }).press("ArrowLeft");
     assert.equal(
@@ -2060,8 +2060,59 @@ const cat = require("./catalog.json");
     await button("Set up").press("Space");
     assert.equal(await root.getByRole("option").count(), 0);
 
+    await go(9);
+    const salesTab = (j) => root.getByRole("tab").nth(j);
+    const salesRange = (n) => root.getByRole("radio", { name: n, exact: true });
+    const salesChart = root.locator("[role=group][tabindex]");
+    const salesStatus = () =>
+      root
+        .getByRole("status")
+        .evaluate((e) => e.innerText.trim().replace(/\s+/g, " "));
+    await salesRange("Week").press("Space");
+    await salesTab(1).press("Enter");
+    await salesChart.press("Home");
+    assert.equal(await salesStatus(), "Thu, Dec 24 Orders 137");
+    const salesToggle = root.getByRole("switch");
+    await salesToggle.press("Enter");
+    assert.equal(await salesToggle.isChecked(), false);
+    await salesToggle.press("Space");
+    assert.equal(await salesToggle.isChecked(), true);
+    await salesChart.press("Home");
+    assert.equal(
+      await salesStatus(),
+      "Thu, Dec 24 Orders 137 Previous period 154",
+    );
+    await salesRange("Quarter").click();
+    await salesTab(2).click();
+    await salesRange("Bar chart").press("Enter");
+    await salesChart.press("End");
+    assert.equal(
+      await salesStatus(),
+      "Week of Dec 25 Avg. order $66.07 Previous period $63.95",
+    );
+    await salesChart.press("Escape");
+    assert.equal(
+      await root
+        .getByRole("radio", { name: "Bar chart" })
+        .getAttribute("aria-checked"),
+      "true",
+    );
+    await root.getByText("Compare to previous period", { exact: true }).click();
+    assert.equal(await salesToggle.isChecked(), false);
+    await salesRange("Month").click();
+    await salesTab(3).click();
+    const salesBox = await salesChart.boundingBox();
+    await page.mouse.move(salesBox.x + salesBox.width * 0.499, salesBox.y + 75);
+    assert.match(await salesStatus(), /Tue, Dec 15 Refund rate 1\.5%/);
+    await page.mouse.move(salesBox.x + salesBox.width * 0.501, salesBox.y + 75);
+    assert.match(await salesStatus(), /Wed, Dec 16 Refund rate 2\.4%/);
+    await button("Export").press("Enter");
+    await button("Exported").waitFor();
+    await button("Export").waitFor();
+    assert.equal(await root.getByRole("menu").count(), 0);
+
     assert.deepEqual(errors, []);
-    console.log("133 interaction scenarios passed");
+    console.log("138 interaction scenarios passed");
   } finally {
     await browser.close();
   }

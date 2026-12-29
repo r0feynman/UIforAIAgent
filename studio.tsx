@@ -3412,7 +3412,7 @@ function Block({ i }) {
       </V>
     );
   if (i === 7) return <KpiBoard />;
-  if (i === 9) return <MetricBlock i={i} />;
+  if (i === 9) return <SalesDashboard />;
   if (i === 3) return <Integrations i={3} />;
   if (i === 5) return <ClientPage />;
   if (i === 6) return <InvoicePaper />;
@@ -4224,71 +4224,6 @@ function Integrations({ i }) {
     </V>
   );
   return body;
-}
-function MetricBlock({ i }) {
-  const [range, Rg] = state(1),
-    [menu, M] = state(""),
-    [segment, P] = state(0),
-    [more, O] = state(false);
-  return (
-    <V>
-      <Head
-        a={<span className="h">{i === 9 ? "Sales" : title(i)}</span>}
-        icon={<G n={8} />}
-      >
-        {i === 7 ? (
-          <>
-            <B act={() => M(menu === "Date range" ? "" : "Date range")}>
-              Date range
-            </B>
-            <B act={() => M(menu === "Segment" ? "" : "Segment")}>Segment</B>
-          </>
-        ) : (
-          <>
-            <Tabs labels="Week|Month|Quarter" v={range} set={Rg} />
-            <B
-              aria-expanded={menu === "Export"}
-              act={() => M(menu === "Export" ? "" : "Export")}
-            >
-              Export
-            </B>
-          </>
-        )}
-      </Head>
-      {menu === "Export" && (
-        <R className="soft appear">
-          <B act={() => M("")}>CSV</B>
-          <B act={() => M("")}>PDF</B>
-        </R>
-      )}
-      {menu && menu !== "Export" && (
-        <R c="soft appear">
-          <Tabs
-            labels={
-              menu === "Date range"
-                ? "Last 7 days|Last 30 days|Last 90 days"
-                : "All items|Pro|Team"
-            }
-            v={menu === "Date range" ? range : segment}
-            set={(j) => {
-              (menu === "Date range" ? Rg : P)(j);
-              M("");
-            }}
-          />
-        </R>
-      )}
-      <Stats i={i} number={i === 7 ? 3 : 4} range={range} segment={segment} />
-      {i !== 9 && (
-        <B act={() => O(!more)}>{more ? "Close" : "See full analytics"}</B>
-      )}
-      {more && (
-        <Box c="appear">
-          <Trends n={3} seed={segment + range} />
-          <DeskList rows={3} kind={199} />
-        </Box>
-      )}
-    </V>
-  );
 }
 function Mission({ i }) {
   const [v, S] = state(0),
@@ -8219,8 +8154,8 @@ function Frame({ index, clean, big }) {
     el = useRef(null),
     inner = useRef(null);
   const base = [
-    0, 2, 3, 5, 6, 7, 8, 15, 18, 38, 41, 42, 44, 52, 53, 54, 60, 68, 77, 79, 82,
-    96, 116, 121, 123, 150, 151, 163, 167,
+    0, 2, 3, 5, 6, 7, 8, 9, 15, 18, 38, 41, 42, 44, 52, 53, 54, 60, 68, 77, 79,
+    82, 96, 116, 121, 123, 150, 151, 163, 167,
   ].includes(index)
     ? 894
     : screen
@@ -25832,6 +25767,801 @@ function TicketRouter() {
         </div>
       )}
     </div>
+  );
+}
+
+const storeSales = [
+  {
+    tabs: [
+      ["$69,870", "2.4%"],
+      ["1,064", "1.6%"],
+      ["$65.67", "0.77%"],
+      ["1.9%", "0.1 pts"],
+    ],
+    metrics: [
+      {
+        row: [
+          ["Thu, Dec 24", "$8,620", "$10,245"],
+          ["Fri, Dec 25", "$10,475", "$10,922"],
+          ["Sat, Dec 26", "$13,404", "$12,223"],
+          ["Sun, Dec 27", "$10,544", "$10,488"],
+          ["Mon, Dec 28", "$7,590", "$8,810"],
+          ["Tue, Dec 29", "$9,332", "$7,968"],
+          ["Wed, Dec 30", "$9,905", "$7,573"],
+        ],
+        axes: [
+          ["$16K", "$8K", "$0"],
+          ["$16K", "$8K", "$0"],
+          ["$16K", "$8K", "$0"],
+          ["$16K", "$8K", "$0"],
+        ],
+      },
+      {
+        row: [
+          ["Thu, Dec 24", "137", "154"],
+          ["Fri, Dec 25", "159", "164"],
+          ["Sat, Dec 26", "208", "193"],
+          ["Sun, Dec 27", "165", "162"],
+          ["Mon, Dec 28", "113", "131"],
+          ["Tue, Dec 29", "136", "122"],
+          ["Wed, Dec 30", "146", "121"],
+        ],
+        axes: [
+          ["300", "150", "0"],
+          ["300", "150", "0"],
+          ["300", "150", "0"],
+          ["300", "150", "0"],
+        ],
+      },
+      {
+        row: [
+          ["Thu, Dec 24", "$62.92", "$66.53"],
+          ["Fri, Dec 25", "$65.88", "$66.60"],
+          ["Sat, Dec 26", "$64.44", "$63.33"],
+          ["Sun, Dec 27", "$63.90", "$64.74"],
+          ["Mon, Dec 28", "$67.17", "$67.25"],
+          ["Tue, Dec 29", "$68.62", "$65.31"],
+          ["Wed, Dec 30", "$67.84", "$62.59"],
+        ],
+        axes: [
+          ["$70", "$65", "$60"],
+          ["$70", "$65", "$60"],
+          ["$80", "$40", "$0"],
+          ["$80", "$40", "$0"],
+        ],
+      },
+      {
+        row: [
+          ["Thu, Dec 24", "2.2%", "1.9%"],
+          ["Fri, Dec 25", "1.9%", "2.4%"],
+          ["Sat, Dec 26", "1.9%", "1.6%"],
+          ["Sun, Dec 27", "1.8%", "2.5%"],
+          ["Mon, Dec 28", "1.8%", "2.3%"],
+          ["Tue, Dec 29", "2.2%", "1.6%"],
+          ["Wed, Dec 30", "1.4%", "1.7%"],
+        ],
+        axes: [
+          ["2.4%", "1.8%", "1.2%"],
+          ["3%", "2%", "1%"],
+          ["3%", "1.5%", "0%"],
+          ["3%", "1.5%", "0%"],
+        ],
+      },
+    ],
+    summary: [
+      "$15,371",
+      "$11,179",
+      "$9,083",
+      "$6,288",
+      "$4,192",
+      "$32,140",
+      "$14,673",
+      "$9,782",
+      "$7,686",
+      "$3,494",
+    ],
+  },
+  {
+    tabs: [
+      ["$293,528", "8.7%"],
+      ["4,454", "7.9%"],
+      ["$65.90", "0.73%"],
+      ["2.1%", "0.0 pts"],
+    ],
+    metrics: [
+      {
+        row: [
+          ["Tue, Dec 1", "$7,746", "$10,506"],
+          ["Wed, Dec 2", "$8,648", "$7,192"],
+          ["Thu, Dec 3", "$9,869", "$8,239"],
+          ["Fri, Dec 4", "$11,612", "$8,782"],
+          ["Sat, Dec 5", "$12,393", "$8,240"],
+          ["Sun, Dec 6", "$10,878", "$11,011"],
+          ["Mon, Dec 7", "$8,177", "$9,746"],
+          ["Tue, Dec 8", "$8,191", "$12,049"],
+          ["Wed, Dec 9", "$7,369", "$6,169"],
+          ["Thu, Dec 10", "$9,818", "$7,192"],
+          ["Fri, Dec 11", "$11,681", "$7,526"],
+          ["Sat, Dec 12", "$12,381", "$7,093"],
+          ["Sun, Dec 13", "$12,013", "$9,912"],
+          ["Mon, Dec 14", "$7,577", "$11,654"],
+          ["Tue, Dec 15", "$8,852", "$11,617"],
+          ["Wed, Dec 16", "$8,224", "$8,209"],
+          ["Thu, Dec 17", "$10,245", "$7,806"],
+          ["Fri, Dec 18", "$10,922", "$8,551"],
+          ["Sat, Dec 19", "$12,223", "$8,479"],
+          ["Sun, Dec 20", "$10,488", "$8,453"],
+          ["Mon, Dec 21", "$8,810", "$11,001"],
+          ["Tue, Dec 22", "$7,968", "$10,766"],
+          ["Wed, Dec 23", "$7,573", "$6,727"],
+          ["Thu, Dec 24", "$8,620", "$7,148"],
+          ["Fri, Dec 25", "$10,475", "$8,299"],
+          ["Sat, Dec 26", "$13,404", "$8,108"],
+          ["Sun, Dec 27", "$10,544", "$10,238"],
+          ["Mon, Dec 28", "$7,590", "$11,265"],
+          ["Tue, Dec 29", "$9,332", "$10,928"],
+          ["Wed, Dec 30", "$9,905", "$7,166"],
+        ],
+        axes: [
+          ["$16K", "$8K", "$0"],
+          ["$16K", "$8K", "$0"],
+          ["$16K", "$8K", "$0"],
+          ["$16K", "$8K", "$0"],
+        ],
+      },
+      {
+        row: [
+          ["Tue, Dec 1", "113", "171"],
+          ["Wed, Dec 2", "132", "107"],
+          ["Thu, Dec 3", "145", "123"],
+          ["Fri, Dec 4", "173", "130"],
+          ["Sat, Dec 5", "193", "133"],
+          ["Sun, Dec 6", "159", "161"],
+          ["Mon, Dec 7", "125", "155"],
+          ["Tue, Dec 8", "132", "176"],
+          ["Wed, Dec 9", "119", "101"],
+          ["Thu, Dec 10", "147", "116"],
+          ["Fri, Dec 11", "171", "120"],
+          ["Sat, Dec 12", "189", "115"],
+          ["Sun, Dec 13", "177", "147"],
+          ["Mon, Dec 14", "115", "175"],
+          ["Tue, Dec 15", "130", "169"],
+          ["Wed, Dec 16", "123", "123"],
+          ["Thu, Dec 17", "154", "125"],
+          ["Fri, Dec 18", "164", "129"],
+          ["Sat, Dec 19", "193", "132"],
+          ["Sun, Dec 20", "162", "137"],
+          ["Mon, Dec 21", "131", "172"],
+          ["Tue, Dec 22", "122", "173"],
+          ["Wed, Dec 23", "121", "99"],
+          ["Thu, Dec 24", "137", "106"],
+          ["Fri, Dec 25", "159", "121"],
+          ["Sat, Dec 26", "208", "117"],
+          ["Sun, Dec 27", "165", "158"],
+          ["Mon, Dec 28", "113", "167"],
+          ["Tue, Dec 29", "136", "160"],
+          ["Wed, Dec 30", "146", "110"],
+        ],
+        axes: [
+          ["300", "150", "0"],
+          ["300", "150", "0"],
+          ["300", "150", "0"],
+          ["300", "150", "0"],
+        ],
+      },
+      {
+        row: [
+          ["Tue, Dec 1", "$68.55", "$61.44"],
+          ["Wed, Dec 2", "$65.52", "$67.21"],
+          ["Thu, Dec 3", "$68.06", "$66.98"],
+          ["Fri, Dec 4", "$67.12", "$67.55"],
+          ["Sat, Dec 5", "$64.21", "$61.95"],
+          ["Sun, Dec 6", "$68.42", "$68.39"],
+          ["Mon, Dec 7", "$65.42", "$62.88"],
+          ["Tue, Dec 8", "$62.05", "$68.46"],
+          ["Wed, Dec 9", "$61.92", "$61.08"],
+          ["Thu, Dec 10", "$66.79", "$62.00"],
+          ["Fri, Dec 11", "$68.31", "$62.72"],
+          ["Sat, Dec 12", "$65.51", "$61.68"],
+          ["Sun, Dec 13", "$67.87", "$67.43"],
+          ["Mon, Dec 14", "$65.89", "$66.59"],
+          ["Tue, Dec 15", "$68.09", "$68.74"],
+          ["Wed, Dec 16", "$66.86", "$66.74"],
+          ["Thu, Dec 17", "$66.53", "$62.45"],
+          ["Fri, Dec 18", "$66.60", "$66.29"],
+          ["Sat, Dec 19", "$63.33", "$64.23"],
+          ["Sun, Dec 20", "$64.74", "$61.70"],
+          ["Mon, Dec 21", "$67.25", "$63.96"],
+          ["Tue, Dec 22", "$65.31", "$62.23"],
+          ["Wed, Dec 23", "$62.59", "$67.95"],
+          ["Thu, Dec 24", "$62.92", "$67.43"],
+          ["Fri, Dec 25", "$65.88", "$68.59"],
+          ["Sat, Dec 26", "$64.44", "$69.30"],
+          ["Sun, Dec 27", "$63.90", "$64.80"],
+          ["Mon, Dec 28", "$67.17", "$67.46"],
+          ["Tue, Dec 29", "$68.62", "$68.30"],
+          ["Wed, Dec 30", "$67.84", "$65.15"],
+        ],
+        axes: [
+          ["$70", "$65", "$60"],
+          ["$72", "$64", "$56"],
+          ["$80", "$40", "$0"],
+          ["$80", "$40", "$0"],
+        ],
+      },
+      {
+        row: [
+          ["Tue, Dec 1", "2.7%", "2.9%"],
+          ["Wed, Dec 2", "2.3%", "1.9%"],
+          ["Thu, Dec 3", "2.8%", "2.4%"],
+          ["Fri, Dec 4", "1.7%", "1.5%"],
+          ["Sat, Dec 5", "2.6%", "1.5%"],
+          ["Sun, Dec 6", "2.5%", "1.9%"],
+          ["Mon, Dec 7", "2.4%", "2.6%"],
+          ["Tue, Dec 8", "1.5%", "1.7%"],
+          ["Wed, Dec 9", "2.5%", "2.0%"],
+          ["Thu, Dec 10", "2.7%", "1.7%"],
+          ["Fri, Dec 11", "1.8%", "1.7%"],
+          ["Sat, Dec 12", "2.1%", "2.6%"],
+          ["Sun, Dec 13", "2.3%", "2.7%"],
+          ["Mon, Dec 14", "1.7%", "2.3%"],
+          ["Tue, Dec 15", "1.5%", "2.4%"],
+          ["Wed, Dec 16", "2.4%", "2.4%"],
+          ["Thu, Dec 17", "1.9%", "1.6%"],
+          ["Fri, Dec 18", "2.4%", "2.3%"],
+          ["Sat, Dec 19", "1.6%", "2.3%"],
+          ["Sun, Dec 20", "2.5%", "1.5%"],
+          ["Mon, Dec 21", "2.3%", "1.7%"],
+          ["Tue, Dec 22", "1.6%", "1.7%"],
+          ["Wed, Dec 23", "1.7%", "3.0%"],
+          ["Thu, Dec 24", "2.2%", "1.9%"],
+          ["Fri, Dec 25", "1.9%", "2.5%"],
+          ["Sat, Dec 26", "1.9%", "1.7%"],
+          ["Sun, Dec 27", "1.8%", "1.9%"],
+          ["Mon, Dec 28", "1.8%", "2.4%"],
+          ["Tue, Dec 29", "2.2%", "2.5%"],
+          ["Wed, Dec 30", "1.4%", "1.8%"],
+        ],
+        axes: [
+          ["4%", "2%", "0%"],
+          ["4%", "2%", "0%"],
+          ["3%", "1.5%", "0%"],
+          ["4%", "2%", "0%"],
+        ],
+      },
+    ],
+    summary: [
+      "$64,576",
+      "$46,964",
+      "$38,159",
+      "$26,418",
+      "$17,612",
+      "$135,023",
+      "$61,641",
+      "$41,094",
+      "$32,288",
+      "$14,676",
+    ],
+  },
+  {
+    tabs: [
+      ["$819,384", "35%"],
+      ["12,582", "29.7%"],
+      ["$65.12", "4%"],
+      ["2.2%", "0.3 pts"],
+    ],
+    metrics: [
+      {
+        row: [
+          ["Week of Oct 2", "$58,002", "$40,824"],
+          ["Week of Oct 9", "$57,828", "$42,490"],
+          ["Week of Oct 16", "$59,273", "$40,977"],
+          ["Week of Oct 23", "$60,071", "$44,867"],
+          ["Week of Oct 30", "$63,569", "$44,405"],
+          ["Week of Nov 6", "$60,786", "$46,509"],
+          ["Week of Nov 13", "$66,228", "$48,223"],
+          ["Week of Nov 20", "$60,502", "$50,715"],
+          ["Week of Nov 27", "$65,860", "$50,908"],
+          ["Week of Dec 4", "$68,438", "$50,338"],
+          ["Week of Dec 11", "$70,973", "$48,519"],
+          ["Week of Dec 18", "$66,604", "$51,071"],
+          ["Week of Dec 25", "$61,250", "$47,257"],
+        ],
+        axes: [
+          ["$80K", "$40K", "$0"],
+          ["$80K", "$40K", "$0"],
+          ["$80K", "$40K", "$0"],
+          ["$80K", "$40K", "$0"],
+        ],
+      },
+      {
+        row: [
+          ["Week of Oct 2", "894", "656"],
+          ["Week of Oct 9", "897", "697"],
+          ["Week of Oct 16", "949", "679"],
+          ["Week of Oct 23", "938", "726"],
+          ["Week of Oct 30", "986", "714"],
+          ["Week of Nov 6", "944", "744"],
+          ["Week of Nov 13", "1,000", "756"],
+          ["Week of Nov 20", "925", "795"],
+          ["Week of Nov 27", "985", "807"],
+          ["Week of Dec 4", "1,048", "792"],
+          ["Week of Dec 11", "1,059", "778"],
+          ["Week of Dec 18", "1,030", "815"],
+          ["Week of Dec 25", "927", "739"],
+        ],
+        axes: [
+          ["1.2K", "600", "0"],
+          ["1.2K", "600", "0"],
+          ["1.2K", "600", "0"],
+          ["1.2K", "600", "0"],
+        ],
+      },
+      {
+        row: [
+          ["Week of Oct 2", "$64.88", "$62.23"],
+          ["Week of Oct 9", "$64.47", "$60.96"],
+          ["Week of Oct 16", "$62.46", "$60.35"],
+          ["Week of Oct 23", "$64.04", "$61.80"],
+          ["Week of Oct 30", "$64.47", "$62.19"],
+          ["Week of Nov 6", "$64.39", "$62.51"],
+          ["Week of Nov 13", "$66.23", "$63.79"],
+          ["Week of Nov 20", "$65.41", "$63.79"],
+          ["Week of Nov 27", "$66.86", "$63.08"],
+          ["Week of Dec 4", "$65.30", "$63.56"],
+          ["Week of Dec 11", "$67.02", "$62.36"],
+          ["Week of Dec 18", "$64.66", "$62.66"],
+          ["Week of Dec 25", "$66.07", "$63.95"],
+        ],
+        axes: [
+          ["$68", "$64", "$60"],
+          ["$72", "$64", "$56"],
+          ["$80", "$40", "$0"],
+          ["$80", "$40", "$0"],
+        ],
+      },
+      {
+        row: [
+          ["Week of Oct 2", "2.7%", "2.4%"],
+          ["Week of Oct 9", "2.5%", "2.6%"],
+          ["Week of Oct 16", "2.0%", "2.5%"],
+          ["Week of Oct 23", "2.2%", "2.9%"],
+          ["Week of Oct 30", "2.2%", "2.2%"],
+          ["Week of Nov 6", "2.0%", "2.7%"],
+          ["Week of Nov 13", "2.3%", "2.4%"],
+          ["Week of Nov 20", "1.9%", "2.4%"],
+          ["Week of Nov 27", "2.3%", "2.6%"],
+          ["Week of Dec 4", "2.3%", "2.5%"],
+          ["Week of Dec 11", "2.0%", "2.1%"],
+          ["Week of Dec 18", "2.0%", "2.3%"],
+          ["Week of Dec 25", "1.8%", "2.4%"],
+        ],
+        axes: [
+          ["3.2%", "2.4%", "1.6%"],
+          ["3.2%", "2.4%", "1.6%"],
+          ["3%", "1.5%", "0%"],
+          ["3%", "1.5%", "0%"],
+        ],
+      },
+    ],
+    summary: [
+      "$180,264",
+      "$131,101",
+      "$106,520",
+      "$73,745",
+      "$49,163",
+      "$376,917",
+      "$172,071",
+      "$114,714",
+      "$90,132",
+      "$40,969",
+    ],
+  },
+];
+
+function SalesDashboard() {
+  const [period, selectPeriod] = state(1),
+    [metric, selectMetric] = state(0),
+    [bars, selectBars] = state(0);
+  const [comparison, toggleComparison] = state(false),
+    [sent, exported] = state(false);
+  const id = useId();
+  useEffect(() => {
+    if (!sent) return;
+    const timer = setTimeout(() => exported(false), 1600);
+    return () => clearTimeout(timer);
+  }, [sent]);
+  const names = ["Revenue", "Orders", "Avg. order", "Refund rate"];
+  const { tabs, metrics, summary } = storeSales[period];
+  const days = [7, 30, 90][period];
+  const onKey = (j, n, select) => (e) => {
+    const k = {
+      ArrowRight: (j + 1) % n,
+      ArrowDown: (j + 1) % n,
+      ArrowLeft: (j + n - 1) % n,
+      ArrowUp: (j + n - 1) % n,
+      Home: 0,
+      End: n - 1,
+    }[e.key];
+    if (k === undefined) return;
+    e.preventDefault();
+    select(k);
+    e.currentTarget.parentElement
+      .querySelectorAll("button")
+      [k].focus({ preventScroll: true });
+  };
+  function options(labels, title, value, update) {
+    const types = title === "Chart type";
+    return (
+      <div
+        role="radiogroup"
+        aria-label={title}
+        className={"sdOptions " + (types ? "sdTypes" : "sdPeriod")}
+      >
+        <i style={{ transform: "translateX(" + value * 100 + "%)" }} />
+        {labels.map((label, j) => (
+          <button
+            key={j}
+            role="radio"
+            aria-label={types ? label : undefined}
+            aria-checked={value === j}
+            tabIndex={j === value ? 0 : -1}
+            onKeyDown={onKey(j, labels.length, update)}
+            onClick={() => update(j)}
+          >
+            {types ? (
+              <svg
+                fill="none"
+                stroke="currentColor"
+                width="11"
+                height="11"
+                viewBox="0 0 12 12"
+              >
+                <path
+                  d={j ? "M2 10V6M5 10V3M8 10V5M11 10V1" : "M1 9 4 5l3 2 4-5"}
+                />
+              </svg>
+            ) : (
+              label
+            )}
+          </button>
+        ))}
+      </div>
+    );
+  }
+  return (
+    <div className="sdDesk">
+      <header>
+        <div>
+          Sales<span>Northwind Store · Last {days} days</span>
+        </div>
+        {options(["Week", "Month", "Quarter"], "Period", period, selectPeriod)}
+        <button className="sdExport" onClick={() => exported(true)}>
+          <svg
+            width="11"
+            height="11"
+            viewBox="0 0 12 12"
+            fill="none"
+            stroke="currentColor"
+          >
+            <path
+              d={sent ? "M1 6 4 9 11 2" : "M6 0v7M4 5l2 2 2-2M1 8v2h10V8"}
+            />
+          </svg>
+          {sent ? "Exported" : "Export"}
+        </button>
+      </header>
+      <div className="sdTabs" role="tablist" aria-label="Metric">
+        {tabs.map(([total, delta], j) => {
+          const selected = j === metric,
+            alt = j === 3 ? "down" : "up";
+          return (
+            <button
+              key={j}
+              role="tab"
+              tabIndex={selected ? 0 : -1}
+              aria-selected={selected}
+              aria-controls={id}
+              id={id + "-" + j}
+              aria-label={
+                names[j] + ": " + total + ", " + alt + " " + delta + " "
+              }
+              onClick={() => selectMetric(j)}
+              onKeyDown={onKey(j, 4, selectMetric)}
+            >
+              <div>
+                {names[j]}
+                <div className="sdTotal">
+                  <span className="sdAlt">
+                    <BoardNumber amount={total.replace("%", "")} />
+                    {j === 3 ? "%" : ""}
+                  </span>
+                  <span>{total}</span>
+                </div>
+                <b data-direction={alt}>{delta}</b>
+                <span className="sdAlt">
+                  {alt} {delta}
+                </span>
+              </div>
+            </button>
+          );
+        })}
+      </div>
+      <div
+        className="sdPanel"
+        role="tabpanel"
+        id={id}
+        aria-labelledby={id + "-" + metric}
+      >
+        <header>
+          <i />
+          {names[metric]}
+          {options(["Line chart", "Bar chart"], "Chart type", bars, selectBars)}
+          <label>
+            <input
+              type="checkbox"
+              role="switch"
+              checked={comparison}
+              onChange={(e) => toggleComparison(e.target.checked)}
+            />
+            <i />
+            Compare to previous period
+          </label>
+        </header>
+        <SalesGraph
+          title={names[metric]}
+          data={metrics[metric]}
+          days={days}
+          bars={bars}
+          comparison={comparison}
+        />
+      </div>
+      <div className="sdRanks">
+        {["Top products", "Channels"].map((title, j) => (
+          <article key={j}>
+            <header>
+              {title}
+              <span>REVENUE</span>
+            </header>
+            <div>
+              {(j
+                ? [
+                    "Online store",
+                    "Instagram",
+                    "Marketplace",
+                    "Wholesale",
+                    "Pop-up",
+                  ]
+                : [
+                    "Linen overshirt",
+                    "Everyday tote",
+                    "Merino crew",
+                    "Canvas sneaker",
+                    "Wool beanie",
+                  ]
+              ).map((name, k) => (
+                <div key={k}>
+                  <i
+                    style={{
+                      width:
+                        (100 *
+                          (j ? [46, 21, 14, 11, 5] : [22, 16, 13, 9, 6])[k]) /
+                          (j ? 46 : 22) +
+                        "%",
+                    }}
+                  />
+                  <span>{name}</span>
+                  <span>{summary[j * 5 + k]}</span>
+                </div>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  );
+}
+function SalesGraph({ title, data, days, bars, comparison }) {
+  const [point, setPoint] = state(0),
+    [active, show] = state(false);
+  const uid = useId(),
+    series = data.row,
+    axes = data.axes[2 * bars + Number(comparison)];
+  const count = series.length,
+    idx = Math.min(count - 1, point),
+    [date, amount, prev] = series[idx];
+  const axis =
+    title === "Revenue"
+      ? 45.03125
+      : title === "Refund rate"
+        ? axes.some((v) => v.includes("."))
+          ? 44.453125
+          : 36.45
+        : title === "Orders" && days === 90
+          ? 41.85
+          : title === "Orders"
+            ? 39.03125
+            : 38.96875;
+  const width = 708.6875 - axis,
+    height = 164,
+    band = width / count;
+  const size =
+    title === "Revenue"
+      ? (comparison ? 156.25 : 124.5) +
+        ((comparison ? prev : amount).length === 7 ? 6.5 : 0)
+      : title === "Refund rate"
+        ? comparison
+          ? 147
+          : 128.25
+        : title === "Orders"
+          ? comparison
+            ? 141
+            : 124.5
+          : comparison
+            ? 156
+            : 131.5;
+  const value = (v) =>
+    Number(v.replace(/[$,%K]/g, "")) * (v.endsWith("K") ? 1000 : 1);
+  const top = value(axes[0]),
+    bottom = value(axes[2]);
+  const x = (j) => (bars ? (j + 0.5) * band : (width * j) / (count - 1));
+  const y = (v) => (height * (top - value(v))) / (top - bottom);
+  const path = (k) =>
+    series.map((row, j) => (j ? "L" : "M") + x(j) + " " + y(row[k])).join("");
+  const blue = "#0673df";
+  const focus = (n) => {
+    setPoint(Math.max(0, Math.min(n, count - 1)));
+    show(true);
+  };
+  const move = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const ratio = (e.clientX - rect.x) / rect.width;
+    focus(bars ? Math.floor(ratio * count) : Math.round(ratio * (count - 1)));
+  };
+  const key = (e) => {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      e.stopPropagation();
+      show(false);
+      return;
+    }
+    const n = {
+      ArrowRight: active ? idx + 1 : 0,
+      ArrowLeft: active ? idx - 1 : count - 1,
+      Home: 0,
+      End: count - 1,
+    }[e.key];
+    if (n === undefined) return;
+    e.preventDefault();
+    focus(n);
+  };
+  const dateOnly = (j) => series[j][0].replace(/^(Week of |[A-Za-z]{3}, )/, "");
+  const right = x(idx) > width / 2;
+  const barWidth = Math.min(21, band * (comparison ? 0.28 : 0.63));
+  return (
+    <>
+      <div className="sdAxis" style={{ width: axis - 10 }}>
+        {axes.map((label, j) => (
+          <span key={j}>{label}</span>
+        ))}
+      </div>
+      <div
+        className="sdChart"
+        style={{ left: axis, width }}
+        role="group"
+        tabIndex={0}
+        aria-label={
+          title +
+          " over the last " +
+          days +
+          " days – use the arrow keys to read the values"
+        }
+        onPointerMove={move}
+        onPointerDown={move}
+        onPointerLeave={() => show(false)}
+        onBlur={() => show(false)}
+        onKeyDown={key}
+      >
+        <svg width={width} height={height} aria-hidden="true">
+          <defs>
+            <linearGradient id={uid} x1="0" x2="0" y1="0" y2="1">
+              <stop stopColor={blue} stopOpacity=".19" />
+              <stop offset="1" stopColor={blue} stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          {[0, 82, 164].map((h) => (
+            <path d={"M0 " + h + "h" + width} stroke="#0001" key={h} />
+          ))}
+          {bars ? (
+            series.map((row, j) => (
+              <g
+                key={j}
+                className="sdBars"
+                style={{ animationDelay: 18 * j + "ms" }}
+              >
+                <rect
+                  x={x(j) - barWidth - 1}
+                  width={barWidth}
+                  y={y(row[2])}
+                  height={Math.max(0, height - y(row[2]))}
+                  fill="black"
+                  opacity={comparison ? (active && j !== idx ? 0.045 : 0.1) : 0}
+                  rx="2"
+                />
+                <rect
+                  x={x(j) + (comparison ? 1 : -barWidth / 2)}
+                  width={barWidth}
+                  y={y(row[1])}
+                  height={height - y(row[1])}
+                  fill={blue}
+                  opacity={active && j !== idx ? 0.4 : 1}
+                  rx="2"
+                />
+              </g>
+            ))
+          ) : (
+            <g className="sdCurve">
+              <path d={path(1) + "V164H0Z"} fill={"url(#" + uid + ")"} />
+              <path
+                d={path(2)}
+                stroke="#999"
+                strokeDasharray="3 2"
+                fill="none"
+                opacity={comparison ? 1 : 0}
+              />
+              <path d={path(1)} stroke={blue} strokeWidth="1.15" fill="none" />
+              <g opacity={active ? 1 : 0}>
+                <path d={"M" + x(idx) + " 0v164"} stroke="#0002" />
+              </g>
+            </g>
+          )}
+        </svg>
+        {!bars &&
+          [amount, prev].map((v, j) => (
+            <i
+              className="sdDot"
+              key={j}
+              style={{
+                left: x(idx),
+                top: y(v),
+                background: j ? "#aaa" : blue,
+                opacity: active && (!j || comparison) ? 1 : 0,
+              }}
+            />
+          ))}
+        <div
+          className="sdTip"
+          role="status"
+          data-active={active}
+          data-right={right}
+          style={{ width: size, left: x(idx) + (right ? -11.5 : 11.5) }}
+        >
+          <b>{date}</b>
+          <div>
+            <i />
+            {title}
+            <span>{amount}</span>
+          </div>
+          {comparison && (
+            <div>
+              <i />
+              Previous period<span>{prev}</span>
+            </div>
+          )}
+        </div>
+      </div>
+      <div
+        className="sdDates"
+        style={{
+          left: axis,
+          paddingInline: bars ? Math.max(0, band / 2 - 15) : 0,
+        }}
+      >
+        {[0, Math.floor(count / 2), count - 1].map((j) => (
+          <span key={j}>{dateOnly(j)}</span>
+        ))}
+      </div>
+    </>
   );
 }
 
