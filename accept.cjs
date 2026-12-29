@@ -3207,8 +3207,69 @@ const cat = require("./catalog.json");
       assert.equal(await status.innerText(), "Writing an answer");
     }
 
+    await go(155);
+    {
+      const group = button("Set up your workspace");
+      const steps = [
+        "Choose a workspace name",
+        "Invite your teammates to collaborate",
+        "Connect your calendar",
+        "Add a payment method",
+        "Choose a plan",
+      ];
+      const total = (n) => root.getByText(n + "/6", { exact: true });
+      await total(1).waitFor();
+      assert.equal(await button(steps[1]).isDisabled(), true);
+      assert.equal(await button(steps[2]).isDisabled(), true);
+      await tap("Minimize setup guide");
+      assert.equal(
+        await button("Expand setup guide").getAttribute("aria-expanded"),
+        "false",
+      );
+      await tap("Expand setup guide");
+      for (const [j, name] of steps.entries()) {
+        if (j === 3) {
+          await page.waitForTimeout(900);
+          assert.equal(
+            await button("Set up billing").getAttribute("aria-expanded"),
+            "true",
+          );
+        }
+        await button(name).waitFor();
+        assert.equal(await button(name).isEnabled(), true);
+        await button(name).press(j % 2 ? "Space" : "Enter");
+        await total(j + 2).waitFor();
+      }
+      await page.waitForTimeout(950);
+      assert.equal(await group.getAttribute("aria-expanded"), "false");
+      assert.equal(
+        await button("Set up billing").getAttribute("aria-expanded"),
+        "false",
+      );
+      await group.click();
+      await page.waitForTimeout(480);
+      await tap(steps[0]);
+      await total(5).waitFor();
+      assert.equal(await button(steps[1]).getAttribute("aria-pressed"), "true");
+      await tap(steps[1]);
+      assert.equal(await button(steps[1]).isDisabled(), true);
+      await tap("Verify your account");
+      await page.waitForTimeout(480);
+      await tap("Confirm your email address");
+      await total(3).waitFor();
+      await tap("Edit");
+      await total(3).waitFor();
+      await button("Close setup guide").press("Enter");
+      await total(1).waitFor();
+      assert.equal(await group.getAttribute("aria-expanded"), "true");
+      assert.equal(
+        await button(steps[0]).getAttribute("aria-pressed"),
+        "false",
+      );
+    }
+
     assert.deepEqual(errors, []);
-    console.log("275 interaction scenarios passed");
+    console.log("284 interaction scenarios passed");
   } finally {
     await browser.close();
   }

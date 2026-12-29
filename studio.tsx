@@ -9893,7 +9893,7 @@ function Frame({ index, clean, big }) {
   const base = [
     0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 15, 18, 19, 31, 37, 38, 41, 42, 44, 48,
     52, 53, 54, 59, 60, 65, 67, 68, 71, 75, 77, 78, 79, 82, 84, 96, 116, 121,
-    123, 128, 132, 135, 144, 145, 150, 151, 163, 167,
+    123, 128, 132, 135, 144, 145, 150, 151, 155, 163, 167,
   ].includes(index)
     ? 894
     : screen
@@ -17990,6 +17990,176 @@ function Tree({ i = 63 }) {
         </>
       )}
     </V>
+  );
+}
+
+const guideRows = [
+  {
+    title: "Set up your workspace",
+    items: [
+      "Choose a workspace name",
+      "Invite your teammates to collaborate",
+      "Connect your calendar",
+    ],
+  },
+  { title: "Set up billing", items: ["Add a payment method", "Choose a plan"] },
+  { title: "Verify your account", items: ["Confirm your email address"] },
+];
+function SetupGuide() {
+  const [key, start] = state(0);
+  return (
+    <div
+      className="isDesk sgPreview"
+      onKeyDown={(e) => {
+        if (e.key === "Escape") e.stopPropagation();
+      }}
+    >
+      <GuidePanel key={key} reset={() => start((k) => k + 1)} />
+    </div>
+  );
+}
+function GuidePanel({ reset }: { reset: () => void }) {
+  const [selected, set] = state([
+    [false, false, false],
+    [false, false],
+    [true],
+  ]);
+  const [mini, minimize] = state(false),
+    [active, show] = state(0);
+  const pending = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(
+    () => () => {
+      if (pending.current) clearTimeout(pending.current);
+    },
+    [],
+  );
+  const count = selected.flat().filter(Boolean).length;
+  function check(section: number, entry: number) {
+    const values = selected.map((row, i) =>
+      i !== section ? row : row.map((v, j) => (entry === j ? !v : v)),
+    );
+    set(values);
+    if (values[section].every(Boolean)) {
+      const next = values.findIndex((row) => row.some((x) => !x));
+      if (pending.current) clearTimeout(pending.current);
+      pending.current = setTimeout(() => show(next), 420);
+    }
+  }
+  return (
+    <section className="sgPanel">
+      <div className="sgBar">
+        <strong>Setup guide</strong>
+        <button type="button">Edit</button>
+        <button
+          type="button"
+          aria-label={mini ? "Expand setup guide" : "Minimize setup guide"}
+          aria-expanded={!mini}
+          onClick={() => minimize(!mini)}
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            stroke="currentColor"
+            strokeWidth="1.3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            fill="none"
+          >
+            <path
+              d={
+                mini
+                  ? "M9 2h5v5m0-5L9 7M2 9v5h5m-5 0 5-5"
+                  : "M10 2v4h4m-4 0 4-4M2 10h4v4m0-4-4 4"
+              }
+            />
+          </svg>
+        </button>
+        <button aria-label="Close setup guide" onClick={reset}>
+          <svg width="16" height="16" stroke="currentColor" strokeWidth="1.25">
+            <path d="M4 4l8 8m0-8-8 8" />
+          </svg>
+        </button>
+      </div>
+      <div className="sgProgress">
+        <div>
+          <i style={{ transform: "scaleX(" + count / 6 + ")" }} />
+        </div>
+        {count}/6
+      </div>
+      <div className="sgFold" data-open={!mini}>
+        <div>
+          <div className="sgGroups">
+            {guideRows.map(({ title, items }, i) => {
+              const open = i === active,
+                complete = selected[i].every(Boolean),
+                ready = selected[i].indexOf(false);
+              return (
+                <div key={title} className="sgGroup" data-open={open}>
+                  <button
+                    aria-expanded={open}
+                    onClick={() => show(open ? -1 : i)}
+                  >
+                    <span data-complete={complete}>{title}</span>
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 14 14"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.4"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="m3.5 5.5 3.5 3.5 3.5-3.5" />
+                    </svg>
+                  </button>
+                  <div
+                    className="sgFold"
+                    data-open={open}
+                    inert={!open || undefined}
+                  >
+                    <div>
+                      <div className="sgActions">
+                        {items.map((item, j) => {
+                          const checked = selected[i][j],
+                            locked = !checked && ready !== j;
+                          return (
+                            <button
+                              key={item}
+                              aria-pressed={checked}
+                              disabled={locked}
+                              onClick={() => check(i, j)}
+                            >
+                              <i>
+                                {checked && (
+                                  <svg
+                                    width="12"
+                                    height="12"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="1.5"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                  >
+                                    <path d="m2.5 6 2.2 2.2L10 3" />
+                                  </svg>
+                                )}
+                              </i>
+                              <span data-complete={checked}>{item}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -39025,6 +39195,7 @@ function ModelUsage() {
 }
 
 function Widget({ i, clean = true }) {
+  if (i === 155) return <SetupGuide />;
   if (i === 145) return <ResponseStream />;
   if (i === 144) return <RankDemo />;
   if (i === 135) return <PermissionDemo />;
@@ -39035,8 +39206,7 @@ function Widget({ i, clean = true }) {
   if (nets[i]) return <Circuit i={i} />;
   if (i === 43) return <Subway />;
   if (i === 85) return <BrowserTask />;
-  if ([38, 67, 82, 87, 96, 113, 155, 162].includes(i))
-    return <Dialogues i={i} />;
+  if ([38, 67, 82, 87, 96, 113, 162].includes(i)) return <Dialogues i={i} />;
   if (
     [
       20, 23, 27, 28, 32, 37, 40, 44, 45, 48, 49, 55, 57, 58, 59, 62, 69, 79,

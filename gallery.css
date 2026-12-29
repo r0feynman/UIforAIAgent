@@ -25635,6 +25635,252 @@ main.wrap > footer {
   }
 }
 
+.xu[data-motion="155"] {
+  padding: 0;
+}
+.xu .sgPreview {
+  --sgEase: cubic-bezier(0.22, 1, 0.36, 1);
+  padding-top: 85px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  color: #111;
+  font: 400 13px/18px Inter;
+}
+.sgPanel {
+  background: white;
+  box-shadow:
+    0 0 0 1px #0001,
+    0 1px 2px #0001;
+  border-radius: 11px;
+  width: 320px;
+  overflow: hidden;
+  animation: sgShow 0.42s;
+}
+.sgBar,
+.sgProgress,
+.xu .sgPanel button,
+.sgGroups {
+  display: flex;
+  align-items: center;
+}
+.sgBar {
+  height: 40px;
+  padding: 12px 10px 0 16px;
+  gap: 2px;
+}
+.sgBar strong {
+  margin-right: auto;
+  font-size: 15px;
+  font-weight: 500;
+}
+.xu .sgPanel button {
+  height: 28px;
+  padding: 0;
+  border-radius: 6px;
+  color: #888;
+  font: 400 13px/18px Inter;
+  transition:
+    background-color 0.1s,
+    color 0.1s;
+  justify-content: center;
+}
+.xu .sgBar button {
+  width: 28px;
+}
+.xu .sgBar button:first-of-type {
+  width: 40px;
+  color: #666;
+  font-weight: 500;
+}
+.xu .sgBar button:hover {
+  color: #222;
+  background: #f7f7f7;
+}
+.sgProgress {
+  padding: 7px 16px 12px;
+  gap: 10px;
+  color: #929292;
+  font: 400 12px/18px Inter;
+  font-variant-numeric: tabular-nums;
+  height: 37px;
+  border-bottom: 1px solid #eee;
+}
+.sgProgress > div {
+  height: 4px;
+  background: #f0f0f0;
+  border-radius: 5px;
+  flex: 1;
+  overflow: hidden;
+}
+.sgProgress i {
+  display: block;
+  height: 100%;
+  background: #3986ff;
+  transform-origin: left;
+  transition: transform 0.7s var(--sgEase);
+}
+.sgFold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition:
+    grid-template-rows 0.42s var(--sgEase),
+    opacity 0.26s;
+  opacity: 0;
+}
+.sgFold[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.sgFold > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.sgGroups {
+  padding: 4px;
+  flex-direction: column;
+  gap: 2px;
+}
+.sgGroup {
+  width: 100%;
+  border-radius: 8px;
+  transition: background-color 0.2s;
+}
+.sgGroup[data-open="true"] {
+  background: #f9f9f9;
+}
+.xu .sgGroup > button {
+  padding: 0 9px 0 12px;
+  width: 100%;
+  height: 36px;
+  color: #111;
+  justify-content: space-between;
+  font-weight: 500;
+}
+.xu .sgGroup[data-open="false"] > button:hover {
+  background: #f7f7f7;
+}
+.sgGroup > button svg {
+  color: #888;
+  transition: transform 0.32s var(--sgEase);
+}
+.sgGroup[data-open="true"] > button svg {
+  transform: rotate(180deg);
+}
+.sgGroup .sgFold {
+  transition-duration: 0.38s, 0.26s;
+}
+.sgGroup .sgFold[data-open="true"] {
+  transition-delay: 0s, 0.08s;
+}
+.sgActions {
+  padding: 0 4px 6px;
+  transform: translateY(-4px);
+  transition: none;
+}
+.sgGroup[data-open="true"] .sgActions {
+  transform: none;
+  transition: transform 0.32s var(--sgEase) 0.08s;
+}
+.sgActions button:disabled span {
+  color: #909090;
+}
+.xu .sgActions button {
+  width: 100%;
+  height: 32px;
+  gap: 10px;
+  padding: 0 8px;
+  justify-content: flex-start;
+  color: #222;
+}
+.xu .sgActions button:not(:disabled):hover {
+  background: #00000008;
+}
+.xu .sgActions button:disabled {
+  opacity: 1;
+  color: #999;
+}
+.sgActions i {
+  width: 16px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: white;
+  box-shadow: inset 0 0 0 1px #0003;
+  transition: box-shadow 0.16s;
+}
+.sgActions button:disabled i {
+  border: 1px dashed #aaa;
+  box-shadow: none;
+  transform: scale(0.82);
+}
+.sgActions [aria-pressed="true"] i {
+  background: #3287ff;
+  box-shadow: none;
+}
+.sgActions i svg {
+  animation: sgCheck 0.42s;
+}
+.sgPanel span {
+  transition:
+    color 0.26s,
+    text-decoration-color 0.26s;
+  text-decoration: line-through transparent;
+}
+.sgPanel .sgGroup > button span {
+  transition:
+    color 0.3s,
+    text-decoration-color 0.26s,
+    transform 0.42s var(--sgEase);
+}
+.sgPanel span[data-complete="true"] {
+  color: #909090;
+  text-decoration-color: #909090;
+}
+.xu .sgActions button {
+  transition: background-color 0.1s;
+}
+.sgPanel .sgGroup > button span {
+  position: relative;
+  text-decoration: none;
+}
+.sgPanel .sgGroup > button span:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  top: 50%;
+  background: #777;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.42s var(--sgEase);
+}
+.sgPanel .sgGroup > button span[data-complete="true"]:after {
+  transform: scaleX(1);
+}
+@keyframes sgShow {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes sgCheck {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 .xu {
   --in: 160ms;
   --out: 160ms;
