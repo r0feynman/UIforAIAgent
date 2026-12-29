@@ -1927,29 +1927,7 @@ function Block({ i }) {
   if (i === 3) return <Integrations i={3} />;
   if (i === 5) return <ClientPage />;
   if (i === 6) return <InvoicePaper />;
-  if (i === 8)
-    return (
-      <Grid s={{ gridTemplateColumns: "1fr 35%", gap: 40 }}>
-        <LiveThread />
-        <V>
-          <Box>
-            <Head a="Launch plan" icon={<Bot />} />
-            {jobs.slice(2, 6).map((x) => (
-              <R key={x}>
-                <input type="checkbox" />
-                {x}
-              </R>
-            ))}
-          </Box>
-          <Box>
-            <b>Session context</b>
-            <span className="h">68.9K</span>
-            <Cells i={91} rows={3} />
-            <DeskList rows={3} kind={223} />
-          </Box>
-        </V>
-      </Grid>
-    );
+  if (i === 8) return <LiveSession />;
   if (i === 16)
     return (
       <V>
@@ -5830,7 +5808,7 @@ function Frame({ index, clean, big }) {
     art = index >= 176 && index <= 196,
     el = useRef(null),
     inner = useRef(null);
-  const base = [0, 5, 68, 77, 82, 116].includes(index)
+  const base = [0, 5, 8, 68, 77, 82, 116].includes(index)
     ? 894
     : screen
       ? 1300
@@ -11898,6 +11876,831 @@ function ListDemo({ i }) {
         </V>
       </Box>
     );
+}
+
+const streamNames = [
+  "Everyone",
+  "You",
+  "Researcher",
+  "Writer",
+  "Orchestrator",
+  "Coder",
+];
+const streamModels = [
+  "",
+  "",
+  "Gemini 3.8 Flash",
+  "Sonnet 5.5",
+  "Gemini 3.8",
+  "Opus 5.5",
+];
+const streamFiles = [
+  [
+    "web_search ×6",
+    "6 calls",
+    '"linear pricing per seat 2026"\n"notion plus plan price per member"\n"figma professional seat price"\n"linear free plan limits"\n"notion free plan guest limit"\n"figma starter plan files limit"',
+  ],
+  [
+    "pricing-table.csv",
+    "4 rows",
+    "Product|Free tier|Per seat|Annual\nLinear|250 issues|$10|$8\nNotion|10 guests|$12|$10\nFigma|3 files|$15|$12\nOurs|No seat limit|$12|$10",
+  ],
+  [
+    "plans-copy.md",
+    "1 KB",
+    "Plans\nFree – Everything you need to start. No seat limit.\nPro – For people who ship every day. $12 per seat.\nTeam – Everything, together – for teams of 3 and more.\nFootnote: prices per seat and month, billed yearly.",
+  ],
+  [
+    "src/billing/",
+    "6 items",
+    "plans/\ncheckout/\nprices.ts\nseats.ts\nstripe.ts\nREADME.md",
+  ],
+  [
+    "Pricing / Desktop",
+    "Figma",
+    "Pricing / Desktop – 1440 × 2200\nThree plan cards, the comparison table and the FAQ.\nLast edited by Writer at 14:05.",
+  ],
+  [
+    "PR #482",
+    "+214 −38",
+    "Pricing page with per-seat plans\n\n– Plans, prices and copy from plans-copy.md\n– Seat picker in checkout, priced through Stripe\n– Free tier without a seat limit\nPreview deploy ready for review.",
+  ],
+];
+const streamLines = [
+  [
+    1,
+    4,
+    "14:02",
+    "Launch the new pricing page by Friday – per-seat plans, keep a free tier.",
+  ],
+  [
+    4,
+    2,
+    "",
+    "Find out what Linear, Notion and Figma charge per seat, and what their free tiers allow.",
+  ],
+  [
+    4,
+    3,
+    "",
+    "Draft the copy for Free, Pro and Team – short, one line per plan.",
+  ],
+  [
+    2,
+    4,
+    "14:04",
+    "Linear $10, Notion $12, Figma $15 per seat. All three keep a free tier.",
+    1,
+    [0, 1],
+  ],
+  [
+    3,
+    2,
+    "14:04",
+    "Do any of them cap seats on the free tier? I'd like to say ours doesn't.",
+    2,
+  ],
+  [
+    2,
+    3,
+    "14:05",
+    "None cap seats – Notion limits guests to 10, Linear caps issues at 250.",
+  ],
+  [
+    3,
+    4,
+    "14:06",
+    "Copy for the three plans is ready in Notion – Free says “no seat limit”.",
+    2,
+    [2],
+  ],
+  [4, 5, "", "Build /pricing from the copy and the competitor table."],
+  [
+    4,
+    5,
+    "14:06",
+    "Here's everything you need – copy, prices and the Figma frames.",
+    null,
+    [3, 2, 1, 4],
+  ],
+  [
+    5,
+    3,
+    "14:09",
+    "The Team line is two lines too long for its card – can you cut it?",
+  ],
+  [3, 5, "14:09", "“Everything, together – for teams of 3 and more.”"],
+  [
+    5,
+    1,
+    "14:11",
+    "The brief says Team is $12, the table suggests $15. Which one do I ship? Both prices are ready in Stripe.",
+    0,
+  ],
+  [
+    4,
+    0,
+    "14:12",
+    "The pricing page is up for review on the preview deploy.",
+    null,
+    [5],
+  ],
+];
+function StreamGlyph({ n }) {
+  if (!n) return null;
+  return (
+    <span
+      aria-hidden
+      className="streamGlyph"
+      style={{
+        color: ["", "#222", "#be65ff", "#22caff", "#3885ff", "#ff8f45"][n],
+      }}
+    >
+      {Array.from({ length: 9 }, (_, j) => (
+        <i
+          key={j}
+          style={{
+            opacity: [
+              "",
+              "111111111",
+              "101001110",
+              "101000111",
+              "000111111",
+              "101010001",
+            ][n][j],
+          }}
+        />
+      ))}
+    </span>
+  );
+}
+function StreamMeter({ step, time, filter, added }) {
+  const files = [12.8, 12.8, 19.2, 19.2, 44.8, 44.8, 44.8, 44.8, 51.2][step],
+    history = 18 + (step + added) * 3.6;
+  const [levels, setLevels] = state([files, history]),
+    previous = useRef(levels);
+  useLayoutEffect(() => {
+    if (!step && !added) {
+      previous.current = [files, history];
+      setLevels(previous.current);
+      return;
+    }
+    const start = performance.now(),
+      old = previous.current;
+    let frame;
+    function draw(now) {
+      const u = Math.min(1, (now - start) / 420),
+        v = [files, history].map((x, j) => x + (old[j] - x) * (1 - u) ** 3);
+      setLevels(v);
+      previous.current = v;
+      if (u < 1) frame = requestAnimationFrame(draw);
+    }
+    frame = requestAnimationFrame(draw);
+    return () => cancelAnimationFrame(frame);
+  }, [step, added]);
+  const unit = (n) => n.toFixed(1) + "K",
+    all = 20.9 + files + history,
+    shown = 20.9 + levels[0] + levels[1];
+  const amounts = [4.2, 12.8, ...levels, 3.9],
+    palette = ["#4087ff", "#7eb2ff", "#b9d7ff", "#ba70fb", "#f282c2"];
+  const active = step >= 8 ? 4 : step >= 2 ? 2 : 1;
+  const clock = (x) =>
+    Math.floor(x / 60) +
+    "m " +
+    String(Math.floor(x) % 60).padStart(2, "0") +
+    "s";
+  return (
+    <div className="streamSide">
+      <div>
+        <div className="streamPlan">
+          <b>✦</b>
+          <div>
+            Team plan<small>4 agents　·　Step {active + 1} of 5</small>
+            <small>
+              <i /> Running · {clock(540 + time)}
+            </small>
+          </div>
+        </div>
+        <div className="streamSteps">
+          {[
+            "Compare per-seat prices",
+            "Draft the copy for the three plans",
+            "Build /pricing with the seat picker",
+            "Pick the Team price",
+            "Review the preview deploy",
+          ].map((x, j) => {
+            const current = j === active || (j === 3 && step === 7),
+              done = j < active;
+            return (
+              <div
+                key={x}
+                style={{
+                  opacity: filter && filter !== [2, 3, 5, 1, 4][j] ? 0.4 : 1,
+                }}
+                className={done ? "done" : current ? "now" : ""}
+              >
+                <i>{done ? "✓" : ""}</i>
+                {x}
+                <small>
+                  {
+                    [
+                      "1m 24s",
+                      step < 2 ? clock(456 + time) : "2m 48s",
+                      step < 2 ? "" : step >= 8 ? "3m 30s" : clock(246 + time),
+                      step < 7 ? "" : step > 7 ? "42.0s" : clock(78 + time),
+                      step === 8 ? (36 + time).toFixed(1) + "s" : "",
+                    ][j]
+                  }
+                </small>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+      <div className="streamUsage">
+        <div>
+          Shared context <span>✳　Opus 5.5</span>
+        </div>
+        <div>
+          <b>{unit(shown)}</b>
+          <small className="streamCount">of 200K tokens</small>{" "}
+          <span className="streamPct">{Math.round(shown / 2)}%</span>
+        </div>
+        <div
+          className="streamSquares"
+          role="img"
+          aria-label={
+            unit(all) +
+            " of 200K tokens used, " +
+            Math.round(all / 2) +
+            " percent"
+          }
+        >
+          {Array.from({ length: 120 }, (_, j) => {
+            let tail = ((j + 0.5) * 200) / 120;
+            let i = [4.2, 12.8, files, history, 3.9].findIndex(
+              (n) => (tail -= n) <= 0,
+            );
+            return (
+              <i
+                key={j}
+                style={{
+                  background: palette[i] || "#8882",
+                  transitionDelay: 2 * j + "ms",
+                }}
+              />
+            );
+          })}
+        </div>
+        {["System prompt", "Tools", "Files", "Conversation", "Memory"].map(
+          (x, j) => (
+            <div key={x}>
+              <i style={{ background: palette[j] }} />
+              {x}
+              <small>{unit(amounts[j])}</small>
+            </div>
+          ),
+        )}
+        <footer>{unit(200 - all)} free</footer>
+      </div>
+    </div>
+  );
+}
+function LiveSession() {
+  const [elapsed, tick] = state(0),
+    [filter, pick] = state(0),
+    [chip, focusChip] = state(0),
+    [draft, write] = state(""),
+    [target, reply] = state(false),
+    [hot, light] = state(-1),
+    [open, menu] = state(false),
+    [explicit, manual] = state(false);
+  const [clock, setClock] = state(0),
+    [editing, setEditing] = state(false),
+    [answered, setAnswered] = state(false),
+    [preview, display] = state(null),
+    [messages, post] = state([]),
+    [waiting, setWaiting] = state(false),
+    [focusRow, mark] = state(-1),
+    [flash, show] = state(-1);
+  const feed = useRef(null),
+    area = useRef(null),
+    modal = useRef(null),
+    picker = useRef(null),
+    buttons = useRef([]),
+    refs = useRef([]),
+    start = useRef(0),
+    stopped = useRef(false),
+    jobs = useRef(new Set());
+  const names = streamNames,
+    step = Math.min(8, Math.floor(elapsed / 1500)),
+    last = 4 + step,
+    phase = elapsed - step * 1500;
+  const rows = streamLines.slice(0, last + 1).concat(messages),
+    latest = rows.length - 1,
+    active = focusRow < 0 || focusRow > latest ? latest : focusRow;
+  const paused = !!(messages.length || target || editing),
+    time = clock / 1000;
+  const writing = (j) =>
+    j === latest &&
+    (waiting || (!messages.length && phase < 700 && !!rows[j][2]));
+  useEffect(() => {
+    const initial = performance.now();
+    start.current = initial;
+    let prior = 0;
+    const handle = setInterval(() => {
+      const now = performance.now();
+      setClock(Math.floor((now - initial) / 100) * 100);
+      if (stopped.current) {
+        const limit = Math.floor(stopped.current / 1500) * 1500 + 720;
+        if (stopped.current < limit)
+          tick(Math.min(limit, Math.floor((now - start.current) % 18000)));
+        return;
+      }
+      const ms = Math.floor((now - start.current) % 18000);
+      if (ms < prior && prior > 15000) {
+        mark(-1);
+        focusChip((j) => (j > 3 ? 0 : j));
+        pick((j) => (j > 3 ? 0 : j));
+      }
+      prior = ms;
+      tick(ms);
+    }, 25);
+    return () => {
+      clearInterval(handle);
+      jobs.current.forEach(clearTimeout);
+    };
+  }, []);
+  function later(ms, fn) {
+    const k = setTimeout(() => {
+      jobs.current.delete(k);
+      fn();
+    }, ms);
+    jobs.current.add(k);
+  }
+  useLayoutEffect(() => {
+    if (paused && !stopped.current) {
+      stopped.current = elapsed || 1;
+    }
+    if (!paused && stopped.current) {
+      start.current =
+        performance.now() - Math.floor(stopped.current / 1500) * 1500;
+      stopped.current = false;
+    }
+  }, [paused]);
+  useLayoutEffect(() => {
+    const node = feed.current;
+    if (!node || focusRow >= 0 || preview) return;
+    node.scrollTo({
+      top: node.scrollHeight,
+      behavior: elapsed < 100 ? "instant" : "smooth",
+    });
+  }, [latest, writing(latest), target]);
+  useEffect(() => {
+    if (!preview) return;
+    modal.current?.querySelector("button")?.focus({ preventScroll: true });
+  }, [preview]);
+  function dismiss() {
+    const el = preview?.opener;
+    display(null);
+    if (el?.isConnected) el.focus({ preventScroll: true });
+    else area.current?.focus();
+  }
+  const typed = draft.match(/@([a-z]*)$/i);
+  const choices = [4, 2, 3, 5].filter(
+    (j) => !typed || names[j].toLowerCase().startsWith(typed[1].toLowerCase()),
+  );
+  const list = open && choices.length > 0;
+  const selected = choices[Math.max(0, hot)] || choices[0];
+  const to = target
+    ? 5
+    : [4, 2, 3, 5].find((n) =>
+        draft.toLowerCase().includes("@" + names[n].toLowerCase()),
+      ) || 0;
+  function insert(j) {
+    const before = typed ? draft.slice(0, typed.index) : draft;
+    write(
+      before +
+        (before && !/\s$/.test(before) ? " " : "") +
+        "@" +
+        names[j] +
+        " ",
+    );
+    menu(false);
+    area.current?.focus();
+  }
+  function send() {
+    if (!draft.trim() || waiting) return;
+    const stamp = new Date().toTimeString().slice(0, 5);
+    const body = [
+      "Got it – I’ll pass that on and keep everyone on it.",
+      "",
+      "On it – I’ll check that against the competitor pages.",
+      "I’ll update the copy for all three plans.",
+      "Got it – I’ll pass that on and keep everyone on it.",
+      "Done – switching it over and rebuilding the preview.",
+    ][to];
+    if (target) setAnswered(true);
+    post((old) => [
+      ...old,
+      [1, to, stamp, draft.trim(), null],
+      [to || 4, 1, stamp, body.replaceAll("’", "'")],
+    ]);
+    mark(-1);
+    write("");
+    menu(false);
+    reply(false);
+    setWaiting(true);
+    later(850, () => setWaiting(false));
+    area.current?.focus();
+  }
+  function compose(e) {
+    if (e.nativeEvent.isComposing) return;
+    if (e.key === "Home" && draft) {
+      menu(false);
+      return;
+    }
+    if (e.key === "End" && typed) {
+      menu(true);
+      return;
+    }
+    if (e.key === "Escape") {
+      e.preventDefault();
+      e.stopPropagation();
+      if (list && explicit) menu(false);
+      else reply(false);
+      return;
+    }
+    if (list && ["ArrowUp", "ArrowDown", "Enter", "Tab"].includes(e.key)) {
+      e.preventDefault();
+      if (["Tab", "Enter"].includes(e.key)) insert(selected);
+      else
+        light(
+          hot < 0
+            ? 0
+            : (hot + (e.key === "ArrowDown" ? 1 : -1) + choices.length) %
+                choices.length,
+        );
+    } else if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      send();
+    }
+  }
+  function select(j) {
+    pick(j === filter ? 0 : j);
+    focusChip(j);
+  }
+  function jump(j) {
+    const el = refs.current[j];
+    if (!el) return;
+    el.scrollIntoView({ block: "center", behavior: "smooth" });
+    show(j);
+    later(1350, () => show((x) => (x === j ? -1 : x)));
+  }
+  function roam(e, j) {
+    if (e.target.closest(".streamFiles")) return;
+    const k = { Home: 0, End: latest, ArrowUp: j - 1, ArrowDown: j + 1 }[e.key];
+    if (k != null) {
+      e.preventDefault();
+      const n = Math.min(latest, Math.max(0, k));
+      mark(n);
+      refs.current[n]?.focus({ preventScroll: true });
+      refs.current[n]?.scrollIntoView({ block: "nearest" });
+    } else if (e.target === e.currentTarget && e.key === "Enter") {
+      pick(0);
+    }
+  }
+  useEffect(() => {
+    const outside = (e) => {
+      if (!picker.current?.contains(e.target)) menu(false);
+    };
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, []);
+  return (
+    <div
+      className="streamShell"
+      onKeyDown={(e) => {
+        if (e.key === "Escape") e.stopPropagation();
+      }}
+    >
+      <div className="streamMain">
+        <div className="streamBar">
+          {names.slice(0, step >= 5 ? 6 : step >= 4 ? 5 : 4).map((x, j) => (
+            <button
+              key={x}
+              ref={(n) => (buttons.current[j] = n)}
+              aria-pressed={filter === j}
+              title={
+                j ? x + (j === 1 ? "" : " · " + streamModels[j]) : undefined
+              }
+              tabIndex={
+                j === Math.min(chip, step >= 5 ? 5 : step >= 4 ? 4 : 3) ? 0 : -1
+              }
+              onClick={() => select(j)}
+              onKeyDown={(e) => {
+                const max = step >= 5 ? 5 : step >= 4 ? 4 : 3,
+                  k = {
+                    ArrowLeft: j - 1,
+                    ArrowRight: j + 1,
+                    Home: 0,
+                    End: max,
+                  }[e.key];
+                if (k == null) return;
+                e.preventDefault();
+                const n = Math.min(max, Math.max(0, k));
+                focusChip(n);
+                buttons.current[n]?.focus();
+              }}
+            >
+              <StreamGlyph n={j} />
+              {x}
+            </button>
+          ))}
+          <small>
+            <i />
+            Live
+          </small>
+        </div>
+        <div
+          className="streamFeed"
+          ref={feed}
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget)) mark(-1);
+          }}
+        >
+          {rows.map(([from, dest, stamp, body, quote, files], j) => {
+            const fromName = names[from],
+              q = streamLines[quote],
+              pending = writing(j),
+              dim = !!filter && from !== filter && dest !== filter;
+            const name = stamp
+              ? fromName +
+                " to " +
+                (dest ? names[dest] : "everyone") +
+                ", " +
+                stamp +
+                ": " +
+                (pending ? "writing…" : body)
+              : fromName + " started " + names[dest] + ": " + body;
+            const attr = {
+              ref: (e) => (refs.current[j] = e),
+              tabIndex: active === j ? 0 : -1,
+              "aria-label": name,
+              onKeyDown: (e) => roam(e, j),
+              onFocus: () => mark(j),
+              "data-dim": dim,
+              "data-flash": j === flash,
+            };
+            if (!stamp)
+              return (
+                <div className="streamStarted" key={j} {...attr}>
+                  {fromName} started <b>{names[dest]}</b>
+                </div>
+              );
+            return (
+              <div
+                key={j}
+                className={"streamLine" + (from === 1 ? " mine" : "")}
+                {...attr}
+              >
+                {from !== 1 && <StreamGlyph n={from} />}
+                <div className="streamNote">
+                  <div>
+                    <b>{fromName}</b>
+                    {j === 8 && j <= last && <em>Handoff</em>}
+                    {j === 11 && j <= last && !pending && !answered && (
+                      <>
+                        <em>Needs you</em>
+                        <button
+                          aria-label="Reply to Coder"
+                          tabIndex={active === j ? 0 : -1}
+                          onClick={() => {
+                            reply(true);
+                            area.current?.focus();
+                          }}
+                        >
+                          Reply
+                        </button>
+                      </>
+                    )}
+                    {!pending && <small>{stamp}</small>}
+                  </div>
+                  {q ? (
+                    <button
+                      className="streamQuote"
+                      tabIndex={-1}
+                      aria-label={
+                        "Replying to " +
+                        names[q[0]] +
+                        ": " +
+                        q[3] +
+                        " – show it"
+                      }
+                      onClick={() => {
+                        mark(quote);
+                        jump(quote);
+                      }}
+                    >
+                      <span>
+                        {q[0] === dest ? "to " : ""}
+                        <StreamGlyph n={q[0]} />
+                        {names[q[0]]}
+                      </span>
+                      {q[3]}
+                    </button>
+                  ) : (
+                    <span className="streamTo">
+                      to <StreamGlyph n={dest} />
+                      {names[dest]}
+                    </span>
+                  )}
+                  {pending ? (
+                    <div className="streamTyping">Writing…</div>
+                  ) : (
+                    <>
+                      <div className="streamText">{body}</div>
+                      {files && (
+                        <div className="streamFiles">
+                          {files.map((f) => (
+                            <button
+                              key={f}
+                              title={streamFiles[f][0]}
+                              tabIndex={j === active ? 0 : -1}
+                              aria-label={"Open " + streamFiles[f][0]}
+                              onClick={(e) =>
+                                display({
+                                  f,
+                                  from,
+                                  stamp,
+                                  opener: e.currentTarget,
+                                })
+                              }
+                            >
+                              <G n={[14, 8, 1, 4, 24, 24][f]} z={10} />
+                              {streamFiles[f][0]}
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+        <div ref={picker} className="streamEditor">
+          {target && (
+            <div className="streamResponse">
+              <button
+                aria-label="Don't reply to this message"
+                onClick={() => {
+                  reply(false);
+                  area.current.focus();
+                }}
+              >
+                ×
+              </button>
+              to <StreamGlyph n={5} /> Coder
+              <br />
+              {streamLines[11][3]}
+            </div>
+          )}
+          {list && (
+            <ul role="listbox" aria-label="Agents" className="streamOptions">
+              {choices.map((j, k) => (
+                <li
+                  role="option"
+                  key={j}
+                  aria-selected={selected === j}
+                  onMouseMove={() => light(k)}
+                  onPointerDown={(e) => {
+                    e.preventDefault();
+                    insert(j);
+                  }}
+                  onClick={() => insert(j)}
+                >
+                  <StreamGlyph n={j} />
+                  {names[j]} <small>{streamModels[j]}</small>
+                </li>
+              ))}
+            </ul>
+          )}
+          <textarea
+            ref={area}
+            aria-label="Message the agents"
+            aria-expanded={list}
+            onFocus={() => setEditing(true)}
+            onBlur={() => setEditing(false)}
+            placeholder={
+              target ? "Answer Coder…" : "Message the agents – @ to name one"
+            }
+            onKeyDown={compose}
+            value={draft}
+            onChange={(e) => {
+              write(e.target.value);
+              manual(false);
+              light(-1);
+              menu(/@[a-z]*$/i.test(e.target.value));
+            }}
+          />
+          <div className="streamActions">
+            <button
+              aria-label="Name an agent"
+              aria-expanded={list && explicit}
+              onClick={() => {
+                manual(true);
+                menu(!explicit || !list);
+                light(-1);
+                area.current.focus();
+              }}
+            >
+              @
+            </button>
+            to <StreamGlyph n={to} />
+            {to ? names[to] : "everyone"}
+            <button
+              aria-label="Send"
+              disabled={!draft.trim() || waiting}
+              onClick={send}
+            >
+              ↑
+            </button>
+          </div>
+        </div>
+        {preview && (
+          <div
+            className="streamVeil"
+            onMouseDown={(e) => {
+              if (e.target === e.currentTarget) {
+                e.preventDefault();
+                display(null);
+              }
+            }}
+          >
+            <div
+              className="streamPreview"
+              aria-modal="true"
+              role="dialog"
+              ref={modal}
+              aria-label={streamFiles[preview.f][0]}
+              onKeyDown={(e) => {
+                if (e.key === "Escape") {
+                  e.stopPropagation();
+                  e.preventDefault();
+                  dismiss();
+                }
+                if (e.key === "Tab") {
+                  e.preventDefault();
+                  const [b, content] =
+                    e.currentTarget.querySelectorAll("button,[tabindex]");
+                  (document.activeElement === b ? content : b).focus();
+                }
+              }}
+            >
+              <header>
+                <G n={preview.f === 3 ? 4 : 14} z={13} />
+                <div>
+                  {streamFiles[preview.f][0]}
+                  <small>
+                    <StreamGlyph n={preview.from} /> {names[preview.from]} ·{" "}
+                    {preview.stamp} · {streamFiles[preview.f][1]}
+                  </small>
+                </div>
+                <button aria-label="Close preview" onClick={dismiss}>
+                  ×
+                </button>
+              </header>
+              <div tabIndex={0}>
+                {preview.f === 1 ? (
+                  <table>
+                    <tbody>
+                      {streamFiles[1][2].split("\n").map((line, k) => (
+                        <tr key={k}>
+                          {line.split("|").map((cell) => (
+                            <td key={cell}>{cell}</td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                ) : (
+                  streamFiles[preview.f][2]
+                )}
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+      <StreamMeter
+        added={messages.length}
+        time={time}
+        step={step}
+        filter={filter}
+      />
+    </div>
+  );
 }
 
 function Cells({ i, rows = 5, n = 36 }) {

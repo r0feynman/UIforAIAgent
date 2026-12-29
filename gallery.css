@@ -4899,6 +4899,569 @@ main.wrap > footer {
   box-shadow: var(--bookBorder);
 }
 
+.xu .streamShell {
+  display: grid;
+  grid-template-columns: 540px 300px;
+  gap: 13px;
+  margin: 40px 0 44px 16px;
+  font:
+    11px/1.48 Inter,
+    system-ui,
+    sans-serif;
+  letter-spacing: 0;
+  --streamThin: color-mix(in srgb, var(--ink) 42%, transparent);
+  --streamDim: color-mix(in srgb, var(--ink) 61%, transparent);
+  --streamPale: #8881;
+  --streamHair: 0 0 0 1px #8881, 0 1px 2px #0000000d;
+}
+.xu .streamShell :where(button, textarea) {
+  font: inherit;
+  letter-spacing: 0;
+  border: 0;
+  outline: none;
+  color: inherit;
+  background: none;
+  box-shadow: none;
+  padding: 0;
+  min-height: 0;
+}
+.xu .streamShell button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  border-radius: 6px;
+  padding: 0;
+  transition:
+    background-color 160ms,
+    color 160ms;
+}
+.xu .streamShell button:hover,
+.xu .streamShell button[aria-pressed="true"] {
+  background: #8882;
+  color: var(--ink);
+}
+.xu .streamShell button:focus-visible,
+.xu .streamFeed > [tabindex]:focus-visible {
+  outline: 1px solid #368bff;
+  outline-offset: 1px;
+}
+.xu .streamShell small {
+  font:
+    10px/1.5 Inter,
+    system-ui,
+    sans-serif;
+  color: var(--streamThin);
+}
+.xu .streamShell b {
+  font-weight: 520;
+  color: var(--ink);
+}
+.xu .streamGlyph {
+  vertical-align: middle;
+  display: inline-grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  height: 10px;
+  width: 10px;
+}
+.xu .streamGlyph i {
+  background: currentColor;
+  display: block;
+}
+.xu .streamMain {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 519px;
+  min-width: 0;
+}
+.xu .streamBar,
+.xu .streamActions,
+.xu .streamNote > div:first-child,
+.xu .streamPlan,
+.xu .streamUsage > div,
+.xu .streamPreview header {
+  display: flex;
+  align-items: center;
+}
+.xu .streamBar {
+  color: var(--streamThin);
+  font-size: 10.5px;
+  white-space: nowrap;
+  gap: 2px;
+}
+.xu .streamBar button {
+  height: 23px;
+  padding: 0 7px;
+}
+.xu .streamBar button[aria-pressed="true"]:hover {
+  background: #8882;
+}
+.xu .streamBar small,
+.xu .streamNote small,
+.xu .streamSide small,
+.xu .streamUsage > div > span,
+.xu .streamPreview button,
+.xu .streamOptions small {
+  margin-left: auto;
+}
+.xu .streamBar small i,
+.xu .streamPlan small i {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  background: #448df9;
+  border-radius: 50%;
+  vertical-align: middle;
+  margin-right: 5px;
+  animation: streamPulse 1.5s infinite;
+}
+.xu .streamFeed {
+  overflow: auto;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+  flex: 1;
+  padding: 10px 1px 23px 8px;
+  margin-top: 3px;
+  mask-image: linear-gradient(transparent, black 6%, black 94%, transparent);
+}
+.xu .streamFeed > * {
+  transition: opacity 240ms;
+  animation: streamIn 320ms;
+}
+.xu .streamFeed > [data-dim="true"] {
+  opacity: 0.24;
+}
+.xu .streamStarted {
+  margin: 8px 20px;
+  color: var(--streamThin);
+  font-size: 10px;
+}
+.xu .streamStarted b {
+  color: var(--streamDim);
+  font-weight: 400;
+}
+.xu .streamLine {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 6px 0;
+}
+.xu .streamLine > .streamGlyph {
+  margin-top: 11px;
+}
+.xu .streamLine.mine {
+  justify-content: flex-end;
+}
+.xu .streamNote {
+  min-width: 160px;
+  max-width: 482px;
+  padding: 9px 10px;
+  background: var(--card);
+  color: var(--streamDim);
+  border-radius: 10px;
+  box-shadow: var(--streamHair);
+  transition: box-shadow 200ms;
+}
+.xu .streamNote:hover {
+  box-shadow:
+    0 2px 8px #0000000b,
+    0 0 0 1px #8882;
+}
+.xu .streamLine.mine .streamNote {
+  background: #8881;
+}
+.xu .streamLine.mine .streamTo {
+  background: var(--card);
+}
+.xu .streamLine[data-flash="true"] .streamNote,
+.xu .streamStarted[data-flash="true"] {
+  background: #258cff13;
+}
+.xu .streamNote > div:first-child {
+  gap: 5px;
+}
+.xu .streamNote em,
+.xu .streamNote > div:first-child button {
+  font:
+    9px/15px Inter,
+    system-ui,
+    sans-serif;
+  background: #8882;
+  border-radius: 4px;
+  padding: 0 5px;
+}
+.xu .streamNote em:has(+ button) {
+  background: #f902;
+  color: #cf7000;
+}
+.xu .streamNote .streamTo,
+.xu .streamNote .streamQuote,
+.xu .streamResponse {
+  display: block;
+  width: 100%;
+  background: var(--streamPale);
+  padding: 4px 7px;
+  font-size: 10px;
+  border-radius: 6px;
+  color: var(--streamThin);
+  margin: 5px 0 6px;
+}
+.xu .streamNote .streamTo,
+.xu .streamQuote > span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9.5px;
+  font-weight: 490;
+  color: var(--streamDim);
+}
+.xu .streamNote .streamTo {
+  width: max-content;
+  min-width: 51px;
+  padding: 3px 7px;
+}
+.xu .streamNote .streamGlyph {
+  width: 8px;
+  height: 8px;
+}
+.xu .streamText {
+  animation: streamIn 180ms;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.xu .streamTyping {
+  animation: streamPulse 0.85s infinite;
+}
+.xu .streamFiles {
+  display: flex;
+  gap: 5px;
+  margin-top: 6px;
+}
+.xu .streamFiles button,
+.xu .streamPreview button {
+  padding: 3px 6px;
+  font-size: 10px;
+  gap: 4px;
+  background: var(--streamPale);
+  transition:
+    background-color 140ms,
+    color 140ms;
+}
+.xu .streamEditor {
+  position: relative;
+  margin-left: 6px;
+  background: var(--card);
+  border-radius: 14px;
+  padding: 10px 8px 8px;
+  box-shadow: var(--streamHair);
+  transition: box-shadow 160ms;
+}
+.xu .streamEditor:focus-within {
+  box-shadow:
+    0 0 0 1px #8884,
+    0 2px 8px #0001;
+}
+.xu .streamEditor textarea {
+  display: block;
+  resize: none;
+  border: none;
+  font: inherit;
+  width: 100%;
+  padding: 1px 4px;
+  background: none;
+  color: inherit;
+  box-shadow: none;
+  height: 39px;
+}
+.xu .streamEditor textarea::placeholder {
+  color: var(--streamThin);
+}
+.xu .streamActions {
+  color: var(--streamThin);
+  font-size: 10px;
+  gap: 5px;
+}
+.xu .streamActions button {
+  width: 23px;
+  height: 23px;
+  font-size: 12px;
+}
+.xu .streamActions button:last-child {
+  margin-left: auto;
+  background: var(--ink);
+  color: var(--card);
+  border-radius: 50%;
+}
+.xu .streamActions button:disabled {
+  background: #8882;
+  color: var(--streamThin);
+  cursor: default;
+}
+.xu .streamResponse {
+  margin: 0 0 6px;
+}
+.xu .streamResponse button {
+  float: right;
+  padding: 0 5px;
+}
+.xu .streamOptions {
+  position: absolute;
+  bottom: 100%;
+  left: 5px;
+  padding: 5px;
+  width: 228px;
+  background: var(--card);
+  box-shadow:
+    var(--streamHair),
+    0 8px 20px #0001;
+  border-radius: 10px;
+  margin: 0 0 4px;
+  animation: streamIn 160ms;
+}
+.xu .streamOptions li {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 5px 7px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.xu .streamOptions li[aria-selected="true"] {
+  background: #8882;
+}
+.xu .streamVeil {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--card) 80%, transparent);
+  animation: streamFade 180ms;
+}
+.xu .streamPreview {
+  width: 466px;
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow:
+    var(--streamHair),
+    0 9px 25px #0002;
+  animation: streamIn 260ms;
+  overflow: hidden;
+}
+.xu .streamPreview header {
+  position: static;
+  height: auto;
+  border: none;
+  gap: 12px;
+  padding: 10px 13px;
+  color: inherit;
+  background: none;
+  box-shadow: none;
+}
+.xu .streamPreview header small {
+  display: block;
+}
+.xu .streamPreview button {
+  background: none;
+  font-size: 14px;
+  color: var(--streamDim);
+  padding: 1px 6px;
+}
+.xu .streamPreview > div {
+  white-space: pre-line;
+  color: var(--streamDim);
+  border-top: 1px solid #8882;
+  padding: 11px;
+  outline: none;
+}
+.xu .streamPreview table {
+  width: 100%;
+  border-collapse: collapse;
+  font: inherit;
+}
+.xu .streamPreview table td {
+  padding: 4px;
+  border-bottom: 1px solid #8882;
+}
+.xu .streamSide {
+  display: grid;
+  grid-template-rows: 214px 291px;
+  gap: 14px;
+}
+.xu .streamSide > div {
+  border-radius: 10px;
+  background: var(--card);
+  box-shadow: var(--streamHair);
+}
+.xu .streamPlan {
+  gap: 10px;
+  padding: 10px 13px;
+  border-bottom: 1px solid #8882;
+  height: 70px;
+  font-weight: 520;
+}
+.xu .streamPlan b {
+  color: #368aff;
+}
+.xu .streamPlan small {
+  display: block;
+}
+.xu .streamPlan small:last-child {
+  margin-top: 4px;
+  color: var(--streamDim);
+}
+.xu .streamSteps {
+  padding: 9px 13px;
+}
+.xu .streamSteps > div {
+  display: flex;
+  align-items: center;
+  height: 25px;
+  gap: 9px;
+  color: var(--streamThin);
+  transition: opacity 240ms;
+}
+.xu .streamSteps .done {
+  color: var(--streamDim);
+}
+.xu .streamSteps .now {
+  color: var(--ink);
+  font-weight: 500;
+}
+.xu .streamSteps i {
+  position: relative;
+  width: 11px;
+  height: 11px;
+  line-height: 11px;
+  font-size: 8px;
+  font-weight: 700;
+  text-align: center;
+  border-radius: 50%;
+  border: 1px dashed #aaa;
+  color: white;
+}
+.xu .streamSteps > div + div i:before {
+  position: absolute;
+  content: "";
+  height: 8px;
+  bottom: 14px;
+  left: 4px;
+  border-left: 1px solid #8883;
+}
+.xu .streamSteps .done i {
+  background: #3888ff;
+  border: none;
+}
+.xu .streamSteps .now i {
+  border: 2px solid #3587ff28;
+  border-top-color: #3688ff;
+}
+.xu .streamUsage {
+  padding: 11px 13px;
+}
+.xu .streamUsage > div > span {
+  border-radius: 4px;
+  padding: 1px 5px;
+  background: #8882;
+  font-size: 9px;
+  color: var(--streamDim);
+}
+.xu .streamUsage > div {
+  height: 27px;
+  gap: 7px;
+}
+.xu .streamUsage > div:first-child {
+  height: 17px;
+  font-weight: 530;
+}
+.xu .streamUsage > div:nth-child(2) {
+  height: 41px;
+  font-size: 10px;
+  color: var(--streamThin);
+}
+.xu .streamUsage > div b {
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+.xu .streamUsage i {
+  width: 7px;
+  height: 7px;
+  border-radius: 1.5px;
+}
+.xu .streamUsage .streamSquares {
+  display: grid;
+  grid-template-columns: repeat(30, 1fr);
+  gap: 2px;
+  height: 35px;
+  margin: 2px 0 9px;
+}
+.xu .streamSquares i {
+  transition: background-color 380ms;
+}
+.xu .streamUsage small {
+  color: var(--streamDim);
+  font-size: 11px;
+}
+.xu .streamUsage footer {
+  display: block;
+  border-top: 1px solid #8882;
+  margin: 7px -13px 0;
+  padding: 11px 13px;
+  font-size: 10.5px;
+  color: var(--streamThin);
+}
+@keyframes streamIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+@keyframes streamFade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes streamPulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.xu .streamUsage .streamCount {
+  font-size: 10px;
+  margin-left: 0;
+  color: var(--streamThin);
+  animation: streamFade 320ms both;
+}
+.xu .streamUsage .streamPct {
+  animation: streamFade 360ms both;
+}
+.xu .streamUsage footer {
+  animation: streamFade 320ms both;
+}
+.xu .streamPreview table td {
+  padding: 6.5px 4px;
+}
+.xu .streamMain .streamEditor {
+  transition: none;
+}
+.xu .streamShell .streamEditor textarea {
+  height: 33px;
+  margin-bottom: 6px;
+}
+.xu .streamLine:last-child {
+  margin-bottom: 2px;
+}
+
 .xu {
   --in: 160ms;
   --out: 160ms;

@@ -328,6 +328,72 @@ const cat = require("./catalog.json");
       "true",
     );
 
+    await go(8);
+    const streamInput = root.getByRole("textbox", {
+      name: "Message the agents",
+    });
+    await tap("You");
+    await page.keyboard.press("ArrowRight");
+    assert.ok(
+      await button("Researcher").evaluate((e) => e === document.activeElement),
+    );
+    assert.equal(await button("You").getAttribute("aria-pressed"), "true");
+    await page.keyboard.press("Enter");
+    assert.equal(
+      await button("Researcher").getAttribute("aria-pressed"),
+      "true",
+    );
+    await tap("Everyone");
+    const previewFile = async (el, key) => {
+      const opener = await el.elementHandle();
+      await el.press("Enter");
+      await root.locator('button[aria-label="Close preview"]:focus').waitFor();
+      await page.keyboard.press("Tab");
+      assert.ok(
+        await root
+          .getByRole("dialog")
+          .evaluate(
+            (e) =>
+              e.contains(document.activeElement) &&
+              document.activeElement.tagName === "DIV",
+          ),
+      );
+      await page.keyboard.press("Shift+Tab");
+      assert.ok(
+        await button("Close preview").evaluate(
+          (e) => e === document.activeElement,
+        ),
+      );
+      if (key === "Escape") await page.keyboard.press(key);
+      else await tap("Close preview");
+      assert.ok(await opener.evaluate((e) => e === document.activeElement));
+    };
+    await previewFile(button("Open web_search ×6"), "Escape");
+    await previewFile(button("Open pricing-table.csv"), "click");
+    const shared = root
+      .getByRole("button", { name: "Open plans-copy.md", exact: true })
+      .nth(1);
+    await shared.waitFor({ timeout: 12000 });
+    await previewFile(shared, "Escape");
+    await page.keyboard.press("ArrowUp");
+    assert.ok(await shared.evaluate((e) => e === document.activeElement));
+    await tap("Name an agent");
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Enter");
+    assert.equal(await streamInput.inputValue(), "@Researcher ");
+    await streamInput.fill("@cod");
+    await streamInput.press("Tab");
+    assert.equal(await streamInput.inputValue(), "@Coder ");
+    await streamInput.fill("@Coder Update");
+    await streamInput.press("Shift+Enter");
+    assert.equal(await streamInput.inputValue(), "@Coder Update\n");
+    await streamInput.press("Enter");
+    await root
+      .getByText(/Done – switching it over/)
+      .first()
+      .waitFor();
+    assert.equal(await streamInput.inputValue(), "");
     await go(228);
     await tap("Expand sidebar");
     await tap("AM Alex Morgan");
@@ -694,7 +760,7 @@ const cat = require("./catalog.json");
     assert.ok(leftNode.x + leftNode.width < rightNode.x);
 
     assert.deepEqual(errors, []);
-    console.log("46 interaction scenarios passed");
+    console.log("47 interaction scenarios passed");
   } finally {
     await browser.close();
   }
