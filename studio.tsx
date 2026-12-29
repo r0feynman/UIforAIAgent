@@ -1651,48 +1651,6 @@ function Art({ i }) {
   );
 }
 
-function Issues() {
-  const [v, S] = state(0),
-    [mode, M] = state(0),
-    [hold, H] = state(false);
-  useEffect(() => {
-    if (!mode || hold) return;
-    let id = setInterval(() => S((x) => (x + 1) % 6), 4200);
-    return () => clearInterval(id);
-  }, [mode, hold]);
-  return (
-    <V onMouseEnter={() => H(true)} onMouseLeave={() => H(false)}>
-      <Tabs labels="Stack|Cycle" v={mode} set={M} />
-      <Box
-        key={v}
-        c="appear"
-        s={{
-          boxShadow: mode
-            ? "var(--sh)"
-            : "0 8px 0 -4px var(--soft),0 15px 0 -6px var(--line),var(--sh)",
-        }}
-      >
-        <Head a={"Issue #" + (41 + v)} icon={<Bot n={v} />}>
-          <Tag n={v % 3} />
-        </Head>
-        <b>{jobs[v + 1]}</b>
-        <small>
-          PR #{482 - v}　·　{120 + v} users affected
-        </small>
-        <R>
-          <B aria-label="Previous issue" act={() => S((v + 5) % 6)}>
-            ←
-          </B>
-          {space}
-          {v + 1} / 6{space}
-          <B aria-label="Next issue" act={() => S((v + 1) % 6)}>
-            →
-          </B>
-        </R>
-      </Box>
-    </V>
-  );
-}
 function Autonomy() {
   const labels = split(
     "Read files and docs|Draft emails|Update CRM records|Send emails|Delete files|Spend money",
@@ -7020,7 +6978,9 @@ function Frame({ index, clean, big }) {
     art = index >= 176 && index <= 196,
     el = useRef(null),
     inner = useRef(null);
-  const base = [0, 3, 5, 8, 15, 18, 44, 68, 77, 79, 82, 96, 116].includes(index)
+  const base = [0, 3, 5, 8, 15, 18, 38, 44, 68, 77, 79, 82, 96, 116].includes(
+    index,
+  )
     ? 894
     : screen
       ? 1300
@@ -12535,6 +12495,307 @@ function Tree({ i = 63 }) {
         </>
       )}
     </V>
+  );
+}
+
+const issueData = [
+  [
+    "#412",
+    "4 min ago",
+    "Fix sign-up after the auth key rotation",
+    "New users could not start sessions after the signing key changed. Triage is testing a fix for the cause.",
+    "High",
+    "78",
+    "Triage is on it",
+    "#ff198d",
+    28,
+  ],
+  [
+    "feat/csv-export",
+    "18 min ago",
+    "Add CSV export to the billing page",
+    "Customers need to export several invoices at once. Coder is adding filters for date and currency.",
+    "Medium",
+    "+214 −12",
+    "Coder is on it",
+    "#ff8200",
+    31,
+  ],
+  [
+    "#415",
+    "32 min ago",
+    "Upgrade the app to React 19.2",
+    "Migrates forms to actions and removes two polyfills. A reviewer needs to approve the move to staging.",
+    "Medium",
+    "+96 −131",
+    "Upkeep",
+    "#8754ec",
+    16,
+  ],
+  [
+    "#405",
+    "1 h ago",
+    "API docs updated for v2.4",
+    "Adds examples for the latest endpoints and points readers of the pagination guide to cursor navigation.",
+    "Low",
+    "+540 −310",
+    "Docs",
+    "#03bda9",
+    14,
+  ],
+  [
+    "fix/tool-backoff",
+    "Just now",
+    "Researcher loops on a rate-limited tool",
+    "Researcher kept retrying after a rate limit from github.search_code. There were 2,400 calls in ten minutes.",
+    "Urgent",
+    "",
+    "Watchdog is on it",
+    "#e44525",
+    30,
+  ],
+  [
+    "#409",
+    "2 h ago",
+    "Round invoice totals once, not per line",
+    "Rounding each item caused a cent difference from the PDF. The fix rounds the total and covers 14 currencies.",
+    "Medium",
+    "207",
+    "Ledger is on it",
+    "#08b1a4",
+    31,
+  ],
+];
+function Issues() {
+  const [cycle, Mode] = state(false),
+    [index, I] = state(0),
+    [exit, Leaving] = state(-1);
+  const [hover, H] = state(false),
+    [focused, F] = state(false),
+    [delta, D] = state(0);
+  const drag = useRef(null),
+    timer = useRef();
+  function go(to, advance = false) {
+    const next = (to + 6) % 6;
+    if (index === next) return;
+    clearTimeout(timer.current);
+    Leaving(advance && !cycle ? index : -1);
+    I(next);
+    timer.current = setTimeout(() => Leaving(-1), 285);
+  }
+  useEffect(() => () => clearTimeout(timer.current), []);
+  useEffect(() => {
+    if (hover || focused) return;
+    const t = setTimeout(() => go(index + 1, true), 3200);
+    return () => clearTimeout(t);
+  }, [cycle, index, hover, focused]);
+  const key = (e) => {
+    const k = e.key;
+    if (k === "Escape") {
+      e.stopPropagation();
+      return;
+    }
+    const n = {
+      Home: 0,
+      End: 5,
+      ArrowLeft: index - 1,
+      ArrowUp: index - 1,
+      ArrowRight: index + 1,
+      ArrowDown: index + 1,
+    }[k];
+    if (n != null) {
+      e.preventDefault();
+      e.stopPropagation();
+      go(n, k === "ArrowDown" || k === "ArrowRight" || k === "End");
+    }
+  };
+  const switchMode = (v) => {
+    if (v !== cycle) {
+      Mode(v);
+      H(false);
+      F(false);
+      I(0);
+      Leaving(-1);
+      D(0);
+    }
+  };
+  const swiping = (e) => {
+    if (!cycle && drag.current !== null) {
+      if (
+        Math.abs(e.clientX - drag.current) > 6 &&
+        !e.currentTarget.hasPointerCapture(e.pointerId)
+      )
+        e.currentTarget.setPointerCapture(e.pointerId);
+      D(e.clientX - drag.current);
+    }
+  };
+  return (
+    <div className="issueDemo">
+      <div className="issueTabs">
+        {["Stack", "Cycle"].map((s, j) => (
+          <button
+            key={s}
+            aria-pressed={cycle === !!j}
+            onClick={() => switchMode(!!j)}
+          >
+            {s}
+          </button>
+        ))}
+      </div>
+      <div
+        key={String(cycle)}
+        className={cycle ? "issueCycle" : "issueStack"}
+        tabIndex={0}
+        role="region"
+        aria-label="Issues the agents found"
+        onKeyDown={key}
+        onFocus={() => F(true)}
+        onBlur={() => F(false)}
+        onMouseEnter={() => H(true)}
+        onMouseLeave={() => H(false)}
+        onPointerDown={(e) => {
+          if (cycle || e.button !== 0) return;
+          drag.current = e.clientX;
+        }}
+        onPointerMove={swiping}
+        onPointerLeave={(e) => {
+          if (!e.currentTarget.hasPointerCapture(e.pointerId)) {
+            drag.current = null;
+            D(0);
+          }
+        }}
+        onPointerUp={(e) => {
+          if (drag.current === null) return;
+          const dx = e.clientX - drag.current;
+          drag.current = null;
+          D(0);
+          const rect = e.currentTarget.getBoundingClientRect();
+          if (Math.abs(dx) > 60) go(index + (dx < 0 ? 1 : -1), dx < 0);
+          else if (
+            Math.abs(dx) <= 6 &&
+            e.clientY >= rect.top + (30 * rect.height) / 194 &&
+            e.clientY <= rect.bottom
+          )
+            go(index + 1, true);
+        }}
+        onPointerCancel={() => {
+          drag.current = null;
+          D(0);
+        }}
+      >
+        {issueData.map(
+          ([id, age, title, body, priority, count, owner, c, glyph], j) => {
+            const pos = (j - index + 6) % 6,
+              layer = Math.min(3, pos),
+              top = pos === 0,
+              slot = top ? 1 : pos === 1 ? 0 : pos === 5 ? 2 : pos < 4 ? -1 : 3;
+            const icon = (
+              <span
+                className="issueIcon"
+                style={{ color: c, background: c + "16" }}
+              >
+                <G n={glyph} z={14} />
+              </span>
+            );
+            const style = cycle
+              ? {
+                  top:
+                    slot === 1
+                      ? 52
+                      : slot === 0
+                        ? 0
+                        : slot === 2
+                          ? 224
+                          : slot < 0
+                            ? -48
+                            : 272,
+                  left: top ? 0 : 14,
+                  right: top ? 0 : 14,
+                  height: top ? 164 : 44,
+                  opacity: slot < 0 || slot > 2 ? 0 : 1,
+                  zIndex: top ? 4 : 1,
+                }
+              : {
+                  transform:
+                    top && delta
+                      ? "translateX(" +
+                        delta +
+                        "px) rotate(" +
+                        delta * 0.04 +
+                        "deg)"
+                      : "translateY(" +
+                        -layer * 10 +
+                        "px) scale(" +
+                        (1 - 0.05 * layer) +
+                        ")",
+                  zIndex: exit === j ? 9 : 6 - pos,
+                  opacity: pos > 3 ? 0 : 1,
+                };
+            return (
+              <article
+                key={id}
+                className={
+                  "issueCard " +
+                  (top ? "front " : "") +
+                  (exit === j ? "issueOut " : "") +
+                  (top && delta ? "issueDrag" : "")
+                }
+                style={style}
+                aria-hidden={!top}
+              >
+                {cycle && (
+                  <div className="issueMini">
+                    {icon}
+                    <b>{title}</b>
+                    <span>{id}</span>
+                  </div>
+                )}
+                <div className="issueFull">
+                  <div className="issueHead">
+                    {icon}
+                    <span>{id}</span>
+                    <time>{age}</time>
+                  </div>
+                  <b>{title}</b>
+                  <p>{body}</p>
+                  <div className="issueMeta">
+                    <G n={8} z={13} />
+                    {priority}
+                    {count && (
+                      <>
+                        <G n={13} z={13} />
+                        {count}
+                      </>
+                    )}
+                    <span>{owner}</span>
+                    <i />
+                  </div>
+                </div>
+              </article>
+            );
+          },
+        )}
+      </div>
+      {cycle ? (
+        <div aria-live="polite" className="issueSR">
+          {index + 1} of 6: {issueData[index][2]}
+        </div>
+      ) : (
+        <div
+          className="issueNav"
+          onMouseEnter={() => H(true)}
+          onMouseLeave={() => H(false)}
+        >
+          <button aria-label="Previous issue" onClick={() => go(index - 1)}>
+            <G n={25} />
+          </button>
+          <span aria-live="polite">{index + 1} / 6</span>
+          <button aria-label="Next issue" onClick={() => go(index + 1, true)}>
+            <G n={21} />
+          </button>
+        </div>
+      )}
+    </div>
   );
 }
 

@@ -785,6 +785,28 @@ const cat = require("./catalog.json");
       await button("Hide details").getAttribute("aria-expanded"),
       "true",
     );
+    await go(38);
+    const issues = root.getByRole("region", {
+      name: "Issues the agents found",
+    });
+    await issues.press("Home");
+    await issues.press("ArrowLeft");
+    assert.equal(await root.locator(".issueNav span").innerText(), "6 / 6");
+    await tap("Next issue");
+    assert.equal(await root.locator(".issueNav span").innerText(), "1 / 6");
+    await tap("Cycle");
+    assert.equal(await button("Previous issue").count(), 0);
+    await issues.press("End");
+    assert.match(await root.locator(".issueSR").innerText(), /^6 of 6/);
+    await tap("Stack");
+    const stripBounds = await issues.boundingBox();
+    const px = stripBounds.x + stripBounds.width / 2,
+      py = stripBounds.y + stripBounds.height / 2;
+    await page.mouse.move(px, py);
+    await page.mouse.down();
+    await page.mouse.move(px - 95, py, { steps: 8 });
+    await page.mouse.up();
+    assert.equal(await root.locator(".issueNav span").innerText(), "2 / 6");
     await go(15);
     const weeks = root.getByRole("group", { name: /Weekly revenue/ }).first();
     await weeks.press("Home");
@@ -1106,7 +1128,7 @@ const cat = require("./catalog.json");
     assert.ok(leftNode.x + leftNode.width < rightNode.x);
 
     assert.deepEqual(errors, []);
-    console.log("58 interaction scenarios passed");
+    console.log("60 interaction scenarios passed");
   } finally {
     await browser.close();
   }

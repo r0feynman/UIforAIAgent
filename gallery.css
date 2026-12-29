@@ -9907,6 +9907,274 @@ main.wrap > footer {
   letter-spacing: -0.02em;
 }
 
+.xcomp .xu[data-motion="38"] {
+  padding: 0;
+}
+.issueDemo {
+  --turn: cubic-bezier(0.32, 0.72, 0, 1);
+  height: 520px;
+  width: 100%;
+  background: #fafafa;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #181818;
+  user-select: none;
+  font:
+    13px/20px Inter,
+    sans-serif;
+  letter-spacing: -0.01em;
+}
+.issueTabs,
+.issueNav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.issueTabs {
+  padding: 2px;
+  gap: 2px;
+  height: 28px;
+  border-radius: 9px;
+  background: #efefef;
+  margin-bottom: 24px;
+}
+.issueDemo button {
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  color: #737373;
+  background: none;
+  padding: 0;
+}
+.issueDemo .issueTabs button {
+  width: 56px;
+  height: 24px;
+  border-radius: 7px;
+  font-size: 12px;
+}
+.issueDemo .issueTabs button:last-child {
+  width: 57px;
+}
+.issueTabs button[aria-pressed="true"] {
+  background: #fff;
+  color: #161616;
+  box-shadow: 0 1px 3px #0002;
+}
+.issueStack,
+.issueCycle {
+  position: relative;
+  width: 360px;
+  height: 194px;
+  touch-action: pan-y;
+  border-radius: 16px;
+  outline-offset: 4px;
+}
+.issueStack {
+  cursor: grab;
+}
+.issueStack:active {
+  cursor: grabbing;
+}
+.issueCycle {
+  height: 268px;
+}
+.issueCard {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 0 0 0.7px #0001;
+  letter-spacing: -0.012em;
+}
+.issueCard.front {
+  box-shadow:
+    0 0 0 0.7px #0001,
+    0 10px 24px -4px #0001,
+    0 2px 3px #00000005;
+}
+.issueStack .issueCard {
+  width: 100%;
+  height: 164px;
+  bottom: 0;
+  transform-origin: top center;
+  transition:
+    transform 420ms var(--turn),
+    opacity 0.32s ease,
+    box-shadow 0.32s ease;
+}
+.issueStack .issueCard.issueOut {
+  transition:
+    transform 0.28s var(--turn),
+    opacity 0.22s ease,
+    box-shadow 0.32s ease;
+  transform: translate(-115%, 5%) rotate(-8deg) !important;
+  opacity: 0 !important;
+}
+.issueStack .issueCard.issueDrag {
+  transition: none;
+}
+.issueFull {
+  position: absolute;
+  width: 360px;
+  top: 0;
+  left: 50%;
+  height: 164px;
+  margin-left: -180px;
+  padding: 14px 16px;
+  opacity: 0;
+  transition: opacity 0.24s ease;
+}
+.issueCard.front .issueFull {
+  opacity: 1;
+}
+.issueHead,
+.issueMini,
+.issueMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #888;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.issueHead time,
+.issueMeta span {
+  margin-left: auto;
+}
+.issueIcon {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.issueFull > b {
+  display: block;
+  margin: 9px 0 3px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.xu .issueFull p {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  line-height: 20px;
+  color: #626262;
+  overflow: hidden;
+  font-size: 13px;
+}
+.issueMeta {
+  position: absolute;
+  bottom: 14px;
+  left: 16px;
+  right: 16px;
+  color: #686868;
+  gap: 6px;
+}
+.issueMeta span {
+  color: #888;
+}
+.issueMeta i {
+  width: 14px;
+  height: 14px;
+  background: radial-gradient(#458bff 1.4px, transparent 1.7px) 0 0/4.5px 4.5px;
+}
+.issueNav {
+  margin-top: 14px;
+  color: #868686;
+  gap: 14px;
+  height: 28px;
+  font-size: 12px;
+}
+.issueNav span {
+  min-width: 32px;
+  text-align: center;
+}
+.issueNav button {
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  width: 28px;
+  height: 28px;
+  background: white;
+  box-shadow:
+    0 0 0 0.75px #0001,
+    0 1px 2px #0001;
+  transition: color 0.14s ease;
+}
+.issueNav button:hover {
+  color: #111;
+}
+.issueSR {
+  position: absolute;
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+.issueCycle .issueCard {
+  pointer-events: none;
+  border-radius: 12px;
+  transition:
+    top 0.64s var(--turn),
+    left 0.64s var(--turn),
+    right 0.64s var(--turn),
+    height 0.64s var(--turn),
+    border-radius 0.64s var(--turn),
+    opacity 0.36s ease,
+    box-shadow 0.64s ease;
+}
+.issueCycle .issueCard.front {
+  border-radius: 16px;
+}
+.issueCycle .issueFull {
+  filter: blur(3px);
+  transform: translateY(6px);
+  transition:
+    filter 0.16s ease,
+    opacity 0.16s ease;
+}
+.issueCycle .front .issueFull {
+  filter: blur(0px);
+  transform: none;
+  transition:
+    filter 0.38s ease 0.18s,
+    opacity 0.38s ease 0.18s,
+    transform 0.48s var(--turn) 0.18s;
+}
+.issueMini {
+  position: absolute;
+  inset: 0;
+  height: 44px;
+  padding: 0 10px 0 8px;
+  filter: blur(0px);
+  transition:
+    opacity 0.26s ease 0.24s,
+    filter 0.26s ease 0.24s;
+}
+.front .issueMini {
+  opacity: 0;
+  filter: blur(4px);
+  transform: translateY(-5px);
+  transition:
+    filter 0.2s ease,
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+.issueMini > b,
+.issueMini > span:last-child {
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.issueMini > b {
+  color: #222;
+  flex: auto;
+}
+.issueMini > span:last-child {
+  max-width: 94px;
+}
+
 .xu {
   --in: 160ms;
   --out: 160ms;
