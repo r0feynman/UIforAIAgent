@@ -1653,8 +1653,59 @@ const cat = require("./catalog.json");
       );
     }
 
+    await go(52);
+    const refundCard = root
+      .locator('div[tabindex][aria-label^="Refund for order #4821"]')
+      .first();
+    await refundCard.focus();
+    await page.keyboard.press("End");
+    assert.ok(
+      await root
+        .locator('div[tabindex][aria-label^="Sales,"]')
+        .evaluate((b) => b === document.activeElement),
+    );
+    await page.keyboard.press("Home");
+    await page.keyboard.press("Space");
+    await page.keyboard.press("Tab");
+    assert.ok(
+      await button("Close").evaluate((b) => b === document.activeElement),
+    );
+    await page.keyboard.press("Escape");
+    assert.ok(await refundCard.evaluate((b) => b === document.activeElement));
+    const invoiceCard = root
+      .locator('div[tabindex][aria-label^="Invoice address change"]')
+      .first();
+    await invoiceCard.press("Enter");
+    await button("Send to Sales, 10%").press("Enter");
+    assert.equal(
+      await button("Sent to Sales, 10%").getAttribute("aria-pressed"),
+      "true",
+    );
+    const newTicket = root.locator(
+      'div[tabindex][aria-label^="Invoice address change"][aria-label*="Sales"]',
+    );
+    await newTicket.waitFor();
+    await button("Close").press("Enter");
+    assert.ok(await newTicket.evaluate((b) => b === document.activeElement));
+    const gatewayCard = root
+      .locator('div[tabindex][aria-label^="API returns 502"]')
+      .first();
+    await gatewayCard.click();
+    await button("Send to Billing, 4%").click();
+    assert.equal(
+      await button("Sent to Billing, 4%").getAttribute("aria-pressed"),
+      "true",
+    );
+    await root
+      .locator(
+        'div[tabindex][aria-label^="API returns 502"][aria-label*="Billing"]',
+      )
+      .waitFor();
+    await button("Close").click();
+    assert.ok(await gatewayCard.evaluate((b) => b === document.activeElement));
+
     assert.deepEqual(errors, []);
-    console.log("110 interaction scenarios passed");
+    console.log("112 interaction scenarios passed");
   } finally {
     await browser.close();
   }

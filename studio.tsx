@@ -7587,8 +7587,8 @@ function Frame({ index, clean, big }) {
     el = useRef(null),
     inner = useRef(null);
   const base = [
-    0, 2, 3, 5, 8, 15, 18, 38, 44, 53, 60, 68, 77, 79, 82, 96, 116, 121, 150,
-    151, 163, 167,
+    0, 2, 3, 5, 8, 15, 18, 38, 44, 52, 53, 60, 68, 77, 79, 82, 96, 116, 121,
+    150, 151, 163, 167,
   ].includes(index)
     ? 894
     : screen
@@ -7697,6 +7697,7 @@ const compactIds = [
   138, 152, 157, 162, 175,
 ];
 export function Preview({ i, clean = true }) {
+  if (i === 52) return <TicketRouter />;
   if (i === 53) return <SequenceTimeline />;
   if (i === 38) return <Issues />;
   if (i === 44) return <Monitor />;
@@ -21453,6 +21454,533 @@ function HandoffMap({ i }) {
         })}
       </svg>
     </V>
+  );
+}
+
+function TicketRouter() {
+  const names = ["Billing", "Tech support", "Sales", "Support lead"];
+  const models = ["Claude Sonnet", "GPT-5", "Gemini 2.5 Flash"];
+  const colors = ["#aa6bff", "#24b7fc", "#54ce8d", "#666"];
+  const tickets = [
+    [
+      "Refund for order #4821",
+      "maria@northwind.io",
+      "My order was charged twice. Please refund the extra payment.",
+      [94, 12, 8, 5],
+      "Refund",
+      "Refunding order #4821",
+    ],
+    [
+      "Can't log in after reset",
+      "Jonas · Chat",
+      "I reset my password but still cannot sign in.",
+      [5, 90, 4, 8],
+      "Login",
+      "Checking the reset token",
+    ],
+    [
+      "Pricing for 300 seats",
+      "Acme · Ticket",
+      "Could we get a quote for 300 users with SSO?",
+      [18, 5, 92, 9],
+      "Enterprise",
+      "Drafting an offer for Acme",
+    ],
+    [
+      "Delete all my data",
+      "lena@fastmail.com",
+      "Please erase the data associated with my account.",
+      [19, 35, 5, 48],
+      "Privacy",
+      "Passing to the support lead",
+    ],
+    [
+      "Invoice address change",
+      "Kai · Chat",
+      "Use the updated billing address on our next invoice.",
+      [96, 0, 10, 0],
+      "Invoice",
+      "Updating the invoice address",
+    ],
+    [
+      "API returns 502",
+      "Bolt · Ticket",
+      "Our production API calls return a gateway error.",
+      [4, 88, 0, 0],
+      "Outage",
+      "Investigating the outage",
+    ],
+  ];
+  const [held, Hold] = state(false),
+    resuming = useRef(false);
+  const [stage, Stage] = state(0),
+    [focus, F] = state("in"),
+    [picked, P] = state(-1),
+    [open, O] = state(-1);
+  const [moving, Moving] = state(-1),
+    transfer = useRef(null);
+  useEffect(() => () => clearTimeout(transfer.current), []);
+  const [assign, Assign] = state({ 4: 0, 5: 1 }),
+    [pending, Pending] = state(null),
+    [notice, Notice] = state("");
+  const view = useRef(null),
+    nodes = useRef({}),
+    origin = useRef(""),
+    clock = useRef(null),
+    human = useRef(null);
+  const events = [
+    0, 2130, 3850, 4475, 7370, 9090, 9360, 12610, 14330, 14960, 17850, 19570,
+    23790,
+  ];
+  const curr = Math.floor((stage + 1) / 3),
+    routing = stage % 3 === 1 && curr < 4,
+    prev = curr - 1;
+  const incoming = tickets[curr],
+    group = (id) => assign[id] ?? id;
+  const ready = stage >= 11;
+  const waiting = [0, 1, 2, 3, 4, 5].filter(
+    (j) => (j < curr || j >= 4) && group(j) === 3,
+  );
+  const queue = (id) =>
+    [0, 1, 2, 3, 4, 5].filter(
+      (j) =>
+        j !== moving &&
+        group(j) === id &&
+        (j >= 4 || (j < curr && !(j === prev && stage % 3 === 2))),
+    );
+  const working = curr > 0 && !ready ? group(prev) : -1;
+  const keys = [
+    ...(!ready ? ["in"] : []),
+    "router",
+    ...[0, 1, 2].flatMap((j) => [
+      "agent" + j,
+      ...queue(j).map((v) => "ticket" + v),
+    ]),
+  ];
+  const tab = keys.includes(focus) ? focus : keys[0];
+  useEffect(() => {
+    if (held) {
+      resuming.current = true;
+      return;
+    }
+    if (resuming.current) {
+      if (
+        pending !== null ||
+        performance.now() >= clock.current + events[stage + 1]
+      )
+        clock.current =
+          performance.now() - events[stage] + (pending !== null ? 1370 : 0);
+      resuming.current = false;
+    }
+    if (clock.current === null) clock.current = performance.now() - 590;
+    let timer;
+    function run() {
+      if (stage === 11) {
+        if (view.current?.contains(document.activeElement)) {
+          timer = setTimeout(run, 400);
+          return;
+        }
+        clock.current = performance.now();
+        Stage(0);
+        F("in");
+        P(-1);
+        O(-1);
+        Assign({ 4: 0, 5: 1 });
+        Pending(null);
+        Notice("");
+      } else {
+        if (stage % 3 === 1) {
+          if (pending !== null) {
+            Assign((a) => ({ ...a, [curr]: pending }));
+            Pending(null);
+          }
+          F((x) => (x === "in" ? "ticket" + curr : x));
+          Notice("");
+        }
+        Stage(stage + 1);
+      }
+    }
+    timer = setTimeout(
+      run,
+      Math.max(0, clock.current + events[stage + 1] - performance.now()),
+    );
+    return () => clearTimeout(timer);
+  }, [stage, pending, held]);
+  useEffect(() => {
+    if (open < 0) return;
+    const close = (e) => {
+      if (
+        !human.current?.contains(e.target) &&
+        !nodes.current[origin.current]?.contains(e.target)
+      )
+        O(-1);
+    };
+    document.addEventListener("pointerdown", close);
+    return () => document.removeEventListener("pointerdown", close);
+  }, [open]);
+  function close(e) {
+    if (e?.detail) Hold(false);
+    O(-1);
+    const key = open < curr ? "ticket" + open : origin.current;
+    nodes.current[key]?.focus({ preventScroll: true });
+  }
+  function attrs(id, title, task = -1, agent = -1) {
+    function activate(el) {
+      el.focus({ preventScroll: true });
+      if (task !== -1) {
+        Notice("");
+        origin.current = id;
+        O(open === task ? -1 : task);
+      } else {
+        O(-1);
+        if (agent !== -1) P(agent === picked ? -1 : agent);
+      }
+    }
+    return {
+      ref: (el) => (nodes.current[id] = el),
+      tabIndex: tab === id ? 0 : -1,
+      "aria-label": title,
+      "aria-expanded": task !== -1 ? open === task : undefined,
+      "aria-pressed": agent !== -1 ? picked === agent : undefined,
+      onFocus: () => F(id),
+      onClick: (e) => activate(e.currentTarget),
+      onKeyDown: (e) => {
+        const j = keys.indexOf(id),
+          l = keys.length;
+        const k = {
+          ArrowDown: (j + 1) % l,
+          ArrowRight: (j + 1) % l,
+          ArrowUp: (j + l - 1) % l,
+          ArrowLeft: (j + l - 1) % l,
+          Home: 0,
+          End: l - 1,
+        }[e.key];
+        if (k !== undefined) {
+          e.preventDefault();
+          e.stopPropagation();
+          O(-1);
+          nodes.current[keys[k]]?.focus({ preventScroll: true });
+        }
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          activate(e.currentTarget);
+        }
+      },
+    };
+  }
+  function route(j) {
+    if (open === curr) {
+      Pending(j);
+      if (held && document.activeElement?.matches(":focus-visible") === false)
+        Hold(false);
+    } else if (group(open) !== j) {
+      clearTimeout(transfer.current);
+      Moving(open);
+      Assign((a) => ({ ...a, [open]: j }));
+      transfer.current = setTimeout(() => Moving(-1), j === 1 ? 230 : 570);
+    }
+    Notice("Moved to " + names[j]);
+  }
+  const selected = tickets[open],
+    addressed = open >= 4 || open < curr;
+  const candidates = selected
+    ? [0, 1, 2, 3].sort((a, b) => selected[3][b] - selected[3][a])
+    : [];
+  const dest = group(open),
+    shift = moving === open || (open === prev && stage % 3 === 2);
+  const slot = dest === 3 ? -1 : Math.max(0, queue(dest).indexOf(open));
+  const moved =
+    addressed &&
+    dest !== 3 &&
+    dest !== (open === 4 ? 0 : open === 5 ? 1 : open);
+  const location =
+    origin.current === "in" && (!addressed || dest === 3)
+      ? [566, notice ? 18 : 10]
+      : dest === 3
+        ? [open === 5 ? 573 : 315, 456]
+        : [
+            dest === 2
+              ? 330
+              : dest === 1
+                ? moved
+                  ? 571
+                  : 573
+                : moved
+                  ? 314
+                  : 315,
+            456 +
+              (moved ? -3 : 0) +
+              78 * (moving === open && open === 5 && dest === 0 ? 1 : slot),
+          ];
+  if (shift && dest !== 3 && addressed) {
+    location[0] = [312, 569, 332][dest];
+    location[1] = 450 + (moving === 5 && dest === 0 ? 78 : 0);
+  }
+  const label = (s, c) => (
+    <span className="rtBadge" style={{ color: c }}>
+      {s}
+    </span>
+  );
+  const brand = (s, m, c) => (
+    <div className="rtHead">
+      <i style={{ color: c }}>{m.includes("@") ? "✉" : "⠿"}</i>
+      <div>
+        <strong>{s}</strong>
+        <small>{m}</small>
+      </div>
+    </div>
+  );
+  const meter = (v, c) => (
+    <div className="rtTrack">
+      <i style={{ width: v + "%", background: c }} />
+    </div>
+  );
+  const percent =
+    curr < 4 && routing
+      ? incoming[3][curr]
+      : curr
+        ? tickets[prev][3][prev]
+        : 96;
+  return (
+    <div
+      ref={view}
+      className="rtDemo"
+      onKeyDownCapture={(e) => {
+        if (
+          [
+            "Enter",
+            " ",
+            "ArrowDown",
+            "ArrowLeft",
+            "ArrowRight",
+            "ArrowUp",
+            "Home",
+            "End",
+            "Tab",
+          ].includes(e.key)
+        )
+          Hold(true);
+      }}
+      onBlur={(e) => {
+        if (!view.current?.contains(e.relatedTarget)) Hold(false);
+      }}
+      onPointerDownCapture={(e) => {
+        if (!human.current?.contains(e.target)) Hold(false);
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") {
+          e.stopPropagation();
+          if (open !== -1) close();
+        }
+      }}
+    >
+      <div className="rtTitle">
+        <strong>Support inbox</strong>
+        {routing && <span>1 routing</span>}
+        {waiting.length > 0 && <span>{waiting.length} needs you</span>}
+        {2 + curr - waiting.length} routed
+      </div>
+      <svg
+        width="760"
+        height="298"
+        viewBox="0 0 760 298"
+        className="rtLinks"
+        aria-hidden="true"
+      >
+        <g
+          style={{
+            stroke: routing ? "#5aafff" : "#9dd3ff",
+            opacity: picked >= 0 ? 0.5 : 1,
+          }}
+          stroke="#9dd3ff"
+          strokeWidth="1.2"
+          fill="none"
+        >
+          <path d="M380 0V42M380 156V196M380 156V167Q380 176 372 176H131Q122 176 122 185V196M380 156V167Q380 176 388 176H629Q638 176 638 185V196M492 99H760" />
+          {[0, 156].map((y) => (
+            <circle key={y} cx="380" cy={y} r="3" fill="white" />
+          ))}
+        </g>
+      </svg>
+      <div className="rtHuman">Human {waiting.length || ""}</div>
+      {!ready ? (
+        <div
+          key={"incoming-" + curr}
+          className="rtCard rtIncoming"
+          {...attrs(
+            "in",
+            incoming[0] +
+              ", from " +
+              incoming[1] +
+              ": " +
+              (routing ? "Routing, " + percent + "% sure" : "New"),
+            curr,
+          )}
+        >
+          {brand(incoming[0], incoming[1], "#727272")}
+          {label(routing ? "◌ Routing" : "New", "#198ae8")}
+          <p>{incoming[2]}</p>
+          <small>{routing ? "Matching an agent…" : "In the queue"}</small>
+        </div>
+      ) : (
+        <div className="rtEmpty">Waiting for the next request</div>
+      )}
+      <div
+        className="rtCard rtDispatcher"
+        data-busy={routing || curr > 0}
+        {...attrs(
+          "router",
+          "Router, Claude Haiku: " +
+            (routing
+              ? "Routing, Reading “" + incoming[0] + "”"
+              : "Idle, Waiting for requests"),
+        )}
+      >
+        {brand("Router", "Claude Haiku", "#338aff")}
+        {label(routing ? "◌ Routing" : "Idle", routing ? "#198ae8" : "#777")}
+        <p>
+          {routing ? "Reading “" + incoming[0] + "”" : "Waiting for requests"}
+        </p>
+        <section>
+          {meter(percent, "#4385ff")}
+          {percent}% sure
+        </section>
+        <small>↳　{tickets[routing ? curr : curr ? prev : 4][0]}</small>
+      </div>
+      <div className="rtAgents">
+        {names.slice(0, 3).map((s, j) => {
+          const active = working === j,
+            items = queue(j),
+            status = active ? tickets[prev][5] : "Waiting for work";
+          return (
+            <div key={s} style={{ "--agent": colors[j] }}>
+              <div
+                className="rtCard rtTeam"
+                {...attrs(
+                  "agent" + j,
+                  s +
+                    ", " +
+                    models[j] +
+                    ": " +
+                    (active ? "Working" : "Idle") +
+                    ", " +
+                    status,
+                  -1,
+                  j,
+                )}
+              >
+                {brand(s, models[j], colors[j])}
+                {label(
+                  active ? "Working" : "◌",
+                  active ? colors[j] : "#696969",
+                )}
+                <p>{status}</p>
+                <section>
+                  {meter(
+                    Math.min(100, items.length * 20 + (j === 1 ? 15 : 0)),
+                    colors[j],
+                  )}
+                  {items.length} in queue
+                </section>
+                <small>
+                  ↳　{items.length ? tickets[items[0]][0] : "Nothing yet"}
+                </small>
+              </div>
+              <div className="rtQueue">
+                <header>
+                  Task queue <span>{items.length}</span>
+                </header>
+                {items.map((id) => {
+                  const [title, who, copy, rates, tag] = tickets[id];
+                  return (
+                    <div
+                      className="rtCard rtTicket"
+                      key={id}
+                      {...attrs(
+                        "ticket" + id,
+                        title +
+                          ", from " +
+                          who +
+                          ", in " +
+                          s +
+                          "'s inbox" +
+                          ((id === 4 ? 0 : id === 5 ? 1 : id) === j
+                            ? ", " + rates[j] + "% sure"
+                            : ""),
+                        id,
+                      )}
+                    >
+                      <strong>{title}</strong>
+                      <section>
+                        {who}
+                        <b>{rates[j]}%</b>
+                      </section>
+                      {label(tag, id === 5 ? "#e54444" : "#686868")}
+                    </div>
+                  );
+                })}
+                {!items.length && <p>No tasks yet</p>}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      {selected && (
+        <div
+          key={"popup-" + open}
+          ref={human}
+          role="dialog"
+          aria-label={selected[0]}
+          className="rtDetails"
+          style={{
+            transition: shift ? "none" : undefined,
+            left: location[0],
+            top: location[1],
+            height: !addressed && !notice ? 249 : 233,
+          }}
+        >
+          <strong>{selected[0]}</strong>
+          <button aria-label="Close" onClick={close}>
+            ×
+          </button>
+          <p>{selected[2]}</p>
+          <div>
+            {candidates.map((j) => {
+              const score = addressed ? selected[3][j] : 0,
+                sent = addressed && group(open) === j;
+              return (
+                <button
+                  key={j}
+                  aria-label={
+                    (sent ? "Sent to " : "Send to ") +
+                    names[j] +
+                    (score ? ", " + score + "%" : "")
+                  }
+                  aria-pressed={sent}
+                  onClick={() => route(j)}
+                >
+                  <i style={{ color: colors[j] }}>⠿</i>
+                  {names[j]}
+                  {meter(score, colors[j])}
+                  <span>{score ? score + "%" : "—"}</span>
+                </button>
+              );
+            })}
+          </div>
+          <small>
+            {notice ||
+              [
+                "An order number and a duplicate charge point to a billing problem.",
+                "Login problems go to technical support.",
+                "Enterprise pricing is handled by sales.",
+                "A person must review this request.",
+                "Invoice changes go to billing.",
+                "Gateway errors need technical support.",
+              ][open]}
+          </small>
+        </div>
+      )}
+    </div>
   );
 }
 
