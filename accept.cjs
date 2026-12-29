@@ -94,6 +94,59 @@ const cat = require("./catalog.json");
         assert.ok(await entry.evaluate((n) => n === document.activeElement));
       }
     }
+    for (const id of [226, 230]) {
+      await go(id);
+      const input = root.getByRole("textbox", { name: "Message" });
+      await tap("Voice input");
+      await button("Discard recording").press("Enter");
+      assert.equal(await input.inputValue(), "");
+      assert.ok(await input.evaluate((e) => e === document.activeElement));
+      await button("Voice input").press("Enter");
+      await page.waitForTimeout(1150);
+      await tap("Use recording");
+      assert.match(await input.inputValue(), /^Draft a short/);
+      assert.ok(await input.evaluate((e) => e === document.activeElement));
+    }
+    {
+      await go(226);
+      const graph = root.locator(".rfGraph");
+      const cards = graph.getByRole("listitem");
+      assert.equal(await cards.count(), 5);
+      for (const card of await cards.all()) {
+        await card.press("Enter");
+        await button("Close").press("Enter");
+        await root.locator(".rfDetails").waitFor({ state: "hidden" });
+      }
+      await cards.first().press("ArrowRight");
+      assert.ok(
+        await cards.nth(1).evaluate((e) => e === document.activeElement),
+      );
+      await page.keyboard.press("ArrowUp");
+      assert.ok(
+        await cards.first().evaluate((e) => e === document.activeElement),
+      );
+      const size = async () =>
+        Math.round((await cards.first().boundingBox()).width);
+      const initial = await size();
+      await tap("Zoom out");
+      await page.waitForTimeout(680);
+      assert.ok((await size()) < initial);
+      await tap("Fit to view");
+      await page.waitForTimeout(680);
+      assert.equal(await size(), initial);
+      await tap("Run again");
+      await tap("Connect");
+      await tap("Retry");
+      await button("Review").click({ timeout: 15000 });
+      await tap("Shorten it to 8 slides");
+      assert.equal(await cards.last().getAttribute("tabindex"), "0");
+      await button("Skip").waitFor();
+      await root
+        .locator(".rfHead")
+        .getByRole("button", { name: "New chat" })
+        .click();
+      await page.waitForURL("**#assistant-home");
+    }
     await go(0);
     await tap("Next agent");
     await root.getByRole("group", { name: /Agents, 5 of 7/ }).waitFor();
@@ -1233,7 +1286,7 @@ const cat = require("./catalog.json");
     assert.ok(leftNode.x + leftNode.width < rightNode.x);
 
     assert.deepEqual(errors, []);
-    console.log("92 interaction scenarios passed");
+    console.log("95 interaction scenarios passed");
   } finally {
     await browser.close();
   }

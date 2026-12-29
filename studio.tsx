@@ -2858,6 +2858,563 @@ function Block({ i }) {
     </V>
   );
 }
+const reportTeam = [
+  "Orchestrator",
+  "Research",
+  "Analyst",
+  "Writer",
+  "Publisher",
+];
+const reportJobs = [
+  "Plans and hands out",
+  "Pulls the numbers",
+  "Builds the charts",
+  "Drafts the slides",
+  "Checks and sends",
+];
+const reportModels = [
+  "Opus 5.5",
+  "Sonnet 5.5",
+  "Sonnet 5.5",
+  "Sonnet 5.5",
+  "Haiku 5.5",
+];
+const reportTones = ["#007bff", "#0098ff", "#9149eb", "#04bc8a", "#fa5696"];
+const reportRequest = "Prepare the Q4 board report and send it to the board";
+function ReportFlow() {
+  const [tick, Tick] = state(0),
+    [question, Question] = state(reportRequest),
+    [shown, Show] = state(-1),
+    [tab, Tab] = state(0),
+    [zoom, Zoom] = state(1),
+    [xy, XY] = state([0, 0]),
+    [choice, Choose] = state({}),
+    [text, T] = state(""),
+    [dragging, Drag] = state(false);
+  const cards = useRef([]),
+    track = useRef(null),
+    drag = useRef(null),
+    chat = useRef(null),
+    buttons = useRef(null);
+  const times = [
+    340,
+    625,
+    790,
+    180,
+    1240,
+    800,
+    430,
+    0,
+    !choice[1] ? 940 : 0,
+    930,
+    choice[1] ? 510 : 190,
+    1180,
+    390,
+    0,
+    choice[2] ? 790 : 990,
+    choice[2] ? 170 : 1080,
+    750,
+    110,
+    1500,
+    925,
+    155,
+    1140,
+    635,
+    370,
+    0,
+    610,
+    265,
+    390,
+    0,
+  ];
+  useEffect(() => {
+    if ([7, 13, 24, 28].includes(tick)) return;
+    const handle = setTimeout(
+      () =>
+        Tick((t) =>
+          t === 8 && choice[1] ? 10 : t === 15 && choice[2] ? 17 : t + 1,
+        ),
+      times[tick],
+    );
+    return () => clearTimeout(handle);
+  }, [tick, choice]);
+  const paused =
+    tick === 6 || tick === 7
+      ? 1
+      : tick === 12 || tick === 13
+        ? 2
+        : tick === 23 || tick === 24
+          ? 4
+          : -1;
+  const issues = {
+    1: [
+      "HubSpot isn't connected",
+      "Needed for the forecast slide",
+      "Connect",
+      "Skip",
+      "Connect HubSpot",
+      "Skip the pipeline",
+    ],
+    2: [
+      "Stripe rate-limited the export",
+      "429 · Too many requests. Try again in 20s",
+      "Retry",
+      "Skip",
+      "Retry now",
+      "Skip the monthly chart",
+    ],
+    4: [
+      "Send to 6 board members?",
+      "Board deck Q4.pdf · 12 slides",
+      "Send",
+      "Review",
+      "Approve & send",
+      "Review first",
+    ],
+  };
+  const completed =
+    Number(tick >= 10) +
+    Number(tick >= 17) +
+    Number(tick >= 20) +
+    Number(tick >= 26);
+  const jobs = [
+    [
+      "Reading the request",
+      "Planning – 4 agents, 1 hand-off",
+      "Watching the agents",
+    ],
+    [
+      "Pulling Q4 revenue from Stripe",
+      "Pulling the pipeline from HubSpot",
+      "Matching 41 deals to accounts",
+    ],
+    [
+      "Revenue by month, against plan",
+      ...(choice[2] ? [] : ["Pipeline forecast for Q1"]),
+      "The 3 headline numbers",
+    ],
+    ["Drafting 12 slides", "Speaker notes for each slide"],
+    [
+      "Checking every number against Stripe",
+      choice[4]
+        ? "Saving a draft for review"
+        : "Emailing the deck to the board",
+    ],
+  ];
+  const done = [
+    tick >= 27 ? 3 : tick >= 3 ? 2 : tick >= 2 ? 1 : 0,
+    tick >= 10 ? (choice[1] ? 1 : 3) : tick >= 9 ? 2 : tick >= 5 ? 1 : 0,
+    tick >= 17 ? (choice[2] ? 1 : 3) : tick >= 16 ? 2 : tick >= 15 ? 1 : 0,
+    tick >= 20 ? 2 : tick >= 19 ? 1 : 0,
+    tick >= 26 ? 2 : tick >= 22 ? 1 : 0,
+  ];
+  function data(j) {
+    const active = tick >= [1, 4, 11, 18, 21][j],
+      ok = tick >= [27, 10, 17, 20, 26][j];
+    const status = ok
+      ? "Done"
+      : j === paused
+        ? j === 2
+          ? "Failed"
+          : "Needs you"
+        : active
+          ? "Working"
+          : tick < 4
+            ? "Idle"
+            : "Queued";
+    const model = reportJobs[j] + " · " + reportModels[j];
+    const title =
+      reportTeam[j] +
+      ", " +
+      reportJobs[j] +
+      ", " +
+      status +
+      (j === paused ? ": " + issues[j][0] : "");
+    const steps = active
+      ? jobs[j].slice(0, ok && choice[j] && j < 3 ? 2 : done[j] + 1)
+      : [];
+    return { status, model, title, steps, active, ok };
+  }
+  function reset(msg = question) {
+    Show(-1);
+    Tick(0);
+    Choose({});
+    Question(msg);
+    Zoom(1);
+    XY([0, 0]);
+    T("");
+  }
+  function respond(j, skip, small) {
+    if (j !== paused) return;
+    if (small) Tab(j);
+    Choose((v) => ({ ...v, [j]: skip }));
+    Tick(j === 1 ? (skip ? 10 : 8) : j === 2 ? 14 : 25);
+  }
+  function select(j) {
+    Show((v) => (v === j ? -1 : j));
+    Tab(j);
+  }
+  const focus = (j) => {
+    Tab(j);
+    cards.current[j]?.focus({ preventScroll: true });
+  };
+  function key(e, j) {
+    const k = e.key;
+    if (
+      ![
+        "ArrowUp",
+        "ArrowDown",
+        "ArrowLeft",
+        "ArrowRight",
+        "Enter",
+        " ",
+        "Escape",
+      ].includes(k)
+    )
+      return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (k === "Escape") return Show(-1);
+    if (k === "Enter" || k === " ") return select(j);
+    focus(
+      k === "ArrowUp"
+        ? 0
+        : k === "ArrowDown"
+          ? j || 1
+          : k === "ArrowLeft"
+            ? Math.max(0, j - 1)
+            : Math.min(4, j + 1),
+    );
+  }
+  const update = (z) => Zoom(Math.min(2.36, Math.max(0.414, z)));
+  const mark = (j) => (
+    <i className="rfMark" style={{ color: reportTones[j] }} />
+  );
+  const tag = (s) => (
+    <span className="rfTag" data-status={s}>
+      {s}
+    </span>
+  );
+  const actions = (j, small = false) => (
+    <div className="rfChoose">
+      {[0, 1].map((k) => (
+        <button key={k} onClick={() => respond(j, !!k, small)}>
+          {issues[j][(small ? 2 : 4) + k]}
+        </button>
+      ))}
+    </div>
+  );
+  const details = (j, full = false) => {
+    const { steps, ok } = data(j);
+    return (
+      <div className="rfSteps">
+        {steps.length ? (
+          steps.map((s, k) => {
+            const finished = k < done[j],
+              status = finished
+                ? "Done"
+                : ok
+                  ? "Skipped"
+                  : j === paused
+                    ? j === 2
+                      ? "Failed"
+                      : "Waiting"
+                    : "Now";
+            return (
+              <div key={k} data-state={status}>
+                <i />
+                {s}
+                {full && <span>{status}</span>}
+              </div>
+            );
+          })
+        ) : (
+          <span>{tick < 4 ? "Nothing yet" : "Waits for its turn"}</span>
+        )}
+      </div>
+    );
+  };
+  const info = shown === -1 ? null : data(shown);
+  useLayoutEffect(() => {
+    if (chat.current) chat.current.scrollTop = chat.current.scrollHeight;
+  }, [tick, choice]);
+  useEffect(() => {
+    const el = track.current;
+    const wheel = (e) => {
+      e.preventDefault();
+      if (e.ctrlKey || e.metaKey)
+        Zoom((z) =>
+          Math.max(0.414, Math.min(2.36, z * Math.exp(-e.deltaY / 410))),
+        );
+      else XY((v) => [v[0] - e.deltaX * 0.9, v[1] - e.deltaY * 0.9]);
+    };
+    el.addEventListener("wheel", wheel, { passive: false });
+    return () => el.removeEventListener("wheel", wheel);
+  }, []);
+  return (
+    <div
+      className="reportFlow"
+      onKeyDown={(e) => {
+        if (e.key === "Escape") e.stopPropagation();
+      }}
+    >
+      <div className="rfSidebar">
+        <div className="rfHead">
+          {mark(0)} Assistant {space}
+          <button aria-label="History">
+            <G n={23} />
+          </button>
+          <button
+            aria-label="New chat"
+            onClick={(e) => {
+              if (e.currentTarget.closest(".detail"))
+                window.dispatchEvent(
+                  new CustomEvent("gallery:navigate", { detail: 236 }),
+                );
+              else reset(reportRequest);
+            }}
+          >
+            <G n={16} />
+          </button>
+        </div>
+        <div className="rfMessages" ref={chat}>
+          <div className="rfHuman">{question}</div>
+          {tick >= 2 && (
+            <p>
+              On it. Research will collect the figures, Analyst will chart them,
+              Writer will build the deck and Publisher will check it. I’ll flag
+              any decisions for you.
+            </p>
+          )}
+          {[1, 2, 4].map(
+            (j, k) =>
+              tick >= [7, 13, 24][k] && (
+                <React.Fragment key={j}>
+                  <p>
+                    {
+                      [
+                        "Research needs HubSpot for the Q4 pipeline. Connect it or leave the forecast out.",
+                        "Stripe paused the export. Analyst can retry or omit the monthly chart.",
+                        "All 12 slides are ready. Publisher checked the figures and needs approval to email six board members.",
+                      ][k]
+                    }
+                  </p>
+                  <div className="rfNote">
+                    <button
+                      onClick={() => {
+                        Show(j);
+                        Tab(j);
+                      }}
+                    >
+                      {mark(j)}
+                      {reportTeam[j]}
+                      <G n={21} z={12} />
+                    </button>
+                    {paused === j ? (
+                      <>
+                        <b>{issues[j][0]}</b>
+                        {actions(j)}
+                      </>
+                    ) : (
+                      <span>✓ {issues[j][choice[j] ? 5 : 4]}</span>
+                    )}
+                  </div>
+                </React.Fragment>
+              ),
+          )}
+          {tick === 28 && (
+            <>
+              <p>
+                {choice[4]
+                  ? "The draft is ready to review. You can edit it before sending."
+                  : "The board report is ready. The delivery step is complete."}
+              </p>
+              <button className="rfDocument">
+                Board deck Q4.pdf <span>12 slides</span>
+              </button>
+              {(choice[4]
+                ? ["Shorten it to 8 slides", "Send it now"]
+                : ["Summarize what the board will ask", "Schedule a follow-up"]
+              ).map((s) => (
+                <button key={s} className="rfPrompt" onClick={() => reset(s)}>
+                  {s}
+                </button>
+              ))}
+            </>
+          )}
+        </div>
+        <div className="tightcomposer">
+          <Composer
+            screen={226}
+            text={text}
+            T={T}
+            send={() => text.trim() && reset(text.trim())}
+          />
+        </div>
+      </div>
+      <div
+        className="rfBoard"
+        ref={track}
+        onPointerDown={(e) => {
+          if (
+            e.button !== 0 ||
+            e.target.closest("button,[role=listitem],.rfDetails")
+          )
+            return;
+          drag.current = [e.clientX, e.clientY, ...xy];
+          e.currentTarget.setPointerCapture(e.pointerId);
+          Drag(true);
+        }}
+        onPointerMove={(e) => {
+          if (!drag.current) return;
+          const [a, b, x, y] = drag.current,
+            scale =
+              track.current.getBoundingClientRect().width /
+              track.current.offsetWidth;
+          XY([
+            x + ((e.clientX - a) * 0.615) / scale,
+            y + ((e.clientY - b) * 0.615) / scale,
+          ]);
+        }}
+        onLostPointerCapture={() => {
+          drag.current = null;
+          Drag(false);
+        }}
+      >
+        <div className="rfTop">
+          <span>
+            <G n={22} z={12} />
+            {question}
+          </span>
+          {space}
+          <span>{completed}/4 done</span>
+          {paused > 0 && tag(data(paused).status)}
+        </div>
+        <div
+          role="list"
+          aria-label="Agents"
+          className="rfGraph"
+          style={{
+            transform:
+              "translate(" + xy[0] + "px," + xy[1] + "px) scale(" + zoom + ")",
+            transition: dragging ? "none" : undefined,
+          }}
+        >
+          <svg width="820" height="93" viewBox="0 0 820 93" aria-hidden="true">
+            {[1, 2, 3, 4].map((j, k) => (
+              <path
+                key={j}
+                d={
+                  "M410 0V25 Q410 34 " +
+                  (k < 2 ? 401 : 419) +
+                  " 34H" +
+                  (95 + 210 * k + (k < 2 ? 9 : -9)) +
+                  "Q" +
+                  (95 + k * 210) +
+                  " 34 " +
+                  (95 + k * 210) +
+                  " 43V70"
+                }
+                fill="none"
+                stroke={
+                  data(j).ok ? "#57bf95" : data(j).active ? "#7abfff" : "#ddd"
+                }
+                strokeWidth="1.3"
+              />
+            ))}
+          </svg>
+          {reportTeam.map((name, j) => {
+            const d = data(j);
+            return (
+              <div
+                key={j}
+                className="rfSlot"
+                style={{ left: j ? 210 * (j - 1) : 315, top: j ? 182 : 0 }}
+              >
+                <div
+                  role="listitem"
+                  ref={(e) => (cards.current[j] = e)}
+                  tabIndex={j === tab ? 0 : -1}
+                  aria-label={d.title}
+                  data-stage={d.status}
+                  onFocus={() => Tab(j)}
+                  onClick={() => select(j)}
+                  onKeyDown={(e) => key(e, j)}
+                >
+                  <div className="rfName">
+                    {mark(j)}
+                    {name}
+                    {space}
+                    {tag(d.status)}
+                  </div>
+                  <div className="rfCaption">
+                    {d.model}
+                    {d.active ? " · " + done[j] + "/" + d.steps.length : ""}
+                  </div>
+                  {details(j)}
+                </div>
+                {j === paused && (
+                  <div className="rfIssue">
+                    <b>{issues[j][0]}</b>
+                    <div>{issues[j][1]}</div>
+                    {actions(j, true)}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+        {info && (
+          <div className="rfDetails">
+            <div className="rfName">
+              {mark(shown)}
+              {reportTeam[shown]}
+              {space}
+              <button aria-label="Close" onClick={() => Show(-1)}>
+                ×
+              </button>
+            </div>
+            <div>
+              {info.model} · {tag(info.status)}
+            </div>
+            <small>
+              STEPS {done[shown]}/{info.steps.length}
+            </small>
+            {details(shown, true)}
+            {shown === paused && (
+              <div className="rfNote">
+                <b>{issues[shown][0]}</b>
+                <p>{issues[shown][1]}</p>
+                {actions(shown)}
+              </div>
+            )}
+          </div>
+        )}
+        <div className="rfZoom" ref={buttons}>
+          <button aria-label="Zoom out" onClick={() => update(zoom / 1.2)}>
+            −
+          </button>
+          <button aria-label="Zoom in" onClick={() => update(zoom * 1.2)}>
+            +
+          </button>
+          <button
+            aria-label="Fit to view"
+            onClick={() => {
+              Zoom(1);
+              XY([0, 0]);
+            }}
+          >
+            ↔
+          </button>
+          <button aria-label="Run again" onClick={() => reset()}>
+            ⟳
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Integrations({ i }) {
   const groups = split(
     "Analytics|Automation|Billing|Communication|CRM|Design|Development|Docs|Product|Scheduling|Storage",
@@ -5392,7 +5949,14 @@ function Composer({
   function finish() {
     const words =
       "Draft a short update for the team about this week's progress".split(" ");
-    const count = Math.floor((performance.now() - started.current) / 320);
+    const count = Math.floor(
+      Math.max(
+        0,
+        performance.now() -
+          started.current -
+          ([226, 230].includes(screen) ? 12 : 0),
+      ) / 320,
+    );
     if (!count) {
       Vc(false);
       return;
@@ -5470,7 +6034,7 @@ function Composer({
             <span className="trunc">{policy}</span>
           </B>
           {space}
-          {(rec || screen === 227 || screen === 15) && (
+          {(rec || [15, 226, 227, 230].includes(screen)) && (
             <R
               c="recordControls"
               inert={!rec}
@@ -5493,7 +6057,11 @@ function Composer({
                   if (screen === 15) Announce("Recording discarded.");
                 }}
                 style={
-                  screen === 15 ? undefined : { transitionDuration: "160ms" }
+                  screen === 15
+                    ? undefined
+                    : [226, 230].includes(screen)
+                      ? { transition: "background-color 160ms ease" }
+                      : { transitionDuration: "160ms" }
                 }
               >
                 ×
@@ -5501,7 +6069,15 @@ function Composer({
               <B
                 aria-label="Use recording"
                 act={finish}
-                style={{ transitionDuration: "160ms" }}
+                style={
+                  [226, 230].includes(screen)
+                    ? {
+                        transition: "none",
+                        background: "#161616",
+                        color: "#fff",
+                      }
+                    : { transitionDuration: "160ms" }
+                }
               >
                 ✓
               </B>
@@ -13033,6 +13609,7 @@ function Issues() {
 }
 
 function Conversation({ i }) {
+  if (i === 226) return <ReportFlow />;
   if (i === 227) return <ConnectionDemo />;
   const [helpful, Vt] = state(false),
     [seed, Re] = state(0),
