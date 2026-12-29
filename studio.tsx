@@ -7587,7 +7587,7 @@ function Frame({ index, clean, big }) {
     el = useRef(null),
     inner = useRef(null);
   const base = [
-    0, 2, 3, 5, 8, 15, 18, 38, 44, 52, 53, 60, 68, 77, 79, 82, 96, 116, 121,
+    0, 2, 3, 5, 8, 15, 18, 38, 42, 44, 52, 53, 60, 68, 77, 79, 82, 96, 116, 121,
     150, 151, 163, 167,
   ].includes(index)
     ? 894
@@ -7697,6 +7697,7 @@ const compactIds = [
   138, 152, 157, 162, 175,
 ];
 export function Preview({ i, clean = true }) {
+  if (i === 42) return <Mailroom />;
   if (i === 52) return <TicketRouter />;
   if (i === 53) return <SequenceTimeline />;
   if (i === 38) return <Issues />;
@@ -16602,6 +16603,580 @@ function LiveSession({ solo = false }) {
           step={step}
           filter={filter}
         />
+      )}
+    </div>
+  );
+}
+
+function Mailroom() {
+  const teams = ["Billing", "Support", "Sales", "You"];
+  const palette = ["#fd4391", "#4286ff", "#06bcaa", "#fd4391"];
+  const messages = [
+    [
+      "Charged twice for March",
+      "Lena Park",
+      "Stripe",
+      "1m",
+      0,
+      "Refunds",
+      "double charge",
+      "My card was charged twice on March 3rd for the same Pro plan.",
+    ],
+    [
+      "Need a VAT invoice for Q1",
+      "Northwind Ops",
+      "Gmail",
+      "3m",
+      0,
+      "Invoices",
+      "invoice",
+      "Our finance team needs a VAT invoice covering January to March.",
+    ],
+    [
+      "Reset link never arrives",
+      "Tomás Ruiz",
+      "Intercom",
+      "4m",
+      1,
+      "Account access",
+      "login",
+      "I requested a reset link three times, nothing arrives – not even in spam.",
+    ],
+    [
+      "Can we pause instead of cancel?",
+      "Dana Okafor",
+      "Gmail",
+      "5m",
+      3,
+      "You",
+      "Not sure which team",
+      "We'd like to pause our plan for two months instead of cancelling. Is that possible?",
+    ],
+    [
+      "Export crashes on large files",
+      "#eng-alerts",
+      "Slack",
+      "6m",
+      1,
+      "Bug triage",
+      "crash",
+      "Exports over 50 MB crash with a 502 since yesterday's release.",
+    ],
+    [
+      "Pricing for 40 seats?",
+      "Aiko Tanaka",
+      "HubSpot",
+      "now",
+      2,
+      "New leads",
+      "40 seats",
+      "What would 40 seats cost on the annual plan, and is SSO included?",
+    ],
+    [
+      "Our plan renews next week",
+      "Bram de Vries",
+      "Gmail",
+      "now",
+      2,
+      "Renewals",
+      "renewal",
+      "Our plan renews on the 18th – we'd like to move to annual billing first.",
+    ],
+    [
+      "Locked out after 2FA change",
+      "Sofia Marin",
+      "Gmail",
+      "now",
+      1,
+      "Account access",
+      "2FA",
+      "I changed phones and now the 2FA codes don't work anymore.",
+    ],
+    [
+      "Invoice shows wrong address",
+      "#billing-ops",
+      "Slack",
+      "20m",
+      0,
+      "Invoices",
+      "invoice",
+      "The address on invoice INV-2041 is our old office. Can you reissue it?",
+    ],
+    [
+      "Refund for a cancelled seat",
+      "Mia Lindqvist",
+      "Gmail",
+      "1h",
+      0,
+      "Refunds",
+      "refund",
+      "I cancelled one of our five seats on the 2nd but was still billed for it this month.",
+    ],
+    [
+      "CSV import drops rows",
+      "ENG-2171",
+      "Linear",
+      "12m",
+      1,
+      "Bug triage",
+      "bug report",
+      "Importing a 20k-row CSV silently drops about 300 rows at the end.",
+    ],
+    [
+      "SSO login loops back",
+      "Kai Fischer",
+      "Intercom",
+      "40m",
+      1,
+      "Account access",
+      "login",
+      "Since this morning our SSO login sends everyone back to the sign-in page.",
+    ],
+    [
+      "Demo for our team?",
+      "Helio Labs",
+      "HubSpot",
+      "35m",
+      2,
+      "New leads",
+      "new team",
+      "We're a team of 12 designers and would love a walkthrough this week.",
+    ],
+  ];
+  const [phase, setPhase] = state(0),
+    [opened, open] = state(-1);
+  const frame = useRef(null),
+    places = useRef(new Map());
+  useLayoutEffect(() => {
+    const prev = places.current;
+    const next = new Map();
+    frame.current.querySelectorAll(".mlAction").forEach((el) => {
+      const pos = el.getBoundingClientRect().top;
+      next.set(el, pos);
+      if (prev.has(el)) {
+        const offset =
+          (prev.get(el) - pos) /
+          (frame.current.getBoundingClientRect().width / 756 || 1);
+        if (Math.abs(offset) > 6)
+          el.animate(
+            [
+              { transform: "translateY(" + offset + "px)" },
+              { transform: "translateY(0)" },
+            ],
+            { duration: 460, easing: "cubic-bezier(.32,.72,.24,1)" },
+          );
+      }
+    });
+    places.current = next;
+  }, [phase]);
+  const origin = useRef(null),
+    dialog = useRef(null),
+    dismiss = useRef(null);
+  useEffect(() => {
+    let timer;
+    let anchor = performance.now() + 1050;
+    function tick() {
+      const time = performance.now() - anchor;
+      const step = Math.floor(time / 1300) % 19;
+      setPhase(Math.min(step + 1, 17));
+      timer = setTimeout(tick, 1301 - (time % 1300));
+    }
+    timer = setTimeout(tick, 1052);
+    return () => clearTimeout(timer);
+  }, []);
+  useLayoutEffect(() => {
+    if (opened >= 0) dialog.current?.focus({ preventScroll: true });
+  }, [opened]);
+  const n = phase ? Math.floor((phase - 1) / 2) : 1,
+    reading = phase % 2 === 1,
+    idle = n === 8;
+  const current = messages[n];
+  const next = Array.from(
+    { length: Math.min(7 - n, reading ? 3 : 4) },
+    (_, j) => n + j + 1,
+  ).reverse();
+  const complete = [
+    ...Array.from({ length: n }, (_, j) => n - 1 - j),
+    10,
+    8,
+    9,
+    11,
+    12,
+  ];
+  const history = complete.slice(0, 2);
+  const description = idle
+    ? "0 waiting in the inbox"
+    : reading
+      ? "Dispatcher is reading “" + current[0] + "”"
+      : n === 3
+        ? "Dispatcher isn’t sure about “" + current[0] + "” and asks you"
+        : "Dispatcher sends “" +
+          current[0] +
+          "” to " +
+          current[5] +
+          ", " +
+          teams[current[4]];
+  const icon = (j, size = 14) => {
+    const brand = messages[j][2];
+    return (
+      <span
+        aria-hidden="true"
+        className={"mlIcon ml" + brand}
+        style={{ width: size, height: size }}
+      >
+        {brand === "Gmail" ? (
+          <svg viewBox="0 0 16 13" width={size}>
+            <path fill="#4285f4" d="M0 3h3v10H0z" />
+            <path fill="#0f9d58" d="M13 3h3v10h-3z" />
+            <path fill="#ea4335" d="M0 0l8 6 8-6v4L8 10 0 4z" />
+            <path fill="#fbbc04" d="M13 2l3-2v4l-3 2z" />
+          </svg>
+        ) : brand === "Slack" ? (
+          <svg width={size} viewBox="0 0 16 16">
+            {["#2eb67d", "#ecb22e", "#e01e5a", "#36c5f0"].map((fill, k) => (
+              <g key={k} transform={"rotate(" + k * 90 + " 8 8)"} fill={fill}>
+                <rect x="8.6" width="3" height="7.5" rx="1.5" />
+                <circle cx="14" cy="6" r="1.5" />
+              </g>
+            ))}
+          </svg>
+        ) : brand === "Intercom" ? (
+          <svg width={size} viewBox="0 0 16 16">
+            <rect width="16" height="16" fill="#199bff" rx="4" />
+            <path
+              d="M3 4v4m2-5v6m3-6v6m3-6v6m2-5v4M3 11q5 3 10 0"
+              stroke="white"
+              strokeWidth=".8"
+              fill="none"
+            />
+          </svg>
+        ) : (
+          <Brand n={{ HubSpot: 15, Stripe: 12, Linear: 2 }[brand]} z={size} />
+        )}
+      </span>
+    );
+  };
+  const dots = (j) => (
+    <i aria-hidden="true" className="mlDots" style={{ color: palette[j] }} />
+  );
+  const action = (j, kind, children) => (
+    <div
+      key={j}
+      role="button"
+      tabIndex={0}
+      className={"mlAction ml" + kind}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") e.stopPropagation();
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          e.stopPropagation();
+          e.currentTarget.click();
+        }
+      }}
+      onClick={(e) => {
+        origin.current = e.currentTarget;
+        open(j);
+      }}
+    >
+      {children}
+    </div>
+  );
+  const strip = (j) =>
+    action(
+      j,
+      "Row",
+      <>
+        {icon(j)}
+        <span>{messages[j][0]}</span> <small>{messages[j][3]}</small>
+      </>,
+    );
+  function close() {
+    open(-1);
+    if (origin.current?.isConnected)
+      origin.current.focus({ preventScroll: true });
+  }
+  const selected = messages[opened];
+  const sorted = opened >= 8 || opened < n;
+  const mode = sorted
+    ? "Sorted"
+    : opened === n
+      ? reading
+        ? "Reading"
+        : "On its way"
+      : "Waiting";
+  const routed = sorted || mode === "On its way",
+    manual = selected?.[4] === 3;
+  const ago = selected?.[3] === "now" ? "Just now" : selected?.[3] + " ago";
+  const heading = (j, name, text, badge) => (
+    <header>
+      <i>{j === 0 ? <G n={9} z={14} /> : dots(j === 1 ? 1 : 3)}</i>
+      <div>
+        <strong>{name}</strong>
+        <span>{text}</span>
+      </div>
+      {badge !== null && <b>{badge}</b>}
+    </header>
+  );
+  return (
+    <div className="mlDesk">
+      <div className="mlFrame" ref={frame}>
+        <div role="status" className="mlStatus">
+          {description}
+        </div>
+        <svg
+          aria-hidden="true"
+          className="mlLinks"
+          viewBox="0 0 756 200"
+          fill="none"
+        >
+          {[
+            "M220 26H252",
+            "M504 26H536",
+            "M313 144V159Q313 166 306 166H128Q121 166 121 173V188",
+            "M378 144V188",
+            "M445 144V159Q445 166 452 166H629Q636 166 636 173V188",
+          ].map((d, j) => {
+            const active =
+              !idle &&
+              (reading ? j === 0 : j === (n === 3 ? 1 : current[4] + 2));
+            return (
+              <g
+                key={j}
+                stroke={active ? "#82bdff" : "#dedede"}
+                strokeWidth="1.3"
+              >
+                <path d={d} />
+                {active && (
+                  <path
+                    key={phase}
+                    className="mlFlow"
+                    d={d}
+                    stroke="#2789ff"
+                    pathLength="100"
+                  />
+                )}
+                {[
+                  [220, 26, 252, 26],
+                  [504, 26, 536, 26],
+                  [313, 144, 121, 188],
+                  [378, 144, 378, 188],
+                  [445, 144, 636, 188],
+                ]
+                  .slice(j, j + 1)
+                  .map(([x, y, a, b]) => (
+                    <g key={x} fill="white">
+                      <circle cx={x} cy={y} r="3.2" />
+                      <circle cx={a} cy={b} r="3.2" />
+                    </g>
+                  ))}
+              </g>
+            );
+          })}
+        </svg>
+        <div className="mlTop">
+          <section>
+            {heading(0, "Inbox", "Mail, chat and tickets", next.length)}
+            {next.length ? (
+              next.slice(0, 3).map(strip)
+            ) : (
+              <div className="mlBlank">
+                <G n={12} z={12} /> Inbox zero
+              </div>
+            )}
+          </section>
+          <section>
+            {heading(
+              1,
+              "Dispatcher",
+              "Sorts every request",
+              idle ? (
+                "Idle"
+              ) : (
+                <>
+                  <i className="mlSpin" />
+                  Sorting
+                </>
+              ),
+            )}
+            <div className="mlWell">
+              {idle ? (
+                <div className="mlBlank">
+                  <G n={9} z={12} />
+                  Waiting for mail
+                </div>
+              ) : (
+                action(
+                  n,
+                  "Now",
+                  <>
+                    {icon(n)}
+                    <span>{current[0]}</span>
+                    <small>
+                      {!reading && dots(current[4])}
+                      {reading ? "Reading…" : current[5]}
+                    </small>
+                  </>,
+                )
+              )}
+            </div>
+            {history.map((j) =>
+              action(
+                j,
+                "History",
+                <>
+                  {dots(messages[j][4])}
+                  <strong>{messages[j][5]}</strong>{" "}
+                  <span>{messages[j][0]}</span>
+                </>,
+              ),
+            )}
+          </section>
+          <section>
+            {heading(2, "You", "When it isn’t sure", n > 3 ? 1 : null)}
+            {n > 3 ? (
+              strip(3)
+            ) : (
+              <div className="mlWell mlBlank">
+                <G n={12} z={12} />
+                Nothing for you
+              </div>
+            )}
+          </section>
+        </div>
+        <div className="mlLists">
+          {teams.slice(0, 3).map((team, k) => {
+            const list = complete.filter((j) => messages[j][4] === k);
+            return (
+              <section key={team}>
+                <header>
+                  {dots(k)}
+                  {dots(k)}
+                  <span>{team.toUpperCase()}</span>
+                  <small>{[9, 14, 6][k] + list.length}</small>
+                </header>
+                <div className="mlScroll">
+                  {list.map((j) => {
+                    const [title, from, source, age, area, agent] = messages[j];
+                    return action(
+                      j,
+                      "Card",
+                      <>
+                        {icon(j)}
+                        <div>
+                          <strong>{title}</strong>
+                          <span>{from}</span>
+                          <footer>
+                            {dots(k)}
+                            {agent}
+                            <small>
+                              <G z={11} n={23} /> {age}
+                            </small>
+                          </footer>
+                        </div>
+                      </>,
+                    );
+                  })}
+                </div>
+              </section>
+            );
+          })}
+        </div>
+      </div>
+      {selected && (
+        <div
+          className="mlScrim"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) close();
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") {
+              e.stopPropagation();
+              e.preventDefault();
+              close();
+            }
+            if (e.key === "Tab") {
+              e.preventDefault();
+              dismiss.current?.focus({ preventScroll: true });
+            }
+          }}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            tabIndex={-1}
+            ref={dialog}
+            className="mlModal"
+            style={{ minHeight: routed ? (manual ? 259 : 283) : 235 }}
+          >
+            <header>
+              <i>{icon(opened)}</i>
+              <button ref={dismiss} aria-label="Close" onClick={close}>
+                <G n={17} z={12} />
+              </button>
+            </header>
+            <article>
+              <small>
+                <G n={23} z={11} />
+                {ago}
+              </small>
+              <strong>{selected[0]}</strong>
+              <span>{selected[7]}</span>
+            </article>
+            <div className="mlMeta">
+              <div>
+                <span>From</span>
+                <b>
+                  {dots(0)}
+                  {selected[1]}
+                </b>
+                <span>Source</span>
+                <b>
+                  {icon(opened, 12)}
+                  {selected[2]}
+                </b>
+                <span>Received</span>
+                <b>
+                  <G n={23} z={12} />
+                  {ago}
+                </b>
+              </div>
+              <div>
+                <span>Status</span>
+                <b>
+                  <G n={sorted ? 12 : 9} z={12} />
+                  {mode}
+                </b>
+                {routed ? (
+                  <>
+                    {!manual && (
+                      <>
+                        <span>Team</span>
+                        <b>
+                          {dots(selected[4])}
+                          {teams[selected[4]]}
+                        </b>
+                      </>
+                    )}
+                    <span>{manual ? "Asks" : "Agent"}</span>
+                    <b>
+                      {dots(selected[4])}
+                      {selected[5]}
+                    </b>
+                    <span>Why</span>
+                    <b>{selected[6]}</b>
+                    <span>Sorted by</span>
+                    <b>{dots(1)}Dispatcher</b>
+                  </>
+                ) : (
+                  <>
+                    <span>Up next</span>
+                    <b>{dots(1)}Dispatcher</b>
+                  </>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );

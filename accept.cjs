@@ -1704,8 +1704,49 @@ const cat = require("./catalog.json");
     await button("Close").click();
     assert.ok(await gatewayCard.evaluate((b) => b === document.activeElement));
 
+    await go(42);
+    const mailCard = button("Can we pause instead of cancel? 5m");
+    const mailStatus = root.getByRole("status");
+    await mailStatus.filter({ hasText: "is reading “Charged twice" }).waitFor();
+    await mailCard.press("Enter");
+    const mailDialog = root.getByRole("dialog");
+    await mailDialog.waitFor();
+    assert.ok(await mailDialog.evaluate((n) => n === document.activeElement));
+    assert.match(await mailDialog.innerText(), /Dana Okafor/);
+    await page.keyboard.press("Shift+Tab");
+    assert.ok(
+      await button("Close").evaluate((n) => n === document.activeElement),
+    );
+    await page.keyboard.press("Tab");
+    assert.ok(
+      await button("Close").evaluate((n) => n === document.activeElement),
+    );
+    await page.keyboard.press("Escape");
+    assert.ok(await mailCard.evaluate((n) => n === document.activeElement));
+    const ssoMail = button(
+      "SSO login loops back Kai Fischer Account access 40m",
+    );
+    await ssoMail.press("Space");
+    await mailDialog.waitFor();
+    assert.match(await mailDialog.innerText(), /Sorted by/);
+    await button("Close").press("Space");
+    assert.ok(await ssoMail.evaluate((n) => n === document.activeElement));
+    await mailStatus
+      .filter({ hasText: "is reading “Need a VAT invoice" })
+      .waitFor();
+    await button("Need a VAT invoice for Q1 Reading…").press("Enter");
+    await mailDialog.waitFor();
+    await mailStatus.filter({ hasText: "sends “Need a VAT invoice" }).waitFor();
+    assert.match(await mailDialog.innerText(), /On its way/);
+    await mailStatus.filter({ hasText: "is reading “Reset link" }).waitFor();
+    assert.match(await mailDialog.innerText(), /Sorted by/);
+    await button("Close").click();
+    assert.ok(
+      await root.evaluate(() => document.activeElement === document.body),
+    );
+
     assert.deepEqual(errors, []);
-    console.log("112 interaction scenarios passed");
+    console.log("115 interaction scenarios passed");
   } finally {
     await browser.close();
   }

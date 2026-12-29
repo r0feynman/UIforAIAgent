@@ -13576,6 +13576,504 @@ main.wrap > footer {
   margin-bottom: 4px;
 }
 
+.xcomp .xu[data-motion="42"] {
+  padding: 0;
+}
+.xu .mlDesk {
+  position: relative;
+  width: 894px;
+  height: 520px;
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 1px #00000017;
+  overflow: hidden;
+  background: #fafafa;
+  color: #242424;
+  font:
+    12px/16px Inter,
+    sans-serif;
+  letter-spacing: -0.01em;
+  text-align: left;
+}
+.mlDesk * {
+  box-sizing: border-box;
+}
+.mlDesk strong,
+.mlDesk b {
+  font-weight: 500;
+}
+.mlDesk small {
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 16px;
+}
+.mlFrame {
+  position: absolute;
+  left: 69px;
+  top: 45px;
+  width: 756px;
+}
+.mlStatus {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.mlLinks {
+  width: 756px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.mlFlow {
+  stroke-dasharray: 16 100;
+  animation: mlTravel 1s linear both;
+}
+.mlTop,
+.mlLists {
+  display: grid;
+  grid-template-columns: 220px 252px 220px;
+  gap: 32px;
+}
+.mlTop > section {
+  background: white;
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 1px #0001,
+    0 4px 12px #00000008;
+  height: 144px;
+  padding: 10px 6px;
+}
+.mlTop header,
+.mlAction,
+.mlLists header,
+.mlBlank,
+.mlDesk footer,
+.mlDesk small,
+.mlMeta b,
+.mlModal header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mlTop header {
+  padding: 0 4px;
+  margin: 0 0 10px;
+  height: 28px;
+}
+.mlTop header > i,
+.mlModal header > i {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  color: #2383ff;
+  background: #e4f1ff;
+}
+.mlTop section:nth-child(2) header > i,
+.mlModal header > i {
+  background: white;
+  box-shadow:
+    0 0 0 1px #0001,
+    0 1px 3px #0001;
+}
+.mlTop section:last-child header > i {
+  background: #feebf2;
+}
+.mlTop header strong,
+.mlTop header span {
+  display: block;
+  font-size: 13px;
+  line-height: 15px;
+}
+.mlTop header span {
+  font-size: 11.5px;
+  color: #949494;
+}
+.mlTop header b {
+  margin-left: auto;
+  background: #f5f5f5;
+  color: #909090;
+  font-size: 11px;
+  min-width: 20px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  justify-content: center;
+  padding: 0 6px;
+  border-radius: 4px;
+}
+.mlTop header b:has(.mlSpin) {
+  color: #0076ef;
+  background: #e8f4ff;
+}
+.mlTop section:last-child header b {
+  color: #cc7900;
+  background: #fef4d8;
+}
+.mlSpin {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.6px solid #bad8ff;
+  border-left-color: #278aff;
+  animation: mlSpin 0.85s linear infinite;
+}
+.mlAction,
+.mlBlank {
+  height: 24px;
+  padding: 0 7px;
+  color: #666;
+}
+.mlAction {
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  outline: none;
+  border-radius: 6px;
+}
+.mlAction:hover {
+  background-color: #0000000a;
+}
+.mlAction:focus-visible,
+.mlModal button:focus-visible {
+  outline: 2px solid #589dff;
+  outline-offset: -1px;
+}
+.mlAction > span:not(.mlIcon),
+.mlAction > strong {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.mlRow {
+  animation: mlEnter 0.38s linear both;
+}
+.mlDesk small {
+  margin-left: auto;
+  color: #bababa;
+  gap: 4px;
+  white-space: nowrap;
+}
+.mlIcon {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.mlIcon svg {
+  max-width: 100%;
+}
+.mlStripe,
+.mlLinear {
+  background: #635bff;
+  border-radius: 4px;
+  padding: 2px;
+}
+.mlLinear {
+  border-radius: 100%;
+  padding: 0;
+}
+.mlStripe svg,
+.mlLinear svg {
+  fill: white;
+}
+.mlDots {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  flex: none;
+  background: radial-gradient(currentColor 1.4px, transparent 1.55px)
+    center/3.6px 3.6px;
+}
+.mlTop header .mlDots {
+  width: 13px;
+  height: 13px;
+  background-size: 4.5px 4.5px;
+}
+.mlWell {
+  background: #f4f4f5;
+  border-radius: 8px;
+  margin: 0 4px 8px;
+  height: 30px;
+  padding: 2px 4px;
+}
+.mlBlank {
+  color: #b3b3b3;
+}
+.mlNow {
+  width: 225px;
+  height: 26px;
+  padding: 0 6px;
+  gap: 9px;
+  animation: mlEnter 0.32s linear both;
+}
+.mlNow small {
+  color: #282828;
+  font-size: 11.5px;
+  font-weight: 500;
+  gap: 6px;
+}
+.mlHistory {
+  width: 241px;
+  padding: 0 14px;
+  animation: mlEnter 0.42s linear both;
+}
+.mlHistory > strong {
+  max-width: 86px;
+  flex: none;
+}
+.mlHistory > span {
+  color: #929292;
+}
+.mlBlank.mlWell {
+  padding: 0 10px;
+}
+.mlLists {
+  margin-top: 44px;
+  grid-template-columns: 241px 241px 241px;
+  gap: 16.5px;
+  mask-image: linear-gradient(black 190px, transparent 252px);
+  height: 254px;
+  overflow: clip;
+}
+.mlLists section:nth-child(2) {
+  position: relative;
+  left: -0.5px;
+}
+.mlLinks g {
+  transition: stroke 0.3s ease;
+}
+.mlScroll {
+  overflow: hidden;
+  margin: 0 -4px;
+  padding: 0 4px;
+  height: 214px;
+  box-shadow: inset 0 0 0 1px transparent;
+}
+.mlScroll .mlCard:last-child {
+  margin-bottom: 0;
+}
+.mlLists section {
+  background: #f4f4f5;
+  border-radius: 14px;
+  padding: 0 4px;
+}
+.mlLists header {
+  height: 34px;
+  padding: 2px 9px 0;
+  position: relative;
+  gap: 5px;
+}
+.mlLists header span {
+  font-size: 10px;
+  color: #888;
+  letter-spacing: 0.08em;
+  position: absolute;
+  left: 50%;
+  translate: -50%;
+}
+.mlCard {
+  background: white;
+  box-shadow: 0 0 0 1px #e6e6ec;
+  align-items: flex-start;
+  height: 76px;
+  padding: 10px 11px;
+  margin-bottom: 4px;
+  border-radius: 10px;
+  animation: mlCard 0.46s linear both;
+}
+.mlCard:hover {
+  background: #fafafa;
+}
+.mlCard > .mlIcon {
+  margin-top: 1px;
+}
+.mlCard > div {
+  flex: 1;
+  min-width: 0;
+}
+.mlCard strong,
+.mlCard span:not(.mlIcon) {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.mlCard strong {
+  font-size: 12.5px;
+  color: #222;
+}
+.mlCard span:not(.mlIcon) {
+  margin-top: 1px;
+  color: #939393;
+}
+.mlCard footer {
+  margin-top: 8px;
+  gap: 7px;
+  font-size: 11.5px;
+}
+.mlScrim {
+  position: absolute;
+  inset: 0;
+  background: #00000016;
+  display: grid;
+  place-items: center;
+  z-index: 3;
+  animation: mlFade 0.2s linear both;
+}
+.mlModal {
+  position: relative;
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 1px #0001,
+    0 22px 55px -6px #0003,
+    0 8px 16px #0001;
+  width: 560px;
+  outline: none;
+  background: white;
+  padding: 16px;
+  animation: mlReveal 0.26s linear both;
+}
+.mlModal header {
+  height: 28px;
+  justify-content: space-between;
+}
+.mlModal button {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  border: 0;
+  background: transparent;
+  width: 24px;
+  height: 24px;
+  color: #888;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
+}
+.mlModal button:hover {
+  color: #232323;
+  background: #f4f4f4;
+}
+.mlModal article {
+  padding: 10px 12px;
+  background: #f5f5f5;
+  border-radius: 10px;
+  margin: 10px 0 14px;
+  color: #888;
+  font-size: 12.5px;
+  line-height: 18px;
+}
+.mlModal article strong {
+  font-size: 14px;
+  display: block;
+  color: #222;
+  margin: 2px 0 4px;
+  line-height: 19px;
+}
+.mlModal article small {
+  color: #888;
+}
+.mlMeta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  padding: 0 2px;
+}
+.mlMeta > div {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  grid-auto-rows: 24px;
+  align-items: center;
+  color: #929292;
+}
+.mlMeta b {
+  color: #666;
+  font-weight: 400;
+  gap: 9px;
+}
+.mlMeta > div:first-child .mlDots {
+  color: #333 !important;
+}
+@keyframes mlSpin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes mlTravel {
+  from {
+    stroke-dashoffset: 16;
+  }
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes mlEnter {
+  from {
+    opacity: 0.4;
+    translate: 0 -5px;
+  }
+  45% {
+    opacity: 1;
+    translate: 0 -1px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes mlCard {
+  from {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+  40% {
+    opacity: 1;
+    translate: 0 -1px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes mlFade {
+  from {
+    opacity: 0;
+  }
+  55% {
+    opacity: 0.9;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes mlReveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+  20% {
+    opacity: 0.85;
+    transform: translateY(2px) scale(0.986);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 .xu {
   --in: 160ms;
   --out: 160ms;
