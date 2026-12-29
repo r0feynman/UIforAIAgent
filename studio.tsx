@@ -2309,192 +2309,6 @@ function Integrations({ i }) {
   );
   return body;
 }
-function ClientPage() {
-  const [client, C] = state(0),
-    [menu, M] = state(false),
-    [tab, T] = state(0),
-    [q, Q] = state(""),
-    [text, A] = state(""),
-    [notes, L] = state([]),
-    [people, P] = state([
-      "Northwind Logistics",
-      "Lumen Labs",
-      "Halcyon Health",
-    ]),
-    [newName, N] = state(""),
-    [sync, U] = state(0),
-    [filter, F] = state(0),
-    [report, Rp] = state(-1),
-    [rev, Re] = state(0);
-  const up = useRef(null),
-    companies = people[client];
-  const list = [
-    ...notes.filter((x) => x.c === client),
-    ...["Monthly P&L", "Cash runway", "Board pack Q3"].map((s) => ({
-      s,
-      c: client,
-      type: 2,
-    })),
-  ];
-  function add(s, type = 1) {
-    if (s.trim()) {
-      L([{ s, c: client, type }, ...notes]);
-      A("");
-    }
-  }
-  return (
-    <V>
-      <Head
-        a={<b className="h">{companies}</b>}
-        b={sync ? "Updated just now" : "Shared workspace"}
-        icon={<Brand z={31} n={client + 1} />}
-      >
-        <B act={() => U(sync + 1)}>
-          <span key={sync} className="appear">
-            Sync now
-          </span>
-        </B>
-        <B aria-expanded={menu} act={() => M(!menu)}>
-          Switch client
-        </B>
-      </Head>
-      {menu && (
-        <V c="soft appear">
-          {people.map((s, j) => (
-            <B
-              c="row"
-              key={j}
-              act={() => {
-                C(j);
-                M(false);
-                Q("");
-                A("");
-                Rp(-1);
-              }}
-            >
-              {s}
-              {space}
-              {client === j ? "✓" : ""}
-            </B>
-          ))}
-          <R>
-            <input
-              className="grow"
-              value={newName}
-              placeholder="Client"
-              onChange={(e) => N(e.target.value)}
-            />
-            <B
-              disabled={!newName.trim()}
-              act={() => {
-                P([...people, newName]);
-                C(people.length);
-                M(false);
-                N("");
-              }}
-            >
-              New client
-            </B>
-          </R>
-        </V>
-      )}
-      <V key={client + " " + sync} c="appear">
-        <Stats i={5} number={4} />
-      </V>
-      <Tabs labels="Context|Reports|Financials|Settings" v={tab} set={T} />
-      {tab === 3 ? (
-        <Box>
-          {map(
-            "Use context in AI answers|Daily digest|Share reports with the team",
-            (s) => (
-              <Head key={s} a={s}>
-                <Switch aria-label={s} />
-              </Head>
-            ),
-          )}
-        </Box>
-      ) : tab === 2 ? (
-        <Box>
-          <Numbers
-            labels="MRR|Cash|Gross margin|Net burn"
-            values="€18k|€64k|74%|€6k"
-          />
-          <Trends seed={client} h={190} />
-        </Box>
-      ) : (
-        <>
-          <R>
-            <input
-              className="grow"
-              placeholder="Search context"
-              value={q}
-              onChange={(e) => Q(e.target.value)}
-            />
-            <Tabs labels="All|Notes|Reports" v={filter} set={F} />
-          </R>
-          {!tab && (
-            <Box>
-              <textarea
-                rows={2}
-                aria-label="New context"
-                placeholder="Add a note…"
-                value={text}
-                onChange={(e) => A(e.target.value)}
-              />
-              <R>
-                <input
-                  hidden
-                  type="file"
-                  ref={up}
-                  onChange={(e) => add(e.target.files[0]?.name || "")}
-                />
-                <B act={() => up.current.click()}>Attach a file</B>
-                {space}
-                <B disabled={!text.trim()} dark act={() => add(text)}>
-                  Add context
-                </B>
-              </R>
-            </Box>
-          )}
-          {list.map(
-            ({ s, type }, j) =>
-              (!tab || type === 2) &&
-              (!filter || type === filter) &&
-              s.toLowerCase().includes(q.toLowerCase()) && (
-                <Box
-                  key={j}
-                  c="click"
-                  onClick={() => Rp(report === j ? -1 : j)}
-                >
-                  <Head
-                    a={s}
-                    b={type === 2 ? "Generated report" : "Team note"}
-                    icon={<G n={14} />}
-                  />
-                  {report === j && type === 2 && (
-                    <V c="appear" onClick={(e) => e.stopPropagation()}>
-                      <Trends h={117} seed={j + rev} />
-                      <R>
-                        <B
-                          act={() => {
-                            A("@" + s + " ");
-                            T(0);
-                          }}
-                        >
-                          Mention in context
-                        </B>
-                        <B act={() => Re(rev + 1)}>Regenerate</B>
-                      </R>
-                    </V>
-                  )}
-                </Box>
-              ),
-          )}
-        </>
-      )}
-    </V>
-  );
-}
 function MetricBlock({ i }) {
   const [range, Rg] = state(1),
     [menu, M] = state(""),
@@ -3520,6 +3334,919 @@ function Subway() {
         ))}
       </svg>
     </Box>
+  );
+}
+
+const clientLedger = [
+  {
+    name: "Northwind Logistics",
+    detail: "Northwind Logistics GmbH · EUR · Fiscal year ends Dec 31",
+    color: "#008bfd",
+    connected: true,
+    metrics: [
+      ["MRR", "€48.2k", "€44.9k", "+7.4%"],
+      ["Cash", "€612k", "€648k", "−5.6%"],
+      ["Gross margin", "64.1%", "62.8%", "+1.3%"],
+      ["Net burn", "€36.0k", "€41.5k", "−13.3%"],
+    ],
+    reports: [
+      [
+        "Monthly P&L",
+        "1d ago",
+        "Revenue rose 7% after the Hamburg routes opened. Freight costs held steady and margin grew 1.3 points.",
+      ],
+      [
+        "Cash runway",
+        "6d ago",
+        "Cash covers 17 months of spending. Signing the Q1 fleet lease in January would reduce that to 15 months.",
+      ],
+      [
+        "Board pack Q3",
+        "2w ago",
+        "Key figures and decisions on pricing, the fleet lease and the Nordics pilot.",
+      ],
+    ],
+    entries: [
+      [
+        1,
+        "Lena Hart",
+        "today",
+        "CFO wants every figure in the @Monthly P&L in EUR, also for the Danish entity – no converted totals.",
+      ],
+      [3, "Jonas Weber", "1d ago", "Monthly P&L"],
+      [2, "Jonas Weber", "2d ago", "budget-2027.pdf and fleet-costs-Q3.xlsx"],
+      [
+        1,
+        "Lena Hart",
+        "4d ago",
+        "Renewal talks start in November. They'll ask for a lower rate if the Nordics pilot slips – keep the @Cash runway current.",
+      ],
+      [4, "", "1w ago", "Stripe"],
+    ],
+  },
+  {
+    name: "Lumen Labs",
+    detail: "Lumen Labs, Inc. · GBP · Fiscal year ends Mar 31",
+    color: "#fa882b",
+    connected: false,
+    metrics: [
+      ["ARR", "£1.84m", "£1.62m", "+13.6%"],
+      ["Cash", "£980k", "£1.06m", "−7.5%"],
+      ["Gross margin", "78.0%", "77.2%", "+0.8%"],
+      ["Runway", "17 mo", "18 mo", "−5.6%"],
+    ],
+    reports: [
+      [
+        "Runway forecast",
+        "today",
+        "The four engineering hires planned for Q1 reduce runway by two months, leaving 17 months.",
+      ],
+    ],
+    entries: [
+      [3, "Mara Novak", "today", "Runway forecast"],
+      [
+        1,
+        "Mara Novak",
+        "2d ago",
+        "Hiring plan adds four engineers in Q1 – reflect it in the @Runway forecast before the board meeting.",
+      ],
+      [2, "Theo Brandt", "4d ago", "hiring-plan.doc"],
+    ],
+  },
+  {
+    name: "Halcyon Health",
+    detail: "Halcyon Health Ltd · USD · Fiscal year ends Jun 30",
+    color: "#008675",
+    connected: true,
+    metrics: [
+      ["Revenue", "$212k", "$198k", "+7.1%"],
+      ["Cash", "$1.21m", "$1.19m", "+1.7%"],
+      ["Gross margin", "58.3%", "59.0%", "−0.7%"],
+      ["Net profit", "$18.4k", "$12.0k", "+53.3%"],
+    ],
+    reports: [
+      [
+        "Clinic margins",
+        "3d ago",
+        "Two clinics opened this year have margins below 40%. The other seven are above that threshold.",
+      ],
+    ],
+    entries: [
+      [
+        1,
+        "Theo Brandt",
+        "yesterday",
+        "New clinics need 12 months before they count in the @Clinic margins comparison.",
+      ],
+      [4, "", "2w ago", "Stripe"],
+    ],
+  },
+];
+const clientPreferences = [
+  ["Use context in AI answers", "Notes and files are read before every answer"],
+  ["Daily digest", "A short email when new context or files arrive"],
+  [
+    "Share reports with the client",
+    "Generated reports show up in their portal",
+  ],
+];
+const clientFilters = ["All", "Notes", "Files", "Reports", "Integrations"];
+const clientFiles = [
+  "board-deck-Q3.pdf",
+  "pipeline-export.csv",
+  "headcount.xlsx",
+];
+function ClientPage() {
+  const [clients, setClients] = state(() =>
+      clientLedger.map((x) => ({ ...x, settings: [true, false, false] })),
+    ),
+    [id, choose] = state(0),
+    [tab, show] = state(0),
+    [metric, select] = state(-1),
+    [open, expand] = state(-1);
+  const [menu, display] = state(""),
+    [creating, create] = state(false),
+    [name, rename] = state(""),
+    [filter, setFilter] = state(0),
+    [query, search] = state(""),
+    [text, write] = state(""),
+    [files, attach] = state([]);
+  const [active, highlight] = state(0),
+    [hidden, hide] = state(false),
+    [sync, update] = state(0);
+  const client = clients[id],
+    area = useRef(null),
+    popup = useRef(null),
+    switcher = useRef(null),
+    filterBtn = useRef(null),
+    serial = useRef(0),
+    jobs = useRef(new Set());
+  const key = React.useId(),
+    titles = ["Context", "Reports", "Financials", "Settings"];
+  const edit = (fn, index = id) =>
+    setClients((list) => list.map((c, k) => (index === k ? fn(c) : c)));
+  function after(ms, fn) {
+    const timer = setTimeout(() => {
+      jobs.current.delete(timer);
+      fn();
+    }, ms);
+    jobs.current.add(timer);
+  }
+  useEffect(() => () => jobs.current.forEach(clearTimeout), []);
+  function close(restore = true) {
+    if (restore)
+      (menu === "client" ? switcher : filterBtn).current?.focus({
+        preventScroll: true,
+      });
+    display("");
+    create(false);
+    rename("");
+  }
+  const list = () =>
+    Array.from(
+      popup.current?.querySelectorAll("[role=option],button[data-create]") ||
+        [],
+    );
+  useLayoutEffect(() => {
+    if (!menu) return;
+    list()[menu === "client" ? id : filter]?.focus({ preventScroll: true });
+    const outside = (e) => {
+      if (
+        !popup.current?.contains(e.target) &&
+        !switcher.current?.contains(e.target) &&
+        !filterBtn.current?.contains(e.target)
+      )
+        close(false);
+    };
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, [menu]);
+  function nav(e) {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      e.stopPropagation();
+      close();
+      return;
+    }
+    if (creating) return;
+    if (e.key === "Tab") {
+      close(false);
+      return;
+    }
+    const items = list(),
+      i = items.indexOf(e.target);
+    const dest = {
+      ArrowUp: i - 1,
+      ArrowDown: i + 1,
+      Home: 0,
+      End: items.length - 1,
+    }[e.key];
+    if (dest == null) return;
+    e.preventDefault();
+    e.stopPropagation();
+    items[(dest + items.length) % items.length]?.focus();
+  }
+  function change(j) {
+    close();
+    choose(j);
+    setFilter(0);
+    search("");
+    select(-1);
+    expand(-1);
+  }
+  function addClient() {
+    if (!name.trim()) return;
+    setClients((old) =>
+      old.concat({
+        name: name.trim(),
+        detail: "New client · connect their books under Settings",
+        color: "#6c65e8",
+        settings: [true, false, false],
+        metrics: clientLedger[0].metrics.map(([n]) => [n, "–", "–", ""]),
+        reports: [],
+        entries: [],
+        connected: false,
+      }),
+    );
+    change(clients.length);
+  }
+  function setTab(j) {
+    show(j);
+    expand(-1);
+    display("");
+  }
+  function selectMetric(j, fromCard = false) {
+    select(metric === j && tab === 2 && !fromCard ? -1 : j);
+    setTab(2);
+  }
+  const needle = text.match(/(?:^|\s)@([^@\n]*?)(?=\s@|$)/)?.[1];
+  const suggestions =
+    hidden || needle == null
+      ? []
+      : client.reports.filter(([t]) =>
+          t.toLowerCase().includes(needle.toLowerCase()),
+        );
+  const mention = (title, replace = false) => {
+    write(
+      (replace
+        ? text.slice(0, text.lastIndexOf("@"))
+        : text + (text && !text.endsWith(" ") ? " " : "")) +
+        "@" +
+        title +
+        " ",
+    );
+    hide(replace || needle == null);
+    highlight(0);
+    setTab(0);
+    setFilter(0);
+    requestAnimationFrame(() => area.current?.focus());
+  };
+  function addEntry(item) {
+    const uid = ++serial.current;
+    edit((c) => ({ ...c, entries: [[...item, uid], ...c.entries] }));
+  }
+  function send() {
+    if (!files.length && !text.trim()) return;
+    addEntry([
+      files.length ? 2 : 1,
+      "Sofia Lind",
+      "just now",
+      files.length
+        ? files.length > 2
+          ? files.slice(0, -1).join(", ") + " and " + files.at(-1)
+          : files.join(" and ")
+        : text.trim(),
+      files.length ? text.trim() : "",
+    ]);
+    attach([]);
+    write("");
+    setFilter(0);
+    search("");
+    hide(false);
+  }
+  function keys(e) {
+    if (e.nativeEvent.isComposing) return;
+    if (e.key === "Escape") {
+      e.stopPropagation();
+      hide(true);
+      return;
+    }
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+      e.preventDefault();
+      send();
+      return;
+    }
+    if (!suggestions.length) return;
+    if (e.key === "Enter") {
+      e.preventDefault();
+      mention(suggestions[active][0], true);
+    }
+    if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+      e.preventDefault();
+      highlight(
+        (active + (e.key === "ArrowUp" ? -1 : 1) + suggestions.length) %
+          suggestions.length,
+      );
+    }
+  }
+  function generate(j) {
+    const revise = (c, age) => ({
+      ...c,
+      reports: c.reports.map((r, k) => (j === k ? [r[0], age, r[2]] : r)),
+    });
+    edit((c) => revise(c, "…"));
+    after(1100, () => {
+      const uid = ++serial.current;
+      edit((c) => ({
+        ...revise(c, "just now"),
+        entries: [
+          [3, "Sofia Lind", "just now", c.reports[j][0], "", uid],
+          ...c.entries,
+        ],
+      }));
+    });
+  }
+  function link(title, chip = true) {
+    return (
+      <button
+        key={title}
+        title={chip ? title : undefined}
+        className={chip ? "bookRef" : "bookLink"}
+        onClick={() => {
+          show(1);
+          expand(client.reports.findIndex((r) => r[0] === title));
+        }}
+      >
+        {chip && <G n={14} z={10} />}
+        {title}
+      </button>
+    );
+  }
+  function withLinks(line) {
+    let parts = [line];
+    for (const [title] of client.reports)
+      parts = parts.flatMap((x) =>
+        typeof x === "string" && x.includes("@" + title)
+          ? x.split("@" + title).flatMap((v, j) => (j ? [link(title), v] : [v]))
+          : [x],
+      );
+    return parts;
+  }
+  const shown = client.entries.filter(
+    ([kind, user, age, body, more]) =>
+      (!filter || kind === filter) &&
+      [body, more, user]
+        .join(" ")
+        .toLowerCase()
+        .includes(query.trim().toLowerCase()),
+  );
+  const logo = (c) => (
+    <span className="bookBadge" style={{ background: c.color }}>
+      {c.name[0].toUpperCase()}
+    </span>
+  );
+  const spark = (j, wide = false) => (
+    <svg
+      aria-hidden
+      className="bookChart"
+      width={wide ? 70 : 46}
+      height="19"
+      viewBox="0 0 46 19"
+      preserveAspectRatio="none"
+      style={{ "--delay": j * 90 + "ms" }}
+    >
+      <path
+        d={
+          [
+            "M1 16l5-2 5 1 5-4 5-1 4 1 6-4 6-1 7-4",
+            "M1 4l5 1 6-1 5 3 5 1 4-1 5 4 6 2 7 2",
+            "M1 16l5-3 4 2 5-6 5 3 5-7 5 3 7-5 7-1",
+            "M1 3l5 1 5-2 6 4 7 1 5-1 5 4 5 1 5 4",
+          ][j]
+        }
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        pathLength="1"
+      />
+      <circle cx="44" cy={j % 2 ? 15 : 2} r="2" fill="currentColor" />
+    </svg>
+  );
+  return (
+    <div
+      className="clientStage"
+      onKeyDown={(e) => {
+        if (e.key === "Escape") {
+          e.stopPropagation();
+          if (menu) close();
+        }
+      }}
+    >
+      <div className="bookHead">
+        {logo(client)}
+        <div key={id} className="bookIdentity">
+          <div className="bookName">{client.name}</div>
+          <small>{client.detail}</small>
+        </div>
+        {space}
+        <button
+          aria-label="Sync now"
+          className="bookBtn bookSync"
+          data-busy={sync === 1}
+          onClick={() => {
+            if (sync === 1) return;
+            update(1);
+            after(930, () => update(2));
+          }}
+        >
+          <i />
+          {sync === 1
+            ? "Syncing…"
+            : sync === 2
+              ? "Synced just now"
+              : "Synced 3m ago"}
+          <G n={16} z={11} />
+        </button>
+        <div className="bookAnchor">
+          <button
+            className="bookBtn"
+            aria-expanded={menu === "client"}
+            aria-haspopup="listbox"
+            ref={switcher}
+            onClick={() => (menu === "client" ? close() : display("client"))}
+          >
+            Switch client <G n={15} z={12} />
+          </button>
+          {menu === "client" && (
+            <div
+              ref={popup}
+              className="bookPopup"
+              role="listbox"
+              aria-label="Client"
+              onKeyDown={nav}
+            >
+              {clients.map((c, j) => (
+                <button
+                  key={j}
+                  tabIndex={-1}
+                  title={c.name}
+                  role="option"
+                  aria-selected={j === id}
+                  onClick={() => change(j)}
+                >
+                  {logo(c)} {c.name}
+                  {space}
+                  {j === id && <G n={12} z={11} />}
+                </button>
+              ))}
+              {creating ? (
+                <div className="bookNew">
+                  <input
+                    aria-label="New client name"
+                    autoFocus
+                    placeholder="Client name"
+                    value={name}
+                    onChange={(e) => rename(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" && !e.nativeEvent.isComposing) {
+                        e.preventDefault();
+                        addClient();
+                      }
+                    }}
+                  />
+                  <button disabled={!name.trim()} onClick={addClient}>
+                    Add
+                  </button>
+                </div>
+              ) : (
+                <button data-create tabIndex={-1} onClick={() => create(true)}>
+                  <G n={3} z={12} />
+                  New client
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+      <div className="bookMetrics" key={id}>
+        {client.metrics.map(([n, value], j) => (
+          <button
+            key={n}
+            aria-pressed={tab === 2 && metric === j}
+            style={{ "--stagger": j * 50 + "ms" }}
+            onClick={() => selectMetric(j, true)}
+          >
+            <span>{n}</span>
+            <span>{value}</span>
+            {spark(j)}
+          </button>
+        ))}
+      </div>
+      <div className="bookCard">
+        <div className="bookRow">
+          <div className="bookTabs" role="tablist">
+            <i style={{ transform: "translateX(" + 100 * tab + "%)" }} />
+            {titles.map((s, j) => (
+              <button
+                role="tab"
+                aria-selected={tab === j}
+                tabIndex={tab === j ? 0 : -1}
+                key={s}
+                onClick={() => setTab(j)}
+                onKeyDown={(e) => {
+                  const n = {
+                    ArrowLeft: (j + 3) % 4,
+                    ArrowRight: (j + 1) % 4,
+                    Home: 0,
+                    End: 3,
+                  }[e.key];
+                  if (n != null) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    e.currentTarget.parentElement
+                      .querySelectorAll("button")
+                      [n].focus();
+                    setTab(n);
+                  }
+                }}
+              >
+                {s}
+              </button>
+            ))}
+          </div>
+          {space}
+          {tab === 0 && (
+            <>
+              <div className="bookSearch">
+                <G n={0} z={11} />
+                <input
+                  aria-label="Search context"
+                  placeholder="Search"
+                  value={query}
+                  onChange={(e) => search(e.target.value)}
+                />
+                {query && (
+                  <button aria-label="Clear search" onClick={() => search("")}>
+                    <G n={17} z={12} />
+                  </button>
+                )}
+              </div>
+              <div className="bookAnchor">
+                <button
+                  className="bookBtn"
+                  aria-haspopup="listbox"
+                  ref={filterBtn}
+                  aria-expanded={menu === "show"}
+                  onClick={() => (menu === "show" ? close() : display("show"))}
+                >
+                  <G n={18} z={12} />
+                  {clientFilters[filter]}
+                  <G n={15} z={10} />
+                </button>
+                {menu === "show" && (
+                  <div
+                    className="bookPopup filters"
+                    role="listbox"
+                    aria-label="Show"
+                    ref={popup}
+                    onKeyDown={nav}
+                  >
+                    {clientFilters.map((n, j) => (
+                      <button
+                        key={n}
+                        role="option"
+                        tabIndex={-1}
+                        aria-selected={j === filter}
+                        onClick={() => {
+                          setFilter(j);
+                          close();
+                        }}
+                      >
+                        {n} {space}
+                        <span>
+                          {
+                            client.entries.filter((a) => !j || a[0] === j)
+                              .length
+                          }
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </>
+          )}
+        </div>
+        <div className="bookBody" key={id + "-" + tab}>
+          {tab === 0 ? (
+            <>
+              <div className="bookCompose">
+                <Face z={23} n={1} />
+                <div>
+                  <textarea
+                    aria-label="New context"
+                    rows={2}
+                    placeholder="Add a goal, request or decision – type @ to mention a report"
+                    value={text}
+                    ref={area}
+                    onKeyDown={keys}
+                    onChange={(e) => {
+                      write(e.target.value);
+                      highlight(0);
+                      hide(false);
+                    }}
+                    aria-activedescendant={
+                      suggestions.length ? key + active : undefined
+                    }
+                  />
+                  {!!suggestions.length && (
+                    <div
+                      className="bookPopup bookHints"
+                      role="listbox"
+                      aria-label="Reports"
+                    >
+                      {suggestions.map(([n], j) => (
+                        <button
+                          type="button"
+                          id={key + j}
+                          key={n}
+                          role="option"
+                          aria-selected={active === j}
+                          tabIndex={-1}
+                          onMouseEnter={() => highlight(j)}
+                          onMouseDown={(e) => e.preventDefault()}
+                          onClick={() => mention(n, true)}
+                        >
+                          {n}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                  {files.map((f) => (
+                    <button
+                      className="bookAttached"
+                      key={f}
+                      aria-label={"Remove " + f}
+                      onClick={() =>
+                        attach((old) => old.filter((x) => x !== f))
+                      }
+                    >
+                      {f}
+                      <G n={17} z={10} />
+                    </button>
+                  ))}
+                  <div className="bookRow">
+                    <button
+                      aria-label="Attach a file"
+                      className="bookAttach"
+                      disabled={files.length === clientFiles.length}
+                      onClick={() =>
+                        attach(
+                          files.concat(
+                            clientFiles.find((f) => !files.includes(f)),
+                          ),
+                        )
+                      }
+                    >
+                      <G n={24} z={12} />
+                    </button>
+                    {space}
+                    <kbd>⌘</kbd>
+                    <kbd>Enter</kbd>
+                    <button
+                      className="bookAdd"
+                      disabled={!text.trim() && !files.length}
+                      onClick={send}
+                    >
+                      Add context
+                    </button>
+                  </div>
+                </div>
+              </div>
+              {shown.map(([kind, by, age, body, more, uid], j) => (
+                <div
+                  key={uid || j + "old"}
+                  className="bookEntry"
+                  data-fresh={age === "just now"}
+                >
+                  {kind === 4 ? (
+                    <span className="bookStripe" aria-hidden />
+                  ) : (
+                    <span className="bookSymbol">
+                      <G n={[0, 5, 1, 8][kind]} z={11} />
+                    </span>
+                  )}
+                  <div className="bookCopy">
+                    <div className="bookRow">
+                      {kind === 4 ? (
+                        <>
+                          {by || "Connected"} <b>Stripe</b>
+                        </>
+                      ) : (
+                        <>
+                          <Face n={by === "Lena Hart" ? 2 : 0} z={16} />
+                          <b>{by}</b>{" "}
+                          {kind === 3
+                            ? "generated"
+                            : kind === 1
+                              ? "added context"
+                              : "added"}{" "}
+                          {kind === 3 ? (
+                            link(body, false)
+                          ) : kind === 2 ? (
+                            <u>{body}</u>
+                          ) : null}
+                        </>
+                      )}{" "}
+                      <small>{age}</small>
+                      {space}
+                      {uid != null && (
+                        <button
+                          aria-label="Remove entry"
+                          onClick={() =>
+                            edit((c) => ({
+                              ...c,
+                              entries: c.entries.filter((e) => e[5] !== uid),
+                            }))
+                          }
+                        >
+                          <G n={17} z={12} />
+                        </button>
+                      )}
+                    </div>
+                    {(kind === 1 || more) && (
+                      <p>{withLinks(kind === 1 ? body : more)}</p>
+                    )}
+                  </div>
+                </div>
+              ))}
+              {!shown.length && (
+                <div className="bookEmpty">
+                  {!client.entries.length && !query ? (
+                    "No context yet – add the first goal or file above."
+                  ) : (
+                    <>
+                      Nothing matches “{query}”
+                      {filter
+                        ? " in " + clientFilters[filter].toLowerCase()
+                        : ""}
+                      .{" "}
+                      <button
+                        className="bookBtn"
+                        onClick={() => {
+                          search("");
+                          setFilter(0);
+                        }}
+                      >
+                        Show everything
+                      </button>
+                    </>
+                  )}
+                </div>
+              )}
+            </>
+          ) : tab === 1 ? (
+            <>
+              {client.reports.map(([title, age, body], j) => (
+                <div key={title} className="bookReport">
+                  <button
+                    onClick={() => expand(j === open ? -1 : j)}
+                    aria-expanded={open === j}
+                  >
+                    <span className="bookSymbol">
+                      <G n={8} z={12} />
+                    </span>
+                    <span>
+                      {title}{" "}
+                      <small>
+                        {age === "…" ? "Regenerating…" : "Generated " + age}
+                      </small>
+                    </span>
+                    {space}
+                    <span className="bookTurn">
+                      <G n={15} z={11} />
+                    </span>
+                  </button>
+                  <div
+                    className="bookReportContent"
+                    inert={open !== j}
+                    aria-hidden={open !== j}
+                  >
+                    <div>
+                      <p>{body}</p>
+                      <div className="bookRow">
+                        <button
+                          className="bookBtn"
+                          onClick={() => mention(title)}
+                        >
+                          <G n={24} z={11} />
+                          Mention in context
+                        </button>
+                        <button
+                          className="bookBtn"
+                          disabled={age === "…"}
+                          onClick={() => generate(j)}
+                        >
+                          <G n={16} z={10} />
+                          {age === "…" ? "Regenerating…" : "Regenerate"}
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+              {!client.reports.length && (
+                <div className="bookEmpty">
+                  No reports yet. Connect the books under Settings to generate
+                  the first one.
+                </div>
+              )}
+            </>
+          ) : tab === 2 ? (
+            client.metrics.map(([title, val, prev, delta], j) => (
+              <button
+                className="bookNumber"
+                key={title}
+                onClick={() => selectMetric(j)}
+                aria-pressed={metric === j}
+              >
+                <span>
+                  {title}
+                  <small>Previous month {prev}</small>
+                </span>
+                {space}
+                {spark(j, true)}
+                <span>
+                  {val}
+                  {delta && (
+                    <small className={delta.startsWith("+") ? "up" : "down"}>
+                      {delta}
+                    </small>
+                  )}
+                </span>
+              </button>
+            ))
+          ) : (
+            <>
+              <div className="bookSetting">
+                <span className="bookStripe" aria-hidden />
+                <div>
+                  Stripe
+                  <small>
+                    {client.connected
+                      ? "Revenue and payouts sync every hour"
+                      : "Not connected"}
+                  </small>
+                </div>
+                {space}
+                <button
+                  className="bookBtn"
+                  onClick={() =>
+                    edit((c) => ({
+                      ...c,
+                      connected: !c.connected,
+                      entries: [
+                        [
+                          4,
+                          c.connected ? "Disconnected" : "Connected",
+                          "just now",
+                          "Stripe",
+                        ],
+                        ...c.entries,
+                      ],
+                    }))
+                  }
+                >
+                  {client.connected ? "Disconnect" : "Connect"}
+                </button>
+              </div>
+              {clientPreferences.map(([n, note], j) => (
+                <div key={n} className="bookSetting">
+                  <div>
+                    {n}
+                    <small>{note}</small>
+                  </div>
+                  {space}
+                  <button
+                    role="switch"
+                    aria-checked={client.settings[j]}
+                    aria-label={n}
+                    onClick={() =>
+                      edit((c) => ({
+                        ...c,
+                        settings: c.settings.map((x, k) => (j === k ? !x : x)),
+                      }))
+                    }
+                  >
+                    <i />
+                  </button>
+                </div>
+              ))}
+            </>
+          )}
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -5103,7 +5830,7 @@ function Frame({ index, clean, big }) {
     art = index >= 176 && index <= 196,
     el = useRef(null),
     inner = useRef(null);
-  const base = [0, 68, 77, 82, 116].includes(index)
+  const base = [0, 5, 68, 77, 82, 116].includes(index)
     ? 894
     : screen
       ? 1300

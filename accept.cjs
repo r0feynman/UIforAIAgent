@@ -263,6 +263,63 @@ const cat = require("./catalog.json");
       "true",
     );
     await go(5);
+    await tap("Sync now");
+    assert.ok(
+      await button("Sync now").evaluate(
+        (e) => e === document.activeElement && !e.disabled,
+      ),
+    );
+    const bookTab = (name) => root.getByRole("tab", { name, exact: true });
+    await root.getByLabel("Search context").fill("zzzempty");
+    await tap("Show everything");
+    assert.equal(await root.getByLabel("Search context").inputValue(), "");
+    await tap("Switch client");
+    await page.keyboard.press("End");
+    await page.keyboard.press("Enter");
+    await root.getByLabel("New client name").fill("Delta Design");
+    await page.keyboard.press("Enter");
+    assert.ok(
+      await button("Switch client").evaluate(
+        (e) =>
+          e === document.activeElement &&
+          e.getAttribute("aria-expanded") === "false",
+      ),
+    );
+    await bookTab("Settings").click();
+    await tap("Connect");
+    await tap("Disconnect");
+    await bookTab("Context").click();
+    await tap("All");
+    await root.getByRole("option", { name: "Integrations 2" }).waitFor();
+    await page.keyboard.press("Escape");
+    await tap("Switch client");
+    await page.keyboard.press("Home");
+    await page.keyboard.press("Enter");
+    await root.getByLabel("New context").fill("@");
+    await page.keyboard.press("ArrowUp");
+    await page.keyboard.press("Enter");
+    assert.equal(
+      await root.getByLabel("New context").inputValue(),
+      "@Board pack Q3 ",
+    );
+    for (let j = 0; j < 3; j++) await tap("Attach a file");
+    assert.ok(await button("Attach a file").isDisabled());
+    await tap("Add context");
+    await tap("Remove entry");
+    await bookTab("Reports").click();
+    await root
+      .getByRole("button", { name: /^Monthly P/ })
+      .first()
+      .click();
+    await tap("Regenerate");
+    await button("Regenerate").waitFor();
+    await tap("Mention in context");
+    await root.locator("textarea:focus").waitFor();
+    assert.ok(
+      await root
+        .getByLabel("New context")
+        .evaluate((e) => e === document.activeElement),
+    );
     await root.getByRole("tab", { name: "Reports" }).press("ArrowRight");
     assert.equal(
       await root
@@ -570,6 +627,11 @@ const cat = require("./catalog.json");
     await page.keyboard.press("ArrowDown");
     await page.keyboard.press("Enter");
     await button("Schedule, Trigger, Not configured").waitFor();
+    await page.waitForFunction(
+      (e) => e === document.activeElement,
+      await button("Schedule, Trigger, Not configured").elementHandle(),
+      { timeout: 1200 },
+    );
     assert.ok(
       await button("Schedule, Trigger, Not configured").evaluate(
         (b) => b === document.activeElement,

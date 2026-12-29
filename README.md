@@ -29,6 +29,8 @@ npm run build로 index.html을 만든 후 npm install --no-save playwright 및 n
 
 `node navigation.cjs`는 사이드바와 계정 메뉴의 61가지 경로를 클릭과 Enter로 각각 열고 주소와 렌더링된 화면을 대조합니다. 브라우저 뒤로 가기와 앞으로 가기도 검사합니다. `node navigation.cjs agent-chat settings-profile`로 출발 화면을 제한할 수 있습니다. 경로와 예상 도착 화면은 route-tests.json에 있습니다. 이 검사는 로컬 파일에서 실행됩니다.
 
+고객 화면에서는 동기화 중 포커스, 검색 초기화, 키보드를 이용한 고객 추가, Stripe 연결 기록, 보고서 언급과 재생성, 파일 3개 첨부와 항목 삭제까지 검사합니다.
+
 ## 채팅 입력창 검사
 
 `node composer-test.cjs`로 14개 입력창에서 메뉴 41개의 포커스, 활성 항목, 방향키 경계와 선택 결과를 검사합니다. 계획 모드, 폴더 및 앱 선택, Shift+Enter, 조합 중 Enter 이벤트, 모의 음성 입력과 메시지 제출도 확인합니다. `node composer-test.cjs chat-composer agent-thread`로 화면을 제한할 수 있습니다. 실제 마이크와 운영체제 입력기는 사용하지 않습니다.
