@@ -24644,6 +24644,379 @@ main.wrap > footer {
   }
 }
 
+.xu[data-motion="135"] {
+  padding: 0;
+}
+.xu .pmDemo {
+  height: 620px;
+  display: flex;
+  justify-content: center;
+  padding-top: 109px;
+  font-size: 14px;
+  line-height: 19px;
+  color: #222;
+  overflow: hidden;
+}
+.pmList {
+  width: 420px;
+  max-width: 100%;
+  height: 510px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding: 1px;
+  margin: -1px;
+  box-sizing: content-box;
+}
+.pmCard {
+  position: relative;
+  width: 420px;
+  flex: none;
+  border-radius: 12px;
+  box-shadow:
+    0 0 0 1px #0001,
+    0 1px 3px #0001;
+  background: white;
+  overflow: hidden;
+  animation: pmEnter 0.32s both;
+}
+.pmCard strong {
+  font-weight: 550;
+  color: #161616;
+}
+.pmIntro {
+  position: relative;
+  height: 122px;
+  padding: 16px 16px 16px 58px;
+  color: #666;
+  border-bottom: 1px solid #ededed;
+}
+.pmIntro > span {
+  position: absolute;
+  left: 17px;
+  top: 19px;
+  height: 31px;
+  width: 31px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  box-shadow:
+    0 0 0 1px #0001,
+    0 1px 3px #0001;
+}
+.pmIntro > div > div,
+.pmContent > div:first-child,
+.pmItems > div,
+.pmDecide,
+.pmFooter > [role],
+.pmIntro small,
+.pmStatus {
+  display: flex;
+  align-items: center;
+}
+.pmIntro > div > div {
+  color: #999;
+  font-size: 13px;
+  gap: 6px;
+}
+.pmIntro i {
+  height: 13px;
+  width: 13px;
+  background: #191919;
+  border-radius: 100%;
+}
+.pmCard[data-kind="1"] .pmIntro i {
+  background: conic-gradient(red, green, orange, blue, red);
+  clip-path: polygon(
+    0 10%,
+    50% 50%,
+    100% 10%,
+    100% 93%,
+    80% 93%,
+    80% 46%,
+    50% 70%,
+    20% 46%,
+    20% 93%,
+    0 93%
+  );
+}
+.pmCard[data-kind="2"] .pmIntro i {
+  background: #6253ff;
+  border-radius: 3px;
+}
+.pmIntro small {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  font: 500 12px/20px Inter;
+  gap: 3px;
+  color: #b45704;
+  background: #fff1dc;
+  padding: 0 6px;
+  border-radius: 5px;
+}
+.pmCard[data-kind="2"] .pmIntro small {
+  color: #d8341a;
+  background: #ffebe6;
+}
+.pmIntro p {
+  font: 400 13px/19.5px Inter;
+  margin: 13px 0 0;
+  border-left: 2px solid #eee;
+  padding-left: 11px;
+}
+.pmContent {
+  padding: 12px 17px 4px;
+  border-bottom: 1px solid #ededed;
+}
+.pmContent > div:first-child {
+  font-size: 13px;
+  color: #999;
+  gap: 6px;
+  height: 18px;
+  margin-bottom: 5px;
+}
+.pmContent > div:first-child span {
+  color: #666;
+  font: 500 11px/16px Inter;
+  box-shadow: 0 0 0 1px #0001;
+  border-radius: 5px;
+  padding: 0 5px;
+}
+.pmItems {
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.pmItems[data-long="true"] {
+  max-height: 346px;
+}
+.pmItems > div {
+  height: 32.5px;
+  gap: 10px;
+  animation: pmEnter 0.26s both;
+  white-space: nowrap;
+}
+.pmItems > div > svg {
+  color: #999;
+}
+.pmItems > div > span {
+  color: #999;
+  margin-left: auto;
+  font-size: 13px;
+}
+.pmItems > div > span[data-diff="true"] {
+  color: #00a549;
+}
+.pmItems > div span span {
+  color: #ed3a16;
+}
+.xu .pmContent button {
+  height: 22px;
+  font-size: 13px;
+  margin: 0 0 5px 28px;
+  color: #999;
+  transition: color 0.16s;
+}
+.xu .pmContent button:hover {
+  color: #333;
+}
+.pmFooter {
+  padding: 12px 17px 17px;
+}
+.pmFooter > [role] {
+  gap: 9px;
+}
+.pmCard[data-kind="2"] .pmFooter {
+  padding-top: 13px;
+}
+.pmCard[data-kind="2"] .pmFooter > [role] {
+  gap: 9px;
+  padding-right: 1px;
+}
+.pmCard[data-kind="1"] .pmItems[data-long="true"] {
+  max-height: 346.4px;
+}
+.xu .pmFooter button[role][aria-checked="true"]:hover {
+  color: black;
+  background: white;
+}
+.xu .pmContent button {
+  letter-spacing: -0.13px;
+}
+.xu .pmCard .pmStatus button {
+  font-weight: 500;
+  padding: 0 10.8px;
+}
+.pmIntro i {
+  position: relative;
+}
+.pmCard[data-kind="0"] .pmIntro i:after {
+  content: "";
+  position: absolute;
+  inset: 2px 2px 0;
+  background: white;
+  clip-path: polygon(
+    3% 0,
+    30% 12%,
+    70% 12%,
+    95% 0,
+    100% 55%,
+    68% 73%,
+    70% 100%,
+    30% 100%,
+    33% 73%,
+    0 55%
+  );
+}
+.xu .pmFooter button[role] {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.06);
+  color: rgba(0, 0, 0, 0.61);
+  font-weight: 500;
+  padding: 3px 8px;
+  font-size: 13px;
+  line-height: 16px;
+  height: 26px;
+  border-radius: 6px;
+  transition:
+    color 0.18s,
+    background-color 0.18s,
+    box-shadow 0.18s;
+}
+.xu .pmFooter button[role]:hover {
+  color: rgba(0, 0, 0, 0.88);
+  background: rgba(0, 0, 0, 0.08);
+}
+.xu .pmFooter button[aria-checked="true"] {
+  background: white;
+  color: black;
+  box-shadow:
+    0 0 0 1px #0001,
+    0 1px 2px #0001;
+}
+.pmFooter small {
+  display: block;
+  margin-top: 6px;
+  font: 12px/18px Inter;
+  color: #999;
+}
+.pmDecide {
+  gap: 9px;
+  justify-content: flex-end;
+  margin-top: 13px;
+}
+.pmDecide button:last-child span {
+  animation: pmEnter 0.22s both;
+}
+.xu .pmDecide button {
+  height: 30px;
+  gap: 9px;
+  box-shadow:
+    0 0 0 1px #0001,
+    0 1px 2px #0001;
+  border-radius: 6px;
+  background: white;
+  padding: 0 8px 0 12px;
+  font-weight: 500;
+  transition:
+    background-color 0.16s,
+    transform 0.12s;
+}
+.xu .pmDecide button:active {
+  transform: scale(0.97);
+}
+.xu .pmDecide button:first-child {
+  width: 92px;
+}
+.xu .pmDecide button:first-child:hover,
+.xu .pmStatus button:hover {
+  background: rgba(0, 0, 0, 0.03);
+}
+.xu .pmDecide button:last-child {
+  background: #171717;
+  color: white;
+  font-weight: 500;
+  box-shadow: none;
+}
+.xu .pmDecide button:last-child:hover {
+  opacity: 0.88;
+}
+.xu .pmCard[data-kind="2"] .pmDecide button:last-child {
+  background: #e63c18;
+}
+.pmDecide kbd {
+  font: 500 11px/20px Inter;
+  color: #888;
+  background: #f0f0f0;
+  padding: 0 4px;
+  border-radius: 4px;
+  min-width: 20px;
+}
+.pmDecide button:last-child kbd {
+  color: #ddd;
+  background: #fff2;
+}
+.pmStatus {
+  height: 60px;
+  gap: 11px;
+  padding: 0 11px 0 17px;
+  color: #999;
+  position: relative;
+  animation: pmEnter 0.3s both;
+}
+.pmStatus > svg {
+  color: #00a542;
+  animation: pmPick 0.36s both;
+}
+.pmStatus[data-stamp="no"] > svg {
+  color: #f03816;
+}
+.pmStatus[data-stamp="expired"] > svg {
+  color: #888;
+}
+.pmStatus > div > div {
+  font-size: 13px;
+}
+.xu .pmStatus button {
+  margin-left: auto;
+  padding: 0 11px;
+  border-radius: 6px;
+  color: #666;
+  font-size: 13px;
+  height: 30px;
+}
+.pmStatus i {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #45c779;
+  transform-origin: left;
+  transition: transform 0.9s linear;
+}
+@keyframes pmEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pmPick {
+  from {
+    transform: scale(0.6);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
 .xu {
   --in: 160ms;
   --out: 160ms;

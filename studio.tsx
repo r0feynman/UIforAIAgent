@@ -9893,7 +9893,7 @@ function Frame({ index, clean, big }) {
   const base = [
     0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 15, 18, 19, 31, 37, 38, 41, 42, 44, 48,
     52, 53, 54, 59, 60, 65, 67, 68, 71, 75, 77, 78, 79, 82, 84, 96, 116, 121,
-    123, 128, 132, 150, 151, 163, 167,
+    123, 128, 132, 135, 150, 151, 163, 167,
   ].includes(index)
     ? 894
     : screen
@@ -26609,6 +26609,430 @@ function Panel({ i, v }) {
   );
 }
 
+const permitCases = [
+  {
+    who: "Coder",
+    action: "push to main",
+    app: "acme/web",
+    summary:
+      "The fix for the flaky checkout test passed review and all 214 checks.",
+    heading: "What will happen",
+    rows: [
+      ["src/checkout/cart.ts", "+12", "−4"],
+      ["tests/checkout.spec.ts", "+31", "−2"],
+      ["Deploys to production after the merge"],
+    ],
+  },
+  {
+    who: "Sales agent",
+    action: "send 40 emails",
+    app: "Gmail · to customers",
+    summary:
+      "Follow-ups for everyone who started a trial last week and hasn't logged in since.",
+    heading: "Recipients",
+    rows: [
+      ["anna.berg@northwind.com", "Trial ends Fri"],
+      ["j.chen@lumen.io", "Trial ends Sat"],
+      ["maria@acme-retail.co", "Trial ends Sat"],
+    ],
+  },
+  {
+    who: "Ops agent",
+    action: "refund $240",
+    app: "Stripe · live mode",
+    summary:
+      "Two orders were charged twice after the checkout outage this morning.",
+    heading: "Refunds",
+    rows: [
+      ["Order #4821 · Lena Fischer", "$120.00"],
+      ["Order #4822 · Tom Okafor", "$120.00"],
+    ],
+  },
+];
+type PermitState = {
+  index: number;
+  choice: number;
+  status: "ask" | "yes" | "no" | "expired";
+  time: number;
+  expanded: boolean;
+};
+const newPermit = (index: number): PermitState => ({
+  index,
+  choice: 0,
+  status: "ask",
+  time: 0,
+  expanded: false,
+});
+function PermissionDemo() {
+  const [cards, setCards] = state<PermitState[]>(() => [newPermit(0)]);
+  const showing = useRef(true),
+    frame = useRef<HTMLDivElement>(null);
+  const update = (index: number, patch: Partial<PermitState>) =>
+    setCards((list) =>
+      list.map((row) => (row.index === index ? { ...row, ...patch } : row)),
+    );
+  function stop() {
+    showing.current = false;
+  }
+  useEffect(() => {
+    let timers: ReturnType<typeof setTimeout>[] = [];
+    function cycle() {
+      if (!showing.current) return;
+      const at = (ms: number, operation: () => void) =>
+        timers.push(
+          setTimeout(() => {
+            if (showing.current) operation();
+          }, ms),
+        );
+      at(1500, () => update(0, { choice: 1 }));
+      at(2900, () => update(0, { status: "yes", time: Date.now() }));
+      at(4700, () => setCards((list) => [list[0], newPermit(1)]));
+      at(7600, () => update(1, { status: "no" }));
+      at(9400, () => setCards((list) => [list[1], newPermit(2)]));
+      at(12300, () => update(2, { status: "yes", time: Date.now() }));
+      at(14100, () => {
+        setCards([newPermit(0)]);
+        cycle();
+      });
+    }
+    cycle();
+    const skip = (e: KeyboardEvent) => {
+      if (
+        e.key === "Escape" &&
+        e.target === document.body &&
+        !showing.current &&
+        frame.current?.closest(".detail")
+      )
+        e.stopPropagation();
+    };
+    document.addEventListener("keydown", skip, true);
+    return () => {
+      timers.forEach(clearTimeout);
+      document.removeEventListener("keydown", skip, true);
+    };
+  }, []);
+  return (
+    <div
+      className="isDesk pmDemo"
+      ref={frame}
+      onPointerDown={stop}
+      onKeyDown={(e) => {
+        stop();
+        if (e.key === "Escape") e.stopPropagation();
+      }}
+    >
+      <div className="pmList">
+        {cards.map((row) => (
+          <PermitCard
+            key={row.index}
+            row={row}
+            change={(patch) => update(row.index, patch)}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+function PermitCard({
+  row,
+  change,
+}: {
+  row: PermitState;
+  change: (patch: Partial<PermitState>) => void;
+}) {
+  const { index, choice, status, time, expanded } = row;
+  const spec = permitCases[index],
+    sales = index === 1,
+    risk = index === 2;
+  const [minutes, tick] = state(60);
+  const frame = useRef<HTMLDivElement>(null),
+    last = useRef(0),
+    options = useRef<(HTMLButtonElement | null)[]>([]);
+  const labels = ["Just once", "1 hour", "Always"].slice(0, risk ? 2 : 3),
+    go = ["Allow once", "Allow for 1 hour", "Always allow"][choice];
+  useLayoutEffect(() => {
+    const el = frame.current;
+    if (!el) return;
+    const before = last.current,
+      after = el.offsetHeight;
+    last.current = after;
+    if (before && before !== after) {
+      const effect = el.animate(
+        [{ height: before + "px" }, { height: after + "px" }],
+        { duration: 380, easing: "cubic-bezier(.4,0,.2,1)" },
+      );
+      return () => effect.cancel();
+    }
+  }, [status, expanded]);
+  useEffect(() => {
+    if (status !== "yes" || choice !== 1) return;
+    tick(60);
+    const clock = setInterval(
+      () => tick(Math.max(1, 60 - Math.floor((Date.now() - time) / 100))),
+      100,
+    );
+    const end = setTimeout(
+      () => change({ status: "expired" }),
+      Math.max(0, time + 6000 - Date.now()),
+    );
+    return () => {
+      clearInterval(clock);
+      clearTimeout(end);
+    };
+  }, [status, choice, time]);
+  const clockText = (ms: number) =>
+    new Date(ms).toLocaleTimeString(undefined, {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+  function answer(yes: boolean) {
+    change({ status: yes ? "yes" : "no", time: Date.now() });
+  }
+  function summary() {
+    const allowed = status === "yes",
+      expire = status === "expired";
+    const title = expire
+      ? "Access expired"
+      : allowed
+        ? ["Allowed once", "Allowed for 1 hour", "Always allowed"][choice]
+        : "Denied";
+    const message = expire
+      ? spec.who + " will ask again"
+      : !allowed
+        ? spec.who + " was told and won't do it"
+        : choice === 2
+          ? spec.who + " won't ask for this again"
+          : choice === 1
+            ? (minutes === 60 ? "1 h" : minutes + " min") +
+              " left · until " +
+              clockText(time + 3600000)
+            : "At " + clockText(time) + " · it won't carry over";
+    return (
+      <div className="pmStatus" role="status" data-stamp={status}>
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 18 18"
+          fill="none"
+          stroke="currentColor"
+        >
+          <circle cx="9" cy="9" r="7" />
+          <path
+            d={
+              allowed
+                ? "M6 9l2 2 4-4"
+                : expire
+                  ? "M9 4v5l3 2"
+                  : "M7 7l4 4m-4 0 4-4"
+            }
+          />
+        </svg>
+        <div>
+          <strong>{title}</strong> · {spec.action}
+          <div>{message}</div>
+        </div>
+        <button onClick={() => change({ status: "ask" })}>
+          {expire ? "Ask again" : allowed && choice ? "Revoke" : "Change"}
+        </button>
+        {allowed && choice === 1 && (
+          <i style={{ transform: "scaleX(" + minutes / 60 + ")" }} />
+        )}
+      </div>
+    );
+  }
+  function lineIcon(j: number) {
+    return (
+      <svg
+        viewBox="0 0 18 18"
+        width="18"
+        height="18"
+        stroke="currentColor"
+        fill="none"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        {sales ? (
+          <>
+            <circle cx="9" cy="6" r="3" />
+            <path d="M4 15a5 5 0 0 1 10 0" />
+          </>
+        ) : (
+          <path
+            d={
+              risk
+                ? "M4 16V2h10v14l-2-2-3 2-3-2zM7 6h4M7 9h3"
+                : j === 2
+                  ? "M5 10L3 9l3-2 2 1C10 4 13 3 16 2c0 4-3 8-7 9l1 2-2 3-1-3M5 13l-3 3"
+                  : "M4 2h10v14H4zM6 5h6M6 8h6M6 11h3"
+            }
+          />
+        )}
+      </svg>
+    );
+  }
+  function dialog() {
+    const entries =
+      expanded && sales
+        ? [
+            ...spec.rows,
+            ...Array.from({ length: 37 }, (_, j) => [
+              "customer" + (j + 4) + "@example.com",
+            ]),
+          ]
+        : spec.rows;
+    return (
+      <div
+        role="dialog"
+        className="pmAsk"
+        onKeyDown={(e) => {
+          if (e.key === "Escape") {
+            e.preventDefault();
+            answer(false);
+          }
+        }}
+      >
+        <div className="pmIntro">
+          <span>
+            <svg viewBox="0 0 20 20" width="19" height="19">
+              {index === 0 ? (
+                Array.from({ length: 6 }, (_, j) => (
+                  <ellipse
+                    key={j}
+                    cx="10"
+                    cy="7"
+                    rx="4.5"
+                    ry="5.5"
+                    transform={"rotate(" + 60 * j + " 10 10)"}
+                    stroke="#111"
+                    fill="none"
+                  />
+                ))
+              ) : sales ? (
+                Array.from({ length: 7 }, (_, j) => (
+                  <path
+                    key={j}
+                    d="M1 10h18"
+                    stroke="#f56b32"
+                    strokeWidth="1.6"
+                    transform={"rotate(" + 26 * j + " 10 10)"}
+                  />
+                ))
+              ) : (
+                <path
+                  fill="#325aff"
+                  d="M10 0Q10 9 20 10Q11 10 10 20Q10 11 0 10Q9 10 10 0"
+                />
+              )}
+            </svg>
+          </span>
+          <div>
+            <strong>{spec.who}</strong> wants to <strong>{spec.action}</strong>
+            <div>
+              <i />
+              {spec.app}
+            </div>
+          </div>
+          <small>
+            <svg
+              viewBox="0 0 14 14"
+              width="14"
+              height="14"
+              fill="none"
+              stroke="currentColor"
+            >
+              <path d={risk ? "M7 1l6 6-6 6-6-6z" : "M7 1l6 11H1z"} />
+              <path d="M7 5v3m0 1v1" />
+            </svg>
+            {risk ? "Destructive" : "Risky"}
+          </small>
+          <p>{spec.summary}</p>
+        </div>
+        <div className="pmContent">
+          <div>
+            {spec.heading}
+            <span>{sales ? 40 : entries.length}</span>
+          </div>
+          <div className="pmItems" data-long={expanded}>
+            {entries.map(([title, n, m], j) => (
+              <div
+                key={j}
+                style={{ animationDelay: Math.min(j, 12) * 40 + "ms" }}
+              >
+                {lineIcon(j)}
+                {title}{" "}
+                {n && (
+                  <span data-diff={!!m}>
+                    {n} {m && <span>{m}</span>}
+                  </span>
+                )}
+              </div>
+            ))}
+          </div>
+          {sales && (
+            <button
+              aria-expanded={expanded}
+              onClick={() => change({ expanded: !expanded })}
+            >
+              {expanded ? "Show less" : "37 more"}
+            </button>
+          )}
+        </div>
+        <div className="pmFooter">
+          <div role="radiogroup">
+            {labels.map((label, j) => (
+              <button
+                key={label}
+                role="radio"
+                ref={(e) => {
+                  options.current[j] = e;
+                }}
+                tabIndex={choice === j ? 0 : -1}
+                aria-checked={choice === j}
+                onClick={() => change({ choice: j })}
+                onKeyDown={(e) => {
+                  if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+                    e.preventDefault();
+                    const next =
+                      (j + (e.key === "ArrowLeft" ? -1 : 1) + labels.length) %
+                      labels.length;
+                    change({ choice: next });
+                    options.current[next]?.focus();
+                  }
+                }}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          {risk && (
+            <small>Destructive actions can't be allowed for always</small>
+          )}
+          <div className="pmDecide">
+            <button onClick={() => answer(false)}>
+              Deny <kbd>Esc</kbd>
+            </button>
+            <button
+              onClick={() => answer(true)}
+              style={{
+                width: [124, 153, 137][choice],
+                marginLeft: [0, -0.5, 0][choice],
+                marginRight: [0, 0.6, 0.4][choice],
+              }}
+            >
+              <span key={go}>{go}</span> <kbd>↵</kbd>
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div className="pmCard" data-kind={index} ref={frame}>
+      {status === "ask" ? dialog() : summary()}
+    </div>
+  );
+}
+
 const planApps = [
   "Google Analytics",
   "Stripe",
@@ -37817,6 +38241,7 @@ function ModelUsage() {
 }
 
 function Widget({ i, clean = true }) {
+  if (i === 135) return <PermissionDemo />;
   if (i === 132) return <ModelUsage />;
   if (i === 128) return <DeviceFit />;
   if (i === 84) return <ChannelBreakdown />;
@@ -37824,7 +38249,7 @@ function Widget({ i, clean = true }) {
   if (nets[i]) return <Circuit i={i} />;
   if (i === 43) return <Subway />;
   if (i === 85) return <BrowserTask />;
-  if ([38, 67, 82, 87, 96, 113, 135, 155, 162].includes(i))
+  if ([38, 67, 82, 87, 96, 113, 155, 162].includes(i))
     return <Dialogues i={i} />;
   if (
     [

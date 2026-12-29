@@ -3017,8 +3017,64 @@ const cat = require("./catalog.json");
       assert.equal(await tip.count(), 0);
     }
 
+    await go(135);
+    {
+      const radio = (n) => root.getByRole("radio").nth(n);
+      const status = root.getByRole("status");
+      await radio(0).press("Enter");
+      await page.keyboard.press("ArrowLeft");
+      assert.equal(await radio(2).getAttribute("aria-checked"), "true");
+      await button("Always allow ↵").click();
+      assert.match(await status.innerText(), /Always allowed/);
+      await tap("Revoke");
+      assert.equal(await radio(2).getAttribute("aria-checked"), "true");
+      await radio(2).press("ArrowRight");
+      assert.equal(await radio(0).getAttribute("aria-checked"), "true");
+      await page.keyboard.press("Escape");
+      assert.match(await status.innerText(), /Denied/);
+      await button("Change").press("Enter");
+      await radio(0).press("Enter");
+      await page.keyboard.press("Tab");
+      await page.keyboard.press("Tab");
+      assert.equal(
+        await button("Allow once ↵").evaluate(
+          (el) => el === document.activeElement,
+        ),
+        true,
+      );
+      await page.keyboard.press("Space");
+      assert.match(await status.innerText(), /Allowed once/);
+      await tap("Change");
+      await radio(1).press("Enter");
+      await button("Allow for 1 hour ↵").press("Enter");
+      assert.match(await status.innerText(), /Allowed for 1 hour/);
+      await button("Ask again").waitFor();
+      assert.match(await status.innerText(), /Access expired/);
+      await tap("Ask again");
+      assert.equal(await radio(1).getAttribute("aria-checked"), "true");
+      await page.goto("about:blank");
+      await go(135);
+      await button("37 more").click();
+      assert.equal(await root.locator(".pmItems>div").count(), 40);
+      await page.keyboard.press("Escape");
+      await tap("Change");
+      await button("Show less").press("Enter");
+      assert.equal(await root.locator(".pmItems>div").count(), 3);
+      await page.goto("about:blank");
+      await go(135);
+      await root
+        .getByText(/Ops agent wants/)
+        .first()
+        .waitFor({ timeout: 14000 });
+      await radio(0).press("ArrowLeft");
+      assert.equal(await root.getByRole("radio").count(), 2);
+      assert.equal(await radio(1).getAttribute("aria-checked"), "true");
+      await button("Allow for 1 hour ↵").press("Enter");
+      assert.match(await status.last().innerText(), /refund \$240/);
+    }
+
     assert.deepEqual(errors, []);
-    console.log("243 interaction scenarios passed");
+    console.log("249 interaction scenarios passed");
   } finally {
     await browser.close();
   }
