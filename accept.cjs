@@ -44,13 +44,49 @@ const cat = require("./catalog.json");
     await tap("Issue credit note");
     await tap("Issued · Undo");
     await go(18);
+    const projectCard = root.locator('article[aria-label^="NW-214 "]');
+    await tap("Filter by label");
+    await page.keyboard.press("ArrowUp");
+    assert.ok(
+      await root
+        .getByRole("menuitemcheckbox", { name: "Feature" })
+        .evaluate((n) => n === document.activeElement),
+    );
+    await page.keyboard.press("Space");
+    assert.equal(await root.locator("article").count(), 4);
+    await root.getByRole("menuitem", { name: "Clear filter" }).click();
+    await page.keyboard.press("Escape");
+    assert.ok(
+      await button("Filter by label").evaluate(
+        (n) => n === document.activeElement,
+      ),
+    );
+    await projectCard.press("Space");
+    const sheet = root.getByRole("dialog");
+    await sheet.getByRole("radio", { name: "Todo" }).press("ArrowRight");
+    assert.equal(
+      await sheet
+        .getByRole("radio", { name: "In review" })
+        .getAttribute("aria-checked"),
+      "true",
+    );
+    await sheet.getByRole("button", { name: "Sofia" }).click();
+    await page.keyboard.press("Escape");
+    await root.locator("article:focus").waitFor();
+    assert.ok(await projectCard.evaluate((n) => document.activeElement === n));
+    await sheet.waitFor({ state: "detached" });
     await tap("Add task to Todo");
-    const input = root.getByPlaceholder("New task in Todo");
+    const input = root.getByLabel("New task in Todo");
     await input.fill("Test item");
     await input.press("Enter");
-    await root.getByText("Test item").click();
-    await root.getByLabel("Status").selectOption("1");
-    await tap("Done");
+    const newTask = root.locator('article[aria-label="NW-312 Test item"]');
+    await newTask.press("Escape");
+    await newTask.press("Enter");
+    await sheet.getByRole("radio", { name: "Done" }).click();
+    await tap("Delete task");
+    await sheet.waitFor({ state: "detached" });
+    assert.equal(await newTask.count(), 0);
+    assert.equal(await root.locator("article").count(), 11);
     await go(63);
     await tap("Collapse Orchestrator");
     assert.equal(

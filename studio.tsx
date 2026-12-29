@@ -2008,7 +2008,7 @@ function Block({ i }) {
         <Chat full={false} screen={15} />
       </V>
     );
-  if (i === 18) return <BoardPlus i={18} />;
+  if (i === 18) return <SprintBoard />;
   return (
     <V s={{ width: 760, margin: "auto" }}>
       <BrowserTask />
@@ -6203,7 +6203,7 @@ function Frame({ index, clean, big }) {
     art = index >= 176 && index <= 196,
     el = useRef(null),
     inner = useRef(null);
-  const base = [0, 5, 8, 68, 77, 79, 82, 116].includes(index)
+  const base = [0, 5, 8, 18, 68, 77, 79, 82, 116].includes(index)
     ? 894
     : screen
       ? 1300
@@ -18230,6 +18230,664 @@ function AccountGrid() {
         </Box>
       )}
     </V>
+  );
+}
+
+const sprintLanes = ["Todo", "In review", "In progress", "Done"],
+  sprintTags = ["Website", "Billing", "Mobile", "Bug", "Feature"],
+  sprintOwners = ["Mara", "Jonas", "Lena", "Theo", "Sofia"],
+  sprintRanks = ["Urgent", "High", "Medium", "Low", "No priority"];
+const initialSprint = [
+  [
+    214,
+    "Add the launch banner to the marketing site",
+    0,
+    2,
+    [0, 4],
+    0,
+    "Oct 2",
+    "M",
+  ],
+  [
+    209,
+    "Currency rounding in annual invoices",
+    0,
+    1,
+    [1, 3],
+    3,
+    "Sep 28",
+    "",
+    "2d",
+  ],
+  [
+    197,
+    "Follow up with the beta customers about pricing",
+    0,
+    3,
+    [],
+    4,
+    "Sep 24",
+    "",
+    "2/4",
+  ],
+  [
+    221,
+    "Review the onboarding copy for the new plans",
+    1,
+    2,
+    [0],
+    2,
+    "Oct 2",
+    "",
+    "1d",
+  ],
+  [
+    205,
+    "Add usage limits to the plan comparison table",
+    1,
+    1,
+    [0, 4],
+    1,
+    "Sep 27",
+    "L",
+  ],
+  [188, "Push notification opt-in on iOS", 1, 2, [2], 0, "Sep 21", "", "#412"],
+  [230, "Export guide for the help center", 2, 2, [0], 1, "Sep 30"],
+  [
+    201,
+    "Proration when teams add seats mid-month",
+    2,
+    1,
+    [1],
+    3,
+    "Sep 23",
+    "",
+    "4d",
+  ],
+  [
+    176,
+    "Offline mode for the task list",
+    2,
+    2,
+    [2, 4],
+    0,
+    "Sep 16",
+    "XL",
+    "#398",
+  ],
+  [160, "Dark mode for the dashboard", 3, 2, [0, 4], 2, "Sep 12"],
+  [171, "Fix crash when uploading large avatars", 3, 1, [2, 3], 1, "Sep 15"],
+].map(([id, title, lane, priority, labels, owner, date, estimate, badge]) => ({
+  id,
+  title,
+  lane,
+  priority,
+  labels,
+  owner,
+  date,
+  estimate,
+  badge,
+}));
+function SprintSymbol({ group, index }) {
+  if (group === "owner")
+    return index >= 0 ? (
+      <img alt="" src={portrait(index % 3)} className="spFace" />
+    ) : null;
+  if (group === "labels")
+    return (
+      <i
+        className="spDot"
+        style={{
+          background: ["#52adff", "#a84aff", "#00c6ae", "#fc389d", "#abd6ff"][
+            index
+          ],
+        }}
+      />
+    );
+  if (group === "priority")
+    return (
+      <i
+        className="spPriority"
+        style={{
+          color: ["#ff593e", "#ff5541", "#ffa900", "#70aeed", "#ccc"][index],
+        }}
+      >
+        {[0, 1, 2].map((j) => (
+          <i
+            key={j}
+            style={{ height: 3 + j * 3, opacity: j < 4 - index ? 1 : 0.2 }}
+          />
+        ))}
+      </i>
+    );
+  return <i className={"spLane spLane" + index} />;
+}
+function SprintBoard() {
+  const [tasks, setTasks] = state(initialSprint),
+    [fav, star] = state(false),
+    [compact, shrink] = state(false),
+    [query, search] = state(""),
+    [filters, filter] = state<number[]>([]),
+    [open, menu] = state(false);
+  const [draft, create] = state(-1),
+    [name, type] = state(""),
+    [id, select] = state(null),
+    [drag, hold] = state(null);
+  const root = useRef(null),
+    trigger = useRef(null),
+    picker = useRef(null),
+    dialog = useRef(null),
+    editor = useRef(null),
+    counter = useRef(312),
+    editing = useRef(false);
+  const [leaving, exit] = state(null);
+  const item = tasks.find((t) => t.id === id) || leaving,
+    label = (t) => "NW-" + t.id + " " + t.title.trim();
+  const visible = tasks.filter(
+    (t) =>
+      label(t).toLowerCase().includes(query.trim().toLowerCase()) &&
+      (!filters.length || filters.some((f) => t.labels.includes(f))),
+  );
+  const ordered = sprintLanes.flatMap((_, j) =>
+    visible.filter((t) => t.lane === j),
+  );
+  const destination = useRef("");
+  const focus = (css) => {
+    destination.current = css;
+  };
+  useLayoutEffect(() => {
+    if (!destination.current) return;
+    const node = root.current?.querySelector(destination.current);
+    destination.current = "";
+    node?.focus({ preventScroll: true });
+  });
+  const focusTask = (n) => focus('[data-task="' + n + '"]');
+  const toggle = (a, n) =>
+    a.includes(n) ? a.filter((v) => v !== n) : [...a, n];
+  function edit(data) {
+    setTasks((prev) => prev.map((t) => (t.id === id ? { ...t, ...data } : t)));
+  }
+  function close(remove = false) {
+    if (leaving) return;
+    const at = ordered.indexOf(item);
+    exit(item);
+    setTimeout(() => exit((old) => (old === item ? null : old)), 380);
+    if (remove) setTasks(tasks.filter((t) => t !== item));
+    select(null);
+    const next = remove ? ordered[at + 1] || ordered[at - 1] : item;
+    if (next && ordered.includes(next)) focusTask(next.id);
+    else focus("input[type=search]");
+  }
+  function finish(save, restore = true) {
+    if (!editing.current) return;
+    editing.current = false;
+    create(-1);
+    if (save && name.trim()) {
+      const n = counter.current++,
+        date = new Date().toLocaleString("en-US", {
+          month: "short",
+          day: "numeric",
+        });
+      setTasks((prev) => [
+        {
+          id: n,
+          title: name.trim(),
+          lane: draft,
+          priority: 4,
+          labels: [],
+          owner: -1,
+          date,
+        },
+        ...prev,
+      ]);
+      if (restore) focusTask(n);
+    } else if (restore) focus('[data-add="' + draft + '"]');
+    type("");
+  }
+  useLayoutEffect(() => {
+    if (draft >= 0) {
+      editing.current = true;
+      editor.current?.focus();
+    }
+  }, [draft]);
+  useLayoutEffect(() => {
+    if (open) picker.current?.querySelector("[role=menuitemcheckbox]")?.focus();
+  }, [open]);
+  useLayoutEffect(() => {
+    if (id !== null) dialog.current?.focus({ preventScroll: true });
+  }, [id]);
+  useEffect(() => {
+    const outside = (e) => {
+      if (!picker.current?.contains(e.target)) menu(false);
+    };
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, []);
+  function filterKeys(e) {
+    const options = [...picker.current.querySelectorAll("[role^=menuitem]")],
+      j = options.indexOf(e.target),
+      len = options.length;
+    const next = {
+      Home: 0,
+      End: len - 1,
+      ArrowUp: (j + len - 1) % len,
+      ArrowDown: (j + 1) % len,
+    }[e.key];
+    if (next != null) {
+      e.preventDefault();
+      options[next].focus();
+    }
+    if (e.key === "Escape") {
+      e.preventDefault();
+      e.stopPropagation();
+      menu(false);
+      trigger.current.focus();
+    }
+    if (e.key === "Tab") {
+      e.preventDefault();
+      menu(false);
+      (e.shiftKey
+        ? trigger.current
+        : root.current.querySelector(".spCompact")
+      ).focus();
+    }
+  }
+  function category(title, group, options) {
+    const radio = group === "lane" || group === "priority";
+    function change(j) {
+      edit({
+        [group]:
+          group === "labels"
+            ? toggle(item.labels, j)
+            : group === "owner" && item.owner === j
+              ? -1
+              : j,
+      });
+    }
+    return (
+      <div className="spFields">
+        <span>{title}</span>
+        <div role={radio ? "radiogroup" : "group"} aria-label={title}>
+          {options.map((x, j) => {
+            const on =
+              group === "labels" ? item.labels.includes(j) : item[group] === j;
+            return (
+              <button
+                key={x}
+                role={radio ? "radio" : undefined}
+                aria-checked={radio ? on : undefined}
+                aria-pressed={!radio ? on : undefined}
+                tabIndex={!radio || on ? 0 : -1}
+                onClick={() => change(j)}
+                onKeyDown={(e) => {
+                  if (!radio) return;
+                  const len = options.length,
+                    prev = (j + len - 1) % len,
+                    next = (j + 1) % len;
+                  const n = {
+                    ArrowDown: next,
+                    ArrowRight: next,
+                    ArrowLeft: prev,
+                    ArrowUp: prev,
+                    Home: 0,
+                    End: len - 1,
+                  }[e.key];
+                  if (n != null) {
+                    e.preventDefault();
+                    change(n);
+                    e.currentTarget.parentElement.children[n].focus();
+                  }
+                }}
+              >
+                <SprintSymbol group={group} index={j} />
+                {x}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
+  function trap(e) {
+    if (e.key === "Escape") {
+      e.stopPropagation();
+      e.preventDefault();
+      close();
+    }
+    if (e.key !== "Tab") return;
+    const group = [
+      ...dialog.current.querySelectorAll("textarea,button"),
+    ].filter((b) => b.tabIndex === 0);
+    const j = group.indexOf(document.activeElement);
+    e.preventDefault();
+    group[
+      j < 0
+        ? e.shiftKey
+          ? group.length - 1
+          : 0
+        : (j + (e.shiftKey ? -1 : 1) + group.length) % group.length
+    ].focus();
+  }
+  function drop(e, lane, over = null) {
+    e.preventDefault();
+    e.stopPropagation();
+    root.current
+      .querySelectorAll("[data-over]")
+      .forEach((n) => delete n.dataset.over);
+    if (drag == null || drag === over) return;
+    const moved = tasks.find((t) => t.id === drag),
+      rest = tasks.filter((t) => t !== moved);
+    let at = rest.findIndex((t) => t.id === over);
+    if (at < 0) at = rest.length;
+    else if (
+      e.clientY >
+      e.currentTarget.getBoundingClientRect().top +
+        e.currentTarget.getBoundingClientRect().height / 2
+    )
+      at++;
+    rest.splice(at, 0, { ...moved, lane });
+    setTasks(rest);
+    hold(null);
+    if (moved.lane === lane) focusTask(moved.id);
+  }
+  return (
+    <div className="spStage">
+      <div
+        className={"spBoard" + (compact ? " spDense" : "")}
+        ref={root}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") e.stopPropagation();
+        }}
+      >
+        <header>
+          <span>Northwind</span> / <span>Launch</span> / <b>Sprint 12</b>
+          <button
+            className="spStar"
+            aria-label={fav ? "Remove from favorites" : "Add to favorites"}
+            aria-pressed={fav}
+            onClick={() => star(!fav)}
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24">
+              <path
+                d="M12 2 15 8 22 9 17 14 18 21 12 18 6 21 7 14 2 9 9 8Z"
+                stroke="currentColor"
+                strokeWidth="2"
+                fill={fav ? "currentColor" : "none"}
+              />
+            </svg>
+          </button>
+          <span className="spCount">
+            {visible.length} {visible.length === 1 ? "task" : "tasks"}
+            {query || filters.length ? " of " + tasks.length : ""}
+          </span>
+          <label>
+            <G n={0} z={13} />
+            <input
+              type="search"
+              aria-label="Search tasks"
+              placeholder="Search"
+              value={query}
+              onChange={(e) => search(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Escape") {
+                  e.stopPropagation();
+                  search("");
+                }
+              }}
+            />
+          </label>
+          <div className="spPicker" ref={picker}>
+            <button
+              ref={trigger}
+              aria-haspopup="menu"
+              aria-expanded={open}
+              aria-label="Filter by label"
+              onClick={() => menu(!open)}
+              onKeyDown={(e) => {
+                if (e.key === "ArrowDown") {
+                  e.preventDefault();
+                  menu(true);
+                }
+              }}
+            >
+              <svg width="14" height="14" viewBox="0 0 16 16">
+                <path
+                  d="M2 3H14L9 9V13L7 14V9Z"
+                  stroke="currentColor"
+                  fill="none"
+                  strokeWidth="1.5"
+                />
+              </svg>
+              Filter{filters.length > 0 && <span>{filters.length}</span>}
+            </button>
+            {open && (
+              <div
+                role="menu"
+                aria-label="Filter by label"
+                tabIndex={-1}
+                onKeyDown={filterKeys}
+              >
+                <span>Labels</span>
+                {sprintTags.map((x, j) => (
+                  <button
+                    role="menuitemcheckbox"
+                    key={x}
+                    tabIndex={-1}
+                    aria-checked={filters.includes(j)}
+                    onClick={() => filter(toggle(filters, j))}
+                  >
+                    <SprintSymbol group="labels" index={j} />
+                    {x}
+                  </button>
+                ))}
+                {!!filters.length && (
+                  <button
+                    role="menuitem"
+                    tabIndex={-1}
+                    onClick={() => {
+                      filter([]);
+                      picker.current
+                        .querySelector("[role=menuitemcheckbox]")
+                        .focus();
+                    }}
+                  >
+                    Clear filter
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+          <button
+            className="spCompact"
+            title="Compact cards"
+            aria-label="Compact cards"
+            aria-pressed={compact}
+            onClick={() => shrink(!compact)}
+          >
+            <i />
+            Compact
+          </button>
+        </header>
+        <div className="spGrid">
+          {sprintLanes.map((lane, j) => {
+            const list = visible.filter((t) => t.lane === j);
+            return (
+              <section
+                key={lane}
+                onDragOver={(e) => {
+                  e.preventDefault();
+                  e.currentTarget.dataset.over = "true";
+                }}
+                onDragLeave={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget))
+                    delete e.currentTarget.dataset.over;
+                }}
+                onDrop={(e) => drop(e, j)}
+              >
+                <div>
+                  <SprintSymbol group="lane" index={j} />
+                  {lane}
+                  <span>{list.length}</span>
+                </div>
+                {list.map((t) => (
+                  <article
+                    key={t.id}
+                    data-task={t.id}
+                    tabIndex={0}
+                    aria-label={label(t)}
+                    draggable
+                    onDragStart={(e) => {
+                      e.dataTransfer.setData("text/plain", String(t.id));
+                      hold(t.id);
+                    }}
+                    onDragEnd={() => {
+                      hold(null);
+                      root.current
+                        ?.querySelectorAll("[data-over]")
+                        .forEach((n) => delete n.dataset.over);
+                    }}
+                    onDragOver={(e) => e.preventDefault()}
+                    onDrop={(e) => drop(e, j, t.id)}
+                    style={{
+                      animationDelay: j * 35 + "ms",
+                      opacity: drag === t.id ? 0.45 : 1,
+                    }}
+                    onClick={() => {
+                      exit(null);
+                      select(t.id);
+                    }}
+                    onKeyDown={(e) => {
+                      if (["Enter", " "].includes(e.key)) {
+                        e.preventDefault();
+                        exit(null);
+                        select(t.id);
+                      }
+                    }}
+                  >
+                    <SprintSymbol group="priority" index={t.priority} />
+                    <b>{t.title}</b>
+                    {!compact && (
+                      <>
+                        <span>
+                          NW-{t.id} ·{" "}
+                          {t.estimate ? "Estimate " + t.estimate + " · " : ""}
+                          Created {t.date}
+                        </span>
+                        <div className="spLabels">
+                          {t.labels.length
+                            ? t.labels
+                                .slice(0, t.labels.length > 3 ? 2 : 3)
+                                .map((k) => (
+                                  <span key={k}>
+                                    <SprintSymbol group="labels" index={k} />
+                                    {sprintTags[k]}
+                                  </span>
+                                ))
+                            : "No labels"}
+                          {t.labels.length > 3 && (
+                            <span>+{t.labels.length - 2}</span>
+                          )}
+                        </div>
+                      </>
+                    )}
+                    <footer>
+                      <SprintSymbol group="lane" index={j} />
+                      {lane}
+                      <span
+                        className={
+                          ["1d", "2d"].includes(t.badge) ? "spDue" : ""
+                        }
+                      >
+                        {t.badge}
+                      </span>
+                      <SprintSymbol group="owner" index={t.owner} />
+                    </footer>
+                  </article>
+                ))}
+                {!list.length && (query || filters.length > 0) && (
+                  <p style={{ animationDelay: j * 35 + "ms" }}>
+                    No matching tasks
+                  </p>
+                )}
+                {draft === j ? (
+                  <input
+                    ref={editor}
+                    value={name}
+                    onChange={(e) => type(e.target.value)}
+                    aria-label={"New task in " + lane}
+                    placeholder="Task title, then Enter"
+                    onBlur={() => finish(true, false)}
+                    onKeyDown={(e) => {
+                      if (e.nativeEvent.isComposing) return;
+                      if (["Enter", "Escape"].includes(e.key)) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        finish(e.key === "Enter");
+                      }
+                    }}
+                  />
+                ) : (
+                  <button
+                    className="spAdd"
+                    data-add={j}
+                    aria-label={"Add task to " + lane}
+                    onClick={() => create(j)}
+                  >
+                    <G n={3} z={14} />
+                  </button>
+                )}
+              </section>
+            );
+          })}
+        </div>
+        {item && (
+          <div
+            className="spVeil"
+            data-exit={!!leaving}
+            onMouseDown={(e) => {
+              if (e.target === e.currentTarget) {
+                e.preventDefault();
+                close();
+              }
+            }}
+          >
+            <div
+              role="dialog"
+              ref={dialog}
+              aria-modal="true"
+              aria-label={"Task details: NW-" + item.id}
+              tabIndex={-1}
+              onKeyDown={trap}
+            >
+              <header>
+                NW-{item.id}
+                <button aria-label="Close details" onClick={() => close()}>
+                  <G n={17} z={14} />
+                </button>
+              </header>
+              <textarea
+                aria-label="Title"
+                rows={2}
+                value={item.title}
+                onChange={(e) => edit({ title: e.target.value })}
+                onBlur={() => {
+                  if (!item.title.trim()) edit({ title: "Untitled" });
+                }}
+              />
+              <div className="spMeta">Details</div>
+              {category("Status", "lane", sprintLanes)}
+              {category("Priority", "priority", sprintRanks)}
+              {category("Labels", "labels", sprintTags)}
+              {category("Assignee", "owner", sprintOwners)}
+              <footer>
+                Created {item.date}
+                <button onClick={() => close(true)}>Delete task</button>
+              </footer>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
   );
 }
 

@@ -5905,6 +5905,488 @@ main.wrap > footer {
   position: relative;
 }
 
+.xu .spStage {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 520px;
+  padding-top: 32px;
+  background: #8888880b;
+}
+.xu .spBoard {
+  zoom: 0.65;
+  position: relative;
+  width: 1190px;
+  min-width: 1190px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow:
+    0 0 0 1px #8882,
+    0 1px 3px #0001;
+  padding: 0 11px 12px;
+  font:
+    12px/18px Inter,
+    system-ui,
+    sans-serif;
+  letter-spacing: 0;
+  --faint: color-mix(in srgb, var(--ink) 43%, transparent);
+  --pale: color-mix(in srgb, var(--ink) 28%, transparent);
+  --spgray: #8888880c;
+  color: var(--faint);
+}
+.xu .spBoard * {
+  box-sizing: border-box;
+  letter-spacing: inherit;
+}
+.xu
+  .spBoard
+  :is(
+    header,
+    footer,
+    label,
+    button,
+    .spLabels,
+    .spLabels > span,
+    .spGrid section > div:first-child
+  ) {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.xu .spBoard :is(button, input, textarea) {
+  margin: 0;
+  border: 0;
+  background: transparent;
+  min-width: 0;
+  min-height: 0;
+  box-shadow: none;
+  font: inherit;
+  color: inherit;
+  padding: 0;
+  outline: 0;
+  border-radius: 6px;
+}
+.xu .spBoard button {
+  display: inline-flex;
+  cursor: pointer;
+  padding: 5px 9px;
+  justify-content: center;
+  transition:
+    background-color 140ms,
+    color 140ms;
+  line-height: 18px;
+}
+.xu
+  .spBoard
+  button:is(
+    :hover,
+    [aria-pressed="true"],
+    [aria-expanded="true"],
+    [aria-checked="true"]
+  ) {
+  background: #8881;
+  color: var(--ink);
+}
+.xu .spBoard :is(button, article, input):focus-visible {
+  outline: 2px solid #4795ff;
+  outline-offset: 1px;
+}
+.xu .spBoard > header {
+  height: 49px;
+  gap: 6px;
+  padding: 0 1px 0 8px;
+  color: var(--pale);
+}
+.xu .spBoard > header > span:not(.spCount),
+.xu .spBoard > header button {
+  color: var(--faint);
+}
+.xu .spBoard b {
+  font-weight: 500;
+  color: var(--ink);
+}
+.xu .spBoard .spStar {
+  width: 24px;
+  height: 24px;
+  padding: 3px;
+}
+.xu .spBoard .spStar[aria-pressed="true"] {
+  color: #f90;
+}
+.xu .spCount {
+  margin-left: auto;
+}
+.xu .spBoard label {
+  transition: box-shadow 140ms;
+  width: 191px;
+  height: 28px;
+  gap: 6px;
+  border-radius: 6px;
+  padding: 0 9px;
+  border: 1px solid #8882;
+}
+.xu .spBoard label input {
+  width: 154px;
+  color: var(--ink);
+  outline: none;
+}
+.xu .spBoard label:focus-within {
+  box-shadow: 0 0 0 1px #559dff;
+}
+.xu .spBoard input::placeholder {
+  color: var(--pale);
+}
+.xu .spCompact i {
+  width: 12px;
+  height: 12px;
+  border: 1px solid;
+  border-radius: 3px;
+  background: linear-gradient(
+    transparent 44%,
+    currentColor 44% 54%,
+    transparent 54%
+  );
+}
+.xu .spPicker {
+  position: relative;
+  z-index: 3;
+}
+.xu .spPicker [role="menu"] {
+  z-index: 4;
+  position: absolute;
+  top: 34px;
+  right: 0;
+  width: 201px;
+  background: var(--card);
+  padding: 5px;
+  border-radius: 12px;
+  box-shadow:
+    0 0 0 1px #8882,
+    0 12px 30px #0002;
+  animation: spShow 220ms;
+  outline: none;
+}
+.xu .spPicker [role="menu"] > span {
+  display: block;
+  padding: 4px 9px;
+  color: var(--pale);
+}
+.xu .spPicker [role="menu"] button {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  gap: 13px;
+  height: 31px;
+  transition:
+    background-color 120ms,
+    color 120ms;
+}
+.xu .spPicker [role="menu"] button[aria-checked="true"]::after {
+  content: "✓";
+  margin-left: auto;
+}
+.xu .spGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+}
+.xu .spGrid section {
+  transition: background-color 160ms;
+  min-width: 0;
+  background: var(--spgray);
+  border-radius: 13px;
+  padding: 0 5px 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.xu .spGrid section > div:first-child {
+  justify-content: space-between;
+  height: 36px;
+  padding: 6px 7px 0;
+  font-size: 10px;
+  letter-spacing: 0.8px;
+  font-weight: 550;
+  text-transform: uppercase;
+}
+.xu .spGrid section > div:first-child > span {
+  font-size: 11px;
+  background: #8881;
+  border-radius: 5px;
+  padding: 0 6px;
+  letter-spacing: 0;
+}
+.xu .spGrid article {
+  padding: 11px 14px 11px 36px;
+  position: relative;
+  background: var(--card);
+  box-shadow:
+    0 0 0 1px #8882,
+    0 1px 3px #0001;
+  border-radius: 11px;
+  display: flex;
+  flex-direction: column;
+  height: 133px;
+  cursor: pointer;
+  transition: box-shadow 160ms;
+  animation: spRise 420ms both;
+}
+.xu .spGrid article:hover {
+  box-shadow:
+    0 0 0 1px #8883,
+    0 3px 12px #0001;
+}
+.xu .spGrid article > b {
+  height: 44px;
+  overflow: hidden;
+  line-height: 20px;
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+}
+.xu .spGrid article > span {
+  white-space: nowrap;
+}
+.xu .spBoard .spDense,
+.xu .spDense .spGrid article {
+  height: 91px;
+}
+.xu .spGrid footer {
+  margin-top: auto;
+  color: var(--faint);
+  height: 20px;
+}
+.xu .spGrid footer span {
+  margin-left: auto;
+  padding: 0 5px;
+  color: var(--pale);
+}
+.xu .spGrid footer .spDue {
+  background: #f901;
+  color: #d87200;
+  border-radius: 6px;
+}
+.xu .spGrid footer .spDue::before {
+  content: "◷ ";
+  font-weight: 600;
+}
+.xu .spFace {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.xu .spBoard .spLabels {
+  gap: 9px;
+}
+.xu .spBoard .spLabels > span {
+  gap: 5px;
+}
+.xu .spDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.xu .spLane {
+  width: 10px;
+  height: 10px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+}
+.xu .spLane1 {
+  border-radius: 80% 10%;
+  transform: rotate(45deg);
+  background: radial-gradient(currentColor 30%, transparent 31%);
+}
+.xu .spLane2 {
+  border-radius: 50%;
+  background: conic-gradient(currentColor 0 19%, transparent 19%);
+}
+.xu .spLane3 {
+  background: var(--faint);
+}
+.xu .spPriority {
+  width: 12px;
+  height: 11px;
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 1px;
+}
+.xu .spPriority i {
+  width: 3px;
+  background: currentColor;
+}
+.xu article > .spPriority {
+  position: absolute;
+  top: 15px;
+  left: 14px;
+}
+.xu .spGrid button.spAdd {
+  height: 25px;
+  opacity: 0;
+  transition:
+    background-color 140ms,
+    color 140ms,
+    opacity 140ms;
+}
+.xu .spGrid section:hover button.spAdd,
+.xu .spGrid button.spAdd:focus-visible {
+  opacity: 1;
+}
+.xu .spGrid input {
+  width: 100%;
+  padding: 10px 13px;
+  height: 44px;
+  border: 1px solid #8886;
+  background: var(--card);
+  color: var(--ink);
+}
+.xu .spGrid p {
+  margin: 18px auto;
+}
+.xu .spVeil {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  border-radius: inherit;
+  background: #1111;
+  transition: opacity 240ms ease;
+}
+.xu .spVeil [role="dialog"] {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  bottom: 8px;
+  width: 346px;
+  background: var(--card);
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 1px #8882,
+    0 14px 34px #0002;
+  outline: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 16px;
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: auto;
+}
+.xu .spVeil header,
+.xu .spVeil footer {
+  justify-content: space-between;
+  color: var(--pale);
+}
+.xu .spVeil header button {
+  margin-right: -11px;
+  color: var(--faint);
+}
+.xu .spVeil footer {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid #8882;
+}
+.xu .spVeil footer button {
+  color: #f44;
+}
+.xu .spVeil textarea {
+  margin: 5px 0 18px;
+  resize: none;
+  color: var(--ink);
+  width: 100%;
+  font:
+    500 23px/31px Inter,
+    system-ui,
+    sans-serif;
+  min-height: 62px;
+  letter-spacing: -0.4px;
+}
+.xu .spMeta {
+  border-top: 1px solid #8882;
+  padding: 12px 0 9px;
+}
+.xu .spFields {
+  display: grid;
+  grid-template-columns: 81px 1fr;
+  margin-bottom: 7px;
+}
+.xu .spFields > span {
+  padding-top: 5px;
+}
+.xu .spFields > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+.xu .spFields button {
+  padding: 5px 8px;
+  gap: 8px;
+}
+@keyframes spRise {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes spShow {
+  from {
+    transform: translateY(-3px);
+    opacity: 0;
+  }
+}
+
+.xu[data-motion="18"] {
+  padding: 0 !important;
+}
+@starting-style {
+  .xu .spVeil {
+    opacity: 0;
+  }
+  .xu .spVeil [role="dialog"] {
+    transform: translateX(28px);
+  }
+}
+
+.xu .spGrid section[data-over="true"] {
+  background-color: #399cff12;
+}
+.xu .spVeil[data-exit="true"] {
+  opacity: 0;
+  pointer-events: none;
+}
+.xu .spVeil[data-exit="true"] [role="dialog"] {
+  transform: translateX(28px);
+}
+.xu .spBoard .spStar[aria-pressed="true"]:not(:hover),
+.xu .spPicker [role="menu"] button[aria-checked="true"]:not(:hover) {
+  background-color: transparent;
+}
+.xu .spFields button:is([aria-pressed="true"], [aria-checked="true"]) {
+  background: #8882;
+}
+.xu .spBoard > header button:hover,
+.xu .spBoard > header button[aria-expanded="true"],
+.xu .spBoard > header button[aria-checked="true"] {
+  color: var(--ink);
+}
+
+.xu .spGrid section > p {
+  animation: spRise 420ms both;
+}
+.xu .spBoard .spCompact[aria-pressed="true"] {
+  background: #8882;
+}
+.xu .spBoard .spVeil header button {
+  transition:
+    opacity 140ms,
+    color 140ms,
+    background-color 140ms;
+  opacity: 1;
+}
+.xu .spBoard .spVeil[data-exit="true"] header button {
+  opacity: 0;
+}
+
 .xu {
   --in: 160ms;
   --out: 160ms;
