@@ -373,10 +373,19 @@ const cat = require("./catalog.json");
     await root.getByRole("group", { name: /Agents, 5 of 7/ }).waitFor();
     await go(6);
     await tap("Credit invoice");
-    await root.getByLabel("Credit amount for Growth plan").fill("2345");
-    await root.getByText("−$2,345.00", { exact: true }).waitFor();
+    const fullCredit = root.getByLabel("Credit amount for Growth plan");
+    await fullCredit.focus();
+    await fullCredit.fill("2345");
+    await fullCredit.press("Enter");
+    assert.equal(await fullCredit.inputValue(), "1,250.00");
+    assert.match(
+      await root.locator(".ivNote .ivTotals").innerText(),
+      /-\$11,359\.68 USD/,
+    );
     await tap("Issue credit note");
-    await tap("Issued · Undo");
+    await root.getByText("Issued", { exact: true }).waitFor();
+    await tap("Edit credit note");
+    assert.ok(await fullCredit.isEnabled());
     await go(18);
     const projectCard = root.locator('article[aria-label^="NW-214 "]');
     await tap("Filter by label");
@@ -1934,8 +1943,69 @@ const cat = require("./catalog.json");
     await button("Forget").press("Space");
     assert.equal(await mind.getByRole("dialog").count(), 0);
 
+    await go(6);
+    const creditTab = root.getByRole("tab", {
+      name: "Credit note",
+      exact: true,
+    });
+    const invoiceTab = root.getByRole("tab", { name: "Invoice", exact: true });
+    const creditBox = (j) => root.getByRole("checkbox").nth(j);
+    const creditValue = (j) => root.locator("input").nth(j);
+    const invoiceActive = (el) =>
+      el.evaluate((n) => n === document.activeElement);
+    await invoiceTab.press("ArrowUp");
+    assert.ok(await invoiceActive(creditTab));
+    await page.keyboard.press("ArrowRight");
+    assert.ok(await invoiceActive(invoiceTab));
+    await button("Credit invoice").press("Enter");
+    assert.ok(await invoiceActive(creditTab));
+    await creditBox(1).press("Space");
+    assert.equal(await creditBox(1).getAttribute("aria-checked"), "true");
+    await creditBox(1).press("Space");
+    assert.ok(await creditValue(1).isDisabled());
+    await creditValue(2).focus();
+    await page.keyboard.press("Control+a");
+    await page.keyboard.type("36.87");
+    await page.keyboard.press("Tab");
+    assert.ok(await invoiceActive(button("Issue credit note")));
+    const noteTotals = root.locator(".ivNote .ivTotals");
+    assert.match(await noteTotals.innerText(), /1,286\.87/);
+    assert.match(await noteTotals.innerText(), /257\.37/);
+    assert.match(await noteTotals.innerText(), /-\$1,544\.24 USD/);
+    await page.keyboard.press("Enter");
+    assert.ok(await invoiceActive(button("Edit credit note")));
+    for (let j = 0; j < 3; j++) {
+      assert.ok(await creditBox(j).isDisabled());
+      assert.ok(await creditValue(j).isDisabled());
+    }
+    await button("INV-2041").press("Enter");
+    assert.ok(await invoiceActive(invoiceTab));
+    await button("Credit invoice").press("Space");
+    assert.equal(await creditValue(2).inputValue(), "36.87");
+    await button("Edit credit note").press("Enter");
+    await creditValue(0).focus();
+    await creditValue(0).fill("125.478");
+    await creditValue(0).press("Enter");
+    assert.equal(await creditValue(0).inputValue(), "125.48");
+    await creditValue(0).focus();
+    await creditValue(0).fill("12");
+    await creditValue(0).press("Escape");
+    assert.equal(await creditValue(0).inputValue(), "125.48");
+    await creditValue(0).fill("12500");
+    await creditValue(0).press("Enter");
+    assert.equal(await creditValue(0).inputValue(), "1,250.00");
+    for (const j of [0, 2]) {
+      await creditBox(j).press("Enter");
+      await creditBox(j).press("Space");
+    }
+    assert.ok(await button("Issue credit note").isDisabled());
+    assert.match(await noteTotals.innerText(), /\$0\.00 USD/);
+    await creditBox(1).press("Enter");
+    assert.equal(await creditValue(1).inputValue(), "480.00");
+    assert.ok(await button("Issue credit note").isEnabled());
+
     assert.deepEqual(errors, []);
-    console.log("125 interaction scenarios passed");
+    console.log("129 interaction scenarios passed");
   } finally {
     await browser.close();
   }

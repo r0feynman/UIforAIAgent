@@ -8218,8 +8218,8 @@ function Frame({ index, clean, big }) {
     el = useRef(null),
     inner = useRef(null);
   const base = [
-    0, 2, 3, 5, 8, 15, 18, 38, 41, 42, 44, 52, 53, 54, 60, 68, 77, 79, 82, 96,
-    116, 121, 123, 150, 151, 163, 167,
+    0, 2, 3, 5, 6, 8, 15, 18, 38, 41, 42, 44, 52, 53, 54, 60, 68, 77, 79, 82,
+    96, 116, 121, 123, 150, 151, 163, 167,
   ].includes(index)
     ? 894
     : screen
@@ -15472,6 +15472,329 @@ function InsightMigration() {
           }}
         >
           <i className={done ? "aiDone" : ""} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function InvoicePaper() {
+  const [front, flip] = state(0),
+    [issued, issue] = state(false);
+  const [checked, change] = state([null, null, null]);
+  const [amounts, update] = state([1250, 480, 7736.4]);
+  const [editing, edit] = state(-1),
+    [draft, write] = state("");
+  const pages = useRef([]);
+  const money = (v) =>
+    v.toLocaleString("en-US", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
+  const dollars = (v) => "$" + money(v);
+  const debt = (v) => (v > 0 ? "-" : "") + dollars(v);
+  const rows = [
+    ["Growth plan", 1, 1250, 1250],
+    ["Extra seats", 12, 40, 480],
+    ["API calls (per 1k)", 18420, 0.42, 7736.4],
+  ];
+  const cents = amounts.reduce(
+    (n, a, j) => n + (checked[j] === false ? 0 : Math.round(a * 100)),
+    0,
+  );
+  const tax = Math.round(cents / 5),
+    total = (cents + tax) / 100;
+  const navigate = (j) => {
+    flip(j);
+    pages.current[j]?.focus({ preventScroll: true });
+  };
+  const byKey = (e, j) => {
+    const to = {
+      ArrowUp: 1 - j,
+      ArrowDown: 1 - j,
+      ArrowLeft: 1 - j,
+      ArrowRight: 1 - j,
+      Home: 0,
+      End: 1,
+    }[e.key];
+    if (to !== undefined) {
+      e.preventDefault();
+      navigate(to);
+    }
+  };
+  const toggle = (j) => change((v) => v.map((x, k) => (j === k ? !x : x)));
+  function input(j) {
+    const text = editing === j ? draft : money(amounts[j]);
+    const save = (e) => {
+      const next = Math.min(
+        rows[j][3],
+        Math.max(0, parseFloat(e.currentTarget.value) || 0),
+      );
+      update((v) =>
+        v.map((x, k) =>
+          j === k ? Math.round((next + Number.EPSILON) * 100) / 100 : x,
+        ),
+      );
+      edit(-1);
+    };
+    return (
+      <label>
+        <span>$</span>
+        <input
+          aria-label={"Credit amount for " + rows[j][0]}
+          inputMode="decimal"
+          disabled={issued || checked[j] === false}
+          value={text}
+          onFocus={() => {
+            edit(j);
+            write(String(amounts[j]));
+          }}
+          onChange={(e) => write(e.target.value.replace(/[^0-9.\-]/g, ""))}
+          onBlur={save}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              e.currentTarget.blur();
+            }
+            if (e.key === "Escape") {
+              e.preventDefault();
+              e.stopPropagation();
+              write(String(amounts[j]));
+            }
+          }}
+        />
+      </label>
+    );
+  }
+  const heading = (credit) => (
+    <header>
+      <b>{credit ? "Credit note" : "$11,359.68"}</b>
+      <div>
+        {credit ? (
+          dollars(total) + " credited on 1 Oct 2026"
+        ) : (
+          <>
+            Due 31 Oct 2026{" "}
+            <a href="#pay" onClick={(e) => e.preventDefault()}>
+              Pay online
+            </a>
+          </>
+        )}
+        {credit && issued && (
+          <>
+            {" "}
+            <strong>Issued</strong>
+          </>
+        )}
+      </div>
+      <div>
+        <i />
+        Lumen Labs, Inc.
+      </div>
+    </header>
+  );
+  const terms = (credit) => (
+    <div className="ivTerms">
+      <small>Terms</small>
+      {(credit
+        ? [
+            ["Credit note no", "CN-0117"],
+            [
+              "Related invoice",
+              <button onClick={() => navigate(0)}>INV-2041</button>,
+            ],
+            ["Billing period", "1 Sep – 30 Sep 2026"],
+            ["Date of issue", "1 Oct 2026"],
+          ]
+        : [
+            ["Invoice no", <b>INV-2041</b>],
+            ["Invoice date", "1 Oct 2026"],
+            ["Due date", "31 Oct 2026"],
+            ["Billing period", "1 Sep – 30 Sep 2026"],
+          ]
+      ).map(([name, v]) => (
+        <div key={name}>
+          <span>{name}</span>
+          {v}
+        </div>
+      ))}
+    </div>
+  );
+  const totals = (credit) => (
+    <div className="ivTotals">
+      <div>
+        Subtotal<span>{credit ? dollars(cents / 100) : "$9,466.40"}</span>
+      </div>
+      <div>
+        Tax<span>{credit ? dollars(tax / 100) : "$1,893.28"}</span>
+      </div>
+      <b>
+        {credit ? "Adjustment total" : "Total"}
+        <span>{credit ? debt(total) : "$11,359.68"}</span>
+      </b>
+      {credit && (
+        <>
+          <div>
+            Applied to invoice<span>{debt(total)} USD</span>
+          </div>
+          <button
+            className={issued ? "ivWhite" : "ivDark"}
+            disabled={!issued && !cents}
+            onClick={() => issue(!issued)}
+          >
+            {issued ? "Edit credit note" : "Issue credit note"}
+          </button>
+        </>
+      )}
+    </div>
+  );
+  return (
+    <div className="ivDesk">
+      <div className="ivScale">
+        <header className="ivTop">
+          <div role="tablist" aria-label="Document">
+            <i style={{ transform: "translateX(" + front * 100 + "%)" }} />
+            {["Invoice", "Credit note"].map((s, j) => (
+              <button
+                key={j}
+                role="tab"
+                ref={(b) => {
+                  pages.current[j] = b;
+                }}
+                aria-selected={j === front}
+                onClick={() => navigate(j)}
+                onKeyDown={(e) => byKey(e, j)}
+                tabIndex={j === front ? 0 : -1}
+              >
+                {s}
+              </button>
+            ))}
+          </div>
+          <button
+            key={front}
+            className="ivWhite"
+            title="Demo – connect your own PDF export"
+          >
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 14 14"
+              fill="none"
+              stroke="currentColor"
+            >
+              <path d="M7 1v8m-3-3 3 3 3-3M2 11v1h10v-1" />
+            </svg>
+            PDF
+          </button>
+          {!front && (
+            <button className="ivWhite ivCredit" onClick={() => navigate(1)}>
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 14 14"
+                fill="none"
+                stroke="currentColor"
+              >
+                <path d="M5 2 1 5.5 5 9M1 5.5h8a3.3 3.3 0 0 1 0 6.6H7" />
+              </svg>
+              Credit invoice
+            </button>
+          )}
+        </header>
+        <div className="ivStack">
+          <article className="ivBill" inert={front === 1}>
+            <div>
+              {heading(false)}
+              <div className="ivAddress">
+                <div>
+                  <small>From</small>
+                  <b>Lumen Labs, Inc.</b>48 Harbour Street
+                  <br />
+                  Bristol
+                  <br />
+                  BS1 4RN
+                  <br />
+                  United Kingdom
+                </div>
+                <div>
+                  <small>To</small>
+                  <b>Northwind Logistics GmbH</b>Speicherstraße 12
+                  <br />
+                  Hamburg
+                  <br />
+                  20457
+                  <br />
+                  Germany
+                </div>
+              </div>
+              {terms(false)}
+              <div className="ivRows">
+                <small>
+                  Name<span>Qty</span>
+                  <span>Rate</span>
+                  <span>Tax</span>
+                  <span>Price</span>
+                </small>
+                {rows.map(([name, num, rate, max], j) => (
+                  <React.Fragment key={j}>
+                    {j === 2 && <b>Metered usage</b>}
+                    <div>
+                      <span>{name}</span>
+                      <span>{num.toLocaleString("en-US")}</span>
+                      <span>{dollars(rate)}</span>
+                      <span>20%</span>
+                      <span>{dollars(max)}</span>
+                    </div>
+                  </React.Fragment>
+                ))}
+              </div>
+              {totals(false)}
+            </div>
+          </article>
+          <article className="ivNote" inert={front === 0}>
+            <div>
+              {heading(true)}
+              {terms(true)}
+              <div className="ivAdjust">
+                <small>Lines to credit</small>
+                <header>
+                  Name<span>Total</span>
+                  <span>Credit amount</span>
+                </header>
+                {rows.map(([name, num, rate, max], j) => (
+                  <div key={name} data-off={checked[j] === false}>
+                    <button
+                      aria-label={"Credit " + name}
+                      role="checkbox"
+                      aria-checked={checked[j] !== false}
+                      disabled={issued}
+                      onClick={() => toggle(j)}
+                    >
+                      <svg
+                        width="10"
+                        height="10"
+                        viewBox="0 0 10 10"
+                        fill="none"
+                        stroke="white"
+                        strokeWidth="1.4"
+                      >
+                        <path
+                          pathLength="10"
+                          strokeDasharray="10"
+                          strokeDashoffset={checked[j] !== false ? 0 : 10}
+                          d="M2 5 4 7 8 3"
+                        />
+                      </svg>
+                    </button>
+                    <span>{name}</span>
+                    <span>{dollars(max)}</span>
+                    {input(j)}
+                  </div>
+                ))}
+              </div>
+              {totals(true)}
+            </div>
+          </article>
         </div>
       </div>
     </div>
@@ -31782,113 +32105,6 @@ function DirectoryGrid({ i, S }) {
             ),
         )}
       </Grid>
-    </V>
-  );
-}
-function InvoicePaper() {
-  const [v, S] = state(0),
-    [cost, P] = state([6400, 3200, 1759]),
-    [picked, C] = state([true, false, false]),
-    [sent, O] = state(false),
-    [paid, Y] = state(false);
-  const lines = ["Growth plan", "Extra seats", "API calls"],
-    max = [6400, 3200, 1759],
-    value = cost.reduce((s, n, j) => s + (picked[j] ? +n : 0), 0);
-  return (
-    <V s={{ width: 890, margin: "auto" }}>
-      <Tabs labels="Invoice|Credit note" v={v} set={S} />
-      <Box
-        key={v}
-        c="invoiceFlip"
-        s={{
-          gap: 20,
-          padding: 40,
-          boxShadow: "0 10px 0 -3px var(--hover),var(--sh)",
-        }}
-      >
-        <Head
-          a={
-            <b className="big">
-              {v ? "−" : ""}$
-              {(v ? value : 11359).toLocaleString("en-US", {
-                minimumFractionDigits: 2,
-              })}
-            </b>
-          }
-          b={v ? "Credit note · CN-128" : "Invoice · INV-2041"}
-          icon={<Brand n={2} z={32} />}
-        >
-          {v ? (
-            <B act={() => S(0)}>INV-2041</B>
-          ) : (
-            <Tag n={paid ? 1 : 2}>{paid ? "Paid" : "Due in 30 days"}</Tag>
-          )}
-        </Head>
-        <Grid>
-          <V>
-            <small>From</small>
-            <b>Fieldwork Studio</b>Berlin, Germany
-          </V>
-          <V>
-            <small>Bill to</small>
-            <b>Northwind Logistics</b>London, UK
-          </V>
-        </Grid>
-        <R c="soft">Invoice number　 INV-2041{space}Issue date　　 June 21</R>
-        {lines.map((s, j) => (
-          <R key={s} c="hr">
-            {!!v && (
-              <input
-                type="checkbox"
-                aria-label={"Credit " + s}
-                disabled={sent}
-                checked={picked[j]}
-                onChange={() => C(picked.map((x, k) => (k === j ? !x : x)))}
-              />
-            )}
-            {s}
-            {space}${max[j]}
-            {v === 1 && (
-              <input
-                type="number"
-                aria-label={"Credit amount for " + s}
-                disabled={sent || !picked[j]}
-                style={{ width: 122 }}
-                min={0}
-                max={max[j]}
-                value={cost[j]}
-                onChange={(e) =>
-                  P(
-                    cost.map((n, k) =>
-                      k === j
-                        ? Math.min(max[k], Math.max(0, +e.target.value))
-                        : n,
-                    ),
-                  )
-                }
-              />
-            )}
-          </R>
-        ))}
-        <R>
-          {space}
-          {!v ? (
-            <>
-              <B act={() => S(1)}>Credit invoice</B>
-              <B dark disabled={paid} act={() => Y(true)}>
-                {paid ? "Paid" : "Pay online"}
-              </B>
-            </>
-          ) : (
-            <>
-              <B act={() => S(0)}>Back to invoice</B>
-              <B dark disabled={value === 0} act={() => O(!sent)}>
-                {sent ? "Issued · Undo" : "Issue credit note"}
-              </B>
-            </>
-          )}
-        </R>
-      </Box>
     </V>
   );
 }
