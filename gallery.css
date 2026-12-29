@@ -27844,6 +27844,425 @@ main.wrap > footer {
   margin-right: auto;
 }
 
+.xu[data-motion="168"] {
+  padding: 0;
+}
+.xu .tlDesk {
+  height: 622px;
+  display: grid;
+  place-items: center;
+  font: 400 13px/20px Inter;
+  color: #202020;
+  --tlGray: rgb(0 0 0 / 44.7%);
+  --tlEdge: rgb(0 0 0 / 6%);
+  font-variant-numeric: tabular-nums;
+}
+.tlPanel {
+  position: relative;
+  top: 4px;
+  width: 728px;
+  background: #fff;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow:
+    0 0 0 1px #0000000a,
+    0 1px 2px #0000000d;
+}
+.tlHead,
+.tlHead > div,
+.tlLead,
+.tlRoll,
+.tlNumber,
+.tlTag,
+.tlInsight,
+.tlFilters,
+.tlBottom > div > div,
+.tlError {
+  display: flex;
+  align-items: center;
+}
+.xu .tlDesk button {
+  border: none;
+  outline: none;
+  box-shadow: none;
+  font: 500 12px/16px Inter;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  color: #666;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 6px;
+  transition:
+    background-color 160ms,
+    color 160ms,
+    opacity 160ms;
+}
+.xu .tlDesk :is(button, .tlHandle, .tlGraph):focus-visible {
+  outline: 2px solid #488eff;
+  outline-offset: 2px;
+}
+.tlHead {
+  height: 24px;
+  gap: 8px;
+}
+.tlSymbol {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+.tlSymbol:before {
+  content: "";
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  left: 2px;
+  top: 2px;
+  background: #3185ff;
+  box-shadow:
+    5px 0 #3185ff,
+    9px 0 #3185ff,
+    0 5px #3185ff,
+    9px 5px #3185ff;
+}
+.tlSymbol[data-live="true"]:before {
+  display: none;
+}
+.tlSymbol[data-live="true"] i {
+  background: rgba(0, 96, 226, 0.78);
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  animation: tlPulse 1200ms ease-in-out infinite both;
+}
+.tlSymbol[data-live="false"]:before {
+  opacity: 1;
+}
+@keyframes tlPulse {
+  50% {
+    opacity: 0.23;
+  }
+}
+.xu .tlHead strong {
+  color: #202020;
+  font-weight: 500;
+}
+.tlHead > span {
+  font-size: 12px;
+  color: var(--tlGray);
+  border-left: 1px solid #0002;
+  padding-left: 8px;
+  line-height: 12px;
+}
+.tlHead > div {
+  margin-left: auto;
+  gap: 2px;
+}
+.xu .tlHead button {
+  color: #0000009c;
+  height: 24px;
+  width: 39px;
+}
+.xu .tlHead button:nth-child(2) {
+  width: 31px;
+}
+.xu .tlHead button[aria-checked="true"] {
+  background: rgba(0, 0, 0, 0.05);
+  color: rgba(0, 0, 0, 0.88);
+}
+.xu .tlHead button[aria-checked="false"]:hover {
+  background: #00000008;
+  color: #333;
+}
+.tlLead {
+  height: 28px;
+  margin-top: 16px;
+  color: black;
+  font: 500 22px/28px Inter;
+  gap: 8px;
+}
+.tlLead[data-empty="true"] {
+  height: 24px;
+}
+.tlPanel {
+  height: 519px;
+}
+.tlNumber {
+  display: inline-flex;
+  align-items: baseline;
+  position: relative;
+  vertical-align: bottom;
+  font-variant-numeric: tabular-nums;
+}
+.tlWheel {
+  display: inline-block;
+  overflow: hidden;
+  height: 1lh;
+}
+.tlWheel > span {
+  display: block;
+  transition: transform 420ms cubic-bezier(0.32, 0.72, 0.24, 1);
+}
+.tlWheel > span > span {
+  display: block;
+  text-align: center;
+  height: 1lh;
+}
+.tlUnit {
+  margin-left: 2px;
+  font: 400 13px/20px Inter;
+  color: var(--tlGray);
+}
+.tlLegend {
+  background: #f2f2f2;
+  color: #666;
+  border-radius: 5px;
+  height: 20px;
+  padding: 2px 6px;
+  font: 500 12px/16px Inter;
+}
+.tlLegend:not([data-gap="same"]):before {
+  content: "↗";
+  font-size: 10px;
+  margin-right: 2px;
+}
+.tlLegend[data-gap="more"] {
+  background: #ffe9e9;
+  color: #ea182a;
+}
+.tlLegend[data-gap="less"] {
+  background: #dbf4e4;
+  color: #009846;
+}
+.tlLegend[data-gap="less"]:before {
+  content: "↘";
+}
+.tlDuration {
+  color: var(--tlGray);
+  font: 400 12px/16px Inter;
+  margin-top: 4px;
+}
+.tlChart {
+  position: relative;
+  margin: 16px 0 0 44px;
+  width: 652px;
+  height: 226px;
+  font: 400 11px/16px Inter;
+  color: var(--tlGray);
+  user-select: none;
+}
+.tlRule {
+  height: 1px;
+  background: #00000013;
+  position: absolute;
+  width: 100%;
+}
+.tlRule span {
+  position: absolute;
+  right: calc(100% + 8px);
+  top: -8px;
+}
+.tlGraph,
+.tlFilters {
+  color: rgba(0, 0, 0, 0.61);
+}
+.tlGraph {
+  position: relative;
+  touch-action: none;
+  cursor: crosshair;
+  height: 196px;
+  border-radius: 3px;
+  outline: none;
+}
+.tlGraph canvas,
+.tlMask,
+.tlBand {
+  position: absolute;
+  top: 0;
+  height: 196px;
+  pointer-events: none;
+}
+.tlGraph canvas {
+  width: 100%;
+  left: 0;
+}
+.tlBand {
+  background: #0a84ff12;
+  border-inline: 1px solid #218bff;
+  pointer-events: auto;
+  cursor: grab;
+}
+.tlBand:active {
+  cursor: grabbing;
+}
+.tlMask {
+  background: #fffa;
+  transition: opacity 160ms;
+  opacity: 1;
+}
+.tlHandle {
+  position: absolute;
+  top: 89px;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 18px;
+  border-radius: 5px;
+  background: white;
+  box-shadow:
+    0 0 0 1px #0001,
+    0 2px 5px #0002;
+  cursor: ew-resize;
+}
+.tlHandle:before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+.tlAxis {
+  position: relative;
+  height: 24px;
+  margin-top: 6px;
+}
+.tlAxis > span {
+  transition: opacity 160ms;
+  position: absolute;
+  top: 4px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.tlTag {
+  animation: tlTagIn 160ms ease-out both;
+  position: absolute;
+  transform: translateX(-50%);
+  height: 24px;
+  white-space: nowrap;
+  color: white;
+  background: #0070e6;
+  border-radius: 7px;
+  justify-content: space-between;
+  font: 500 12px/16px Inter;
+  font-variant-numeric: tabular-nums;
+  padding: 0 2px 0 9px;
+  gap: 2px;
+  width: max-content;
+}
+.xu .tlTag button {
+  width: 20px;
+  height: 20px;
+  color: white;
+  opacity: 0.8;
+  flex: none;
+}
+.xu .tlTag button:hover {
+  background: #fff2;
+  opacity: 1;
+}
+@keyframes tlTagIn {
+  from {
+    opacity: 0;
+    translate: 0 2px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+.tlInsight {
+  height: 34px;
+  border: 1px solid var(--tlEdge);
+  border-radius: 8px;
+  box-shadow: 0 1px 2px #0000000a;
+  margin-top: 16px;
+  padding: 0 11px;
+  gap: 10px;
+  color: var(--tlGray);
+}
+.tlInsight[data-active="true"] {
+  color: #202020;
+}
+.tlFilters {
+  margin: 12px 0;
+  gap: 6px;
+}
+.xu .tlFilters button {
+  gap: 5px;
+  height: 26px;
+  color: var(--tlColor);
+  background: color-mix(in srgb, var(--tlColor) 10%, transparent);
+  padding: 0 9px;
+  font-variant-numeric: tabular-nums;
+}
+.xu .tlFilters button:is(:hover, [aria-pressed="true"]) {
+  background: color-mix(in srgb, var(--tlColor) 20%, transparent);
+}
+.xu .tlFilters button[data-dim="true"] {
+  opacity: 0.45;
+}
+.tlKind {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.tlFilters i {
+  width: 12px;
+  height: 12px;
+  position: relative;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+}
+.tlFilters i:after {
+  content: "✓";
+  position: absolute;
+  inset: 0;
+  font: 600 8px/10px Inter;
+  text-align: center;
+}
+.tlFilters button:nth-child(2) i:after {
+  content: "◷";
+}
+.tlFilters button:last-child i:after {
+  content: "!";
+}
+.tlFilters .tlNumber {
+  opacity: 0.7;
+}
+.tlBottom {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.tlBottom > div {
+  height: 57px;
+  padding: 7px 11px;
+  border: 1px solid #0001;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px #00000008;
+}
+.tlBottom > div > div {
+  line-height: 16px;
+  gap: 5px;
+  color: var(--tlGray);
+  font-size: 11px;
+  margin-bottom: 3px;
+}
+.xu .tlBottom strong {
+  font: 500 15px/20px Inter;
+  color: #202020;
+}
+.tlError {
+  align-items: baseline;
+  gap: 4px;
+}
+.tlError .tlNumber:last-child,
+.tlError .tlUnit {
+  color: var(--tlGray);
+  font: 400 12px/16px Inter;
+  margin: 0;
+}
+
 .xu {
   --in: 160ms;
   --out: 160ms;

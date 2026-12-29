@@ -3632,8 +3632,87 @@ const cat = require("./catalog.json");
       await root.getByText("Turn 7", { exact: true }).waitFor();
     }
 
+    await go(168);
+    {
+      const graph = root.getByRole("group", { name: /tool call/ });
+      const start = root.getByRole("slider", { name: "Window start" }),
+        end = root.getByRole("slider", { name: "Window end" });
+      const clear = button("Clear the window");
+      const rows = root.getByRole("radio"),
+        ok = root.getByRole("button", { name: /^OK/ }),
+        slow = root.getByRole("button", { name: /^Slow/ }),
+        error = root.getByRole("button", { name: /^Error/ });
+      const label = () => graph.getAttribute("aria-label");
+      const focused = async (loc) =>
+        assert.ok(await loc.evaluate((el) => el === document.activeElement));
+      await root
+        .getByText(
+          "Slack API rate-limited from 03:12 – 41 retries, backoff up to 2.4s",
+          { exact: true },
+        )
+        .first()
+        .waitFor();
+      assert.match(
+        await label(),
+        /marked Fri 03:00 to Fri 18:00: 354 calls, p95 573 ms/,
+      );
+      await ok.press("Enter");
+      assert.equal(await ok.getAttribute("aria-pressed"), "true");
+      assert.match(await label(), /260 calls, p95 378 ms/);
+      await slow.press("Space");
+      assert.equal(await ok.getAttribute("aria-pressed"), "false");
+      assert.match(await label(), /89 calls, p95 720 ms/);
+      await error.click();
+      await page.keyboard.press("Escape");
+      assert.equal(await error.getAttribute("aria-pressed"), "true");
+      assert.match(await label(), /5 calls, p95 352 ms/);
+      await clear.press("Enter");
+      await focused(graph);
+      assert.equal(await start.count(), 0);
+      await error.click();
+      await graph.press("Enter");
+      await focused(start);
+      assert.match(await label(), /Sun 00:00 to Mon 00:00: 439 calls/);
+      await page.keyboard.press("Shift+ArrowRight");
+      assert.equal(await start.getAttribute("aria-valuetext"), "Sun 06:00");
+      await end.press("Home");
+      assert.equal(await end.getAttribute("aria-valuetext"), "Sun 06:50");
+      await page.keyboard.press("ArrowUp");
+      assert.equal(await end.getAttribute("aria-valuetext"), "Sun 07:45");
+      await page.keyboard.press("Escape");
+      await focused(graph);
+      await rows.nth(1).press("ArrowRight");
+      await focused(rows.last());
+      assert.match(await label(), /^3947 tool calls last 30 days/);
+      await graph.press("Space");
+      assert.equal(await start.getAttribute("aria-valuetext"), "Nov 29 21:00");
+      await rows.last().press("ArrowRight");
+      await focused(rows.first());
+      assert.match(await label(), /^491 tool calls last 24 hours/);
+      await slow.click();
+      assert.match(await label(), /^1 tool call last 24 hours/);
+      await error.click();
+      assert.match(await label(), /p95 351 ms, 7 errors/);
+      await error.click();
+      assert.equal(
+        await root
+          .locator(".tlError .tlRoll")
+          .last()
+          .evaluate((n) => n.innerText.split(".").length),
+        2,
+      );
+      const box = await graph.boundingBox();
+      await page.mouse.move(box.x + box.width * 0.31, box.y + 60);
+      await page.mouse.down();
+      await page.mouse.move(box.x + box.width * 0.57, box.y + 60, { steps: 6 });
+      await page.mouse.up();
+      assert.match(await label(), /07:25 to 13:40: 240 calls/);
+      await clear.click();
+      await focused(graph);
+    }
+
     assert.deepEqual(errors, []);
-    console.log("343 interaction scenarios passed");
+    console.log("359 interaction scenarios passed");
   } finally {
     await browser.close();
   }
