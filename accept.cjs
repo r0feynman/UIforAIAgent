@@ -3073,8 +3073,76 @@ const cat = require("./catalog.json");
       assert.match(await status.last().innerText(), /refund \$240/);
     }
 
+    await go(144);
+    {
+      const list = root.locator("li[tabindex]");
+      const selected = () =>
+        list.evaluateAll((items) =>
+          items.findIndex((e) => e === document.activeElement),
+        );
+      await button("Pause").press("Enter");
+      assert.equal(
+        await button("Play").evaluate((e) => e === document.activeElement),
+        true,
+      );
+      assert.equal(await list.count(), 6);
+      const orders = [
+        [1, 3, 5, 4, 0, 2],
+        [0, 4, 5, 3, 1, 2],
+        [1, 2, 3, 5, 0, 4],
+      ];
+      for (const order of orders) {
+        await button("Next question").press("Enter");
+        await page.waitForTimeout(800);
+        const actual = await list.evaluateAll((items) =>
+          items
+            .map((e, i) => [i, e.getBoundingClientRect().y])
+            .sort((a, b) => a[1] - b[1])
+            .map(([i]) => i),
+        );
+        assert.deepEqual(actual, order);
+        await list.nth(order[0]).focus();
+        for (const [pos, j] of order.entries()) {
+          const row = list.nth(j);
+          assert.equal(await selected(), j);
+          assert.equal(await row.getAttribute("tabindex"), "0");
+          assert.equal(
+            (await row.getAttribute("aria-label")).includes("in the prompt"),
+            pos < 3,
+          );
+          await row.hover();
+          await row.click();
+          await page.keyboard.press("ArrowDown");
+          assert.equal(await selected(), order[Math.min(pos + 1, 5)]);
+        }
+        await page.keyboard.press("Home");
+        assert.equal(await selected(), order[0]);
+        await page.keyboard.press("End");
+        assert.equal(await selected(), order[5]);
+        await page.keyboard.press("ArrowUp");
+        assert.equal(await selected(), order[4]);
+        await page.keyboard.press("Tab");
+        assert.equal(
+          await button("Previous question").evaluate(
+            (e) => e === document.activeElement,
+          ),
+          true,
+        );
+      }
+      await button("Previous question").press("Space");
+      assert.ok(
+        (await root.innerText()).includes("Can I export my data to CSV?"),
+      );
+      await button("Play").press("Enter");
+      assert.equal(
+        await button("Pause").evaluate((e) => e === document.activeElement),
+        true,
+      );
+      assert.equal(await button("Previous question").count(), 0);
+    }
+
     assert.deepEqual(errors, []);
-    console.log("249 interaction scenarios passed");
+    console.log("267 interaction scenarios passed");
   } finally {
     await browser.close();
   }

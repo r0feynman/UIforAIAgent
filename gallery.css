@@ -25017,6 +25017,362 @@ main.wrap > footer {
   }
 }
 
+.xu[data-motion="144"] {
+  padding: 0;
+}
+.xu .rnDemo {
+  --rnEase: cubic-bezier(0.32, 0.72, 0.24, 1);
+  --rnShadow: 0 0 0 1px #0000000b, 0 1px 3px #0000000b;
+  height: auto;
+  min-height: 600px;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  padding: 64px 0;
+  color: #222;
+  font: 400 13px/16px Inter;
+}
+.rnDemo section {
+  position: relative;
+  background: white;
+  border-radius: 12px;
+  padding: 6px;
+  width: 528px;
+  max-width: 100%;
+  box-shadow: var(--rnShadow);
+}
+.rnDemo strong {
+  font-weight: 500;
+}
+.rnHead,
+.rnQuestion,
+.rnHead > div:first-child,
+.rnPanel > div:first-child,
+.rnNav,
+.rnDivider,
+.rnIcon,
+.rnRows small {
+  display: flex;
+  align-items: center;
+}
+.rnHead {
+  gap: 10px;
+  height: 44px;
+  padding: 0 6px;
+}
+.rnHead > div:nth-child(2) span,
+.rnRows strong,
+.rnRows li > div > span {
+  display: block;
+}
+.rnHead > div:nth-child(2) span {
+  font-size: 12px;
+  color: #929292;
+}
+.rnHead .rnDots {
+  width: 28px;
+  height: 28px;
+  justify-content: center;
+  display: grid !important;
+  grid-template-columns: repeat(3, 3px);
+  gap: 2px;
+  align-content: center;
+  box-shadow: var(--rnShadow);
+  border-radius: 8px;
+}
+.rnDots i {
+  width: 3px;
+  height: 3px;
+  background: #408bff;
+  border-radius: 0.6px;
+}
+.rnHead small {
+  margin-left: auto;
+  font: 500 11px/18px Inter;
+  border-radius: 5px;
+  color: #666;
+  background: #f1f1f1;
+  padding: 0 6px;
+  transition:
+    background-color 0.24s,
+    color 0.24s;
+}
+.rnHead small[data-sorted="true"] {
+  color: #0081ff;
+  background: #e3f3ff;
+}
+.xu .rnDemo button {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  color: #888;
+  border-radius: 5px;
+  transition:
+    background-color 0.14s,
+    color 0.14s;
+}
+.xu .rnDemo button:hover {
+  background: #f7f7f7;
+  color: #222;
+}
+.rnQuestion {
+  height: 36px;
+  gap: 8px;
+  padding-left: 12px;
+  position: relative;
+  margin: 4px 0 8px;
+  box-shadow: var(--rnShadow);
+  border-radius: 9px;
+}
+.rnPanel {
+  position: relative;
+  height: 336px;
+  border-radius: 7px;
+  background: #f7f7f7;
+  box-shadow: inset 0 0 0 1px #0000000a;
+  overflow: hidden;
+}
+.rnPanel > div:first-child {
+  justify-content: space-between;
+  height: 30px;
+  padding: 2px 12px 0;
+  font-size: 11px;
+  color: #888;
+}
+.rnRows {
+  list-style: none;
+  position: absolute;
+  inset: 30px 2px 0;
+  padding: 0;
+  margin: 0;
+  animation: rnIn 0.36s both;
+}
+.rnRows[data-old="true"],
+.rnGone {
+  animation: rnOut 0.26s both;
+  pointer-events: none;
+}
+.rnGone {
+  position: absolute;
+  left: 34px;
+}
+.rnNew,
+.rnRows[data-enter="true"] {
+  animation: rnIn 0.46s 0.12s both;
+}
+.rnRows > li:not(.rnDivider) {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 44px;
+  display: grid;
+  grid-template-columns: 20px 24px 1fr 24px 56px 32px;
+  gap: 10px;
+  padding: 0 10px 0 8px;
+  align-items: center;
+  transition:
+    transform 0.72s var(--rnEase),
+    opacity 0.32s,
+    box-shadow 0.32s,
+    background-color 0.32s;
+  border-radius: 6px;
+  font-size: 11px;
+  color: #888;
+}
+.rnRows li[data-good="true"] {
+  background: white;
+  box-shadow: var(--rnShadow);
+}
+.rnRows li[data-hot="true"] {
+  animation: rnPulse 0.32s;
+}
+@keyframes rnPulse {
+  from {
+    background: #fff;
+  }
+  to {
+    background: transparent;
+  }
+}
+.rnRows > li {
+  outline-color: rgba(0, 0, 0, 0.61);
+}
+.rnRows > li:focus-visible {
+  outline: 2px solid rgba(0, 96, 226, 0.7);
+  outline-offset: -2px;
+}
+.rnRows > li > div:first-child,
+.rnRows > li > div:last-child {
+  text-align: right;
+}
+.rnRows > li > div:last-child {
+  font-weight: 500;
+  color: #222;
+}
+.rnIcon {
+  justify-content: center;
+  height: 24px;
+  background: white;
+  border-radius: 6px;
+  box-shadow: var(--rnShadow);
+}
+.rnIcon svg {
+  border-radius: 4px;
+}
+.rnRows > li > div:nth-child(3) {
+  min-width: 0;
+}
+.rnRows strong,
+.rnRows li > div > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rnRows strong {
+  font-size: 12px;
+  color: #222;
+}
+.rnRows small {
+  font-size: 10px;
+  gap: 3px;
+  justify-content: flex-end;
+  color: #666;
+  animation: rnIn 0.36s 0.26s both;
+}
+.rnRows small:before {
+  content: "";
+  border-top: 4px solid currentColor;
+  border-left: 3px solid transparent;
+  border-right: 3px solid transparent;
+}
+.rnRows small[data-up="true"]:before {
+  transform: rotate(180deg);
+}
+.rnBar,
+.rnBar > div {
+  height: 6px;
+  background: #eaeaea;
+  border-radius: 4px;
+}
+.rnBar > div {
+  background: #ddd;
+  box-shadow: inset 0 0 0 1px #0001;
+  transition:
+    width 0.56s var(--rnEase),
+    background-color 0.3s,
+    box-shadow 0.3s;
+}
+.rnBar > div[data-scored="true"] {
+  background: #c9e5ff;
+  box-shadow: inset 0 0 0 1px #9bd0ff;
+}
+.rnRows[data-sorted="true"] li[data-good="false"] .rnBar > div {
+  background: #ccc;
+  box-shadow: inset 0 0 0 1px #0001;
+}
+.rnRows .rnDivider {
+  pointer-events: none;
+  position: absolute;
+  top: 137px;
+  height: 30px;
+  left: 10px;
+  right: 10px;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 0.32s 0.38s,
+    transform 0.52s var(--rnEase) 0.38s;
+  font: 500 11px/16px Inter;
+  color: #0084ff;
+}
+.rnDivider span {
+  position: relative;
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, #81baff);
+  transform: scaleX(0);
+  transition: transform 0.32s var(--rnEase) 0.38s;
+}
+.rnDivider span:after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -2px;
+  height: 5px;
+  width: 5px;
+  background: white;
+  border: 1px solid #81baff;
+}
+.rnDivider span:last-child {
+  rotate: 180deg;
+}
+.rnRows[data-sorted="true"] .rnDivider {
+  opacity: 1;
+  transform: none;
+}
+.rnRows[data-sorted="true"] .rnDivider span {
+  transform: none;
+}
+.rnSlide {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-top: 0;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.32s var(--rnEase),
+    margin-top 0.32s var(--rnEase),
+    opacity 0.26s 0.08s;
+}
+.rnDemo[data-paused="true"] .rnSlide {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin-top: 6px;
+}
+.rnSlide > div {
+  overflow: hidden;
+}
+.rnNav {
+  font-variant-numeric: tabular-nums;
+  height: 28px;
+  font-size: 12px;
+  justify-content: center;
+  color: #999;
+  gap: 8px;
+}
+.rnResult {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.rnPanel > div:first-child span {
+  animation: rnIn 0.32s both;
+}
+.rnRows > li > div:nth-child(3) {
+  padding-right: 3px;
+}
+@keyframes rnIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes rnOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+}
+
 .xu {
   --in: 160ms;
   --out: 160ms;

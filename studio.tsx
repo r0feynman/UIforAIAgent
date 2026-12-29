@@ -9893,7 +9893,7 @@ function Frame({ index, clean, big }) {
   const base = [
     0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 15, 18, 19, 31, 37, 38, 41, 42, 44, 48,
     52, 53, 54, 59, 60, 65, 67, 68, 71, 75, 77, 78, 79, 82, 84, 96, 116, 121,
-    123, 128, 132, 135, 150, 151, 163, 167,
+    123, 128, 132, 135, 144, 150, 151, 163, 167,
   ].includes(index)
     ? 894
     : screen
@@ -29683,6 +29683,445 @@ function RevenueRange({
   );
 }
 
+type RankEntry = [string, string, string, number, number];
+const rankExamples: { question: string; rows: RankEntry[] }[] = [
+  {
+    question: "How do I rotate an API key without downtime?",
+    rows: [
+      [
+        "API keys › Creating a key",
+        "Docs",
+        "Create a key under Settings → API keys and copy it – it's shown only once.",
+        0.86,
+        0.31,
+      ],
+      [
+        "API keys › Rotating keys",
+        "Docs",
+        "Create the new key first, deploy it, then revoke the old one – both work for 24 hours.",
+        0.84,
+        0.96,
+      ],
+      [
+        "Changelog 2.14",
+        "Changelog",
+        "Keys can now overlap: an old key stays valid for 24 hours after a new one is made.",
+        0.79,
+        0.88,
+      ],
+      [
+        "Key rotation at peak",
+        "Support thread",
+        "We rotated during peak and got 401s – revoke only once the deploy is done.",
+        0.77,
+        0.74,
+      ],
+      [
+        "Security overview",
+        "PDF",
+        "All keys are stored hashed and encrypted at rest.",
+        0.75,
+        0.12,
+      ],
+      [
+        "Runbook › Incident 412",
+        "PDF",
+        "The live key was revoked before the new one was out: 9 minutes of failed calls.",
+        0.68,
+        0.61,
+      ],
+    ],
+  },
+  {
+    question: "Why was my card charged twice?",
+    rows: [
+      [
+        "Billing › Payment methods",
+        "Docs",
+        "Add a card or pay by invoice under Settings → Billing.",
+        0.88,
+        0.22,
+      ],
+      [
+        "Billing › Pending holds",
+        "Docs",
+        "A hold of the same amount can show next to the charge for up to 7 days, then drops off.",
+        0.83,
+        0.93,
+      ],
+      [
+        "Pricing",
+        "Docs",
+        "Plans are billed monthly or yearly, in USD or EUR.",
+        0.81,
+        0.05,
+      ],
+      [
+        "Charged twice on the 1st",
+        "Support thread",
+        "It was a hold plus the charge – the hold went away on the 4th.",
+        0.78,
+        0.85,
+      ],
+      [
+        "Refunds",
+        "Docs",
+        "Refunds go back to the card within 5–10 business days.",
+        0.76,
+        0.58,
+      ],
+      [
+        "Invoices › Prorations",
+        "Docs",
+        "Upgrading mid-month adds a prorated charge for the rest of the cycle.",
+        0.71,
+        0.79,
+      ],
+    ],
+  },
+  {
+    question: "Can I export my data to CSV?",
+    rows: [
+      [
+        "Exports › CSV and JSON",
+        "Docs",
+        "Export any table as CSV or JSON from its ••• menu.",
+        0.9,
+        0.97,
+      ],
+      [
+        "Integrations › Google Sheets",
+        "Docs",
+        "Sync a table to a sheet – it updates every 15 minutes.",
+        0.82,
+        0.41,
+      ],
+      [
+        "Data retention",
+        "PDF",
+        "Deleted records are kept for 30 days, then removed for good.",
+        0.8,
+        0.18,
+      ],
+      [
+        "API › List records",
+        "Docs",
+        "Page through every record with GET /records – 1,000 per page.",
+        0.77,
+        0.66,
+      ],
+      [
+        "#1288 Export times out",
+        "Issues",
+        "Exports over 50k rows timed out – fixed in 2.16, they now stream.",
+        0.74,
+        0.83,
+      ],
+      [
+        "Plans",
+        "Docs",
+        "Exports are included in every plan, with no row limit.",
+        0.69,
+        0.71,
+      ],
+    ],
+  },
+];
+const rankOrder = (num: number, stage: number) =>
+  [0, 1, 2, 3, 4, 5].sort((a, b) =>
+    stage === 7
+      ? rankExamples[num].rows[b][4] - rankExamples[num].rows[a][4]
+      : a - b,
+  );
+function RankDemo() {
+  const [num, select] = state(0),
+    [stage, progress] = state(0),
+    [paused, pause] = state(false),
+    [old, prior] = state<number | null>(null);
+  const [active, setActive] = state(0),
+    [focus, setFocus] = state(-1),
+    [over, highlight] = state(-1);
+  const rows = useRef<(HTMLLIElement | null)[]>([]),
+    clicked = useRef(false);
+  const done = stage === 7,
+    order = rankOrder(num, stage);
+  function jump(step: number, manual: boolean) {
+    const next = (num + step + 3) % 3;
+    prior(manual ? null : num);
+    select(next);
+    progress(manual ? 7 : 0);
+    setActive(rankOrder(next, manual ? 7 : 0)[0]);
+    highlight(-1);
+    setFocus(-1);
+  }
+  useEffect(() => {
+    if (paused || (done && (focus >= 0 || over >= 0))) return;
+    const id = setTimeout(
+      () => {
+        if (done) jump(1, false);
+        else {
+          progress(stage + 1);
+          if (stage === 6 && focus < 0) setActive(rankOrder(num, 7)[0]);
+        }
+      },
+      done ? 3600 : stage === 0 ? 930 : 320,
+    );
+    return () => clearTimeout(id);
+  }, [num, stage, paused, done && (focus >= 0 || over >= 0)]);
+  useEffect(() => {
+    if (old === null) return;
+    const timer = setTimeout(() => prior(null), 470);
+    return () => clearTimeout(timer);
+  }, [old]);
+  const status = done
+    ? "Top 3 → prompt"
+    : stage
+      ? "Reranking " + stage + "/6"
+      : "6 found";
+  function table(index: number, phase: number, leaving = false) {
+    const { rows: items } = rankExamples[index],
+      sorted = phase === 7;
+    const visual = rankOrder(index, phase);
+    return (
+      <ol
+        key={index}
+        className="rnRows"
+        inert={leaving || undefined}
+        onMouseLeave={() => highlight(-1)}
+        data-old={leaving}
+        data-sorted={sorted}
+        data-enter={old !== null && !leaving}
+      >
+        {items.map(([title, source, body, sim, rel], j) => {
+          const pos = visual.indexOf(j),
+            scored = phase > j,
+            score = scored ? rel : sim,
+            up = j - pos;
+          const description =
+            title +
+            ", " +
+            source +
+            ": " +
+            (scored ? "relevance " : "similarity ") +
+            score.toFixed(2) +
+            (sorted
+              ? ", rank " + (pos + 1) + (pos < 3 ? ", in the prompt" : "")
+              : "");
+          const pointed = over >= 0 ? over : focus;
+          const opacity = leaving
+            ? 1
+            : pointed >= 0
+              ? pointed === j
+                ? 1
+                : 0.4
+              : sorted && pos > 2
+                ? 0.55
+                : 1;
+          return (
+            <li
+              key={j}
+              aria-label={description}
+              title={title + "\n" + body}
+              tabIndex={active === j ? 0 : -1}
+              ref={(e) => {
+                if (!leaving) rows.current[j] = e;
+              }}
+              style={{
+                transform:
+                  "translateY(" +
+                  (pos * 46 + (sorted && pos >= 3 ? 30 : 0)) +
+                  "px)",
+                opacity,
+              }}
+              data-good={sorted && pos < 3}
+              data-hot={!sorted && phase === j + 1}
+              onKeyDown={(e) => {
+                if (!["ArrowUp", "ArrowDown", "Home", "End"].includes(e.key))
+                  return;
+                e.preventDefault();
+                const target =
+                  e.key === "Home"
+                    ? 0
+                    : e.key === "End"
+                      ? 5
+                      : Math.min(
+                          5,
+                          Math.max(0, pos + (e.key === "ArrowDown" ? 1 : -1)),
+                        );
+                if (target !== pos) {
+                  rows.current[visual[target]]?.focus({ preventScroll: true });
+                  setFocus(visual[target]);
+                  highlight(-1);
+                }
+              }}
+              onFocus={(e) => {
+                setActive(j);
+                setFocus(e.currentTarget.matches(":focus-visible") ? j : -1);
+              }}
+              onBlur={() => setFocus(-1)}
+              onMouseEnter={() => {
+                if (!clicked.current) highlight(j);
+              }}
+              onMouseMove={() => {
+                clicked.current = false;
+                highlight(j);
+              }}
+              onMouseDown={() => {
+                clicked.current = true;
+                setFocus(-1);
+              }}
+              onMouseLeave={() => {
+                if (clicked.current) highlight(-1);
+              }}
+            >
+              <div>{pos + 1}</div>
+              <div className="rnIcon">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="white"
+                  style={{
+                    background:
+                      source === "Docs"
+                        ? "#008bff"
+                        : source === "PDF"
+                          ? "#f04954"
+                          : source === "Changelog"
+                            ? "#f6892c"
+                            : "#a641f3",
+                  }}
+                >
+                  <path
+                    d={
+                      source === "Support thread"
+                        ? "M4 4h8v6H8l-3 2v-2H4z"
+                        : source === "Changelog"
+                          ? "M4 5h8v1H4zm0 2h6v1H4zm0 2h4v1H4z"
+                          : "M5 4h4l2 2v6H5z"
+                    }
+                  />
+                </svg>
+              </div>
+              <div>
+                <strong>{title}</strong>
+                <span>{body}</span>
+              </div>
+              <div>
+                {sorted && !!up && (
+                  <small data-up={up > 0}>{Math.abs(up)}</small>
+                )}
+              </div>
+              <div className="rnBar">
+                <div
+                  data-scored={scored}
+                  style={{ width: score * 100 + "%" }}
+                />
+              </div>
+              <div>{score.toFixed(2)}</div>
+            </li>
+          );
+        })}
+        <li className="rnDivider" aria-hidden="true">
+          <span />
+          Into the prompt
+          <span />
+        </li>
+      </ol>
+    );
+  }
+  return (
+    <div
+      className="isDesk rnDemo"
+      data-paused={paused}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") e.stopPropagation();
+      }}
+    >
+      <section>
+        <div className="rnHead">
+          <div className="rnDots">
+            {Array.from({ length: 9 }, (_, j) => (
+              <i key={j} />
+            ))}
+          </div>
+          <div>
+            <strong>Reranker</strong>
+            <span>Cross-encoder</span>
+          </div>
+          <small data-sorted={done}>{status}</small>
+          <button
+            aria-label={paused ? "Play" : "Pause"}
+            onClick={() => pause(!paused)}
+          >
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
+              <path d={paused ? "M5 3v8l6-4z" : "M4 3h2v8H4zm4 0h2v8H8z"} />
+            </svg>
+          </button>
+        </div>
+        <div className="rnQuestion">
+          <svg width="14" height="14" stroke="#999" fill="none">
+            <circle cx="6" cy="6" r="3.6" />
+            <path d="m9 9 3 3" />
+          </svg>
+          {old !== null && (
+            <span className="rnGone">{rankExamples[old].question}</span>
+          )}
+          <span key={num} className={old === null ? "" : "rnNew"}>
+            {rankExamples[num].question}
+          </span>
+        </div>
+        <div className="rnPanel">
+          <div>
+            6 chunks
+            <span key={stage ? "relevance" : "similarity"}>
+              {stage ? "Relevance" : "Similarity"}
+            </span>
+          </div>
+          {old !== null && table(old, 7, true)}
+          {table(num, stage)}
+        </div>
+        <div className="rnSlide">
+          <div>
+            <div className="rnNav">
+              {paused && (
+                <button
+                  aria-label="Previous question"
+                  onClick={() => jump(-1, true)}
+                >
+                  <svg width="12" height="12" fill="none" stroke="currentColor">
+                    <path d="M8 2 4 6l4 4" />
+                  </svg>
+                </button>
+              )}
+              {num + 1} / 3
+              {paused && (
+                <button
+                  aria-label="Next question"
+                  onClick={() => jump(1, true)}
+                >
+                  <svg width="12" height="12" fill="none" stroke="currentColor">
+                    <path d="m4 2 4 4-4 4" />
+                  </svg>
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+        <span className="rnResult" aria-live="polite">
+          {done
+            ? "Into the prompt: " +
+              order
+                .slice(0, 3)
+                .map((j) => rankExamples[num].rows[j][0])
+                .join(", ")
+            : ""}
+        </span>
+      </section>
+    </div>
+  );
+}
+
 const geoNames = split("Europe|North America|Asia-Pacific|Latin America");
 const tierLabels = split("Business|Pro|Starter");
 const regionsData = [
@@ -38241,6 +38680,7 @@ function ModelUsage() {
 }
 
 function Widget({ i, clean = true }) {
+  if (i === 144) return <RankDemo />;
   if (i === 135) return <PermissionDemo />;
   if (i === 132) return <ModelUsage />;
   if (i === 128) return <DeviceFit />;
@@ -38254,8 +38694,7 @@ function Widget({ i, clean = true }) {
   if (
     [
       20, 23, 27, 28, 32, 37, 40, 44, 45, 48, 49, 55, 57, 58, 59, 62, 69, 79,
-      83, 88, 90, 101, 102, 112, 124, 130, 133, 134, 139, 140, 144, 146, 152,
-      153,
+      83, 88, 90, 101, 102, 112, 124, 130, 133, 134, 139, 140, 146, 152, 153,
     ].includes(i)
   )
     return <Feed i={i} />;
