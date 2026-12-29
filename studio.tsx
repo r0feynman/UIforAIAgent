@@ -3459,97 +3459,6 @@ function Edits() {
   );
 }
 
-function ApprovalGates() {
-  const [j, J] = state(0),
-    [tab, T] = state(0),
-    [requests, L] = state([
-      "Apply the database migration",
-      "Send the customer update",
-      "Change refund limits",
-    ]),
-    [editing, E] = state(false),
-    [msg, M] = state(""),
-    [history, H] = state([]);
-  const current = requests[j];
-  function next(approved) {
-    H([...history, { name: current, approved, msg }]);
-    L(requests.filter((_, k) => k !== j));
-    J(0);
-    E(false);
-    M("");
-  }
-  return (
-    <Box>
-      <Head a={requests.length + " requests waiting"} icon={<Bot />}>
-        <B
-          aria-label="Previous request"
-          disabled={requests.length < 2}
-          act={() => J((j + requests.length - 1) % requests.length)}
-        >
-          ←
-        </B>
-        <B
-          aria-label="Next request"
-          disabled={requests.length < 2}
-          act={() => J((j + 1) % requests.length)}
-        >
-          →
-        </B>
-      </Head>
-      {current && (
-        <V key={current} c="appear">
-          <b>{current}</b>
-          <Tabs labels="Changes|Full context" v={tab} set={T} />
-          {tab ? (
-            <V c="soft">
-              <b>Steps before this</b>
-              {jobs.slice(1, 4).map((s) => (
-                <small key={s}>✓ {s}</small>
-              ))}
-            </V>
-          ) : (
-            <V c="soft">
-              <del>Previous version</del>
-              <b>＋ {current}</b>
-            </V>
-          )}
-          {editing && (
-            <textarea
-              placeholder="What should change"
-              value={msg}
-              onChange={(e) => M(e.target.value)}
-            />
-          )}
-          <R c="wraps">
-            <B act={() => E(!editing)}>Ask for changes</B>
-            {space}
-            <B act={() => next(false)}>Reject</B>
-            <B dark disabled={editing && !msg} act={() => next(true)}>
-              {editing ? "Approve with changes" : "Approve"}
-            </B>
-          </R>
-        </V>
-      )}
-      {history.map((x, k) => (
-        <R key={x.name}>
-          <small>{x.name}</small>
-          {space}
-          <Tag n={x.approved ? 1 : 3}>
-            {x.approved ? "Approved" : "Rejected"}
-          </Tag>
-          <B
-            act={() => {
-              L([...requests, x.name]);
-              H(history.filter((_, z) => k !== z));
-            }}
-          >
-            Undo
-          </B>
-        </R>
-      ))}
-    </Box>
-  );
-}
 function VoiceControl() {
   const [open, O] = state(false),
     [stop, P] = state(false),
@@ -9019,7 +8928,7 @@ function useSizeMotion(inner, index, live) {
   useLayoutEffect(() => {
     if (
       !live ||
-      ![32, 37, 38, 40, 48, 59, 63, 66, 67, 77, 83, 96, 113, 135, 191].includes(
+      ![32, 37, 38, 40, 48, 59, 63, 66, 77, 83, 96, 113, 135, 191].includes(
         index,
       ) ||
       matchMedia("(prefers-reduced-motion:reduce)").matches
@@ -9067,8 +8976,8 @@ function Frame({ index, clean, big }) {
     inner = useRef(null);
   const base = [
     0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 15, 18, 19, 31, 37, 38, 41, 42, 44, 48,
-    52, 53, 54, 59, 60, 65, 68, 77, 79, 82, 96, 116, 121, 123, 150, 151, 163,
-    167,
+    52, 53, 54, 59, 60, 65, 67, 68, 77, 79, 82, 96, 116, 121, 123, 150, 151,
+    163, 167,
   ].includes(index)
     ? 894
     : screen
@@ -15439,6 +15348,509 @@ function Sheet({ i }) {
         </R>
       )}
     </Box>
+  );
+}
+
+const approvalItems = [
+  {
+    title: "Change prices in pricing.ts",
+    agent: "Coder",
+    type: "File change",
+    note: "Changes what customers pay from Monday",
+    label: "CHANGES",
+    body: "",
+    before: [
+      "Migration approved",
+      "Created the Stripe prices in test mode",
+      "Checkout tests passed",
+    ],
+    holds: "2 steps: Deploy to production, Post to #launch",
+  },
+  {
+    title: "Email 1,284 trial users",
+    agent: "Growth agent",
+    type: "Message",
+    note: "Sends to customers outside the team",
+    label: "MESSAGE",
+    body: "Subject: New plans, same price for you\n\nHi {first_name}, we're changing our plans on Monday. As a trial user you keep today's price for a year.",
+    before: [
+      "Exported 1,284 trial users from HubSpot",
+      "Drafted the announcement",
+    ],
+    holds: "1 step: Schedule the send",
+  },
+  {
+    title: "Start a browser agent",
+    agent: "Researcher",
+    type: "Sub-agent",
+    note: "Signs up for competitor trials on its own",
+    label: "PROMPT",
+    body: "Sign up for free trials at Linear, Notion and Figma with a fresh email and note what each checkout asks for.",
+    before: ["Searched competitor pricing", "Read 3 pricing pages"],
+    holds: "1 step: Compare checkout flows",
+  },
+  {
+    title: "Run the database migration",
+    agent: "Coder",
+    type: "",
+    note: "Writes to the production database",
+    label: "ARGUMENTS",
+    body: JSON.stringify(
+      {
+        migration: "2026_11_05_add_seat_prices",
+        database: "prod-eu-1",
+        dry_run: false,
+      },
+      null,
+      2,
+    ),
+    before: [],
+    holds: "",
+  },
+];
+type GateResult = {
+  id: number;
+  reject?: boolean;
+  change?: string;
+  reason?: string;
+};
+function GatePayload({
+  id,
+  enabled,
+  full = false,
+}: {
+  id: number;
+  enabled: boolean;
+  full?: boolean;
+}) {
+  const tabIndex = enabled ? 0 : undefined;
+  return id === 0 ? (
+    <div
+      tabIndex={tabIndex}
+      aria-label="Changes"
+      className="gtPayload gtDiff"
+      data-full={full}
+    >
+      <div>src/billing/pricing.ts</div>
+      <div>{"export const plans = {"}</div>
+      {[
+        'pro: { seat: 8, currency: "usd" },',
+        'pro: { seat: 10, currency: "usd" },',
+        'team: { seat: 12, currency: "usd" },',
+        'team: { seat: 15, currency: "usd", minSeats: 3 },',
+      ].map((line, i) => (
+        <div key={i} data-add={!!(i % 2)}>
+          {i % 2 ? "+" : "−"}{" "}
+          <span className="isHidden">{i % 2 ? "Added:" : "Removed:"}</span>
+          {"   " + line}
+        </div>
+      ))}
+      <div>{"};"}</div>
+    </div>
+  ) : (
+    <pre className="gtPayload" tabIndex={tabIndex}>
+      {approvalItems[id].body}
+    </pre>
+  );
+}
+function GateIcon({ kind }: { kind: string }) {
+  const paths: Record<string, string> = {
+    edit: "M3 12 12 3q1-1 2 0l1 1q1 1 0 2l-9 9-4 1z M10 5l4 4",
+    lock: "M5 8V6a4 4 0 1 1 8 0v2M4 8h10v8H4z",
+    arrow: "m7 5 5 4-5 4",
+    check: "m4 9 3 3 7-7",
+    stop: "m5 5 8 8m0-8-8 8",
+  };
+  return (
+    <svg
+      aria-hidden="true"
+      width="14"
+      height="14"
+      viewBox="0 0 18 18"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="1.25"
+    >
+      <path d={paths[kind]} />
+    </svg>
+  );
+}
+function ApprovalGates() {
+  const [queue, setQueue] = state([0, 1]),
+    [id, select] = state(0),
+    [history, record] = state<GateResult[]>([{ id: 3 }]),
+    [exit, setExit] = state<GateResult | null>(null),
+    [opened, show] = state(-1),
+    [expanded, expand] = state(false),
+    [edit, setEdit] = state(false),
+    [value, fill] = state(""),
+    [notice, announce] = state("");
+  const area = useRef<HTMLDivElement>(null),
+    focus = useRef(""),
+    manual = useRef(false),
+    card = approvalItems[id],
+    n = queue.length,
+    position = queue.indexOf(id) + 1,
+    behind = queue.find((i) => i !== id),
+    stopped = history.find((x) => x.reject),
+    stuck = stopped && approvalItems[stopped.id].title,
+    steps = n + Number(queue.includes(0));
+  const age = (i: number) => (i === 0 ? "1m ago" : "just now");
+  const status = (x: GateResult) =>
+    x.reject ? "Rejected" : x.change ? "Approved with changes" : "Approved";
+  const avatar = (i: number) => (
+    <span className={"gtAvatar gtAgent" + i}>{i === 1 ? "GA" : null}</span>
+  );
+  function move(to: number, target = "") {
+    select(to);
+    expand(false);
+    setEdit(false);
+    fill("");
+    focus.current = target;
+  }
+  function decide(entry: GateResult, auto = false) {
+    if (!queue.includes(entry.id)) return;
+    const next = queue.filter((x) => x !== entry.id);
+    if (!auto) {
+      manual.current = true;
+      announce(
+        status(entry) +
+          ": " +
+          approvalItems[entry.id].title +
+          ". " +
+          (next.length ? "1 request left" : "Nothing waits any more"),
+      );
+    }
+    record((h) => [entry, ...h]);
+    setQueue(next);
+    setExit(entry);
+    if (id === entry.id)
+      move(next[0] ?? -1, auto ? "" : next.length ? ".gtApprove" : ".gtGroup");
+  }
+  const latest = useRef({ decide });
+  latest.current = { decide };
+  useLayoutEffect(() => {
+    if (focus.current) {
+      area.current
+        ?.querySelector<HTMLElement>(focus.current)
+        ?.focus({ preventScroll: true });
+      focus.current = "";
+    }
+  });
+  useEffect(() => {
+    if (!exit) return;
+    let timer = setTimeout(() => setExit(null), 360);
+    return () => clearTimeout(timer);
+  }, [exit]);
+  useEffect(() => {
+    let timers: ReturnType<typeof setTimeout>[] = [];
+    function cycle(start: number) {
+      const at = (ms: number, action: () => void) =>
+        timers.push(
+          setTimeout(() => {
+            if (!manual.current) action();
+          }, ms + start),
+        );
+      at(3700, () => latest.current.decide({ id: 0 }, true));
+      at(5200, () => setQueue((q) => [...q, 2]));
+      at(7500, () =>
+        latest.current.decide(
+          { id: 1, change: "Subject: Our new plans – your price stays" },
+          true,
+        ),
+      );
+      at(10700, () =>
+        latest.current.decide(
+          {
+            id: 2,
+            reject: true,
+            reason: "Rejected – read public pages only, no sign-ups",
+          },
+          true,
+        ),
+      );
+      at(14100, () => {
+        setQueue([0, 1]);
+        record([{ id: 3 }]);
+        show(-1);
+        move(0);
+        timers = [];
+        cycle(0);
+      });
+    }
+    cycle(-500);
+    return () => timers.forEach(clearTimeout);
+  }, []);
+  useEffect(() => {
+    if (!edit || !area.current?.closest(".detail")) return;
+    const outside = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && e.target === document.body) e.stopPropagation();
+    };
+    document.addEventListener("keydown", outside, true);
+    return () => document.removeEventListener("keydown", outside, true);
+  }, [edit]);
+  function change() {
+    setEdit(true);
+    fill(card.body);
+    focus.current = "textarea";
+  }
+  function cancel() {
+    setEdit(false);
+    focus.current = ".gtEdit";
+  }
+  function handleKeys(e: React.KeyboardEvent) {
+    if (e.key === "Escape") {
+      e.stopPropagation();
+      if (edit && e.target instanceof HTMLTextAreaElement) cancel();
+    }
+    if (e.target instanceof HTMLTextAreaElement) {
+      if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && value.trim()) {
+        e.preventDefault();
+        decide({ id, change: value.trim() });
+      }
+      return;
+    }
+    if (
+      n > 1 &&
+      (e.target as Element).closest(".gtGroup") &&
+      ["ArrowRight", "ArrowLeft"].includes(e.key)
+    ) {
+      e.preventDefault();
+      move(behind!, ".gtApprove");
+    }
+  }
+  const count = position + " of " + n,
+    run = stuck
+      ? "Stopped at “" + stuck + "”"
+      : !n
+        ? "Running – nothing waits"
+        : "Paused – " +
+          steps +
+          (steps === 1 ? " step waits" : " steps wait") +
+          " on " +
+          n +
+          (n === 1 ? " gate" : " gates");
+  return (
+    <div ref={area} className="isDesk gtDesk" onKeyDown={handleKeys}>
+      <div className="gtSummary">
+        <div>
+          <i />
+          Approvals <span>Launch the new pricing page</span>
+          <div
+            className="gtBadge"
+            data-stopped={!!stuck}
+            data-running={!stuck && !n}
+          >
+            {stuck ? "Stopped" : n ? "Waiting on you" : "Running"}
+          </div>
+        </div>
+        <div>
+          {["WAITING ON YOU", "DECIDED", "RUN"].map((v, i) => (
+            <div key={v}>
+              <div className="gtLabel">{v}</div>
+              {[n, history.length + "/" + (history.length + n), run][i]}
+            </div>
+          ))}
+        </div>
+      </div>
+      <div
+        className="gtGroup"
+        role="group"
+        tabIndex={-1}
+        aria-label={
+          n
+            ? n + (n === 1 ? " request" : " requests") + " waiting – " + count
+            : "Nothing waits"
+        }
+      >
+        {exit && (
+          <div className="gtExit" key={exit.id}>
+            {avatar(exit.id)} {approvalItems[exit.id].agent}{" "}
+            <span>{status(exit)}</span>
+            <div>{approvalItems[exit.id].title}</div>
+          </div>
+        )}
+        {behind !== undefined && (
+          <button
+            className="gtBack"
+            data-added={behind === 2}
+            key={"back" + behind}
+            tabIndex={-1}
+            onClick={() => move(behind)}
+          >
+            <span className="isHidden">{approvalItems[behind].title}</span>
+          </button>
+        )}
+        {card ? (
+          <div key={id} className="gtFront">
+            <div className="gtBy">
+              {avatar(id)}
+              <span>
+                {card.agent}{" "}
+                <span>
+                  · {card.type} · {age(id)}
+                </span>
+              </span>
+              <div className="gtBadge">
+                <GateIcon kind="lock" /> Blocking
+              </div>
+            </div>
+            <div className="gtTitle">{card.title}</div>
+            <div className="gtNote">{card.note}</div>
+            <div className="gtLabel">
+              {edit && !id ? "WHAT SHOULD CHANGE?" : card.label}
+            </div>
+            {edit ? (
+              <textarea
+                aria-label={
+                  ["What should change", "Edit message", "Edit prompt"][id]
+                }
+                value={value}
+                data-grow={!!id}
+                placeholder={
+                  id ? "" : "e.g. Keep the old price for existing customers"
+                }
+                onChange={(e) => fill(e.target.value)}
+              />
+            ) : (
+              <GatePayload id={id} enabled full={expanded} />
+            )}
+            <button
+              className="gtContext"
+              aria-expanded={expanded}
+              onClick={() => expand(!expanded)}
+            >
+              {expanded ? "Less context" : "Full context"}
+              <GateIcon kind="arrow" />
+            </button>
+            <div className="gtFold" data-show={expanded}>
+              <div aria-hidden={!expanded}>
+                <div className="gtLabel">BEFORE THIS</div>
+                <ol
+                  aria-label="Steps before this"
+                  tabIndex={expanded ? 0 : undefined}
+                >
+                  {card.before.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ol>
+                {!id && (
+                  <>
+                    <div className="gtLabel">TOUCHES</div>
+                    <code>src/billing/pricing.ts</code>
+                  </>
+                )}
+              </div>
+            </div>
+            <div className="gtActions">
+              {edit ? (
+                <>
+                  <button onClick={cancel}>Cancel</button>
+                  <button
+                    className="gtApprove"
+                    disabled={!value.trim()}
+                    onClick={() => decide({ id, change: value.trim() })}
+                  >
+                    Approve with changes
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button className="gtEdit" onClick={change}>
+                    <GateIcon kind="edit" />
+                    {id ? "Edit" : "Ask for changes"}
+                  </button>
+                  <button
+                    className="gtReject"
+                    onClick={() => decide({ id, reject: true })}
+                  >
+                    Reject
+                  </button>
+                  <button className="gtApprove" onClick={() => decide({ id })}>
+                    Approve
+                  </button>
+                </>
+              )}
+            </div>
+          </div>
+        ) : (
+          <div className="gtEmpty" data-stopped={!!stuck}>
+            <GateIcon kind={stuck ? "stop" : "check"} />
+            {stuck ? "The run stopped" : "Nothing waits for you"}
+            <span>
+              {stuck
+                ? "“" + stuck + "” was rejected – nothing after it runs"
+                : "New requests show up here as the agents ask"}
+            </span>
+          </div>
+        )}
+      </div>
+      <div className="gtPager">
+        <div className="gtArrows" inert={n < 2}>
+          <button aria-label="Previous request" onClick={() => move(behind!)}>
+            <GateIcon kind="arrow" />
+          </button>
+          <span>{count}</span>
+          <button aria-label="Next request" onClick={() => move(behind!)}>
+            <GateIcon kind="arrow" />
+          </button>
+        </div>
+        {card && (
+          <div className="gtHolds">
+            <GateIcon kind="lock" /> Holds {card.holds.split(":")[0]}:{" "}
+            <span>{card.holds.split(":")[1]}</span>
+          </div>
+        )}
+      </div>
+      <div className="gtLabel">DECIDED</div>
+      {history.map((entry) => {
+        const x = entry.id,
+          item = approvalItems[x],
+          active = opened === x;
+        return (
+          <div
+            className="gtRow"
+            key={x}
+            data-recent={manual.current && x !== 3}
+          >
+            <button
+              aria-expanded={active}
+              onClick={() => show(active ? -1 : x)}
+            >
+              <span data-reject={!!entry.reject}>
+                <GateIcon kind={entry.reject ? "stop" : "check"} />
+              </span>
+              {item.title} <span>{item.agent}</span>{" "}
+              <span data-reject={!!entry.reject}>
+                {entry.reject ? "Stopped the run" : status(entry)}
+              </span>{" "}
+              <span>· {x === 3 ? "6m ago" : "just now"}</span>
+              <GateIcon kind="arrow" />
+            </button>
+            <div className="gtFold" data-show={active}>
+              <div aria-hidden={!active}>
+                <div className="gtDetails">
+                  {item.note}
+                  {(entry.change || entry.reason) && (
+                    <div>
+                      {entry.reason ||
+                        (x ? "Changed to: " : "Asked for: ") + entry.change}
+                    </div>
+                  )}
+                  <div className="gtLabel">{item.label}</div>
+                  <GatePayload id={x} enabled={active} />
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      })}
+      <span role="status" className="isHidden">
+        {notice}
+      </span>
+    </div>
   );
 }
 

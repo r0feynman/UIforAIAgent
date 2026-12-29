@@ -2522,8 +2522,110 @@ const cat = require("./catalog.json");
     await page.waitForTimeout(1600);
     assert.equal(await root.locator(".laArticle").innerText(), stoppedText);
 
+    await page.goto("about:blank");
+    await go(67);
+    const requestGroup = (name) => root.getByRole("group", { name });
+    const activeGate = async (name) =>
+      assert.ok(
+        await button(name).evaluate((el) => el === document.activeElement),
+      );
+    await button("Full context").press("Enter");
+    await root.getByLabel("Steps before this").waitFor();
+    await button("Less context").press("Space");
+    await button("Ask for changes").press("Enter");
+    const changesInput = root.getByLabel("What should change");
+    await changesInput.fill("  ");
+    assert.ok(await button("Approve with changes").isDisabled());
+    await changesInput.press("Escape");
+    await activeGate("Ask for changes");
+    await page.keyboard.press("ArrowRight");
+    await activeGate("Approve");
+    await button("Edit").press("Enter");
+    const editMessage = root.getByLabel("Edit message");
+    assert.ok(
+      (await editMessage.inputValue()).startsWith("Subject: New plans"),
+    );
+    await editMessage.fill("Check prices");
+    await button("Cancel").press("Enter");
+    await activeGate("Edit");
+    await button("Edit").press("Enter");
+    assert.ok(
+      (await editMessage.inputValue()).startsWith("Subject: New plans"),
+    );
+    await editMessage.fill(" Send on Monday. ");
+    await editMessage.press("Control+Enter");
+    await activeGate("Approve");
+    await button("Reject").press("Space");
+    await requestGroup("Nothing waits").waitFor();
+    await root
+      .locator(".gtEmpty")
+      .filter({ hasText: "The run stopped" })
+      .waitFor();
+    const emailHistory = root.getByRole("button", {
+      name: /^Email 1,284 trial users Growth agent Approved with changes/,
+    });
+    await emailHistory.press("Enter");
+    await root
+      .getByText("Changed to: Send on Monday.", { exact: true })
+      .waitFor();
+    await root
+      .getByRole("button", { name: /^Run the database/ })
+      .press("Space");
+    assert.equal(await emailHistory.getAttribute("aria-expanded"), "false");
+    await page.goto("about:blank");
+    await go(67);
+    await button("Previous request").press("Space");
+    await page.keyboard.press("ArrowLeft");
+    await activeGate("Previous request");
+    await button("Next request").press("Enter");
+    await button("Ask for changes").press("Space");
+    await changesInput.fill("Keep old price");
+    await changesInput.press("Control+Enter");
+    await activeGate("Approve");
+    await button("Approve").press("Enter");
+    await root
+      .locator(".gtEmpty")
+      .filter({ hasText: "Nothing waits for you" })
+      .waitFor();
+    await root
+      .getByRole("button", { name: /^Change prices in pricing.ts Coder/ })
+      .press("Enter");
+    await root
+      .getByText("Asked for: Keep old price", { exact: true })
+      .waitFor();
+    await page.goto("about:blank");
+    await go(67);
+    await root
+      .getByText("Start a browser agent", { exact: true })
+      .first()
+      .waitFor();
+    await button("Next request").press("Enter");
+    await button("Edit").press("Enter");
+    const promptGate = root.getByLabel("Edit prompt");
+    await promptGate.fill("Check public pages only.");
+    await promptGate.press("Control+Enter");
+    await root
+      .getByRole("button", {
+        name: /^Start a browser agent Researcher Approved with changes/,
+      })
+      .waitFor();
+    await page.goto("about:blank");
+    await go(67);
+    await requestGroup("Nothing waits").waitFor({ timeout: 13500 });
+    for (const name of [
+      "Start a browser agent",
+      "Email 1",
+      "Change prices",
+      "Run the database",
+    ]) {
+      const toggle = root.getByRole("button", { name: new RegExp("^" + name) });
+      await toggle.press("Enter");
+      assert.equal(await toggle.getAttribute("aria-expanded"), "true");
+      assert.equal(await root.locator("button[aria-expanded=true]").count(), 1);
+    }
+
     assert.deepEqual(errors, []);
-    console.log("180 interaction scenarios passed");
+    console.log("188 interaction scenarios passed");
   } finally {
     await browser.close();
   }

@@ -21637,6 +21637,642 @@ main.wrap > footer {
   }
 }
 
+.xu[data-motion="67"] {
+  padding: 0;
+}
+.xu .isDesk.gtDesk {
+  height: auto;
+  min-height: 720px;
+  padding: 85px 167px 32px;
+  --gtCurve: cubic-bezier(0.32, 0.72, 0.24, 1);
+  --gtFrame: 0 1px 3px #0001, 0 0 0 1px #0000000b;
+}
+.xu .gtDesk button {
+  transition:
+    color 0.14s,
+    background-color 0.14s;
+  border-radius: 6px;
+}
+.xu .gtDesk button:hover {
+  background-color: #f3f3f3;
+  color: #222;
+}
+.gtSummary,
+.gtRow,
+.gtFront {
+  background: white;
+  box-shadow: var(--gtFrame);
+  border-radius: 12px;
+}
+.gtSummary {
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+.gtSummary > div {
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  height: 57px;
+}
+.gtSummary > div:first-child {
+  gap: 8px;
+  height: 38px;
+  box-shadow: 0 1px #eee;
+}
+.gtSummary i {
+  width: 14px;
+  height: 9px;
+  background: #888;
+  border-radius: 2px;
+  box-shadow:
+    0 -3px 0 -1px #bbb,
+    0 -6px 0 -2px #ddd;
+  margin: 4px 1px 0;
+}
+.gtSummary span,
+.gtBy span span {
+  font-weight: 400;
+  color: #909090;
+}
+.gtSummary > div + div > div {
+  width: 120px;
+  display: grid;
+  gap: 2px;
+}
+.gtSummary > div + div > div + div {
+  width: 99px;
+  padding-left: 12px;
+  border-left: 1px solid #eee;
+}
+.gtSummary > div + div > div:last-child {
+  flex: 1;
+}
+.gtBadge {
+  margin-left: auto;
+  border-radius: 5px;
+  background: #ffeed4;
+  color: #b95c00;
+  font-size: 11.5px;
+  font-weight: 500;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  padding: 0 7px;
+  gap: 4px;
+}
+.gtBadge[data-stopped="false"][data-running="false"]:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: gtPulse 1.8s ease-in-out infinite;
+}
+.gtBadge[data-running="true"] {
+  color: #10834e;
+  background: #eaf8ef;
+}
+.gtBadge[data-stopped="true"],
+.gtRow button span[data-reject="true"] {
+  background: #ffede8;
+  color: #e43200;
+}
+.gtLabel {
+  color: #959595;
+  font-size: 10px;
+  line-height: 16px;
+  letter-spacing: 0.5px;
+  font-weight: 500;
+}
+.gtGroup {
+  min-height: 360px;
+  position: relative;
+  padding-top: 22px;
+}
+.xu .gtDesk .gtBack {
+  position: absolute;
+  left: 2.5%;
+  width: 95%;
+  top: 11px;
+  height: calc(95% - 20.9px);
+  box-shadow: 0 0 0 1px #0001;
+  background: white;
+  border-radius: 12px;
+  opacity: 0.65;
+}
+.xu .gtDesk .gtBack:hover {
+  opacity: 1;
+  background: #f7f7f7;
+}
+.gtFront,
+.gtExit {
+  position: relative;
+  padding: 14px 16px;
+  min-height: 338px;
+  display: flex;
+  flex-direction: column;
+  box-shadow:
+    var(--gtFrame),
+    0 12px 32px -14px #0002;
+  border-radius: 14px;
+  animation: gtArrive 0.38s linear both;
+}
+.gtBy {
+  height: 20px;
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  gap: 8px;
+  color: #777;
+}
+.gtAvatar {
+  font-size: 9px;
+  font-weight: 600;
+  box-shadow: var(--gtFrame);
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+}
+.gtAgent0:before,
+.gtAgent2:before {
+  content: "";
+  background: repeating-conic-gradient(
+    #e27b4c 0deg 15deg,
+    transparent 15deg 30deg
+  );
+  border-radius: 50%;
+  width: 12px;
+  height: 12px;
+}
+.gtAgent2:before {
+  background: #388aff;
+  clip-path: polygon(
+    50% 0,
+    64% 35%,
+    100% 50%,
+    64% 64%,
+    50% 100%,
+    36% 64%,
+    0 50%,
+    36% 36%
+  );
+}
+.gtBadge svg,
+.gtHolds svg {
+  width: 11px;
+}
+.gtTitle {
+  font-size: 15px;
+  line-height: 22px;
+  margin: 10px 0;
+  font-weight: 500;
+  color: #111;
+}
+.gtNote {
+  color: #707070;
+  font-size: 12.5px;
+  margin-bottom: 10px;
+}
+.gtPayload,
+.gtDesk textarea {
+  background: #f9f9f9;
+  box-shadow: inset 0 0 0 1px #00000008;
+  border-radius: 7px;
+  padding: 8px 10px;
+  white-space: pre-wrap;
+  overflow: auto;
+  font:
+    12px/18px Inter,
+    sans-serif;
+  color: #333;
+  margin: 6px 0 0;
+  scrollbar-width: none;
+}
+.gtDesk textarea {
+  resize: vertical;
+  border: none;
+  outline: none;
+  background: white;
+  box-shadow: inset 0 0 0 1px #ddd;
+  height: 72px;
+  min-height: 72px;
+}
+.gtDiff {
+  padding: 4px 1px 6px;
+  font:
+    11.3px/18px Consolas,
+    monospace;
+  max-height: 128px;
+  transition: max-height 0.3s var(--gtCurve);
+}
+.gtDiff[data-full="true"] {
+  max-height: 140px;
+}
+.gtDiff > div {
+  padding-left: 21px;
+}
+.gtDiff > div:first-child {
+  font-size: 10px;
+  padding-left: 9px;
+  height: 22px;
+  color: #888;
+}
+.gtDiff > div[data-add] {
+  padding-left: 7px;
+  background: #f9eded;
+  color: #de3300;
+}
+.gtDiff > div[data-add="true"] {
+  background: #ebf4ee;
+  color: #006e39;
+}
+.xu .gtDesk .gtContext {
+  align-self: start;
+  gap: 4px;
+  color: #666;
+  font-size: 12px;
+  height: 22px;
+  padding: 0 6px;
+  margin: 8px 0 0 -6px;
+}
+.gtContext svg,
+.gtRow button > svg {
+  width: 12px;
+  color: #aaa;
+  transform: rotate(90deg);
+  transition: transform 0.24s var(--gtCurve);
+}
+.gtDesk button[aria-expanded="true"] > svg {
+  transform: rotate(270deg);
+}
+.gtFold {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.3s var(--gtCurve),
+    opacity 0.2s;
+}
+.gtFold[data-show="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.gtFold > div {
+  overflow: hidden;
+}
+.gtFront .gtFold .gtLabel {
+  margin: 6px 0;
+}
+.gtFront ol {
+  margin: 0;
+  padding-left: 20px;
+  color: #777;
+  list-style: none;
+  font-size: 12px;
+}
+.gtFront li:before {
+  content: counter(list-item);
+  color: #bbb;
+  display: inline-block;
+  margin-left: -14px;
+  width: 14px;
+}
+.gtFront li + li {
+  margin-top: 2px;
+}
+.gtFront .gtFold ol + .gtLabel {
+  margin-top: 10px;
+}
+.gtFront code {
+  display: block;
+  width: fit-content;
+  padding: 0 7px;
+  font:
+    11.5px/20px Consolas,
+    monospace;
+  color: #666;
+  background: #f3f3f3;
+  border-radius: 5px;
+}
+.gtActions {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+  margin-top: auto;
+  padding-top: 10px;
+}
+.gtFront .gtFold[data-show="true"] + .gtActions {
+  padding-top: 14px;
+}
+.xu .gtActions button {
+  height: 30px;
+  padding: 0 12px;
+  box-shadow: var(--gtFrame);
+}
+.xu .gtActions .gtEdit {
+  padding: 0 6px;
+  margin-right: auto;
+  gap: 8px;
+  color: #666;
+  box-shadow: none;
+}
+.xu .gtActions .gtReject + .gtApprove {
+  width: 76.54px;
+}
+.xu .gtActions .gtApprove {
+  background: #202020;
+  color: white;
+  font-weight: 600;
+}
+.xu .gtActions .gtApprove:hover {
+  background: #383838;
+  color: white;
+}
+.xu .gtActions .gtApprove:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.xu .gtActions .gtReject:hover {
+  background: #fff0ee;
+  color: #d32a00;
+}
+.gtPager,
+.gtPager > div {
+  display: flex;
+  align-items: center;
+}
+.gtPager {
+  margin: 11px 0 7px;
+  height: 24px;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  color: #999;
+  font-size: 12px;
+  transition: opacity 0.2s;
+}
+.gtPager > div:first-child span {
+  width: 48px;
+  text-align: center;
+}
+.gtPager button {
+  width: 24px;
+  height: 24px;
+}
+.gtPager button:first-child svg {
+  transform: rotate(180deg);
+}
+.gtPager svg {
+  width: 12px;
+}
+.gtHolds {
+  color: #b95c00;
+  gap: 3px;
+  padding-left: 2px;
+}
+.gtHolds span {
+  color: #888;
+}
+.gtDesk > .gtLabel {
+  margin-bottom: 6px;
+}
+.gtRow {
+  border-radius: 9px;
+  font-size: 12px;
+}
+.gtRow + .gtRow {
+  margin-top: 3px;
+}
+.xu .gtRow button {
+  height: 32px;
+  padding: 0 9px;
+  width: 100%;
+}
+.gtRow button span {
+  color: #999;
+  font-weight: 400;
+}
+.gtRow button span:first-child {
+  margin-right: 8px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #f3f3f3;
+  color: #777;
+  width: 14px;
+  height: 14px;
+}
+.gtRow span svg {
+  width: 12px;
+}
+.gtRow button span:nth-child(2) {
+  margin-left: auto;
+}
+.gtRow button span:nth-child(3) {
+  margin: 0 3px 0 8px;
+  color: #777;
+}
+.gtRow button span:nth-child(3)[data-reject="true"] {
+  font-size: 11px;
+  padding: 0 6px;
+  border-radius: 4px;
+  color: #e43200;
+}
+.gtRow button > svg {
+  margin-left: 9px;
+}
+.gtDetails {
+  padding: 0 10px 10px 31px;
+  color: #666;
+}
+.gtDetails > .gtLabel {
+  margin-top: 6px;
+}
+.gtDetails > div:not([class]) {
+  padding: 11px 0;
+  max-height: 166px;
+  overflow: auto;
+}
+.gtDetails .gtPayload {
+  max-height: 88px;
+}
+.gtDesk > .isHidden {
+  left: 87px;
+}
+.gtEmpty {
+  height: 338px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 4px;
+  background: #f4f4f4;
+  border-radius: 14px;
+  font-weight: 500;
+}
+.gtEmpty span {
+  font-size: 12px;
+  color: #999;
+  font-weight: 400;
+}
+.gtEmpty svg {
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  padding: 5px;
+  background: #e5ece6;
+  color: #098450;
+  margin-bottom: 6px;
+}
+.gtEmpty[data-stopped="true"] svg {
+  color: #e43c08;
+  background: #f5e3dd;
+}
+.gtExit {
+  position: absolute;
+  background: white;
+  inset: 22px 0 0;
+  display: block;
+  pointer-events: none;
+  z-index: 2;
+  animation: gtLeave 0.36s linear both;
+}
+.gtExit span {
+  display: inline-grid;
+  margin-right: 6px;
+}
+.gtExit div {
+  font-size: 15px;
+  margin-top: 10px;
+}
+.gtRow[data-recent="true"] {
+  animation: gtRecent 0.42s 0.12s linear both;
+}
+.gtFront .gtBy {
+  animation: gtEnter 0.3s linear both;
+}
+@keyframes gtEnter {
+  from {
+    opacity: 0;
+  }
+  60% {
+    opacity: 0.94;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes gtArrive {
+  from {
+    opacity: 0;
+    transform: translateY(-11px) scale(0.96);
+  }
+  10% {
+    opacity: 0.25;
+    transform: translateY(-8.25px) scale(0.97);
+  }
+  20% {
+    opacity: 0.53;
+    transform: translateY(-5.5px) scale(0.98);
+  }
+  30% {
+    opacity: 0.77;
+    transform: translateY(-3.15px) scale(0.9885);
+  }
+  40% {
+    opacity: 0.9;
+    transform: translateY(-1.75px) scale(0.9936);
+  }
+  50% {
+    opacity: 0.96;
+    transform: translateY(-1px) scale(0.9964);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-0.52px) scale(0.9981);
+  }
+  75% {
+    transform: translateY(-0.15px) scale(0.9995);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes gtLeave {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(54px) scale(0.94);
+    opacity: 0;
+  }
+}
+@keyframes gtRecent {
+  0% {
+    opacity: 0;
+    transform: translateY(-9.4px) scale(0.98);
+  }
+  20% {
+    opacity: 0.5;
+    transform: translateY(-5.1px) scale(0.989);
+  }
+  40% {
+    opacity: 0.92;
+    transform: translateY(-1.6px) scale(0.9966);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-0.4px) scale(0.9991);
+  }
+  80% {
+    transform: translateY(-0.06px) scale(0.9999);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes gtPulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.gtDesk textarea[data-grow="true"] {
+  field-sizing: content;
+  height: auto;
+  max-height: 178px;
+}
+.gtDesk textarea::placeholder {
+  color: #bbb;
+}
+.xu .gtActions button:first-child:not(.gtEdit) {
+  padding: 0 7px;
+  box-shadow: none;
+  color: #666;
+}
+.xu .gtActions button:first-child:not(.gtEdit) + button {
+  width: 163px;
+  padding-inline: 11px;
+}
+.xu .gtActions .gtReject {
+  width: 62.73px;
+}
+.gtArrows {
+  transition: opacity 0.2s;
+}
+.gtArrows[inert] {
+  opacity: 0;
+}
+.gtEmpty {
+  animation: gtArrive 0.38s linear both;
+}
+.gtBack[data-added="true"] {
+  animation: gtRecent 0.42s linear;
+}
+
 .xu {
   --in: 160ms;
   --out: 160ms;
