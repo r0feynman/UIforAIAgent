@@ -2183,8 +2183,54 @@ const cat = require("./catalog.json");
       true,
     );
 
+    await go(13);
+    const priceRadio = root.getByRole("radio");
+    await priceRadio.nth(1).press("ArrowRight");
+    assert.equal(await priceRadio.first().getAttribute("aria-checked"), "true");
+    const prices = () => root.locator(".plPrice").allInnerTexts();
+    assert.deepEqual(
+      (await prices()).map((x) => x.match(/\$\d+/)[0]),
+      ["$29", "$99", "$249"],
+    );
+    await page.keyboard.press("End");
+    assert.deepEqual(
+      (await prices()).map((x) => x.match(/\$\d+/)[0]),
+      ["$24", "$79", "$199"],
+    );
+    await page.keyboard.press("Tab");
+    assert.equal(
+      await root
+        .getByRole("button", { name: "Start free trial" })
+        .first()
+        .evaluate((x) => x === document.activeElement),
+      true,
+    );
+    for (let j = 0; j < 3; j++) {
+      await root
+        .getByRole("button", { name: "Hide details" })
+        .nth(j)
+        .press("Space");
+      assert.equal(
+        await root
+          .getByRole("button", { name: "Show details", expanded: false })
+          .count(),
+        3,
+      );
+      await root
+        .getByRole("button", { name: "Show details" })
+        .nth(j)
+        .press("Enter");
+      assert.equal(
+        await root
+          .getByRole("button", { name: "Hide details", expanded: true })
+          .count(),
+        3,
+      );
+    }
+    assert.equal(await root.locator(".plApps [title]").count(), 21);
+
     assert.deepEqual(errors, []);
-    console.log("144 interaction scenarios passed");
+    console.log("148 interaction scenarios passed");
   } finally {
     await browser.close();
   }

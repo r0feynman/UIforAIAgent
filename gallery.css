@@ -18452,6 +18452,381 @@ main.wrap > footer {
   }
 }
 
+.xblock .xu[data-motion="13"] {
+  padding: 0;
+}
+.xu .plDesk {
+  --plEase: cubic-bezier(0.22, 1, 0.36, 1);
+  --plLine: #0000000c;
+  position: relative;
+  box-sizing: border-box;
+  color: #666;
+  background: #fafafa;
+  box-shadow: inset 0 0 0 1px #0002;
+  border-radius: 18px;
+  width: 894px;
+  min-height: 520px;
+  text-align: center;
+  padding: 42px 0 63px;
+  font:
+    9.25px/14px Inter,
+    sans-serif;
+  letter-spacing: -0.01em;
+}
+.plDesk * {
+  box-sizing: border-box;
+}
+.plDesk .plTitle {
+  color: #080808;
+  font:
+    500 16.5px/23px Inter,
+    sans-serif;
+  margin: 0 0 2px;
+  letter-spacing: -0.02em;
+}
+.plDesk button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  letter-spacing: inherit;
+  border: none;
+  color: inherit;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+.plDesk button:focus-visible {
+  outline: 1.5px solid #438afc;
+  outline-offset: 2px;
+}
+.plCycle {
+  display: flex;
+  position: relative;
+  background: #0000000b;
+  border-radius: 5px;
+  margin: 14px auto 19px;
+  width: 133px;
+  height: 24px;
+  padding: 2px 1.5px;
+}
+.plCycle i {
+  height: 20px;
+  transition:
+    transform 0.38s var(--plEase),
+    width 0.38s var(--plEase);
+  background: #fff;
+  box-shadow: 0 0.5px 1px #0002;
+  border-radius: 4px;
+  position: absolute;
+}
+.plCycle button {
+  position: relative;
+  width: 52px;
+  transition: color 0.24s;
+}
+.plCycle button:last-child {
+  width: 78px;
+  gap: 5px;
+}
+.plCycle button[aria-checked="true"] {
+  color: #222;
+}
+.plCycle button span,
+.plDeck header span,
+.plInfo span {
+  color: #1680ff;
+  font:
+    500 8px/11px Inter,
+    sans-serif;
+  background: #1680ff17;
+  border-radius: 2px;
+  padding: 0 4px;
+}
+.plDeck {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  text-align: left;
+}
+.plDeck section {
+  width: 233px;
+  padding: 14.5px 15px 13px;
+  min-height: 245px;
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 0.5px #0001,
+    0 1px 1px -0.5px #0002;
+  background: white;
+}
+.plDeck section:nth-child(2) {
+  box-shadow:
+    0 0 0 0.6px #aaccff,
+    0 1px 1px -0.5px #0002;
+}
+.plDeck header,
+.plInfo > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 13px;
+}
+.plPrice {
+  margin-top: 7px;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  color: #090909;
+  font:
+    500 17px/23px Inter,
+    sans-serif;
+  height: 23px;
+}
+.plPrice > span:last-child,
+.plBilled {
+  font:
+    400 8.5px/13px Inter,
+    sans-serif;
+  letter-spacing: -0.01em;
+  color: #939393;
+}
+.plMoney {
+  position: relative;
+  display: inline-flex;
+}
+.plSpoken {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.plDigits {
+  display: flex;
+  line-height: 1em;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+  align-self: center;
+}
+.plDigits > span {
+  display: block;
+  position: relative;
+}
+.plDigits > span > span {
+  display: block;
+  position: relative;
+  animation: plRoll 0.52s linear both;
+}
+.plDigits i {
+  position: absolute;
+  left: 0;
+  font: inherit;
+}
+.plDigits i:before {
+  content: attr(data-num);
+}
+@keyframes plRoll {
+  0% {
+    transform: translateY(var(--plFrom));
+  }
+  70% {
+    transform: translateY(0);
+  }
+  80% {
+    transform: translateY(calc(0.025 * var(--plShift)));
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+.plBilled {
+  margin-top: 1px;
+}
+.plDesk .plTrial {
+  margin-top: 10px;
+  margin-left: -0.3px;
+  font-weight: 500;
+  border-radius: 5px;
+  width: 100%;
+  height: 23px;
+  color: #161616;
+  box-shadow:
+    0 0 0 0.5px #0001,
+    0 1px 2px -1px #0002;
+  transition: box-shadow 0.16s;
+}
+.plTrial:hover {
+  box-shadow:
+    0 0 0 0.5px #0002,
+    0 2px 3px -1px #0002;
+}
+.plDeck section:nth-child(2) .plTrial {
+  background: #222;
+  color: white;
+  box-shadow: none;
+  transition: background-color 0.16s;
+}
+.plDeck section:nth-child(2) .plTrial:hover {
+  background: #3a3a3a;
+}
+.plStats {
+  margin-top: 14px;
+  padding-top: 7px;
+  border-top: 0.5px solid var(--plLine);
+}
+.plStats > div {
+  display: flex;
+  align-items: center;
+  height: 21px;
+  gap: 6px;
+}
+.plStats svg {
+  color: #989898;
+}
+.plStats b {
+  margin-left: auto;
+  color: #222;
+  font-weight: 500;
+}
+.plDesk .plFold {
+  margin: 4px auto 0;
+  display: flex;
+  font-size: 8.5px;
+  width: 70px;
+  height: 17px;
+  border-radius: 4px;
+  gap: 5px;
+  color: #888;
+  transition:
+    background-color 0.16s,
+    color 0.16s;
+}
+.plDesk .plFold[aria-expanded="false"] {
+  width: 74px;
+}
+.plFold:hover {
+  background: #f5f5f5;
+  color: #555;
+}
+.plFold i {
+  width: 3.5px;
+  height: 3.5px;
+  border-left: 1px solid;
+  border-top: 1px solid;
+  transform: translateY(1px) rotate(45deg);
+  transition: transform 0.32s var(--plEase);
+}
+.plFold[aria-expanded="false"] i {
+  transform: translateY(-1px) rotate(225deg);
+}
+.plDetails {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-rows 0.46s var(--plEase),
+    opacity 0.28s;
+}
+.plDetails[data-open="false"] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+.plDetails > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.plInfo {
+  margin-top: 9px;
+  border-top: 1px solid var(--plLine);
+  padding-top: 9px;
+  color: #929292;
+  font-size: 8.5px;
+}
+.plInfo b {
+  font-size: 7px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.plInfo > div + div {
+  margin-top: 4px;
+}
+.plApps {
+  margin: 8px 0 11px;
+  display: flex;
+  gap: 4.3px;
+}
+.plApps > span {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+  box-shadow:
+    0 0 0 0.6px #0001,
+    0 1px 1px #0001;
+  cursor: auto;
+}
+.plApps > span > * {
+  pointer-events: none;
+}
+.plApps > span:nth-child(2) {
+  background: #635bff;
+}
+.plApps > span:nth-child(2) svg {
+  fill: white;
+}
+.plApps > span:first-child i {
+  height: 8px;
+  width: 2px;
+  background: #f89c16;
+  box-shadow:
+    -3px 3px #f9bc15,
+    -6px 5px #f9bc15;
+  clip-path: inset(0 0 0 -8px);
+  transform: translateX(3px);
+  border-radius: 1px;
+}
+.plApps > span:nth-child(4) i {
+  width: 3px;
+  height: 3px;
+  border-radius: 2px;
+  background: #fff;
+  box-shadow:
+    -2px -2px #25c4ee,
+    2px -2px #04ba8b,
+    2px 2px #ecb731,
+    -2px 2px #de1463;
+}
+.plFeature {
+  height: 19.7px;
+  font-size: 9.15px;
+  color: #999;
+  display: flex;
+  align-items: center;
+  gap: 8.5px;
+  white-space: nowrap;
+}
+.plFeature[data-ok="true"] {
+  color: #262626;
+}
+.plFeature i {
+  border-bottom: 0.8px solid currentColor;
+  width: 7px;
+  margin-left: 2px;
+}
+.plFeature[data-ok="true"] i {
+  height: 4px;
+  transform: translateY(-1px) rotate(-48deg);
+  border-left: 0.8px solid currentColor;
+}
+@media (prefers-reduced-motion: reduce) {
+  .plDesk * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
 .xu {
   --in: 160ms;
   --out: 160ms;

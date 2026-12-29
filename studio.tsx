@@ -3428,59 +3428,7 @@ function Block({ i }) {
       </V>
     );
   if ([10, 11].includes(i)) return <Mission i={i} />;
-  if (i === 13)
-    return (
-      <V>
-        <V c="center">
-          <b className="big">Choose your plan</b>
-          <small>Start with the essentials. Upgrade as your team grows.</small>
-          <Tabs labels="Monthly|Yearly  −20%" v={v} set={S} />
-        </V>
-        <Grid n={3}>
-          {map("Starter|Growth|Scale", (s, j) => (
-            <Box
-              key={s}
-              s={{
-                padding: 24,
-                gap: 25,
-                borderColor: j === 1 ? "#abcaff" : line,
-              }}
-            >
-              <Head a={s}>{j === 1 && <Tag n={5}>Popular</Tag>}</Head>
-              <R>
-                <b className="big">
-                  $
-                  <NumberTicker
-                    duration={520}
-                    value={Math.round([24, 79, 189][j] * (v ? 0.8 : 1))}
-                  />
-                </b>
-                <small>/ month</small>
-              </R>
-              <B dark={j === 1} act={() => P(j)}>
-                {sel === j ? "✓ Selected" : "Choose " + s}
-              </B>
-              {map("Workspaces|Team members|AI runs|Integrations", (a, k) => (
-                <R key={a}>
-                  <G n={12} />
-                  {a}
-                  {space}
-                  <b>{[1, 5, 20][j] * [1, 5, 1000, 3][k]}</b>
-                </R>
-              ))}
-              <R>
-                {series(j + 3, (k) => (
-                  <Brand key={k} n={k} />
-                ))}
-              </R>
-              <small>✓　Priority support</small>
-              <small>✓　Project history</small>
-              <PriceDetails days={7 * (j + 1)} />
-            </Box>
-          ))}
-        </Grid>
-      </V>
-    );
+  if (i === 13) return <PricingPlans />;
   if (i === 15) return <RevenueConversation />;
   if (i === 18) return <SprintBoard />;
   return (
@@ -8084,8 +8032,8 @@ function Frame({ index, clean, big }) {
     el = useRef(null),
     inner = useRef(null);
   const base = [
-    0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 15, 18, 38, 41, 42, 44, 52, 53, 54, 60, 68,
-    77, 79, 82, 96, 116, 121, 123, 150, 151, 163, 167,
+    0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 15, 18, 38, 41, 42, 44, 52, 53, 54, 60,
+    68, 77, 79, 82, 96, 116, 121, 123, 150, 151, 163, 167,
   ].includes(index)
     ? 894
     : screen
@@ -23274,6 +23222,239 @@ function Panel({ i, v }) {
         </>
       )}
     </V>
+  );
+}
+
+const planApps = [
+  "Google Analytics",
+  "Stripe",
+  "Gmail",
+  "Slack",
+  "Google Calendar",
+  "HubSpot",
+  "Notion",
+];
+function PlanValue({ value, rolling, yearly }) {
+  if (!rolling) return <span>{"$" + value}</span>;
+  return (
+    <span className="plMoney">
+      <span className="plSpoken">{"$" + value}</span>
+      <span aria-hidden="true" className="plDigits">
+        {Array.from("$" + value).map((c, k) => {
+          const prior = String(
+            yearly
+              ? { 24: 29, 79: 99, 199: 249 }[value]
+              : { 29: 24, 99: 79, 249: 199 }[value],
+          )[k - 1];
+          const steps = k
+            ? ((Number(c) - Number(prior)) * (yearly ? -1 : 1) + 10) % 10
+            : 0;
+          const strip = Array.from(
+            { length: steps },
+            (_, n) => (Number(prior) + (yearly ? -1 : 1) * n + 10) % 10,
+          );
+          return (
+            <span key={k + "-" + c}>
+              <span
+                style={
+                  {
+                    "--plFrom": (yearly ? -1 : 1) * steps + "em",
+                    "--plShift": (yearly ? 1 : -1) + "em",
+                  } as React.CSSProperties
+                }
+              >
+                {c}
+                {strip.map((digit, h) => (
+                  <i
+                    key={h}
+                    data-num={digit}
+                    style={{
+                      top: "calc(" + (h - steps) + " * var(--plShift) * -1)",
+                    }}
+                  />
+                ))}
+              </span>
+            </span>
+          );
+        })}
+      </span>
+    </span>
+  );
+}
+function PricingPlans() {
+  const [cycle, setCycle] = state(1),
+    [open, expand] = state(true),
+    [rolling, animate] = state(false);
+  const select = (j) => {
+    setCycle(j);
+    animate(true);
+  };
+  function navigate(e) {
+    const next = {
+      ArrowUp: 1 - cycle,
+      ArrowDown: 1 - cycle,
+      ArrowLeft: 1 - cycle,
+      ArrowRight: 1 - cycle,
+      Home: 0,
+      End: 1,
+    }[e.key];
+    if (next === undefined) return;
+    e.preventDefault();
+    select(next);
+    e.currentTarget.querySelectorAll("button")[next].focus();
+  }
+  return (
+    <div className="plDesk">
+      <div className="plTitle">Choose your plan</div>
+      <div>
+        Find the right plan for your team. Start with a 14-day free trial.
+      </div>
+      <div
+        role="radiogroup"
+        aria-label="Billing period"
+        onKeyDown={navigate}
+        className="plCycle"
+      >
+        <i
+          style={{
+            width: cycle ? 78 : 52,
+            transform: "translateX(" + (cycle ? 52 : 0) + "px)",
+          }}
+        />
+        {["Monthly", "Yearly"].map((name, j) => (
+          <button
+            key={j}
+            role="radio"
+            aria-checked={cycle === j}
+            tabIndex={cycle === j ? 0 : -1}
+            onClick={() => select(j)}
+          >
+            {name}
+            {j === 1 && (
+              <>
+                {" "}
+                <span>−20%</span>
+              </>
+            )}
+          </button>
+        ))}
+      </div>
+      <div className="plDeck">
+        {["Starter", "Growth", "Scale"].map((name, j) => (
+          <section key={name}>
+            <header>
+              {name}
+              {j === 1 && <span>Popular</span>}
+            </header>
+            <div className="plPrice">
+              <PlanValue
+                value={(cycle ? [24, 79, 199] : [29, 99, 249])[j]}
+                rolling={rolling}
+                yearly={cycle === 1}
+              />{" "}
+              <span>per month</span>
+            </div>
+            <div className="plBilled">
+              Billed {cycle ? "yearly" : "monthly"}
+            </div>
+            <button className="plTrial">
+              <span>Start free trial</span>
+            </button>
+            <div className="plStats">
+              {["Monthly visitors", "Seats", "Workspaces"].map((t, k) => (
+                <div key={k}>
+                  <svg
+                    aria-hidden="true"
+                    width="11"
+                    height="11"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.2"
+                  >
+                    <path
+                      d={
+                        [
+                          "M1 8Q8 -2 15 8Q8 18 1 8ZM10 8A2 2 0 1 0 6 8A2 2 0 1 0 10 8",
+                          "M8 6A2.5 2.5 0 1 0 3 6A2.5 2.5 0 1 0 8 6M1 13Q5.5 6 10 13M10 4Q14 6 10 8M11 10Q14 11 14 13",
+                          "M2 4H6L8 6H14V13H2Z",
+                        ][k]
+                      }
+                    />
+                  </svg>
+                  {t}
+                  <b>
+                    {
+                      [
+                        ["10k", "100k", "1M"],
+                        ["2", "10", "Unlimited"],
+                        ["1", "3", "10"],
+                      ][k][j]
+                    }
+                  </b>
+                </div>
+              ))}
+            </div>
+            <button
+              className="plFold"
+              aria-expanded={open}
+              onClick={() => expand(!open)}
+            >
+              {open ? "Hide" : "Show"} details
+              <i />
+            </button>
+            <div className="plDetails" data-open={open}>
+              <div>
+                <div className="plInfo">
+                  <div>
+                    <b>INTEGRATIONS</b>
+                    {["Hourly", "Every 15 min", "Real-time"][j]}
+                  </div>
+                  <div>
+                    <span>Native sync</span>Choose {[2, 4, 7][j]} of 7
+                  </div>
+                </div>
+                <div className="plApps">
+                  {planApps.map((app, k) => (
+                    <span key={app} title={app} aria-label={app} role="img">
+                      {k === 0 || k === 3 ? (
+                        <i />
+                      ) : (
+                        <Brand n={[0, 12, 4, 0, 19, 15, 3][k]} z={8} />
+                      )}
+                    </span>
+                  ))}
+                </div>
+                {[
+                  "Unlimited dashboards",
+                  "Custom domains",
+                  "API access",
+                  "Scheduled reports",
+                  "SSO",
+                  "Dedicated onboarding",
+                  [
+                    "Email support",
+                    "Chat + Email support",
+                    "Priority support + Slack channel",
+                  ][j],
+                ].map((t, k) => {
+                  const ok = j >= [0, 1, 1, 0, 3, 2, 0][k];
+                  return (
+                    <div key={t} className="plFeature" data-ok={ok}>
+                      <i />
+                      {t}{" "}
+                      <span className="plSpoken">
+                        ({ok ? "included" : "not included"})
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+        ))}
+      </div>
+    </div>
   );
 }
 
