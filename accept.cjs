@@ -785,6 +785,68 @@ const cat = require("./catalog.json");
       await button("Hide details").getAttribute("aria-expanded"),
       "true",
     );
+    await go(15);
+    const weeks = root.getByRole("group", { name: /Weekly revenue/ }).first();
+    await weeks.press("Home");
+    await page.keyboard.press("Enter");
+    await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("Enter");
+    const rangeBox = root.getByRole("dialog", { name: "Ask about W27 – W29" });
+    assert.equal(
+      await rangeBox.locator("input").getAttribute("aria-label"),
+      "Ask about W27 – W29 – $252K · +13.5% on last year",
+    );
+    await page.keyboard.press("Escape");
+    assert.ok(await weeks.evaluate((n) => n === document.activeElement));
+    await page.keyboard.press("End");
+    await page.keyboard.press("Enter");
+    await page.keyboard.press("Enter");
+    const lastWeek = root
+      .getByRole("dialog", { name: "Ask about W39" })
+      .locator("input");
+    await lastWeek.fill("How did it change?");
+    await lastWeek.press("Enter");
+    await root.getByText("$109K", { exact: true }).last().waitFor();
+    await button("Split it by region").press("Enter");
+    const europe = button("Europe: $613k");
+    await europe.waitFor();
+    await europe.press("ArrowRight");
+    assert.ok(
+      await button("North America: $421k").evaluate(
+        (n) => n === document.activeElement,
+      ),
+    );
+    await page.keyboard.press("Space");
+    const north = root
+      .getByRole("dialog", { name: "Ask about North America" })
+      .locator("input");
+    await north.fill("Show plans");
+    await north.press("Enter");
+    await button("Business: $236k").waitFor();
+    await button("Business: $236k").press("End");
+    await page.keyboard.press("Enter");
+    await root.getByRole("dialog", { name: "Ask about Starter" }).waitFor();
+    await page.keyboard.press("Escape");
+    assert.ok(
+      await button("Starter: $57,000").evaluate(
+        (n) => n === document.activeElement,
+      ),
+    );
+    await button("Forecast Q4").press("Enter");
+    const months = root.getByRole("group", { name: /Monthly revenue/ });
+    await months.waitFor();
+    await months.press("End");
+    await page.keyboard.press("Enter");
+    await page.keyboard.press("ArrowLeft");
+    await page.keyboard.press("Enter");
+    await root
+      .getByLabel("Ask about Nov – Dec – $958K · partly forecast", {
+        exact: true,
+      })
+      .waitFor();
+    await page.keyboard.press("Escape");
+    assert.ok(await months.evaluate((n) => n === document.activeElement));
     await go(3);
     const findApp = root.getByPlaceholder("Search apps");
     await button("Filter").press("ArrowDown");
@@ -1044,7 +1106,7 @@ const cat = require("./catalog.json");
     assert.ok(leftNode.x + leftNode.width < rightNode.x);
 
     assert.deepEqual(errors, []);
-    console.log("54 interaction scenarios passed");
+    console.log("58 interaction scenarios passed");
   } finally {
     await browser.close();
   }

@@ -2891,22 +2891,7 @@ function Block({ i }) {
         </Grid>
       </V>
     );
-  if (i === 15)
-    return (
-      <V>
-        <R>
-          {space}
-          <span className="soft">How did we do last quarter?</span>
-        </R>
-        <Head a="Revenue is up 12.4%." icon={<Bot />} />
-        <Numbers labels="Revenue|Orders|Conversion" values="$1.24M|868K|2.1%" />
-        <Box>
-          <b>Weekly revenue</b>
-          <RevenueRange />
-        </Box>
-        <Chat full={false} screen={15} />
-      </V>
-    );
+  if (i === 15) return <RevenueConversation />;
   if (i === 18) return <SprintBoard />;
   return (
     <V s={{ width: 760, margin: "auto" }}>
@@ -5637,8 +5622,12 @@ function Composer({
         .filter((m) => m !== "folder" || full)
         .filter((m) => m !== "models" || screen !== 220)
         .map(list)}
-      {(screen !== 96 || announce) && (
-        <span className="draftAnnounce" role="status">
+      {((screen !== 96 && screen !== 15) || announce) && (
+        <span
+          className="draftAnnounce"
+          role={screen === 15 ? undefined : "status"}
+          aria-live={screen === 15 ? "polite" : undefined}
+        >
           {announce}
         </span>
       )}
@@ -7031,7 +7020,7 @@ function Frame({ index, clean, big }) {
     art = index >= 176 && index <= 196,
     el = useRef(null),
     inner = useRef(null);
-  const base = [0, 3, 5, 8, 18, 44, 68, 77, 79, 82, 96, 116].includes(index)
+  const base = [0, 3, 5, 8, 15, 18, 44, 68, 77, 79, 82, 96, 116].includes(index)
     ? 894
     : screen
       ? 1300
@@ -18218,57 +18207,880 @@ function BlockRail({ i }) {
   );
 }
 
-function RevenueRange() {
-  const [a, S] = state(-1),
-    [b, E] = state(-1);
-  const x = (e) => {
-    let r = e.currentTarget.getBoundingClientRect();
-    return Math.max(
-      0,
-      Math.min(12, Math.round((12 * (e.clientX - r.x)) / r.width)),
+const weeklyNow = [82, 86, 84, 89, 91, 94, 93, 97, 134, 104, 102, 106, 109];
+const weeklyPrior = [74, 75, 73, 77, 78, 79, 81, 80, 84, 86, 85, 88, 90];
+const monthlyValues = [366, 399, 430, 452, 468, 490];
+const monthNames = split("Jul|Aug|Sep|Oct|Nov|Dec");
+const dollars = (n) =>
+  n >= 1000 ? "$" + Number((n / 1000).toFixed(2)) + "M" : "$" + n + "K";
+const changePct = (n, b) =>
+  ((n / b - 1) * 100 >= 0 ? "+" : "") + ((n / b - 1) * 100).toFixed(1) + "%";
+function RevenueAsk({ ask, back, send }) {
+  const field = useRef(null);
+  useLayoutEffect(() => {
+    field.current?.focus({ preventScroll: true });
+    const dismiss = (e) => {
+      if (field.current && !field.current.parentNode.contains(e.target))
+        back(false);
+    };
+    document.addEventListener("pointerdown", dismiss);
+    return () => document.removeEventListener("pointerdown", dismiss);
+  }, []);
+  return (
+    <form
+      role="dialog"
+      className="revAsk"
+      aria-label={"Ask about " + ask.title}
+      style={{ left: Math.min(79, Math.max(21, ask.x)) + "%" }}
+      onSubmit={(e) => {
+        e.preventDefault();
+        const text = field.current.value.trim();
+        if (text) {
+          back(false);
+          send(text, ask);
+        }
+      }}
+    >
+      <input
+        ref={field}
+        aria-label={"Ask about " + ask.title + " – " + ask.sub}
+        placeholder={"Ask about " + ask.title + "…"}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") {
+            e.preventDefault();
+            e.stopPropagation();
+            back(true);
+          }
+        }}
+      />
+    </form>
+  );
+}
+function RevenueRange({
+  start = 0,
+  end = 12,
+  monthly = false,
+  send,
+  initial = true,
+}) {
+  const uid = useId(),
+    group = useRef(null),
+    anchor = useRef(null),
+    moved = useRef(false);
+  const last = monthly ? 5 : end - start;
+  const baseline = initial ? (monthly ? 2 : 8) : 0;
+  const [index, SetIndex] = state(baseline),
+    [range, Select] = state(null),
+    [ask, Ask] = state(null),
+    [keyboard, Keys] = state(false);
+  const items = (monthly ? monthlyValues : weeklyNow).slice(
+    start,
+    start + last + 1,
+  );
+  const prior = monthly
+    ? items.map(() => 450)
+    : weeklyPrior.slice(start, end + 1);
+  const title = (j) =>
+    monthly ? monthNames[start + j] : "W" + (27 + start + j);
+  const point = (j) => (j / last) * 660;
+  const interval = monthly
+    ? 150
+    : initial
+      ? 50
+      : Math.max(
+          10,
+          Math.ceil((Math.max(...items) - Math.min(...prior)) / 20) * 5,
+        );
+  const max = monthly
+    ? 600
+    : initial
+      ? 150
+      : Math.ceil(Math.max(...items) / 10) * 10;
+  const y = (v) => (183 * (max - v)) / (interval * 2);
+  const path = (values, from = 0, to = last) =>
+    values
+      .map((v, j) =>
+        j >= from && j <= to
+          ? (j === from ? "M" : "L") + point(j) + " " + y(v)
+          : "",
+      )
+      .join("");
+  const heading = monthly
+    ? "Monthly revenue · forecast from 18 months of history"
+    : initial
+      ? "Weekly revenue · Q3 2026 against Q3 2025 · back to school in W35"
+      : "Weekly revenue · " + title(0) + " – " + title(last);
+  const at = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    return Math.min(
+      last,
+      Math.max(0, Math.round((last * (e.clientX - r.left)) / r.width)),
     );
   };
+  const reset = (focus = true) => {
+    moved.current = false;
+    anchor.current = null;
+    Select(null);
+    Ask(null);
+    SetIndex(baseline);
+    if (focus) {
+      group.current?.focus({ preventScroll: true });
+      Keys(true);
+    }
+  };
+  function open(a, b) {
+    const lo = Math.min(a, b),
+      hi = Math.max(a, b);
+    const total = (series) =>
+      series.slice(lo, hi + 1).reduce((a, v) => a + v, 0);
+    const n = total(items),
+      old = total(prior);
+    const sub =
+      dollars(n) +
+      (monthly
+        ? hi > 2
+          ? " · partly forecast"
+          : ""
+        : " · " + changePct(n, old) + " on last year");
+    anchor.current = null;
+    SetIndex(baseline);
+    Select([lo, hi]);
+    Ask({
+      title: title(lo) + (lo === hi ? "" : " – " + title(hi)),
+      x: ((lo + hi) * 50) / last,
+      sub,
+      kind: monthly ? "months" : "weeks",
+      lo: start + lo,
+      hi: start + hi,
+      n,
+      old,
+    });
+  }
+  const key = (e) => {
+    if (
+      !["Escape", "Home", "End", "ArrowRight", "ArrowLeft", "Enter"].includes(
+        e.key,
+      )
+    )
+      return;
+    e.preventDefault();
+    e.stopPropagation();
+    Keys(true);
+    if (e.key === "Escape") return reset();
+    if (e.key === "Enter") {
+      if (!moved.current) return;
+      if (range) open(range[0], index);
+      else Select([index, index]);
+      return;
+    }
+    const j =
+      e.key === "Home"
+        ? 0
+        : e.key === "End"
+          ? last
+          : Math.max(
+              0,
+              Math.min(last, index + (e.key === "ArrowLeft" ? -1 : 1)),
+            );
+    moved.current = true;
+    SetIndex(j);
+    if (range) Select([range[0], j]);
+  };
+  const rows = monthly
+    ? index > 2
+      ? [
+          ["Revenue", "—"],
+          ["Forecast", dollars(items[index])],
+          ["Target", "$450K"],
+        ]
+      : [
+          ["Revenue", dollars(items[index])],
+          ["Target", "$450K"],
+          ["Forecast", index === 2 ? "$430K" : "—"],
+        ]
+    : [
+        ["This year", dollars(items[index])],
+        ["Last year", dollars(prior[index])],
+      ];
+  const pos = point(index),
+    top = y(items[index]),
+    ticks = [0, Math.round(last / 2), last];
   return (
-    <V>
-      <div
-        style={{
-          position: "relative",
-          touchAction: "none",
-          cursor: "crosshair",
-        }}
-        onPointerDown={(e) => {
-          e.currentTarget.setPointerCapture(e.pointerId);
-          S(x(e));
-          E(x(e));
-        }}
-        onPointerMove={(e) => {
-          if (e.currentTarget.hasPointerCapture(e.pointerId)) E(x(e));
-        }}
-      >
-        <Trends n={1} up h={270} />
-        {a >= 0 && (
-          <div
-            style={{
-              position: "absolute",
-              pointerEvents: "none",
-              insetBlock: 0,
-              left: (Math.min(a, b) / 12) * 100 + "%",
-              width: (Math.abs(a - b) / 12) * 100 + "%",
-              background: "#488cff1c",
-              borderInline: "1px solid #619dff",
-            }}
-          />
-        )}
+    <div className="revenuePlot">
+      <div className="revLegend">
+        {heading}
+        <i />
+        {(monthly
+          ? ["Revenue", "Forecast", "Target"]
+          : ["This year", "Last year"]
+        ).map((s) => (
+          <span key={s}>{s}</span>
+        ))}
       </div>
-      {a >= 0 && (
-        <R c="soft appear">
-          <Bot />
-          Week {1 + Math.min(a, b)} – {1 + Math.max(a, b)} ·{" "}
-          {Math.abs(b - a) + 1} weeks selected{space}
-          <B act={() => S(-1)}>Clear</B>
-        </R>
+      <div className="revData">
+        {[0, 1, 2].map((j) => (
+          <span key={j} style={{ top: j * 50 + "%" }}>
+            {dollars(max - j * interval)}
+          </span>
+        ))}
+        <div
+          className="revScale"
+          role="group"
+          aria-label={heading + " – use the arrow keys to read the values"}
+          tabIndex={0}
+          ref={group}
+          onKeyDown={key}
+          onFocus={(e) => {
+            if (
+              !moved.current &&
+              e.currentTarget.matches(":focus-visible") &&
+              document.activeElement === e.currentTarget
+            )
+              Keys(false);
+          }}
+          onBlur={() => Keys(false)}
+          onPointerDown={(e) => {
+            if (e.button !== 0) return;
+            e.currentTarget.setPointerCapture(e.pointerId);
+            const j = at(e);
+            anchor.current = j;
+            Select([j, j]);
+            SetIndex(baseline);
+            Keys(false);
+          }}
+          onPointerMove={(e) => {
+            if (ask) return;
+            const j = at(e);
+            moved.current = true;
+            if (anchor.current !== null) Select([anchor.current, j]);
+            else if (!range) SetIndex(j);
+          }}
+          onPointerLeave={() => {
+            if (anchor.current === null && !range) {
+              moved.current = false;
+              SetIndex(baseline);
+            }
+          }}
+          onPointerCancel={() => reset(false)}
+          onPointerUp={(e) => {
+            if (anchor.current !== null) open(anchor.current, at(e));
+          }}
+        >
+          <svg viewBox="0 0 660 183" aria-hidden="true">
+            <defs>
+              <linearGradient id={uid} x1="0" y1="0" x2="0" y2="1">
+                <stop stopColor="#298eff" stopOpacity=".21" />
+                <stop offset="1" stopColor="#2a9eff" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            {[0, 91.5, 183].map((v) => (
+              <path key={v} d={"M0 " + v + "h660"} stroke="#0001" />
+            ))}
+            {!monthly && (
+              <path
+                d={path(items) + "L660 183H0Z"}
+                fill={"url(#" + uid + ")"}
+              />
+            )}
+            <path
+              d={path(prior)}
+              fill="none"
+              stroke={monthly ? "#078948" : "#999"}
+              strokeDasharray="4 2"
+            />
+            <path
+              d={path(items, 0, monthly ? 2 : last)}
+              fill="none"
+              stroke="#008aff"
+              strokeWidth="1.2"
+            />
+            {monthly && (
+              <path
+                d={path(items, 2)}
+                fill="none"
+                stroke="#008aff"
+                strokeDasharray="4 2"
+              />
+            )}
+            {!range && (
+              <g>
+                <path d={"M" + pos + " -4v191"} stroke="#0002" />
+                {[prior, items].map((values, j) => (
+                  <circle
+                    key={j}
+                    cx={pos}
+                    cy={y(values[index])}
+                    r={j ? 4.5 : 3.5}
+                    fill={j ? "#008aff" : monthly ? "#078948" : "#999"}
+                    stroke="white"
+                    strokeWidth={2}
+                  />
+                ))}
+              </g>
+            )}
+          </svg>
+          {range && (
+            <div
+              className="revBrush"
+              style={{
+                left: Math.max(0, point(Math.min(...range)) - 17),
+                right: Math.max(0, 660 - point(Math.max(...range)) - 17),
+              }}
+            />
+          )}
+          <div
+            className="revTip"
+            role="status"
+            style={{
+              opacity: range ? 0 : 1,
+              left: pos + 13,
+              transform: pos > 390 ? "translateX(-173px)" : "translateX(0)",
+              top: Math.min(87, Math.max(-8, top - 53)),
+            }}
+          >
+            <b>{title(index)}</b>
+            {rows.map(([k, v]) => (
+              <div key={k}>
+                <span>{k}</span> <span>{v}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+        {ask && <RevenueAsk ask={ask} send={send} back={reset} />}
+        <div className="revTicks">
+          {ticks.map((j) => (
+            <span
+              key={j}
+              style={{
+                left: point(j),
+                transform: j
+                  ? "translateX(" + (j === last ? -100 : -50) + "%)"
+                  : "",
+              }}
+            >
+              {title(j)}
+            </span>
+          ))}
+        </div>
+      </div>
+      <div className="revHint">
+        Drag across the chart to ask about those {monthly ? "months" : "weeks"}
+        {keyboard ? " – or press Enter, move with ← →, then Enter again" : ""}
+      </div>
+    </div>
+  );
+}
+
+const geoNames = split("Europe|North America|Asia-Pacific|Latin America");
+const tierLabels = split("Business|Pro|Starter");
+const regionsData = [
+  [318, 196, 99],
+  [236, 128, 57],
+  [52, 74, 35],
+  [9, 21, 14],
+];
+const revenueLabel = (n) => (n >= 100 ? "$" + n + "k" : "$" + n + ",000");
+const regionBars = geoNames.map((name, i) => ({
+  name,
+  total: regionsData[i].reduce((a, b) => a + b),
+  parts: regionsData[i]
+    .map((total, j) => ({ name: tierLabels[j], total }))
+    .sort((a, b) => b.total - a.total),
+}));
+const baseQuestions = split(
+  "Split it by region|Forecast Q4|Why did week 35 jump?",
+);
+const churnQuestion = "What if churn doubles?";
+function revenueReply(question, selection) {
+  const fallback = baseQuestions.slice(0, 2);
+  if (selection) {
+    const { kind, title, n, old, lo, hi, parts } = selection;
+    if (kind === "weeks") {
+      const diff = changePct(n, old);
+      return {
+        time: lo === hi ? 680 : 750,
+        body:
+          title +
+          " brought in " +
+          dollars(n) +
+          " (" +
+          diff +
+          " year over year). " +
+          (lo <= 8 && hi >= 8
+            ? "The back-to-school peak appears in week 35."
+            : "Revenue grew steadily during that period."),
+        numbers: [
+          ["This year", dollars(n)],
+          ["Last year", dollars(old)],
+          ["Change", diff],
+        ],
+        line: hi !== lo ? { start: lo, end: hi, initial: false } : null,
+        sources: ["Stripe"],
+        options: fallback,
+      };
+    }
+    if (kind === "months")
+      return {
+        time: 620,
+        body:
+          title +
+          " totals " +
+          dollars(n) +
+          ". " +
+          (hi > 2 ? "Estimates are less certain for later months. " : "") +
+          monthlyValues.slice(lo, hi + 1).filter((x) => x >= 450).length +
+          " of " +
+          (hi - lo + 1) +
+          " months meet the $450K target.",
+        numbers: [
+          ["Total", dollars(n)],
+          ["Per month", dollars(Math.round(n / (hi - lo + 1)))],
+        ],
+        sources: ["Stripe", "Forecast model"],
+        options: [churnQuestion],
+      };
+    const lead = parts[0];
+    return {
+      time: 690,
+      body:
+        title +
+        " accounts for " +
+        dollars(n) +
+        ". " +
+        lead.name +
+        " leads with " +
+        Math.round((lead.total / n) * 100) +
+        "% of this revenue.",
+      numbers: parts.map((p) => [p.name, dollars(p.total)]),
+      bars: parts.map((p) => ({ ...p, parts: [p] })),
+      label: title + " · " + (selection.parent || "Q3 2026"),
+      sources: ["Stripe"],
+      options: [fallback[1]],
+    };
+  }
+  if (question === baseQuestions[0])
+    return {
+      body: "Europe accounts for nearly half of revenue. North America led growth at 31% quarter over quarter, while Asia-Pacific was flat.",
+      bars: regionBars,
+      sources: ["Stripe"],
+      options: [fallback[1], "Which plans grew in North America?"],
+      time: 720,
+    };
+  if (question === baseQuestions[1])
+    return {
+      body: "We expect $1.41M in Q4, with a likely range of $1.33M to $1.49M. Doubling churn could put the $1.35M goal at risk.",
+      numbers: [
+        ["Q4 forecast", "$1.41M", "+13.7% vs. last quarter"],
+        ["Likely range", "$1.33–1.49M"],
+        ["Chance to hit target", "78%"],
+      ],
+      line: { monthly: true },
+      sources: ["Stripe", "Forecast model"],
+      options: [churnQuestion, "Export as slides"],
+      time: 680,
+    };
+  return {
+    body: "This demo answers the sample questions. Connect your own revenue data to explore other questions.",
+    options: fallback,
+    time: 550,
+  };
+}
+function RevenueBars({ rows, label, send }) {
+  const [active, SetActive] = state(0),
+    [tip, Tip] = state(-1),
+    [ask, Ask] = state(null);
+  const refs = useRef([]),
+    total = rows.reduce((a, x) => a + x.total, 0),
+    max =
+      [12, 24, 40, 60, 80, 120, 160, 240, 400, 800].find(
+        (x) => x >= rows[0].total,
+      ) || 800;
+  const selected = rows[tip];
+  const x = (j) => (100 * (j + 0.5)) / rows.length;
+  const back = (focus) => {
+    Ask(null);
+    if (focus) refs.current[active]?.focus({ preventScroll: true });
+  };
+  const pct = (v, all) => Math.round((v / all) * 100) + "%";
+  const key = (e, j) => {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      e.stopPropagation();
+      Tip(-1);
+      return;
+    }
+    const n = {
+      Home: 0,
+      End: rows.length - 1,
+      ArrowLeft: j - 1,
+      ArrowRight: j + 1,
+    }[e.key];
+    if (n != null) {
+      e.preventDefault();
+      refs.current[Math.min(rows.length - 1, Math.max(0, n))].focus({
+        preventScroll: true,
+      });
+    }
+  };
+  return (
+    <>
+      <div className="revBars">
+        <div>
+          {label || "Q3 2026"} <b>{label ? revenueLabel(total) : "$1.24M"}</b>{" "}
+          {!label && <span>+18% since Q2</span>}
+        </div>
+        <div className="revColumns">
+          {[max, max / 2, 0].map((n, j) => (
+            <span key={n} style={{ top: 50 * j + "%" }}>
+              {n ? "$" + n + "k" : "$0"}
+            </span>
+          ))}
+          {rows.map(({ name, total: n, parts }, j) => (
+            <button
+              key={name}
+              ref={(el) => (refs.current[j] = el)}
+              aria-label={name + ": " + revenueLabel(n)}
+              tabIndex={active === j ? 0 : -1}
+              onFocus={() => {
+                SetActive(j);
+                Tip(j);
+              }}
+              onBlur={() => Tip(-1)}
+              onPointerEnter={() => Tip(j)}
+              onPointerLeave={() => Tip(-1)}
+              data-muted={(tip >= 0 && tip !== j) || undefined}
+              onKeyDown={(e) => key(e, j)}
+              onClick={() => {
+                SetActive(j);
+                Tip(-1);
+                Ask({
+                  kind: "bar",
+                  x: x(j),
+                  title: name,
+                  n,
+                  parts,
+                  parent: label,
+                  sub: dollars(n) + " · " + pct(n, total) + " of revenue",
+                });
+              }}
+            >
+              <span
+                style={{
+                  height: (n / max) * 100 + "%",
+                  background: ["#0088ff", "#a050e9", "#0ab6a5", "#ffb100"][j],
+                }}
+              >
+                <i>{"$" + n + "k"}</i>
+                {parts
+                  .slice()
+                  .reverse()
+                  .map((v, k) => (
+                    <span
+                      key={v.name}
+                      style={{
+                        height: (v.total / n) * 100 + "%",
+                        background:
+                          "rgba(255,255,255," +
+                          (parts.length - k - 1) * 0.35 +
+                          ")",
+                      }}
+                    />
+                  ))}
+              </span>
+              <em>{name}</em>
+            </button>
+          ))}
+          {selected && !ask && (
+            <div
+              role="tooltip"
+              className="revTip"
+              style={{
+                left: "clamp(0px,calc(" + x(tip) + "% - 110px),100% - 220px)",
+              }}
+            >
+              <b>{selected.name}</b>
+              {selected.parts.map(({ name, total: n }) => (
+                <div key={name}>
+                  {name} <span>{pct(n, selected.total)}</span>{" "}
+                  <span>{revenueLabel(n)}</span>
+                </div>
+              ))}
+              <div>
+                Total <span>{revenueLabel(selected.total)}</span>
+              </div>
+            </div>
+          )}
+          {ask && <RevenueAsk ask={ask} send={send} back={back} />}
+        </div>
+      </div>
+      <div className="revHint">Click a bar to ask about it</div>
+    </>
+  );
+}
+function RevenueActions({ answer }) {
+  const [copied, Copy] = state(false),
+    [like, Like] = state(false),
+    [retry, Retry] = state(0);
+  const timer = useRef();
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const names = ["Copy answer", "Download chart", "Good answer", "Try again"];
+  function act(j) {
+    if (j === 0) {
+      navigator.clipboard?.writeText(answer.body).catch(() => {});
+      clearTimeout(timer.current);
+      Copy(true);
+      timer.current = setTimeout(() => Copy(false), 1600);
+    }
+    if (j === 2) Like(!like);
+    if (j === 3) Retry((x) => x + 1);
+  }
+  return (
+    <div className="revActions">
+      {answer.sources && (
+        <>
+          From{" "}
+          {answer.sources.map((s) => (
+            <span key={s}>{s}</span>
+          ))}
+        </>
       )}
-    </V>
+      <i />
+      {names.map((s, j) =>
+        j === 1 && !answer.line && !answer.bars ? null : (
+          <button
+            key={s}
+            aria-label={s}
+            data-tip={["Copy", "Download", "Good answer", "Try again"][j]}
+            className={j === 2 && like ? "liked" : ""}
+            onClick={() => act(j)}
+          >
+            {j === 1 ? (
+              <svg
+                aria-hidden="true"
+                width="14"
+                height="14"
+                viewBox="0 0 20 20"
+                stroke="currentColor"
+                fill="none"
+                strokeWidth="1.5"
+              >
+                <path d="M4 17h12M10 2v11m-4-4 4 4 4-4" />
+              </svg>
+            ) : j === 2 ? (
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 20 20"
+                stroke="currentColor"
+                strokeWidth="1.4"
+                fill={like ? "currentColor" : "none"}
+                aria-hidden="true"
+              >
+                <path d="M2 9h3v8H2zm5 0L11 2c2 0 2 2 1 6h5q2 0 1 3l-2 6H7Z" />
+              </svg>
+            ) : (
+              <span
+                key={j === 3 ? retry : 0}
+                className={j === 3 && retry ? "revAgain" : ""}
+              >
+                <G
+                  n={j === 0 ? (copied ? 12 : 20) : j === 1 ? 15 : 16}
+                  z={14}
+                />
+              </span>
+            )}
+          </button>
+        ),
+      )}
+      {copied && <div className="revNotice">Copied</div>}
+    </div>
+  );
+}
+const revenueStart = {
+  body: "Q3 revenue reached $1.24M, up 18% year over year. After steady growth in August, back-to-school sales lifted revenue about 12% above its earlier level.",
+  numbers: [
+    ["Revenue", "$1.24M", "+18.2% vs. last year"],
+    ["New MRR", "$86K", "+9.4% vs. last year"],
+    ["Churn", "2.1%", "−0.6% vs. last year"],
+  ],
+  line: {},
+  options: baseQuestions,
+  sources: ["Stripe", "HubSpot"],
+};
+function RevenueConversation() {
+  const [turns, Turns] = state([
+      {
+        question: "How did revenue develop last quarter?",
+        answer: revenueStart,
+      },
+    ]),
+    [text, Text] = state(""),
+    [progress, Progress] = state(-1),
+    [sent, Sent] = state(false);
+  const followUntil = useRef(0),
+    followTimer = useRef(),
+    scrollFrame = useRef(),
+    scheduled = useRef(null),
+    scroll = useRef(null),
+    active = useRef(false),
+    frame = useRef(null);
+  const cancelAuto = () => {
+    clearTimeout(scheduled.current);
+    clearTimeout(followTimer.current);
+    cancelAnimationFrame(scrollFrame.current);
+    followUntil.current = 0;
+  };
+  function glide() {
+    const el = scroll.current;
+    if (!el) return;
+    const start = performance.now(),
+      from = el.scrollTop;
+    cancelAnimationFrame(scrollFrame.current);
+    function move(now) {
+      const t = Math.min(1, Math.max(0, (now - start) / 330));
+      el.scrollTop =
+        from + (el.scrollHeight - el.clientHeight - from) * (1 - (1 - t) ** 3);
+      if (t < 1) scrollFrame.current = requestAnimationFrame(move);
+    }
+    scrollFrame.current = requestAnimationFrame(move);
+  }
+  function wheel() {
+    cancelAnimationFrame(scrollFrame.current);
+    clearTimeout(followTimer.current);
+    if (performance.now() < followUntil.current)
+      followTimer.current = setTimeout(glide, 260);
+  }
+  useEffect(() => {
+    scheduled.current = setTimeout(() => {
+      send(baseQuestions[0]);
+      followUntil.current = performance.now() + 5300;
+    }, 2200);
+    return () => {
+      cancelAuto();
+      cancelAnimationFrame(frame.current);
+    };
+  }, []);
+  useLayoutEffect(() => {
+    if (turns.length > 1 && scroll.current) {
+      if (progress < 0) glide();
+      else scroll.current.scrollTop = scroll.current.scrollHeight;
+    }
+  }, [turns, progress]);
+  function send(question, selection) {
+    if (active.current || !question.trim()) return;
+    cancelAuto();
+    active.current = true;
+    const answer = revenueReply(question, selection);
+    Turns((a) => [...a, { question, answer, selection }]);
+    Progress(0);
+    const start = performance.now();
+    const update = (now) => {
+      const elapsed = now - start - 1400;
+      if (elapsed >= (answer.time || 660)) {
+        Progress(-1);
+        active.current = false;
+        return;
+      }
+      if (elapsed >= 0)
+        Progress(
+          1 +
+            Math.floor(
+              (elapsed / (answer.time || 660)) * answer.body.split(" ").length,
+            ),
+        );
+      frame.current = requestAnimationFrame(update);
+    };
+    frame.current = requestAnimationFrame(update);
+  }
+  return (
+    <div
+      className="revPage"
+      onPointerDownCapture={cancelAuto}
+      onKeyDownCapture={cancelAuto}
+    >
+      <div className="revScroll" ref={scroll} onWheel={wheel}>
+        {turns.map(({ question, answer, selection }, j) => {
+          const loading = j === turns.length - 1 && progress >= 0;
+          return (
+            <div key={j} className="revTurn">
+              <div className="revQ">
+                {selection && (
+                  <small>
+                    {selection.title} · {selection.sub}
+                  </small>
+                )}
+                {question}
+              </div>
+              <div className="revAnswer">
+                <i aria-hidden="true" />
+                {loading ? (
+                  progress === 0 ? (
+                    <span role="status">Reading Stripe and HubSpot…</span>
+                  ) : (
+                    answer.body
+                      .split(" ")
+                      .slice(0, progress - 1)
+                      .join(" ")
+                  )
+                ) : (
+                  answer.body
+                )}
+              </div>
+              {!loading && (
+                <>
+                  {answer.numbers && (
+                    <div className="revStats">
+                      {answer.numbers.map(([label, value, d]) => (
+                        <div key={label}>
+                          {label}
+                          <strong>{value}</strong>
+                          {d && <span>{d}</span>}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  {answer.line && <RevenueRange {...answer.line} send={send} />}
+                  {answer.bars && (
+                    <RevenueBars
+                      rows={answer.bars}
+                      label={answer.label}
+                      send={send}
+                    />
+                  )}
+                  <RevenueActions answer={answer} />
+                  <div className="revChips">
+                    {answer.options.map((n) => (
+                      <button key={n} onClick={() => send(n)}>
+                        {n}
+                        <span aria-hidden="true">
+                          <G n={7} z={11} />
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
+          );
+        })}
+      </div>
+      <Composer
+        screen={15}
+        text={text}
+        T={Text}
+        send={() => {
+          if (!active.current && text.trim()) {
+            send(text.trim());
+            Text("");
+            Sent(true);
+          }
+        }}
+      />
+      <div className="revAnnounce" aria-live="polite">
+        {sent ? "Message sent. " : ""}
+        {progress === 0 ? "Working on it" : ""}
+      </div>
+    </div>
   );
 }
 
