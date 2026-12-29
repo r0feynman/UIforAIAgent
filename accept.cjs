@@ -786,6 +786,32 @@ const cat = require("./catalog.json");
       "true",
     );
     await go(3);
+    const findApp = root.getByPlaceholder("Search apps");
+    await button("Filter").press("ArrowDown");
+    const appChoice = root.getByRole("menuitemradio");
+    assert.ok(
+      await appChoice.first().evaluate((n) => n === document.activeElement),
+    );
+    await page.keyboard.press("ArrowUp");
+    assert.ok(
+      await appChoice.last().evaluate((n) => n === document.activeElement),
+    );
+    await page.keyboard.press("Home");
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Enter");
+    assert.ok(
+      await button("Connected").evaluate((n) => n === document.activeElement),
+    );
+    await tap("Disconnect Slack");
+    await tap("Clear search");
+    assert.equal(await button("Filter").count(), 1);
+    await tap("Docs 2");
+    await findApp.fill("  ZoOm ");
+    await button("Connect Zoom").waitFor();
+    await findApp.fill("meetings");
+    assert.equal(await root.locator(".dirCard").count(), 3);
+    await findApp.press("Escape");
+    assert.equal(await root.locator(".dirCard").count(), 2);
     await tap("Scheduling 3");
     await tap("Connect Calendly");
     assert.equal(
@@ -1018,7 +1044,7 @@ const cat = require("./catalog.json");
     assert.ok(leftNode.x + leftNode.width < rightNode.x);
 
     assert.deepEqual(errors, []);
-    console.log("52 interaction scenarios passed");
+    console.log("54 interaction scenarios passed");
   } finally {
     await browser.close();
   }

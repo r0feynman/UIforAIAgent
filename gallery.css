@@ -8942,6 +8942,375 @@ main.wrap > footer {
   border-radius: 4px;
 }
 
+.xblock .xu[data-motion="3"] {
+  padding: 0;
+}
+.xu .directory {
+  --soft-dir: #efefef;
+  --dir-text: rgba(0, 0, 0, 0.88);
+  --dir-second: rgba(0, 0, 0, 0.61);
+  --dir-muted: rgba(0, 0, 0, 0.42);
+  padding: 40px 70px;
+  overflow: hidden;
+  background: #fafafa;
+  color: var(--dir-text);
+  font-size: 9.6px;
+  line-height: 14px;
+  letter-spacing: -0.012em;
+  transition: height 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.xu .directory strong {
+  font-weight: 520;
+}
+.xu .directory button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  position: relative;
+  border: 0;
+  border-radius: 5px;
+  height: 21px;
+  box-shadow:
+    0 0 0 0.7px #0001,
+    0 1px 1px #00000008;
+  background: white;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: box-shadow 0.16s ease;
+}
+.xu .directory button:hover {
+  box-shadow:
+    0 0 0 0.7px #0002,
+    0 1px 2px #0001;
+}
+.xu .directory button:focus-visible {
+  outline: 1px solid #558fff;
+  outline-offset: 2px;
+}
+.dirTitle,
+.dirBar,
+.dirBrand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.dirTitle > strong {
+  font-size: 17px;
+  line-height: 20px;
+  letter-spacing: -0.035em;
+}
+.dirTitle span,
+.dirHead span,
+.dirBrand span,
+.directory .discover > span {
+  color: var(--dir-muted);
+  font-size: 9px;
+  font-weight: 400;
+}
+.dirLead {
+  margin: 4px 0 18px;
+  color: var(--dir-second);
+}
+.dirLead a {
+  color: #087dff;
+  text-decoration: none;
+}
+.dirLead a:after {
+  content: " ↗";
+  display: inline-block;
+  font-size: 8px;
+}
+.dirBar {
+  gap: 6px;
+  height: 23px;
+}
+.dirBar label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--soft-dir);
+  height: 23px;
+  border-radius: 6px;
+  padding-inline: 7px;
+  color: var(--dir-second);
+  transition:
+    background-color 160ms ease,
+    box-shadow 160ms ease;
+}
+.dirBar label:focus-within {
+  background: white;
+  box-shadow: 0 0 0 1px #558fff;
+}
+.xu .directory input[type="search"] {
+  border: 0;
+  padding: 0;
+  outline: 0;
+  min-height: 0;
+  border-radius: 0;
+  box-shadow: none;
+  flex: 1;
+  height: 23px;
+  background: none;
+  color: var(--dir-text);
+  font: inherit;
+}
+.dirBar input::-webkit-search-cancel-button {
+  display: none;
+}
+.dirFilters {
+  position: relative;
+}
+.xu .dirFilters > button {
+  transition:
+    background-color 0.16s ease,
+    box-shadow 0.16s ease,
+    color 0.16s ease;
+  padding: 0 9px;
+  height: 23px;
+}
+.xu .dirFilters > button.chosen {
+  box-shadow: none;
+  background: #e5efff;
+  color: #0075ff;
+}
+.dirFilters [role="menu"] {
+  position: absolute;
+  z-index: 5;
+  top: 27px;
+  right: 0;
+  background: white;
+  box-shadow:
+    0 0 0 1px #0001,
+    0 5px 16px #0001;
+  padding: 3px;
+  border-radius: 8px;
+  width: 133px;
+  animation: dirPopup 0.18s linear;
+}
+@keyframes dirPopup {
+  from {
+    opacity: 0;
+    transform: translateY(-3px) scale(0.97);
+  }
+}
+.xu .dirFilters button[role="menuitemradio"] {
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 7px;
+  outline: none;
+  height: 20.5px;
+  box-shadow: none;
+  transition: none;
+}
+.xu .dirFilters button[role="menuitemradio"]:is(:hover, :focus-visible) {
+  background: var(--soft-dir);
+}
+.dirBody {
+  display: grid;
+  grid-template-columns: 133px minmax(0, 1fr);
+  gap: 24px;
+  margin-top: 17px;
+}
+.xu .dirRail button {
+  background: transparent;
+  justify-content: flex-start;
+  padding-inline: 6px;
+  width: 100%;
+  box-shadow: none;
+  font-weight: 450;
+  height: 20.3px;
+  margin-bottom: 1.5px;
+  color: var(--dir-second);
+  transition:
+    background-color 0.14s ease,
+    color 0.14s ease;
+}
+.xu .dirRail button:is(.selected, :hover) {
+  background: var(--soft-dir);
+  color: var(--dir-text);
+}
+.xu .dirRail button span {
+  margin-left: auto;
+  color: #adadad;
+  font-size: 9px;
+}
+.dirHead {
+  display: flex;
+  height: 20px;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+.dirCards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.dirCard {
+  position: relative;
+  height: 119.5px;
+  background: white;
+  padding: 11px;
+  box-shadow:
+    0 0 0 0.6px #0001,
+    0 1px 2px #0001;
+  border-radius: 10px;
+  animation: dirAppear 0.42s linear both;
+}
+@keyframes dirAppear {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  45% {
+    opacity: 0.92;
+    transform: translateY(0.4px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+.dirBrand {
+  justify-content: flex-start;
+  gap: 7px;
+}
+.dirBrand > div:first-child {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  box-shadow: 0 0 0 0.6px #0001;
+  border-radius: 7px;
+}
+.dirBrand > div:first-child svg {
+  width: 15px;
+  height: 15px;
+}
+.dirBrand > div:last-child {
+  display: grid;
+}
+.dirBrand strong:after {
+  content: "✓";
+  display: inline-block;
+  vertical-align: 1px;
+  color: white;
+  background: #007aff;
+  border-radius: 50%;
+  font-size: 6px;
+  text-align: center;
+  line-height: 9px;
+  width: 9px;
+  margin-left: 3px;
+}
+.xu .dirCard p {
+  margin-top: 7px;
+  line-height: 14.5px;
+  color: var(--dir-second);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.xu .dirCard > button {
+  position: absolute;
+  bottom: 11px;
+  width: 53px;
+  height: 20.3px;
+  white-space: nowrap;
+  overflow: hidden;
+  transition:
+    width 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.16s ease,
+    color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+.xu .dirCard > button.pending {
+  width: 88px;
+  box-shadow: none;
+  color: var(--dir-muted);
+}
+.xu .dirCard > button.linked {
+  width: 79.75px;
+  color: #1e8a4f;
+  background: color(srgb 0.372549 0.784314 0.541176 / 0.08);
+  box-shadow: none;
+}
+.xu .dirCard > button.linked:hover {
+  width: 83px;
+  color: #c4320a;
+  background: color(srgb 0.941176 0.266667 0.219608 / 0.08);
+}
+.dirAction.linked:not(:hover) span:last-child,
+.dirAction.linked:hover span:first-of-type {
+  display: none;
+}
+.xu .discover > button {
+  width: 59px;
+}
+.discover > span {
+  display: block;
+}
+.discover > div {
+  position: absolute;
+  top: 15px;
+  right: 11px;
+}
+.discover > div svg {
+  margin-left: -6px;
+  background: white;
+  border-radius: 5px;
+  box-shadow: 0 0 0 1px white;
+}
+.dirEmpty {
+  grid-column: 1/-1;
+  text-align: center;
+  padding: 45px;
+  color: var(--dir-second);
+}
+.xu .dirEmpty button {
+  padding: 0 7px;
+  margin: 6px auto;
+}
+.xu[data-motion="15"]
+  .draftArea
+  .draftMenu:is(.pop-Add, .pop-models)
+  .xbtn.row {
+  background: transparent;
+  color: rgba(0, 0, 0, 0.61);
+  transition: all 0s ease;
+}
+.xu[data-motion="15"]
+  .draftArea
+  .draftMenu:is(.pop-Add, .pop-models)
+  .xbtn.row.current:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #0000000b;
+  border-radius: 9px;
+  pointer-events: none;
+}
+.xu[data-motion="15"] .draftArea .draftMenu .xbtn.row {
+  position: relative;
+}
+.xu[data-motion="15"] .recordControls .xbtn[aria-label="Discard recording"] {
+  background: white;
+  color: rgba(0, 0, 0, 0.88);
+  transition:
+    background-color 0.16s ease,
+    transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.xu[data-motion="15"]
+  .recordControls
+  .xbtn[aria-label="Discard recording"]:hover {
+  background: #fafafa;
+}
+
 .xu {
   --in: 160ms;
   --out: 160ms;

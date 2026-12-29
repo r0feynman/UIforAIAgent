@@ -2957,8 +2957,7 @@ function Integrations({ i }) {
           3, 7, 8, 5, 6, 2, 1, 4, 3, 3, 9, 9, 1, 0, 0, 7, 5, 8, 10, 10, 4, 6,
         ].map((n) => [n]);
   const [busy, Busy] = state([]),
-    timers = useRef(new Map()),
-    filterButton = useRef(null);
+    timers = useRef(new Map());
   useEffect(
     () => () => {
       for (const id of timers.current.values()) clearTimeout(id);
@@ -2987,12 +2986,9 @@ function Integrations({ i }) {
       </b>
     );
   };
-  const [cat, C] = state(i === 3 ? -2 : -1),
-    [filter, F] = state(0),
-    [menu, M] = state(false),
+  const [filter, F] = state(0),
     [q, Q] = state(""),
     [links, L] = state(["Slack"]),
-    [open, O] = state(""),
     [pending, P] = state(false),
     [requested, Y] = state([]),
     [app, A] = state("");
@@ -3010,8 +3006,13 @@ function Integrations({ i }) {
       }, 900),
     );
   }
-  const visible = (s, j) =>
-    (!q && cat === -2 ? j < 8 : cat < 0 || category[j].includes(cat)) &&
+  if (i === 3)
+    return (
+      <AppDirectory
+        {...{ names, groups, category, links, busy, toggle, mark }}
+      />
+    );
+  const visible = (s) =>
     s.toLowerCase().includes(q.toLowerCase()) &&
     (!filter || links.includes(s) === (filter === 1));
   const body = (
@@ -3020,20 +3021,10 @@ function Integrations({ i }) {
         a={<b className="h">Integrations</b>}
         b="Connect apps to your workspace."
       >
-        {i === 245 ? (
-          <B aria-expanded={pending} act={() => P(!pending)}>
-            Request
-          </B>
-        ) : (
-          <B act={() => O(open ? "" : "help")}>Learn more</B>
-        )}
+        <B aria-expanded={pending} act={() => P(!pending)}>
+          Request
+        </B>
       </Head>
-      {open === "help" && (
-        <R c="soft appear">
-          Select an app to connect it to this workspace.{space}
-          <B act={() => O("")}>Close</B>
-        </R>
-      )}
       {pending && (
         <R c="appear">
           <input
@@ -3061,111 +3052,28 @@ function Integrations({ i }) {
       <R>
         <input
           className="grow"
-          placeholder={i === 3 ? "Search apps" : "Search integrations"}
+          placeholder="Search integrations"
           value={q}
           onChange={(e) => Q(e.target.value)}
         />
-        {i === 3 ? (
-          <B
-            ref={filterButton}
-            aria-haspopup="menu"
-            aria-expanded={menu}
-            act={() => M(!menu)}
-          >
-            Filter
-          </B>
-        ) : (
-          <Tabs labels="All|Connected|Available" v={filter} set={F} />
-        )}
+        <Tabs labels="All|Connected|Available" v={filter} set={F} />
       </R>
-      {menu && (
-        <R
-          c="appear"
-          role="menu"
-          aria-label="Filter"
-          onKeyDown={(e) => {
-            if (e.key === "Escape") {
-              e.stopPropagation();
-              e.currentTarget.previousElementSibling
-                .querySelector("button")
-                .focus();
-              M(false);
-            }
-          }}
-        >
-          <Tabs
-            kind="menuitemradio"
-            labels="All apps|Connected|Not connected"
-            v={filter}
-            set={(j) => {
-              F(j);
-              M(false);
-              filterButton.current?.focus({ preventScroll: true });
-            }}
-          />
-        </R>
-      )}
-      <Grid
-        s={{
-          gridTemplateColumns: i === 3 ? "182px 1fr" : "1fr",
-          alignItems: "start",
-        }}
-      >
-        {i === 3 && (
-          <V s={{ gap: 2 }}>
-            {["Essentials", "All apps", ...groups].map((s, j) => (
-              <B
-                style={{ transitionDuration: "140ms" }}
-                c={"row " + (cat === j - 2 ? "sel" : "")}
-                key={s}
-                act={() => {
-                  C(j - 2);
-                  Q("");
-                }}
-              >
-                {s}
-                {space}
-                <small>
-                  {j === 0
-                    ? 8
-                    : j === 1
-                      ? 22
-                      : category.filter((a) => a.includes(j - 2)).length}
-                </small>
-              </B>
-            ))}
-          </V>
-        )}
+      <Grid s={{ gridTemplateColumns: "1fr", alignItems: "start" }}>
         <V>
-          <Grid
-            n={i === 3 ? 3 : 2}
-            s={{ maxHeight: i === 3 ? 562 : 545, overflow: "auto", padding: 3 }}
-          >
+          <Grid n={2} s={{ maxHeight: 545, overflow: "auto", padding: 3 }}>
             {names.map(
               (s, j) =>
-                visible(s, j) && (
+                visible(s) && (
                   <Box key={s} c="appear">
-                    <Head
-                      a={s}
-                      b={
-                        groups[category[j].includes(cat) ? cat : category[j][0]]
-                      }
-                      icon={mark(s)}
-                    />
+                    <Head a={s} b={groups[category[j][0]]} icon={mark(s)} />
                     <B
                       style={{ transitionDuration: "160ms" }}
-                      aria-busy={busy.includes(s) || undefined}
                       aria-label={
                         (links.includes(s) ? "Disconnect " : "Connect ") + s
                       }
                       act={() => toggle(s)}
                     >
-                      {busy.includes(s) ? (
-                        <>
-                          <i className="connectingRing" aria-hidden="true" />
-                          Connecting…
-                        </>
-                      ) : links.includes(s) ? (
+                      {links.includes(s) ? (
                         <span className="appStatus">
                           <span>✓ Connected</span>
                           <span>Disconnect</span>
@@ -3179,7 +3087,6 @@ function Integrations({ i }) {
             )}
             {!names.some(visible) && <small>No apps found</small>}
           </Grid>
-          {cat === -2 && !q && <B act={() => C(-1)}>View all</B>}
         </V>
       </Grid>
     </V>
@@ -5157,6 +5064,16 @@ function Composer({
     upload = useRef(null);
   const [attachments, Attach] = state([]),
     [moved, Move] = state(false);
+  const [closing, Closing] = state("");
+  useEffect(() => {
+    if (screen !== 15) return;
+    if (menu) {
+      Closing(menu);
+      return;
+    }
+    const id = setTimeout(() => Closing(""), 300);
+    return () => clearTimeout(id);
+  }, [screen, menu]);
   const supportsFiles = screen === 201 || screen === 220;
   const titles = {
     Add: "Add to the chat",
@@ -5273,7 +5190,10 @@ function Composer({
   function select(s, j) {
     if (menu === "apps")
       L((a) => (a.includes(j) ? a.filter((u) => u !== j) : [...a, j]));
-    if (menu === "models") S(s);
+    if (menu === "models") {
+      S(s);
+      if (screen === 15) Announce(s + " selected.");
+    }
     if (menu === "policy") P(s);
     if (menu === "folder") F(s);
     if (menu === "Add") {
@@ -5427,6 +5347,7 @@ function Composer({
       />
     );
   function list(m) {
+    if (screen === 15 && m !== menu && m !== closing) return null;
     const on = menu === m,
       roving = home && ["folder", "apps"].includes(m),
       asList = !roving && ["folder", "models", "policy"].includes(m);
@@ -5606,7 +5527,7 @@ function Composer({
             <span className="trunc">{policy}</span>
           </B>
           {space}
-          {(rec || screen === 227) && (
+          {(rec || screen === 227 || screen === 15) && (
             <R
               c="recordControls"
               inert={!rec}
@@ -5624,8 +5545,13 @@ function Composer({
               <small>{ticks}s</small>
               <B
                 aria-label="Discard recording"
-                act={() => Vc(false)}
-                style={{ transitionDuration: "160ms" }}
+                act={() => {
+                  Vc(false);
+                  if (screen === 15) Announce("Recording discarded.");
+                }}
+                style={
+                  screen === 15 ? undefined : { transitionDuration: "160ms" }
+                }
               >
                 ×
               </B>
@@ -7105,7 +7031,7 @@ function Frame({ index, clean, big }) {
     art = index >= 176 && index <= 196,
     el = useRef(null),
     inner = useRef(null);
-  const base = [0, 5, 8, 18, 44, 68, 77, 79, 82, 96, 116].includes(index)
+  const base = [0, 3, 5, 8, 18, 44, 68, 77, 79, 82, 96, 116].includes(index)
     ? 894
     : screen
       ? 1300
@@ -8564,6 +8490,255 @@ function Welcome({ i }) {
         </V>
       </R>
     </Grid>
+  );
+}
+
+function AppDirectory({ names, groups, category, links, busy, toggle, mark }) {
+  const [group, Gp] = state(0),
+    [query, Q] = state(""),
+    [filter, F] = state(0),
+    [show, M] = state(false);
+  const panel = useRef(null),
+    trigger = useRef(null),
+    area = useRef(null);
+  const filters = ["All apps", "Connected", "Not connected"];
+  const categories = ["Essentials", "All apps", ...groups];
+  const descriptions = split(
+    "Receive alerts and take action directly from Slack channels.|Create pages from records and sync project docs in both directions.|Track customer feedback as issues through each release.|Link design frames to tasks and preview them inline.|Check deploy status and link pull requests to tasks.|Keep invoices, customers and subscriptions in sync.|Build no-code workflows across thousands of apps and triggers.|Sync contacts, companies and deals with your CRM.|Launch meetings from a record and store a recording link.|Share product updates in community channels.|Record scheduled meetings along with booking answers.|Review upcoming meetings in each contact’s timeline.|Design multi-step automations with filters and branches.|Report on product usage and send events.|Explore the campaigns and pages behind new signups.|Manage subscriptions, tax and checkout for your store.|Attach files and link shared folders to your work.|Choose and preview files from Drive without downloads.|Turn form answers into records as they arrive.|Update issue status and assignees in your Jira projects.|Read customer conversations and reply in one place.|Keep tables, bases and fields in sync automatically.",
+  );
+  const phrase = query.trim(),
+    maker = (s) =>
+      s.startsWith("Google") ? "Google" : s === "Jira" ? "Atlassian" : s;
+  const visible = names.filter(
+    (s, j) =>
+      (phrase
+        ? [s, maker(s), descriptions[j]]
+            .join(" ")
+            .toLowerCase()
+            .includes(phrase.toLowerCase())
+        : group === 0
+          ? j < 8
+          : group === 1 || category[j].includes(group - 2)) &&
+      (!filter || links.includes(s) === (filter === 1)),
+  );
+  const more = group === 0 && !filter && !phrase;
+  const close = () => {
+    M(false);
+    trigger.current?.focus({ preventScroll: true });
+  };
+  useLayoutEffect(() => {
+    if (!show) return;
+    panel.current.children[filter]?.focus({ preventScroll: true });
+    const outside = (e) => {
+      if (!area.current?.contains(e.target)) M(false);
+    };
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, [show]);
+  function keys(e) {
+    const k = e.key;
+    if (k === "Tab") {
+      M(false);
+      return;
+    }
+    if (!["Escape", "ArrowUp", "ArrowDown", "Home", "End"].includes(k)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (k === "Escape") return close();
+    const items = Array.from(panel.current.children),
+      j = items.indexOf(document.activeElement);
+    items[
+      k === "Home" ? 0 : k === "End" ? 2 : (j + (k === "ArrowUp" ? 2 : 1)) % 3
+    ].focus();
+  }
+  const pattern = group + "|" + phrase + "|" + filter;
+  const rows = Math.ceil((visible.length + Number(more)) / 3);
+  return (
+    <div
+      className="directory"
+      style={{ height: Math.max(520, 197 + rows * 127.5) }}
+    >
+      <div className="dirTitle">
+        <strong>Integrations</strong>
+        <span>{links.length} connected</span>
+      </div>
+      <div className="dirLead">
+        Connect the tools your team already works in.{" "}
+        <a href="#" onClick={(e) => e.preventDefault()}>
+          Learn more
+        </a>
+      </div>
+      <div className="dirBar">
+        <label>
+          <G n={0} z={12} />
+          <input
+            type="search"
+            placeholder="Search apps"
+            value={query}
+            onChange={(e) => Q(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Escape") {
+                e.stopPropagation();
+                e.preventDefault();
+                Q("");
+              }
+            }}
+          />
+        </label>
+        <div ref={area} className="dirFilters">
+          <button
+            ref={trigger}
+            className={filter ? "chosen" : ""}
+            aria-haspopup="menu"
+            aria-expanded={show}
+            onKeyDown={(e) => {
+              if (["ArrowDown", "ArrowUp"].includes(e.key)) {
+                e.preventDefault();
+                M(true);
+              }
+            }}
+            onClick={() => M(!show)}
+          >
+            <G n={18} z={11} />
+            {filter ? filters[filter] : "Filter"}
+          </button>
+          {show && (
+            <div
+              ref={panel}
+              role="menu"
+              aria-label="Show"
+              tabIndex={-1}
+              onKeyDown={keys}
+            >
+              {filters.map((s, j) => (
+                <button
+                  key={s}
+                  role="menuitemradio"
+                  tabIndex={-1}
+                  aria-checked={filter === j}
+                  onClick={() => {
+                    F(j);
+                    close();
+                  }}
+                >
+                  {s}
+                  {j === filter && <G n={12} z={11} />}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+      <div className="dirBody">
+        <div className="dirRail">
+          {categories.map((s, j) => (
+            <button
+              key={s}
+              className={!phrase && j === group ? "selected" : ""}
+              onClick={() => {
+                Gp(j);
+                Q("");
+              }}
+            >
+              <G
+                n={[22, 22, 8, 16, 31, 5, 13, 33, 4, 14, 1, 6, 29][j]}
+                z={11}
+              />
+              {s}
+              <span>
+                {j === 0
+                  ? 8
+                  : j === 1
+                    ? names.length
+                    : category.filter((a) => a.includes(j - 2)).length}
+              </span>
+            </button>
+          ))}
+        </div>
+        <div>
+          <strong className="dirHead">
+            {phrase ? "Results for “" + phrase + "”" : categories[group]}{" "}
+            <span>{visible.length}</span>
+          </strong>
+          <div key={pattern} className="dirCards">
+            {visible.map((s, j) => {
+              const linked = links.includes(s),
+                pending = busy.includes(s);
+              return (
+                <div
+                  key={s}
+                  className="dirCard"
+                  style={{ animationDelay: Math.min(12, j) * 30 + "ms" }}
+                >
+                  <div className="dirBrand">
+                    <div aria-hidden="true">{mark(s)}</div>
+                    <div>
+                      <strong>{s}</strong>
+                      <span>By {maker(s)}</span>
+                    </div>
+                  </div>
+                  <p>{descriptions[names.indexOf(s)]}</p>
+                  <button
+                    className={
+                      "dirAction " +
+                      (pending ? "pending" : linked ? "linked" : "")
+                    }
+                    aria-label={(linked ? "Disconnect " : "Connect ") + s}
+                    aria-busy={pending || undefined}
+                    onClick={() => toggle(s)}
+                  >
+                    {pending ? (
+                      <>
+                        <i className="connectingRing" aria-hidden="true" />
+                        Connecting…
+                      </>
+                    ) : linked ? (
+                      <>
+                        <G n={24} z={10} />
+                        <span>Connected</span>
+                        <span>Disconnect</span>
+                      </>
+                    ) : (
+                      "Connect"
+                    )}
+                  </button>
+                </div>
+              );
+            })}
+            {more && (
+              <div
+                className="dirCard discover"
+                style={{ animationDelay: "210ms" }}
+              >
+                <strong>Discover more</strong>
+                <span>+14 apps</span>
+                <div aria-hidden="true">
+                  {[18, 22, 19].map((n) => (
+                    <Brand key={n} n={n} z={19} />
+                  ))}
+                </div>
+                <button onClick={() => Gp(1)}>
+                  View all <G n={21} z={10} />
+                </button>
+              </div>
+            )}
+            {!visible.length && (
+              <div className="dirEmpty">
+                No apps match.
+                <button
+                  onClick={() => {
+                    F(0);
+                    Q("");
+                  }}
+                >
+                  Clear search
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
 
