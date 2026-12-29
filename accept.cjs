@@ -98,8 +98,8 @@ const cat = require("./catalog.json");
     await tap("Close workspace");
     await tap("Toggle tools");
     await page.keyboard.press("Control+k");
-    await root.getByLabel("Command").fill("Permissions");
-    await root.getByLabel("Command").press("Enter");
+    await root.getByLabel("Command", { exact: true }).fill("Permissions");
+    await root.getByLabel("Command", { exact: true }).press("Enter");
     await button("Back to demo").waitFor();
     await go(1);
     await tap("Close sidebar");
@@ -182,8 +182,56 @@ const cat = require("./catalog.json");
       "true",
     );
 
+    await go(228);
+    await tap("Expand sidebar");
+    await tap("Alex Morgan");
+    const menuItem = (name) =>
+      root.getByRole("menuitem", { name, exact: true });
+    await menuItem("Language").waitFor();
+    await menuItem("Language").press("ArrowDown");
+    await page.keyboard.press("ArrowRight");
+    await root.getByRole("menuitemradio", { name: "System" }).waitFor();
+    await page.keyboard.press("Escape");
+    await menuItem("Language").waitFor();
+    await page.keyboard.press("Escape");
+    assert.ok(
+      await button("Alex Morgan").evaluate((b) => document.activeElement === b),
+    );
+    await page.keyboard.press("Control+k");
+    await root.getByRole("combobox", { name: "Command" }).fill("Billing");
+    await page.keyboard.press("Enter");
+    await button("Back to demo").waitFor();
+    await go(265);
+    const canvas = root.getByLabel("Workflow canvas", { exact: true });
+    const nodeCount = () => canvas.locator("[data-node]").count();
+    assert.equal(await nodeCount(), 7);
+    await button("Add node after Notify team").click();
+    await root.getByLabel("Search nodes", { exact: true }).fill("HTTP request");
+    await page.keyboard.press("Enter");
+    assert.equal(await nodeCount(), 8);
+    await tap("Undo");
+    assert.equal(await nodeCount(), 7);
+    await tap("Redo");
+    assert.equal(await nodeCount(), 8);
+    await tap("Undo");
+    await tap("Comment");
+    assert.equal(await button("Comment").getAttribute("aria-pressed"), "true");
+    await page.keyboard.press("v");
+    assert.equal(await button("Select").getAttribute("aria-pressed"), "true");
+    await tap("Run workflow");
+    await root.getByRole("tab", { name: "Timeline" }).click();
+    await tap("Close run panel");
+    await go(265);
+    const source = button("AI Agent");
+    await source.dragTo(canvas);
+    assert.equal(await nodeCount(), 8);
+    await page.keyboard.press("Control+z");
+    assert.equal(await nodeCount(), 8);
+    await tap("Undo");
+    assert.equal(await nodeCount(), 7);
+
     assert.deepEqual(errors, []);
-    console.log("19 interaction scenarios passed");
+    console.log("23 interaction scenarios passed");
   } finally {
     await browser.close();
   }

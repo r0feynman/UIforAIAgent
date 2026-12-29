@@ -1220,7 +1220,7 @@ function Block({ i }) {
           <b>Weekly revenue</b>
           <RevenueRange />
         </Box>
-        <Chat />
+        <Chat full={false} />
       </V>
     );
   if (i === 18) return <BoardPlus i={18} />;
@@ -1307,7 +1307,7 @@ function Integrations({ i }) {
           onChange={(e) => Q(e.target.value)}
         />
         {i === 3 ? (
-          <B aria-expanded={menu} act={() => M(!menu)}>
+          <B aria-haspopup="menu" aria-expanded={menu} act={() => M(!menu)}>
             Filter
           </B>
         ) : (
@@ -1315,8 +1315,22 @@ function Integrations({ i }) {
         )}
       </R>
       {menu && (
-        <R c="appear">
+        <R
+          c="appear"
+          role="menu"
+          aria-label="Filter"
+          onKeyDown={(e) => {
+            if (e.key === "Escape") {
+              e.stopPropagation();
+              e.currentTarget.previousElementSibling
+                .querySelector("button")
+                .focus();
+              M(false);
+            }
+          }}
+        >
           <Tabs
+            kind="menuitemradio"
             labels="All apps|Connected|Not connected"
             v={filter}
             set={(j) => {
@@ -2309,7 +2323,7 @@ function Composer({ text, T, send, full = false }) {
     Add: [
       "Files and folders",
       "Attach Claude",
-      "Work in a folder",
+      full ? "Work in a folder" : "Connect apps",
       "Goal",
       "Record a skill",
       "Draw",
@@ -2331,7 +2345,9 @@ function Composer({ text, T, send, full = false }) {
       "Full access",
     ],
     "Work in a folder": ["Q3 Campaign", "Brand assets", "Hiring", "Research"],
-    "Connect apps": appNames.slice(0, 15),
+    "Connect apps": split(
+      "Gmail|Slack|Google Drive|Google Calendar|Notion|Linear|GitHub|Figma|Asana|Dropbox|Trello|ClickUp",
+    ),
   };
   function choose(name) {
     M((m) => (m === name ? "" : name));
@@ -2444,7 +2460,9 @@ function Composer({ text, T, send, full = false }) {
     }
     if (!menu || e.nativeEvent.isComposing) return;
     if (e.key === "Tab") {
-      dismiss();
+      opener.current?.focus({ preventScroll: true });
+      Parent(false);
+      M("");
       return;
     }
     if (
@@ -2656,7 +2674,11 @@ function Composer({ text, T, send, full = false }) {
                   isList ? [folder, model, policy].includes(s) : undefined
                 }
                 aria-haspopup={
-                  menu === "Add" && menus[s] ? "listbox" : undefined
+                  menu === "Add" && menus[s]
+                    ? s === "Connect apps"
+                      ? "menu"
+                      : "listbox"
+                    : undefined
                 }
                 data-option={j}
                 id={uid + "-" + j}
@@ -2669,7 +2691,14 @@ function Composer({ text, T, send, full = false }) {
                 act={() => select(s, j)}
               >
                 {menu === "Connect apps" ? (
-                  <Brand n={j} />
+                  <Brand
+                    n={Math.max(
+                      0,
+                      appNames.findIndex(
+                        (a) => a.toLowerCase() === s.toLowerCase(),
+                      ),
+                    )}
+                  />
                 ) : menu === "Select a model" ? (
                   <Brand n={j > 4 ? 10 : 0} />
                 ) : (
@@ -3278,7 +3307,7 @@ function Tabs({
 }) {
   const values = split(labels),
     tab = kind === "tab",
-    radio = kind === "radio";
+    radio = kind === "radio" || kind === "menuitemradio";
   function navigate(e, j) {
     const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
     const step = {
@@ -3298,7 +3327,7 @@ function Tabs({
           : (j + values.length + step) % values.length;
     const target = e.currentTarget.parentElement.children[next];
     target?.focus({ preventScroll: true });
-    if (next !== v) set(next);
+    if (next !== v && kind !== "menuitemradio") set(next);
   }
   return (
     <R
@@ -3310,6 +3339,7 @@ function Tabs({
         <B
           key={j}
           role={kind}
+          autoFocus={kind === "menuitemradio" && j === v}
           tabIndex={
             tab || radio
               ? j === v || (j === 0 && !(v >= 0 && v < values.length))
@@ -5097,215 +5127,680 @@ function ToastDemo() {
 }
 
 function FlowEditor() {
-  const nodes = split(
+  const types = split(
     "New signup|Document upload|Schedule|Webhook|AI Agent|HTTP request|Calculation|File parser|Validation|Branch|Merge|Wait|Loop|Database|Notification|Send email|Webhook call|End",
   );
-  const [list, L] = state([
-      "New signup",
-      "Classify customer",
-      "Enrich company",
-      "Branch",
-      "Notify team",
-    ]),
+  const initial = [
+    "New signup",
+    "Document upload",
+    "Classify customer",
+    "Enrich company",
+    "Branch",
+    "Notify team",
+    "Create record",
+  ];
+  const labels = [
+      "Trigger",
+      "Trigger",
+      "Agent",
+      "Tool",
+      "Logic",
+      "Action",
+      "Action",
+    ],
+    hints = [
+      "When a user signs up",
+      "Choose where events come from",
+      "Classifies plan and size",
+      "Looks the company up by its domain",
+      "plan = Pro",
+      "#sales on Slack",
+      "Adds the customer",
+    ],
+    status = [
+      "Ready",
+      "Not configured",
+      "2 tools",
+      "GET",
+      "2 paths",
+      "Ready",
+      "Ready",
+    ];
+  const [list, L] = state(initial),
     [active, A] = state(-1),
     [history, H] = state([]),
+    [redo, D] = state([]),
     [scale, Z] = state(0.94),
     [open, O] = state(true),
     [mode, M] = state(0),
     [published, P] = state(false),
     [run, Rn] = state(-1),
     [memo, T] = state(""),
-    [edge, E] = state(-1);
-  const drag = useRef(-1);
+    [edge, E] = state(-1),
+    [insert, I] = state(-1),
+    [q, Q] = state(""),
+    [palette, K] = state(0),
+    [branch, Br] = state("Main"),
+    [project, Pr] = state("Customer onboarding"),
+    [menu, Me] = state(""),
+    [pane, U] = state(0),
+    [show, Sh] = state(false),
+    [pos, Pos] = state({}),
+    [pick, J] = state(0);
+  const drag = useRef(null),
+    root = useRef(null),
+    opener = useRef(null),
+    field = useRef(null);
   function change(next) {
     H((h) => [...h, list]);
+    D([]);
     L(next);
     P(false);
     Rn(-1);
+    E(-1);
   }
   function add(s, idx = list.length) {
     const next = list.slice();
     next.splice(idx, 0, s);
     change(next);
     A(idx);
+    J(idx);
+    I(-1);
+    Q("");
+    requestAnimationFrame(() =>
+      root.current?.querySelector('[data-node="' + idx + '"]')?.focus(),
+    );
   }
-  function undo() {
-    if (history.length) {
-      L(history.at(-1));
+  function undo(forward = false) {
+    const src = forward ? redo : history;
+    if (!src.length) return;
+    if (forward) {
+      H((h) => [...h, list]);
+      D(redo.slice(0, -1));
+    } else {
+      D((d) => [...d, list]);
       H(history.slice(0, -1));
-      A(-1);
-      Rn(-1);
-      P(false);
+    }
+    L(src.at(-1));
+    J(0);
+    A(-1);
+    E(-1);
+    I(-1);
+    Rn(-1);
+    P(false);
+  }
+  function remove(j) {
+    if (j < 0 || list.length === 1) return;
+    change(list.filter((_, k) => k !== j));
+    A(-1);
+    J(0);
+  }
+  function insertAt(e, j) {
+    opener.current = e.currentTarget;
+    I(insert === j ? -1 : j);
+    Q("");
+    A(-1);
+    Me("");
+  }
+  function dismiss() {
+    I(-1);
+    Me("");
+    requestAnimationFrame(() => opener.current?.focus());
+  }
+  const fit = () =>
+    Z(
+      Math.min(
+        1,
+        Math.round(55800 / (Math.max(5, list.length - 2) * 113)) / 100,
+      ),
+    );
+  const zoom = (d) =>
+    Z((z) => Math.max(0.35, Math.min(1.6, Math.round((z + d) * 100) / 100)));
+  const toggle = (e, title) => {
+    opener.current = e.currentTarget;
+    Me(menu === title ? "" : title);
+    I(-1);
+  };
+  const flow = list.filter((_, j) => j !== 1 && j !== 6);
+  useEffect(() => {
+    if (run < 0 || run >= flow.length) return;
+    const t = setTimeout(() => Rn((r) => r + 1), 520);
+    return () => clearTimeout(t);
+  }, [run, flow.length]);
+  useLayoutEffect(() => {
+    if (insert >= 0) field.current?.focus();
+  }, [insert]);
+  useEffect(() => {
+    if (insert < 0 && !menu) return;
+    const close = (e) => {
+      if (!e.target.closest(".nodePop,[aria-haspopup]")) {
+        I(-1);
+        Me("");
+      }
+    };
+    document.addEventListener("pointerdown", close);
+    return () => document.removeEventListener("pointerdown", close);
+  }, [insert, menu]);
+  function key(e) {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      e.stopPropagation();
+      if (menu || insert >= 0) dismiss();
+      else if (show) Sh(false);
+      else {
+        A(-1);
+        E(-1);
+        M(0);
+      }
+      return;
+    }
+    if (e.target.matches("input,textarea") || e.nativeEvent.isComposing) return;
+    const k = e.key.toLowerCase();
+
+    if (e.ctrlKey || e.metaKey) return;
+    const j = Number(e.target.dataset.node ?? -1);
+    if (j >= 0 && k.startsWith("arrow")) {
+      e.preventDefault();
+      e.stopPropagation();
+      const d = k === "arrowup" || k === "arrowleft" ? -1 : 1;
+      if (e.altKey) {
+        let [x, y] = pos[j] || [0, 0];
+        Pos({
+          ...pos,
+          [j]: [
+            x + (k.includes("left") || k.includes("right") ? d * 12 : 0),
+            y + (k.includes("down") || k.includes("up") ? d * 12 : 0),
+          ],
+        });
+        return;
+      }
+      const n = (j + d + list.length) % list.length;
+      J(n);
+      root.current.querySelector('[data-node="' + n + '"]')?.focus();
+      return;
+    }
+    if (j >= 0 && k === "a") {
+      insertAt(e, j);
+      return;
+    }
+    if (j >= 0 && ["e", "enter", " "].includes(k)) {
+      e.preventDefault();
+      A(j);
+      return;
+    }
+    if (k === "delete" || k === "backspace") {
+      if (j >= 0) remove(j);
+      else if (edge >= 0) E(-1);
+      return;
+    }
+    if (k === "c") M(1);
+    if (k === "v") M(0);
+    if (k === "+" || k === "=") zoom(0.1);
+    if (k === "-") zoom(-0.1);
+    if (e.shiftKey && e.code === "Digit1") fit();
+  }
+  function drop(e, j) {
+    e.preventDefault();
+    e.stopPropagation();
+    let from = drag.current;
+    drag.current = null;
+    if (typeof from === "string") add(from, j);
+    else if (typeof from === "number" && from !== j) {
+      const n = [...list];
+      n.splice(Math.min(j, n.length - 1), 0, ...n.splice(from, 1));
+      change(n);
+      A(Math.min(j, n.length - 1));
     }
   }
-  useEffect(() => {
-    if (run === -1 || run >= list.length) return;
-    let h = setTimeout(() => Rn((x) => x + 1), 520);
-    return () => clearTimeout(h);
-  }, [run, list.length]);
-  return (
-    <V
-      onKeyDown={(e) => {
-        if (e.target.matches("input,textarea")) return;
-        if (e.key === "Escape") {
-          e.stopPropagation();
-          A(-1);
-          M(0);
-        }
-        if ((e.ctrlKey || e.metaKey) && e.key === "z") {
-          e.preventDefault();
-          undo();
-        }
-      }}
-    >
-      <Head a="Customer onboarding" b="Main">
-        <B act={() => O(!open)}>{open ? "Close nodes" : "Add node"}</B>
-        <B disabled={!history.length} act={undo}>
-          Undo
-        </B>
-        <B act={() => P(!published)}>{published ? "Published" : "Publish"}</B>
-        <B dark act={() => Rn(run >= 0 && run < list.length ? -1 : 0)}>
-          {run === list.length
-            ? "Run again"
-            : run < 0
-              ? "Run workflow"
-              : "Stop"}
-        </B>
-      </Head>
-      {run >= 0 && <Bar v={(run / list.length) * 100} />}
-      <R s={{ alignItems: "stretch", height: 600 }}>
-        {open && (
-          <V s={{ width: 176, overflow: "auto", gap: 3 }}>
-            {nodes.map((s, j) => (
-              <B
-                c="row"
-                draggable
-                key={s}
-                onDragStart={() => (drag.current = s)}
-                onDragEnd={() => (drag.current = -1)}
-                act={() => add(s, active < 0 ? list.length : active + 1)}
-              >
-                <G n={[3, 14, 6, 24, 8, 22][j % 6]} />
-                {s}
-              </B>
-            ))}
-          </V>
-        )}
-        <V
-          c="grow xgrid"
-          s={{ overflow: "auto", gap: 2 }}
-          onDragOver={(e) => e.preventDefault()}
-          onDrop={(e) => {
-            e.preventDefault();
-            if (typeof drag.current === "string") add(drag.current);
+  const leaf = (j) => j === 1 || j === 5 || j === list.length - 1;
+  const panel = (floating = false) => (
+    <V c="nodePalette" s={{ padding: 9, gap: 2 }}>
+      {!floating ? (
+        <Head a="Nodes">
+          <B c="flat" aria-label="Close nodes" act={() => O(false)}>
+            ×
+          </B>
+        </Head>
+      ) : (
+        <input
+          ref={field}
+          aria-label="Search nodes"
+          placeholder="Search nodes…"
+          value={q}
+          onChange={(e) => Q(e.target.value)}
+          onKeyDown={(e) => {
+            let first = types
+              .slice(4)
+              .find((s) => s.toLowerCase().includes(q.toLowerCase()));
+            if (first && e.key === "Enter") add(first, insert + 1);
+            if (e.key === "ArrowDown") {
+              e.preventDefault();
+              e.currentTarget.parentElement.querySelector("button")?.focus();
+            }
           }}
-        >
-          <R c="soft" s={{ position: "sticky", top: 0, zIndex: 2 }}>
-            <Tabs labels="Select|Comment" v={mode} set={M} />
-            {space}
-            <B act={() => Z(Math.min(1, 510 / (list.length * 84)))}>
-              Fit to view
-            </B>
-            <B aria-label="Zoom out" act={() => Z(Math.max(0.5, scale - 0.1))}>
-              −
-            </B>
-            <B act={() => Z(1)}>{Math.round(scale * 100)}%</B>
-            <B aria-label="Zoom in" act={() => Z(Math.min(1.5, scale + 0.1))}>
-              ＋
-            </B>
-          </R>
-          {mode === 1 && (
-            <textarea
-              autoFocus
-              placeholder="Leave a comment"
-              value={memo}
-              onChange={(e) => T(e.target.value)}
-            />
-          )}
-          <V c="center" s={{ zoom: scale, padding: 20, gap: 0 }}>
-            {list.map((s, j) => (
-              <React.Fragment key={j}>
-                {j > 0 && (
-                  <button
-                    className="linkWire"
-                    aria-label={"Connection from " + list[j - 1] + " to " + s}
-                    style={{ background: edge === j ? col[0] : line }}
-                    onClick={() => E(edge === j ? -1 : j)}
-                  />
-                )}
-                <Box
-                  c="click appear"
-                  draggable
-                  onDragStart={() => (drag.current = j)}
-                  onDragOver={(e) => e.preventDefault()}
-                  onDrop={(e) => {
-                    e.stopPropagation();
-                    e.preventDefault();
-                    let k = drag.current;
-                    if (k === -1) return;
-                    if (typeof k === "string") add(k, j);
-                    else {
-                      let n = list.slice();
-                      n.splice(j, 0, ...n.splice(k, 1));
-                      change(n);
-                      A(j);
-                    }
-                    drag.current = -1;
-                  }}
-                  onClick={() => A(active === j ? -1 : j)}
-                  s={{
-                    width: 232,
-                    padding: 10,
-                    borderColor:
-                      j === active ? col[0] : j === run ? col[3] : line,
-                  }}
-                >
-                  <Head a={s} icon={<Brand n={j} />}>
-                    {run > j ? "✓" : run === j ? "…" : ""}
-                    <B
-                      aria-label={"Add node after " + s}
-                      act={(e) => {
-                        e.stopPropagation();
-                        add("Step " + (list.length + 1), j + 1);
-                      }}
-                    >
-                      ＋
-                    </B>
-                  </Head>
-                </Box>
-              </React.Fragment>
-            ))}
-            <B act={() => add("Step " + (list.length + 1))}>＋</B>
-          </V>
-        </V>
-        {active >= 0 && (
-          <Box c="appear" s={{ width: 200 }}>
-            <Head a="Node details">
-              <B act={() => A(-1)}>×</B>
-            </Head>
-            <input
-              aria-label="Name"
-              value={list[active]}
-              onChange={(e) =>
-                change(list.map((s, j) => (j === active ? e.target.value : s)))
-              }
-            />
-            <B act={() => add(list[active], active + 1)}>Duplicate</B>
+        />
+      )}
+      {types.map((s, j) =>
+        floating &&
+        (j < 4 || !s.toLowerCase().includes(q.toLowerCase())) ? null : (
+          <React.Fragment key={s}>
+            {[0, 4, 9, 13].includes(j) && (
+              <small style={{ padding: "8px 6px 2px" }}>
+                {
+                  {
+                    0: "TRIGGERS  4",
+                    4: "TOOLS  5",
+                    9: "LOGIC  4",
+                    13: "ACTIONS  5",
+                  }[j]
+                }
+              </small>
+            )}
             <B
-              disabled={list.length === 1}
-              act={() => {
-                change(list.filter((_, k) => k !== active));
-                A(-1);
+              draggable={!floating}
+              c="row"
+              tabIndex={floating || palette === j ? 0 : -1}
+              onDragStart={(e) => {
+                drag.current = s;
+                e.dataTransfer.setData("text/plain", s);
               }}
+              onDragEnd={() => (drag.current = null)}
+              onKeyDown={(e) => {
+                if (!["Home", "End", "ArrowDown", "ArrowUp"].includes(e.key))
+                  return;
+                e.preventDefault();
+                e.stopPropagation();
+                let items = [
+                    ...e.currentTarget.parentElement.querySelectorAll(".row"),
+                  ],
+                  idx = items.indexOf(e.currentTarget),
+                  n =
+                    e.key === "Home"
+                      ? 0
+                      : e.key === "End"
+                        ? items.length - 1
+                        : (idx +
+                            (e.key === "ArrowDown" ? 1 : -1) +
+                            items.length) %
+                          items.length;
+                items[n].focus();
+                if (!floating) K(n);
+              }}
+              act={() => add(s, floating ? insert + 1 : list.length)}
             >
-              Remove
+              <G n={[3, 14, 6, 24, 8, 22][j % 6]} z={13} />
+              {s}
             </B>
-          </Box>
-        )}
-      </R>
+          </React.Fragment>
+        ),
+      )}
     </V>
   );
+  const node = (j) => {
+    if (j >= list.length) return null;
+    let s = list[j],
+      orig = initial.indexOf(s),
+      kind = labels[orig] || "Action",
+      desc = status[orig] || "Not configured";
+    return (
+      <V
+        key={j}
+        c="flowBranch"
+        s={{
+          position: "relative",
+          gap: 4,
+          width: 222,
+          transform: "translate(" + (pos[j] || [0, 0]).join("px,") + "px)",
+        }}
+      >
+        <small
+          style={{
+            color: col[[0, 0, 1, 7, 4, 3, 3][orig] ?? 3],
+            fontSize: 9,
+            fontWeight: 700,
+          }}
+        >
+          {kind.toUpperCase()}
+        </small>
+        <Box
+          c="click flowNode"
+          draggable
+          tabIndex={pick === j ? 0 : -1}
+          role="button"
+          aria-label={s + ", " + kind + ", " + desc}
+          aria-pressed={active === j}
+          aria-keyshortcuts="Enter Delete A E Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight"
+          data-node={j}
+          onDragStart={(e) => {
+            drag.current = j;
+            e.dataTransfer.setData("text/plain", s);
+          }}
+          onDragEnd={() => (drag.current = null)}
+          onDragOver={(e) => e.preventDefault()}
+          onDrop={(e) => drop(e, j)}
+          onFocus={() => J(j)}
+          onClick={() => A(active === j ? -1 : j)}
+          s={{
+            width: "100%",
+            padding: 9,
+            gap: 5,
+            borderColor:
+              j === active ? col[0] : flow[run] === s ? col[3] : line,
+          }}
+        >
+          <R>
+            <G n={[13, 14, 8, 22, 1, 9, 29][orig] ?? 14} z={13} />
+            <b className="trunc">{s}</b>
+            {space}
+            <small>{desc}</small>
+          </R>
+          <small className="trunc">
+            {hints[orig] || "Configure this step"}
+          </small>
+          <div
+            className="trunc"
+            style={{
+              fontSize: 10,
+              padding: 5,
+              background: "var(--soft)",
+              borderRadius: 5,
+            }}
+          >
+            {[
+              "auth.user_created · Sign-up form",
+              ".pdf　.docx",
+              "Auto　 CRM lookup　 Web search",
+              "GET api.clearbit.com/v2/companies",
+              "Yes → Notify team　 No → Create record",
+              "New signup: {{user.name}}",
+              "customers · insert",
+            ][orig] || "No configuration"}
+          </div>
+        </Box>
+        {leaf(j) && (
+          <B
+            c="nodePlus"
+            tabIndex={-1}
+            aria-haspopup="dialog"
+            aria-expanded={insert === j}
+            aria-label={"Add node after " + s}
+            act={(e) => insertAt(e, j)}
+          >
+            ＋
+          </B>
+        )}
+      </V>
+    );
+  };
+  return (
+    <div ref={root} className="workflow xgrid" onKeyDown={key}>
+      <R c="wfHead">
+        {["affectui", project, branch].map((s, j) => (
+          <B
+            key={j}
+            c="flat"
+            aria-haspopup="menu"
+            aria-expanded={menu === s}
+            act={(e) => toggle(e, s)}
+          >
+            {s} ⌄
+          </B>
+        ))}
+        <B dark act={() => P(!published)}>
+          {published ? "Published" : "Publish"}
+        </B>
+        {history.length > 0 && <B act={() => undo()}>Undo</B>}
+        {redo.length > 0 && <B act={() => undo(true)}>Redo</B>}
+      </R>
+      {menu && (
+        <Box
+          role="menu"
+          c="nodePop appear"
+          s={{ left: menu === branch ? 244 : 16, top: 42, width: 240 }}
+        >
+          {map(
+            menu === project
+              ? "Customer onboarding|Invoice processing|Support triage|New project|Project settings"
+              : menu === branch
+                ? "Main|Staging|enrich-v2|New branch|Compare changes"
+                : "Invite people|Workspace settings|Personal",
+            (s, j) => (
+              <B
+                key={s}
+                role="menuitem"
+                c="row"
+                autoFocus={j === 0}
+                act={() => {
+                  if (menu === project && j < 3) Pr(s);
+                  if (menu === branch && j < 3) Br(s);
+                  dismiss();
+                }}
+              >
+                {s}
+              </B>
+            ),
+          )}
+        </Box>
+      )}
+      <R s={{ alignItems: "stretch", gap: 0, flex: 1, minHeight: 0 }}>
+        {open && panel()}
+        <V
+          c="grow"
+          role="group"
+          aria-label="Workflow canvas"
+          tabIndex={-1}
+          s={{
+            overflow: "auto",
+            padding: "10px 16px 82px",
+            gap: 0,
+            position: "relative",
+          }}
+          onDragOver={(e) => e.preventDefault()}
+          onDrop={(e) => drop(e, list.length)}
+        >
+          <V
+            s={{
+              zoom: scale,
+              minWidth: 495,
+              gap: 10,
+              alignItems: "center",
+              paddingLeft: 58,
+            }}
+          >
+            <R s={{ gap: 28, alignItems: "start" }}>
+              {node(0)}
+              {node(1)}
+            </R>
+            {[2, 3, 4].map((j) => (
+              <div key={j} style={{ marginRight: 250, position: "relative" }}>
+                {node(j)}
+              </div>
+            ))}
+            <R
+              s={{
+                gap: 28,
+                alignItems: "start",
+                transform: "translateX(-112px)",
+                position: "relative",
+              }}
+            >
+              <svg
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  left: 105,
+                  top: -19,
+                  width: 262,
+                  height: 32,
+                  pointerEvents: "none",
+                }}
+                viewBox="0 0 262 32"
+              >
+                <path
+                  d="M117 0 C117 18 6 9 6 31 M117 0 C117 18 256 9 256 31"
+                  stroke="var(--line)"
+                  fill="none"
+                />
+              </svg>
+              {[5, 6].map(
+                (j) =>
+                  j < list.length && (
+                    <V key={j} s={{ gap: 3 }}>
+                      <button
+                        className="linkWire"
+                        tabIndex={-1}
+                        aria-label={
+                          "Connection from Branch (" +
+                          (j === 5 ? "Yes" : "No") +
+                          ") to " +
+                          list[j]
+                        }
+                        onClick={() => E(edge === j ? -1 : j)}
+                        style={{
+                          alignSelf: "center",
+                          width: 48,
+                          height: 10,
+                          fontSize: 9,
+                          background: edge === j ? col[0] : paper,
+                        }}
+                      >
+                        {j === 5 ? "YES" : "NO"}
+                      </button>
+                      {node(j)}
+                    </V>
+                  ),
+              )}
+            </R>
+            {list.slice(7).map((_, k) => node(k + 7))}
+          </V>
+        </V>
+      </R>
+      {insert >= 0 && (
+        <Box
+          role="dialog"
+          aria-label="Add node"
+          c="nodePop appear"
+          s={{ bottom: 64, left: "41%", padding: 0 }}
+        >
+          {panel(true)}
+        </Box>
+      )}
+      {active >= 0 && insert < 0 && (
+        <Box c="nodePop appear" s={{ right: 12, top: 60, width: 225 }}>
+          <Head a="Node details">
+            <B aria-label="Close details" act={() => A(-1)}>
+              ×
+            </B>
+          </Head>
+          <input
+            aria-label="Name"
+            value={list[active]}
+            onChange={(e) =>
+              change(list.map((s, j) => (j === active ? e.target.value : s)))
+            }
+          />
+          <B act={() => add(list[active], active + 1)}>Duplicate</B>
+          <B disabled={list.length === 1} act={() => remove(active)}>
+            Remove
+          </B>
+        </Box>
+      )}
+      {mode === 1 && (
+        <textarea
+          className="nodePop"
+          style={{ right: 16, bottom: 68 }}
+          placeholder="Leave a comment"
+          value={memo}
+          onChange={(e) => T(e.target.value)}
+        />
+      )}
+      <R c="flowTools">
+        <B aria-label="Add node" act={() => O(true)}>
+          ＋
+        </B>
+        {["Select", "Comment"].map((s, j) => (
+          <B
+            key={s}
+            c={mode === j ? "sel" : "flat"}
+            aria-label={s}
+            aria-keyshortcuts={j ? "C" : "V"}
+            aria-pressed={mode === j}
+            act={() => M(j)}
+          >
+            <G n={j ? 5 : 21} />
+          </B>
+        ))}
+        <B aria-label="Fit to view" aria-keyshortcuts="Shift+1" act={fit}>
+          ⤢
+        </B>
+        <B aria-label="Zoom out" aria-keyshortcuts="-" act={() => zoom(-0.1)}>
+          −
+        </B>
+        <B
+          aria-label={"Zoom " + Math.round(scale * 100) + "%, reset to 100%"}
+          act={() => Z(1)}
+        >
+          {Math.round(scale * 100)}%
+        </B>
+        <B aria-label="Zoom in" aria-keyshortcuts="+" act={() => zoom(0.1)}>
+          ＋
+        </B>
+        <B
+          dark
+          aria-label={run >= 0 && run < flow.length ? "Stop" : "Run workflow"}
+          act={() => {
+            if (run >= 0 && run < flow.length) Rn(-1);
+            else {
+              Rn(0);
+              Sh(true);
+            }
+          }}
+        >
+          <G n={run >= 0 && run < flow.length ? 26 : 27} />
+        </B>
+      </R>
+      {show && (
+        <Box c="nodePop appear" s={{ right: 12, bottom: 62, width: 375 }}>
+          <Head a="Test run #1">
+            <B aria-label="Close run panel" act={() => Sh(false)}>
+              ×
+            </B>
+          </Head>
+          <Tabs
+            kind="tab"
+            labels="Payload|Triggers|Errors 1|Timeline|Runs"
+            v={pane}
+            set={U}
+          />
+          <Bar v={Math.max(0, (run / flow.length) * 100)} />
+          {(pane === 1
+            ? list.slice(0, 2)
+            : pane === 2
+              ? ["Document upload · Not configured"]
+              : pane === 4
+                ? ["Test run #1"]
+                : flow
+          ).map((s, j) => (
+            <R key={j}>
+              {s}
+              {space}
+              <small>
+                {run < 0
+                  ? "Stopped"
+                  : run > j
+                    ? "Done"
+                    : run === j
+                      ? "Running"
+                      : "Pending"}
+              </small>
+            </R>
+          ))}
+        </Box>
+      )}
+    </div>
+  );
 }
+
 function Setup() {
   const [s, S] = state(1),
     [links, L] = state([1]),
@@ -7646,7 +8141,7 @@ function Conversation({ i }) {
           className={splitView ? "tightcomposer" : ""}
           style={{ width: start ? 595 : "100%", alignSelf: "center" }}
         >
-          <Chat key={prompt} initial={prompt} />
+          <Chat key={prompt} initial={prompt} full={i === 236 || i === 237} />
         </div>
         {i === 236 ? (
           <R c="center">
@@ -8358,7 +8853,8 @@ function Screen({ i }) {
           gap: 0,
         }}
       >
-        {!settings && !(i >= 226 && i <= 230) && (
+        {(page !== i ||
+          (!settings && page !== 265 && !(i >= 226 && i <= 230))) && (
           <R s={{ padding: "8px 12px", borderBottom: i === 233 ? 0 : hair }}>
             {page !== i && (
               <B
@@ -8392,7 +8888,11 @@ function Screen({ i }) {
           c="xcontent"
           s={{
             padding:
-              chat || page === 253 ? 0 : panel ? "16px 22px" : "16px 27px",
+              chat || page === 265 || page === 253
+                ? 0
+                : panel
+                  ? "16px 22px"
+                  : "16px 27px",
           }}
         >
           {settings ? (
@@ -11989,27 +12489,131 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
     i,
   );
   let nav = split(
-    i >= 256 && i <= 264
-      ? "General|Members|Models|Notifications|Preferences|Privacy|Profile|Security|Billing"
-      : chat
-        ? "New chat|Folders|Integrations"
-        : i === 197
-          ? "Research agent|Accounts|People|Investors|Launches|Lists|Dashboards"
-          : [198, 203, 208, 210, 212, 216, 217, 219].includes(i)
-            ? "Thread|Inbox|Coordination|Tasks|Memory|Skills|Schedules|Activity|Usage|Permissions|Settings"
-            : i === 199
-              ? "Overview|Agents|Model usage|Runs|Tools"
-              : i >= 204 && i <= 225
-                ? "Overview|Agents|Executions|Runs|Workload|Guardrails|Workflows|Tools"
-                : i >= 232 && i <= 235
-                  ? "New chat|Inbox|Projects|Files|Integrations|Settings"
-                  : "Overview|Inbox|Files|Mail|Calendar|Decisions|Analytics|Settings",
+    i === 265
+      ? "Workflows|Runs|Templates|Integrations|Variables|Data tables|Knowledge|Settings"
+      : i >= 256 && i <= 264
+        ? "General|Members|Models|Notifications|Preferences|Privacy|Profile|Security|Billing"
+        : chat
+          ? "New chat|Folders|Integrations"
+          : i === 197
+            ? "Research agent|Accounts|People|Investors|Launches|Lists|Dashboards"
+            : [198, 203, 208, 210, 212, 216, 217, 219].includes(i)
+              ? "Thread|Inbox|Coordination|Tasks|Memory|Skills|Schedules|Activity|Usage|Permissions|Settings"
+              : i === 199
+                ? "Overview|Agents|Model usage|Runs|Tools"
+                : i >= 204 && i <= 225
+                  ? "Overview|Agents|Executions|Runs|Workload|Guardrails|Workflows|Tools"
+                  : i >= 232 && i <= 235
+                    ? "New chat|Inbox|Projects|Files|Integrations|Settings"
+                    : "Overview|Inbox|Files|Mail|Calendar|Decisions|Analytics|Settings",
   );
-  const open = (x) => M(menu === x ? "" : x),
-    go = (x) => {
+  const [folders, Fold] = state(["Q3 Campaign"]),
+    [command, Cmd] = state(0);
+  const trigger = useRef(null),
+    menuRef = useRef(null),
+    panel = useId();
+  const paths = Object.keys(destinations).filter((s) =>
+    s.toLowerCase().includes(q.toLowerCase()),
+  );
+  const submenu = ["Language", "Appearance", "Switch workspace"].includes(menu);
+  function closeMenu(back = false) {
+    if (back && submenu) {
+      M(menu === "Switch workspace" ? "Workspace" : "Account");
+      return;
+    }
+    M("");
+    requestAnimationFrame(() =>
+      trigger.current?.focus({ preventScroll: true }),
+    );
+  }
+  function open(x) {
+    if (!menu) trigger.current = document.activeElement;
+    M(menu === x ? "" : x);
+    Q("");
+    Cmd(0);
+  }
+  const go = (x) => {
+    M("");
+    P(x);
+  };
+  const entries = () => [
+    ...(menuRef.current?.querySelectorAll(
+      "[role^=menuitem],[role=option],.row:not([role]),[role=radio]",
+    ) || []),
+  ];
+  useLayoutEffect(() => {
+    if (!menu) return;
+    if (menu === "Search") {
+      menuRef.current?.querySelector("input")?.focus();
+      return;
+    }
+    const buttons = entries();
+    const preferred =
+      buttons.find((b) => b.getAttribute("aria-checked") === "true") ||
+      buttons[0];
+    preferred?.focus({ preventScroll: true });
+  }, [menu]);
+  function handle(e) {
+    if (!menu) return;
+    if (e.key === "Escape" || (e.key === "ArrowLeft" && submenu)) {
+      e.stopPropagation();
+      e.preventDefault();
+      closeMenu(true);
+      return;
+    }
+    if (e.key === "Tab") {
+      trigger.current?.focus();
       M("");
-      P(x);
-    };
+      return;
+    }
+    if (e.target.matches("input") && menu !== "Search") return;
+    const items = entries(),
+      j = menu === "Search" ? command : items.indexOf(document.activeElement);
+    if (!items.length) return;
+    if (e.key === "ArrowRight" && items[j]?.getAttribute("aria-haspopup")) {
+      e.preventDefault();
+      e.stopPropagation();
+      items[j].click();
+      return;
+    }
+    if (e.key === "Enter" && menu === "Search") {
+      e.preventDefault();
+      items[j]?.click();
+      return;
+    }
+    if (["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) {
+      e.stopPropagation();
+      e.preventDefault();
+      const k =
+        e.key === "Home"
+          ? 0
+          : e.key === "End"
+            ? items.length - 1
+            : (j + (e.key === "ArrowDown" ? 1 : -1) + items.length) %
+              items.length;
+      if (menu === "Search") Cmd(k);
+      else items[k].focus({ preventScroll: true });
+      items[k].scrollIntoView({ block: "nearest" });
+    } else if (
+      menu !== "Search" &&
+      e.key.length === 1 &&
+      e.key !== " " &&
+      !e.ctrlKey &&
+      !e.metaKey
+    ) {
+      const t = items
+        .slice(j + 1)
+        .concat(items.slice(0, j + 1))
+        .find((b) =>
+          b.innerText.trim().toLowerCase().startsWith(e.key.toLowerCase()),
+        );
+      if (t) {
+        e.preventDefault();
+        t.focus();
+      }
+    }
+  }
+
   useEffect(() => {
     if (!menu) return;
     const close = (e) => {
@@ -12026,8 +12630,10 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
         e.key.toLowerCase() === "k"
       ) {
         e.preventDefault();
+        trigger.current = document.activeElement;
         M("Search");
         Q("");
+        Cmd(0);
       }
     };
     window.addEventListener("keydown", trigger);
@@ -12043,13 +12649,9 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
         width: w,
         flexShrink: 0,
         zIndex: 5,
+        transition: "width 320ms cubic-bezier(.22,1,.36,1)",
       }}
-      onKeyDown={(e) => {
-        if (e.key === "Escape" && menu) {
-          e.stopPropagation();
-          M("");
-        }
-      }}
+      onKeyDown={handle}
     >
       <V
         c="xnav"
@@ -12069,6 +12671,8 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
             <B
               c="flat grow"
               act={() => open("Workspace")}
+              aria-haspopup="menu"
+              aria-expanded={menu === "Workspace"}
               aria-label={companies[org]}
             >
               <Bot z={22} />
@@ -12078,6 +12682,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
           )}
           <B
             c="flat"
+            style={{ visibility: "visible" }}
             aria-label={narrow ? "Expand sidebar" : "Collapse sidebar"}
             aria-expanded={!narrow}
             act={() => N(!narrow)}
@@ -12085,7 +12690,14 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
             <G n={10} />
           </B>
         </R>
-        <B c="row" aria-label="Search" act={() => open("Search")}>
+        <B
+          c="row"
+          aria-label="Search"
+          aria-keyshortcuts="Meta+K Control+K"
+          aria-haspopup="dialog"
+          aria-expanded={menu === "Search"}
+          act={() => open("Search")}
+        >
           <G n={0} />
           {!narrow && (
             <>
@@ -12100,7 +12712,9 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
             aria-label={s}
             title={s}
             c={"row " + (destinations[s] === page ? "sel" : "")}
-            act={() => go(destinations[s] || i)}
+            act={() =>
+              go(i === 265 && s === "Workflows" ? 265 : destinations[s] || i)
+            }
           >
             <G
               n={
@@ -12110,11 +12724,39 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
             {!narrow && <span className="trunc">{s}</span>}
           </B>
         ))}
+        {chat &&
+          narrow &&
+          map("Q3 Campaign|Brand assets|Hiring|Research", (s, j) => (
+            <B
+              key={s}
+              c="flat"
+              title={s}
+              aria-label={s}
+              aria-expanded={folders.includes(s)}
+              act={() => {
+                Fold(
+                  folders.includes(s)
+                    ? folders.filter((x) => x !== s)
+                    : [...folders, s],
+                );
+                N(false);
+              }}
+            >
+              <G n={1} />
+            </B>
+          ))}
         {chat && !narrow && (
           <>
             <small className="hr">Chats</small>
             {threads
               .map((s, j) => ({ s, j }))
+              .filter(
+                ({ j }) =>
+                  ![2, 3, 4, 8, 9].includes(j) ||
+                  folders.includes(
+                    threads[{ 2: 1, 3: 5, 4: 1, 8: 6, 9: 7 }[j]],
+                  ),
+              )
               .sort(
                 (a, b) =>
                   Number(star.includes(b.j)) - Number(star.includes(a.j)),
@@ -12122,10 +12764,19 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
               .map(({ s, j }) => (
                 <R key={j} c="threadLine" s={{ gap: 0 }}>
                   <B
+                    aria-expanded={
+                      [1, 5, 6, 7].includes(j) ? folders.includes(s) : undefined
+                    }
                     c={"row grow " + (active === j ? "sel" : "")}
                     act={() => {
                       A(j);
-                      go(i);
+                      if ([1, 5, 6, 7].includes(j))
+                        Fold(
+                          folders.includes(s)
+                            ? folders.filter((x) => x !== s)
+                            : [...folders, s],
+                        );
+                      else go(i);
                     }}
                   >
                     <span className="trunc">{s}</span>
@@ -12145,6 +12796,8 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                   </B>
                   <B
                     c="flat"
+                    aria-haspopup="menu"
+                    aria-expanded={menu === "Chat" && active === j}
                     aria-label={"Options for " + s}
                     act={() => {
                       A(j);
@@ -12158,7 +12811,13 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
           </>
         )}
         {space}
-        <B c="row" aria-label="Alex Morgan" act={() => open("Account")}>
+        <B
+          c="row"
+          aria-label="Alex Morgan"
+          aria-haspopup="menu"
+          aria-expanded={menu === "Account"}
+          act={() => open("Account")}
+        >
           <Face z={22} />
           {!narrow && <>Alex Morgan{space}···</>}
         </B>
@@ -12166,27 +12825,37 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
       {!narrow && <ResizeHandle label="sidebar" size={width} set={W} />}
       {menu && (
         <Box
-          role="menu"
+          key={menu}
+          id={panel}
+          ref={menuRef}
+          role={menu === "Search" ? "dialog" : "menu"}
+          aria-label={menu}
           c="workspaceMenu appear"
           s={{
             left: Math.min(24, w - 8),
-            top: menu === "Workspace" || menu === "Search" ? 52 : undefined,
-            bottom: menu === "Workspace" || menu === "Search" ? undefined : 45,
+            top: ["Workspace", "Search", "Switch workspace"].includes(menu)
+              ? 52
+              : undefined,
+            bottom: ["Workspace", "Search", "Switch workspace"].includes(menu)
+              ? undefined
+              : 45,
           }}
         >
           <Head a={menu}>
-            <B aria-label="Close" act={() => M("")}>
+            <B aria-label="Close" act={() => closeMenu()}>
               ×
             </B>
           </Head>
-          {menu === "Workspace" ? (
+          {menu === "Switch workspace" ? (
             companies.map((s, j) => (
               <B
+                role="menuitemradio"
+                aria-checked={j === org}
                 c="row"
                 key={s}
                 act={() => {
                   O(j);
-                  M("");
+                  closeMenu();
                 }}
               >
                 <Bot n={j} />
@@ -12195,30 +12864,60 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                 {j === org ? "✓" : ""}
               </B>
             ))
+          ) : menu === "Workspace" ? (
+            map(
+              "Invite people|Workspace settings|Analytics|Billing|Usage & limits|Members|Learn more|Switch workspace",
+              (s, j) => (
+                <B
+                  c="row"
+                  role="menuitem"
+                  key={s}
+                  aria-haspopup={j === 7 ? "menu" : undefined}
+                  act={() =>
+                    j === 7
+                      ? M(s)
+                      : j === 0 || j === 6
+                        ? M(s)
+                        : go([257, 256, 231, 264, 222, 257][j])
+                  }
+                >
+                  {s}
+                </B>
+              ),
+            )
           ) : menu === "Search" ? (
             <>
               <input
                 autoFocus
                 aria-label="Command"
+                role="combobox"
+                aria-controls={panel + "-commands"}
+                aria-expanded={true}
+                aria-activedescendant={
+                  paths.length ? panel + "-cmd-" + command : undefined
+                }
                 placeholder="Search…"
                 value={q}
-                onChange={(e) => Q(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") {
-                    const x = Object.keys(destinations).find((s) =>
-                      s.toLowerCase().includes(q.toLowerCase()),
-                    );
-                    if (x) go(destinations[x]);
-                  }
+                onChange={(e) => {
+                  Q(e.target.value);
+                  Cmd(0);
                 }}
               />
-              {Object.keys(destinations)
-                .filter((s) => s.toLowerCase().includes(q.toLowerCase()))
-                .map((s) => (
-                  <B key={s} c="row" act={() => go(destinations[s])}>
+              <V role="listbox" id={panel + "-commands"} aria-label="Commands">
+                {paths.map((s, j) => (
+                  <B
+                    key={s}
+                    id={panel + "-cmd-" + j}
+                    role="option"
+                    aria-selected={command === j}
+                    c={"row " + (command === j ? "sel" : "")}
+                    act={() => go(destinations[s])}
+                  >
                     {s}
                   </B>
                 ))}
+                {!paths.length && <small>No commands found</small>}
+              </V>
             </>
           ) : menu === "Chat" ? (
             <>
@@ -12230,64 +12929,84 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                 }
               />
               <B
+                role="menuitem"
                 act={() => {
                   D([...threads, threads[active] + " copy"]);
-                  M("");
+                  closeMenu();
                 }}
               >
                 Duplicate
               </B>
               <B
+                role="menuitem"
                 act={() => {
                   F(
                     star.includes(active)
                       ? star.filter((x) => x !== active)
                       : star.concat(active),
                   );
-                  M("");
+                  closeMenu();
                 }}
               >
                 {star.includes(active) ? "Unpin" : "Pin"}
               </B>
             </>
-          ) : menu === "Language" ? (
-            langs.map((s, j) => (
-              <B
-                key={s}
-                c="row"
-                act={() => {
-                  L(j);
-                  M("");
-                }}
-              >
-                {s}
-                {space}
-                {lang === j ? "✓" : ""}
-              </B>
-            ))
-          ) : menu === "Appearance" ? (
-            <Tabs labels="System|Light|Dark" v={theme} set={Theme} />
-          ) : (
-            map(
-              "Language|Appearance|Integrations|Settings|Changelog",
+          ) : menu === "Language" || menu === "Appearance" ? (
+            (menu === "Language" ? langs : ["System", "Light", "Dark"]).map(
               (s, j) => (
                 <B
                   key={s}
+                  role="menuitemradio"
+                  aria-checked={(menu === "Language" ? lang : theme) === j}
                   c="row"
-                  act={() => (j < 2 ? M(s) : go([0, 0, 245, 256, 198][j]))}
+                  act={() => {
+                    if (menu === "Language") L(j);
+                    else Theme(j);
+                    closeMenu();
+                  }}
                 >
                   {s}
                   {space}
-                  {j === 0 ? langs[lang] : j < 2 ? "›" : ""}
+                  {(menu === "Language" ? lang : theme) === j ? "✓" : ""}
                 </B>
               ),
             )
+          ) : menu === "Account" ? (
+            map(
+              "Language|Appearance|Integrations|Settings|Download apps|Changelog|Learn more|Log out",
+              (s, j) => (
+                <B
+                  key={s}
+                  role="menuitem"
+                  aria-label={s}
+                  aria-haspopup={j < 2 ? "menu" : undefined}
+                  c="row"
+                  act={() =>
+                    j === 2 || j === 3 || j === 5
+                      ? go(j === 2 ? 245 : j === 3 ? 256 : 198)
+                      : M(s)
+                  }
+                >
+                  {s}
+                  {space}
+                  {j === 0 ? langs[lang] : j === 1 ? "›" : ""}
+                </B>
+              ),
+            )
+          ) : (
+            <>
+              <small>{menu} · Demo workspace</small>
+              <B role="menuitem" act={() => closeMenu()}>
+                Done
+              </B>
+            </>
           )}
         </Box>
       )}
     </div>
   );
 }
+
 function AccountGrid() {
   const data = split(
       "Bluepeak|Lumen Health|Orbit Freight|Fernway|Quanta Retail|Halcyon AI|Kestrel Pay|Mosaic Learning|Tidepool|Ardent Robotics|Corvid Security|Sundial Energy",
@@ -12960,7 +13679,7 @@ function Dialogues({ i }) {
         ) : (
           <B act={() => O(false)}>{text}　　 Undo</B>
         )}
-        {i === 96 && <Chat />}
+        {i === 96 && <Chat full={false} />}
       </V>
     );
   if (i === 82)
@@ -13128,13 +13847,39 @@ function Dialogues({ i }) {
 }
 
 const hoverDurationByDemo: Record<number, Record<string, number>> = {
-  "0": { "previous agent": 160, "next agent": 160 },
-  "1": { agents: 150, runs: 150, approvals: 150 },
-  "5": { reports: 200, financials: 200, settings: 200 },
-  "8": { "close preview": 140, "open plans-copy.md": 140 },
-  "9": { quarter: 200, "bar chart": 200 },
-  "11": { "needs you 3": 200 },
-  "15": { "discard recording": 110 },
+  "0": { "previous agent": 160, "next agent": 160, "show meeting recap": 200 },
+  "1": {
+    agents: 150,
+    runs: 150,
+    approvals: 150,
+    affectui: 150,
+    "close sidebar": 150,
+    "find an agent": 150,
+    schedules: 150,
+    "filter agents": 150,
+  },
+  "5": {
+    reports: 200,
+    financials: 200,
+    settings: 200,
+    "switch client": 160,
+    all: 160,
+  },
+  "8": {
+    "close preview": 140,
+    "open plans-copy.md": 140,
+    you: 160,
+    "name an agent": 160,
+    "open pricing-table.csv": 140,
+  },
+  "9": { quarter: 200, "bar chart": 200, month: 200 },
+  "11": { "needs you 3": 200, retry: 160 },
+  "15": {
+    "discard recording": 110,
+    "auto ⌄": 160,
+    add: 160,
+    "voice input": 160,
+  },
   "18": {
     "add to favorites": 140,
     "filter by label": 140,
@@ -13154,16 +13899,32 @@ const hoverDurationByDemo: Record<number, Record<string, number>> = {
     "always ask before: update crm records": 160,
     "always ask before: send emails": 160,
     "always ask before: delete files": 160,
+    "always ask": 180,
+    "if risky": 180,
+    "full auto": 180,
   },
-  "77": { "discard recording": 110 },
-  "79": { "close preview": 140 },
+  "77": { "discard recording": 160, "auto ⌄": 160, "connect apps": 160 },
+  "79": {
+    "close preview": 140,
+    you: 160,
+    "name an agent": 160,
+    "open pricing-table.csv": 140,
+  },
   "82": {
     "close comments": 120,
     "sort comments": 120,
     "resolve comment": 120,
     "run edit": 120,
+    questions: 90,
+    "newest first": 90,
   },
-  "95": { apply: 140 },
+  "95": {
+    apply: 140,
+    today: 120,
+    "last 7 days": 120,
+    "this month": 120,
+    "last month": 120,
+  },
   "96": {
     add: 160,
     "auto ⌄": 160,
@@ -13171,13 +13932,38 @@ const hoverDurationByDemo: Record<number, Record<string, number>> = {
     "discard recording": 110,
   },
   "112": { pause: 160 },
-  "116": { "accept suggestion": 140, "reject suggestion": 140 },
+  "116": {
+    "accept suggestion": 140,
+    "reject suggestion": 140,
+    "next suggestion": 160,
+    "reject all": 160,
+    "accept all": 160,
+    undo: 160,
+  },
   "144": { pause: 140 },
-  "186": { "run detail": 180, "kanban board": 180 },
+  "186": {
+    "run detail": 180,
+    "kanban board": 180,
+    overview: 180,
+    "workflow builder": 180,
+  },
   "188": { listening: 180, thinking: 180, speaking: 180 },
   "198": { "collapse sidebar": 140, thread: 140, "↶ undo": 140 },
-  "200": { "collapse sidebar": 140, "new chat": 140, folders: 140 },
-  "201": { folders: 120, search: 140 },
+  "200": {
+    "collapse sidebar": 140,
+    "new chat": 140,
+    folders: 140,
+    add: 160,
+    "auto ⌄": 160,
+    "voice input": 160,
+  },
+  "201": {
+    folders: 120,
+    search: 140,
+    add: 160,
+    "auto ⌄": 160,
+    "new chat": 140,
+  },
   "202": {
     "collapse sidebar": 140,
     "new chat": 140,
@@ -13196,12 +13982,14 @@ const hoverDurationByDemo: Record<number, Record<string, number>> = {
     overview: 140,
     agents: 140,
     workflows: 140,
+    tools: 140,
   },
   "205": {
     "collapse sidebar": 140,
     overview: 140,
     executions: 140,
     tools: 140,
+    agents: 140,
   },
   "206": {
     "collapse sidebar": 140,
@@ -13217,6 +14005,7 @@ const hoverDurationByDemo: Record<number, Record<string, number>> = {
     settings: 140,
     "new task": 140,
     close: 140,
+    thread: 140,
   },
   "209": {
     "collapse sidebar": 140,
@@ -13245,6 +14034,7 @@ const hoverDurationByDemo: Record<number, Record<string, number>> = {
     data: 140,
     documents: 140,
     close: 140,
+    thread: 140,
   },
   "218": {
     "expand sidebar": 140,
@@ -13253,10 +14043,11 @@ const hoverDurationByDemo: Record<number, Record<string, number>> = {
     workflows: 140,
     tools: 140,
     "alex morgan": 140,
+    agents: 140,
   },
-  "220": { "collapse sidebar": 140, thread: 120 },
+  "220": { "collapse sidebar": 140, thread: 120, add: 160, "voice input": 160 },
   "221": { "collapse sidebar": 140 },
-  "222": { "collapse sidebar": 140 },
+  "222": { "collapse sidebar": 140, thread: 140 },
   "223": {
     "collapse sidebar": 140,
     overview: 140,
@@ -13275,10 +14066,23 @@ const hoverDurationByDemo: Record<number, Record<string, number>> = {
     "expand sidebar": 140,
     integrations: 140,
     "alex morgan": 140,
-    "discard recording": 110,
+    "discard recording": 160,
     close: 140,
+    "auto ⌄": 160,
+    "voice input": 160,
   },
-  "227": { "voice input": 160, "discard recording": 110 },
+  "227": {
+    "voice input": 160,
+    "discard recording": 110,
+    "auto ⌄": 160,
+    folders: 140,
+    "q3 campaign": 140,
+    "brand assets": 140,
+    hiring: 140,
+    "expand sidebar": 140,
+    "new chat": 140,
+    research: 140,
+  },
   "228": {
     "expand sidebar": 140,
     "new chat": 140,
@@ -13289,7 +14093,8 @@ const hoverDurationByDemo: Record<number, Record<string, number>> = {
     "forecast q4": 140,
     "auto ⌄": 160,
     "voice input": 160,
-    "discard recording": 110,
+    "discard recording": 160,
+    add: 160,
   },
   "229": {
     "expand sidebar": 140,
@@ -13301,21 +14106,44 @@ const hoverDurationByDemo: Record<number, Record<string, number>> = {
     "auto ⌄": 160,
     "voice input": 160,
   },
-  "230": { "auto ⌄": 160, "voice input": 160, "discard recording": 110 },
-  "232": { "close new tab": 120 },
-  "233": { "close new tab": 120 },
-  "234": { "new chat": 120, "close new tab": 120 },
-  "235": { "close new tab": 120 },
-  "236": { "collapse sidebar": 140, folders: 140, "discard recording": 110 },
-  "237": { "collapse sidebar": 140, "new chat": 134, "discard recording": 110 },
+  "230": {
+    "auto ⌄": 160,
+    "voice input": 160,
+    "discard recording": 160,
+    "expand sidebar": 140,
+  },
+  "232": { "close new tab": 120, "new tab": 140, "collapse sidebar": 140 },
+  "233": { "close new tab": 120, "collapse sidebar": 140 },
+  "234": {
+    "new chat": 120,
+    "close new tab": 120,
+    "new tab": 140,
+    "collapse sidebar": 140,
+  },
+  "235": { "close new tab": 120, "new tab": 140, "collapse sidebar": 140 },
+  "236": {
+    "collapse sidebar": 140,
+    folders: 140,
+    "discard recording": 160,
+    add: 160,
+    "auto ⌄": 160,
+    "voice input": 160,
+  },
+  "237": {
+    "collapse sidebar": 140,
+    "new chat": 134,
+    "discard recording": 110,
+    "auto ⌄": 160,
+    "voice input": 160,
+  },
   "238": { "collapse sidebar": 140, overview: 140 },
-  "239": { "collapse sidebar": 140 },
+  "239": { "collapse sidebar": 140, settings: 120 },
   "243": { "collapse sidebar": 140 },
   "244": { "collapse sidebar": 140, thread: 140 },
-  "246": { "collapse sidebar": 140, "new task": 140 },
-  "250": { "continue →": 160 },
+  "246": { "collapse sidebar": 140, "new task": 140, list: 200 },
+  "250": { "continue →": 160, formal: 200 },
   "252": { "collapse sidebar": 140 },
-  "253": { "collapse sidebar": 140, overview: 140 },
+  "253": { "collapse sidebar": 140, overview: 140, settings: 120 },
   "255": { "collapse sidebar": 140 },
   "258": {
     "collapse sidebar": 140,
@@ -13324,10 +14152,16 @@ const hoverDurationByDemo: Record<number, Record<string, number>> = {
     image: 90,
     custom: 90,
     "custom model": 140,
+    profile: 140,
   },
-  "259": { "collapse sidebar": 140, billing: 140 },
-  "260": { billing: 140, "more room": 140 },
-  "261": { "collapse sidebar": 140, billing: 140, "manage cookies": 140 },
+  "259": { "collapse sidebar": 140, billing: 140, profile: 140 },
+  "260": { billing: 140, "more room": 140, light: 90, dark: 90 },
+  "261": {
+    "collapse sidebar": 140,
+    billing: 140,
+    "manage cookies": 140,
+    profile: 140,
+  },
   "263": {
     "collapse sidebar": 140,
     profile: 140,
@@ -13338,6 +14172,170 @@ const hoverDurationByDemo: Record<number, Record<string, number>> = {
     "remove acme.io": 76,
     "add range": 140,
   },
+  "10": { "needs you 3": 200, retry: 160 },
+  "111": { "1h": 160, "allow once": 160 },
+  "12": {
+    affectui: 150,
+    "notifications, 3 unread": 150,
+    "close sidebar": 150,
+    ask: 200,
+    models: 150,
+    "knowledge bases": 150,
+    deployments: 150,
+    agents: 150,
+    staging: 150,
+    "private cloud": 150,
+    sandbox: 150,
+    "gpu hours · 62%": 200,
+    documentation: 150,
+    support: 150,
+    search: 150,
+    "new environment": 150,
+    "account menu": 150,
+  },
+  "128": { q8: 180, f16: 180 },
+  "13": { "hide details": 160 },
+  "131": { cost: 160, quality: 160 },
+  "132": { cost: 160, requests: 160 },
+  "135": { "1 hour": 180, always: 180 },
+  "14": {
+    "scout 2": 150,
+    "nora lind policy lab": 150,
+    "new project": 150,
+    "all research": 150,
+  },
+  "141": { "spread out": 160 },
+  "145": { dismiss: 160 },
+  "151": { start: 160 },
+  "166": { researcher: 160 },
+  "173": { pause: 160, "barge in": 160, "call settings": 160 },
+  "175": { "make it shorter": 160 },
+  "197": {
+    company: 140,
+    investors: 140,
+    launches: 140,
+    "close account": 140,
+    "collapse sidebar": 140,
+    "research agent": 140,
+  },
+  "199": { agents: 140, tools: 140, "collapse sidebar": 140 },
+  "210": { thread: 140, "collapse sidebar": 140, settings: 140 },
+  "216": { "collapse sidebar": 140, settings: 140 },
+  "219": { thread: 140 },
+  "225": { thread: 140, "new agent": 140, "collapse sidebar": 140, close: 140 },
+  "231": { "collapse sidebar": 140 },
+  "240": { "collapse sidebar": 140, settings: 140 },
+  "241": { analytics: 140, "collapse sidebar": 140 },
+  "242": { shared: 140, "collapse sidebar": 140 },
+  "245": {
+    connected: 140,
+    available: 140,
+    request: 140,
+    "collapse sidebar": 140,
+  },
+  "247": { "collapse sidebar": 140 },
+  "249": { "open dashboard": 160 },
+  "254": { overview: 140, "collapse sidebar": 140, settings: 140 },
+  "256": { billing: 140 },
+  "257": {
+    teams: 140,
+    "more for jonas weber": 140,
+    profile: 140,
+    billing: 140,
+    "collapse sidebar": 140,
+  },
+  "262": { preferences: 140, billing: 140, "collapse sidebar": 140 },
+  "3": {
+    filter: 160,
+    "analytics 2": 140,
+    "connect google calendar": 160,
+    "connect google drive": 160,
+    "connect intercom": 160,
+    "connect airtable": 160,
+  },
+  "35": { list: 180 },
+  "37": { pause: 160, stop: 160 },
+  "4": {
+    "affectui, pro. switch workspace": 150,
+    "close sidebar": 150,
+    home: 150,
+    workflows: 150,
+    "runs, running now, 2": 150,
+    connections: 150,
+    templates: 150,
+    "add workflow": 150,
+    "invoice sync. paused": 150,
+    "new workflow": 150,
+    search: 150,
+    settings: 150,
+  },
+  "44": { "fold away": 150, pause: 150, cancel: 150, log: 150 },
+  "48": { "run plan": 140 },
+  "53": { github: 160, you: 160 },
+  "59": { "show all": 160 },
+  "6": { "credit invoice": 160, "issue credit note": 160 },
+  "65": { stop: 160 },
+  "67": {
+    "full context": 140,
+    reject: 140,
+    approve: 140,
+    "previous request": 140,
+    "next request": 140,
+  },
+  "7": { "see full analytics": 160 },
+  "71": { "＋ add product": 140 },
+  "74": { api: 160 },
+  "75": { day: 160, month: 160 },
+  "84": { "90d": 90 },
+  "88": { "compact now": 160 },
+  "97": { pause: 140 },
+  "17": {
+    "close sidebar": 150,
+    "assigned to me": 150,
+    "mentions, unread": 150,
+    "agent drafts": 150,
+    "views ⌄": 150,
+    "all conversations": 150,
+    "hide all conversations": 150,
+    snoozed: 150,
+    "waiting on customer": 150,
+    "channels ⌄": 150,
+    "email, unread": 150,
+    "slack connect": 150,
+    "hubspot tickets": 150,
+    "team ⌄": 150,
+    "mara quinn, online": 150,
+    "theo berg, away": 150,
+    "lena vogt, offline": 150,
+    search: 150,
+    open: 150,
+    settings: 150,
+  },
+  "265": {
+    "document upload": 120,
+    "http request": 120,
+    calculation: 120,
+    "file parser": 120,
+    validation: 120,
+    branch: 120,
+    merge: 120,
+    wait: 120,
+    loop: 120,
+    database: 120,
+    notification: 120,
+    "webhook call": 120,
+    end: 120,
+    comment: 140,
+    "fit to view": 140,
+    "zoom out": 140,
+    "zoom in": 140,
+    "new signup": 120,
+    "collapse sidebar": 140,
+    settings: 140,
+  },
+  "155": { "set up billing ⌄": 100 },
+  "162": { sync: 140 },
+  "42": { close: 150 },
 };
 const DurationScope = React.createContext<Record<string, number>>({});
 function controlLabel(children: React.ReactNode): string {
@@ -13644,7 +14642,7 @@ function Board({ i }) {
     </V>
   );
 }
-function Chat({ i = 77, initial = "" }) {
+function Chat({ i = 77, initial = "", full = i === 77 }) {
   const [links, U] = state(false),
     [text, T] = state(initial),
     [entries, E] = state([]),
@@ -13686,7 +14684,7 @@ function Chat({ i = 77, initial = "" }) {
     C(0);
     H(false);
   }
-  const compose = <Composer text={text} T={T} send={send} full={i === 77} />;
+  const compose = <Composer text={text} T={T} send={send} full={full} />;
   useEffect(() => {
     if (i !== 145) return;
     const key = (e) => {

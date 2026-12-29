@@ -1946,6 +1946,96 @@ main.wrap > footer {
   outline-offset: -2px;
 }
 
+.xu .workflow {
+  position: relative;
+  display: flex;
+  height: 100%;
+  min-height: 750px;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px;
+  background-image: radial-gradient(var(--line) 0.9px, transparent 1px);
+  background-size: 16px 16px;
+}
+.xu .workflow .wfHead,
+.xu .workflow .flowTools {
+  align-self: flex-start;
+  gap: 3px;
+  background: var(--card);
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  box-shadow: var(--sh);
+}
+.xu .workflow .flowTools {
+  position: absolute;
+  bottom: 13px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+}
+.xu .workflow .nodePop {
+  position: absolute;
+  z-index: 7;
+  box-shadow: 0 8px 26px #14234924;
+}
+.xu .workflow .nodePalette {
+  width: 198px;
+  min-width: 198px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--card);
+}
+.xu .workflow .nodePalette .row {
+  justify-content: flex-start;
+  min-height: 26px;
+  --in: 120ms;
+  --out: 120ms;
+  padding: 4px 8px;
+}
+.xu .workflow .nodePop .nodePalette {
+  max-height: 315px;
+  width: 228px;
+}
+.xu .workflow .nodePlus {
+  position: absolute;
+  bottom: -17px;
+  z-index: 2;
+  left: calc(50% - 8px);
+  min-height: 15px;
+  height: 15px;
+  width: 15px;
+  color: white;
+  border-radius: 50%;
+  background: #1675e6;
+  font-size: 11px;
+  padding: 0;
+}
+.xu .flowNode {
+  background: var(--card);
+  font-size: 12px;
+  cursor: grab;
+}
+.xu .flowNode:focus-visible {
+  outline: 2px solid #64aaff;
+  outline-offset: 2px;
+}
+.xu .flowBranch:not(:has(.nodePlus))::after {
+  content: "";
+  width: 1px;
+  height: 30px;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  background: var(--line);
+}
+.xu .layout265 .xnav .xbtn,
+.xu .workflow .xbtn {
+  --in: 140ms;
+  --out: 140ms;
+}
+
 .xu {
   --in: 160ms;
   --out: 160ms;
