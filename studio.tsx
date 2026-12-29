@@ -3637,163 +3637,6 @@ function BillingChoice({ label, value, options, pick, extra = false }) {
     </div>
   );
 }
-function BillingSchedule() {
-  const products = [
-      "Set-up fee",
-      "Platform licence",
-      "Premium support",
-      "Extra seats (10)",
-      "Onboarding workshop",
-    ],
-    prices = [4999, 1200, 350, 240, 1500],
-    frequencies = ["Once", "Monthly", "Quarterly", "Yearly"],
-    durations = ["Milestone", "1 month", "3 months", "6 months", "12 months"];
-  const item = (j) => ({
-    name: products[j],
-    price: prices[j],
-    freq: [0, 4].includes(j) ? 0 : 1,
-    advance: true,
-  });
-  const [rows, L] = state([item(0)]),
-    [length, D] = state(0),
-    [discount, S] = state(null),
-    [minimum, M] = state(null),
-    [start, T] = state("2026-01-01");
-  const amount = rows.reduce(
-    (a, b) =>
-      a +
-      Number(b.price || 0) *
-        (b.freq
-          ? Math.ceil([1, 1, 3, 6, 12][length] / [1, 1, 3, 12][b.freq])
-          : 1),
-    0,
-  );
-  const money = (n) =>
-    n.toLocaleString("en-US", { style: "currency", currency: "USD" });
-  const change = (j, patch) =>
-    L(rows.map((r, k) => (j === k ? { ...r, ...patch } : r)));
-  return (
-    <Box>
-      <Head a="Create a billing schedule" b="Basic plan · 3 phases" />
-      <input aria-label="Phase name" defaultValue="Milestone" />
-      <Grid>
-        <V>
-          <small>Start date</small>
-          <input
-            type="date"
-            aria-label="Start date"
-            value={start}
-            onChange={(e) => T(e.target.value)}
-          />
-        </V>
-        <V>
-          <small>Duration</small>
-          <BillingChoice
-            label={durations[length]}
-            value={durations[length]}
-            options={durations}
-            pick={D}
-          />
-        </V>
-      </Grid>
-      {rows.map((r, j) => (
-        <V c="hr" key={r.name + j}>
-          <R>
-            <b>{r.name}</b>
-            {space}
-            <BillingChoice
-              label={r.name + " repeats: " + frequencies[r.freq]}
-              value={frequencies[r.freq]}
-              options={frequencies}
-              pick={(freq) => change(j, { freq })}
-            />
-            <input
-              style={{ width: 94 }}
-              aria-label={r.name + " price"}
-              inputMode="decimal"
-              value={r.price}
-              onChange={(e) => {
-                if (/^\d*\.?\d{0,2}$/.test(e.target.value))
-                  change(j, { price: e.target.value });
-              }}
-            />
-            <B
-              aria-label={"Remove " + r.name}
-              act={() => L(rows.filter((_, k) => k !== j))}
-            >
-              ×
-            </B>
-          </R>
-          <BillingChoice
-            label={
-              r.name + " billed: " + (r.advance ? "in advance" : "in arrears")
-            }
-            value={r.advance ? "Billed in advance" : "Billed in arrears"}
-            options={["Billed in advance", "Billed in arrears"]}
-            pick={(n) => change(j, { advance: n === 0 })}
-          />
-        </V>
-      ))}
-      <R c="wraps">
-        <BillingChoice
-          label="Add product"
-          value="Add product"
-          options={products.map(
-            (s, j) =>
-              s +
-              " " +
-              money(prices[j]) +
-              " · " +
-              frequencies[item(j).freq].toLowerCase(),
-          )}
-          pick={(j) => L([...rows, item(j)])}
-          extra
-        />
-        {discount == null ? (
-          <B act={() => S(10)}>Add discount</B>
-        ) : (
-          <R>
-            <input
-              aria-label="Discount"
-              style={{ width: 62 }}
-              type="number"
-              min={0}
-              max={100}
-              value={discount}
-              onChange={(e) => S(Math.min(100, Math.max(0, +e.target.value)))}
-            />
-            %
-            <B aria-label="Remove discount" act={() => S(null)}>
-              ×
-            </B>
-          </R>
-        )}
-        {minimum == null ? (
-          <B act={() => M(0)}>Add minimum</B>
-        ) : (
-          <R>
-            <input
-              aria-label="Minimum"
-              type="number"
-              min={0}
-              style={{ width: 80 }}
-              value={minimum}
-              onChange={(e) => M(Math.max(0, +e.target.value))}
-            />
-            <B aria-label="Remove minimum" act={() => M(null)}>
-              ×
-            </B>
-          </R>
-        )}
-      </R>
-      <Head a="Phase total">
-        <b>
-          {money(Math.max(minimum || 0, amount * (1 - (discount || 0) / 100)))}
-        </b>
-      </Head>
-    </Box>
-  );
-}
 function PriceDetails({ days }) {
   const [open, O] = state(true);
   return (
@@ -8976,7 +8819,7 @@ function Frame({ index, clean, big }) {
     inner = useRef(null);
   const base = [
     0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 15, 18, 19, 31, 37, 38, 41, 42, 44, 48,
-    52, 53, 54, 59, 60, 65, 67, 68, 77, 79, 82, 96, 116, 121, 123, 150, 151,
+    52, 53, 54, 59, 60, 65, 67, 68, 71, 77, 79, 82, 96, 116, 121, 123, 150, 151,
     163, 167,
   ].includes(index)
     ? 894
@@ -30046,6 +29889,576 @@ function SalesGraph({ title, data, days, bars, comparison }) {
         ))}
       </div>
     </>
+  );
+}
+
+const billMonths = [
+    "Milestone",
+    "1 month",
+    "3 months",
+    "6 months",
+    "12 months",
+  ],
+  billPeriods = ["Once", "Monthly", "Quarterly", "Yearly"];
+const billCatalog = [
+  { name: "Set-up fee", price: 4999, freq: 0 },
+  { name: "Platform licence", price: 1200, freq: 1 },
+  { name: "Premium support", price: 350, freq: 1 },
+  { name: "Extra seats (10)", price: 240, freq: 1 },
+  { name: "Onboarding workshop", price: 1500, freq: 0 },
+];
+const billPrice = (n: number) =>
+  n.toLocaleString("en-US", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+const billDate = (d: Date) =>
+  d
+    .toLocaleDateString("en-GB", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    })
+    .replace("Sept ", "Sep ");
+function BillIcon({ type }: { type: string }) {
+  const symbols: Record<string, string> = {
+    calendar: "M3 4h12v12H3z M3 8h12 M6 2v4m6-4v4",
+    arrow: "m5 7 4 4 4-4",
+    add: "M9 3v12 M3 9h12",
+    cross: "m5 5 8 8m0-8-8 8",
+    discount:
+      "M9 1l3 2 3 1 1 4 1 2-2 3-1 2-3 1-2 1-3-2-3-1-1-3-1-3 2-2 1-3 3-1z M6 12l6-6 M6 6h.5M12 12h.5",
+    minimum: "M3 15h12M4 12h10M6 9h6M7 6h4M9 3v.5",
+    repeat: "M3 9q0-4 4-4h8m-2-2 2 2-2 2 M15 9q0 4-4 4H3m2-2-2 2 2 2",
+  };
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 18 18"
+      width="15"
+      height="15"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.25"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d={symbols[type]} />
+    </svg>
+  );
+}
+function useBillPopup(active: boolean, close: () => void) {
+  const root = useRef<HTMLDivElement>(null),
+    button = useRef<HTMLButtonElement>(null);
+  function restore() {
+    close();
+    button.current?.focus({ preventScroll: true });
+  }
+  useEffect(() => {
+    if (!active) return;
+    const desk = root.current?.closest<HTMLElement>(".bsDesk");
+    function off(e: PointerEvent) {
+      if (!root.current?.contains(e.target as Node)) {
+        if (button.current?.getAttribute("aria-haspopup") === "listbox")
+          button.current.focus({ preventScroll: true });
+        close();
+      }
+    }
+    function key(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
+        restore();
+      }
+    }
+    document.addEventListener("pointerdown", off);
+    desk?.addEventListener("keydown", key);
+    return () => {
+      document.removeEventListener("pointerdown", off);
+      desk?.removeEventListener("keydown", key);
+    };
+  }, [active]);
+  return { root, button, restore };
+}
+function BillPicker({
+  kind,
+  options,
+  current,
+  pick,
+  label,
+}: {
+  kind: string;
+  options: string[];
+  current: number;
+  pick: (n: number) => void;
+  label?: string;
+}) {
+  const [active, open] = state(false);
+  const { root, button, restore } = useBillPopup(active, () => open(false)),
+    uid = useId();
+  const chosen = useRef(false);
+  const product = kind === "product",
+    items = () =>
+      Array.from(
+        root.current!.querySelectorAll<HTMLButtonElement>("[role=option]"),
+      );
+  useLayoutEffect(() => {
+    if (active) items()[Math.max(current, 0)]?.focus({ preventScroll: true });
+    else if (chosen.current) {
+      chosen.current = false;
+      button.current?.focus({ preventScroll: true });
+    }
+  }, [active]);
+  function keys(e: React.KeyboardEvent) {
+    if (!active) return;
+    const list = items(),
+      index = list.indexOf(e.target as HTMLButtonElement);
+    const next = (
+      {
+        Home: 0,
+        End: list.length - 1,
+        ArrowDown: (index + 1) % list.length,
+        ArrowUp: (index + list.length - 1) % list.length,
+      } as Record<string, number>
+    )[e.key];
+    if (next !== undefined) {
+      e.preventDefault();
+      list[next].focus({ preventScroll: true });
+    }
+  }
+  return (
+    <div className="bsPicker" data-kind={kind} ref={root} onKeyDown={keys}>
+      <button
+        ref={button}
+        aria-label={label}
+        aria-expanded={active}
+        aria-haspopup="listbox"
+        aria-controls={active ? uid : undefined}
+        onClick={() => open(!active)}
+      >
+        {product ? (
+          <>
+            <BillIcon type="add" />
+            <span>Add product</span>
+          </>
+        ) : (
+          <>
+            {kind === "repeat" && <BillIcon type="repeat" />}
+            {kind === "duration" ? (
+              options[current]
+            ) : (
+              <span>{options[current]}</span>
+            )}
+            <BillIcon type="arrow" />
+          </>
+        )}
+      </button>
+      {active && (
+        <div id={uid} role="listbox" className="bsOptions">
+          {options.map((value, j) => (
+            <button
+              key={j}
+              role="option"
+              aria-selected={j === current}
+              onClick={() => {
+                pick(j);
+                chosen.current = true;
+                open(false);
+              }}
+            >
+              {product ? (
+                <span className="bsChoice">
+                  {value}
+                  <span>
+                    {"$" + billPrice(billCatalog[j].price)} ·{" "}
+                    {billPeriods[billCatalog[j].freq].toLowerCase()}
+                  </span>
+                </span>
+              ) : (
+                <>
+                  {value}
+                  {j === current && <i />}
+                </>
+              )}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+function BillCalendar({
+  value,
+  select,
+}: {
+  value: Date;
+  select: (d: Date) => void;
+}) {
+  const [active, open] = state(false),
+    [cursor, point] = state(value);
+  const { root, button, restore } = useBillPopup(active, () => open(false)),
+    takeFocus = useRef(false);
+  const y = cursor.getFullYear(),
+    m = cursor.getMonth(),
+    first = new Date(y, m, 1),
+    offset = (first.getDay() + 6) % 7;
+  const name = (d: Date) =>
+    d.toLocaleDateString("en-GB", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    });
+  useLayoutEffect(() => {
+    if (active && takeFocus.current) {
+      root.current
+        ?.querySelector<HTMLButtonElement>("button[data-current=true]")
+        ?.focus({ preventScroll: true });
+      takeFocus.current = false;
+    }
+  }, [cursor, active]);
+  useLayoutEffect(() => {
+    if (active) point(value);
+  }, [active]);
+  function step(by: number) {
+    point(
+      new Date(
+        y,
+        m + by,
+        Math.min(cursor.getDate(), new Date(y, m + by + 1, 0).getDate()),
+      ),
+    );
+  }
+  function keys(e: React.KeyboardEvent, d: Date) {
+    const weekday = (d.getDay() + 6) % 7;
+    const days = (
+      {
+        ArrowLeft: -1,
+        ArrowRight: 1,
+        ArrowUp: -7,
+        ArrowDown: 7,
+        Home: -weekday,
+        End: 6 - weekday,
+      } as Record<string, number>
+    )[e.key];
+    const pages = e.key === "PageDown" ? 1 : e.key === "PageUp" ? -1 : 0;
+    if (days === undefined && !pages) return;
+    e.preventDefault();
+    takeFocus.current = true;
+    const month = d.getMonth() + pages * (e.shiftKey ? 12 : 1);
+    point(
+      new Date(
+        d.getFullYear(),
+        month,
+        pages
+          ? Math.min(
+              d.getDate(),
+              new Date(d.getFullYear(), month + 1, 0).getDate(),
+            )
+          : d.getDate() + days,
+      ),
+    );
+  }
+  return (
+    <div className="bsPicker" data-kind="date" ref={root}>
+      <button
+        aria-haspopup="dialog"
+        ref={button}
+        aria-expanded={active}
+        onClick={() => {
+          takeFocus.current = true;
+          open(!active);
+        }}
+      >
+        <span>{billDate(value)}</span>
+        <BillIcon type="calendar" />
+      </button>
+      {active && (
+        <div
+          role="dialog"
+          aria-label="Choose a start date"
+          className="bsCalendar"
+        >
+          <div>
+            {first.toLocaleDateString("en-GB", {
+              month: "long",
+              year: "numeric",
+            })}
+            <button aria-label="Previous month" onClick={() => step(-1)}>
+              <BillIcon type="arrow" />
+            </button>
+            <button aria-label="Next month" onClick={() => step(1)}>
+              <BillIcon type="arrow" />
+            </button>
+          </div>
+          <table role="grid">
+            <thead>
+              <tr>
+                {["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"].map((w) => (
+                  <th key={w}>{w}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {Array.from({ length: 6 }, (_, w) => (
+                <tr key={w}>
+                  {Array.from({ length: 7 }, (_, j) => {
+                    const day = new Date(y, m, 7 * w + j + 1 - offset),
+                      current = +cursor === +day,
+                      chosen = +day === +value;
+                    return (
+                      <td key={+day} aria-selected={chosen}>
+                        <button
+                          tabIndex={current ? 0 : -1}
+                          data-current={current}
+                          data-muted={day.getMonth() !== m}
+                          aria-label={name(day)}
+                          onKeyDown={(e) => keys(e, cursor)}
+                          onClick={() => {
+                            select(day);
+                            restore();
+                          }}
+                        >
+                          {day.getDate()}
+                        </button>
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  );
+}
+function BillAmount({
+  label,
+  amount,
+  commit,
+  percent = false,
+}: {
+  label: string;
+  amount: number;
+  commit: (n: number) => void;
+  percent?: boolean;
+}) {
+  const [draft, change] = state<string | null>(null);
+  const shown = draft ?? (percent ? String(amount) : billPrice(amount));
+  return (
+    <input
+      className="bsAmount"
+      aria-label={label}
+      inputMode="decimal"
+      value={shown}
+      onFocus={(e) => {
+        change(String(amount));
+        e.target.select();
+      }}
+      onChange={(e) => change(e.target.value.replace(/[^\d.]/g, ""))}
+      onKeyDown={(e) => {
+        if (e.key === "Enter") e.currentTarget.blur();
+      }}
+      onBlur={() => {
+        const n = parseFloat(draft || "0") || 0;
+        commit(percent ? Math.min(n, 100) : n);
+        change(null);
+      }}
+    />
+  );
+}
+function BillingSchedule() {
+  const uid = useRef(1);
+  const [phase, rename] = state("Build-out phase"),
+    [start, date] = state(new Date(2026, 0, 1)),
+    [duration, period] = state(0);
+  const [rows, update] = state([{ ...billCatalog[0], id: 0, advance: true }]);
+  const [extras, modify] = state<{ kind: string; amount: number }[]>([]);
+  const months = [0, 1, 3, 6, 12][duration],
+    end = new Date(
+      start.getFullYear(),
+      start.getMonth() + months,
+      start.getDate() - 1,
+    );
+  const extra = (name: string) => extras.find((x) => x.kind === name);
+  const factor = 1 - (extra("discount")?.amount || 0) / 100,
+    minimum = extra("minimum")?.amount || 0;
+  const first =
+    rows.reduce((total, r) => total + (r.advance ? r.price : 0), 0) * factor;
+  const value =
+    rows.reduce(
+      (total, r) =>
+        total +
+        r.price *
+          (r.freq ? Math.ceil((months || 1) / [1, 1, 3, 12][r.freq]) : 1),
+      0,
+    ) * factor;
+  const patch = (id: number, v: Partial<(typeof rows)[number]>) =>
+    update((items) => items.map((r) => (r.id === id ? { ...r, ...v } : r)));
+  const height = rows.length * 66.61 + extras.length * 51.83 || 52;
+  return (
+    <div className="isDesk bsDesk">
+      <div className="bsPaper">
+        <div className="bsHeading">
+          <div>Create a billing schedule</div>
+          <div>
+            <input
+              className="bsName"
+              aria-label="Phase name"
+              title={phase || undefined}
+              value={phase}
+              onChange={(e) => rename(e.target.value)}
+            />{" "}
+            · {billDate(start)} <BillIcon type="arrow" />{" "}
+            {months ? billDate(end) : "Milestone"}
+          </div>
+          <div>
+            <div>
+              Start date
+              <BillCalendar value={start} select={date} />
+            </div>
+            <div>
+              Duration
+              <BillPicker
+                kind="duration"
+                options={billMonths}
+                current={duration}
+                pick={period}
+              />
+            </div>
+          </div>
+        </div>
+        <div className="bsColumns">
+          <div>NAME</div>
+          <div>REPEATS</div>
+          <div>PRICE</div>
+        </div>
+        <div className="bsRows" style={{ height }}>
+          {rows.map((r) => (
+            <div className="bsLine" key={r.id}>
+              <div>{r.name}</div>
+              <div className="bsRepeat">
+                <BillPicker
+                  kind="repeat"
+                  label={r.name + " repeats: " + billPeriods[r.freq]}
+                  options={billPeriods}
+                  current={r.freq}
+                  pick={(freq) => patch(r.id, { freq })}
+                />
+              </div>
+              <span className="bsPrice">
+                <span className="bsCost">
+                  $
+                  <BillAmount
+                    label={r.name + " price"}
+                    amount={r.price}
+                    commit={(price) => patch(r.id, { price })}
+                  />
+                  <span>/ {["once", "month", "quarter", "year"][r.freq]}</span>
+                </span>
+                <button
+                  className="bsDelete"
+                  aria-label={"Remove " + r.name}
+                  onClick={() =>
+                    update((items) => items.filter((x) => x.id !== r.id))
+                  }
+                >
+                  <BillIcon type="cross" />
+                </button>
+                <BillPicker
+                  kind="billing"
+                  label={
+                    r.name +
+                    " billed: " +
+                    (r.advance ? "in advance" : "in arrears")
+                  }
+                  options={["Billed in advance", "Billed in arrears"]}
+                  current={r.advance ? 0 : 1}
+                  pick={(j) => patch(r.id, { advance: !j })}
+                />
+              </span>
+            </div>
+          ))}
+          {extras.map(({ kind, amount }) => {
+            const pct = kind === "discount",
+              name = pct ? "Discount" : "Minimum commitment";
+            return (
+              <div className="bsLine bsExtra" key={kind}>
+                <div>
+                  <BillIcon type={kind} />
+                  {name}
+                </div>
+                <span>{pct ? "Whole phase" : "Per phase"}</span>
+                <span className="bsPrice">
+                  <span className="bsCost">
+                    {!pct && "$"}
+                    <BillAmount
+                      amount={amount}
+                      label={pct ? "Discount percent" : name}
+                      percent={pct}
+                      commit={(n) =>
+                        modify((a) =>
+                          a.map((x) =>
+                            x.kind === kind ? { kind, amount: n } : x,
+                          ),
+                        )
+                      }
+                    />
+                    {pct && "%"}
+                    <span>{pct ? "off" : "minimum"}</span>
+                  </span>
+                  <button
+                    className="bsDelete"
+                    aria-label={"Remove " + name}
+                    onClick={() =>
+                      modify((a) => a.filter((x) => x.kind !== kind))
+                    }
+                  >
+                    <BillIcon type="cross" />
+                  </button>
+                </span>
+              </div>
+            );
+          })}
+          {!rows.length && !extras.length && (
+            <div className="bsNone">No products yet – add one below.</div>
+          )}
+        </div>
+        <div className="bsTools">
+          <BillPicker
+            kind="product"
+            current={-1}
+            options={billCatalog.map((x) => x.name)}
+            pick={(i) => {
+              const id = uid.current++;
+              update((a) => [...a, { ...billCatalog[i], advance: true, id }]);
+            }}
+          />
+          {["discount", "minimum"].map((kind) => (
+            <button
+              key={kind}
+              disabled={!!extra(kind)}
+              onClick={() =>
+                modify((a) => [
+                  ...a,
+                  { kind, amount: kind === "discount" ? 10 : 10000 },
+                ])
+              }
+            >
+              <BillIcon type={kind} />
+              Add {kind}
+            </button>
+          ))}
+        </div>
+        <div className="bsTotal">
+          First invoice <b>{"$" + billPrice(first)}</b>
+          {minimum > value && <span>Minimum applies</span>} Phase total
+          {months ? " (" + billMonths[duration] + ")" : ""}{" "}
+          <b>{"$" + billPrice(Math.max(value, minimum))}</b>
+        </div>
+      </div>
+    </div>
   );
 }
 

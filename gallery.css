@@ -22273,6 +22273,590 @@ main.wrap > footer {
   animation: gtRecent 0.42s linear;
 }
 
+.xu[data-motion="71"] {
+  padding: 0;
+}
+.xu .isDesk.bsDesk {
+  height: auto;
+  min-height: 520px;
+  padding: 44.44px 145px 44.75px;
+  display: grid;
+  align-items: center;
+  --bsEase: cubic-bezier(0.22, 1, 0.36, 1);
+  --bsLine: 0 0 0 1px #0000000a, 0 1px 2px #0001;
+  color: #202020;
+  font:
+    14px/20px Inter,
+    sans-serif;
+}
+.bsDesk svg {
+  color: #888;
+  flex: none;
+}
+.bsPaper {
+  width: 604px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: var(--bsLine);
+}
+.bsHeading {
+  position: relative;
+  z-index: 2;
+  padding: 16px 15px 15px;
+  height: 152px;
+}
+.bsHeading > div:first-child {
+  font:
+    500 16px/24px Inter,
+    sans-serif;
+  color: #111;
+}
+.bsHeading > div:nth-child(2) {
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #666;
+  height: 22px;
+}
+.bsHeading > div:nth-child(2) svg {
+  transform: rotate(-90deg);
+  color: #bbb;
+}
+.xu .bsDesk input {
+  background: transparent;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  padding: 0;
+  color: #202020;
+  font:
+    500 14px/20px Inter,
+    sans-serif;
+  border-radius: 4px;
+  field-sizing: content;
+}
+.xu .bsDesk input:hover {
+  background: #f4f4f4;
+}
+.xu .bsDesk input:focus {
+  box-shadow: 0 0 0 2px #4289ff;
+  background: white;
+}
+.xu .bsDesk .bsName {
+  margin-left: -5px;
+  height: 22px;
+  padding-inline: 4.55px;
+  max-width: 300px;
+  min-width: 10px;
+}
+.bsHeading > div:nth-child(3) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: #666;
+}
+.bsPicker {
+  position: relative;
+  font:
+    14px/20px Inter,
+    sans-serif;
+  color: #222;
+}
+.bsPicker[data-kind="date"],
+.bsPicker[data-kind="duration"] {
+  margin-top: 4px;
+}
+.xu .bsPicker button {
+  gap: 5px;
+  font-weight: 400;
+  border-radius: 6px;
+  transition:
+    background-color 0.12s,
+    color 0.12s;
+}
+.xu .bsPicker button:hover {
+  background: #f5f5f5;
+  color: #222;
+}
+.xu .bsPicker:is([data-kind="date"], [data-kind="duration"]) > button {
+  height: 35px;
+  padding: 0 11px;
+  width: 100%;
+  justify-content: space-between;
+  box-shadow: var(--bsLine);
+  border-radius: 9px;
+  transition: box-shadow 0.14s;
+}
+.bsPicker > button svg:last-child {
+  transition: transform 0.22s var(--bsEase);
+}
+.bsPicker:not([data-kind="date"])
+  > button[aria-expanded="true"]
+  svg:last-child {
+  transform: rotate(180deg);
+}
+.bsCalendar,
+.bsOptions {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 6px);
+  left: 0;
+  background: white;
+  box-shadow:
+    0 0 0 1px #0001,
+    0 1px 3px #0001,
+    0 12px 28px -8px #0002;
+  border-radius: 11px;
+  padding: 4.5px;
+  animation: bsPopup 0.2s linear both;
+}
+.bsCalendar {
+  width: 272px;
+  height: 289px;
+  padding: 9px 8.7px 8px 8.35px;
+}
+.bsCalendar > div {
+  display: flex;
+  padding-left: 7px;
+  align-items: center;
+  height: 30px;
+  font-weight: 500;
+  gap: 2px;
+}
+.xu .bsCalendar > div button {
+  width: 30px;
+  height: 30px;
+}
+.bsCalendar > div button:first-child {
+  margin-left: auto;
+  transform: rotate(90deg);
+}
+.bsCalendar > div button:last-child {
+  transform: rotate(-90deg);
+}
+.bsCalendar table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  margin-top: 8.49px;
+}
+.bsCalendar td,
+.bsCalendar th {
+  padding: 0;
+  text-align: center;
+  border: 0;
+}
+.bsCalendar th {
+  font-weight: 400;
+  font-size: 12px;
+  color: #999;
+  height: 26px;
+}
+.xu .bsCalendar td button {
+  width: 100%;
+  height: 34.59px;
+  transition: background-color 0.09s ease-out;
+  font-size: 13px;
+  border-radius: 7px;
+}
+.xu .bsCalendar td button[data-muted="true"] {
+  color: #bbb;
+}
+.xu .bsCalendar td button:focus-visible {
+  outline-offset: -2px;
+}
+.xu .bsCalendar td[aria-selected="true"] button {
+  background: #202020;
+  color: white;
+  font-weight: 600;
+}
+.bsOptions {
+  display: grid;
+  gap: 1.3px;
+  min-width: 195px;
+}
+.bsPicker[data-kind="duration"] .bsOptions {
+  width: 100%;
+}
+.xu .bsOptions button {
+  height: 30px;
+  transition: background-color 0.09s ease-out;
+  justify-content: start;
+  padding: 0 9px;
+  text-align: left;
+  width: 100%;
+}
+.bsOptions button i {
+  margin-left: auto;
+  width: 6px;
+  height: 10px;
+  border: solid #555;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.bsColumns,
+.bsLine {
+  display: grid;
+  grid-template-columns: 196.5px 1fr auto;
+  align-items: center;
+  box-shadow: inset 0 1px #eee;
+  padding: 0 15px;
+}
+.bsColumns {
+  font:
+    500 11px/16px Inter,
+    sans-serif;
+  letter-spacing: 0.5px;
+  color: #999;
+  height: 35.5px;
+}
+.bsColumns > div:last-child {
+  margin-right: 34px;
+}
+.bsRows {
+  position: relative;
+  z-index: 1;
+  transition: height 0.32s var(--bsEase);
+}
+.bsLine {
+  height: 66.61px;
+  position: relative;
+  font-weight: 500;
+  animation: bsLineIn 0.32s linear both;
+}
+.bsLine {
+  isolation: isolate;
+}
+.bsLine:hover {
+  background: #f8f8f8;
+}
+.bsLine > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bsLine .bsPicker {
+  width: fit-content;
+  color: #666;
+  margin-left: -6.5px;
+}
+.xu .bsLine .bsPicker > button {
+  height: 26px;
+  padding: 0 6px;
+}
+.xu .bsLine .bsPicker > button svg:last-child {
+  width: 11px;
+}
+.bsLine .bsOptions {
+  left: 6px;
+  color: #222;
+}
+.bsPrice {
+  padding-right: 31.46px;
+  display: grid;
+  gap: 3px;
+  justify-items: end;
+  padding-top: 3px;
+}
+.bsPrice > .bsCost {
+  display: flex;
+  height: 26px;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+.xu .bsDesk .bsAmount {
+  height: 26px;
+  min-width: 18px;
+  max-width: 150px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  padding: 0 1px;
+}
+.bsCost > span,
+.bsExtra > span:not(.bsPrice) {
+  font-size: 13px;
+  color: #999;
+  font-weight: 400;
+}
+.bsCost > span {
+  margin-left: 5px;
+}
+.xu .bsPrice .bsDelete {
+  position: absolute;
+  right: 11px;
+  top: 7.31px;
+  width: 30px;
+  height: 30px;
+  opacity: 0;
+  transition:
+    background-color 0.12s,
+    color 0.12s,
+    opacity 0.12s;
+  border-radius: 6px;
+  color: #888;
+}
+.xu .bsPrice .bsDelete:hover {
+  background: #ffedea;
+  color: #e22;
+}
+.bsPrice .bsDelete svg {
+  color: inherit;
+}
+.xu .bsLine:hover .bsDelete,
+.xu .bsPrice .bsDelete:focus-visible {
+  opacity: 1;
+}
+.bsLine .bsPrice .bsPicker {
+  margin-right: -4.65px;
+  color: #999;
+  font-size: 13px;
+}
+.xu .bsPrice .bsPicker > button {
+  height: 22px;
+  padding: 0 4px;
+}
+.bsPrice .bsOptions {
+  right: 0.6px;
+  top: calc(100% + 5.8px);
+  left: auto;
+  font-size: 14px;
+}
+.bsExtra {
+  height: 51.83px;
+}
+.bsExtra > div:first-child svg {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: #eee;
+  padding: 4px;
+}
+.xu .bsExtra .bsDelete {
+  top: 11.1px;
+}
+.bsNone {
+  height: 52px;
+  display: grid;
+  place-items: center;
+  color: #999;
+  font-size: 13px;
+  box-shadow: inset 0 1px #eee;
+}
+.bsTools,
+.bsTotal {
+  display: flex;
+  align-items: center;
+  box-shadow: inset 0 1px #eee;
+  gap: 9px;
+  padding: 0 15px;
+}
+.bsTools {
+  height: 55px;
+  padding-bottom: 1px;
+}
+.bsTools .bsPicker {
+  margin-right: auto;
+}
+.xu .bsTools > button,
+.xu .bsTools .bsPicker > button {
+  transition:
+    box-shadow 0.14s,
+    opacity 0.2s;
+  white-space: nowrap;
+  font-weight: 500;
+  height: 30px;
+  box-shadow: var(--bsLine);
+  padding: 0 10px;
+  gap: 8px;
+  border-radius: 7px;
+  width: 126px;
+}
+.xu .bsTools > button:nth-child(2) {
+  width: 132px;
+}
+.xu .bsTools > button:last-child {
+  width: 135px;
+}
+.xu .bsTools > button:hover {
+  background: #f6f6f6;
+}
+.xu .bsTools > button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.bsTools .bsOptions {
+  top: auto;
+  bottom: calc(100% + 5.83px);
+  width: 238px;
+  gap: 0.58px;
+  left: -0.5px;
+}
+.xu .bsTools .bsOptions button {
+  align-items: flex-start;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0;
+  height: 48px;
+}
+.bsTools .bsOptions span span {
+  display: block;
+  pointer-events: none;
+  font-size: 13px;
+  color: #999;
+}
+.bsTotal {
+  height: 49px;
+  font-size: 13px;
+  color: #999;
+  animation: bsLineIn 0.26s linear both;
+}
+.bsTotal b {
+  font-size: 16px;
+  font-weight: 500;
+  color: #111;
+  font-variant-numeric: tabular-nums;
+}
+.bsTotal b:first-child {
+  margin-right: auto;
+}
+.bsTotal span {
+  animation: bsPopup 0.22s linear both;
+  font-size: 12px;
+}
+@keyframes bsLineIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes bsPopup {
+  0% {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.xu .bsPicker:is([data-kind="date"], [data-kind="duration"]) > button:hover,
+.xu .bsTools > button:enabled:hover,
+.xu .bsTools .bsPicker > button:hover {
+  background: white;
+  box-shadow:
+    0 0 0 1px #0002,
+    0 1px 3px #0001;
+}
+.xu
+  .bsPicker:is([data-kind="date"], [data-kind="duration"])
+  > button:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 2px #4289ff;
+}
+.bsPicker[data-kind="date"] > button span {
+  flex: 1;
+  text-align: left;
+}
+.bsLine {
+  transition: background-color 0.12s;
+}
+.xu .bsLine .bsPicker > button[aria-expanded="true"] {
+  background: #f5f5f5;
+  color: #222;
+}
+.xu .bsLine .bsPrice .bsPicker > button {
+  transition: background-color 0.12s;
+}
+.xu .bsDesk input {
+  transition:
+    box-shadow 0.12s,
+    background-color 0.12s;
+}
+.xu .bsExtra .bsPrice {
+  padding-top: 0.62px;
+}
+.xu .bsTools > button,
+.xu .bsTools .bsPicker > button {
+  padding-inline: 7px;
+}
+
+.bsColumns,
+.bsLine {
+  grid-template-columns: 196.5px 137.5px auto;
+}
+.bsPrice > .bsCost {
+  justify-content: end;
+}
+.xu .bsLine .bsPrice .bsPicker > button {
+  font-size: 12.95px;
+  gap: 4px;
+  letter-spacing: -0.06px;
+}
+.xu .bsLine .bsPrice .bsPicker > button[aria-label$="in advance"] {
+  width: 128px;
+}
+.xu .bsLine .bsPrice .bsPicker > button svg {
+  flex: none;
+}
+.bsColumns > div:last-child {
+  text-align: right;
+}
+.xu .bsPicker[data-kind="duration"] .bsOptions {
+  top: calc(100% + 6.08px);
+}
+.xu .bsPicker[data-kind="repeat"] .bsOptions {
+  top: calc(100% + 6.55px);
+}
+..xu .bsPicker[data-kind="date"] > button[aria-expanded="true"] {
+  box-shadow: 0 0 0 1px #999;
+}
+.bsPicker[data-kind="product"] .bsChoice {
+  line-height: 19px;
+}
+.bsTools .bsChoice > span {
+  pointer-events: none;
+}
+.bsTotal span {
+  background: #eef6ff;
+  padding: 2px 6px;
+  border-radius: 5px;
+  color: #3388ff;
+}
+.xu .bsDesk .bsLine .bsPrice .bsPicker > button {
+  white-space: nowrap;
+}
+.xu .bsLine .bsPrice .bsPicker > button:hover {
+  background-color: #eee;
+}
+.bsDesk .bsLine .bsPrice .bsPicker .bsOptions {
+  font-size: 14px;
+}
+
+.xu .bsExtra .bsAmount[aria-label="Discount percent"] {
+  padding-right: 1.24px;
+}
+.xu .bsDesk .bsHeading .bsPicker > button[aria-expanded="true"] {
+  box-shadow: var(--bsLine);
+  outline: none;
+}
+.xu .bsDesk .bsPicker[data-kind="billing"] .bsOptions {
+  top: calc(100% + 5.78px);
+}
+
 .xu {
   --in: 160ms;
   --out: 160ms;

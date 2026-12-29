@@ -1170,10 +1170,27 @@ const cat = require("./catalog.json");
     await page.keyboard.press("Enter");
     await root.getByLabel("Platform licence price").waitFor();
     await tap("Add discount");
-    await root.getByLabel("Discount", { exact: true }).fill("10");
-    await root.getByText("$5,579.10", { exact: true }).waitFor();
+    const discountField = root.getByLabel("Discount percent", { exact: true });
+    await discountField.focus();
+    await discountField.fill("20");
+    await discountField.press("Enter");
+    const billingFigures = root.locator(".bsTotal b");
+    assert.deepEqual(await billingFigures.allTextContents(), [
+      "$4,959.20",
+      "$4,959.20",
+    ]);
+    await discountField.focus();
+    await discountField.fill("10");
+    await discountField.press("Enter");
+    assert.deepEqual(await billingFigures.allTextContents(), [
+      "$5,579.10",
+      "$5,579.10",
+    ]);
     await tap("Remove Platform licence");
-    await root.getByText("$4,499.10", { exact: true }).waitFor();
+    assert.deepEqual(await billingFigures.allTextContents(), [
+      "$4,499.10",
+      "$4,499.10",
+    ]);
     await go(13);
     await tap("Hide details");
     assert.equal(
@@ -2525,7 +2542,7 @@ const cat = require("./catalog.json");
     await page.goto("about:blank");
     await go(67);
     const requestGroup = (name) => root.getByRole("group", { name });
-    const activeGate = async (name) =>
+    const assertButtonFocus = async (name) =>
       assert.ok(
         await button(name).evaluate((el) => el === document.activeElement),
       );
@@ -2537,9 +2554,9 @@ const cat = require("./catalog.json");
     await changesInput.fill("  ");
     assert.ok(await button("Approve with changes").isDisabled());
     await changesInput.press("Escape");
-    await activeGate("Ask for changes");
+    await assertButtonFocus("Ask for changes");
     await page.keyboard.press("ArrowRight");
-    await activeGate("Approve");
+    await assertButtonFocus("Approve");
     await button("Edit").press("Enter");
     const editMessage = root.getByLabel("Edit message");
     assert.ok(
@@ -2547,14 +2564,14 @@ const cat = require("./catalog.json");
     );
     await editMessage.fill("Check prices");
     await button("Cancel").press("Enter");
-    await activeGate("Edit");
+    await assertButtonFocus("Edit");
     await button("Edit").press("Enter");
     assert.ok(
       (await editMessage.inputValue()).startsWith("Subject: New plans"),
     );
     await editMessage.fill(" Send on Monday. ");
     await editMessage.press("Control+Enter");
-    await activeGate("Approve");
+    await assertButtonFocus("Approve");
     await button("Reject").press("Space");
     await requestGroup("Nothing waits").waitFor();
     await root
@@ -2576,12 +2593,12 @@ const cat = require("./catalog.json");
     await go(67);
     await button("Previous request").press("Space");
     await page.keyboard.press("ArrowLeft");
-    await activeGate("Previous request");
+    await assertButtonFocus("Previous request");
     await button("Next request").press("Enter");
     await button("Ask for changes").press("Space");
     await changesInput.fill("Keep old price");
     await changesInput.press("Control+Enter");
-    await activeGate("Approve");
+    await assertButtonFocus("Approve");
     await button("Approve").press("Enter");
     await root
       .locator(".gtEmpty")
@@ -2624,8 +2641,96 @@ const cat = require("./catalog.json");
       assert.equal(await root.locator("button[aria-expanded=true]").count(), 1);
     }
 
+    await go(71);
+    const billButton = (title) => button(title).press("Enter");
+    const billOption = async (name, option) => {
+      await billButton(name);
+      await root
+        .getByRole("option", { name: option, exact: true })
+        .press("Enter");
+      await assertButtonFocus(
+        option === "Platform licence $1,200.00 · monthly"
+          ? "Add product"
+          : name === "Milestone"
+            ? option
+            : name.split(": ")[0] + ": " + option.replace("Billed ", ""),
+      );
+    };
+    const billCheck = async (first, total) => {
+      const values = await root.locator(".bsTotal b").allTextContents();
+      assert.deepEqual(values, [first, total]);
+    };
+    await billButton("1 Jan 2026");
+    await page.keyboard.press("ArrowLeft");
+    await assertButtonFocus("Wednesday, 31 December 2025");
+    await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("Shift+PageDown");
+    await assertButtonFocus("Friday, 1 January 2027");
+    await page.keyboard.press("Shift+PageUp");
+    await page.keyboard.press("Enter");
+    await assertButtonFocus("1 Jan 2026");
+    await billButton("1 Jan 2026");
+    await billButton("Saturday, 31 January 2026");
+    await assertButtonFocus("31 Jan 2026");
+    await billOption("Milestone", "1 month");
+    assert.ok((await root.innerText()).includes("2 Mar 2026"));
+    await billButton("31 Jan 2026");
+    await page.keyboard.press("PageDown");
+    await assertButtonFocus("Saturday, 28 February 2026");
+    await page.keyboard.press("Escape");
+    await assertButtonFocus("31 Jan 2026");
+    await billButton("1 month");
+    await page.keyboard.press("End");
+    await page.keyboard.press("Enter");
+    await assertButtonFocus("12 months");
+    await billOption("Set-up fee repeats: Once", "Quarterly");
+    await billCheck("$4,999.00", "$19,996.00");
+    await billOption("Set-up fee billed: in advance", "Billed in arrears");
+    await billCheck("$0.00", "$19,996.00");
+    await billOption("Add product", "Platform licence $1,200.00 · monthly");
+    await billCheck("$1,200.00", "$34,396.00");
+    await billButton("Add discount");
+    const billSet = async (label, value) => {
+      const q = root.getByLabel(label, { exact: true });
+      await q.focus();
+      await q.fill(value);
+      await q.press("Enter");
+    };
+    await billSet("Discount percent", "25");
+    await billCheck("$900.00", "$25,797.00");
+    await billButton("Add minimum");
+    await billSet("Minimum commitment", "30000");
+    await billCheck("$900.00", "$30,000.00");
+    await billButton("Remove Minimum commitment");
+    await billButton("Remove Discount");
+    await billButton("Remove Platform licence");
+    await billSet("Set-up fee price", "1,234.99");
+    await billCheck("$0.00", "$4,939.96");
+    await billSet("Set-up fee price", "abc");
+    await billCheck("$0.00", "$0.00");
+    await billButton("Remove Set-up fee");
+    await root.getByText("No products yet – add one below.").waitFor();
+    for (const name of [
+      "Set-up fee",
+      "Platform licence",
+      "Premium support",
+      "Extra seats (10)",
+      "Onboarding workshop",
+    ]) {
+      await billButton("Add product");
+      await root
+        .getByRole("option", { name: new RegExp("^" + name.split(" (")[0]) })
+        .press("Space");
+      await assertButtonFocus("Add product");
+    }
+    await billCheck("$8,289.00", "$27,979.00");
+    await billButton("Set-up fee billed: in advance");
+    await page.keyboard.press("ArrowUp");
+    await page.keyboard.press("Enter");
+    await billCheck("$3,290.00", "$27,979.00");
+
     assert.deepEqual(errors, []);
-    console.log("188 interaction scenarios passed");
+    console.log("198 interaction scenarios passed");
   } finally {
     await browser.close();
   }
