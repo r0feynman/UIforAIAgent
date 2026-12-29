@@ -7587,8 +7587,8 @@ function Frame({ index, clean, big }) {
     el = useRef(null),
     inner = useRef(null);
   const base = [
-    0, 2, 3, 5, 8, 15, 18, 38, 44, 60, 68, 77, 79, 82, 96, 116, 121, 150, 151,
-    163, 167,
+    0, 2, 3, 5, 8, 15, 18, 38, 44, 53, 60, 68, 77, 79, 82, 96, 116, 121, 150,
+    151, 163, 167,
   ].includes(index)
     ? 894
     : screen
@@ -7697,6 +7697,7 @@ const compactIds = [
   138, 152, 157, 162, 175,
 ];
 export function Preview({ i, clean = true }) {
+  if (i === 53) return <SequenceTimeline />;
   if (i === 38) return <Issues />;
   if (i === 44) return <Monitor />;
   if (i === 96) return <Decisions />;
@@ -22450,6 +22451,460 @@ function SecuritySettings() {
           {notice.text}
         </div>
       )}
+    </div>
+  );
+}
+
+function SequenceTimeline() {
+  const names = ["You", "Lead", "Researcher", "Coder", "GitHub", "Vercel"];
+  const details = [
+    "Requests and approves the change.",
+    "Coordinates the investigation and assigns implementation work.",
+    "Traces the checkout exception to the failing source line.",
+    "Creates a branch, tests the patch and prepares a pull request.",
+    "Searches the repository and hosts pull requests.",
+    "Builds the preview environment.",
+  ];
+  const rows = [
+    [0, 1, 0, "Fix the checkout crash"],
+    [1, 1, 2, "Plan: find, patch, preview"],
+    [1, 2, 3, "Find the cause"],
+    [1, 3, 3, "Prepare a branch"],
+    [2, 4, 5, 'search_code("emptyCart")'],
+    [4, 2, 6, "3 matches"],
+    [3, 1, 8, "fix/empty-cart ready"],
+    [2, 1, 11, "Null total in cart.ts:42"],
+    [1, 3, 12, "Guard empty carts"],
+    [3, 5, 31, "deploy_preview()"],
+    [5, 3, 49, "Build failed"],
+    [3, 5, 52, "deploy_preview()"],
+    [5, 3, 68, "Preview ready"],
+    [3, 1, 70, "PR #482 opened"],
+    [1, 0, 72, "Fixed – PR #482 ready to merge"],
+  ];
+  const tone = ["#272727", "#347af7", "#a65cfa", "#15a9e3", "#757575", "#777"];
+  const more = [
+    "",
+    "1. Investigate the error.\n2. Set up the patch branch.\n3. Build and check a preview.",
+    "Reproduce a checkout with no cart items, then trace the error.",
+    "",
+    '{ "repo": "shop/web", "query": "emptyCart" }',
+    "Cart calculation · line 42\nCheckout · line 118\nCart tests · line 9",
+    "",
+    "An empty array leaves the cart total unset. The checkout still expects a number.",
+    "Use zero as the default total and cover the empty cart in a regression test.",
+    "branch: fix/empty-cart",
+    "The empty-cart test expected a zero total and got no value.",
+    "",
+    "Preview build completed. The empty cart now opens normally.",
+    "One extra test and a fallback value for the cart total.",
+    "",
+  ];
+  const spans = [
+    "1m 12s",
+    "",
+    "8s",
+    "5s",
+    "1s",
+    "1s",
+    "5s",
+    "8s",
+    "58s",
+    "18s",
+    "18s",
+    "16s",
+    "16s",
+    "58s",
+    "1m 12s",
+  ];
+  const [n, N] = state(1),
+    [open, O] = state(null),
+    [active, A] = state(0);
+  const trigger = useRef(null),
+    root = useRef(null),
+    dialog = useRef(null),
+    lines = useRef([]);
+  const fmt = (t) => Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0");
+  const started = useRef(null);
+  useEffect(() => {
+    const times = [
+      0, 635, 1535, 2335, 2685, 3485, 4285, 5185, 6085, 6985, 7885, 8885, 9785,
+      10785, 11685, 12585, 17205,
+    ];
+    if (started.current === null) started.current = performance.now() - 930;
+    let id;
+    function advance() {
+      if (n !== 15) {
+        N(n + 1);
+        return;
+      }
+      if (
+        root.current?.contains(document.activeElement) ||
+        root.current?.querySelector("button:hover,li:hover,[role=dialog]")
+      ) {
+        id = setTimeout(advance, 435);
+        return;
+      }
+      started.current = performance.now();
+      N(0);
+      A(0);
+    }
+    id = setTimeout(
+      advance,
+      Math.max(0, started.current + times[n + 1] - performance.now()),
+    );
+    return () => clearTimeout(id);
+  }, [n]);
+  useEffect(() => {
+    if (open === null) return;
+    function outside(e) {
+      if (
+        !dialog.current?.contains(e.target) &&
+        !trigger.current?.contains(e.target)
+      )
+        O(null);
+    }
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, [open]);
+  function show(el, id) {
+    trigger.current = el;
+    el.focus({ preventScroll: true });
+    O(open === id ? null : id);
+  }
+  function close() {
+    O(null);
+    trigger.current?.focus({ preventScroll: true });
+  }
+  const pos = [
+    0, 36, 102, 138, 174, 210, 246, 282, 326, 384, 420, 456, 492, 536, 572,
+  ];
+  const height = n ? pos[n - 1] + (n === 2 ? 44 : 36) + 20 : 20;
+  const x = (j) => 100 + 120 * j;
+  function working(j) {
+    return j === 1
+      ? n > 0 && n < 15
+      : j === 2
+        ? n >= 3 && n < 8
+        : j === 3
+          ? n === 4 || n === 5 || (n >= 9 && n < 14)
+          : j === 4
+            ? n === 5
+            : j === 5 && (n === 10 || n === 12);
+  }
+  function icon(j) {
+    return j === 5 ? (
+      <span aria-hidden="true">▲</span>
+    ) : j === 4 ? (
+      <span aria-hidden="true">
+        <G n={23} z={14} />
+      </span>
+    ) : (
+      <i
+        aria-hidden="true"
+        className={working(j) ? "sqWorking" : ""}
+        style={{ color: tone[j] }}
+      >
+        {Array.from({ length: 9 }, (_, k) => (
+          <b
+            key={k}
+            style={{
+              animationDelay: (Math.floor(k / 3) + (k % 3)) * 120 + "ms",
+              opacity: ["", "48", "457", "134578"][j].includes(String(k))
+                ? 0.08
+                : 1,
+            }}
+          />
+        ))}
+      </i>
+    );
+  }
+  const visible = rows.slice(0, n),
+    idx = open >= 6 ? open - 6 : -1,
+    info = rows[idx];
+  const busy = [0, 1, 1, 2, 3, 4, 3, 2, 1, 2, 3, 2, 3, 2, 1, 0][n];
+  function rowKey(e, j) {
+    const to = {
+      Home: 0,
+      End: n - 1,
+      ArrowUp: Math.max(0, j - 1),
+      ArrowDown: Math.min(n - 1, j + 1),
+    }[e.key];
+    if (to !== undefined) {
+      e.preventDefault();
+      A(to);
+      O(null);
+      lines.current[to]?.focus({ preventScroll: true });
+    }
+    if (["Enter", " "].includes(e.key)) {
+      e.preventDefault();
+      show(e.currentTarget, 6 + j);
+    }
+  }
+  const left = info
+    ? [
+        240, 415, 338, 405, 120, 506, 415, 357, 409, 268, 285, 268, 276, 404,
+        267,
+      ][idx]
+    : Math.min(512, Math.max(0, x(open) - 124));
+  const work = [
+    null,
+    [0, 14],
+    [2, 7],
+    [3, 6],
+    [4, 5],
+    [8, 13],
+    [9, 10],
+    [11, 12],
+  ].slice(1);
+  return (
+    <div
+      className="sqStage"
+      ref={root}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") {
+          e.stopPropagation();
+          if (info || dialog.current?.contains(e.target)) close();
+        }
+      }}
+    >
+      <div className="sqContent">
+        <div className="sqTitle">
+          <strong>{rows[0][3]}</strong>
+          {n === 15 ? (
+            <span style={{ color: "#e33" }}>1 failure</span>
+          ) : (
+            busy > 0 && <span style={{ color: "#287cfb" }}>{busy} working</span>
+          )}
+          <span>
+            {n} message{n !== 1 ? "s" : ""}
+          </span>
+          {n > 0 && <span>{fmt(rows[n - 1][2])}</span>}
+        </div>
+        <div className="sqPeople">
+          {names.map((s, j) => (
+            <button
+              key={s}
+              aria-label={s}
+              title={s}
+              aria-expanded={open === j}
+              onClick={(e) => show(e.currentTarget, j)}
+            >
+              {icon(j)}
+              {s}
+            </button>
+          ))}
+        </div>
+        <div className="sqField" style={{ height }}>
+          {[
+            [2, 7, "PAR", 198, 404],
+            [9, 12, "RETRY", 438, 284],
+          ].map(
+            ([a, b, label, l, w]) =>
+              n > a && (
+                <div
+                  className="sqGroup"
+                  key={label}
+                  style={{
+                    left: l,
+                    width: w,
+                    top: pos[a] - 18,
+                    height: pos[Math.min(n - 1, b)] - pos[a] + 56,
+                  }}
+                >
+                  <span>{label}</span>
+                </div>
+              ),
+          )}
+          {names.map((s, j) => (
+            <div key={s} className="sqDash" style={{ left: x(j) }} />
+          ))}
+          {work.map(([a, b], j) => {
+            const col = [1, 2, 3, 4, 3, 5, 5][j];
+            return (
+              n > a && (
+                <div
+                  key={a}
+                  className="sqDuration"
+                  style={{
+                    top: pos[a] + 25,
+                    height: Math.max(10, pos[Math.min(n - 1, b)] - pos[a]),
+                    left: x(col) - 3,
+                    color: tone[col],
+                  }}
+                />
+              )
+            );
+          })}
+          <ol>
+            {visible.map(([from, to, time, text], j) => {
+              const failed = j === 10,
+                reply = [5, 6, 7, 10, 12, 13, 14].includes(j),
+                self = from === to;
+              const color = failed ? "#f43a32" : tone[from],
+                left = Math.min(x(from), x(to)),
+                w = Math.abs(x(from) - x(to));
+              return (
+                <li
+                  key={j}
+                  ref={(el) => (lines.current[j] = el)}
+                  aria-label={
+                    (self ? names[from] : names[from] + " to " + names[to]) +
+                    ": " +
+                    text +
+                    (failed ? ", failed" : "") +
+                    ", " +
+                    fmt(time)
+                  }
+                  tabIndex={active === j ? 0 : -1}
+                  aria-expanded={open === j + 6}
+                  style={{
+                    top: pos[j],
+                    height: self ? 44 : 36,
+                    color,
+                    opacity: idx >= 0 && idx !== j ? 0.26 : 1,
+                  }}
+                  onFocus={() => A(j)}
+                  onKeyDown={(e) => rowKey(e, j)}
+                  onClick={(e) => show(e.currentTarget, j + 6)}
+                >
+                  <time>{fmt(time)}</time>
+                  <span
+                    className={
+                      "sqLine" + (self ? " self" : "") + (reply ? " reply" : "")
+                    }
+                    style={{ left: left + 4, width: self ? 17 : w - 8 }}
+                  >
+                    <i
+                      style={{
+                        animationDirection: from > to ? "reverse" : "normal",
+                      }}
+                    />
+                  </span>
+                  <span
+                    className="sqText"
+                    style={{
+                      left: self ? left + 30 : left + w / 2,
+                      transform: self ? "none" : "translateX(-50%)",
+                    }}
+                  >
+                    {text}
+                  </span>
+                  {failed && (
+                    <span className="sqError" style={{ left: left + 4 }}>
+                      ×
+                    </span>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+        {open !== null && (
+          <div
+            ref={dialog}
+            role="dialog"
+            aria-label={info ? info[3] : names[open]}
+            className="sqDialog"
+            style={{
+              left,
+              minHeight: info
+                ? [
+                    117, 185, 169, 117, 169, 185, 117, 185, 169, 153, 169, 117,
+                    169, 169, 117,
+                  ][idx]
+                : open === 0 || open === 5
+                  ? 138
+                  : 154,
+              top: info ? pos[idx] + (idx === 1 ? 72 : 65) : 74,
+            }}
+          >
+            <div>
+              {icon(info ? info[0] : open)}
+              {names[info ? info[0] : open]}
+              {info && info[0] !== info[1] && (
+                <>
+                  {" "}
+                  → {icon(info[1])}
+                  {names[info[1]]}
+                </>
+              )}
+              <button aria-label="Close" onClick={close}>
+                ×
+              </button>
+            </div>
+            {info ? (
+              <>
+                <div>{info[3]}</div>
+                <span>
+                  {idx === 10
+                    ? "Failed"
+                    : info[0] === info[1]
+                      ? "Note"
+                      : [5, 6, 7, 12, 13, 14].includes(idx)
+                        ? "Response"
+                        : "Call"}
+                </span>
+                {idx >= 2 && idx <= 7 && <span>PAR</span>}
+                {idx >= 9 && idx <= 12 && <span>RETRY</span>}
+                {more[idx] && <p className="sqNote">{more[idx]}</p>}
+                <p>
+                  Sent {fmt(info[2])}　
+                  {spans[idx] &&
+                    ([5, 6, 7, 10, 12, 13, 14].includes(idx)
+                      ? "Took "
+                      : "Answered in ") + spans[idx]}
+                </p>
+              </>
+            ) : (
+              <>
+                <span>
+                  {open === 0 ? "Person" : open > 3 ? "Tool" : "Agent"}
+                </span>
+                <p>{details[open]}</p>
+                <section>
+                  {["Sent", "Received"].map((s, k) => (
+                    <div key={s}>
+                      {s}
+                      <strong>
+                        {
+                          visible.filter((m) => m[k] === open && m[0] !== m[1])
+                            .length
+                        }
+                      </strong>
+                    </div>
+                  ))}
+                  {open > 0 && (
+                    <>
+                      <div>
+                        {open > 3 ? "Calls" : "Tasks"}
+                        <strong>
+                          {
+                            visible.filter(
+                              (m) =>
+                                m[1] === open && m[0] !== open && m[0] < open,
+                            ).length
+                          }
+                        </strong>
+                      </div>
+                      <div>
+                        Busy
+                        <strong>
+                          {Math.min(
+                            rows[n - 1]?.[2] || 0,
+                            [0, 72, 8, 63, 1, 34][open],
+                          )}
+                          s
+                        </strong>
+                      </div>
+                    </>
+                  )}
+                </section>
+              </>
+            )}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

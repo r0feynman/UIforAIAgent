@@ -12847,6 +12847,351 @@ main.wrap > footer {
   overflow: clip;
 }
 
+.xu .sqStage {
+  height: 790px;
+  background: #fafafa;
+  border-radius: 18px;
+  border: 1px solid #ddd;
+  font:
+    12px/16px Inter,
+    sans-serif;
+  letter-spacing: -0.01em;
+  color: #191919;
+  overflow: hidden;
+  padding: 44px 66px 0;
+}
+.sqContent {
+  position: relative;
+  width: 760px;
+}
+.sqTitle,
+.sqPeople,
+.sqPeople button,
+.sqDialog > div,
+.sqDialog button {
+  display: flex;
+  align-items: center;
+}
+.sqTitle {
+  gap: 10px;
+  height: 20px;
+  color: #929292;
+}
+.sqTitle strong {
+  margin-right: auto;
+  font-size: 13px;
+  color: #181818;
+  font-weight: 500;
+}
+.sqPeople {
+  display: grid;
+  grid-template-columns: repeat(6, 120px);
+  margin: 18px 0 8px;
+  padding-left: 40px;
+}
+.sqStage button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: inherit;
+}
+.sqPeople button {
+  height: 28px;
+  gap: 7px;
+  justify-self: center;
+  background: white;
+  border-radius: 7px;
+  box-shadow:
+    0 0 0 1px #00000009,
+    0 1px 3px #0001;
+  transition: box-shadow 0.16s ease;
+  padding: 0 8px;
+  font-weight: 500;
+}
+.sqPeople button:hover {
+  box-shadow:
+    0 0 0 1px #0002,
+    0 2px 4px #0001;
+}
+.sqStage :is(button, li):focus {
+  outline: 2px solid #428bff;
+  outline-offset: 2px;
+}
+.sqStage li:focus {
+  outline-offset: -2px;
+}
+.sqPeople button > i,
+.sqDialog > div > i {
+  display: grid;
+  grid-template-columns: repeat(3, 3px);
+  gap: 1.5px;
+}
+.sqStage i b {
+  background: currentColor;
+  width: 3px;
+  height: 3px;
+}
+.sqField,
+.sqStage ol {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  transition: height 360ms cubic-bezier(0.32, 0.72, 0.24, 1);
+}
+.sqStage li {
+  list-style: none;
+  position: absolute;
+  left: 0;
+  width: 100%;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+.sqGroup {
+  position: absolute;
+  border: 1px solid #eee;
+  border-radius: 7px;
+  background: #fff;
+  transition: height 0.36s cubic-bezier(0.32, 0.72, 0.24, 1);
+}
+.sqGroup span {
+  display: inline-block;
+  color: #858585;
+  border: 1px solid #eee;
+  margin: 2px 4px;
+  padding: 0 5px;
+  border-radius: 6px;
+  font:
+    10px/14px Inter,
+    sans-serif;
+}
+.sqDash {
+  position: absolute;
+  top: -8px;
+  bottom: 8px;
+  width: 1px;
+  background: repeating-linear-gradient(#0002 0 3px, transparent 3px 7px);
+}
+.sqDuration {
+  position: absolute;
+  width: 6px;
+  min-height: 5px;
+  border-radius: 2px;
+  border: 1px solid color-mix(in srgb, currentColor 33%, white);
+  background: color-mix(in srgb, currentColor 8%, white);
+  animation: sqIn 0.32s 0.12s cubic-bezier(0.32, 0.72, 0.24, 1) backwards;
+  transition: height 0.36s cubic-bezier(0.32, 0.72, 0.24, 1);
+}
+.sqLine {
+  position: absolute;
+  top: 25px;
+  border-top: 1px solid currentColor;
+  animation: sqDraw 0.58s cubic-bezier(0.32, 0.72, 0.24, 1) both;
+  opacity: 0.66;
+}
+.sqLine.reply {
+  border-top-style: dashed;
+}
+.sqLine.self {
+  border: 1px solid;
+  border-left: 0;
+  border-radius: 0 7px 7px 0;
+  top: 5px;
+  height: 25px;
+}
+.sqLine i {
+  display: block;
+  width: 100%;
+  height: 1px;
+  animation: sqGlow 0.42s 0.38s linear backwards;
+  background: linear-gradient(
+    to right,
+    transparent 35%,
+    currentColor,
+    transparent 65%
+  );
+  background-size: 260%;
+}
+.sqText {
+  position: absolute;
+  top: 2px;
+  padding: 1px 6px;
+  white-space: nowrap;
+  border-radius: 5px;
+  background: color-mix(in srgb, currentColor 9%, white);
+  animation: sqIn 0.46s cubic-bezier(0.32, 0.72, 0.24, 1) backwards;
+}
+.sqStage li:focus:hover[aria-expanded="false"] .sqText {
+  box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 24%, transparent);
+}
+.sqStage time {
+  position: absolute;
+  top: 17px;
+  left: 6px;
+  color: #aaa;
+  font-size: 11px;
+  animation: sqIn 0.62s 0.4s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+.sqStage li:nth-child(2) time {
+  top: 10px;
+}
+.sqStage li:nth-child(2) .sqText {
+  top: 9px;
+}
+.sqError {
+  position: absolute;
+  top: 17px;
+}
+.sqDialog {
+  position: absolute;
+  z-index: 4;
+  width: 248px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  border-radius: 10px;
+  background: white;
+  box-shadow:
+    0 12px 24px #0001,
+    0 0 0 1px #0001;
+  padding: 10px;
+  animation: sqIn 0.18s linear both;
+}
+.sqDialog > div {
+  gap: 7px;
+  font-weight: 500;
+}
+.sqDialog button {
+  margin-left: auto;
+  width: 22px;
+  height: 22px;
+  color: #777;
+  font-size: 15px;
+  border-radius: 5px;
+  justify-content: center;
+}
+.sqDialog button:hover {
+  background: #eee;
+}
+.sqDialog > span {
+  background: #eee;
+  border-radius: 5px;
+  padding: 1px 6px;
+  color: #777;
+  font-size: 11px;
+  align-self: start;
+}
+.xu .sqDialog p {
+  margin: 0;
+  color: #777;
+  line-height: 16px;
+  font-size: 12px;
+}
+.sqDialog section {
+  border-top: 1px solid #eee;
+  padding-top: 7px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  color: #888;
+  font-size: 11px;
+}
+.sqDialog strong {
+  display: block;
+  font-size: 12px;
+  color: #222;
+  font-weight: 500;
+}
+@keyframes sqIn {
+  from {
+    opacity: 0;
+    translate: 0 3px;
+  }
+}
+@keyframes sqDraw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes sqGlow {
+  0% {
+    background-position: 100%;
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    background-position: 0;
+    opacity: 0;
+  }
+}
+
+.xcomp .xu[data-motion="53"] {
+  padding: 0;
+}
+.sqPeople button {
+  padding-inline: 9px;
+}
+.sqStage .sqText {
+  transition:
+    background-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+.sqStage li:hover .sqText {
+  background-color: color-mix(in srgb, currentColor 14%, white);
+}
+.sqStage li[aria-expanded="true"] .sqText {
+  box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 45%, transparent);
+}
+.sqStage .sqDialog {
+  display: block;
+  padding: 9px 10px;
+}
+.sqDialog > div + div {
+  margin: 8px 0;
+}
+.sqDialog > span {
+  display: inline-block;
+  margin: 4px 5px 4px 0;
+}
+.sqStage .sqDialog p {
+  margin: 4px 0 0;
+}
+.sqDialog section {
+  margin-top: 8px;
+}
+.sqDialog .sqNote {
+  white-space: pre-line;
+}
+
+.sqStage .sqDialog {
+  padding-bottom: 8px;
+}
+.sqStage .sqDialog button {
+  margin-right: -4px;
+}
+.sqStage .sqPeople button:nth-child(5) {
+  padding-inline: 8px;
+}
+.sqStage .sqWorking b {
+  animation: sqLit 1.2s ease-in-out infinite;
+}
+@keyframes sqLit {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
 .xu {
   --in: 160ms;
   --out: 160ms;

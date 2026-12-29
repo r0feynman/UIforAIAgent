@@ -1608,8 +1608,53 @@ const cat = require("./catalog.json");
       (await root.textContent()).includes("Recording added to your message."),
     );
 
+    await go(53);
+    const seq = button("You");
+    await seq.press("Enter");
+    const seqPanel = root.getByRole("dialog", { name: "You" });
+    await seqPanel.waitFor();
+    await page.keyboard.press("Escape");
+    assert.ok(await seqPanel.isVisible());
+    await tap("Close");
+    assert.ok(await seq.evaluate((b) => document.activeElement === b));
+    await button("GitHub").click();
+    await button("Close").press("Enter");
+    assert.ok(
+      await button("GitHub").evaluate((b) => document.activeElement === b),
+    );
+    const messages = root.locator("li[tabindex]");
+    await messages.first().focus();
+    await messages.nth(14).waitFor({ timeout: 18000 });
+    await page.keyboard.press("End");
+    await page.keyboard.press("ArrowDown");
+    assert.ok(
+      await messages.nth(14).evaluate((b) => document.activeElement === b),
+    );
+    await page.keyboard.press("Home");
+    await page.keyboard.press("ArrowUp");
+    await page.keyboard.press("Space");
+    await root
+      .getByRole("dialog", { name: "Fix the checkout crash" })
+      .waitFor();
+    await page.keyboard.press("Tab");
+    assert.ok(
+      await button("Close").evaluate((b) => document.activeElement === b),
+    );
+    await page.keyboard.press("Escape");
+    assert.ok(
+      await messages.first().evaluate((b) => document.activeElement === b),
+    );
+    for (let j = 0; j < 15; j++) {
+      await messages.nth(j).press("Enter");
+      assert.equal(await messages.nth(j).getAttribute("aria-expanded"), "true");
+      await button("Close").press("Enter");
+      assert.ok(
+        await messages.nth(j).evaluate((b) => document.activeElement === b),
+      );
+    }
+
     assert.deepEqual(errors, []);
-    console.log("108 interaction scenarios passed");
+    console.log("110 interaction scenarios passed");
   } finally {
     await browser.close();
   }
