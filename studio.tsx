@@ -6685,7 +6685,14 @@ function FlowEditor() {
       "Ready",
     ];
   const [nodes, L] = state(() =>
-      initial.map((name, orig) => ({ name, orig, type: name })),
+      initial.map((name, orig) => ({
+        name,
+        orig,
+        type: name,
+        uid: orig,
+        from: [null, null, 0, 2, 3, 4, 4][orig],
+        outlet: orig === 5 ? "Yes" : orig === 6 ? "No" : "",
+      })),
     ),
     list = nodes.map((n) => n.name),
     [active, A] = state(-1),
@@ -6708,6 +6715,11 @@ function FlowEditor() {
     [show, Sh] = state(false),
     [pos, Pos] = state({}),
     [pick, J] = state(0);
+  const [pointerMenu, markPointer] = state(false),
+    seq = useRef(8),
+    [inspecting, inspect] = state(false),
+    [notice, notifyNode] = state(null),
+    [outlet, setOutlet] = state("");
   const drag = useRef(null),
     root = useRef(null),
     opener = useRef(null),
@@ -6720,25 +6732,34 @@ function FlowEditor() {
     Rn(-1);
     E(-1);
   }
-  function add(s, idx = list.length) {
-    const next = nodes.slice();
-    next.splice(
-      idx,
-      0,
-      typeof s === "string" ? { name: s, orig: -1, type: s } : { ...s },
-    );
+  function add(s, connect = false) {
+    const item =
+      typeof s === "string"
+        ? { name: s, orig: -1, type: s }
+        : { ...s, orig: -1 };
+    const id = ++seq.current;
+    const parent = connect ? nodes[insert] : null;
+    const next = [
+      ...nodes,
+      { ...item, uid: id, from: parent?.uid, outlet: connect ? outlet : "" },
+    ];
+    const target = next.length - 1;
     change(next);
-    A(idx);
-    J(idx);
+    A(target);
+    J(target);
     I(-1);
     Q("");
+    inspect(false);
+    notifyNode({ id, text: item.name + " added" });
     const previous = document.activeElement;
     requestAnimationFrame(() => {
       if (
         document.activeElement === previous ||
         document.activeElement === document.body
       )
-        root.current?.querySelector('[data-node="' + idx + '"]')?.focus();
+        root.current
+          ?.querySelector('[data-node="' + target + '"]')
+          ?.focus({ preventScroll: true });
     });
   }
   function undo(forward = false) {
@@ -6761,21 +6782,30 @@ function FlowEditor() {
   }
   function remove(j) {
     if (j < 0 || list.length === 1) return;
-    change(nodes.filter((_, k) => k !== j));
+    change(
+      nodes
+        .filter((_, k) => k !== j)
+        .map((n) =>
+          n.from === nodes[j].uid ? { ...n, from: null, outlet: "" } : n,
+        ),
+    );
     A(-1);
     J(0);
   }
-  function insertAt(e, j) {
+  function insertAt(e, j, side = "") {
+    markPointer(e.detail > 0);
     opener.current = e.currentTarget;
-    I(insert === j ? -1 : j);
+    I(insert === j && outlet === side ? -1 : j);
+    setOutlet(side);
     Q("");
-    A(-1);
+    A(j);
+    inspect(false);
     Me("");
   }
   function dismiss() {
+    opener.current?.focus({ preventScroll: true });
     I(-1);
     Me("");
-    requestAnimationFrame(() => opener.current?.focus());
   }
   const fit = () =>
     Z(
@@ -6796,12 +6826,323 @@ function FlowEditor() {
     Me(menu === title ? "" : title);
     I(-1);
   };
-  const flow = list.filter((_, j) => j !== 1 && j !== 6);
+  const [gap, rest] = state(false),
+    [panelHeight, setPanelHeight] = state(254),
+    [runTime, stamp] = state(""),
+    [serial, countRun] = state(0),
+    [expanded, expand] = state(true);
+  const runningNodes = [];
+  let current = nodes.find((n) => n.orig === 0);
+  while (current && !runningNodes.includes(current)) {
+    runningNodes.push(current);
+    current = nodes.find((n) => n.from === current.uid && n.outlet !== "No");
+  }
+  const flow = runningNodes.map((n) => n.name);
+  const duration = (n) => [11, 0, 1420, 318, 2, 204, 0][n.orig] ?? 154;
+  const displayMs = (n) => (n >= 1000 ? (n / 1000).toFixed(2) + "s" : n + "ms");
+  const cost = (n) => [0.1, 0, 2.4, 0.5, 0, 0.2, 0][n.orig] ?? 0.1;
+  const busy = run >= 0 && run < flow.length;
+  const finished = run >= flow.length && !!flow.length;
+  const completed = runningNodes.slice(0, Math.max(0, run + (gap ? 1 : 0)));
+  const elapsed = displayMs(completed.reduce((a, n) => a + duration(n), 0));
+  const credits = completed.reduce((a, n) => a + cost(n), 0).toFixed(2);
+  function testFlow() {
+    Sh(true);
+    U(4);
+    expand(true);
+    if (busy || !flow.length) return;
+    stamp(new Date().toTimeString().slice(0, 8));
+    countRun((v) => v + 1);
+    Rn(0);
+    rest(false);
+    inspect(false);
+    I(-1);
+    A(-1);
+  }
   useEffect(() => {
-    if (run < 0 || run >= flow.length) return;
-    const t = setTimeout(() => Rn((r) => r + 1), 520);
-    return () => clearTimeout(t);
-  }, [run, flow.length]);
+    if (!busy) return;
+    const id = setTimeout(
+      () => {
+        if (gap || run === flow.length - 1) {
+          Rn((n) => n + 1);
+          rest(false);
+        } else rest(true);
+      },
+      gap ? 525 : 1510,
+    );
+    return () => clearTimeout(id);
+  }, [run, gap, flow.length, busy]);
+  function badges(n, defaultLabel) {
+    const at = runningNodes.indexOf(n);
+    return at < 0 || run < at
+      ? defaultLabel
+      : run === at && !gap
+        ? "Running"
+        : displayMs(duration(n));
+  }
+  function resizeRun(e) {
+    if (e.button !== 0) return;
+    const y = e.clientY,
+      h = panelHeight;
+    const zoom =
+      root.current.getBoundingClientRect().width / root.current.offsetWidth;
+    const resize = (e) =>
+      setPanelHeight(
+        Math.min(625, Math.max(176, Math.round(h + (y - e.clientY) / zoom))),
+      );
+    const stop = () => {
+      window.removeEventListener("pointermove", resize);
+      window.removeEventListener("pointerup", stop);
+      window.removeEventListener("pointercancel", stop);
+    };
+    window.addEventListener("pointermove", resize);
+    window.addEventListener("pointerup", stop);
+    window.addEventListener("pointercancel", stop);
+  }
+  const runSteps = runningNodes
+    .slice(0, Math.max(0, run + (gap ? 2 : 1)))
+    .map((n, k) => {
+      const kind = labels[n.orig] || "Action",
+        done = k < completed.length,
+        total = displayMs(duration(n)),
+        price = cost(n).toFixed(2);
+      return (
+        <B
+          key={n.uid}
+          c="row runStep"
+          aria-label={
+            n.name +
+            ", " +
+            kind +
+            ", step " +
+            (k + 1) +
+            " of " +
+            flow.length +
+            ", " +
+            (done ? "done in " + total + ", " + price + " credits" : "running")
+          }
+          act={() => reveal(nodes.indexOf(n))}
+        >
+          <i>{done ? "✓" : "◌"}</i>
+          {n.name}
+          <small>{kind}</small>
+          <small>
+            {k + 1}/{flow.length}
+          </small>
+          {space}
+          {done ? total : "Running…"}
+          <span>{done ? price + " credits" : ""}</span>
+        </B>
+      );
+    });
+  const errors = nodes.filter(
+    (n) => n.orig === 1 || (n.orig < 0 && types.indexOf(n.type) < 4),
+  );
+  const previousStep = completed.at(-1);
+  const say = finished
+    ? "Test run finished: " + flow.length + " steps in " + elapsed
+    : busy
+      ? (previousStep
+          ? previousStep.name +
+            " done in " +
+            displayMs(duration(previousStep)) +
+            ". "
+          : "") +
+        "Running " +
+        flow[completed.length]
+      : "";
+  const runView = show && (
+    <div className="workflowRun" style={{ height: panelHeight }}>
+      <div
+        className="runSeparator"
+        tabIndex={0}
+        role="separator"
+        aria-orientation="horizontal"
+        aria-label="Resize run panel"
+        aria-valuenow={panelHeight}
+        aria-valuemin={176}
+        aria-valuemax={625}
+        onPointerDown={resizeRun}
+        onKeyDown={(e) => {
+          const value = {
+            ArrowUp: panelHeight + 24,
+            ArrowDown: panelHeight - 24,
+            Home: 176,
+            End: 625,
+          }[e.key];
+          if (value) {
+            e.preventDefault();
+            e.stopPropagation();
+            setPanelHeight(Math.min(625, Math.max(176, value)));
+          }
+        }}
+      />
+      <R>
+        <Tabs
+          kind="tab"
+          labels={"Payload|Triggers|Errors " + errors.length + "|Timeline|Runs"}
+          v={pane}
+          set={U}
+        />
+        {space}
+        <B aria-label="Close run panel" c="flat" act={() => Sh(false)}>
+          ×
+        </B>
+      </R>
+      <div className="runRows">
+        {pane === 0 ? (
+          <>
+            <small>TEST PAYLOAD</small>
+            <pre>
+              {JSON.stringify(
+                {
+                  user: {
+                    id: "usr_8f2k41",
+                    name: "Ada Brooks",
+                    email: "ada@example.test",
+                    domain: "example.test",
+                  },
+                  customer: { plan: "Pro", seats: 12 },
+                  signed_up_at: "2026-11-05T09:41:12.084Z",
+                },
+                null,
+                2,
+              )}
+            </pre>
+          </>
+        ) : pane === 1 ? (
+          nodes
+            .filter((n) => n.orig === 0 || errors.includes(n))
+            .map((n) => (
+              <B key={n.uid} c="row" act={() => reveal(nodes.indexOf(n))}>
+                {n.name}　{n.orig === 0 ? "Sign-up form" : "No source"}
+                {space}
+                {n.orig === 0 ? "Active" : "Not configured"}
+              </B>
+            ))
+        ) : pane === 2 ? (
+          errors.map((n) => (
+            <B key={n.uid} c="row" act={() => reveal(nodes.indexOf(n))}>
+              {n.name}　Has no source yet – runs skip it{space}Not configured
+            </B>
+          ))
+        ) : pane === 3 ? (
+          completed.map((n) => (
+            <R key={n.uid}>
+              <b>{n.name}</b>
+              <div
+                className="stepLength"
+                style={{ width: Math.max(2, duration(n) / 20) + "%" }}
+              />
+              {space}
+              {displayMs(duration(n))}
+            </R>
+          ))
+        ) : (
+          <>
+            <B c="row" aria-expanded={expanded} act={() => expand(!expanded)}>
+              <G n={expanded ? 15 : 21} z={12} />
+              Test run #{serial}
+              <small>{runTime}</small>
+              {space}
+              {elapsed}　{credits} credits
+            </B>
+            {expanded && runSteps}
+          </>
+        )}
+      </div>
+      <span role="status" className="runAnnouncement">
+        {say}
+      </span>
+      <R s={{ justifyContent: "center" }}>
+        <B disabled={busy} act={testFlow}>
+          {busy ? "Running…" : finished ? "Run again" : "Start test run"}
+        </B>
+      </R>
+    </div>
+  );
+
+  const choices =
+    menu === project
+      ? [
+          "Customer onboarding",
+          "Invoice processing",
+          "Support triage",
+          "New project",
+          "Project settings",
+        ]
+      : menu === branch
+        ? ["Main", "Staging", "enrich-v2", "New branch", "Compare changes"]
+        : [
+            "affectui",
+            "Personal",
+            "Organisation settings",
+            "Members",
+            "New organisation",
+          ];
+  const info =
+    menu === branch
+      ? ["Production", "Preview", "Draft · 2 changes"]
+      : menu === project
+        ? []
+        : ["Team · 12 members", "Free"];
+  const options = menu === project || menu === branch ? 3 : 2;
+  const currentMenu = choices.indexOf(menu);
+  function navigateChoices(e) {
+    const items = Array.from(
+      e.currentTarget.querySelectorAll("[role^=menuitem]"),
+    );
+    const j = items.indexOf(document.activeElement);
+    const index = {
+      Home: 0,
+      End: items.length - 1,
+      ArrowDown: (j + 1) % items.length,
+      ArrowUp: (j + items.length - 1) % items.length,
+    }[e.key];
+    if (index == null) return;
+    e.preventDefault();
+    e.stopPropagation();
+    items[index].focus();
+  }
+  const menus = menu && (
+    <Box
+      role="menu"
+      onKeyDown={navigateChoices}
+      c="nodePop workflowMenu appear"
+      s={{
+        left: menu === branch ? 316 : menu === project ? 137 : 9,
+        top: 43,
+        width: 338,
+      }}
+    >
+      {choices.map((s, j) => (
+        <B
+          key={s}
+          role={j < options ? "menuitemradio" : "menuitem"}
+          aria-checked={j < options ? j === currentMenu : undefined}
+          tabIndex={-1}
+          c="row"
+          autoFocus={j === Math.max(0, currentMenu)}
+          act={() => {
+            if (menu === project && j < 3) Pr(s);
+            if (menu === branch && j < 3) Br(s);
+            if (menu === "affectui" && j === 1)
+              notifyNode({ id: ++seq.current, text: "Switched to Personal" });
+            dismiss();
+          }}
+        >
+          <G n={j < options ? 1 : 3} />
+          <V>
+            {s === "affectui" ? "A affectui" : s}
+            {info[j] && <small>{info[j]}</small>}
+          </V>
+          {space}
+          {j === currentMenu && <G n={12} />}
+        </B>
+      ))}
+    </Box>
+  );
+
   useLayoutEffect(() => {
     if (insert >= 0) field.current?.focus();
   }, [insert]);
@@ -6821,6 +7162,7 @@ function FlowEditor() {
       e.preventDefault();
       e.stopPropagation();
       if (menu || insert >= 0) dismiss();
+      else if (inspecting) inspect(false);
       else if (show) Sh(false);
       else {
         A(-1);
@@ -6855,12 +7197,15 @@ function FlowEditor() {
       return;
     }
     if (j >= 0 && k === "a") {
-      insertAt(e, j);
+      e.preventDefault();
+      e.stopPropagation();
+      const plus = e.target.closest(".flowBranch")?.querySelector(".nodePlus");
+      if (plus) insertAt({ currentTarget: plus }, j, plus.dataset.outlet || "");
       return;
     }
     if (j >= 0 && ["e", "enter", " "].includes(k)) {
       e.preventDefault();
-      A(j);
+      reveal(j);
       return;
     }
     if (k === "delete" || k === "backspace") {
@@ -6879,15 +7224,188 @@ function FlowEditor() {
     e.stopPropagation();
     let from = drag.current;
     drag.current = null;
-    if (typeof from === "string") add(from, j);
-    else if (typeof from === "number" && from !== j) {
-      const n = [...nodes];
-      n.splice(Math.min(j, n.length - 1), 0, ...n.splice(from, 1));
-      change(n);
-      A(Math.min(j, n.length - 1));
+    if (typeof from === "string") add(from);
+    else if (typeof from === "number") {
+      const graph = root.current.querySelector(".graphSpace"),
+        b = graph.getBoundingClientRect();
+      const ratio = b.width / graph.offsetWidth;
+      const [x, y] = places.get(nodes[from].uid);
+      Pos((old) => ({
+        ...old,
+        [from]: [
+          Math.round((e.clientX - b.left) / ratio - 122 - x),
+          Math.round((e.clientY - b.top) / ratio - 65 - y),
+        ],
+      }));
+      A(from);
     }
   }
-  const leaf = (j) => j === 1 || j === 5 || j === list.length - 1;
+  const initialXY = [
+    [243, 20],
+    [540, 20],
+    [243, 155],
+    [243, 290],
+    [243, 425],
+    [98, 560],
+    [387, 560],
+  ];
+  const places = new Map(initialXY.map((p, i) => [i, p]));
+  let free = 0;
+  for (const n of nodes) {
+    if (n.orig !== -1) continue;
+    const base = places.get(n.from);
+    if (base)
+      places.set(n.uid, [
+        base[0] + (n.outlet === "Yes" ? -145 : n.outlet === "No" ? 145 : 0),
+        base[1] + 135,
+      ]);
+    else {
+      places.set(n.uid, [
+        540 + Math.floor(free / 3) * 286,
+        299 + (free % 3) * 147,
+      ]);
+      free++;
+    }
+  }
+  const location = (j) => {
+    const [x, y] = places.get(nodes[j].uid) || [540, 299];
+    const d = pos[j] || [0, 0];
+    return [x + d[0], y + d[1]];
+  };
+  const child = (j, side = "") =>
+    nodes.some((n) => n.from === nodes[j].uid && n.outlet === side);
+  const trace = nodes.map((n, j) => {
+    const parent = nodes.findIndex((x) => x.uid === n.from);
+    if (parent < 0) return null;
+    const [sx, sy] = location(parent),
+      [tx, ty] = location(j);
+    const x =
+        sx + 122 + (n.outlet === "Yes" ? -50 : n.outlet === "No" ? 50 : 0),
+      y = sy + 122;
+    const xx = tx + 122,
+      yy = ty + 22;
+    return (
+      <React.Fragment key={n.uid}>
+        <path
+          d={
+            "M" +
+            x +
+            " " +
+            y +
+            " C" +
+            x +
+            " " +
+            (y + 17) +
+            " " +
+            xx +
+            " " +
+            (yy - 17) +
+            " " +
+            xx +
+            " " +
+            yy
+          }
+        />
+        <circle cx={x} cy={y} r="4" />
+        <circle cx={xx} cy={yy} r="4" />
+      </React.Fragment>
+    );
+  });
+  const details = [
+    "Choose where events come from",
+    "Choose where events come from",
+    "Choose where events come from",
+    "Choose where events come from",
+    "Decide what to do next and call tools using a model",
+    "Send a request and pass the response to the next step",
+    "Calculate a value from the input",
+    "Extract fields from a document or spreadsheet",
+    "Check input data against a schema",
+    "plan = …",
+    "Collect results from multiple paths",
+    "Pause until a time or duration has passed",
+    "Repeat the next steps for each item",
+    "Insert or update a table row",
+    "Post a message to a person or channel",
+    "Choose a template and send an email",
+    "Post the result to a webhook and finish",
+    "End the workflow",
+  ];
+  const config = [
+    "auth.user_created",
+    "Any file",
+    "cron",
+    "POST /hooks",
+    "Auto",
+    "GET – no URL yet",
+    "math.eval",
+    "file.parse",
+    "schema.check",
+    "Yes → … · No → …",
+    "merge.all",
+    "delay",
+    "for.each",
+    "table · insert",
+    "No message yet",
+    "No message yet",
+    "POST url",
+    "end",
+  ];
+  const shift = Math.max(0, ...nodes.map((n, j) => location(j)[1] - 602));
+  const plus = (j, side = "") => {
+    const n = nodes[j];
+    if (n.type === "End" || child(j, side)) return null;
+    const expanded = insert === j && outlet === side;
+    return (
+      <button
+        type="button"
+        key={side}
+        className="nodePlus"
+        data-outlet={side}
+        style={side ? { left: side === "Yes" ? "25%" : "75%" } : undefined}
+        tabIndex={-1}
+        aria-haspopup="dialog"
+        aria-expanded={expanded}
+        aria-label={
+          "Add node after " + n.name + (side ? " (" + side + ")" : "")
+        }
+        onClick={(e) => insertAt(e, j, side)}
+      >
+        <span>＋</span>
+      </button>
+    );
+  };
+  const reveal = (j) => {
+    A(j);
+    inspect(true);
+  };
+  const editPosition = insert >= 0 && nodes[insert] ? location(insert) : null;
+  const menuPlace = editPosition
+    ? {
+        left: Math.max(
+          20,
+          Math.min(
+            818,
+            (open ? 207 : 9) +
+              (editPosition[0] +
+                122 +
+                (outlet === "Yes" ? -61 : outlet === "No" ? 61 : 0)) *
+                scale -
+              108,
+          ),
+        ),
+        top: Math.max(
+          12,
+          Math.min(
+            472,
+            58 +
+              (editPosition[1] - shift + 122) * scale +
+              (editPosition[1] - shift > 334 ? -308 : 37),
+          ),
+        ),
+      }
+    : {};
+
   const panel = (floating = false) => (
     <V c="nodePalette" s={{ padding: 9, gap: 2 }}>
       {!floating ? (
@@ -6907,7 +7425,7 @@ function FlowEditor() {
             let first = types
               .slice(4)
               .find((s) => s.toLowerCase().includes(q.toLowerCase()));
-            if (first && e.key === "Enter") add(first, insert + 1);
+            if (first && e.key === "Enter") add(first, true);
             if (e.key === "ArrowDown") {
               e.preventDefault();
               e.currentTarget.parentElement.querySelector("button")?.focus();
@@ -6919,7 +7437,29 @@ function FlowEditor() {
         floating &&
         (j < 4 || !s.toLowerCase().includes(q.toLowerCase())) ? null : (
           <React.Fragment key={s}>
-            {[0, 4, 9, 13].includes(j) && (
+            {floating &&
+              [4, 9, 13].some(
+                (a, b) =>
+                  a <= j &&
+                  j < [9, 13, 18][b] &&
+                  !types
+                    .slice(a, j)
+                    .some((x) => x.toLowerCase().includes(q.toLowerCase())),
+              ) && (
+                <small style={{ padding: "8px 6px 2px" }}>
+                  {j < 9 ? "TOOLS" : j < 13 ? "LOGIC" : "ACTIONS"}{" "}
+                  {
+                    types
+                      .slice(
+                        j < 9 ? 4 : j < 13 ? 9 : 13,
+                        j < 9 ? 9 : j < 13 ? 13 : 18,
+                      )
+                      .filter((x) => x.toLowerCase().includes(q.toLowerCase()))
+                      .length
+                  }
+                </small>
+              )}
+            {!floating && [0, 4, 9, 13].includes(j) && (
               <small style={{ padding: "8px 6px 2px" }}>
                 {
                   {
@@ -6954,14 +7494,14 @@ function FlowEditor() {
                       ? 0
                       : e.key === "End"
                         ? items.length - 1
-                        : (idx +
-                            (e.key === "ArrowDown" ? 1 : -1) +
-                            items.length) %
-                          items.length;
+                        : Math.min(
+                            items.length - 1,
+                            Math.max(0, idx + (e.key === "ArrowDown" ? 1 : -1)),
+                          );
                 items[n].focus();
                 if (!floating) K(n);
               }}
-              act={() => add(s, floating ? insert + 1 : list.length)}
+              act={() => add(s, floating)}
             >
               <G n={[3, 14, 6, 24, 8, 22][j % 6]} z={13} />
               {s}
@@ -6989,27 +7529,25 @@ function FlowEditor() {
                 : k < 13
                   ? "Logic"
                   : "Action"),
-      desc =
+      desc = badges(
+        nodes[j],
         status[orig] ||
-        (k < 4
-          ? "Not configured"
-          : k === 4
-            ? "0 tools"
-            : k === 5
-              ? "GET"
-              : k === 9
-                ? "2 paths"
-                : "Ready");
+          (k < 4
+            ? "Not configured"
+            : k === 4
+              ? "0 tools"
+              : k === 5
+                ? "GET"
+                : k === 9
+                  ? "2 paths"
+                  : "Ready"),
+      );
+    const [x, y] = location(j);
     return (
       <V
-        key={j}
+        key={nodes[j].uid}
         c="flowBranch"
-        s={{
-          position: "relative",
-          gap: 4,
-          width: 222,
-          transform: "translate(" + (pos[j] || [0, 0]).join("px,") + "px)",
-        }}
+        s={{ position: "absolute", gap: 4, width: 244, left: x, top: y }}
       >
         <small
           style={{
@@ -7037,13 +7575,13 @@ function FlowEditor() {
           onDragOver={(e) => e.preventDefault()}
           onDrop={(e) => drop(e, j)}
           onFocus={() => J(j)}
-          onClick={() => A(active === j ? -1 : j)}
+          onClick={() => reveal(j)}
           s={{
             width: "100%",
             padding: 9,
             gap: 5,
             borderColor:
-              j === active ? col[0] : flow[run] === s ? col[3] : line,
+              j === active ? "#458dff" : flow[run] === s ? col[3] : line,
           }}
         >
           <R>
@@ -7053,7 +7591,7 @@ function FlowEditor() {
             <small>{desc}</small>
           </R>
           <small className="trunc">
-            {hints[orig] || "Configure this step"}
+            {hints[orig] || details[k] || "Configure this step"}
           </small>
           <div
             className="trunc"
@@ -7072,20 +7610,18 @@ function FlowEditor() {
               "Yes → Notify team　 No → Create record",
               "New signup: {{user.name}}",
               "customers · insert",
-            ][orig] || "No configuration"}
+            ][orig] ||
+              config[k] ||
+              "No configuration"}
           </div>
         </Box>
-        {leaf(j) && (
-          <B
-            c="nodePlus"
-            tabIndex={-1}
-            aria-haspopup="dialog"
-            aria-expanded={insert === j}
-            aria-label={"Add node after " + s}
-            act={(e) => insertAt(e, j)}
-          >
-            ＋
-          </B>
+        {k === 9 || orig === 4 ? (
+          <>
+            {plus(j, "Yes")}
+            {plus(j, "No")}
+          </>
+        ) : (
+          plus(j)
         )}
       </V>
     );
@@ -7101,149 +7637,119 @@ function FlowEditor() {
             aria-expanded={menu === s}
             act={(e) => toggle(e, s)}
           >
-            {s} ⌄
+            {j === 0 && <b aria-hidden>A</b>}
+            {s}
+            {j === 0 ? (
+              <small aria-hidden>TEAM</small>
+            ) : j === 2 ? (
+              <small aria-hidden>
+                {branch === "Main"
+                  ? "PRODUCTION"
+                  : branch === "Staging"
+                    ? "PREVIEW"
+                    : "DRAFT"}
+              </small>
+            ) : null}
+            <G n={15} z={10} />
           </B>
         ))}
-        <B dark act={() => P(!published)}>
-          {published ? "Published" : "Publish"}
+        <B
+          dark
+          act={() => {
+            P(true);
+            notifyNode({ id: ++seq.current, text: "Published to Production" });
+          }}
+        >
+          Publish
         </B>
         {history.length > 0 && <B act={() => undo()}>Undo</B>}
         {redo.length > 0 && <B act={() => undo(true)}>Redo</B>}
       </R>
-      {menu && (
-        <Box
-          role="menu"
-          c="nodePop appear"
-          s={{ left: menu === branch ? 244 : 16, top: 42, width: 240 }}
-        >
-          {map(
-            menu === project
-              ? "Customer onboarding|Invoice processing|Support triage|New project|Project settings"
-              : menu === branch
-                ? "Main|Staging|enrich-v2|New branch|Compare changes"
-                : "Invite people|Workspace settings|Personal",
-            (s, j) => (
-              <B
-                key={s}
-                role="menuitem"
-                c="row"
-                autoFocus={j === 0}
-                act={() => {
-                  if (menu === project && j < 3) Pr(s);
-                  if (menu === branch && j < 3) Br(s);
-                  dismiss();
-                }}
-              >
-                {s}
-              </B>
-            ),
-          )}
-        </Box>
-      )}
+      {menus}
       <R s={{ alignItems: "stretch", gap: 0, flex: 1, minHeight: 0 }}>
         {open && panel()}
         <V
-          c="grow"
+          c="grow flowCanvas"
           role="group"
           aria-label="Workflow canvas"
           tabIndex={-1}
-          s={{
-            overflow: "auto",
-            padding: "10px 16px 82px",
-            gap: 0,
-            position: "relative",
-          }}
+          s={{ overflow: "auto", position: "relative" }}
           onDragOver={(e) => e.preventDefault()}
           onDrop={(e) => drop(e, list.length)}
         >
-          <V
-            s={{
+          <div
+            className="graphSpace"
+            style={{
               zoom: scale,
-              minWidth: 495,
-              gap: 10,
-              alignItems: "center",
-              paddingLeft: 58,
+              width: Math.max(
+                870,
+                ...nodes.map((n, j) => location(j)[0] + 290),
+              ),
+              height: Math.max(
+                740,
+                ...nodes.map((n, j) => location(j)[1] + 175 - shift),
+              ),
+              transform: "translateY(-" + shift + "px)",
             }}
           >
-            <R s={{ gap: 28, alignItems: "start" }}>
-              {node(0)}
-              {node(1)}
-            </R>
-            {[2, 3, 4].map((j) => (
-              <div key={j} style={{ marginRight: 250, position: "relative" }}>
-                {node(j)}
-              </div>
-            ))}
-            <R
-              s={{
-                gap: 28,
-                alignItems: "start",
-                transform: "translateX(-112px)",
-                position: "relative",
-              }}
+            <svg
+              className="graphWires"
+              aria-hidden
+              width="100%"
+              height="100%"
+              style={{ overflow: "visible" }}
             >
-              <svg
-                aria-hidden="true"
-                style={{
-                  position: "absolute",
-                  left: 105,
-                  top: -19,
-                  width: 262,
-                  height: 32,
-                  pointerEvents: "none",
-                }}
-                viewBox="0 0 262 32"
-              >
-                <path
-                  d="M117 0 C117 18 6 9 6 31 M117 0 C117 18 256 9 256 31"
-                  stroke="var(--line)"
-                  fill="none"
-                />
-              </svg>
-              {[5, 6].map(
-                (j) =>
-                  j < list.length && (
-                    <V key={j} s={{ gap: 3 }}>
-                      <button
-                        className="linkWire"
-                        tabIndex={-1}
-                        aria-label={
-                          "Connection from Branch (" +
-                          (j === 5 ? "Yes" : "No") +
-                          ") to " +
-                          list[j]
-                        }
-                        onClick={() => E(edge === j ? -1 : j)}
-                        style={{
-                          alignSelf: "center",
-                          width: 48,
-                          height: 10,
-                          fontSize: 9,
-                          background: edge === j ? col[0] : paper,
-                        }}
-                      >
-                        {j === 5 ? "YES" : "NO"}
-                      </button>
-                      {node(j)}
-                    </V>
-                  ),
-              )}
-            </R>
-            {list.slice(7).map((_, k) => node(k + 7))}
-          </V>
+              {trace}
+            </svg>
+            {nodes.map((n, j) =>
+              n.outlet && n.from === 4 ? (
+                <button
+                  type="button"
+                  key={n.uid}
+                  tabIndex={-1}
+                  className="linkWire"
+                  style={{
+                    position: "absolute",
+                    top: location(j)[1] - 2,
+                    left: location(j)[0] + (n.outlet === "Yes" ? 160 : 52),
+                    background: edge === j ? col[0] : paper,
+                  }}
+                  aria-label={
+                    "Connection from Branch (" + n.outlet + ") to " + n.name
+                  }
+                  onClick={() => E(edge === j ? -1 : j)}
+                >
+                  {n.outlet.toUpperCase()}
+                </button>
+              ) : null,
+            )}
+            {nodes.map((n, j) => node(j))}
+          </div>
         </V>
       </R>
+      {notice && (
+        <div
+          key={notice.id}
+          className="flowNotice"
+          role="status"
+          onAnimationEnd={() => notifyNode(null)}
+        >
+          <G n={12} z={12} />
+          {notice.text}
+        </div>
+      )}
       {insert >= 0 && (
         <Box
           role="dialog"
-          aria-label="Add node"
-          c="nodePop appear"
-          s={{ bottom: 64, left: "41%", padding: 0 }}
+          aria-label="Add a node here"
+          c={"nodePop addHere" + (pointerMenu ? " fromPointer" : "")}
+          s={{ ...menuPlace, padding: 0 }}
         >
           {panel(true)}
         </Box>
       )}
-      {active >= 0 && insert < 0 && (
+
+      {inspecting && active >= 0 && insert < 0 && (
         <Box c="nodePop appear" s={{ right: 12, top: 60, width: 225 }}>
           <Head a="Node details">
             <B aria-label="Close details" act={() => A(-1)}>
@@ -7261,7 +7767,7 @@ function FlowEditor() {
               )
             }
           />
-          <B act={() => add(nodes[active], active + 1)}>Duplicate</B>
+          <B act={() => add(nodes[active])}>Duplicate</B>
           <B disabled={list.length === 1} act={() => remove(active)}>
             Remove
           </B>
@@ -7276,8 +7782,8 @@ function FlowEditor() {
           onChange={(e) => T(e.target.value)}
         />
       )}
-      <R c="flowTools">
-        <B aria-label="Add node" act={() => O(true)}>
+      <R c="flowTools" s={{ bottom: show ? panelHeight + 14 : 13 }}>
+        <B aria-label="Add node" aria-pressed={open} act={() => O(!open)}>
           ＋
         </B>
         {["Select", "Comment"].map((s, j) => (
@@ -7309,56 +7815,13 @@ function FlowEditor() {
         </B>
         <B
           dark
-          aria-label={run >= 0 && run < flow.length ? "Stop" : "Run workflow"}
-          act={() => {
-            if (run >= 0 && run < flow.length) Rn(-1);
-            else {
-              Rn(0);
-              Sh(true);
-            }
-          }}
+          aria-label={busy && !gap ? "Running…" : "Run workflow"}
+          act={testFlow}
         >
-          <G n={run >= 0 && run < flow.length ? 26 : 27} />
+          <G n={busy ? 16 : 27} />
         </B>
       </R>
-      {show && (
-        <Box c="nodePop appear" s={{ right: 12, bottom: 62, width: 375 }}>
-          <Head a="Test run #1">
-            <B aria-label="Close run panel" act={() => Sh(false)}>
-              ×
-            </B>
-          </Head>
-          <Tabs
-            kind="tab"
-            labels="Payload|Triggers|Errors 1|Timeline|Runs"
-            v={pane}
-            set={U}
-          />
-          <Bar v={Math.max(0, (run / flow.length) * 100)} />
-          {(pane === 1
-            ? list.slice(0, 2)
-            : pane === 2
-              ? ["Document upload · Not configured"]
-              : pane === 4
-                ? ["Test run #1"]
-                : flow
-          ).map((s, j) => (
-            <R key={j}>
-              {s}
-              {space}
-              <small>
-                {run < 0
-                  ? "Stopped"
-                  : run > j
-                    ? "Done"
-                    : run === j
-                      ? "Running"
-                      : "Pending"}
-              </small>
-            </R>
-          ))}
-        </Box>
-      )}
+      {runView}
     </div>
   );
 }

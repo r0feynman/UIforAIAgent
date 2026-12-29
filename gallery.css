@@ -3967,6 +3967,300 @@ main.wrap > footer {
 .xu .autonomyLine button[aria-pressed="true"] {
   color: color-mix(in srgb, var(--ink) 52%, transparent);
 }
+/* editor57 */
+.xu .workflow .flowCanvas {
+  scrollbar-width: none;
+}
+.xu .workflow .graphSpace {
+  position: relative;
+  flex: none;
+}
+.xu .workflow .graphWires {
+  position: absolute;
+  inset: 0;
+  fill: none;
+  stroke: #8885;
+  stroke-width: 1.3;
+  pointer-events: none;
+}
+.xu .workflow .graphWires circle {
+  fill: var(--card);
+}
+.xu .workflow .linkWire {
+  padding: 1px 6px;
+  border: 0;
+  cursor: pointer;
+  color: var(--muted);
+  font: 500 9px/12px inherit;
+  border-radius: 4px;
+}
+.xu .workflow .flowBranch:after {
+  display: none;
+}
+.xu .workflow .flowBranch > small {
+  align-self: flex-start;
+  line-height: 18px;
+  padding: 0 6px;
+  border-radius: 3px;
+  background: color-mix(in srgb, currentColor 7%, transparent);
+}
+.xu .workflow .flowNode {
+  height: 100px;
+  gap: 6px !important;
+  border-radius: 9px;
+  box-shadow: none;
+}
+.xu .workflow .flowNode > div:first-child {
+  height: 22px;
+  gap: 7px;
+}
+.xu .workflow .flowNode > div:first-child small {
+  white-space: nowrap;
+  background: var(--soft);
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+.xu .workflow .flowNode > small {
+  margin-left: 26px;
+  font-size: 11px;
+  line-height: 15px;
+}
+.xu .workflow .flowNode > div:last-child {
+  height: 29px;
+  line-height: 19px;
+  margin-top: auto;
+}
+.xu .workflow .flowNode[aria-pressed="true"] {
+  animation: selectNode 260ms ease;
+}
+.xu .workflow .flowTools {
+  left: 60%;
+}
+.xu .workflow .nodePlus {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  width: 24px;
+  height: 24px;
+  position: absolute;
+  bottom: -32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  color: white;
+  box-shadow: none;
+  transition:
+    box-shadow 160ms ease,
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.xu .workflow .nodePlus span {
+  background: #087ce6;
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  line-height: 14px;
+  border-radius: 50%;
+}
+.xu .workflow .nodePlus:hover,
+.xu .workflow .nodePlus[aria-expanded="true"] {
+  box-shadow: 0 0 0 2px #278bfa33;
+  transform: translateX(-50%) scale(1.1);
+}
+.xu .workflow .nodePalette .row {
+  transition: background-color 120ms ease;
+}
+.xu .workflow .nodePalette .row:focus-visible {
+  outline-offset: -2px;
+}
+.xu .workflow .addHere {
+  width: 217px;
+  border-radius: 14px;
+  overflow: hidden;
+  animation: appearHere 200ms ease;
+}
+.xu .workflow .addHere .nodePalette {
+  width: 100%;
+  height: 306px;
+  border: 0;
+  scrollbar-width: none;
+  animation: appearHere 140ms ease;
+}
+.xu .workflow .addHere input {
+  width: 100%;
+  padding: 4px 12px;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+  height: 29px;
+  flex-shrink: 0;
+  outline: 0;
+}
+.xu .workflow .flowNotice {
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 7px;
+  background: #242424;
+  color: white;
+  font-size: 12px;
+  line-height: 16px;
+  padding: 8px 15px;
+  align-items: center;
+  border-radius: 20px;
+  box-shadow: var(--sh);
+  z-index: 4;
+  pointer-events: none;
+  animation: nodeAdded 2200ms ease;
+}
+@keyframes nodeAdded {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.96);
+  }
+  10%,
+  88% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+@keyframes selectNode {
+  from {
+    box-shadow: 0 0 0 6px #478ff62b;
+  }
+}
+@keyframes appearHere {
+  from {
+    opacity: 0.1;
+    transform: translateY(3px) scale(0.98);
+  }
+}
+.xu .workflow .wfHead small {
+  background: #80808019;
+  border-radius: 3px;
+  font-size: 9px;
+  font-weight: 500;
+  padding: 1px 5px;
+}
+/* runner59 */
+.xu .workflow .addHere .nodePalette {
+  animation: none;
+}
+.xu .workflow .addHere.fromPointer .nodePalette {
+  animation: appearHere 140ms ease;
+}
+.xu .workflow .addHere .nodePalette input,
+.xu .workflow .flowNode {
+  transition: none;
+}
+.xu .workflow .addHere .nodePalette input {
+  padding: 0 3px 0 20px;
+  height: 20px;
+  font-size: 12px;
+  border: none;
+}
+.xu .workflow .workflowMenu {
+  padding: 6px;
+  gap: 1px;
+  box-shadow: 0 5px 28px #3030301c;
+}
+.xu .workflow .workflowMenu .row {
+  justify-content: flex-start;
+  font-size: 18px;
+  line-height: 1.5;
+  padding: 10px 15px;
+  gap: 14px;
+  height: auto;
+  text-align: left;
+}
+.xu .workflow .workflowMenu .row:focus {
+  background: var(--soft);
+  outline: none;
+}
+.xu .workflow .workflowMenu .row small {
+  font-size: 16px;
+}
+.xu .workflow .workflowMenu .row .xv {
+  gap: 0;
+}
+.xu .workflow .workflowMenu [role="menuitemradio"] + [role="menuitem"] {
+  border-top: 1px solid var(--line);
+}
+.xu .workflow .wfHead b {
+  font-size: 10px;
+  padding: 2px 4px;
+  border-radius: 3px;
+  background: var(--ink);
+  color: var(--card);
+}
+.xu .workflow .workflowRun {
+  position: relative;
+  margin: 0 -8px -8px;
+  padding: 0 14px 10px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  z-index: 5;
+  background: var(--card);
+  border-top: 1px solid var(--line);
+  animation: showRun 220ms ease;
+}
+.xu .workflowRun .runSeparator {
+  touch-action: none;
+  cursor: ns-resize;
+  position: absolute;
+  inset: -4px 0 auto;
+  height: 8px;
+}
+.xu .workflowRun .runRows {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  border-top: 1px solid var(--line);
+  padding: 9px 4px;
+}
+.xu .workflowRun .runRows .xbtn.row {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 5px 10px;
+  gap: 10px;
+}
+.xu .workflowRun .runRows .xbtn.runStep {
+  padding-left: 36px;
+}
+.xu .workflowRun .runRows .runStep i {
+  color: #2e995b;
+}
+.xu .workflowRun .runStep span:last-child {
+  min-width: 115px;
+  text-align: right;
+}
+.xu .workflowRun .runRows pre {
+  font-size: 13px;
+}
+.xu .workflowRun .stepLength {
+  height: 7px;
+  background: #4187f5;
+  border-radius: 5px;
+}
+.xu .workflowRun .runAnnouncement {
+  position: absolute;
+  clip-path: inset(50%);
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+}
+@keyframes showRun {
+  from {
+    transform: translateY(35px);
+    opacity: 0.1;
+  }
+}
 
 .xu {
   --in: 160ms;

@@ -283,6 +283,9 @@ const cat = require("./catalog.json");
     await page.keyboard.press("Escape");
     await menuItem("Language").waitFor();
     await page.keyboard.press("Escape");
+    await page.evaluate(
+      () => new Promise((resolve) => requestAnimationFrame(() => resolve())),
+    );
     assert.ok(
       await button("AM Alex Morgan").evaluate(
         (b) => document.activeElement === b,
@@ -551,8 +554,85 @@ const cat = require("./catalog.json");
     await level("Always ask").click();
     await root.getByText("Every action waits for you").waitFor();
 
+    await page.goto("about:blank");
+    await go(265);
+    const libraryStart = button("New signup");
+    await libraryStart.focus();
+    await page.keyboard.press("ArrowUp");
+    assert.ok(await libraryStart.evaluate((b) => b === document.activeElement));
+    await page.keyboard.press("End");
+    await page.keyboard.press("ArrowDown");
+    assert.ok(
+      await button("End").evaluate((b) => b === document.activeElement),
+    );
+    await page.keyboard.press("Home");
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Enter");
+    await button("Schedule, Trigger, Not configured").waitFor();
+    assert.ok(
+      await button("Schedule, Trigger, Not configured").evaluate(
+        (b) => b === document.activeElement,
+      ),
+    );
+    assert.equal(await button("Close details").count(), 0);
+    await tap("Undo");
+    await button("Notify team, Action, Ready").press("a");
+    const searchNodes = root.getByRole("textbox", { name: "Search nodes" });
+    assert.equal(await searchNodes.inputValue(), "");
+    await page.keyboard.press("Escape");
+    assert.ok(
+      await button("Add node after Notify team").evaluate(
+        (b) => b === document.activeElement,
+      ),
+    );
+    await page.keyboard.press("Enter");
+    await searchNodes.fill("file");
+    await searchNodes.press("ArrowDown");
+    await page.keyboard.press("Enter");
+    await button("Add node after File parser").waitFor();
+    assert.equal(await button("Add node after Notify team").count(), 0);
+    await tap("Undo");
+    for (const title of ["Customer onboarding", "Main", "affectui"]) {
+      const trigger = root
+        .locator(".wfHead")
+        .getByRole("button", { name: title, exact: true });
+      await trigger.click();
+      await page.keyboard.press("ArrowDown");
+      await page.keyboard.press("End");
+      await page.keyboard.press("Home");
+      await page.keyboard.press("ArrowUp");
+      await page.keyboard.press("Escape");
+      assert.ok(await trigger.evaluate((b) => b === document.activeElement));
+    }
+    await tap("Run workflow");
+    await button("Run again").waitFor({ timeout: 16500 });
+    await root.getByText("Test run finished: 5 steps in 1.96s").waitFor();
+    for (const name of [
+      "Payload",
+      "Triggers",
+      "Errors 1",
+      "Timeline",
+      "Runs",
+    ]) {
+      const tab = root.getByRole("tab", { name, exact: true });
+      await tab.click();
+      assert.equal(await tab.getAttribute("aria-selected"), "true");
+    }
+    await tap("Close run panel");
+    await button("Create record, Action, Ready").press("Delete");
+    await button("Branch, Logic, 2ms")
+      .or(button("Branch, Logic, 2 paths"))
+      .first()
+      .press("a");
+    await searchNodes.press("Enter");
+    await button("AI Agent, Agent, 0 tools").waitFor();
+    const leftNode = await button("Notify team, Action, Ready").boundingBox();
+    const rightNode = await button("AI Agent, Agent, 0 tools").boundingBox();
+    assert.ok(leftNode.x + leftNode.width < rightNode.x);
+
     assert.deepEqual(errors, []);
-    console.log("41 interaction scenarios passed");
+    console.log("46 interaction scenarios passed");
   } finally {
     await browser.close();
   }
