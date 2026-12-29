@@ -26455,6 +26455,529 @@ main.wrap > footer {
   transform-origin: left center;
 }
 
+.xu[data-motion="166"] {
+  padding: 0;
+}
+.xu .acDesk {
+  height: 560px;
+  padding-top: 116px;
+  color: #171717;
+  font: 400 12px/16px Inter;
+  --acEase: cubic-bezier(0.32, 0.72, 0.24, 1);
+  --acEdge: 0 0 0 1px #0001, 0 1px 2px #0001;
+}
+.acHead,
+.acAgents,
+.acSpace {
+  width: 680px;
+  position: relative;
+  margin: auto;
+}
+.acHead,
+.acAgents,
+.acTitle,
+.acFooter,
+.acIO > div,
+.acCore > div {
+  display: flex;
+  align-items: center;
+}
+.acHead {
+  height: 22px;
+  color: #929292;
+  gap: 8px;
+  padding: 0 2px;
+}
+.acDesk strong {
+  font-weight: 500;
+  color: #101010;
+  font-size: 13px;
+}
+.acHead strong {
+  margin-right: auto;
+}
+.acHead > span:last-child {
+  min-width: 57px;
+  text-align: right;
+}
+.acGraph {
+  width: 16px;
+  height: 12px;
+  background:
+    linear-gradient(#aaa, #aaa) center/1px 12px no-repeat,
+    linear-gradient(#aaa, #aaa) center/16px 1px no-repeat;
+  position: relative;
+}
+.acGraph:before {
+  content: "";
+  position: absolute;
+  inset: 3px 5px;
+  background: #8b8b8b;
+  border-radius: 2px;
+  box-shadow:
+    6px 0 0 -1.5px #888,
+    -6px 0 0 -1.5px #888;
+}
+.acLive,
+.acFlag {
+  font: 500 11px/18px Inter;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #e7f4ff;
+  color: #008bfa;
+  border-radius: 4px;
+  padding: 0 5px;
+  white-space: nowrap;
+}
+.acLive {
+  margin-right: 20px;
+  transition:
+    opacity 0.2s,
+    transform 0.2s var(--acEase);
+}
+.acLive[style*="opacity: 0;"] {
+  transform: translateY(3px);
+}
+.acFlag[data-state="Failed"] {
+  background: #ffebe6;
+  color: #e34020;
+  line-height: 16px;
+}
+.acFlag[data-state="Done"] {
+  background: #e6f9f0;
+  color: #00964b;
+}
+.acFlag[data-state="Needs you"] {
+  background: #fff5df;
+  color: #b76e00;
+}
+.acFlag > i,
+.acLive > i {
+  width: 9px;
+  height: 9px;
+  border: 1.4px solid #008cff44;
+  border-right-color: #008cff;
+  border-radius: 50%;
+  animation: acRotate 0.76s infinite linear;
+}
+.acAgents {
+  margin-top: 10px;
+  height: 28px;
+  padding-left: 1px;
+  gap: 6px;
+}
+.xu .acDesk button {
+  padding: 0;
+  box-shadow: none;
+  background: none;
+  color: inherit;
+  font: 500 12px/16px Inter;
+  border-radius: 7px;
+  gap: 6px;
+}
+.xu .acAgents button {
+  background: #ededed;
+  color: #626262;
+  height: 28px;
+  transition:
+    background-color 0.16s,
+    color 0.16s,
+    box-shadow 0.16s;
+  padding: 0 6px;
+  justify-content: flex-start;
+}
+.xu .acAgents button:first-child {
+  width: 104.2px;
+}
+.xu .acAgents button:nth-child(2),
+.xu .acAgents button:nth-child(3) {
+  width: 74.4px;
+}
+.xu .acAgents button:last-child {
+  width: 82px;
+}
+.xu .acAgents button:hover {
+  background: #e6e6e6;
+  color: #222;
+}
+.xu .acAgents button[aria-selected="true"] {
+  background: white;
+  color: #181818;
+  box-shadow: var(--acEdge);
+}
+.acMark {
+  display: inline-grid;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  align-items: center;
+  justify-items: center;
+  box-shadow: var(--acEdge);
+  background: white;
+  border-radius: 5px;
+}
+.acMark[data-type^="tool"] {
+  width: 16px;
+  height: 16px;
+}
+.acMark[data-type="tool4"] {
+  color: #00b69d;
+}
+.acMark[data-type="tool5"] {
+  color: #189cff;
+}
+.acMark[data-type="tool7"] .acHash {
+  width: 3px;
+  height: 3px;
+  border-radius: 1px;
+  box-shadow:
+    0 -3px #35c5f0,
+    0 3px #2eb67d,
+    3px 0 #ecb22e,
+    -3px 0 #e01e5a;
+}
+.acSpace {
+  margin-top: 12px;
+  height: 290px;
+  transition: height 0.26s var(--acEase);
+}
+.acMap,
+.acWires,
+.acCore,
+.acDetail,
+.acIO,
+.acFooter,
+.acRows {
+  position: absolute;
+}
+.acMap {
+  inset: 0;
+  transition: opacity 0.2s;
+}
+.acCore {
+  width: 200px;
+  top: 145px;
+  left: 240px;
+  transform: translateY(-50%);
+  padding: 10px;
+  background: white;
+  box-shadow: var(--acEdge);
+  border-radius: 11px;
+  animation: acIn 0.3s both;
+}
+.acCore > div {
+  gap: 8px;
+}
+.acCore .acMark {
+  width: 22px;
+  height: 22px;
+}
+.acCore .acFlag {
+  margin-left: auto;
+  align-self: flex-start;
+}
+.acCore small {
+  display: block;
+  font: 400 11px/14px Inter;
+  color: #929292;
+}
+.acCore p {
+  font: 400 12px/16px Inter;
+  margin: 6px 0 0;
+  color: #666;
+}
+.xu .acDesk .acTool {
+  position: absolute;
+  width: 130px;
+  height: 46px;
+  display: grid;
+  grid-template-columns: 16px 1fr auto;
+  grid-template-rows: 16px 16px;
+  column-gap: 6px;
+  row-gap: 2px;
+  text-align: left;
+  padding: 6px 10px 6px 8px;
+  background: white;
+  box-shadow: var(--acEdge);
+  border-radius: 9px;
+  transition:
+    box-shadow 0.32s,
+    background-color 0.32s;
+  animation: acCard 0.44s both;
+}
+.xu .acDesk .acTool[aria-disabled="true"] {
+  background: #fafafa;
+  color: #999;
+  cursor: default;
+  box-shadow: 0 0 0 1px #0001;
+}
+.acTool[aria-disabled="true"] .acMark {
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+.acTool[aria-disabled="true"] .acLast {
+  color: #c4c4c4;
+}
+.acTool .acMark,
+.acLast {
+  transition:
+    filter 0.32s,
+    opacity 0.32s;
+}
+.xu .acTool[aria-disabled="false"]:hover {
+  box-shadow:
+    0 0 0 1px #008cff66,
+    0 4px 12px #0001;
+}
+.acToolName {
+  white-space: nowrap;
+}
+.acLast,
+.acCount {
+  color: #929292;
+  font: 400 11px/16px Inter;
+  white-space: nowrap;
+}
+.acLast {
+  grid-column: 2/-1;
+}
+.acLast .acFlag {
+  font-size: 10px;
+  line-height: 16px;
+}
+.acPulse {
+  animation: acFlow 1.25s infinite linear;
+}
+.acDetail {
+  inset: 0;
+  height: 312px;
+  overflow: hidden;
+  box-shadow: var(--acEdge);
+  background: white;
+  border-radius: 12px;
+}
+.acTitle {
+  height: 44px;
+  gap: 8px;
+  color: #929292;
+  padding: 0 12px 0 10px;
+  font-size: 13px;
+}
+.xu .acTitle button {
+  width: 24px;
+  height: 24px;
+}
+.acTitle span:last-child {
+  margin-left: auto;
+  font-size: 12px;
+}
+.acRows {
+  left: 14px;
+  top: 42px;
+  width: 286px;
+  max-height: 254px;
+  overflow: auto;
+}
+.xu .acRows button {
+  width: 100%;
+  height: 30px;
+  display: flex;
+  gap: 8px;
+  justify-content: flex-start;
+  padding: 0 8px;
+  color: #888;
+  margin-bottom: 2px;
+  transition: background-color 0.16s;
+}
+.xu .acRows button:hover,
+.xu .acTitle button:hover {
+  background: #f6f6f6;
+}
+.xu .acRows button[aria-pressed="true"] {
+  background: #f1f1f1;
+}
+.acRows svg,
+.acRows span {
+  flex: none;
+}
+.acRows code {
+  font:
+    500 11px/16px Consolas,
+    monospace;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #171717;
+  flex: 1;
+  text-align: left;
+}
+.acRows span {
+  font: 400 11px Inter;
+}
+.acEmpty {
+  padding-top: 100px;
+  text-align: center;
+  color: #888;
+}
+.acIO {
+  left: 314px;
+  top: 42px;
+  width: 354px;
+  max-height: 220px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.acIO > div {
+  font: 500 10px/16px Inter;
+  justify-content: space-between;
+  color: #929292;
+  letter-spacing: 0.25px;
+}
+.acIO > div span {
+  font: 400 11px Inter;
+  color: #aaa;
+}
+.xu .acIO pre,
+.xu .acIO textarea {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  display: block;
+  width: 100%;
+  margin: 6px 0 8px;
+  border-radius: 6px;
+  background: #f9f9f9;
+  color: #171717;
+  border: 1px solid #0001;
+  padding: 6px 9px;
+  font:
+    400 11px/17.5px Consolas,
+    monospace;
+  text-align: left;
+}
+.xu .acIO textarea {
+  height: 108px;
+  resize: none;
+  background: white;
+  outline: none !important;
+  box-shadow: none !important;
+}
+.acIO small {
+  display: block;
+  padding: 12px;
+  color: #999;
+}
+.xu .acIO pre[data-error="true"],
+.acFooter span {
+  color: #ee431a;
+}
+.acFooter {
+  bottom: 12px;
+  right: 12px;
+  height: 28px;
+  gap: 6px;
+}
+.xu .acFooter button {
+  height: 28px;
+  width: 78px;
+  background: #fafafa;
+  box-shadow: var(--acEdge);
+  font-size: 13px;
+  transition: background-color 0.16s;
+}
+.xu .acFooter button:last-child {
+  background: #212121;
+  color: white;
+  width: 79px;
+}
+.xu .acFooter button:hover {
+  background-color: #eee;
+}
+.xu .acFooter button:last-child:hover {
+  background-color: #333;
+}
+.xu .acFooter button:disabled {
+  opacity: 0.48;
+}
+.xu .acSpace:has(textarea) .acFooter button {
+  width: 63px;
+}
+.xu .acSpace:has(textarea) .acFooter button:last-child {
+  width: 61px;
+}
+@keyframes acFlow {
+  to {
+    stroke-dashoffset: -304;
+  }
+}
+@keyframes acRotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes acIn {
+  from {
+    opacity: 0;
+    filter: blur(3px);
+  }
+}
+
+.acEdge {
+  animation: acIn 0.46s both;
+}
+.acCore > div {
+  animation: acIn 0.2s both;
+}
+.acCore p {
+  animation: acCard 0.34s both;
+}
+.acCore:before,
+.acCore:after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 3px);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1px solid #79b9ff;
+  background: white;
+}
+.acCore:before {
+  left: -4px;
+}
+.acCore:after {
+  right: -4px;
+}
+.acDetail[data-leaving="true"] {
+  pointer-events: none;
+}
+.acDetail[data-leaving="true"] .acIO {
+  animation: acIn 0.12s reverse both;
+}
+.acTitle {
+  animation: acCard 0.18s both;
+}
+.acRows,
+.acIO,
+.acEmpty {
+  animation: acCard 0.22s 0.12s both;
+}
+.acRows,
+.acIO {
+  scrollbar-width: thin;
+}
+@keyframes acCard {
+  from {
+    opacity: 0;
+    translate: 0 3px;
+  }
+}
+
+.xu .acIO pre:last-child {
+  margin-bottom: 0;
+}
+
 .xu {
   --in: 160ms;
   --out: 160ms;

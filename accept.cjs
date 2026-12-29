@@ -3399,8 +3399,79 @@ const cat = require("./catalog.json");
       await date("Feb 9");
     }
 
+    await go(166);
+    {
+      const tab = (name) => root.getByRole("tab", { name, exact: true });
+      const tool = (name) =>
+        root
+          .getByRole("button", { name: new RegExp("^" + name + ",") })
+          .first();
+      const input = root.getByRole("textbox", { name: "Input to replay with" });
+      const history = root.locator("button[aria-pressed]");
+      await tab("Coder").press("ArrowLeft");
+      assert.equal(
+        await tab("Researcher").getAttribute("aria-selected"),
+        "true",
+      );
+      const blocked = tool("GitHub");
+      assert.equal(await blocked.getAttribute("aria-disabled"), "true");
+      await blocked.press("Enter");
+      assert.equal(await button("Back to the map").count(), 0);
+      await tool("Database").press("Enter");
+      await button("Back to the map").waitFor();
+      await root
+        .getByText("permission denied for table accounts", { exact: true })
+        .waitFor();
+      await tap("Edit input");
+      await input.fill("{");
+      assert.ok(await button("Run").isDisabled());
+      await root.getByText("Not valid JSON", { exact: true }).waitFor();
+      await input.fill('{"query":"example"}');
+      await tab("Researcher").click();
+      assert.equal(await input.inputValue(), '{"query":"example"}');
+      await tap("Cancel");
+      assert.ok(
+        await button("Edit input").evaluate(
+          (n) => n === document.activeElement,
+        ),
+      );
+      await tap("Edit input");
+      await input.fill('{"query":"preview"}');
+      await input.press("Control+Enter");
+      assert.equal(await history.count(), 2);
+      await button("Replay").waitFor();
+      assert.equal(await button("Replay").isDisabled(), true);
+      await page.waitForFunction(
+        () =>
+          document.querySelector(".detail .acFooter button:last-child")
+            ?.disabled === false,
+      );
+      await tap("Replay");
+      assert.equal(await history.count(), 3);
+      await history.first().press("End");
+      assert.equal(await history.last().getAttribute("aria-pressed"), "true");
+      await history.last().press("Home");
+      assert.equal(await history.first().getAttribute("aria-pressed"), "true");
+      await page.keyboard.press("Escape");
+      await button("Back to the map").waitFor({ state: "hidden" });
+      await page.waitForFunction(() =>
+        document.activeElement
+          ?.getAttribute("aria-label")
+          ?.startsWith("Database,"),
+      );
+      await tab("Coder").click();
+      await tool("Web search").press("Enter");
+      await root
+        .getByText("Coder hasn't called it yet", { exact: true })
+        .waitFor();
+      await tab("Writer").click();
+      assert.equal(await button("Back to the map").count(), 0);
+      await tab("Writer").press("End");
+      assert.equal(await tab("Analyst").getAttribute("aria-selected"), "true");
+    }
+
     assert.deepEqual(errors, []);
-    console.log("305 interaction scenarios passed");
+    console.log("317 interaction scenarios passed");
   } finally {
     await browser.close();
   }

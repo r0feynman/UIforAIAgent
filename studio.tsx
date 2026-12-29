@@ -1,3 +1,901 @@
+const accessNames = ["Researcher", "Coder", "Writer", "Analyst"];
+const accessModels = [
+  "Sonnet 5.5",
+  "GPT-6 Sol",
+  "Sonnet 5.5",
+  "Gemini 3.8 Pro",
+];
+const accessTasks = [
+  "Compare the pricing of five competitors",
+  "Build the pricing page and wire up checkout",
+  "Write the copy for the three plans",
+  "Sum up 120 G2 reviews that mention price",
+];
+const accessTools = [
+  "GitHub",
+  "Terminal",
+  "Stripe",
+  "Figma",
+  "Database",
+  "Web search",
+  "Notion",
+  "Slack",
+  "HubSpot",
+];
+const accessDetail = [
+  "acme/web",
+  "Sandbox shell",
+  "Test mode",
+  "Pricing file",
+  "Postgres replica",
+  "Search API",
+  "Launch workspace",
+  "#launch, #pricing",
+  "CRM, read only",
+];
+const accessRights = [
+  [4, 5, 6, 7, 8],
+  [0, 1, 2, 3, 4, 5],
+  [3, 5, 6, 7],
+  [4, 6, 8],
+];
+type AccessRow = {
+  time: string;
+  data: unknown;
+  output: unknown;
+  duration: string;
+  start: number;
+  finish: number;
+  replay?: boolean;
+};
+const accessRecords: AccessRow[][][] = [
+  [
+    [],
+    [],
+    [],
+    [],
+    [
+      {
+        time: "2:31",
+        data: { sql: "select plan, count(*) from accounts group by plan" },
+        output: "permission denied for table accounts",
+        duration: "340ms",
+        start: -39,
+        finish: 0,
+      },
+    ],
+    [
+      {
+        time: "3:20",
+        data: { query: "vercel pro plan price per seat" },
+        output: { results: 7, top: "vercel.com/pricing" },
+        duration: "5.2s",
+        start: 4,
+        finish: 6,
+      },
+      {
+        time: "1:03",
+        data: { query: "notion plans 2026" },
+        output: { results: 6, top: "notion.com/pricing" },
+        duration: "920ms",
+        start: -127,
+        finish: 0,
+      },
+      {
+        time: "0:41",
+        data: { query: "linear pricing per seat" },
+        output: { results: 8, top: "linear.app/pricing" },
+        duration: "880ms",
+        start: -149,
+        finish: 0,
+      },
+    ],
+    [
+      {
+        time: "1:28",
+        data: { query: "Competitor pricing" },
+        output: { pages: ["Pricing teardown", "Q3 win/loss"] },
+        duration: "610ms",
+        start: -102,
+        finish: 0,
+      },
+    ],
+    [
+      {
+        time: "3:41",
+        data: {
+          channel: "#pricing",
+          text: "Teardown of five competitors is in Notion",
+        },
+        output: { ok: true, ts: "1730.4388" },
+        duration: "5.2s",
+        start: 12,
+        finish: 14,
+      },
+    ],
+    [
+      {
+        time: "2:00",
+        data: { stage: "closed lost", reason: "price" },
+        output: { deals: 38, avg_seats: 12 },
+        duration: "1.4s",
+        start: -70,
+        finish: 0,
+      },
+    ],
+  ],
+  [
+    [
+      {
+        time: "2:20",
+        data: { path: "app/pricing/page.tsx", lines: 184 },
+        output: { sha: "4b1e09a" },
+        duration: "520ms",
+        start: -50,
+        finish: 0,
+      },
+      {
+        time: "0:52",
+        data: { branch: "pricing-page", from: "main" },
+        output: { ref: "refs/heads/pricing-page" },
+        duration: "450ms",
+        start: -138,
+        finish: 0,
+      },
+      {
+        time: "4:02",
+        data: { pull_request: "Pricing page", base: "main" },
+        output: { number: 482, checks: "passing" },
+        duration: "7.8s",
+        start: 20,
+        finish: 23,
+      },
+      {
+        time: "3:31",
+        data: { commit: "Apply coupon codes at checkout", files: 3 },
+        output: { sha: "9f3c2e1" },
+        duration: "5.2s",
+        start: 8,
+        finish: 10,
+      },
+    ],
+    [
+      {
+        time: "3:15",
+        data: { cmd: "npm test -- checkout" },
+        output: { passed: 14, failed: 0 },
+        duration: "10s",
+        start: 2,
+        finish: 6,
+      },
+      {
+        time: "3:02",
+        data: { cmd: "npm test -- checkout" },
+        output: "2 of 14 tests failed – coupon codes aren't applied",
+        duration: "21s",
+        start: -8,
+        finish: 0,
+      },
+    ],
+    [
+      {
+        time: "1:37",
+        data: { product: "prod_pro", active: true },
+        output: [
+          { id: "price_monthly", unit_amount: 1900 },
+          { id: "price_yearly", unit_amount: 18000 },
+        ],
+        duration: "730ms",
+        start: -93,
+        finish: 0,
+      },
+      {
+        time: "3:46",
+        data: { coupon: "LAUNCH20", percent_off: 20, duration: "once" },
+        output: { id: "LAUNCH20", valid: true },
+        duration: "5.2s",
+        start: 14,
+        finish: 16,
+      },
+    ],
+    [
+      {
+        time: "1:10",
+        data: { frame: "Pricing / Desktop" },
+        output: { node: "412:96", layers: 38 },
+        duration: "1.2s",
+        start: -120,
+        finish: 0,
+      },
+    ],
+    [
+      {
+        time: "2:44",
+        data: { sql: "select count(*) from coupons where active" },
+        output: [{ count: 3 }],
+        duration: "280ms",
+        start: -26,
+        finish: 0,
+      },
+    ],
+    [],
+    [],
+    [],
+    [],
+  ],
+  [
+    [],
+    [],
+    [],
+    [
+      {
+        time: "3:57",
+        data: { layer: "Plan / Name", text: "Scale" },
+        output: { updated: 3 },
+        duration: "5.2s",
+        start: 18,
+        finish: 20,
+      },
+    ],
+    [],
+    [],
+    [
+      {
+        time: "1:16",
+        data: { page: "Plan names" },
+        output: { blocks: 14, comments: 3 },
+        duration: "540ms",
+        start: -114,
+        finish: 0,
+      },
+      {
+        time: "3:36",
+        data: { page: "Plan names", text: "Starter, Team, Scale" },
+        output: { ok: true },
+        duration: "5.2s",
+        start: 10,
+        finish: 12,
+      },
+    ],
+    [
+      {
+        time: "2:13",
+        data: {
+          channel: "#launch",
+          text: "Formal or friendly plan names? Both drafts are in Notion.",
+        },
+        output: { ok: true, ts: "1730.4211" },
+        duration: "390ms",
+        start: -57,
+        finish: 0,
+      },
+    ],
+    [],
+  ],
+  [
+    [],
+    [],
+    [],
+    [],
+    [
+      {
+        time: "3:26",
+        data: { sql: "select theme, count(*) from reviews group by theme" },
+        output: [
+          { theme: "price", count: 41 },
+          { theme: "seats", count: 22 },
+        ],
+        duration: "7.8s",
+        start: 6,
+        finish: 9,
+      },
+    ],
+    [],
+    [
+      {
+        time: "3:52",
+        data: { page: "Review summary", blocks: 9 },
+        output: { url: "notion.so/review-summary" },
+        duration: "5.2s",
+        start: 16,
+        finish: 18,
+      },
+    ],
+    [],
+    [
+      {
+        time: "0:58",
+        data: { tickets: "tag:pricing", limit: 120 },
+        output: { tickets: 120, negative: 41 },
+        duration: "2.1s",
+        start: -132,
+        finish: 0,
+      },
+    ],
+  ],
+];
+function AccessMap() {
+  const [agent, selectAgent] = state(1),
+    [detail, selectDetail] = state(-1),
+    [target, selectRow] = state("");
+  const [phase, clock] = state(0),
+    [reruns, update] = state<Record<string, AccessRow[]>>({});
+  const [draft, edit] = state<string | null>(null),
+    [over, highlight] = state(-1);
+  const [leaving, leave] = state(false);
+  const restore = useRef(-1),
+    panel = useRef<HTMLElement | null>(null);
+  const [shownCount, showCount] = state(1);
+  const stage = useRef<HTMLDivElement>(null),
+    epoch = useRef(0);
+  const back = useRef<HTMLButtonElement>(null),
+    input = useRef<HTMLTextAreaElement>(null);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]),
+    tools = useRef<(HTMLButtonElement | null)[]>([]),
+    buttons = useRef<(HTMLButtonElement | null)[]>([]);
+  const cycle = 24300;
+  useEffect(() => {
+    epoch.current = performance.now();
+    let timer: ReturnType<typeof setTimeout>;
+    function tick() {
+      const elapsed = performance.now() - epoch.current;
+      if (elapsed >= cycle) {
+        epoch.current += cycle * Math.floor(elapsed / cycle);
+        update({});
+        selectRow("");
+      }
+      const current = Math.floor((performance.now() - epoch.current) / 900);
+      clock(current);
+      timer = setTimeout(
+        tick,
+        Math.max(
+          1,
+          Math.ceil(epoch.current + (current + 1) * 900 - performance.now()),
+        ),
+      );
+    }
+    tick();
+    return () => clearTimeout(timer);
+  }, []);
+  const data = accessRecords[agent];
+  const histories = accessTools.map((_, j) =>
+    [
+      ...(reruns[agent + "-" + j] || []),
+      ...data[j].filter((t) => t.start <= phase),
+    ].sort((a, b) => b.start - a.start),
+  );
+  const rows = detail < 0 ? [] : histories[detail];
+  const active = Math.max(
+    0,
+    rows.findIndex((t) => t.time === target),
+  );
+  const call = rows[active];
+  const pending = (r: AccessRow) => r.finish > phase;
+  const activeCount = histories.filter((list) => list.some(pending)).length;
+  const running = activeCount > 0;
+  useEffect(() => {
+    if (!activeCount || activeCount === shownCount) return;
+    if (activeCount > shownCount) {
+      showCount(activeCount);
+      return;
+    }
+    const task = setTimeout(() => showCount(activeCount), 290);
+    return () => clearTimeout(task);
+  }, [activeCount, shownCount]);
+  const count = histories.reduce((n, list) => n + list.length, 0);
+  const status = running
+    ? "Running"
+    : agent === 2
+      ? "Needs you"
+      : phase >= (agent === 1 ? 23 : 20)
+        ? "Done"
+        : "Running";
+  const flag = (s: string) => (
+    <span className="acFlag" data-state={s}>
+      {s === "Running" && <i />}
+      {s}
+    </span>
+  );
+  const timeText = (seconds: number) =>
+    Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
+  const countText = (n: number) => n + (n === 1 ? " call" : " calls");
+  const json = (v: unknown) => JSON.stringify(v, null, 2);
+  const label = (v: unknown) =>
+    v && typeof v === "object"
+      ? Object.entries(v)
+          .map(([k, x]) => k + ": " + JSON.stringify(x))
+          .join(", ") || JSON.stringify(v)
+      : JSON.stringify(v);
+  function mark(n: number, tool = false) {
+    const id = (tool ? [1, -1, 12, 5, -1, -1, 3, -1, 15] : [0, -1, 0, 7])[n];
+    return (
+      <i
+        aria-hidden="true"
+        className="acMark"
+        data-type={tool ? "tool" + n : "agent" + n}
+      >
+        {tool && n === 3 ? (
+          <svg viewBox="0 0 8 12" width="8" height="11">
+            <rect x="0" y="0" width="6" height="4" rx="2" fill="#f24e1e" />
+            <rect x="0" y="4" width="6" height="4" rx="2" fill="#a259ff" />
+            <circle cx="6" cy="2" r="2" fill="#ff7262" />
+            <circle cx="6" cy="6" r="2" fill="#1abcfe" />
+            <circle cx="2" cy="10" r="2" fill="#0acf83" />
+          </svg>
+        ) : tool && n === 2 ? (
+          <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
+            <rect x="0" y="0" width="12" height="12" rx="3" fill="#635bff" />
+            <path
+              d="M8.4 3.8C6.2 2.8 4 3.3 4 4.5S8 5.9 8 7.4C8 9 5.2 9 3.5 8.2"
+              stroke="white"
+              strokeWidth="1.8"
+            />
+          </svg>
+        ) : id !== -1 ? (
+          <Brand n={id} z={tool ? 10 : 12} />
+        ) : !tool ? (
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+          >
+            {Array.from({ length: 6 }, (_, k) => (
+              <ellipse
+                key={k}
+                cx="8"
+                cy="5.5"
+                rx="4"
+                ry="4.4"
+                transform={"rotate(" + k * 60 + " 8 8)"}
+              />
+            ))}
+          </svg>
+        ) : n === 5 ? (
+          <G n={0} z={11} />
+        ) : n === 7 ? (
+          <span className="acHash" />
+        ) : (
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 16 16"
+            stroke="currentColor"
+            fill="none"
+            strokeWidth="1.2"
+            strokeLinecap="round"
+          >
+            {n === 4 ? (
+              <>
+                <ellipse cx="8" cy="4" rx="4.5" ry="2" />
+                <path d="M3.5 4v8a4.5 2 0 0 0 9 0V4M3.5 8a4.5 2 0 0 0 9 0" />
+              </>
+            ) : (
+              <path d="M2.5 3.5h11v9h-11zM5 6l1.5 1.5L5 9M8.5 9h2" />
+            )}
+          </svg>
+        )}
+      </i>
+    );
+  }
+  function choose(k: number, keyboard = false) {
+    if (agent === k) return;
+    leave(false);
+    selectAgent(k);
+    selectDetail(-1);
+    edit(null);
+    selectRow("");
+    highlight(-1);
+    if (keyboard) tabs.current[k]?.focus({ preventScroll: true });
+  }
+  function open(k: number) {
+    if (!accessRights[agent].includes(k)) return;
+    selectRow("");
+    edit(null);
+    selectDetail(k);
+    highlight(-1);
+  }
+  function close() {
+    if (detail >= 0) leave(true);
+  }
+  useEffect(() => {
+    if (!leaving || detail < 0) return;
+    const timer = setTimeout(() => {
+      restore.current = detail;
+      leave(false);
+      selectDetail(-1);
+      selectRow("");
+      edit(null);
+    }, 289);
+    return () => clearTimeout(timer);
+  }, [leaving, detail]);
+  useEffect(() => {
+    if (detail >= 0) back.current?.focus({ preventScroll: true });
+    else if (restore.current >= 0) {
+      tools.current[restore.current]?.focus({ preventScroll: true });
+      restore.current = -1;
+    }
+  }, [detail]);
+  useEffect(() => {
+    if (detail < 0 || !panel.current) return;
+    const x = detail < 5 ? -275 : 275;
+    const y = detail < 5 ? detail * 58 - 127 : (detail - 5) * 58 - 98;
+    const small = "translate(" + x + "px," + y + "px) scale(.19,.15)";
+    const from = { transform: small, borderRadius: "40px" };
+    const to = {
+      transform: "translate(0px,0px) scale(1,1)",
+      borderRadius: "12px",
+    };
+    const anim = panel.current.animate(leaving ? [to, from] : [from, to], {
+      duration: leaving ? 289 : 340,
+      easing: "cubic-bezier(.32,.72,.24,1)",
+      fill: "both",
+    });
+    return () => anim.cancel();
+  }, [detail, leaving]);
+  useEffect(() => {
+    if (draft !== null) input.current?.focus({ preventScroll: true });
+  }, [draft !== null, !!call]);
+  let valid = true;
+  if (draft !== null)
+    try {
+      JSON.parse(draft);
+    } catch {
+      valid = false;
+    }
+  function play() {
+    if (!call || !valid || pending(call)) return;
+    const key = agent + "-" + detail;
+    const seconds = Math.round(190 + phase * 2.6);
+    const time = timeText(seconds);
+    const row: AccessRow = {
+      data: draft === null ? call.data : JSON.parse(draft),
+      time,
+      output: typeof call.output === "string" ? { ok: true } : call.output,
+      start: phase,
+      finish: phase + 2,
+      duration: "5.2s",
+      replay: true,
+    };
+    update((v) => ({ ...v, [key]: [row, ...(v[key] || [])] }));
+    selectRow("");
+    edit(null);
+  }
+  function pick(k: number, focus = false) {
+    if (!rows[k]) return;
+    selectRow(rows[k].time);
+    edit(null);
+    if (focus) buttons.current[k]?.focus({ preventScroll: true });
+  }
+  function tool(n: string, k: number) {
+    const enabled = accessRights[agent].includes(k),
+      list = histories[k],
+      item = list[0],
+      busy = item && pending(item),
+      failed = item && typeof item.output === "string";
+    const mode = !enabled
+      ? "no access"
+      : !item
+        ? "not used yet"
+        : busy
+          ? "running"
+          : failed
+            ? "failed"
+            : "used";
+    return (
+      <button
+        className="acTool"
+        key={k}
+        ref={(el) => {
+          tools.current[k] = el;
+        }}
+        aria-disabled={!enabled}
+        tabIndex={enabled ? 0 : -1}
+        aria-label={
+          n +
+          ", " +
+          mode +
+          (enabled ? ", " + countText(list.length) + " – open its calls" : "")
+        }
+        style={{
+          left: k < 5 ? 0 : 550,
+          top: k < 5 ? 6 + 58 * k : 35 + 58 * (k - 5),
+          animationDelay: 140 + (k % 5) * 45 + "ms",
+        }}
+        onMouseEnter={() => {
+          if (enabled) highlight(k);
+        }}
+        onMouseLeave={() => highlight(-1)}
+        onClick={() => open(k)}
+      >
+        {mark(k, true)}
+        <span className="acToolName">{n}</span>
+        {item && <span className="acCount">{list.length}×</span>}
+        <span className="acLast">
+          {!enabled
+            ? "No access"
+            : !item
+              ? "Not used yet"
+              : busy
+                ? flag("Running")
+                : failed
+                  ? flag("Failed")
+                  : "Last call " + item.duration}
+        </span>
+      </button>
+    );
+  }
+  const disabled = !!call && pending(call);
+  return (
+    <div
+      className="isDesk acDesk"
+      ref={stage}
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && detail >= 0) {
+          e.preventDefault();
+          e.stopPropagation();
+          if (draft !== null) edit(null);
+          else close();
+        }
+      }}
+    >
+      <div className="acHead">
+        <span className="acGraph" aria-hidden="true" />
+        <strong>Tool access</strong>
+        <span className="acLive" style={{ opacity: running ? 1 : 0 }}>
+          <i />
+          {shownCount} running
+        </span>
+        <span>{accessRights[agent].length}/9 tools</span>
+        <span>· {countText(count)}</span>
+      </div>
+      <div className="acAgents" role="tablist">
+        {accessNames.map((s, k) => (
+          <button
+            role="tab"
+            key={k}
+            ref={(el) => {
+              tabs.current[k] = el;
+            }}
+            aria-selected={agent === k}
+            tabIndex={agent === k ? 0 : -1}
+            onClick={() => choose(k)}
+            onKeyDown={(e) => {
+              const move: Record<string, number> = {
+                ArrowLeft: Math.max(k - 1, 0),
+                ArrowRight: Math.min(3, k + 1),
+                Home: 0,
+                End: 3,
+              };
+              if (e.key in move) {
+                e.preventDefault();
+                choose(move[e.key], true);
+              }
+            }}
+          >
+            {mark(k)}
+            <span>{s}</span>
+          </button>
+        ))}
+      </div>
+      <div className="acSpace" style={{ height: detail >= 0 ? 312 : 290 }}>
+        <div
+          className="acMap"
+          inert={detail >= 0 || undefined}
+          aria-hidden={(detail >= 0 && !leaving) || undefined}
+          style={{ opacity: detail >= 0 && !leaving ? 0 : 1 }}
+        >
+          <svg className="acWires" width="680" height="290" aria-hidden="true">
+            {accessTools.map((_, k) => {
+              const y = k < 5 ? 29 + 58 * k : 58 + 58 * (k - 5),
+                d = Math.sign(145 - y);
+              const path =
+                "M130 " +
+                y +
+                "H177Q185 " +
+                y +
+                " 185 " +
+                (y + d * 8) +
+                "V" +
+                (145 - d * 8) +
+                "Q185 145 193 145H240";
+              const enabled = accessRights[agent].includes(k);
+              return (
+                <g
+                  key={k}
+                  style={{ animationDelay: (k % 5) * 45 + "ms" }}
+                  className={enabled ? "acEdge" : undefined}
+                  transform={k > 4 ? "translate(680 0) scale(-1 1)" : undefined}
+                >
+                  <path
+                    d={path}
+                    fill="none"
+                    stroke={enabled ? "#87bfff" : "#d7d7d7"}
+                    strokeWidth={over === k ? 2 : 1.25}
+                    strokeDasharray={enabled ? "" : "3 5"}
+                  />
+                  {histories[k].some(pending) && (
+                    <path
+                      d={path}
+                      strokeWidth="2"
+                      stroke="#0087ff"
+                      fill="none"
+                      strokeDasharray="24 280"
+                      className="acPulse"
+                    />
+                  )}
+                </g>
+              );
+            })}
+          </svg>
+          <div className="acCore" key={agent}>
+            <div>
+              {mark(agent)}
+              <div>
+                <strong>{accessNames[agent]}</strong>
+                <small>{accessModels[agent]}</small>
+              </div>
+              {flag(status)}
+            </div>
+            <p>{accessTasks[agent]}</p>
+          </div>
+          {accessTools.map(tool)}
+        </div>
+        {detail >= 0 && (
+          <section
+            ref={panel}
+            className="acDetail"
+            data-leaving={leaving}
+            key={detail}
+          >
+            <div className="acTitle">
+              <button aria-label="Back to the map" ref={back} onClick={close}>
+                <svg width="12" height="12" stroke="currentColor" fill="none">
+                  <path d="M7 3 4 6l3 3" />
+                </svg>
+              </button>
+              {mark(detail, true)}
+              <strong>{accessTools[detail]}</strong>
+              <span>{accessDetail[detail]}</span>
+              <span>{countText(rows.length)}</span>
+            </div>
+            {!call ? (
+              <div className="acEmpty">
+                {accessNames[agent]} hasn't called it yet
+              </div>
+            ) : (
+              <>
+                <div className="acRows">
+                  {rows.map((r, k) => (
+                    <button
+                      aria-pressed={active === k}
+                      tabIndex={active === k ? 0 : -1}
+                      key={r.time + "-" + r.start}
+                      ref={(el) => {
+                        buttons.current[k] = el;
+                      }}
+                      onClick={() => pick(k)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Tab" && !e.shiftKey && !disabled) {
+                          const action =
+                            panel.current?.querySelector<HTMLElement>(
+                              "textarea,.acFooter button",
+                            );
+                          if (action) {
+                            e.preventDefault();
+                            action.focus({ preventScroll: true });
+                          }
+                          return;
+                        }
+                        const key: Record<string, number> = {
+                          ArrowDown: Math.min(k + 1, rows.length - 1),
+                          ArrowUp: Math.max(k - 1, 0),
+                          Home: 0,
+                          End: rows.length - 1,
+                        };
+                        if (e.key in key) {
+                          e.preventDefault();
+                          pick(key[e.key], true);
+                        }
+                      }}
+                    >
+                      <svg
+                        width="13"
+                        height="13"
+                        stroke={
+                          typeof r.output === "string"
+                            ? "#e43c19"
+                            : "currentColor"
+                        }
+                        strokeWidth="1.3"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d={
+                            typeof r.output === "string"
+                              ? "M6.5 1 12 11H1zM6.5 5v2m0 1.5v1"
+                              : pending(r)
+                                ? "M1 6a5 5 0 0 1 10 0"
+                                : "m3 6 2 2 5-5"
+                          }
+                        />
+                      </svg>
+                      <code>{label(r.data)}</code>
+                      {r.replay && <span>Replay</span>}
+                      <span>{pending(r) ? "…" : r.duration}</span>
+                    </button>
+                  ))}
+                </div>
+                <div className="acIO">
+                  <div>
+                    INPUT <span>{call.time}</span>
+                  </div>
+                  {draft === null ? (
+                    <pre>{json(call.data)}</pre>
+                  ) : (
+                    <textarea
+                      ref={input}
+                      value={draft}
+                      aria-label="Input to replay with"
+                      spellCheck={false}
+                      onChange={(e) => edit(e.currentTarget.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+                          e.preventDefault();
+                          play();
+                        }
+                      }}
+                    />
+                  )}
+                  <div>
+                    {typeof call.output === "string" ? "ERROR" : "OUTPUT"}{" "}
+                    <span>{!disabled && call.duration}</span>
+                  </div>
+                  {disabled ? (
+                    <small>Waiting for the result</small>
+                  ) : (
+                    <pre data-error={typeof call.output === "string"}>
+                      {typeof call.output === "string"
+                        ? call.output
+                        : json(call.output)}
+                    </pre>
+                  )}
+                </div>
+                <div className="acFooter">
+                  {!valid && <span>Not valid JSON</span>}
+                  <button
+                    disabled={disabled && draft === null}
+                    onClick={() =>
+                      edit(draft === null ? json(call.data) : null)
+                    }
+                  >
+                    {draft === null ? "Edit input" : "Cancel"}
+                  </button>
+                  <button disabled={disabled || !valid} onClick={play}>
+                    <svg
+                      width="12"
+                      height="12"
+                      viewBox="0 0 12 12"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.4"
+                    >
+                      <path d="M2 6a4 4 0 1 1 1 3M1 2v4h4" />
+                    </svg>
+                    {draft === null ? "Replay" : "Run"}
+                  </button>
+                </div>
+              </>
+            )}
+          </section>
+        )}
+      </div>
+    </div>
+  );
+}
+
 const teamModels = [
   "Opus 5.5",
   "Sonnet 5.5",
@@ -4501,9 +5399,10 @@ function BoardPlan() {
     }
     edit(null);
     if (focus)
-      requestAnimationFrame(() =>
-        items.current.get(row.id)?.focus({ preventScroll: true }),
-      );
+      requestAnimationFrame(() => {
+        if (document.activeElement === document.body)
+          items.current.get(row.id)?.focus({ preventScroll: true });
+      });
   }
   function navigate(e, row, j) {
     if (e.target !== e.currentTarget) return;
@@ -9893,7 +10792,7 @@ function Frame({ index, clean, big }) {
   const base = [
     0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 15, 18, 19, 31, 37, 38, 41, 42, 44, 48,
     52, 53, 54, 59, 60, 65, 67, 68, 71, 75, 77, 78, 79, 82, 84, 96, 116, 121,
-    123, 128, 132, 135, 144, 145, 150, 151, 155, 162, 163, 167, 171,
+    123, 128, 132, 135, 144, 145, 150, 151, 155, 162, 163, 166, 167, 171,
   ].includes(index)
     ? 894
     : screen
@@ -10027,6 +10926,7 @@ export function Preview({ i, clean = true }) {
   if (i === 48) return <BoardPlan />;
   if (i === 2 || insightIds.includes(i)) return <AgentInsights i={i} />;
   if (i === 86) return <Gate />;
+  if (i === 166) return <AccessMap />;
   if (i === 171) return <SpendTrend />;
   if (i === 162) return <ToastDemo />;
   if (i >= 197) return <Screen i={i} />;
