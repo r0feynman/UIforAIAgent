@@ -5259,6 +5259,571 @@ function RangeSelect() {
   );
 }
 
+type DiaryEntry = [string, number, number, string, string?, string?];
+const diaryStandup: DiaryEntry = ["Standup", 9, 9.25, "blue"];
+const diaryCycle: DiaryEntry[][] = [
+  [
+    ["1:1 Lena and Jonas", 10, 11, "teal", "LJ", "G"],
+    ["Onboarding – Theo", 11.5, 12.5, "violet", "TN", "G"],
+    ["Release go / no-go", 13.5, 14, "red", "NSJ", "G"],
+    ["Roadmap review", 15, 16.5, "orange", "LSMN++", "Z"],
+  ],
+  [
+    diaryStandup,
+    ["Interview – Product designer", 11, 12.5, "orange", "MP", "Z"],
+    ["Pricing workshop", 14, 15, "violet", "SLT", "G"],
+  ],
+  [
+    ["Investor update", 10, 11, "red", "LP", "Z"],
+    ["Team retro", 13, 14, "teal", "NJMS", "G"],
+    ["Weekly wins", 15.5, 16, "gray"],
+  ],
+  [],
+  [],
+  [
+    diaryStandup,
+    ["Inbox zero", 9.5, 10.5, "gray"],
+    ["Customer call – Lumen Health", 11, 12, "teal", "TS", "Z"],
+    ["Hiring sync", 14, 15.5, "orange", "JMP", "G"],
+  ],
+  [
+    ["Workshop – Onboarding flow", 10, 12, "violet", "LMNS", "G"],
+    ["Coffee with Priya", 13, 13.5, "gray", "P"],
+    ["Interview – Data analyst", 15, 16, "orange", "NP", "Z"],
+  ],
+  [
+    diaryStandup,
+    ["Focus time", 9.5, 11, "gray"],
+    ["1:1 Sofia and Theo", 11.5, 12.5, "teal", "ST", "G"],
+    ["Security review", 14, 15, "red", "JN", "G"],
+    ["Brand refresh", 15.5, 17, "violet", "ML", "G"],
+  ],
+  [
+    ["Quarterly planning", 10, 11.5, "red", "LSNJ+++", "Z"],
+    ["Partner call – Acme Cloud", 13.5, 14.5, "teal", "TL", "G"],
+  ],
+  [
+    ["Demo day", 11, 12, "orange", "NSM", "G"],
+    ["Docs cleanup", 14, 15, "gray"],
+  ],
+  [],
+  [],
+  [
+    diaryStandup,
+    ["Kick-off – Mobile app", 10.5, 12, "violet", "LJTM", "G"],
+    ["Interview – Engineering manager", 14, 15, "orange", "SP", "Z"],
+  ],
+  [
+    ["Customer call – Fernway", 10, 11, "teal", "SN", "G"],
+    ["Lunch and learn", 12, 13, "gray", "LMNTJ"],
+    ["Design critique", 14.5, 16, "red", "MLS", "G"],
+  ],
+  [
+    diaryStandup,
+    ["Focus time", 9.5, 12, "gray"],
+    ["1:1 Noah and Lena", 13, 14, "teal", "NL", "G"],
+    ["Bug triage", 15, 15.5, "red", "JN", "G"],
+  ],
+  [
+    ["Analytics review", 10, 11, "violet", "TP", "Z"],
+    ["Vendor call – Printwell", 11.5, 12.5, "orange", "M", "G"],
+    ["Usability tests", 14, 15.5, "teal", "SML", "G"],
+  ],
+  [
+    ["All hands", 10, 11.5, "violet", "LSNJ+++", "Z"],
+    ["Team retro", 13, 14, "teal", "NJMS", "G"],
+  ],
+  [],
+  [],
+  [
+    diaryStandup,
+    ["Sprint planning", 10, 11.5, "violet", "LNJST", "G"],
+    ["Lunch with Mara", 13, 14, "gray", "M"],
+    ["Interview – Senior engineer", 15, 16, "orange", "JP", "Z"],
+  ],
+  [
+    ["Focus time", 9.5, 11, "gray"],
+    ["Customer call – Northwind", 11.5, 12.5, "teal", "ST", "G"],
+    ["Design critique", 14, 15.5, "red", "LMS", "G"],
+  ],
+];
+const diaryPeople: Record<string, string> = {
+  L: "Lena Lindqvist",
+  J: "Jonas Hartmann",
+  M: "Mara Okafor",
+  P: "Priya Raman",
+  S: "Sofia Marin",
+  T: "Theo Laurent",
+  N: "Noah Becker",
+};
+const diaryWeekdays = [
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+  "Sunday",
+];
+const diaryMonths =
+  "January February March April May June July August September October November December".split(
+    " ",
+  );
+const diaryDay = 86400000,
+  diaryEpoch = Date.UTC(2026, 1, 4);
+const diaryDate = (n: number) => new Date(diaryEpoch + n * diaryDay);
+const diaryOffset = (y: number, m: number, d = 1) =>
+  (Date.UTC(y, m, d) - diaryEpoch) / diaryDay;
+const diaryIndex = (n: number) => ((n % 7) + 9) % 7;
+const diaryMonday = (n: number) => n - diaryIndex(n);
+const diaryEvents = (n: number) => diaryCycle[((n % 21) + 21) % 21];
+const diaryFirst = (n: number, by = 0) =>
+  diaryOffset(diaryDate(n).getUTCFullYear(), diaryDate(n).getUTCMonth() + by);
+const diaryMonth = (n: number) => diaryMonths[diaryDate(n).getUTCMonth()];
+const diaryNumber = (n: number) => diaryDate(n).getUTCDate();
+const diaryTitle = (n: number, short = false) =>
+  diaryWeekdays[diaryIndex(n)].slice(0, short ? 3 : 12) +
+  ", " +
+  diaryMonth(n).slice(0, short ? 3 : 12) +
+  " " +
+  diaryNumber(n);
+function diaryTime(h: number, suffix = true) {
+  const min = (h % 1) * 60;
+  return (
+    String(Math.floor(h) % 12 || 12) +
+    (min ? ":" + min : "") +
+    (suffix ? (h >= 12 ? " PM" : " AM") : "")
+  );
+}
+const diaryRange = (a: number, b: number) =>
+  diaryTime(a, a < 12 !== b < 12) + " – " + diaryTime(b);
+function DiaryCalendar() {
+  const [view, switchTo] = state("Week"),
+    [cursor, move] = state(0),
+    [mini, turn] = state(diaryFirst(0)),
+    [meeting, pick] = state(1),
+    [direction, slide] = state(0);
+  const day = view === "Day",
+    week = view === "Week",
+    month = view === "Month",
+    year = diaryDate(cursor).getUTCFullYear();
+  const first = diaryFirst(cursor),
+    start = diaryMonday(cursor),
+    end = start + 6,
+    entries = diaryEvents(cursor),
+    item = entries[meeting];
+  const scroll = useRef<HTMLDivElement>(null),
+    frame = useRef<HTMLDivElement>(null),
+    active = useRef(false);
+  useEffect(() => {
+    const inside = (event: Event) => {
+      active.current = !!frame.current?.contains(event.target as Node);
+    };
+    const keys = (e: KeyboardEvent) => {
+      if (
+        active.current &&
+        frame.current?.closest(".detail") &&
+        e.target === document.body &&
+        ["ArrowLeft", "ArrowRight", "Escape"].includes(e.key)
+      )
+        e.stopPropagation();
+    };
+    document.addEventListener("pointerdown", inside, true);
+    document.addEventListener("focusin", inside, true);
+    document.addEventListener("keydown", keys, true);
+    return () => {
+      document.removeEventListener("pointerdown", inside, true);
+      document.removeEventListener("focusin", inside, true);
+      document.removeEventListener("keydown", keys, true);
+    };
+  }, []);
+  const today = day
+    ? !cursor
+    : week
+      ? start === -2
+      : month
+        ? first === -3
+        : year === 2026;
+  const title = day
+    ? diaryTitle(cursor) + ", " + year
+    : week
+      ? diaryMonth(start).slice(0, 3) +
+        " " +
+        diaryNumber(start) +
+        (diaryDate(start).getUTCFullYear() !== diaryDate(end).getUTCFullYear()
+          ? ", " + diaryDate(start).getUTCFullYear()
+          : "") +
+        " – " +
+        (diaryMonth(start) === diaryMonth(end)
+          ? ""
+          : diaryMonth(end).slice(0, 3) + " ") +
+        diaryNumber(end) +
+        ", " +
+        diaryDate(end).getUTCFullYear()
+      : month
+        ? diaryMonth(cursor) + " " + year
+        : String(year);
+  useLayoutEffect(() => {
+    const firstHour = week ? 9 : entries[0]?.[1];
+    if (scroll.current)
+      scroll.current.scrollTop = firstHour ? (firstHour - 8) * 120 - 16 : 0;
+  }, [view, cursor]);
+  function change(n: number, next = view, dir = Math.sign(n - cursor)) {
+    if (n === cursor && view === next) {
+      slide(0);
+      return;
+    }
+    move(n);
+    switchTo(next);
+    turn(diaryFirst(n));
+    pick(n === 0 ? 1 : 0);
+    slide(dir);
+  }
+  function step(by: number) {
+    change(
+      day
+        ? cursor + by
+        : week
+          ? cursor + 7 * by
+          : Math.min(
+              diaryFirst(cursor, month ? by : 12 * by) +
+                diaryNumber(cursor) -
+                1,
+              diaryFirst(cursor, (month ? by : 12 * by) + 1) - 1,
+            ),
+      view,
+      by,
+    );
+  }
+  function arrow(by: number, small = false) {
+    return (
+      <button
+        aria-label={
+          (by === 1 ? "Next " : "Previous ") +
+          (small ? "month" : view.toLowerCase())
+        }
+        onClick={() => (small ? turn(diaryFirst(mini, by)) : step(by))}
+      >
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+        >
+          <path d={by === 1 ? "M6 3l5 5-5 5" : "M10 3L5 8l5 5"} />
+        </svg>
+      </button>
+    );
+  }
+  function days(n: number, count: number) {
+    return Array.from({ length: count }, (_, k) => n + k);
+  }
+  function miniGrid(base: number, small = false) {
+    const list = small
+      ? days(diaryMonday(base), 42)
+      : days(base, diaryFirst(base, 1) - base);
+    return (
+      <div className="dyGrid">
+        {diaryWeekdays.map((w) => (
+          <span key={w}>{w[0]}</span>
+        ))}
+        {list.map((n, j) => {
+          const has = !small && diaryEvents(n).length > 0;
+          return (
+            <button
+              style={!j ? { gridColumnStart: diaryIndex(n) + 1 } : undefined}
+              key={n}
+              aria-label={diaryTitle(n) + (has ? ", has meetings" : "")}
+              data-out={diaryFirst(n) !== base}
+              data-current={small && n === cursor}
+              data-today={!n}
+              data-has={has}
+              data-weekend={diaryIndex(n) > 4}
+              onClick={() => change(n, "Day")}
+            >
+              {diaryNumber(n)}
+            </button>
+          );
+        })}
+      </div>
+    );
+  }
+  function join(provider: string, side = false) {
+    const zoom = provider === "Z";
+    return (
+      <a
+        href={zoom ? "https://zoom.us" : "https://meet.google.com"}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={side ? "dySideJoin" : "dyJoin"}
+      >
+        <i data-zoom={zoom} />
+        Join{day ? " on " + (zoom ? "Zoom" : "Google Meet") : ""}
+      </a>
+    );
+  }
+  function faces(people: string, detail = false) {
+    const count = detail
+      ? people.length === 5
+        ? 5
+        : 4
+      : people.length <= 4
+        ? 4
+        : 3;
+    return (
+      <div className={detail ? "dyGuestList" : "dyFaces"}>
+        {people
+          .slice(0, count)
+          .split("")
+          .map((p) => (
+            <span key={p}>
+              <i data-person={p}>
+                {p === "P" ? "PR" : <Face n={"LSTMNJ".indexOf(p)} z={22} />}
+              </i>
+              {detail ? diaryPeople[p] : null}
+            </span>
+          ))}
+        {people.length > count && (
+          <span>
+            +{people.length - count}
+            {detail ? " more" : ""}
+          </span>
+        )}
+      </div>
+    );
+  }
+  function block(n: number, e: DiaryEntry, j: number) {
+    const [name, a, b, tone, people, provider] = e,
+      short = b - a <= 0.5,
+      range = diaryRange(a, b);
+    return (
+      <div
+        key={j}
+        className="dyEvent"
+        data-tone={tone}
+        data-short={short}
+        data-picked={day && meeting === j}
+        style={{
+          top: (a - 8) * 120 + 6,
+          height: short ? 28 : (b - a) * 120 - 12,
+          animationDelay: (day ? j : diaryIndex(n) + j) * 30 + "ms",
+        }}
+      >
+        {day ? (
+          <button
+            aria-label={
+              name + ", " + diaryWeekdays[diaryIndex(n)] + " " + range
+            }
+            aria-pressed={meeting === j}
+            onClick={() => pick(j)}
+          >
+            {name}
+          </button>
+        ) : (
+          <strong
+            ref={(node) => {
+              if (node && node.parentElement)
+                node.parentElement.dataset.crowded = String(
+                  b - a === 1 && node.offsetHeight > 20,
+                );
+            }}
+          >
+            {name}
+          </strong>
+        )}
+        <span>{range}</span>
+        {!short && people && faces(people)}
+        {!short && provider && join(provider)}
+      </div>
+    );
+  }
+  function schedule() {
+    const columns = week ? days(start, 7) : [cursor];
+    return (
+      <div key={cursor} className="dyScroll" ref={scroll}>
+        {week && (
+          <div className="dyHeading">
+            <span />
+            {columns.map((n) => (
+              <span key={n} data-today={!n}>
+                {String(diaryNumber(n)).padStart(2, "0")}{" "}
+                {diaryWeekdays[diaryIndex(n)].slice(0, 3)}
+              </span>
+            ))}
+          </div>
+        )}
+        <div className="dyHours">
+          <div>
+            {days(9, 9).map((h) => (
+              <span key={h}>
+                {String(h % 12 || 12).padStart(2, "0") +
+                  ":00 " +
+                  (h < 12 ? "AM" : "PM")}
+              </span>
+            ))}
+          </div>
+          <div className="dyDays">
+            {columns.map((n) => (
+              <div
+                className="dyColumn"
+                key={n}
+                data-weekend={week && diaryIndex(n) > 4}
+              >
+                {diaryEvents(n).map((e, j) => block(n, e, j))}
+                {!n && <div className="dyNow" />}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+  function monthGrid() {
+    const size = diaryMonday(diaryFirst(cursor, 1) + 6) - diaryMonday(first);
+    return (
+      <>
+        <div className="dyMonthHead">
+          {diaryWeekdays.map((w) => (
+            <span key={w}>{w.slice(0, 3)}</span>
+          ))}
+        </div>
+        <div
+          className="dyMonthBody"
+          style={{ gridTemplateRows: "repeat(" + size / 7 + ",1fr)" }}
+        >
+          {days(diaryMonday(first), size).map((n) => {
+            const items = diaryEvents(n),
+              other = diaryFirst(n) !== first,
+              limit = 4,
+              more = items.length > limit;
+            return (
+              <button
+                key={n}
+                aria-label={diaryTitle(n) + ", " + items.length + " meetings"}
+                data-out={other}
+                data-weekend={diaryIndex(n) > 4}
+                data-today={!n}
+                onClick={() => change(n, "Day")}
+              >
+                <span>
+                  {diaryNumber(n) === 1 ? diaryMonth(n).slice(0, 3) + " " : ""}
+                  {diaryNumber(n)}
+                </span>
+                {items
+                  .slice(0, more ? limit - 1 : limit)
+                  .map(([name, a, , tone]) => (
+                    <span key={name} data-tone={tone}>
+                      <span>{name}</span>
+                      <time>{diaryTime(a)}</time>
+                    </span>
+                  ))}
+                {more && <small>{items.length - limit + 1} more</small>}
+              </button>
+            );
+          })}
+        </div>
+      </>
+    );
+  }
+  return (
+    <div
+      ref={frame}
+      className="isDesk dyFrame"
+      onKeyDown={(e) => {
+        if (e.key === "Escape") e.stopPropagation();
+      }}
+    >
+      <div className="dyCard">
+        <div className="dyTop">
+          <strong>{title}</strong>
+          <div role="radiogroup">
+            {["Day", "Week", "Month", "Year"].map((mode) => (
+              <button
+                role="radio"
+                key={mode}
+                aria-checked={mode === view}
+                onClick={() => {
+                  if (mode !== view) {
+                    pick(cursor === 0 ? 1 : 0);
+                    switchTo(mode);
+                    slide(0);
+                    turn(first);
+                  }
+                }}
+              >
+                {mode}
+              </button>
+            ))}
+          </div>
+          {arrow(-1)}
+          <button
+            disabled={today}
+            onClick={() => change(0, view, cursor < 0 ? 1 : -1)}
+          >
+            Today
+          </button>
+          {arrow(1)}
+        </div>
+        <div
+          className="dyBody"
+          data-direction={Math.sign(direction)}
+          key={view + ":" + (day ? "" : cursor)}
+        >
+          {week || day ? (
+            schedule()
+          ) : month ? (
+            monthGrid()
+          ) : (
+            <div className="dyYear">
+              {diaryMonths.map((m, j) => (
+                <div key={m}>
+                  <button
+                    data-today={year === 2026 && j === 1}
+                    onClick={() => change(diaryOffset(year, j), "Month")}
+                  >
+                    {m}
+                  </button>
+                  {miniGrid(diaryOffset(year, j))}
+                </div>
+              ))}
+            </div>
+          )}
+          {day && (
+            <div className="dySide">
+              <div className="dyMiniTop">
+                <strong>
+                  {diaryMonth(mini)} {diaryDate(mini).getUTCFullYear()}
+                </strong>
+                {arrow(-1, true)}
+                {arrow(1, true)}
+              </div>
+              {miniGrid(mini, true)}
+              {item ? (
+                <div
+                  className="dyInfo"
+                  key={cursor + ":" + meeting}
+                  data-tone={item[3]}
+                >
+                  <strong>{item[0]}</strong>
+                  <div>
+                    {diaryTitle(cursor, true)} · {diaryRange(item[1], item[2])}
+                  </div>
+                  {item[4] && faces(item[4], true)}
+                  {item[5] && join(item[5], true)}
+                </div>
+              ) : (
+                <div className="dyEmpty">No meetings on this day</div>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 const nets = {
   21: [
     "Launch|Pricing|Docs|Sales",
@@ -9190,8 +9755,8 @@ function Frame({ index, clean, big }) {
     inner = useRef(null);
   const base = [
     0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 15, 18, 19, 31, 37, 38, 41, 42, 44, 48,
-    52, 53, 54, 59, 60, 65, 67, 68, 71, 77, 78, 79, 82, 96, 116, 121, 123, 150,
-    151, 163, 167,
+    52, 53, 54, 59, 60, 65, 67, 68, 71, 75, 77, 78, 79, 82, 96, 116, 121, 123,
+    150, 151, 163, 167,
   ].includes(index)
     ? 894
     : screen
@@ -36490,7 +37055,7 @@ function Widget({ i, clean = true }) {
   if ([25, 33, 46, 63, 148].includes(i)) return <Tree i={i} />;
   if (i === 35) return <Board i={i} />;
   if (i === 95) return <RangeSelect />;
-  if (i === 75) return <Cal i={i} />;
+  if (i === 75) return <DiaryCalendar />;
   if ([80, 81, 117, 129].includes(i)) return <Picker i={i} />;
   if ([65, 77, 78, 122, 145, 149, 160, 173, 175].includes(i))
     return <Chat i={i} />;

@@ -2787,8 +2787,118 @@ const cat = require("./catalog.json");
       assert.equal(await marker.getAttribute("aria-expanded"), "false");
     }
 
+    await go(75);
+    const diaryMode = async (name) => {
+      const option = root.getByRole("radio", { name, exact: true });
+      await option.press("Enter");
+      assert.equal(await option.getAttribute("aria-checked"), "true");
+    };
+    const diaryHeading = async (heading) => {
+      await root.getByText(heading, { exact: true }).first().waitFor();
+    };
+    const diaryItem = (name) => root.getByRole("button", { name }).first();
+    const diaryPick = async (name) => {
+      await diaryItem(name).press("Enter");
+      assert.equal(await diaryItem(name).getAttribute("aria-pressed"), "true");
+    };
+    const diaryDateButtons = () =>
+      root.getByRole("button", {
+        name: /^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),/,
+      });
+    await diaryHeading("Feb 2 – 8, 2026");
+    assert.equal(await button("Today").isDisabled(), true);
+    assert.equal(
+      await root.getByRole("link", { name: "Join", exact: true }).count(),
+      11,
+    );
+    await button("Previous week").press("Enter");
+    await diaryHeading("Jan 26 – Feb 1, 2026");
+    await tap("Today");
+    await diaryMode("Day");
+    await diaryHeading("Wednesday, February 4, 2026");
+    assert.equal(await diaryDateButtons().count(), 42);
+    assert.equal(
+      await diaryItem(/^Onboarding – Theo,/).getAttribute("aria-pressed"),
+      "true",
+    );
+    await diaryPick(/^Release go/);
+    await page.keyboard.press("Tab");
+    assert.equal(
+      await diaryItem(/^Roadmap review,/).evaluate(
+        (e) => e === document.activeElement,
+      ),
+      true,
+    );
+    await page.keyboard.press("Space");
+    await page.keyboard.press("Tab");
+    assert.equal(
+      await root.evaluate(
+        (e) =>
+          e.contains(document.activeElement) &&
+          document.activeElement.getAttribute("href"),
+      ),
+      "https://zoom.us",
+    );
+    await page.keyboard.press("Escape");
+    await diaryHeading("Wednesday, February 4, 2026");
+    await button("Previous month").press("Enter");
+    await button("Thursday, January 1").press("Enter");
+    await diaryHeading("Thursday, January 1, 2026");
+    await tap("Today");
+    await diaryMode("Month");
+    assert.equal(await diaryDateButtons().count(), 35);
+    await button("Next month").press("Enter");
+    assert.equal(await diaryDateButtons().count(), 42);
+    await diaryMode("Day");
+    await diaryHeading("Wednesday, March 4, 2026");
+    await tap("Today");
+    await diaryMode("Month");
+    await button("Saturday, February 7, 0 meetings").click();
+    await diaryHeading("No meetings on this day");
+    await page.keyboard.press("ArrowRight");
+    await diaryHeading("Saturday, February 7, 2026");
+    await diaryMode("Year");
+    assert.equal(await diaryDateButtons().count(), 365);
+    await button("Next year").press("Enter");
+    await button("Next year").press("Enter");
+    assert.equal(await diaryDateButtons().count(), 366);
+    await diaryItem(/^Tuesday, February 29/).press("Enter");
+    await diaryHeading("Tuesday, February 29, 2028");
+    await diaryMode("Year");
+    await button("Next year").press("Enter");
+    await diaryMode("Day");
+    await diaryHeading("Wednesday, February 28, 2029");
+    await tap("Today");
+    await diaryMode("Year");
+    await button("December").press("Space");
+    await diaryHeading("December 2026");
+    await diaryItem(/^Saturday, January 2,/).press("Enter");
+    await diaryMode("Week");
+    await diaryHeading("Dec 28, 2026 – Jan 3, 2027");
+    await tap("Today");
+    await diaryMode("Day");
+    await button("Tuesday, February 17").press("Enter");
+    await diaryPick(/^Lunch and learn,/);
+    assert.ok((await root.innerText()).includes("Jonas Hartmann"));
+    await button("Monday, February 23").press("Enter");
+    await diaryPick(/^Sprint planning,/);
+    assert.ok((await root.innerText()).includes("Theo Laurent"));
+    await button("Today").press("Space");
+    await diaryPick(/^1:1 Lena and Jonas,/);
+    await button("Wednesday, February 4").press("Enter");
+    assert.equal(
+      await diaryItem(/^1:1 Lena and Jonas,/).getAttribute("aria-pressed"),
+      "true",
+    );
+    await diaryMode("Week");
+    await diaryMode("Day");
+    assert.equal(
+      await diaryItem(/^Onboarding – Theo,/).getAttribute("aria-pressed"),
+      "true",
+    );
+
     assert.deepEqual(errors, []);
-    console.log("207 interaction scenarios passed");
+    console.log("219 interaction scenarios passed");
   } finally {
     await browser.close();
   }

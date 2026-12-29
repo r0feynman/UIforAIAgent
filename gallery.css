@@ -23199,6 +23199,662 @@ main.wrap > footer {
   transform: translateX(2px);
 }
 
+.xu[data-motion="75"] {
+  padding: 0;
+}
+.xu .isDesk.dyFrame {
+  padding: 40px 20px;
+  height: auto;
+  color: #171717;
+  font:
+    13px/18px Inter,
+    sans-serif;
+}
+.dyCard {
+  zoom: 0.85;
+  border-radius: 14px;
+  overflow: hidden;
+  background: white;
+  box-shadow:
+    0 0 0 1px #0000000a,
+    0 1px 2px #00000015;
+  --dyBorder: 1px solid #ededed;
+  --dyPink: #ff4384;
+  --dyShade: 0 1px 3px #0001, 0 0 0 1px #0001;
+}
+.dyTop,
+.dyTop > div,
+.dyMiniTop,
+.dyHeading,
+.dyHours,
+.dyJoin,
+.dySideJoin,
+.dyFaces,
+.dyGuestList > span,
+.dyMonthHead {
+  display: flex;
+  align-items: center;
+}
+.dyTop {
+  height: 44px;
+  padding: 0 8px 0 16px;
+  gap: 4px;
+}
+.dyTop > strong,
+.dyMiniTop > strong {
+  font-weight: 550;
+  margin-right: auto;
+}
+.dyTop > div {
+  padding: 2px;
+  background: #f2f2f2;
+  border-radius: 9px;
+  margin-right: 4px;
+}
+.xu .dyTop button[role] {
+  padding: 0 10px;
+  height: 24px;
+  border-radius: 7px;
+  color: #666;
+  transition:
+    color 0.16s,
+    background-color 0.16s,
+    box-shadow 0.16s;
+}
+.xu .dyTop button[role]:hover {
+  color: #171717;
+}
+.xu .dyTop button[aria-checked="true"] {
+  color: #171717;
+  background: #fff;
+  box-shadow: var(--dyShade);
+}
+.xu .dyCard button:focus-visible {
+  outline: 1px solid #007aff;
+  outline-offset: 0;
+  position: relative;
+  z-index: 3;
+}
+.xu .dyTop > button,
+.xu .dyMiniTop button {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  color: #666;
+  box-shadow: var(--dyShade);
+  transition:
+    color 0.14s,
+    background-color 0.14s;
+}
+.xu .dyTop > button:nth-last-child(2) {
+  width: 58px;
+}
+.xu .dyTop > button:disabled {
+  cursor: default;
+  color: #999;
+}
+.xu .dyTop > button:enabled:hover,
+.xu .dyMiniTop button:hover {
+  color: #171717;
+  background: #f5f5f5;
+}
+.dyBody {
+  position: relative;
+  display: flow-root;
+}
+.dyScroll {
+  overflow: auto;
+  height: 600px;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+
+.dyBody:has(.dySide) .dyScroll {
+  margin-right: 264px;
+}
+.dyHeading {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: white;
+  height: 36px;
+  color: #999;
+  font-size: 12px;
+  border-bottom: var(--dyBorder);
+  text-align: center;
+}
+.dyHeading span,
+.dyColumn,
+.dyMonthHead span {
+  flex: 1;
+  min-width: 0;
+}
+.dyHeading span:first-child,
+.dyHours > div:first-child {
+  flex: 0 0 80px;
+}
+.dyHeading span[data-today="true"] {
+  color: #111;
+  font-weight: 500;
+}
+.dyHeading span:nth-last-child(-n + 2) {
+  opacity: 0.65;
+}
+.dyHours {
+  height: 1200px;
+  align-items: stretch;
+}
+.dyHours > div:first-child {
+  padding: 110px 6px 0 0;
+  text-align: right;
+  font-size: 12px;
+  color: #999;
+  border-right: var(--dyBorder);
+}
+.dyHours > div:first-child span {
+  display: block;
+  height: 120px;
+}
+.dyColumn {
+  position: relative;
+  background-size: 100% 120px;
+  background-image: linear-gradient(#ededed 1px, transparent 1px);
+}
+.dyColumn + .dyColumn {
+  box-shadow: inset 1px 0 #ededed;
+}
+.dyColumn + .dyColumn .dyEvent {
+  left: 7px;
+}
+.dyColumn[data-weekend="true"] {
+  background-color: #fafafa;
+}
+.dyNow {
+  height: 1px;
+  background: var(--dyPink);
+  position: absolute;
+  top: 400px;
+  left: 0;
+  right: 0;
+}
+.dyNow:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: inherit;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px white;
+}
+.dyFrame [data-tone="violet"] {
+  --dyAccent: #7955ed;
+  --dyInk: #5d40dc;
+}
+.dyFrame [data-tone="orange"] {
+  --dyAccent: #f47422;
+  --dyInk: #c45000;
+}
+.dyFrame [data-tone="red"] {
+  --dyAccent: #ff3653;
+  --dyInk: #e71939;
+}
+.dyFrame [data-tone="blue"] {
+  --dyAccent: #0097ff;
+  --dyInk: #0071d9;
+}
+.dyFrame [data-tone="teal"] {
+  --dyAccent: #00b6a8;
+  --dyInk: #00897f;
+}
+.dyFrame [data-tone="gray"] {
+  --dyAccent: #a1a1a1;
+  --dyInk: #595959;
+}
+.dyEvent,
+.dyInfo {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  border-radius: 8px;
+  padding: 6px 8px 6px 15px;
+  line-height: 17px;
+  background: color-mix(in srgb, var(--dyAccent) 11%, white);
+}
+.dyEvent:before,
+.dyInfo:not(:has(.dyGuestList)) {
+  padding-bottom: 12px;
+}
+.dyInfo:before {
+  content: "";
+  position: absolute;
+  inset: 6px auto 6px 6px;
+  width: 4px;
+  border-radius: 5px;
+  background: var(--dyAccent);
+}
+.dyEvent[data-picked="true"] {
+  background: color-mix(in srgb, var(--dyAccent) 22%, white);
+}
+.dyEvent > strong {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 550;
+}
+.dyEvent > span,
+.dyInfo > div:first-of-type {
+  color: #0009;
+  font-size: 11px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  display: block;
+}
+.xu .dyEvent button {
+  height: 20px;
+  width: 100%;
+  justify-content: flex-start;
+  font-weight: 400;
+}
+.xu .dyEvent button:hover {
+  text-decoration: underline;
+}
+.dyEvent[data-short="true"] {
+  display: flex;
+  align-items: center;
+  padding: 0 4px 0 14px;
+  gap: 6px;
+  transform-origin: top;
+  overflow: hidden;
+  white-space: nowrap;
+  color: var(--dyInk);
+  border: 1px dashed color-mix(in srgb, var(--dyAccent) 70%, white);
+  background: color-mix(in srgb, var(--dyAccent) 6%, white);
+}
+.dyEvent[data-short="true"] {
+  margin-top: -2px;
+}
+.dyEvent[data-short="true"]:before {
+  inset: 4px auto 4px 4px;
+}
+.dyEvent[data-short="true"] > strong {
+  font-size: 13px;
+  font-weight: 500;
+}
+.dyEvent[data-short="true"] > span {
+  position: absolute;
+  opacity: 0;
+  color: inherit;
+}
+.dyBody:has(.dySide) .dyEvent[data-short="true"] > span {
+  position: static;
+  opacity: 0.8;
+}
+.xu .dyEvent[data-short="true"] button {
+  width: auto;
+  height: 21px;
+  font-weight: 500;
+}
+.dyFaces {
+  margin: 4px 0 0 2px;
+}
+.dyFaces > span {
+  display: grid;
+  place-items: center;
+  height: 22px;
+  width: 22px;
+  margin-left: -5px;
+  background: #ede9ff;
+  color: #6848cf;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px white;
+  font-size: 9px;
+}
+.dyFaces > span:first-child {
+  margin: 0;
+}
+.dyFaces i,
+.dyGuestList i {
+  font: 500 9px/1 Inter;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #ffeadc;
+  color: #c45511;
+}
+.dyFaces i[data-person="P"],
+.dyGuestList i[data-person="P"] {
+  background: #ffe3e5;
+  color: #c42340;
+}
+.dyCard a {
+  font-weight: 500;
+  font-size: 12px;
+  gap: 6px;
+  text-decoration: none;
+}
+.dyCard a.dyJoin {
+  position: absolute;
+  bottom: 6px;
+  left: 15px;
+  right: 8px;
+  height: 24px;
+  color: var(--dyInk);
+  border-radius: 5px;
+  transition: background-color 0.14s;
+}
+.dyEvent[data-crowded="true"] .dyJoin {
+  bottom: 1px;
+}
+.dyCard a.dyJoin:hover {
+  background: #0001;
+}
+.dyCard a i {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: conic-gradient(
+    from 35deg,
+    #00ac47 0 32%,
+    #0066da 32% 65%,
+    #e94235 65% 76%,
+    #ffba00 76%
+  );
+}
+.dyCard a i[data-zoom="true"] {
+  background: #1565ff;
+}
+.dyCard a i:before {
+  content: "";
+  display: block;
+  background: #fff;
+  width: 10px;
+  height: 6px;
+  margin: 4px 2px;
+  clip-path: polygon(
+    0 0,
+    65% 0,
+    65% 30%,
+    100% 0,
+    100% 100%,
+    65% 70%,
+    65% 100%,
+    0 100%
+  );
+}
+.dySide {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 264px;
+  height: 600px;
+  padding: 6px 16px;
+  border-left: var(--dyBorder);
+}
+.dyMiniTop {
+  height: 24px;
+  gap: 2px;
+  margin-bottom: 1px;
+}
+.xu .dyMiniTop button {
+  height: 24px;
+  width: 24px;
+  box-shadow: none;
+  color: #888;
+}
+.dyGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-auto-rows: 30px;
+  align-items: center;
+  justify-items: center;
+}
+.dyGrid > span {
+  font-size: 11px;
+  color: #999;
+}
+.xu .dyGrid button {
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 400;
+  width: 28px;
+  height: 28px;
+  position: relative;
+  color: #333;
+  transition: background-color 0.14s;
+}
+.xu .dyGrid button[data-out="true"] {
+  color: #bbb;
+}
+.xu .dyGrid button[data-current="true"],
+.xu .dyGrid button:hover,
+.xu .dyYear > div > button:hover {
+  background: #f2f2f2;
+}
+.xu .dyGrid button[data-today="true"],
+.xu .dyYear > div > button[data-today="true"],
+.dyMonthBody button[data-today="true"] > span:first-child {
+  color: var(--dyPink);
+  font-weight: 600;
+}
+.dyInfo {
+  position: relative;
+  left: 0;
+  right: 0;
+  padding: 13px 13px 13px 18px;
+  margin-top: 15px;
+  border-radius: 10px;
+}
+.dyInfo:not(:has(.dyGuestList)) {
+  padding-bottom: 12px;
+}
+.dyInfo:before {
+  inset: 10px auto 10px 8px;
+}
+.dyInfo strong {
+  font-weight: 550;
+}
+.dyInfo > div:first-of-type {
+  margin-top: 3px;
+  font-size: 12px;
+}
+.dyGuestList {
+  display: grid;
+  gap: 5px;
+  margin-top: 13px;
+  font-size: 12px;
+}
+.dyGuestList > span {
+  gap: 8px;
+  height: 22px;
+}
+.dyCard a.dySideJoin {
+  display: flex;
+  justify-content: center;
+  color: #111;
+  height: 28px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: var(--dyShade);
+  margin-top: 14px;
+  transition: background-color 0.14s;
+}
+.dyCard a.dySideJoin:hover {
+  background: #fafafa;
+}
+.dyEmpty {
+  text-align: center;
+  padding: 28px 0;
+  color: #999;
+}
+.dyMonthHead {
+  height: 36px;
+  text-align: right;
+  color: #999;
+  font-size: 12px;
+}
+.dyMonthHead span {
+  padding-right: 10px;
+}
+.dyMonthHead span:nth-last-child(-n + 2) {
+  opacity: 0.65;
+}
+.dyMonthBody {
+  display: grid;
+  height: 600px;
+  grid-template-columns: repeat(7, 1fr);
+}
+.xu .dyMonthBody button {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 400;
+  padding: 7px 9px;
+  box-shadow:
+    inset 0 1px #ededed,
+    inset -1px 0 #ededed;
+  text-align: left;
+  align-content: start;
+  transition: background-color 0.14s;
+}
+.xu .dyMonthBody button[data-weekend="true"] {
+  background: #fafafa;
+}
+.xu .dyMonthBody button:hover {
+  background: #f2f2f2;
+}
+.dyMonthBody button * {
+  pointer-events: none;
+}
+.dyMonthBody button[data-out="true"] > * {
+  opacity: 0.45;
+}
+.dyMonthBody button > span:first-child {
+  display: block;
+  text-align: right;
+  margin-bottom: 3px;
+}
+.dyMonthBody [data-tone] {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  height: 20px;
+  font-size: 11px;
+  color: #333;
+}
+.dyMonthBody [data-tone]:before {
+  content: "";
+  width: 3px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--dyAccent);
+  flex: none;
+}
+.dyMonthBody [data-tone] > span {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dyMonthBody time,
+.dyMonthBody small {
+  color: #888;
+  white-space: nowrap;
+}
+.dyMonthBody small {
+  margin-left: 9px;
+  font-size: 11px;
+}
+.dyYear {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px 40px;
+  padding: 12px 26px 22px;
+}
+.xu .dyYear > div > button {
+  height: 22px;
+  border-radius: 5px;
+  padding: 0 4px;
+  margin-bottom: 2px;
+  transition: background-color 0.14s;
+}
+.dyYear .dyGrid {
+  margin: 0 -6px;
+  transform: translateY(-1px);
+}
+.xu .dyYear .dyGrid button {
+  width: 26px;
+}
+.xu .dyYear button[data-weekend="true"] {
+  color: #777;
+}
+.dyYear button[data-has="true"]:after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  height: 3px;
+  width: 3px;
+  background: currentColor;
+  opacity: 0.35;
+}
+@keyframes dyEntry {
+  from {
+    transform: translateY(6px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes dyShift {
+  from {
+    opacity: 0;
+    transform: translateX(var(--dyOffset));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.dyBody[data-direction="0"] .dyEvent {
+  animation: dyEntry 0.42s both;
+}
+.dyFrame img {
+  transition: none !important;
+}
+.dyDays {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+}
+.dyBody:not([data-direction="0"]) {
+  --dyOffset: 18px;
+}
+.dyBody:not([data-direction="0"]) :is(.dyYear, .dyMonthBody, .dyDays) {
+  animation: dyShift 0.38s both;
+}
+.dyBody[data-direction="-1"] {
+  --dyOffset: -18px;
+}
+.dyInfo {
+  animation: dyEntry 0.32s both;
+}
+
 .xu {
   --in: 160ms;
   --out: 160ms;
