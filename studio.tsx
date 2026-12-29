@@ -950,6 +950,509 @@ function AgentWorkspace({ rail, visit }) {
   );
 }
 
+const answerSources = [
+  [
+    "Notion",
+    "Offsite plan – shortlist and budget",
+    "https://www.notion.so",
+    "Shortlist: Alfama, Baixa, LX Factory. Budget €4,500 for three nights, 12 people. Must be walkable to the venue.",
+  ],
+  [
+    "Slack",
+    "#team-offsite – who can make which dates",
+    "https://slack.com",
+    '14–16 May works for everyone. Jonas: "I can only fly in on the 15th, will join for day two and three."',
+  ],
+  [
+    "Wikipedia",
+    "Alfama – the oldest district of Lisbon",
+    "https://en.wikipedia.org/wiki/Alfama",
+    "",
+  ],
+  [
+    "Google Flights",
+    "BER and MUC → LIS, Thursday 14 May",
+    "https://www.google.com/travel/flights",
+    "Direct flights from Berlin (07:05 → 09:50) and Munich (07:40 → 10:15). Round trip from €184.",
+  ],
+  [
+    "Airbnb",
+    "Two linked houses in Alfama, sleeps 14",
+    "https://www.airbnb.com",
+    "€2,880 for 3 nights · 7 bedrooms · rooftop terrace with river view · only 1 weekend left in May.",
+  ],
+  [
+    "Booking.com",
+    "Hotels in Baixa for 12 guests",
+    "https://www.booking.com",
+    "Best match: Hotel Baixa Lisboa, 12 rooms, €3,640 for 3 nights incl. breakfast and a meeting room.",
+  ],
+];
+const answerVariants = [
+  {
+    question: "Where should we hold the team offsite in Lisbon?",
+    lines: [
+      [
+        "Alfama",
+        " is the best fit for the 12-person offsite: walkable, quiet in the mornings and inside the budget you set",
+        [0, 2],
+        ".",
+        1640,
+      ],
+      [
+        "Dates:",
+        " 14–16 May works for everyone, Jonas joins on day two",
+        [1],
+        ".",
+        1990,
+      ],
+      [
+        "Stay:",
+        " two linked houses in Alfama come to €2,880 for three nights, about 20% less than the hotel",
+        [4, 5],
+        ".",
+        2490,
+      ],
+      [
+        "Flights:",
+        " direct flights from Berlin and Munich land before 10:30, so day one can start after lunch",
+        [3],
+        ".",
+        2980,
+      ],
+      [
+        "",
+        "Book the houses this week – only one May weekend is still free",
+        [4],
+        ".",
+        3420,
+      ],
+    ],
+  },
+  {
+    question: "Compare the houses with the hotel",
+    lines: [
+      [
+        "",
+        "The houses win on price and space, the hotel on convenience",
+        [4, 5],
+        ".",
+        1460,
+      ],
+      [
+        "Price:",
+        " €2,880 for the houses against €3,640 for the hotel, both for three nights",
+        [4, 5],
+        ".",
+        1870,
+      ],
+      [
+        "Working space:",
+        " the houses have a rooftop terrace and two living rooms; the hotel adds a bookable meeting room",
+        [4, 5],
+        ".",
+        2380,
+      ],
+      [
+        "Breakfast:",
+        " included at the hotel, at the houses you'd plan a caterer for the mornings",
+        [5],
+        ".",
+        2810,
+      ],
+      [
+        "",
+        "For a team that wants to work together, the houses are the better choice",
+        [0],
+        ".",
+        3238,
+      ],
+    ],
+  },
+  {
+    question: "Draft a three-day agenda",
+    lines: [
+      [
+        "",
+        "A light agenda that works around Jonas arriving on day two",
+        [1],
+        ":",
+        1450,
+      ],
+      [
+        "Thursday:",
+        " land before 10:30, lunch in Alfama, afternoon walk and a team dinner",
+        [3, 2],
+        ".",
+        1830,
+      ],
+      [
+        "Friday:",
+        " strategy morning on the rooftop, Jonas joins at noon, workshops in the afternoon",
+        [1, 4],
+        ".",
+        2240,
+      ],
+      [
+        "Saturday:",
+        " planning wrap-up, then a free afternoon before the evening flights",
+        [0],
+        ".",
+        2590,
+      ],
+      [
+        "",
+        "I kept the mornings for focused work and the afternoons for time together.",
+        [],
+        "",
+        2940,
+      ],
+    ],
+  },
+];
+function AnswerSource({
+  id,
+  popup = false,
+  extended = false,
+  highlight = false,
+}) {
+  const [name, title, url, detail] = answerSources[id];
+  return (
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      tabIndex={popup ? -1 : undefined}
+      data-show={highlight}
+      style={{ animationDelay: popup ? "0ms" : 120 + 90 * id + "ms" }}
+    >
+      <div>
+        <i data-logo={id} />
+        {popup ? new URL(url).hostname.replace(/^www\./, "") : name}
+        <small>{id + 1}</small>
+      </div>
+      <b>{title}</b>
+      {extended && <div className="laSummary">{detail}</div>}
+    </a>
+  );
+}
+function AnswerAction({ index, label, act, pressed }) {
+  const paths = [
+    "M2 5h9v9H2zM5 2h9v9h-1V4H5z",
+    "M13 6a5 5 0 1 0 0 4M13 2v4H9",
+    "M1 7h3v7H1zM5 7l3-6 2 1-1 4h5l-1 8H5z",
+    "M1 2h3v7H1zM5 2h8l1 8H9l1 4-2 1-3-6z",
+    "M2 8l4 4 8-8",
+  ];
+  const mark = label === "Copied" ? 4 : index;
+  return (
+    <button
+      aria-label={label}
+      aria-pressed={pressed}
+      onClick={act}
+      style={{ animationDelay: 40 * index + "ms" }}
+    >
+      <svg
+        viewBox="0 0 16 16"
+        width="14"
+        height="14"
+        fill={mark === 1 || mark === 4 ? "none" : "currentColor"}
+        stroke="currentColor"
+        strokeWidth={mark === 1 || mark === 4 ? 1.3 : 0}
+      >
+        <path d={paths[mark]} />
+      </svg>
+    </button>
+  );
+}
+function LisbonAnswer() {
+  const [question, select] = state(0),
+    [generation, restart] = state(0),
+    [ms, step] = state(0),
+    [stopped, stop] = state(false),
+    [vote, rate] = state(""),
+    [reason, respond] = state(""),
+    [copied, copy] = state(false),
+    [popup, present] = state(null);
+  const content = useRef(null),
+    wrap = useRef(null),
+    host = useRef(null),
+    card = useRef(null),
+    body = useRef(null),
+    leave = useRef(null),
+    copyTimer = useRef(null),
+    stream = useRef(null);
+  useLayoutEffect(() => {
+    const panel = wrap.current,
+      node = content.current;
+    const resize = new ResizeObserver(() => {
+      panel.style.height = node.offsetHeight + "px";
+    });
+    panel.style.height = node.offsetHeight + "px";
+    resize.observe(node);
+    return () => resize.disconnect();
+  }, []);
+  const { question: title, lines } = answerVariants[question],
+    end = Number(lines[4][4]) + (question === 1 ? 72 : 0),
+    complete = ms >= end,
+    writing = ms >= 1050,
+    active = !stopped && !complete,
+    why = vote === "bad" && !reason;
+  useEffect(() => {
+    const begin = performance.now();
+    const id = setInterval(() => {
+      const t = performance.now() - begin;
+      if (t >= end) clearInterval(id);
+      if (t >= 1050) stop(false);
+      step(Math.min(end, t));
+    }, 32);
+    stream.current = id;
+    return () => clearInterval(id);
+  }, [generation]);
+  useEffect(() => {
+    const dismiss = (e) => {
+      if (e.key === "Escape" && host.current?.contains(e.target)) {
+        e.stopPropagation();
+        hide();
+      }
+    };
+    const outside = (e) => {
+      if (!e.target.closest(".laCite,.laPopup")) hide();
+    };
+    window.addEventListener("keydown", dismiss, true);
+    window.addEventListener("pointerdown", outside, true);
+    return () => {
+      window.removeEventListener("keydown", dismiss, true);
+      window.removeEventListener("pointerdown", outside, true);
+      clearTimeout(leave.current);
+      clearTimeout(copyTimer.current);
+    };
+  }, []);
+  function hide() {
+    clearTimeout(leave.current);
+    present(null);
+  }
+  function delay() {
+    clearTimeout(leave.current);
+    leave.current = setTimeout(hide, 130);
+  }
+  function cite(el, ids, j) {
+    clearTimeout(leave.current);
+    const b = el.getBoundingClientRect(),
+      c = card.current.getBoundingClientRect(),
+      scale = c.width / 640;
+    present({
+      ids,
+      j,
+      top: (b.bottom - c.top) / scale + 6,
+      left: Math.max(8, Math.min(332, (b.x + b.width / 2 - c.x) / scale - 150)),
+    });
+  }
+  function ask(q) {
+    hide();
+    select(q);
+    rate("");
+    respond("");
+    stop(false);
+    copy(false);
+    step(0);
+    restart((t) => t + 1);
+  }
+  function feedback(value) {
+    rate(vote === value ? "" : value);
+    respond("");
+    copy(false);
+  }
+  function clipboard() {
+    const text = body.current?.innerText || "";
+    navigator.clipboard?.writeText(text).catch(() => {});
+    copy(true);
+    clearTimeout(copyTimer.current);
+    copyTimer.current = setTimeout(() => copy(false), 1700);
+  }
+  function stopAnswer() {
+    if (writing) clearInterval(stream.current);
+    stop(true);
+    hide();
+  }
+  return (
+    <div className="isDesk laDesk" ref={host}>
+      <div className="laPaper" ref={card}>
+        <div
+          ref={wrap}
+          style={{ transition: "height 360ms cubic-bezier(.22,1,.36,1)" }}
+        >
+          <div className="laMain" ref={content}>
+            <h3>{title}</h3>
+            <div className="laSources">
+              {[0, 1, 2].map((id) => (
+                <AnswerSource
+                  key={id}
+                  id={id}
+                  highlight={!!popup?.ids.includes(id)}
+                />
+              ))}
+              <div>
+                <b>+3</b>
+                <span>more</span>
+              </div>
+            </div>
+            <div
+              className="laStatus"
+              key={generation + "-" + writing + "-" + active}
+            >
+              <i />
+              {active ? (writing ? "Writing" : "Reading 6 sources") : "Answer"}
+            </div>
+            <div ref={body} className="laArticle">
+              {stopped && !writing && <div>Stopped before answering.</div>}
+              {lines.map(([strong, plain, ids, punctuation, at], j) => {
+                const start = j === 0 ? 1050 : Number(lines[j - 1][4]),
+                  line = String(strong) + plain;
+                if (ms <= start) return null;
+                const count = Math.floor(
+                  Math.min(1, (ms - start) / (Number(at) - start - 18)) *
+                    line.length,
+                );
+                const label = ids.map((id) => answerSources[id][1]).join(", ");
+                return (
+                  <div key={j} className={j > 0 && j < 4 ? "laBullet" : ""}>
+                    {strong && <b>{String(strong).slice(0, count)}</b>}
+                    {String(plain)
+                      .slice(0, Math.max(0, count - String(strong).length))
+                      .split(/(\bhouses\b|\bhotel\b)/)
+                      .map((part, k) =>
+                        j === 0 && question === 1 && k % 2 ? (
+                          <b key={k}>{part}</b>
+                        ) : (
+                          part
+                        ),
+                      )}
+                    {ms >= at && ids.length > 0 && (
+                      <>
+                        {" "}
+                        <button
+                          className="laCite"
+                          data-lit={popup?.j === j}
+                          aria-label={"Source: " + label}
+                          title={label}
+                          onPointerEnter={(e) => cite(e.currentTarget, ids, j)}
+                          onPointerLeave={delay}
+                          onFocus={(e) => cite(e.currentTarget, ids, j)}
+                          onBlur={hide}
+                          onClick={(e) =>
+                            popup?.j === j
+                              ? hide()
+                              : cite(e.currentTarget, ids, j)
+                          }
+                        >
+                          {answerSources[ids[0]][0]}
+                          {ids.length > 1 && <span> +1</span>}
+                        </button>{" "}
+                        {punctuation}
+                      </>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+            {complete && (
+              <div className="laRelated">
+                <div>RELATED</div>
+                {answerVariants.map(
+                  (q, j) =>
+                    j !== question && (
+                      <button key={j} onClick={() => ask(j)}>
+                        {q.question}
+                      </button>
+                    ),
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+        <div className="laActions">
+          {active ? (
+            <button key="stop" className="laStop" onClick={stopAnswer}>
+              Stop
+            </button>
+          ) : (
+            <>
+              <AnswerAction
+                index={0}
+                label={copied ? "Copied" : "Copy answer"}
+                act={clipboard}
+              />
+              <AnswerAction
+                index={1}
+                label="Regenerate"
+                act={() => ask(question)}
+              />
+              <AnswerAction
+                index={2}
+                label="Good answer"
+                pressed={vote === "good"}
+                act={() => feedback("good")}
+              />
+              <AnswerAction
+                index={3}
+                label="Bad answer"
+                pressed={vote === "bad"}
+                act={() => feedback("bad")}
+              />
+              <span key={vote + copied + reason}>
+                {copied
+                  ? "Copied"
+                  : why
+                    ? "What went wrong?"
+                    : vote
+                      ? "Thanks for the feedback"
+                      : stopped
+                        ? "Stopped"
+                        : "Answered in " + (end / 1000).toFixed(1) + "s"}
+              </span>
+            </>
+          )}
+        </div>
+        <div className="laReasons" data-open={why}>
+          <div>
+            {["Not accurate", "Wrong source", "Too long", "Out of date"].map(
+              (r, j) => (
+                <button
+                  tabIndex={why ? 0 : -1}
+                  key={r}
+                  style={{ width: [100, 107, 74, 89][j] }}
+                  onClick={() => respond(r)}
+                >
+                  {r}
+                </button>
+              ),
+            )}
+          </div>
+        </div>
+        {popup && (
+          <div
+            className="laPopup"
+            role="tooltip"
+            style={{ left: popup.left, top: popup.top }}
+            onPointerEnter={() => clearTimeout(leave.current)}
+            onPointerLeave={delay}
+          >
+            {popup.ids.map((id) => (
+              <AnswerSource
+                id={id}
+                key={id}
+                popup
+                extended={popup.ids.length === 1}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function Mist({ i }) {
   const ref = useRef(null);
   useEffect(() => {
@@ -8564,7 +9067,8 @@ function Frame({ index, clean, big }) {
     inner = useRef(null);
   const base = [
     0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 15, 18, 19, 31, 37, 38, 41, 42, 44, 48,
-    52, 53, 54, 59, 60, 68, 77, 79, 82, 96, 116, 121, 123, 150, 151, 163, 167,
+    52, 53, 54, 59, 60, 65, 68, 77, 79, 82, 96, 116, 121, 123, 150, 151, 163,
+    167,
   ].includes(index)
     ? 894
     : screen
@@ -8682,6 +9186,7 @@ export function Preview({ i, clean = true }) {
   if (i === 38) return <Issues />;
   if (i === 44) return <Monitor />;
   if (i === 96) return <Decisions />;
+  if (i === 65) return <LisbonAnswer />;
   if (i === 67) return <ApprovalGates />;
   if (i === 68) return <Autonomy />;
   if (i === 116) return <Edits />;
@@ -34963,7 +35468,7 @@ function Chat({ i = 77, initial = "", full = i === 77, screen = i }) {
   const mail = i === 122,
     voice = i === 173,
     writing = i === 175,
-    answer = [65, 78, 145, 149].includes(i),
+    answer = [78, 145, 149].includes(i),
     feed = i === 79 || i === 82;
   const msg =
     i === 145

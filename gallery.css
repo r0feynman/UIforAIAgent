@@ -21258,6 +21258,385 @@ main.wrap > footer {
   animation: bpAddIn 0.36s both;
 }
 
+.xu[data-motion="65"] {
+  padding: 0;
+}
+.xu .laDesk {
+  height: 780px;
+  color: #242424;
+  letter-spacing: 0;
+}
+.laPaper {
+  position: absolute;
+  top: 48px;
+  left: 127px;
+  width: 640px;
+  background: white;
+  box-shadow:
+    0 0 0 1px #0001,
+    0 1px 2px #0001;
+  border-radius: 11px;
+  --laEase: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.laMain {
+  padding: 20px;
+}
+.laMain:has(.laArticle > div) {
+  padding-bottom: 16px;
+}
+.xu .laMain h3 {
+  margin: 0 0 16px;
+  font:
+    500 15px/22px Inter,
+    sans-serif;
+  letter-spacing: -0.15px;
+}
+.laSources {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) 52px;
+  gap: 8px;
+}
+.laPaper a,
+.laSources > div {
+  display: block;
+  color: #171717;
+  transition:
+    background-color 0.16s,
+    box-shadow 0.2s;
+  text-decoration: none;
+}
+.laSources > a,
+.laSources > div {
+  height: 77px;
+  padding: 8px 10px;
+  box-shadow:
+    0 0 0 1px #0001,
+    0 1px 2px #0001;
+  border-radius: 8px;
+  animation: laEntry 0.46s var(--laEase) both;
+}
+.laSources > div {
+  animation-delay: 0.39s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.laSources a:is(:hover, [data-show="true"]),
+.laPopup a:hover {
+  background: #fafafa;
+  box-shadow: 0 0 0 1px #0002;
+}
+.laSources a:focus-visible,
+.laPopup a:focus-visible {
+  outline: 2px solid #3388ff;
+}
+.laPaper a div,
+.laSources > div > span,
+.laStatus {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #707070;
+  font-size: 12px;
+  line-height: 16px;
+}
+.laPaper a div {
+  margin-bottom: 4px;
+}
+.laPaper a div small {
+  margin-left: auto;
+  color: #b0b0b0;
+  font-size: 10px;
+}
+.laPaper a div i {
+  height: 14px;
+  width: 14px;
+  display: grid;
+  place-items: center;
+  font:
+    700 10px Georgia,
+    serif;
+  color: #222;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px #0001;
+}
+.laPaper a i[data-logo="0"]:before {
+  content: "N";
+  box-shadow: 0 0 0 1px #333;
+  line-height: 9px;
+}
+.laPaper a i[data-logo="1"]:before {
+  content: "✣";
+  color: #16946b;
+  text-shadow:
+    1px 1px #ff365b,
+    -1px -1px #ffad15;
+}
+.laPaper a i[data-logo="2"]:before {
+  content: "W";
+}
+.laPaper a i[data-logo="3"]:before {
+  content: "G";
+  color: #3388ff;
+}
+.laPaper a i[data-logo="4"]:before {
+  content: "♧";
+  color: #ff535b;
+}
+.laPaper a i[data-logo="5"]:before {
+  content: "B";
+  color: #0466bf;
+}
+.laPaper b {
+  font-weight: 500;
+}
+.laPaper a b,
+.laSources > div > b {
+  display: block;
+  line-height: 20px;
+}
+.laStatus {
+  margin-top: 14px;
+  height: 20px;
+  animation: laEntry 0.32s both;
+}
+.laStatus i {
+  width: 16px;
+  height: 16px;
+  position: relative;
+}
+.laStatus i:before,
+.laStatus i:after {
+  content: "";
+  position: absolute;
+  inset: 1px 4px 4px 1px;
+  background: #3388ff;
+  clip-path: polygon(
+    50% 0,
+    63% 35%,
+    100% 50%,
+    63% 65%,
+    50% 100%,
+    36% 65%,
+    0 50%,
+    36% 35%
+  );
+}
+.laStatus i:after {
+  inset: 9px 0 0 9px;
+}
+.laArticle {
+  animation: laEntry 0.42s var(--laEase) both;
+  font-size: 13px;
+  line-height: 20px;
+}
+.laArticle > div {
+  margin-top: 8px;
+}
+.laArticle > div:first-child {
+  margin-top: 4px;
+}
+.laArticle .laBullet {
+  position: relative;
+  padding-left: 20px;
+}
+.laArticle .laBullet + .laBullet {
+  margin-top: 4px;
+}
+.laBullet:before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 3px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #bbb;
+}
+.xu .laPaper button {
+  border-radius: 6px;
+  transition:
+    background-color 0.16s,
+    color 0.16s;
+}
+.xu .laPaper .laCite {
+  display: inline-flex;
+  white-space: nowrap;
+  line-height: 18px;
+  font-size: 11px;
+  padding: 0 6px;
+  margin: 0 2px 0 3px;
+  height: 18px;
+  color: #666;
+  background: #efefef;
+  vertical-align: 1px;
+  box-shadow: inset 0 0 0 0.65px #0001;
+  border-radius: 5px;
+  animation: laEntry 0.38s both;
+}
+.xu .laCite span {
+  margin-left: 3px;
+  color: #929292;
+}
+.xu .laPaper .laCite:is(:hover, [data-lit="true"]) {
+  background: #e3e3e3;
+  color: #343434;
+}
+.laRelated {
+  margin-top: 16px;
+  animation: laEntry 0.38s both;
+}
+.laRelated > div {
+  font-size: 10px;
+  letter-spacing: 0.4px;
+  line-height: 20px;
+  font-weight: 500;
+  color: #909090;
+}
+.xu .laRelated button {
+  height: 33px;
+  justify-content: space-between;
+  width: 100%;
+  font-weight: 400;
+  box-shadow: inset 0 1px #eee;
+  border-radius: 0;
+  animation: laEntry 0.38s 80ms both;
+}
+.xu .laRelated button:last-child {
+  animation-delay: 140ms;
+}
+.xu .laRelated button:after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  border-top: 1px solid #bbb;
+  border-right: 1px solid #bbb;
+  margin-right: 7px;
+  transition: transform 0.16s;
+}
+.xu .laRelated button:hover:after {
+  transform: translateX(2px) rotate(45deg);
+}
+.laActions {
+  border-top: 1px solid #eee;
+  display: flex;
+  align-items: center;
+  padding: 8px;
+  gap: 2px;
+}
+.xu .laActions button {
+  width: 28px;
+  height: 28px;
+  color: #909090;
+  transition:
+    background-color 0.16s,
+    color 0.16s,
+    box-shadow 0.16s;
+  animation: laEntry 0.32s both;
+}
+.xu .laActions button:is(:hover, [aria-pressed="true"]) {
+  background: #eee;
+  color: #1c1c1c;
+}
+.xu .laActions .laStop {
+  width: 65px;
+  color: #202020;
+  gap: 8px;
+  box-shadow:
+    0 0 0 1px #0001,
+    0 1px 2px #0001;
+  animation: laEntry 0.26s both;
+}
+.xu .laActions button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px #00000009;
+}
+.laStop:before {
+  content: "";
+  height: 8px;
+  width: 8px;
+  border-radius: 2px;
+  background: #202020;
+}
+.laActions > span {
+  margin-left: auto;
+  padding-right: 4px;
+  color: #909090;
+  font-size: 12px;
+  animation: laEntry 0.26s both;
+}
+.laReasons {
+  margin-top: -1px;
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.32s var(--laEase),
+    opacity 0.2s;
+}
+.laReasons[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.laReasons > div {
+  min-height: 0;
+  display: flex;
+  gap: 8px;
+  padding-inline: 12px;
+}
+.xu .laReasons button {
+  border: 1px solid #0001;
+  color: #666;
+  height: 28px;
+  margin-bottom: 12px;
+  transition:
+    background-color 0.14s,
+    color 0.14s;
+}
+.xu .laReasons button:hover {
+  background: #eee;
+  color: #222;
+}
+.laPopup {
+  position: absolute;
+  width: 300px;
+  background: white;
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 1px #0001,
+    0 12px 24px #0001,
+    0 2px 5px #0001;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 8;
+  animation: laEntry 0.2s var(--laEase) both;
+}
+.laPopup a {
+  padding: 7px 10px;
+  border-radius: 6px;
+  min-height: 55px;
+}
+.laPopup a .laSummary {
+  display: block;
+  margin: 3px 0 0;
+  color: #696969;
+  font-size: 12px;
+  line-height: 16px;
+}
+@keyframes laEntry {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .xu {
   --in: 160ms;
   --out: 160ms;

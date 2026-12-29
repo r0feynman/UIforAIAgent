@@ -2460,8 +2460,70 @@ const cat = require("./catalog.json");
       true,
     );
 
+    await go(65);
+    const citeButton = root.getByRole("button", { name: /^Source:/ });
+    const answerReady = () => button("Copy answer").waitFor();
+    await answerReady();
+    const reviewSources = async (n, counts) => {
+      assert.equal(await citeButton.count(), n);
+      const tip = root.getByRole("tooltip");
+      for (let j = 0; j < n; j++) {
+        const cite = citeButton.nth(j);
+        await cite.focus();
+        await tip.waitFor();
+        const links = tip.getByRole("link");
+        assert.equal(await links.count(), counts[j]);
+        for (let k = 0; k < counts[j]; k++) {
+          assert.match(await links.nth(k).getAttribute("href"), /^https:\/\//);
+          assert.equal(await links.nth(k).getAttribute("target"), "_blank");
+        }
+        await page.keyboard.press("Escape");
+        assert.equal(await tip.count(), 0);
+      }
+    };
+    await reviewSources(5, [2, 1, 2, 1, 1]);
+    await button("Compare the houses with the hotel").press("Enter");
+    await answerReady();
+    await reviewSources(5, [2, 2, 2, 1, 1]);
+    await button("Draft a three-day agenda").press("Space");
+    await answerReady();
+    await reviewSources(4, [1, 2, 2, 1]);
+    await button("Good answer").press("Enter");
+    assert.equal(
+      await button("Good answer").getAttribute("aria-pressed"),
+      "true",
+    );
+    await button("Good answer").press("Space");
+    for (const reason of [
+      "Not accurate",
+      "Wrong source",
+      "Too long",
+      "Out of date",
+    ]) {
+      await button("Bad answer").press("Space");
+      assert.equal(
+        await button("Bad answer").getAttribute("aria-pressed"),
+        "true",
+      );
+      await button(reason).press("Enter");
+      await root
+        .getByText("Thanks for the feedback", { exact: true })
+        .waitFor();
+      await button("Bad answer").press("Enter");
+    }
+    await button("Regenerate").press("Enter");
+    await button("Stop").press("Enter");
+    await root.getByText("Stopped before answering.").waitFor();
+    await root.getByText("Writing", { exact: true }).waitFor();
+    await page.waitForTimeout(460);
+    await button("Stop").press("Space");
+    await root.getByText("Stopped", { exact: true }).waitFor();
+    const stoppedText = await root.locator(".laArticle").innerText();
+    await page.waitForTimeout(1600);
+    assert.equal(await root.locator(".laArticle").innerText(), stoppedText);
+
     assert.deepEqual(errors, []);
-    console.log("172 interaction scenarios passed");
+    console.log("180 interaction scenarios passed");
   } finally {
     await browser.close();
   }
