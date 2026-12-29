@@ -2111,8 +2111,80 @@ const cat = require("./catalog.json");
     await button("Export").waitFor();
     assert.equal(await root.getByRole("menu").count(), 0);
 
+    await go(10);
+    const mnRadio = (j) => root.getByRole("radio").nth(j);
+    const mnTree = (name) =>
+      root.getByRole("treeitem", { name }).locator("[tabindex]").first();
+    await mnRadio(0).press("ArrowRight");
+    assert.equal(await mnRadio(1).getAttribute("aria-checked"), "true");
+    await page.keyboard.press("End");
+    await mnTree(/^Billing/).press("Enter");
+    await root.getByRole("dialog").getByText("Retry").click();
+    assert.equal(await mnRadio(3).isDisabled(), true);
+    await page.goto("about:blank");
+    await go(10);
+    await mnTree(/^Release/).press("Enter");
+    await page.waitForFunction(
+      () =>
+        document.activeElement?.matches("button") &&
+        document.activeElement.textContent === "Approve",
+      null,
+      { timeout: 1200 },
+    );
+    await page.keyboard.press("Shift+Tab");
+    await page.keyboard.press("Enter");
+    await root.getByRole("dialog").getByText("Dismiss").waitFor();
+    await page.waitForFunction(
+      () =>
+        document.activeElement?.matches("button") &&
+        document.activeElement.textContent === "Dismiss",
+      null,
+      { timeout: 1200 },
+    );
+    await page.keyboard.press("Enter");
+    assert.equal(await root.getByRole("dialog").count(), 0);
+    await page.goto("about:blank");
+    await go(10);
+    await mnTree(/^Release/).press("Enter");
+    await page.keyboard.press("Enter");
+    assert.equal(
+      await root.getByRole("treeitem", { name: /Release: Running/ }).count(),
+      1,
+    );
+    await go(11);
+    const mnBtn = (name) => root.getByRole("button", { name }).first();
+    await mnBtn(/^Refund \$240/).click();
+    await tap("Retry");
+    assert.equal(await mnRadio(3).isDisabled(), true);
+    await page.goto("about:blank");
+    await go(11);
+    await mnBtn(/^Release:/).click();
+    await page.keyboard.press("Escape");
+    assert.equal(await root.getByRole("dialog").count(), 0);
+    await page.keyboard.press("Enter");
+    await page.keyboard.press("Enter");
+    assert.equal(await mnBtn(/^Release:.*Running/).count(), 1);
+    await page.goto("about:blank");
+    await go(11);
+    await mnBtn(/^Rotate the API/).press("Space");
+    const openRequest = root.locator(".mnRequest[data-open=true]");
+    await openRequest.getByText("Reject", { exact: true }).click();
+    assert.equal(
+      await mnRadio(3)
+        .innerText()
+        .then((t) => t.includes("2")),
+      true,
+    );
+    await openRequest.getByText("Retry", { exact: true }).press("Enter");
+    assert.equal(
+      await mnRadio(3)
+        .innerText()
+        .then((t) => t.includes("1")),
+      true,
+    );
+
     assert.deepEqual(errors, []);
-    console.log("138 interaction scenarios passed");
+    console.log("144 interaction scenarios passed");
   } finally {
     await browser.close();
   }

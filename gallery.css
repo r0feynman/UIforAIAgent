@@ -17588,6 +17588,870 @@ main.wrap > footer {
   color: rgba(0, 0, 0, 0.88);
 }
 
+.xblock .xu:is([data-motion="10"], [data-motion="11"]) {
+  padding: 0;
+}
+.xu .mnDesk {
+  width: 894px;
+  height: 584px;
+  position: relative;
+  border-radius: 18px;
+  background: #fafafa;
+  box-shadow: inset 0 0 0 1px #0002;
+  color: rgba(0, 0, 0, 0.61);
+  font:
+    9px/13px Inter,
+    sans-serif;
+  text-align: left;
+  letter-spacing: -0.01em;
+  --mnShadow: 0 0 0 0.5px #0001, 0 1px 2px -1px #0002;
+  --mnEase: cubic-bezier(0.32, 0.72, 0.24, 1);
+}
+.xu .mnDesk.mnTimeline {
+  height: 610px;
+}
+.mnDesk * {
+  box-sizing: border-box;
+}
+.mnDesk b {
+  color: rgba(0, 0, 0, 0.88);
+  font-weight: 500;
+}
+.mnDesk button {
+  cursor: pointer;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  font: inherit;
+  padding: 0;
+  color: inherit;
+  transition: all 0s ease;
+}
+.mnDesk button:focus-visible,
+.mnSubToggle:focus-visible {
+  outline: 1px solid #2287ee;
+  outline-offset: 2px;
+}
+.mnDesk em {
+  font:
+    500 8.5px/13px Inter,
+    sans-serif;
+  border-radius: 4px;
+  padding: 0 5px;
+  white-space: nowrap;
+}
+.mnHidden {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.mnDesk > header {
+  position: absolute;
+  top: 40px;
+  left: 24px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #202020;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+.mnFilters {
+  width: 239px;
+  height: 25px;
+  background: #0000000d;
+  border-radius: 7px;
+  position: relative;
+}
+.mnFilters button,
+.mnFilters i {
+  position: absolute;
+  top: 1.6px;
+  height: 22px;
+  border-radius: 5px;
+}
+.mnFilters button {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  color: #0009;
+  transition: color 0.2s;
+  font-size: 9.5px;
+}
+.mnFilters button[aria-checked="true"],
+.mnFilters button:hover {
+  color: rgba(0, 0, 0, 0.88);
+}
+.mnFilters button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.mnFilters button span {
+  opacity: 0.67;
+  font-weight: 400;
+}
+.mnFilters i {
+  left: 2px;
+  background: white;
+  box-shadow: var(--mnShadow);
+  transition:
+    transform 0.38s cubic-bezier(0.32, 0.72, 0, 1),
+    width 0.38s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.mnAgents,
+.mnTrend,
+.mnInbox {
+  position: absolute;
+  top: 240px;
+  left: 24px;
+  width: 511px;
+  height: 299px;
+  border-radius: 9px;
+  background: white;
+  box-shadow:
+    0 0 0 1px #0001,
+    0 1px 2px #00000008;
+}
+.mnTrend {
+  top: 77px;
+  height: 150px;
+  width: 846px;
+  padding: 14px 12.5px 8px;
+}
+.mnTrend header {
+  display: flex;
+  gap: 12px;
+  color: #888;
+}
+.mnTrend header > div {
+  margin-right: auto;
+  line-height: 15px;
+}
+.mnTrend header > div > b {
+  font-size: 10px;
+}
+.mnTrend em {
+  background: #f2f2f2;
+  color: #777;
+  margin-left: 3px;
+}
+.mnTrend header span:before {
+  content: "◴";
+  color: #777;
+  margin-right: 4px;
+}
+.mnTrend header span + span:before {
+  content: "◇";
+}
+.mnTrend header span + span + span:before {
+  content: "△";
+}
+.mnTrendChart {
+  position: absolute;
+  left: 12.5px;
+  width: 821px;
+  top: 54px;
+  height: 72px;
+}
+.mnTrendChart svg {
+  display: block;
+  overflow: visible;
+}
+.mnTrend footer {
+  position: absolute;
+  left: 12.5px;
+  right: 12.5px;
+  top: 127px;
+  display: flex;
+  justify-content: space-between;
+  color: #aaa;
+  font-size: 8px;
+}
+.mnHint {
+  position: absolute;
+  pointer-events: none;
+  z-index: 5;
+  background: white;
+  box-shadow:
+    var(--mnShadow),
+    0 6px 16px #0001;
+  border-radius: 5px;
+  padding: 2px 6px;
+  color: white;
+  background: #191a1d;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  animation: mnFade 0.14s linear both;
+}
+.mnSection,
+.mnInbox > header {
+  height: 38px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid #0001;
+  color: #161616;
+  font-size: 10px;
+  font-weight: 500;
+  padding: 0 13px;
+}
+.mnSection i:before,
+.mnInbox > header i:before {
+  content: "✦";
+  color: #5595ef;
+}
+.mnSection > div,
+.mnSection > span {
+  color: #999;
+  font-size: 9px;
+  font-weight: 400;
+}
+.mnSection > div {
+  margin-left: auto;
+}
+.mnSection > b {
+  font-size: 9px;
+}
+.mnLeads,
+.mnKids {
+  position: absolute;
+  left: 12px;
+  top: 50px;
+  width: 240px;
+  display: grid;
+  gap: 6px;
+}
+.mnDesk .mnAgent {
+  padding: 7px;
+  width: 100%;
+  height: 74px;
+  background: white;
+  border-radius: 7px;
+  box-shadow: var(--mnShadow);
+  font-size: 9px;
+  color: rgba(0, 0, 0, 0.61);
+  transition:
+    box-shadow 0.2s,
+    opacity 0.32s var(--mnEase);
+}
+.mnDesk button.mnAgent {
+  animation: mnEntry 0.42s linear both;
+}
+.mnDesk button.mnAgent[data-muted="true"] {
+  opacity: 0.47;
+}
+.mnDesk button.mnAgent:hover,
+.mnDesk .mnSubToggle:hover,
+.mnDesk .mnSubToggle[aria-expanded="true"] {
+  opacity: 1;
+  box-shadow:
+    0 0 0 0.5px #0002,
+    0 3px 7px #0001;
+}
+.mnAgentHead {
+  display: flex;
+  height: 23px;
+  align-items: center;
+  gap: 5px;
+}
+.mnAgentHead > i,
+.mnRows i {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  color: #d76c4d;
+  border-radius: 5px;
+  box-shadow: var(--mnShadow);
+  font-size: 12px;
+}
+.mnAgentHead > i:before,
+.mnRows i:before {
+  content: "✳";
+}
+.mnDesk [data-v="3"]:before {
+  content: "◎";
+  color: #141414;
+}
+.mnDesk [data-v="6"]:before {
+  content: "✦";
+  color: #5088eb;
+}
+.mnAgentHead > div {
+  display: grid;
+  line-height: 11.5px;
+  flex: 1;
+}
+.mnAgentHead b {
+  font-size: 9.7px;
+}
+.mnAgentHead span {
+  font-size: 8.5px;
+  color: #999;
+}
+.mnAgentHead em {
+  align-self: start;
+}
+.mnAgentHead em:before {
+  content: "◷";
+  margin-right: 3px;
+}
+.mnAgentHead [data-color="1"] {
+  color: #0074dc;
+  background: #e6f2ff;
+}
+.mnAgentHead [data-color="2"],
+.mnRows em {
+  color: #c36107;
+  background: #fff0dc;
+}
+.mnAgentHead [data-color="3"] {
+  color: #de453b;
+  background: #fff1ee;
+}
+.mnAgentHead [data-color="4"] {
+  color: #0a8a3d;
+  background: #e2f7e7;
+}
+.mnAgentHead [data-color="4"]:before {
+  content: "✓";
+}
+.mnJob {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  white-space: nowrap;
+}
+.mnJob i,
+.mnBarBtn > i {
+  width: 8px;
+  height: 8px;
+  display: inline-block;
+  background: conic-gradient(
+    #7357ef,
+    #277adc,
+    #17b59a,
+    #f9b434,
+    #f46954,
+    #7357ef
+  );
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+.mnMeta {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: #999;
+  font-size: 8.5px;
+  white-space: pre;
+  height: 15px;
+}
+.mnMeta span {
+  margin-right: auto;
+  color: #666;
+}
+.mnMeta b {
+  color: #222;
+}
+.mnDesk .mnMeta button {
+  margin-left: auto;
+  width: 43px;
+  height: 15px;
+  position: relative;
+  left: 1px;
+  border-radius: 4px;
+  box-shadow: var(--mnShadow);
+  color: #111;
+  text-align: center;
+  transition: background-color 0.16s;
+}
+.mnTreeRow[aria-label*="Failed"] .mnMeta button {
+  width: 44px;
+}
+.mnSubToggle[aria-expanded="true"] .mnMeta button,
+.mnDesk .mnMeta button:hover {
+  background: #eee;
+}
+.mnWires {
+  width: 37px;
+  height: 238px;
+  position: absolute;
+  left: 252px;
+  top: 50px;
+  animation: mnEntry 0.2s linear both;
+}
+.mnKids {
+  left: 289px;
+  width: 209px;
+  gap: 7.5px;
+}
+.mnTreeRow {
+  position: relative;
+  animation: mnEntry 0.36s linear both;
+}
+.mnTreeRow:has(.mnDialog) {
+  z-index: 20;
+}
+.mnSubToggle {
+  cursor: pointer;
+  position: relative;
+}
+.mnDesk .mnSubDialog {
+  cursor: default;
+  text-align: left;
+}
+.mnDialog {
+  position: absolute;
+  z-index: 10;
+  width: 215px;
+  min-height: 77px;
+  padding: 9px;
+  background: white;
+  color: #666;
+  box-shadow:
+    var(--mnShadow),
+    0 6px 18px #0002;
+  border-radius: 8px;
+  animation: mnEntry 0.22s linear both;
+}
+.mnDialog > b {
+  display: block;
+  font-size: 10px;
+  line-height: 15px;
+}
+.mnSubDialog {
+  width: 240px;
+  top: 78px;
+  left: 0;
+  min-height: 69px;
+}
+.mnDesk .mnSubDialog.mnTaskTray {
+  min-height: 9px;
+  height: 9px;
+  padding: 0;
+}
+.mnDesk .mnSubDialog .mnActions button:last-child {
+  transition: opacity 0.16s;
+}
+.mnDesk .mnSubDialog .mnActions button:last-child:hover {
+  background: #222;
+  opacity: 0.82;
+}
+.mnSubDialog > b {
+  font-size: 9px;
+  line-height: 13px;
+}
+.mnDialog .mnActions {
+  margin-top: 7px;
+}
+.mnActions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 5px;
+}
+.mnDesk .mnActions button {
+  font-weight: 500;
+  height: 20px;
+  min-width: 43px;
+  border-radius: 5px;
+  padding: 0 5px;
+  text-align: center;
+  box-shadow: var(--mnShadow);
+  background: white;
+  color: #111;
+  transition:
+    background-color 0.16s,
+    box-shadow 0.16s;
+}
+.mnDesk .mnActions button:hover {
+  background: #f3f3f3;
+}
+.mnDesk .mnActions button:last-child {
+  background: #222;
+  color: white;
+}
+.mnDesk .mnActions button:last-child:hover {
+  background: #444;
+}
+.mnDesk .mnSubDialog .mnActions button {
+  height: 15px;
+  min-width: 34px;
+  font-size: 8.5px;
+}
+.mnInbox {
+  left: 547px;
+  width: 323px;
+  background: #f4f4f6;
+  box-shadow: none;
+  padding: 0 3px;
+  overflow: auto;
+  scrollbar-width: none;
+  animation: mnEntry 0.32s linear both;
+}
+.mnInbox > header {
+  height: 29px;
+  font-size: 8.5px;
+  letter-spacing: 0.04em;
+  color: #878793;
+  gap: 5px;
+  padding: 2px 8px 0;
+  border: none;
+}
+.mnInbox > header i {
+  margin-right: 4px;
+}
+.mnInbox > header span {
+  padding: 0 4px;
+  border-radius: 3px;
+  background: #eaeaf1;
+  color: #555;
+}
+.mnRequest {
+  background: white;
+  border-radius: 7px;
+  margin-bottom: 5px;
+  box-shadow: var(--mnShadow);
+  transition: box-shadow 0.2s;
+  animation: mnEntry 0.36s linear both;
+}
+.mnRequest:hover,
+.mnRequest[data-open="true"] {
+  box-shadow:
+    0 0 0 0.5px #0002,
+    0 1px 3px #0001;
+}
+.mnRequest > button {
+  border-radius: 7px;
+  width: 100%;
+  height: 63px;
+  padding: 6px 8px 6px 29px;
+  display: grid;
+  align-content: center;
+  gap: 3px;
+  position: relative;
+  color: rgb(85, 85, 92);
+  font-size: 9.3px;
+}
+.mnRequest > button:before {
+  position: absolute;
+  left: 11px;
+  top: 9px;
+  content: "✦";
+  color: #eda521;
+}
+.mnRequest:has([data-failed="true"]) > button:before {
+  color: #f5463c;
+}
+.mnRequest > button b {
+  font-size: 10px;
+}
+.mnRequest > button span:before {
+  content: "▲";
+  font-size: 8px;
+  color: #edaa13;
+  margin-right: 6px;
+}
+.mnRequest > button span[data-failed="true"]:before {
+  content: "●";
+  color: #f4483c;
+}
+.mnFold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.46s var(--mnEase);
+}
+.mnFold > div {
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.24s;
+}
+.mnFold > div > div {
+  border-radius: 6px;
+  margin: 0 8px 6.6px;
+  padding: 5px 4px 5px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f3f3f5;
+  color: #858591;
+}
+.mnRequest[data-open="true"] .mnFold {
+  grid-template-rows: 1fr;
+}
+.mnRequest[data-open="true"] .mnFold > div {
+  opacity: 1;
+  transition: opacity 0.32s 0.1s;
+}
+.mnEmpty {
+  position: absolute;
+  inset: 40px 0 0;
+  display: grid;
+  place-items: center;
+  color: #999;
+}
+.mnNone {
+  left: 260px;
+}
+.mnTimeline .mnAgents {
+  width: 572px;
+  height: 326px;
+}
+.mnTimeline .mnInbox {
+  left: 609px;
+  width: 261px;
+  height: 326px;
+}
+.mnTimeline .mnRequest > button {
+  padding-left: 9px;
+}
+.mnTimeline .mnRequest > button:before {
+  display: none;
+}
+.mnTimeline .mnSection > div {
+  border-radius: 4px;
+  background: #eee;
+  color: #666;
+  padding: 1px 6px;
+}
+.mnTimeline .mnSection .mnRun {
+  color: #888;
+}
+.mnSection .mnRun:before,
+.mnSection .mnWait:before {
+  content: "";
+  display: inline-block;
+  border-radius: 50%;
+  width: 5px;
+  height: 5px;
+  background: #047ae2;
+  margin-right: 4px;
+  vertical-align: 1px;
+}
+.mnSection .mnWait:before {
+  background: #f7931b;
+}
+.mnSection .mnWait {
+  color: #c06510;
+}
+.mnRows {
+  position: absolute;
+  left: 12px;
+  top: 58px;
+  width: 138px;
+}
+.mnRows > div {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  height: 37px;
+  line-height: 13px;
+  color: #888;
+}
+.mnRows b {
+  font-size: 9.5px;
+}
+.mnRows em {
+  margin-left: 4px;
+  font-size: 7.7px;
+  padding: 0 3px;
+}
+.mnBars {
+  position: absolute;
+  left: 150px;
+  top: 0;
+  width: 410px;
+  height: 318px;
+  pointer-events: none;
+}
+.mnBars > * {
+  pointer-events: auto;
+}
+.mnRuler {
+  position: absolute;
+  top: 39px;
+  height: 278px;
+  left: 0;
+  right: 0;
+  display: flex;
+  border-bottom: 1px solid #0001;
+}
+.mnRuler span {
+  width: 16.667%;
+  position: relative;
+  border-right: 1px dashed #0001;
+  text-align: right;
+  font-size: 8px;
+  color: #aaa;
+  padding-top: 3px;
+}
+.mnNow {
+  position: absolute;
+  right: 0;
+  top: 42px;
+  color: #0074d6;
+  background: #e4f2ff;
+  padding: 0 3px;
+  border-radius: 3px;
+  font-size: 8px;
+  line-height: 11px;
+}
+.mnDesk .mnBarBtn {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  border-radius: 4px;
+  height: 22px;
+  padding: 0 6px;
+  font-size: 9px;
+  font-weight: 500;
+  background: rgba(0, 0, 0, 0.05);
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+.mnDesk .mnBarBtn[data-status="1"] {
+  background: #e7f4ff;
+  color: #0877db;
+  border-right: 1px solid #2283ff;
+}
+.mnDesk .mnBarBtn[data-status="2"] {
+  background: #fff1dc;
+  color: #bd6206;
+}
+.mnDesk .mnBarBtn[data-status="3"] {
+  background: #ffebe7;
+  color: #d93628;
+}
+.mnDesk .mnBarBtn em {
+  margin-left: auto;
+  background: white;
+  padding: 0 5px;
+  box-shadow: var(--mnShadow);
+  font-size: 7.5px;
+}
+.mnDesk .mnBarBtn:hover,
+.mnDesk .mnBarBtn[aria-expanded="true"] {
+  filter: saturate(1.3) brightness(0.97);
+}
+.mnTimeTip {
+  white-space: nowrap;
+  min-height: 40px;
+  padding: 6px 8px;
+  color: #888;
+  box-shadow:
+    var(--mnShadow),
+    0 3px 10px #0001;
+  font-size: 8.5px;
+}
+.mnTimeTip b {
+  font-size: 9px;
+}
+.mnRequest .mnActions button:last-child {
+  width: 53px;
+}
+.mnRequest .mnActions button:only-child {
+  width: 39px;
+  min-width: 39px;
+}
+.mnSubDialog[data-long="true"] {
+  height: 82px;
+}
+.mnSubDialog .mnActions {
+  position: absolute;
+  bottom: 10px;
+  right: 9px;
+  gap: 4px;
+}
+.mnSubDialog .mnActions button:first-child {
+  width: 38px;
+}
+.mnSubDialog .mnActions button:last-child {
+  width: 46px;
+}
+.mnSubDialog[data-failed="true"] .mnActions button:first-child {
+  width: 44px;
+}
+.mnSubDialog[data-failed="true"] .mnActions button:last-child {
+  width: 34px;
+}
+.mnBars .mnActions button {
+  width: 45px;
+  height: 22px;
+}
+.mnBars .mnActions button:last-child {
+  width: 56px;
+}
+.mnBars .mnDialog:not(.mnTimeTip) {
+  left: auto;
+}
+.mnBars .mnDialog .mnActions {
+  margin-top: 9px;
+}
+.mnTreeRow {
+  transition: opacity 0.32s var(--mnEase);
+}
+.mnRequest,
+.mnRows > div,
+.mnDesk .mnBarBtn {
+  transition:
+    opacity 0.24s,
+    background-color 0.3s,
+    color 0.3s;
+}
+.mnRequest {
+  transition:
+    opacity 0.24s,
+    box-shadow 0.2s,
+    transform 0.36s var(--mnEase);
+}
+.mnRequest[data-muted="true"],
+.mnRows > div[data-muted="true"],
+.mnDesk .mnBarBtn[data-muted="true"],
+.mnTreeRow[data-muted="true"] {
+  opacity: 0.4;
+}
+.mnTimeline .mnBars {
+  animation: mnRise 0.42s var(--mnEase);
+}
+@keyframes mnFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes mnRise {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes mnEntry {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    transform: none;
+  }
+}
+
 .xu {
   --in: 160ms;
   --out: 160ms;

@@ -4225,76 +4225,6 @@ function Integrations({ i }) {
   );
   return body;
 }
-function Mission({ i }) {
-  const [v, S] = state(0),
-    [picked, P] = state(-1),
-    [status, T] = state([1, 2, 3, 1, 1, 2, 2]),
-    names = split(
-      "Launch lead|Support lead|Billing|Researcher|Writer|Release|Ops",
-    ),
-    choices = split("All|Running|Needs you|Failed");
-  return (
-    <V>
-      <Head a={title(i)} icon={<Bot />}>
-        <Tabs
-          labels={choices
-            .map(
-              (s, j) =>
-                s + " " + (j ? status.filter((a) => a === j).length : 7),
-            )
-            .join("|")}
-          v={v}
-          set={S}
-        />
-      </Head>
-      <Trends n={2} h={117} seed={v} />
-      <Grid s={{ gridTemplateColumns: "2fr 1fr", alignItems: "start" }}>
-        <Grid n={i === 10 ? 2 : 1}>
-          {names.map(
-            (s, j) =>
-              (!v || status[j] === v) && (
-                <Box key={s} c="click appear" onClick={() => P(j)}>
-                  <Head a={s} b={jobs[j]} icon={<Bot n={j} />}>
-                    <Tag n={status[j] === 1 ? 0 : status[j]} />
-                  </Head>
-                  <Bar v={45 + j * 8} n={j} />
-                </Box>
-              ),
-          )}
-        </Grid>
-        <Box>
-          <b>Needs you</b>
-          {names.map(
-            (s, j) =>
-              status[j] >= 2 &&
-              (!v || v === status[j]) && (
-                <B key={s} c="row" act={() => P(j)}>
-                  {jobs[j]}
-                </B>
-              ),
-          )}
-          {picked >= 0 && (
-            <V key={picked} c="soft appear">
-              <Head a={names[picked]}>
-                <B act={() => P(-1)}>×</B>
-              </Head>
-              {jobs[picked]}
-              <B
-                act={() => {
-                  T(status.map((s, j) => (j === picked ? 1 : s)));
-                  P(-1);
-                }}
-              >
-                {status[picked] === 3 ? "Retry" : "Approve"}
-              </B>
-              <B act={() => P(-1)}>Dismiss</B>
-            </V>
-          )}
-        </Box>
-      </Grid>
-    </V>
-  );
-}
 
 function RangeSelect() {
   const now = new Date(),
@@ -8154,8 +8084,8 @@ function Frame({ index, clean, big }) {
     el = useRef(null),
     inner = useRef(null);
   const base = [
-    0, 2, 3, 5, 6, 7, 8, 9, 15, 18, 38, 41, 42, 44, 52, 53, 54, 60, 68, 77, 79,
-    82, 96, 116, 121, 123, 150, 151, 163, 167,
+    0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 15, 18, 38, 41, 42, 44, 52, 53, 54, 60, 68,
+    77, 79, 82, 96, 116, 121, 123, 150, 151, 163, 167,
   ].includes(index)
     ? 894
     : screen
@@ -21154,6 +21084,878 @@ function MemoryMap() {
         {note}
       </span>
     </div>
+  );
+}
+
+const missionNames = [
+  "Launch lead",
+  "Researcher",
+  "Writer",
+  "Release",
+  "Support lead",
+  "Billing",
+  "Ops",
+];
+const missionModels = [
+  "Opus 5.5",
+  "Sonnet 5.5",
+  "Sonnet 5.5",
+  "GPT-6 Sol",
+  "Sonnet 5.5",
+  "Sonnet 5.5",
+  "Gemini 3.8 Flash",
+];
+const missionJobs = [
+  "Launch the new pricing page by Friday",
+  "Compare the pricing of five competitors",
+  "Write the copy for the three plans",
+  "Merge the checkout fix",
+  "Answer the open tickets in the queue",
+  "Refund $240 to Acme Corp",
+  "Rotate the API keys",
+];
+const missionQueries = {
+  3: "All 212 tests are green – merge to main?",
+  5: "Stripe declined the refund – the card on file expired",
+  6: "Rotate the Stripe keys in production now?",
+};
+const missionKind = ["Idle", "Running", "Needs you", "Failed", "Done"];
+const missionStart = [26, 15, 18, 14, 29, 4, 11];
+function missionElapsed(s) {
+  const secs = Math.max(0, Math.floor(s));
+  return secs < 60
+    ? secs + "s"
+    : Math.floor(secs / 60) + "m " + String(secs % 60).padStart(2, "0") + "s";
+}
+function Mission({ i }) {
+  const timeline = i === 11;
+  const [filter, pick] = state(0),
+    [lead, inspect] = state(0),
+    [cursor, point] = state(0);
+  const [orders, storeOrder] = state({}),
+    [inbox, expand] = state(null),
+    [popover, detail] = state(null);
+  const [highlight, mark] = state(null);
+  const [elapsed, tick] = state(0);
+  const passive = useRef(false);
+  useEffect(() => {
+    function clear(e) {
+      passive.current =
+        !!frame.current?.querySelector(".mnTreeRow") &&
+        frame.current.contains(e.target) &&
+        !!e.target.closest?.(".mnTreeRow");
+    }
+    function key(e) {
+      if (
+        passive.current &&
+        e.key === "Escape" &&
+        document.activeElement === document.body
+      ) {
+        e.stopPropagation();
+        e.preventDefault();
+        passive.current = false;
+      }
+    }
+    document.addEventListener("pointerdown", clear, true);
+    window.addEventListener("keydown", key, true);
+    return () => {
+      document.removeEventListener("pointerdown", clear, true);
+      window.removeEventListener("keydown", key, true);
+    };
+  }, []);
+  const start = useRef(Date.now()),
+    frame = useRef(null),
+    last = useRef(null);
+  const uid = useId();
+  useEffect(() => {
+    const timer = setInterval(
+      () => tick((Date.now() - start.current) / 1000),
+      150,
+    );
+    return () => clearInterval(timer);
+  }, []);
+  const clock = elapsed * 10,
+    mins = clock / 60;
+  const phases = Math.floor(elapsed / 12);
+  const extra = (n) =>
+    Math.floor((phases + ({ 4: 2, 2: 1, 0: 0 }[n] || 0)) / 3) *
+    (n === 4 || n === 2 || n === 0 ? 1 : 0);
+  const status = [1, 4, 1, 2, 1, 3, 2].map((v, j) => orders[j]?.value ?? v);
+  const stateOf = (j) => missionKind[status[j]];
+  const all = status.map((_, j) => j);
+  const matches = (n) =>
+    filter === 0 || status[n] === filter || (filter === 2 && status[n] === 3);
+  const visible = all.filter(matches);
+  const kids = (n) =>
+    (({ 0: [1, 2, 3], 4: [5], 6: [] })[n] || []).filter(matches);
+  const leads = [0, 4, 6].filter((n) => matches(n) || kids(n).length);
+  const parentLead =
+    highlight === null ? null : highlight < 4 ? 0 : highlight < 6 ? 4 : 6;
+  const selected = parentLead ?? (leads.includes(lead) ? lead : null);
+  const rows = timeline ? visible : [...new Set([...leads, ...visible])];
+  const count = (list, n) => list.filter((j) => status[j] === n).length;
+  const running = count(rows, 1),
+    pending = count(rows, 2);
+  const inboxRows = [3, 5, 6].filter(
+    (j) => matches(j) && [2, 3].includes(status[j]),
+  );
+  const totals = [
+    7,
+    count(all, 1),
+    count(all, 2) + count(all, 3),
+    count(all, 3),
+  ];
+  const cost = (j) => [142, 18, 21, 34, 96, 6, 5][j] + extra(j) * 4;
+  const money = (l) =>
+    "$" + (l.reduce((v, j) => v + cost(j), 0) / 100).toFixed(2);
+  const duration = (j) =>
+    missionElapsed(
+      orders[j]?.action === "Reject"
+        ? 0
+        : missionStart[j] * 60 + ([3, 4].includes(status[j]) ? 0 : clock),
+    );
+  const failure = (j) =>
+    orders[j]?.action === "Reject"
+      ? "You rejected the request"
+      : missionQueries[j];
+  const jobs = (j) => (status[j] === 3 ? failure(j) : missionQueries[j]);
+  const choose = (n) => {
+    pick(n);
+    expand(null);
+    detail(null);
+    const ok = (j) =>
+      n === 0 || status[j] === n || (n === 2 && status[j] === 3);
+    const row =
+      [0, 4, 6].find(
+        (j) => ok(j) || { 0: [1, 2, 3], 4: [5], 6: [] }[j].some(ok),
+      ) ?? 0;
+    inspect(row);
+    point(row);
+  };
+  const dismiss = (restore = false) => {
+    detail(null);
+    if (restore) last.current?.focus({ preventScroll: true });
+  };
+  const present = (e, key, agent, mode, props = {}) => {
+    if (popover?.key === key) {
+      if (mode === "child" && e.target.closest(".mnMeta button")) return;
+      dismiss();
+      return;
+    }
+    last.current = e.currentTarget;
+    detail({
+      key,
+      agent,
+      mode,
+      ...props,
+      auto: mode === "timeline" || e.type === "keydown",
+    });
+  };
+  useEffect(() => {
+    if (!popover && inbox === null) return;
+    if (popover?.auto)
+      frame.current
+        ?.querySelector(".mnDialog .mnActions button:last-child")
+        ?.focus({ preventScroll: true });
+    const outside = (e) => {
+      if (!e.target.closest?.(".mnDialog,.mnBarBtn,.mnSubToggle")) detail(null);
+      if (!e.target.closest?.(".mnRequest")) expand(null);
+    };
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, [popover, inbox]);
+  const keydown = (e) => {
+    if (e.key !== "Escape") return;
+    e.stopPropagation();
+    e.preventDefault();
+    if (popover) dismiss(true);
+    else expand(null);
+  };
+  const decide = (j, action, source) => {
+    const value = { Approve: 1, Retry: 1, Reject: 3, Dismiss: 4 }[action];
+    storeOrder((o) => ({ ...o, [j]: { action, value, at: mins } }));
+    if (action !== "Reject" || source !== "inbox") expand(null);
+    if (source === "child" && action === "Reject") {
+      detail((o) => o && { ...o, auto: false });
+      setTimeout(
+        () =>
+          frame.current
+            ?.querySelector(".mnSubDialog .mnActions button")
+            ?.focus({ preventScroll: true }),
+        0,
+      );
+    } else if (source !== "child" || action !== "Approve") detail(null);
+  };
+  function actions(j, source) {
+    const list =
+      status[j] === 3
+        ? source === "child"
+          ? ["Dismiss", "Retry"]
+          : ["Retry"]
+        : ["Reject", "Approve"];
+    return (
+      <div className="mnActions">
+        {list.map((title) => (
+          <button key={title} onClick={() => decide(j, title, source)}>
+            {title}
+          </button>
+        ))}
+      </div>
+    );
+  }
+  const trigger = (j, e) => {
+    const k = { ArrowLeft: 3, ArrowRight: 1, ArrowDown: 1, ArrowUp: 3 }[e.key];
+    let n = k ? (j + k) % 4 : e.key === "Home" ? 0 : e.key === "End" ? 3 : -1;
+    if (n < 0) return;
+    while (!totals[n]) n = (n + (k || 3)) % 4;
+    e.preventDefault();
+    choose(n);
+    e.currentTarget.parentElement
+      .querySelectorAll("button")
+      [n].focus({ preventScroll: true });
+  };
+  function leadKey(j, e) {
+    const idx = leads.indexOf(j);
+    const n = {
+      ArrowDown: Math.min(idx + 1, leads.length - 1),
+      ArrowUp: Math.max(0, idx - 1),
+      Home: 0,
+      End: leads.length - 1,
+    }[e.key];
+    if (n === undefined) return;
+    e.preventDefault();
+    point(leads[n]);
+    e.currentTarget.parentElement.children[n].focus({ preventScroll: true });
+  }
+  function agent(j, primary) {
+    const sub = kids(j),
+      active = j === selected;
+    const failed = count(sub, 3),
+      need = count(sub, 2);
+    const info = !sub.length
+      ? "No sub-agents"
+      : failed
+        ? failed + " failed"
+        : need
+          ? need + " needs you"
+          : count(sub, 1) + "/" + sub.length + " running";
+    return (
+      <>
+        <div className="mnAgentHead">
+          <i aria-hidden="true" data-v={j} />
+          <div>
+            <b>{missionNames[j]}</b>
+            <span>{missionModels[j]}</span>
+          </div>
+          <em data-color={status[j]}>{stateOf(j)}</em>
+        </div>
+        <div className="mnJob">
+          <i />
+          {missionJobs[j]}
+        </div>
+        <div className="mnMeta">
+          {primary && <span>{info}</span>}
+          <b>{money(primary ? [j, ...sub] : [j])}</b> · {duration(j)}
+          {!primary && [2, 3].includes(status[j]) && (
+            <button aria-hidden="true" tabIndex={-1}>
+              {status[j] === 2 ? "Answer" : "Resolve"}
+            </button>
+          )}
+        </div>
+      </>
+    );
+  }
+  function subCard(j, k) {
+    const can = [2, 3].includes(status[j]),
+      open = popover?.key === "child" + j;
+    const onAction = (e) => {
+      if (can && !e.target.closest(".mnDialog"))
+        present(e, "child" + j, j, "child");
+    };
+    return (
+      <div
+        key={j}
+        className="mnTreeRow"
+        data-muted={highlight !== null && highlight !== j}
+        role="treeitem"
+        aria-label={missionNames[j] + ": " + stateOf(j)}
+        style={{ animationDelay: 90 + 50 * k + "ms" }}
+      >
+        <div
+          className={"mnAgent " + (can ? "mnSubToggle" : "")}
+          tabIndex={can ? 0 : undefined}
+          aria-expanded={can ? open : undefined}
+          onClick={onAction}
+          onKeyDown={(e) => {
+            if (
+              can &&
+              e.target === e.currentTarget &&
+              ["Enter", " "].includes(e.key)
+            ) {
+              e.preventDefault();
+              onAction(e);
+            }
+          }}
+        >
+          {agent(j, false)}
+          {!can && open && (
+            <div
+              className="mnDialog mnSubDialog mnTaskTray"
+              role="dialog"
+              aria-label={"Tasks of " + missionNames[j]}
+            />
+          )}
+          {can && open && (
+            <div
+              data-long={status[j] === 3 && jobs(j).length > 42}
+              data-failed={status[j] === 3}
+              className="mnDialog mnSubDialog"
+              role="dialog"
+              aria-label={missionNames[j] + ": " + stateOf(j)}
+            >
+              <b>{status[j] === 3 ? "Failed" : "Needs your answer"}</b>
+              <div>{jobs(j)}</div>
+              {actions(j, "child")}
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
+  const cardHeader = (
+    <header className="mnSection">
+      <i />
+      Agents
+      {timeline ? (
+        <>
+          <span className="mnRun">{running} running</span>
+          {pending > 0 && (
+            <span className="mnWait">
+              {pending} {pending === 1 ? "needs" : "need"} you
+            </span>
+          )}
+          <div>Last 30m</div>
+        </>
+      ) : (
+        <>
+          <div>
+            {leads.length} agent{leads.length === 1 ? "" : "s"}
+            {rows.length > leads.length
+              ? " / " +
+                (rows.length - leads.length) +
+                " sub-agent" +
+                (rows.length - leads.length === 1 ? "" : "s")
+              : ""}
+          </div>
+          {running > 0 && <span>{running} running</span>}
+          {pending > 0 && <span>{pending} needs you</span>}
+          <b>{money(rows)}</b>
+        </>
+      )}
+    </header>
+  );
+  const waiting = (j) =>
+    status[j] === 3
+      ? "Failed"
+      : "Waiting for you · " + missionElapsed(missionStart[j] * 60 + elapsed);
+  return (
+    <div
+      ref={frame}
+      className={"mnDesk" + (timeline ? " mnTimeline" : "")}
+      onKeyDownCapture={keydown}
+    >
+      <header>
+        Mission {timeline ? "timeline" : "control"}
+        <div className="mnFilters" role="radiogroup" aria-label="Show agents">
+          <i
+            style={{
+              width: [38, 64, 75, 54][filter],
+              transform: "translateX(" + [0, 39, 105, 182][filter] + "px)",
+            }}
+          />
+          {["All", "Running", "Needs you", "Failed"].map((v, j) => (
+            <button
+              key={v}
+              role="radio"
+              disabled={!totals[j]}
+              aria-checked={filter === j}
+              tabIndex={filter === j ? 0 : -1}
+              onClick={() => choose(j)}
+              onKeyDown={(e) => trigger(j, e)}
+              style={{
+                left: 2 + [0, 39, 105, 182][j],
+                width: [38, 64, 75, 54][j],
+              }}
+            >
+              {v}
+              <span>{totals[j]}</span>
+            </button>
+          ))}
+        </div>
+      </header>
+      <MissionTrend
+        mark={mark}
+        start={start.current}
+        mins={mins}
+        phases={phases}
+        orders={orders}
+        rows={visible}
+        filter={filter}
+      />
+      <div className="mnAgents">
+        {cardHeader}
+        {timeline ? (
+          <MissionBars
+            {...{
+              filter,
+              highlight,
+              uid,
+              mins,
+              orders,
+              visible,
+              status,
+              popover,
+              present,
+              actions,
+              running,
+              pending,
+            }}
+          />
+        ) : !leads.length ? (
+          <div className="mnEmpty">No agents at work</div>
+        ) : (
+          <>
+            <div className="mnLeads">
+              {leads.map((j, k) => (
+                <button
+                  key={j}
+                  className="mnAgent"
+                  style={{
+                    animationDelay: leads.length === 3 ? k * 50 + "ms" : "0ms",
+                  }}
+                  tabIndex={(parentLead ?? cursor) === j ? 0 : -1}
+                  aria-expanded={j === selected}
+                  data-muted={selected !== null && j !== selected}
+                  onClick={() => {
+                    point(j);
+                    inspect(selected === j ? null : j);
+                    detail(null);
+                  }}
+                  onKeyDown={(e) => leadKey(j, e)}
+                >
+                  {agent(j, true)}
+                </button>
+              ))}
+            </div>
+            {selected !== null &&
+              (kids(selected).length ? (
+                <>
+                  <svg
+                    className="mnWires"
+                    viewBox="0 0 37 238"
+                    aria-hidden="true"
+                  >
+                    {kids(selected).map((j, k) => (
+                      <path
+                        key={j}
+                        d={
+                          "M0 " +
+                          (37 + 80 * leads.indexOf(selected)) +
+                          "H12Q18 " +
+                          (37 + 80 * leads.indexOf(selected)) +
+                          " 18 " +
+                          (37 +
+                            80 * leads.indexOf(selected) +
+                            (k > leads.indexOf(selected) ? 6 : -6)) +
+                          "V" +
+                          (16 +
+                            Math.min(
+                              leads.indexOf(selected) * 80,
+                              (3 - kids(selected).length) * 81,
+                            ) +
+                            81.5 * k) +
+                          " H37"
+                        }
+                        fill="none"
+                        stroke="#85baff"
+                      />
+                    ))}
+                  </svg>
+                  <div
+                    role="tree"
+                    aria-label={"Sub-agents of " + missionNames[selected]}
+                    className="mnKids"
+                    style={{
+                      top:
+                        50 +
+                        Math.min(
+                          leads.indexOf(selected) * 80,
+                          (3 - kids(selected).length) * 81,
+                        ),
+                    }}
+                    key={selected}
+                  >
+                    {kids(selected).map(subCard)}
+                  </div>
+                </>
+              ) : (
+                <div className="mnEmpty mnNone">No sub-agents yet</div>
+              ))}
+          </>
+        )}
+      </div>
+      <div className="mnInbox">
+        <header>
+          <i />
+          NEEDS YOU <span>{inboxRows.length}</span>
+        </header>
+        {inboxRows.length ? (
+          inboxRows.map((j) => (
+            <div
+              key={j}
+              className="mnRequest"
+              data-muted={highlight !== null && highlight !== j}
+              data-open={inbox === j}
+            >
+              <button
+                aria-label={missionJobs[j] + " " + jobs(j) + " " + waiting(j)}
+                aria-expanded={inbox === j}
+                onClick={() => {
+                  detail(null);
+                  expand(inbox === j ? null : j);
+                }}
+              >
+                <b>{missionJobs[j]}</b>
+                <div>{jobs(j)}</div>
+                <span data-failed={status[j] === 3}>{waiting(j)}</span>
+              </button>
+              <div className="mnFold" inert={inbox !== j ? true : undefined}>
+                <div>
+                  <div>
+                    {status[j] === 3 ? "Stopped in " : "Asked by "}
+                    {missionNames[j]}
+                    {actions(j, "inbox")}
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))
+        ) : (
+          <div className="mnEmpty">Nothing here</div>
+        )}
+        <span className="mnHidden">
+          {inboxRows.length} {inboxRows.length === 1 ? "needs" : "need"} you, 0
+          running
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function MissionTrend({ mark, start, mins, phases, orders, rows, filter }) {
+  const uid = useId();
+  const [hover, select] = state(null);
+  const time = (m) =>
+    new Date(start + m * 60000).toLocaleTimeString("ko-KR", {
+      hour: "numeric",
+      minute: "2-digit",
+      hour12: true,
+    });
+  const marks = [
+    [-40, 4, "Answered support tickets", 42],
+    [-36, 2, "Drafted the plan names", 28],
+    [-23, 6, "Synced the CRM", 62],
+    [-17, 5, "Refund to Acme Corp", 31, 3],
+    [-14, 3, "Merge the checkout fix", 31, 2],
+    [-11, 6, "Rotate the API keys", 33, 2],
+    [-9, 1, "Compared competitor pricing", 28],
+  ];
+  for (let n = Math.max(1, phases - 23); n <= phases; n++) {
+    const j = [0, 4, 2][n % 3];
+    marks.push([
+      n * 2,
+      j,
+      {
+        0: "Coordinated the team",
+        2: "Drafted the FAQ",
+        4: "Answered support tickets",
+      }[j],
+      30,
+    ]);
+  }
+  for (let [j, d] of Object.entries(orders))
+    if (d.action !== "Reject" && d.action !== "Dismiss")
+      marks.push([d.at, +j, missionJobs[j], 31]);
+  const dots = marks
+    .filter(
+      ([m, j, name, h, kind]) =>
+        rows.includes(j) &&
+        mins - m <= 45 &&
+        (!kind || !orders[j] || orders[j].action === "Reject"),
+    )
+    .map(([m, j, name, h, kind]) => ({
+      m,
+      x: ((45 + m - mins) * 821) / 45,
+      j,
+      name,
+      h,
+      kind,
+    }));
+  const active =
+    hover === null ? null : dots.find((t) => Math.abs(t.x - hover) < 19);
+  const curve = Array.from({ length: 207 }, (_, j) => {
+    const x = (821 * j) / 206;
+    const value = dots.reduce(
+      (v, t) => v + t.h * Math.exp(-((x - t.x) ** 2) / 504),
+      0,
+    );
+    return (
+      (j ? "L" : "M") +
+      x.toFixed(1) +
+      " " +
+      (71 - Math.min(68, value)).toFixed(1)
+    );
+  }).join("");
+  useLayoutEffect(() => {
+    mark(active?.j ?? null);
+  }, [active?.j]);
+  const total = (k) => dots.filter((t) => t.kind === k).length;
+  return (
+    <section className="mnTrend">
+      <header>
+        <div>
+          <b>Since you looked</b>
+          <div>
+            Since {time(mins - 45)} <em>45m</em>
+          </div>
+        </div>
+        <span>
+          <b>{total(undefined)}</b> done
+        </span>
+        <span>
+          <b>{total(2)}</b> need you
+        </span>
+        <span>
+          <b>{total(3)}</b> failed
+        </span>
+      </header>
+      <div
+        className="mnTrendChart"
+        onPointerMove={(e) => {
+          let b = e.currentTarget.getBoundingClientRect();
+          select(((e.clientX - b.left) * 821) / b.width);
+        }}
+        onPointerLeave={() => select(null)}
+      >
+        <svg width="821" height="72" aria-hidden="true">
+          <defs>
+            <linearGradient id={uid} x1="0" x2="0" y1="0" y2="1">
+              <stop stopOpacity=".075" />
+              <stop offset="1" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          {[0, 18, 36, 54, 71].map((y) => (
+            <path key={y} d={"M0 " + y + "h821"} stroke="#0001" />
+          ))}
+          <path d={curve + "V72H0Z"} fill={"url(#" + uid + ")"} />
+          <path d={curve} stroke="#939393" fill="none" />
+          {active && (
+            <line x1={active.x} x2={active.x} y1="0" y2="74" stroke="#0002" />
+          )}
+          <line
+            x1={821 * (1 - ((Date.now() / 60000 + mins) % 15) / 45)}
+            x2={821 * (1 - ((Date.now() / 60000 + mins) % 15) / 45)}
+            y1="0"
+            y2="72"
+            stroke="#0001"
+          />
+          {dots.map((t) => (
+            <circle
+              key={t.m + "-" + t.j}
+              cx={t.x}
+              cy={71 - t.h}
+              r={active === t ? 3.5 : 2.4}
+              fill={
+                t.kind === 3 ? "#ff483d" : t.kind === 2 ? "#fa841e" : "#53535a"
+              }
+              stroke="white"
+            />
+          ))}
+        </svg>
+        {active && (
+          <div
+            className="mnHint"
+            style={{
+              left: Math.min(750, Math.max(156, active.x)),
+              top: 45 - active.h,
+            }}
+          >
+            {time(active.m)} · {active.name}
+          </div>
+        )}
+      </div>
+      <footer>
+        {time(mins - 45)}
+        <span>{time(mins)}</span>
+      </footer>
+    </section>
+  );
+}
+function MissionBars({
+  filter,
+  highlight,
+  uid,
+  mins,
+  orders,
+  visible,
+  status,
+  popover,
+  present,
+  actions,
+  running,
+  pending,
+}) {
+  const bars = [];
+  function add(j, title, begin, end, kind) {
+    if (!visible.includes(j) || (end != null && end < mins - 30)) return;
+    const length = Math.round((end ?? mins) - begin);
+    const left = Math.max(0, (410 * (30 + begin - mins)) / 30);
+    const width = Math.max(1, (410 * (30 + (end ?? mins) - mins)) / 30 - left);
+    bars.push({
+      j,
+      key: j + "-" + begin,
+      title,
+      kind,
+      left,
+      width,
+      top: 65 + 37 * visible.indexOf(j),
+      duration: (kind === 4 ? "took " : "") + length + "m",
+    });
+  }
+  function live(j, title, next, initial, cycle) {
+    let first = initial,
+      limit = cycle;
+    for (; limit <= mins; limit += 6) {
+      add(j, first === initial ? title : next, first, limit, 4);
+      first = limit;
+    }
+    add(j, first === initial ? title : next, first, null, 1);
+  }
+  function segment(j, title, from) {
+    const end =
+      status[j] === 3
+        ? (orders[j]?.at ?? -17)
+        : status[j] === 4
+          ? orders[j]?.at
+          : null;
+    add(j, title, from, end, status[j]);
+  }
+  add(0, "Plan the launch", -26, -19, 4);
+  live(0, "Coordinate the team", "Coordinate the team", -18, 6);
+  add(1, "Competitor pricing", -24, -9, 4);
+  live(2, "Draft plan copy", "Tighten the FAQ", -18, 4);
+  segment(3, "Merge the checkout fix", -14);
+  live(4, "Answer 38 tickets", "Answer the next tickets", -29, 2);
+  segment(5, "Refund Acme Corp", -21);
+  add(6, "Sync CRM", -28, -23, 4);
+  segment(6, "Rotate API keys", -11);
+  const choice = bars.find((b) => b.key === popover?.key);
+  const w =
+    choice?.kind === 2
+      ? 215
+      : Math.min(
+          205,
+          Math.max(80, Math.max(choice?.title.length || 0, 15) * 5 + 6),
+        );
+  const dialog = choice?.kind === 2;
+  const left = choice
+    ? Math.max(0, Math.min(410 - w, choice.left + choice.width / 2 - w / 2))
+    : 0;
+  const y = choice
+    ? choice.top > 200
+      ? choice.top - (dialog ? 80 : 43)
+      : choice.top + 25
+    : 0;
+  return (
+    <>
+      <div className="mnRows">
+        {visible.map((j) => (
+          <div key={j} data-muted={highlight !== null && highlight !== j}>
+            <i data-v={j} />
+            <div>
+              <b>{missionNames[j]}</b>{" "}
+              {(status[j] === 2 || orders[j]?.action === "Approve") && (
+                <em>Needs you</em>
+              )}
+              {status[j] !== 2 && orders[j]?.action !== "Approve" && (
+                <span className="mnHidden">Idle</span>
+              )}
+              <div>{missionModels[j]}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="mnBars" key={filter}>
+        <div className="mnRuler">
+          {[25, 20, 15, 10, 5].map((m) => (
+            <span key={m}>−{m}m</span>
+          ))}
+        </div>
+        {bars.map((b) => (
+          <button
+            aria-expanded={b.key === choice?.key}
+            aria-label={
+              missionNames[b.j] +
+              ": " +
+              b.title +
+              " – " +
+              missionKind[b.kind] +
+              ", " +
+              b.duration
+            }
+            key={b.key}
+            className="mnBarBtn"
+            data-muted={highlight !== null && highlight !== b.j}
+            data-status={b.kind}
+            style={{ left: b.left, top: b.top, width: b.width }}
+            onClick={(e) => present(e, b.key, b.j, "timeline")}
+          >
+            <i data-v={b.j} />
+            {b.title}
+            {b.kind === 2 && <em>Needs you</em>}
+          </button>
+        ))}
+        {choice &&
+          (dialog ? (
+            <div
+              style={{ left, top: y }}
+              className="mnDialog"
+              role="dialog"
+              aria-label={"Decide: " + choice.title}
+            >
+              <b>{choice.title}</b>
+              <div>{missionQueries[choice.j]}</div>
+              {actions(choice.j, "timeline")}
+            </div>
+          ) : (
+            <div
+              style={{ left, top: y, width: w }}
+              role="tooltip"
+              className="mnDialog mnTimeTip"
+            >
+              {missionNames[choice.j]} · {missionKind[choice.kind]} ·{" "}
+              {choice.duration.replace("took ", "")}
+              <b>{choice.title}</b>
+            </div>
+          ))}
+        <span className="mnNow">now</span>
+        <span className="mnHidden">
+          {pending
+            ? pending + " task" + (pending === 1 ? "" : "s") + " need you"
+            : running + " running"}
+        </span>
+      </div>
+    </>
   );
 }
 
