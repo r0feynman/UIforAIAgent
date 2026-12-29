@@ -9893,7 +9893,7 @@ function Frame({ index, clean, big }) {
   const base = [
     0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 15, 18, 19, 31, 37, 38, 41, 42, 44, 48,
     52, 53, 54, 59, 60, 65, 67, 68, 71, 75, 77, 78, 79, 82, 84, 96, 116, 121,
-    123, 128, 132, 135, 144, 150, 151, 163, 167,
+    123, 128, 132, 135, 144, 145, 150, 151, 163, 167,
   ].includes(index)
     ? 894
     : screen
@@ -30122,6 +30122,351 @@ function RankDemo() {
   );
 }
 
+const rsAnswer = [
+  "Roll the new billing page out in three steps.",
+  "First, ship it behind a flag to the internal team for a week and watch the error rate and the time to first payment.",
+  "Then open it to 10 % of new sign-ups, keeping the old page as the fallback, and compare conversion day by day.",
+  "In short:",
+  "flag it for the team, then 10 % of new sign-ups, then everyone once",
+  "conversion holds for a full week.",
+  "I'll draft the rollout checklist next.",
+];
+const rsWords = rsAnswer.join(" ").split(" ");
+const rsLimit = "Rate limit – the model is busy. Retrying picks up from here.";
+type ResponsePhase =
+  "type" | "auto" | "manual" | "error" | "finished" | "closing" | "blank";
+function ResponseStream() {
+  const [step, setStep] = state(0),
+    [phase, setPhase] = state<ResponsePhase>("type"),
+    [spoken, announce] = state("");
+  const [copied, copy] = state(false),
+    [steer, first] = state(false),
+    [queued, next] = state(false);
+  const repeat = useRef<ReturnType<typeof setTimeout> | null>(null),
+    deadline = useRef(0),
+    boundary = useRef(0),
+    frame = useRef<HTMLDivElement>(null);
+  const typing = phase === "type",
+    done = phase === "finished",
+    fail = phase === "error",
+    closing = phase === "closing";
+  function flush(size: number) {
+    const words = rsWords.slice(boundary.current, size);
+    if (words.length) announce(words.join(" "));
+    boundary.current = size;
+  }
+  function reset() {
+    deadline.current = 0;
+    setStep(0);
+    setPhase("type");
+    boundary.current = 0;
+    first(false);
+    next(false);
+    copy(false);
+  }
+  function stop() {
+    if (!typing) return;
+    flush(step);
+    setPhase("manual");
+  }
+  useEffect(() => {
+    const escape = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || !frame.current?.closest(".detail")) return;
+      if (
+        e.target !== document.body &&
+        !frame.current.contains(e.target as Node)
+      )
+        return;
+      if (phase === "blank") return;
+      e.stopPropagation();
+      stop();
+    };
+    document.addEventListener("keydown", escape, true);
+    return () => document.removeEventListener("keydown", escape, true);
+  }, [step, phase]);
+  useEffect(() => {
+    if (!copied) return;
+    const id = setTimeout(() => copy(false), 1400);
+    return () => clearTimeout(id);
+  }, [copied]);
+  useEffect(() => {
+    if (!steer || step < 61) return;
+    const id = setTimeout(() => first(false), 320);
+    return () => clearTimeout(id);
+  }, [steer, step >= 61]);
+  useEffect(() => {
+    let id: ReturnType<typeof setTimeout>;
+    if (!typing) deadline.current = 0;
+    if (typing) {
+      const now = performance.now();
+      deadline.current = Math.max(deadline.current || now, now - 96) + 96;
+      id = setTimeout(
+        () => {
+          const n = step + 1;
+          setStep(n);
+          if ([9, 33, 55, 57, 71, 77, 83].includes(n)) flush(n);
+          if (n === 33) setPhase("auto");
+          if (n === 43) first(true);
+          if (n === 61) next(true);
+          if (n === 71) setPhase("error");
+          if (n === 83) {
+            setPhase("finished");
+            // The demo restarts on the original schedule even if Regenerate was used meanwhile.
+            if (repeat.current) clearTimeout(repeat.current);
+            repeat.current = setTimeout(reset, 5200);
+          }
+        },
+        Math.max(0, deadline.current - now),
+      );
+    } else if (phase === "auto" || fail)
+      id = setTimeout(() => setPhase("type"), fail ? 2600 : 1900);
+    else if (closing)
+      id = setTimeout(() => {
+        setPhase("blank");
+        first(false);
+        next(false);
+        announce("");
+      }, 280);
+    else if (phase === "blank") id = setTimeout(reset, 1400);
+    return () => clearTimeout(id);
+  }, [phase, step]);
+  useEffect(
+    () => () => {
+      if (repeat.current) clearTimeout(repeat.current);
+    },
+    [],
+  );
+  function finishCopy() {
+    const text = rsWords.join(" ");
+    navigator.clipboard?.writeText(text).catch(() => {});
+    copy(true);
+  }
+  function chip(kind: string, text: string, remove: () => void) {
+    return (
+      <div className="rsJob" key={kind}>
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 14 14"
+          stroke="currentColor"
+          fill="none"
+        >
+          {kind === "Next" ? (
+            <>
+              <circle cx="7" cy="7" r="5.2" />
+              <path d="M7 4v3l2 2" />
+            </>
+          ) : (
+            <path d="M2 11V7q0-3 3-3h7M9 1l3 3-3 3" />
+          )}
+        </svg>
+        <strong>{kind}</strong>
+        {text}
+        <button aria-label={"Remove “" + text + "”"} onClick={remove}>
+          <svg width="12" height="12" stroke="currentColor">
+            <path d="m3 3 6 6m-6 0 6-6" />
+          </svg>
+        </button>
+      </div>
+    );
+  }
+  const words = (start: number, end: number) =>
+    rsWords.slice(start, Math.min(end, step)).map((w, j) => (
+      <span key={j}>
+        {j ? " " : ""}
+        {w}
+      </span>
+    ));
+  const caret = typing ? <i className="rsCaret" /> : null;
+  const status = typing
+    ? "Writing an answer"
+    : done
+      ? "Answer finished"
+      : fail
+        ? "Answer failed – " + rsLimit
+        : "Answer stopped";
+  return (
+    <div className="isDesk rsDemo" ref={frame}>
+      <section>
+        <div className="rsQ">How should we roll out the new billing page?</div>
+        {phase === "blank" ? (
+          <div className="rsLive" aria-live="polite">
+            Answer dismissed
+          </div>
+        ) : (
+          <div className="rsEntry" data-closing={closing}>
+            {steer && chip("Steer", "Keep it shorter", () => first(false))}
+            {queued &&
+              chip("Next", "Then draft the email to the finance team", () =>
+                next(false),
+              )}
+            <div className="rsAgent">
+              <div>
+                {Array.from({ length: 9 }, (_, j) => (
+                  <i key={j} />
+                ))}
+              </div>
+              Atlas {typing && <span>Writing</span>}
+            </div>
+            <div className="rsContent">
+              <div className="rsWords">
+                {step ? words(0, 55) : <span>Thinking</span>}
+                {step <= 55 && caret}
+              </div>
+              {step > 55 && (
+                <>
+                  <div className="rsRule">
+                    <svg
+                      width="12"
+                      height="12"
+                      viewBox="0 0 14 14"
+                      stroke="currentColor"
+                      fill="none"
+                    >
+                      <path d="M2 11V7q0-3 3-3h7M9 1l3 3-3 3" />
+                    </svg>
+                    Steered · Keep it shorter
+                  </div>
+                  <div className="rsWords">
+                    {words(55, 83)}
+                    {caret}
+                  </div>
+                </>
+              )}
+              {!typing && !done && !fail && (
+                <div className="rsRule">Stopped</div>
+              )}
+              {fail && <div className="rsError">{rsLimit}</div>}
+              <div
+                className="rsControls"
+                key={typing ? "type" : done ? "done" : fail ? "fail" : "pause"}
+              >
+                {typing ? (
+                  <button className="rsStop" onClick={stop}>
+                    <svg
+                      width="12"
+                      height="12"
+                      stroke="currentColor"
+                      fill="none"
+                    >
+                      <rect
+                        x="2"
+                        y="2"
+                        rx="1.5"
+                        width="8"
+                        height="8"
+                        strokeDasharray="2 1"
+                      />
+                    </svg>
+                    Stop <kbd>Esc</kbd>
+                  </button>
+                ) : done ? (
+                  <>
+                    <button
+                      onClick={finishCopy}
+                      aria-label={copied ? "Copied" : "Copy answer"}
+                      title={copied ? "Copied" : "Copy"}
+                    >
+                      <svg
+                        key={String(copied)}
+                        width="16"
+                        height="16"
+                        stroke="currentColor"
+                        fill="none"
+                      >
+                        {copied ? (
+                          <path d="m2 8 4 4 8-8" />
+                        ) : (
+                          <>
+                            <rect x="1.5" y="1.5" width="9" height="9" rx="2" />
+                            <rect
+                              x="6"
+                              y="6"
+                              width="8.5"
+                              height="8.5"
+                              rx="2"
+                              fill="white"
+                            />
+                          </>
+                        )}
+                      </svg>
+                    </button>
+                    <button
+                      title="Regenerate"
+                      aria-label="Regenerate answer"
+                      onClick={reset}
+                    >
+                      <svg
+                        width="16"
+                        height="16"
+                        stroke="currentColor"
+                        fill="none"
+                      >
+                        <path d="M13 8a5 5 0 1 1-1-3M13 2v4H9" />
+                      </svg>
+                    </button>
+                    <span>6.4s · 182 tokens</span>
+                  </>
+                ) : fail ? (
+                  <>
+                    <strong>Failed</strong>
+                    <button
+                      className="rsRetry"
+                      onClick={() => setPhase("type")}
+                    >
+                      <svg
+                        width="14"
+                        height="14"
+                        stroke="currentColor"
+                        fill="none"
+                      >
+                        <path d="M12 7a5 5 0 1 1-1-3M12 1v4H8" />
+                      </svg>
+                      Retry
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <button
+                      className="rsContinue"
+                      onClick={() => setPhase("type")}
+                    >
+                      <svg
+                        width="12"
+                        height="12"
+                        stroke="currentColor"
+                        fill="none"
+                      >
+                        <path d="M2 1.5v9L10 6z" />
+                      </svg>
+                      Continue
+                    </button>
+                    <button
+                      className="rsDismiss"
+                      onClick={() => setPhase("closing")}
+                    >
+                      <svg width="12" height="12" stroke="currentColor">
+                        <path d="m3 3 6 6m0-6-6 6" />
+                      </svg>
+                      Dismiss
+                    </button>
+                  </>
+                )}
+              </div>
+            </div>
+            <div aria-live="polite" className="rsLive">
+              {spoken}
+            </div>
+            <div role="status" className="rsLive">
+              {status}
+            </div>
+          </div>
+        )}
+      </section>
+    </div>
+  );
+}
+
 const geoNames = split("Europe|North America|Asia-Pacific|Latin America");
 const tierLabels = split("Business|Pro|Starter");
 const regionsData = [
@@ -38680,6 +39025,7 @@ function ModelUsage() {
 }
 
 function Widget({ i, clean = true }) {
+  if (i === 145) return <ResponseStream />;
   if (i === 144) return <RankDemo />;
   if (i === 135) return <PermissionDemo />;
   if (i === 132) return <ModelUsage />;
@@ -38706,8 +39052,7 @@ function Widget({ i, clean = true }) {
   if (i === 95) return <RangeSelect />;
   if (i === 75) return <DiaryCalendar />;
   if ([80, 81, 117, 129].includes(i)) return <Picker i={i} />;
-  if ([65, 77, 78, 122, 145, 149, 160, 173, 175].includes(i))
-    return <Chat i={i} />;
+  if ([65, 77, 78, 122, 149, 160, 173, 175].includes(i)) return <Chat i={i} />;
   if (i === 66) return <Approve i={i} clean={clean} />;
   if ([68, 104, 116, 118, 138, 151, 158].includes(i)) return <Form i={i} />;
   if (i === 94) return <Sheet i={i} />;
@@ -38878,14 +39223,11 @@ function Chat({ i = 77, initial = "", full = i === 77, screen = i }) {
   const mail = i === 122,
     voice = i === 173,
     writing = i === 175,
-    answer = [78, 145, 149].includes(i),
+    answer = [78, 149].includes(i),
     feed = i === 79 || i === 82;
-  const msg =
-    i === 145
-      ? "Roll the new billing page out in three steps. First, ship to a small internal team for a week and watch checkout errors."
-      : mail
-        ? "Hello Lena, here is the updated proposal for our launch. We can start on Monday and have the first draft ready by Thursday."
-        : "Alfama is ideal for a relaxed team dinner, while Baixa is a better base for the workshop. Both are a short walk from the river.";
+  const msg = mail
+    ? "Hello Lena, here is the updated proposal for our launch. We can start on Monday and have the first draft ready by Thursday."
+    : "Alfama is ideal for a relaxed team dinner, while Baixa is a better base for the workshop. Both are a short walk from the river.";
   const [count, C] = state(25);
   useEffect(() => {
     if (hold || (!mail && !answer)) return;
@@ -38919,65 +39261,6 @@ function Chat({ i = 77, initial = "", full = i === 77, screen = i }) {
       replied={entries.length > 0}
     />
   );
-  useEffect(() => {
-    if (i !== 145) return;
-    const key = (e) => {
-      if (
-        e.key === "Escape" &&
-        document.querySelector(".detail .xu[data-motion='145']")
-      ) {
-        e.stopPropagation();
-        H(true);
-      }
-    };
-    document.addEventListener("keydown", key, true);
-    return () => document.removeEventListener("keydown", key, true);
-  }, [i]);
-  if (i === 145)
-    return (
-      <V>
-        <R>
-          {space}
-          <span className="soft">
-            How should we roll out the new billing page?
-          </span>
-        </R>
-        <Head a="Atlas　 Writing" icon={<Bot />}>
-          <Tag n={hold ? 4 : count >= msg.length ? 1 : 0}>
-            {hold ? "Stopped" : count >= msg.length ? "Complete" : "Streaming"}
-          </Tag>
-        </Head>
-        <p style={{ fontSize: 17, minHeight: 88 }}>
-          {msg.slice(0, count)}
-          {!hold && count < msg.length ? " ▌" : ""}
-        </p>
-        <R>
-          <B act={() => H(!hold)}>{hold ? "Continue" : "Stop"}</B>
-          <B
-            act={() => {
-              C(0);
-              H(false);
-              E([...entries]);
-            }}
-          >
-            Retry
-          </B>
-          {hold && (
-            <B
-              act={() => {
-                C(0);
-                H(false);
-                E([]);
-              }}
-            >
-              Dismiss
-            </B>
-          )}
-          {space}
-          <small>{Math.ceil(count / 4)} tokens</small>
-        </R>
-      </V>
-    );
   if (i === 78) return <CitedAnswer />;
   if (i === 160)
     return (

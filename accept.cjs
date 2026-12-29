@@ -3141,8 +3141,74 @@ const cat = require("./catalog.json");
       assert.equal(await button("Previous question").count(), 0);
     }
 
+    await go(145);
+    {
+      const stop = button("Stop Esc");
+      const status = root.getByRole("status");
+      await stop.press("Enter");
+      assert.equal(await status.innerText(), "Answer stopped");
+      await page.keyboard.press("Tab");
+      assert.equal(
+        await button("Continue").evaluate(
+          (el) => el === document.activeElement,
+        ),
+        true,
+      );
+      await page.keyboard.press("Tab");
+      assert.equal(
+        await button("Dismiss").evaluate((el) => el === document.activeElement),
+        true,
+      );
+      await page.keyboard.press("Space");
+      await root
+        .getByText("Answer dismissed", { exact: true })
+        .waitFor({ state: "attached" });
+      await stop.waitFor();
+      await page.keyboard.press("Escape");
+      assert.equal(await status.innerText(), "Answer stopped");
+      await button("Continue").press("Enter");
+      assert.equal(await status.innerText(), "Writing an answer");
+      await button("Continue").waitFor();
+      await tap("Continue");
+      await button("Remove “Keep it shorter”").press("Enter");
+      assert.equal(await button("Remove “Keep it shorter”").count(), 0);
+      await button("Retry").waitFor();
+      assert.match(await status.innerText(), /^Answer failed/);
+      await button("Remove “Then draft the email to the finance team”").press(
+        "Enter",
+      );
+      await button("Retry").press("Space");
+      await button("Copy answer").waitFor();
+      assert.equal(await status.innerText(), "Answer finished");
+      await page.evaluate(() => {
+        window.copiedText = "";
+        const clipboard = navigator.clipboard;
+        Object.defineProperty(clipboard, "writeText", {
+          value: async (text) => {
+            window.copiedText = text;
+          },
+          configurable: true,
+        });
+      });
+      await button("Copy answer").press("Enter");
+      assert.equal(await button("Copied").count(), 1);
+      assert.equal(
+        await page.evaluate(() => window.copiedText),
+        await root
+          .locator(".rsWords")
+          .evaluateAll((els) => els.map((el) => el.innerText).join(" ")),
+      );
+      await button("Copy answer").waitFor();
+      await button("Regenerate answer").press("Enter");
+      assert.equal(await status.innerText(), "Writing an answer");
+      await stop.press("Enter");
+      assert.equal(await status.innerText(), "Answer stopped");
+      await stop.waitFor();
+      assert.equal(await status.innerText(), "Writing an answer");
+    }
+
     assert.deepEqual(errors, []);
-    console.log("267 interaction scenarios passed");
+    console.log("275 interaction scenarios passed");
   } finally {
     await browser.close();
   }

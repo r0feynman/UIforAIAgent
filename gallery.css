@@ -25373,6 +25373,268 @@ main.wrap > footer {
   }
 }
 
+.xu[data-motion="145"] {
+  padding: 0;
+}
+.xu .rsDemo {
+  height: auto;
+  min-height: 460px;
+  padding: 65px 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  --rsShadow: 0 0 0 1px #0001, 0 1px 2px #0001;
+  font: 400 13px/20px Inter;
+  color: #222;
+}
+.rsDemo section {
+  width: 520px;
+}
+.rsQ {
+  margin: 0 0 16px auto;
+  border-radius: 12px 12px 4px 12px;
+  width: max-content;
+  background: white;
+  box-shadow: var(--rsShadow);
+  padding: 8px 12px;
+}
+.rsEntry {
+  position: relative;
+  transition:
+    opacity 0.24s,
+    filter 0.24s,
+    transform 0.24s;
+}
+.rsEntry[data-closing="true"] {
+  opacity: 0;
+  filter: blur(4px);
+  transform: translateY(-4px);
+}
+.rsJob,
+.rsAgent,
+.rsRule,
+.rsControls,
+.rsControls strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rsJob {
+  height: 28px;
+  background: white;
+  box-shadow: var(--rsShadow);
+  border-radius: 8px;
+  margin-bottom: 12px;
+  padding: 0 4px 0 8px;
+  color: #666;
+  animation: rsEnter 0.26s both;
+}
+.rsJob + .rsJob {
+  margin-top: -6px;
+}
+.rsJob strong {
+  font: 500 12px/20px Inter;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: #f1f1f1;
+  color: #666;
+}
+.rsJob svg {
+  color: #888;
+}
+.rsAgent {
+  height: 20px;
+  font-weight: 500;
+  color: #161616;
+}
+.rsAgent > div {
+  display: grid;
+  width: 16px;
+  grid-template-columns: repeat(3, 3px);
+  justify-content: center;
+  gap: 1.5px;
+}
+.rsAgent i {
+  width: 3px;
+  height: 3px;
+  background: #3483ff;
+  border-radius: 0.4px;
+}
+.rsAgent:has(span) i {
+  animation: rsWorking 1s infinite alternate;
+}
+.rsAgent i:nth-child(2n) {
+  animation-delay: -0.5s;
+}
+.rsAgent span,
+.rsControls span {
+  color: #999;
+  font: 400 12px/18px Inter;
+}
+.rsContent {
+  margin: 8px 0 0 24px;
+}
+.rsWords {
+  min-height: 20px;
+  line-height: 20px;
+}
+.rsWords span {
+  animation: rsWord 0.18s both;
+}
+.rsCaret {
+  display: inline-block;
+  height: 15px;
+  width: 2px;
+  background: #398aff;
+  vertical-align: -3px;
+  margin-left: 4px;
+  box-shadow: 0 0 7px #3388ffa0;
+}
+.rsRule {
+  color: #929292;
+  font: 400 11px/16px Inter;
+  height: 16px;
+  margin: 8px 0;
+  animation: rsEnter 0.26s both;
+  gap: 6px;
+}
+.rsRule:after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid #eaeaea;
+}
+.rsRule:has(svg) {
+  height: 20px;
+}
+.rsRule:has(svg):after {
+  border-top: 1px dashed #bbb;
+}
+.rsError {
+  font: 400 12px/18px Inter;
+  margin: 8px 0;
+  color: #666;
+}
+.rsControls {
+  gap: 6px;
+  margin-top: 10px;
+  height: 28px;
+}
+.xu .rsDemo button {
+  padding: 0;
+  color: #222;
+  height: 28px;
+  width: 28px;
+  gap: 6px;
+  border-radius: 6px;
+  transition:
+    box-shadow 0.16s,
+    background-color 0.16s,
+    transform 0.12s;
+  font: 400 13px/16px Inter;
+}
+.xu .rsJob button {
+  margin-left: auto;
+  width: 22px;
+  height: 22px;
+}
+.xu .rsDemo button:not([aria-label]) {
+  background: white;
+  box-shadow: var(--rsShadow);
+}
+.xu .rsDemo button[aria-label]:hover {
+  background: #f4f4f4;
+}
+.xu .rsDemo button:not([aria-label]):hover {
+  box-shadow:
+    0 0 0 1px #0002,
+    0 2px 4px #0001;
+}
+.xu .rsEntry[data-closing="true"] button.rsDismiss {
+  box-shadow: var(--rsShadow);
+}
+.xu .rsDemo button:active {
+  transform: scale(0.96);
+}
+.xu .rsDemo button.rsStop {
+  width: 101px;
+}
+.xu .rsDemo button.rsContinue {
+  width: 93px;
+}
+.xu .rsDemo button.rsDismiss {
+  width: 86px;
+}
+.xu .rsDemo button.rsRetry {
+  width: 70px;
+}
+.rsStop kbd {
+  font: 400 11px/18px Inter;
+  color: #888;
+  background: #f7f7f7;
+  padding: 0 5px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px #0001;
+}
+.rsControls strong {
+  font: 500 12px/20px Inter;
+  width: 62px;
+  justify-content: center;
+  gap: 5px;
+  background: #ffebe7;
+  color: #d93614;
+  border-radius: 5px;
+}
+.rsControls strong:before {
+  content: "!";
+  font: 500 8px/9px Inter;
+  text-align: center;
+  border: 1px solid;
+  border-radius: 50%;
+  width: 10px;
+  height: 10px;
+}
+.rsControls span {
+  margin-left: 6px;
+}
+.rsLive {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@keyframes rsWord {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+@keyframes rsEnter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes rsWorking {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.3;
+  }
+}
+
 .xu {
   --in: 160ms;
   --out: 160ms;
