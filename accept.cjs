@@ -2388,8 +2388,80 @@ const cat = require("./catalog.json");
       "false",
     );
 
+    await go(48);
+    const planRow = (j) => root.locator(".bpCard li").nth(j);
+    const planAdd = root.getByRole("textbox", {
+      name: "Add a step at the end",
+    });
+    await button("Cancel").press("Enter");
+    await planRow(0).press("Enter");
+    await root
+      .getByRole("textbox", { name: "Rename step 1" })
+      .fill("Renamed step");
+    await page.keyboard.press("Escape");
+    assert.match(await planRow(0).innerText(), /Pull Q3/);
+    await planRow(0).dblclick();
+    await root
+      .getByRole("textbox", { name: "Rename step 1" })
+      .fill("New first step");
+    await page.keyboard.press("Enter");
+    await root.getByText("New first step", { exact: true }).waitFor();
+    await planRow(0).press("Alt+ArrowDown");
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Alt+ArrowUp");
+    await page.keyboard.press("Alt+ArrowUp");
+    await page.keyboard.press("Backspace");
+    assert.ok(
+      await root
+        .locator(".bpCard li:focus")
+        .innerText()
+        .then((t) => t.includes("Summarize")),
+    );
+    await button("Remove step 4: Send the draft to Maya for review").waitFor();
+    await planRow(3).press("ArrowDown");
+    assert.ok(await planAdd.evaluate((z) => z === document.activeElement));
+    await planAdd.fill("Draft test");
+    await planAdd.press("Escape");
+    assert.equal(await planAdd.inputValue(), "");
+    await planAdd.fill("  Write an email  ");
+    await planAdd.press("Enter");
+    await planAdd.press("ArrowUp");
+    assert.match(
+      await root.locator(".bpCard li:focus").innerText(),
+      /Write an email/,
+    );
+    await button("Cancel").press("Enter");
+    const planGrip = planRow(0).locator(".bpGrip");
+    await planGrip.dragTo(planRow(3), { targetPosition: { x: 15, y: 24 } });
+    await button("Remove step 4: Pull Q3 revenue and ARR").waitFor();
+    await button("Cancel").press("Enter");
+    await button("Run plan").press("Space");
+    await button("Retry from here").waitFor();
+    assert.match(await root.innerText(), /Stopped · step 3 failed/);
+    await button("Retry from here").press("Enter");
+    await button("Run again").waitFor();
+    await button("Run again").press("Space");
+    await button("Retry from here").waitFor();
+    await page.reload();
+    await button("Cancel").press("Enter");
+    for (let j = 5; j > 0; j--) {
+      await root
+        .getByRole("button", { name: /^Remove step 1:/ })
+        .press("Space");
+      await page.waitForFunction(
+        (count) =>
+          document.querySelectorAll(".detail .bpCard li").length === count,
+        j - 1,
+      );
+    }
+    assert.ok(await button("Run plan").isDisabled());
+    assert.equal(
+      await planAdd.evaluate((n) => n === document.activeElement),
+      true,
+    );
+
     assert.deepEqual(errors, []);
-    console.log("165 interaction scenarios passed");
+    console.log("172 interaction scenarios passed");
   } finally {
     await browser.close();
   }

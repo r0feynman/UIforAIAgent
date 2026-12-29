@@ -3990,6 +3990,542 @@ function ReportFlow() {
   );
 }
 
+const boardSteps = [
+  [
+    "Pull Q3 revenue and ARR",
+    "Monthly revenue, ARR and net retention",
+    "stripe.query",
+    1300,
+  ],
+  [
+    "Summarize product launches",
+    "Shipped projects and adoption",
+    "linear.search",
+    1100,
+  ],
+  [
+    "Build the KPI slides",
+    "Six charts in the board template",
+    "slides.create",
+    1400,
+  ],
+  [
+    "Draft the board memo",
+    "One page, wins, risks and asks",
+    "docs.write",
+    1250,
+  ],
+  ["Send the draft to Maya for review", "", "gmail.draft", 900],
+].map(([title, sub, tool, duration], id) => ({
+  title,
+  sub,
+  tool,
+  duration,
+  id,
+}));
+function BoardPlan() {
+  const [rows, change] = state(boardSteps),
+    [auto, demo] = state(true),
+    [phase, setPhase] = state("edit"),
+    [draft, write] = state(""),
+    [editing, edit] = state(null),
+    [message, announce] = state(""),
+    [removed, mark] = state([]),
+    [drag, setDrag] = state(null);
+  const [task, go] = state(-1),
+    [elapsed, update] = state(0),
+    [now, tick] = state(0),
+    [retried, retry] = state(false);
+  const host = useRef(null),
+    list = useRef(null),
+    ids = useRef(5),
+    items = useRef(new Map()),
+    timer = useRef(new Map()),
+    start = useRef(0),
+    latest = useRef(0),
+    clean = useRef(false),
+    pending = useRef(null),
+    moveFocus = useRef(null);
+  const idle = phase === "edit",
+    running = phase === "running",
+    failure = phase === "failed",
+    done = phase === "done",
+    active = rows[task];
+  const seconds = Math.max(1, Math.round(elapsed / 1000)),
+    fault = "Slides API timed out after 30s";
+  useEffect(() => {
+    const esc = (e) => {
+      if (
+        e.key === "Escape" &&
+        host.current?.closest(".detail") &&
+        e.target === document.body &&
+        drag
+      )
+        e.stopPropagation();
+    };
+    window.addEventListener("keydown", esc, true);
+    return () => window.removeEventListener("keydown", esc, true);
+  }, [drag]);
+  function restore() {
+    change(boardSteps);
+    mark([]);
+    edit(null);
+    write("");
+    setPhase("edit");
+    go(-1);
+    retry(false);
+    update(0);
+    tick(0);
+    timer.current.forEach(clearTimeout);
+    timer.current.clear();
+  }
+  function launch() {
+    if (!rows.length) return;
+    start.current = performance.now();
+    latest.current = start.current + 340;
+    go(-1);
+    retry(false);
+    setPhase("running");
+    announce("Running plan");
+    update(0);
+    tick(0);
+  }
+  function resume() {
+    latest.current = performance.now() + 280;
+    retry(true);
+    tick(0);
+    setPhase("running");
+  }
+  function shift(from, to, notify = true) {
+    const target = rows[from];
+    if (from === to || !target || !rows[to]) return;
+    const positions = rows.map((row) => [
+      row.id,
+      items.current.get(row.id)?.offsetTop,
+    ]);
+    const copy = rows.slice();
+    copy.splice(from, 1);
+    copy.splice(to, 0, target);
+    change(copy);
+    pending.current = positions;
+    if (notify)
+      announce(
+        "Moved “" +
+          target.title +
+          "” to position " +
+          (to + 1) +
+          " of " +
+          rows.length,
+      );
+  }
+  useLayoutEffect(() => {
+    if (!pending.current) return;
+    const old = pending.current;
+    pending.current = null;
+    if (moveFocus.current !== null) {
+      items.current.get(moveFocus.current)?.focus({ preventScroll: true });
+      moveFocus.current = null;
+    }
+    old.forEach(([key, y]) => {
+      const node = items.current.get(key);
+      if (
+        !node ||
+        node.offsetTop === y ||
+        matchMedia("(prefers-reduced-motion:reduce)").matches
+      )
+        return;
+      node.animate(
+        [
+          { transform: "translateY(" + (y - node.offsetTop) + "px)" },
+          { transform: "none" },
+        ],
+        { duration: 420, easing: "cubic-bezier(.22,1,.36,1)" },
+      );
+    });
+  }, [rows]);
+  useEffect(() => () => timer.current.forEach(clearTimeout), []);
+  useEffect(() => {
+    if (!auto || !idle) return;
+
+    const move = setTimeout(() => shift(2, 3, false), 1650),
+      begin = setTimeout(launch, 3200);
+    return () => {
+      clearTimeout(move);
+      clearTimeout(begin);
+    };
+  }, [auto, idle]);
+  useEffect(() => {
+    if (!auto || (!done && !failure)) return;
+    const h = setTimeout(failure ? resume : restore, failure ? 1680 : 3600);
+    return () => clearTimeout(h);
+  }, [auto, phase]);
+  useEffect(() => {
+    if (!running) return;
+    let finished = false;
+    const h = setInterval(() => {
+      if (finished) return;
+      const time = performance.now(),
+        diff = time - latest.current,
+        total = time - start.current;
+      update(total);
+      if (task < 0) {
+        if (diff >= 0) {
+          go(0);
+          latest.current = time;
+        }
+        return;
+      }
+      tick(Math.max(0, diff));
+      if (diff < active.duration) return;
+      finished = true;
+      if (active.id === 2 && !retried) {
+        setPhase("failed");
+        announce(
+          "Step " + (task + 1) + " failed: " + active.title + ". " + fault,
+        );
+      } else if (task === rows.length - 1) {
+        go(rows.length);
+        setPhase("done");
+        announce("Plan done in " + Math.round(total / 1000) + "s");
+      } else {
+        announce("Step " + (task + 1) + " done: " + active.title);
+        latest.current = time;
+        tick(0);
+        go(task + 1);
+      }
+    }, 25);
+    return () => clearInterval(h);
+  }, [running, task, retried]);
+  function remove(j) {
+    const row = rows[j],
+      id = row.id;
+    if (timer.current.has(id)) return;
+    const next = rows
+      .slice(j + 1)
+      .concat(rows.slice(0, j).reverse())
+      .find((r) => !timer.current.has(r.id));
+    if (next) items.current.get(next.id)?.focus({ preventScroll: true });
+    else if (document.activeElement?.classList.contains("bpDelete"))
+      host.current.querySelector(".bpAdd input")?.focus();
+    else document.activeElement?.blur();
+    announce("Removed “" + row.title + "”");
+    mark((prev) => [...prev, id]);
+    timer.current.set(
+      id,
+      setTimeout(() => {
+        timer.current.delete(id);
+        change((old) => old.filter((item) => item.id !== id));
+        mark((old) => old.filter((k) => k !== id));
+      }, 260),
+    );
+  }
+  function add() {
+    const title = draft.trim();
+    if (!title) return;
+    change([
+      ...rows,
+      { title, id: ids.current++, sub: "", tool: "", duration: 1200 },
+    ]);
+    announce("Added “" + title + "” as step " + (rows.length + 1));
+    write("");
+  }
+  function rename(row) {
+    demo(false);
+    clean.current = false;
+    edit(row.id);
+  }
+  function save(row, value, focus = true) {
+    if (clean.current) return;
+    clean.current = true;
+    const title = value.trim();
+    if (title && title !== row.title) {
+      change((prev) =>
+        prev.map((item) => (item.id === row.id ? { ...item, title } : item)),
+      );
+      announce("Renamed to “" + title + "”");
+    }
+    edit(null);
+    if (focus)
+      requestAnimationFrame(() =>
+        items.current.get(row.id)?.focus({ preventScroll: true }),
+      );
+  }
+  function navigate(e, row, j) {
+    if (e.target !== e.currentTarget) return;
+    if (
+      !["Enter", "ArrowDown", "ArrowUp", "Backspace", "Delete"].includes(e.key)
+    )
+      return;
+    e.preventDefault();
+    demo(false);
+    if (e.key === "Enter") rename(row);
+    else if (e.key === "Delete" || e.key === "Backspace") remove(j);
+    else {
+      const k = j + (e.key === "ArrowDown" ? 1 : -1);
+      if (!rows[k]) {
+        if (!e.altKey && k === rows.length)
+          host.current.querySelector(".bpAdd input")?.focus();
+        return;
+      }
+      if (e.altKey) {
+        moveFocus.current = row.id;
+        shift(j, k);
+      } else items.current.get(rows[k].id)?.focus({ preventScroll: true });
+    }
+  }
+  function grab(e, j) {
+    if (e.button !== 0 || editing !== null) return;
+    e.preventDefault();
+    e.stopPropagation();
+    demo(false);
+    e.currentTarget.setPointerCapture(e.pointerId);
+    setDrag({ j, y: e.clientY, dist: 0, to: j });
+  }
+  function move(e) {
+    if (!drag || !e.currentTarget.hasPointerCapture(e.pointerId)) return;
+    const scale =
+      list.current.getBoundingClientRect().width / list.current.offsetWidth;
+    const dist = (e.clientY - drag.y) / scale;
+    setDrag({
+      ...drag,
+      dist,
+      to: Math.max(
+        0,
+        Math.min(rows.length - 1, drag.j + Math.round(dist / 54)),
+      ),
+    });
+  }
+  function drop() {
+    if (drag) {
+      shift(drag.j, drag.to);
+      setDrag(null);
+    }
+  }
+  function offset(j) {
+    if (!drag) return 0;
+    if (j === drag.j) return drag.dist;
+    return j > drag.j && j <= drag.to
+      ? -54
+      : j < drag.j && j >= drag.to
+        ? 54
+        : 0;
+  }
+  return (
+    <div className="isDesk bpDesk" ref={host}>
+      <section
+        className="bpCard"
+        data-idle={idle}
+        onPointerDownCapture={() => demo(false)}
+        onKeyDownCapture={() => demo(false)}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") e.stopPropagation();
+        }}
+      >
+        <div className="bpInfo">
+          <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor">
+            <path d="M6 4h8M6 8h8M6 12h8M2 4h2M2 8h2M2 12h2" />
+          </svg>
+          Plan · {rows.length} {rows.length === 1 ? "step" : "steps"}
+          <span className="bpEta">
+            {idle && (
+              <>
+                <i />
+                <span className="isHidden">Estimated time</span>~2 min
+              </>
+            )}
+          </span>
+        </div>
+        <h3>Prepare the Q3 board update</h3>
+        <div className="isHidden">
+          Press Enter to rename, Alt plus arrow keys to move, Delete to remove.
+        </div>
+        <ol ref={list} data-edit={idle}>
+          {rows.map((row, j) => {
+            const complete = j < task,
+              failed = j === task && failure,
+              live = j === task && running,
+              changing = row.id === editing,
+              gone = removed.includes(row.id);
+            const status = idle
+              ? "edit"
+              : complete
+                ? "Done"
+                : failed
+                  ? "Failed"
+                  : live
+                    ? "In progress"
+                    : "Pending";
+            return (
+              <li
+                key={row.id}
+                data-state={status}
+                data-drag={drag?.j === j}
+                data-gone={gone}
+                data-extra={row.id >= 5}
+                style={{
+                  transform: drag
+                    ? "translateY(" + offset(j) + "px)"
+                    : undefined,
+                }}
+                ref={(n) => {
+                  if (n) items.current.set(row.id, n);
+                  else items.current.delete(row.id);
+                }}
+                tabIndex={idle && !changing ? 0 : undefined}
+                onDoubleClick={(e) => {
+                  if (idle && !changing && !e.target.closest("button"))
+                    rename(row);
+                }}
+                onKeyDown={(e) => navigate(e, row, j)}
+              >
+                {idle && (
+                  <span
+                    className="bpGrip"
+                    onPointerDown={(e) => grab(e, j)}
+                    onPointerMove={move}
+                    onPointerUp={drop}
+                    onPointerCancel={() => setDrag(null)}
+                  />
+                )}
+                <span className="bpCount">
+                  {status === "edit" || status === "Pending" ? j + 1 : null}
+                </span>
+                <div className="bpText">
+                  {changing ? (
+                    <input
+                      autoFocus
+                      aria-label={"Rename step " + (j + 1)}
+                      defaultValue={row.title}
+                      onFocus={(e) => e.target.select()}
+                      onBlur={(e) => save(row, e.target.value, false)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Escape" || e.key === "Enter") {
+                          e.preventDefault();
+                          save(
+                            row,
+                            e.key === "Escape" ? "" : e.currentTarget.value,
+                          );
+                        }
+                      }}
+                    />
+                  ) : (
+                    <b>{row.title}</b>
+                  )}
+                  {row.tool && (
+                    <div>
+                      {row.sub}
+                      {row.sub && " "}
+                      <code>{row.tool}</code>
+                    </div>
+                  )}
+                  {!idle && <span className="isHidden">, {status}</span>}
+                  {failed && (
+                    <div className="bpError">
+                      {fault}
+                      <button onClick={resume}>Retry from here</button>
+                    </div>
+                  )}
+                </div>
+                {idle ? (
+                  <button
+                    className="bpDelete"
+                    aria-label={"Remove step " + (j + 1) + ": " + row.title}
+                    onClick={() => remove(j)}
+                  >
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 14 14"
+                      fill="none"
+                      stroke="currentColor"
+                    >
+                      <path d="m3 3 8 8m0-8-8 8" />
+                    </svg>
+                  </button>
+                ) : complete || live ? (
+                  <time className="bpDuration">
+                    {complete && <span className="isHidden">took</span>}
+                    {(complete
+                      ? row.duration / 1000
+                      : j === 0 || (retried && row.id === 2)
+                        ? 0
+                        : now / 1000
+                    ).toFixed(1)}
+                    s
+                  </time>
+                ) : null}
+              </li>
+            );
+          })}
+        </ol>
+        <div className="bpAddWrap">
+          <div>
+            <div className="bpAdd">
+              {idle && (
+                <>
+                  <input
+                    aria-label="Add a step at the end"
+                    placeholder="Add step"
+                    value={draft}
+                    onChange={(e) => write(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Escape") write("");
+                      if (e.key === "ArrowUp" && rows.length) {
+                        e.preventDefault();
+                        items.current.get(rows[rows.length - 1].id)?.focus();
+                      }
+                      if (e.key === "Enter") {
+                        e.preventDefault();
+                        add();
+                      }
+                    }}
+                  />
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+        <div className="bpBottom">
+          {idle ? (
+            <>
+              <span>Drag to reorder · double-click to rename</span>
+              <button onClick={restore}>Cancel</button>
+              <button
+                className="bpRun"
+                disabled={!rows.length}
+                onClick={launch}
+              >
+                Run plan
+              </button>
+            </>
+          ) : failure ? (
+            <span className="bpFailed">Stopped · step {task + 1} failed</span>
+          ) : done ? (
+            <>
+              <span className="bpDone">
+                Done in {Math.round(elapsed / 1000)}s
+              </span>
+              <button className="bpAgain" onClick={launch}>
+                Run again
+              </button>
+            </>
+          ) : (
+            <>
+              <span className="bpRunning">
+                Running · {Math.max(task + 1, 1)} of {rows.length}
+              </span>
+              <time>{seconds}s</time>
+            </>
+          )}
+        </div>
+        <p className="isHidden" role="status">
+          {message}
+        </p>
+      </section>
+    </div>
+  );
+}
+
 function Integrations({ i }) {
   const groups = split(
     "Analytics|Automation|Billing|Communication|CRM|Design|Development|Docs|Product|Scheduling|Storage",
@@ -8027,8 +8563,8 @@ function Frame({ index, clean, big }) {
     el = useRef(null),
     inner = useRef(null);
   const base = [
-    0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 15, 18, 19, 31, 37, 38, 41, 42, 44, 52,
-    53, 54, 59, 60, 68, 77, 79, 82, 96, 116, 121, 123, 150, 151, 163, 167,
+    0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 15, 18, 19, 31, 37, 38, 41, 42, 44, 48,
+    52, 53, 54, 59, 60, 68, 77, 79, 82, 96, 116, 121, 123, 150, 151, 163, 167,
   ].includes(index)
     ? 894
     : screen
@@ -8158,7 +8694,7 @@ export function Preview({ i, clean = true }) {
   if (i === 31) return <AgentGraph />;
   if (i === 37) return <Island />;
   if (i === 59) return <SupportQueue />;
-  if (i === 48) return <Steps i={i} />;
+  if (i === 48) return <BoardPlan />;
   if (i === 2 || insightIds.includes(i)) return <AgentInsights i={i} />;
   if (i === 86) return <Gate />;
   if (i === 162) return <ToastDemo />;
@@ -10626,154 +11162,6 @@ function Disclosure({ i }) {
         </div>
       </div>
     </div>
-  );
-}
-function Steps({ i }) {
-  const plan = i === 48,
-    initial = plan
-      ? [
-          "Read the brief",
-          "Gather numbers",
-          "Draft the update",
-          "Send for review",
-        ]
-      : ["Refund order #8821", "Reply to Maya", "Check payment"];
-  const [rows, L] = state(initial),
-    [on, O] = state(plan),
-    [step, S] = state(-1),
-    [bad, F] = state(false),
-    [retry, T] = state(false),
-    [draft, D] = state("");
-  const running = step >= 0 && step < rows.length && !bad;
-  useEffect(() => {
-    if (!running) return;
-    const timer = setTimeout(
-      () => (step === 2 && !retry ? F(true) : S(step + 1)),
-      1300,
-    );
-    return () => clearTimeout(timer);
-  }, [running, step, retry]);
-  function move(a, b) {
-    if (
-      !Number.isInteger(a) ||
-      a < 0 ||
-      b < 0 ||
-      a >= rows.length ||
-      b >= rows.length ||
-      running
-    )
-      return;
-    const next = rows.slice();
-    next.splice(b, 0, ...next.splice(a, 1));
-    L(next);
-    S(-1);
-    F(false);
-  }
-  function add() {
-    if (draft.trim()) {
-      L([...rows, draft.trim()]);
-      D("");
-      S(-1);
-    }
-  }
-  return (
-    <Box>
-      <Head a={plan ? "Prepare the Q3 board update" : "Lumen"} icon={<Bot />}>
-        <small>
-          {rows.length} {plan ? "steps" : "jobs"}
-        </small>
-      </Head>
-      {rows.slice(0, on ? rows.length : 1).map((s, j) => (
-        <R
-          key={j}
-          c={"soft appear " + (!on ? "piled" : "")}
-          draggable={!running && on}
-          onDragStart={(e) => e.dataTransfer.setData("text/plain", String(j))}
-          onDragOver={(e) => e.preventDefault()}
-          onDrop={(e) => {
-            e.preventDefault();
-            move(parseInt(e.dataTransfer.getData("text/plain")), j);
-          }}
-        >
-          <span style={{ cursor: "grab" }}>⠿</span>
-          {plan ? (
-            <input
-              className="grow"
-              disabled={running}
-              value={s}
-              onChange={(e) =>
-                L(rows.map((v, k) => (j === k ? e.target.value : v)))
-              }
-            />
-          ) : (
-            <b>{s}</b>
-          )}
-          {space}
-          {step >= j ? (
-            <Tag n={step > j ? 1 : bad ? 3 : 0} />
-          ) : (
-            <small>{j + 1}m</small>
-          )}
-          {on && !running && (
-            <>
-              <B aria-label="Move up" disabled={!j} act={() => move(j, j - 1)}>
-                ↑
-              </B>
-              <B
-                aria-label="Remove step"
-                act={() => {
-                  L(rows.filter((_, k) => k !== j));
-                  F(false);
-                  S(-1);
-                }}
-              >
-                ×
-              </B>
-            </>
-          )}
-        </R>
-      ))}
-      {!plan ? (
-        <B aria-expanded={on} act={() => O(!on)}>
-          {on ? "Show less" : "Show all"}
-        </B>
-      ) : (
-        <R>
-          <input
-            disabled={running}
-            className="grow"
-            value={draft}
-            placeholder="Add a step"
-            onChange={(e) => D(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && add()}
-          />
-          <B disabled={running} act={add}>
-            ＋
-          </B>
-          <B
-            dark
-            disabled={!rows.length}
-            act={() => {
-              if (bad) {
-                T(true);
-                F(false);
-              } else {
-                S(running ? -1 : 0);
-                T(false);
-              }
-            }}
-          >
-            {bad
-              ? "Retry"
-              : running
-                ? "Cancel"
-                : step === rows.length
-                  ? "Run again"
-                  : "Run plan"}
-          </B>
-        </R>
-      )}
-    </Box>
   );
 }
 function ToastDemo() {

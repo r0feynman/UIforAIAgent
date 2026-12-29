@@ -20784,6 +20784,480 @@ main.wrap > footer {
   color: #666;
 }
 
+.xu[data-motion="48"] {
+  padding: 0;
+}
+.xu .isDesk.bpDesk {
+  height: 620px;
+  letter-spacing: -0.1px;
+  overflow: auto;
+}
+.bpCard {
+  width: 440px;
+  border-radius: 11px;
+  position: absolute;
+  top: 101px;
+  left: 227px;
+  box-shadow:
+    0 0 0 1px #0001,
+    0 1px 3px #0001;
+  background: white;
+  color: #202020;
+  --bpEase: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bpInfo {
+  color: #909090;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 15px 16px 0;
+  font-size: 12px;
+}
+.bpInfo > span {
+  margin-left: auto;
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+.bpInfo i {
+  display: block;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1px solid;
+  position: relative;
+}
+.bpInfo i:before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 5px;
+  width: 3px;
+  height: 4px;
+  border-left: 1px solid;
+  border-bottom: 1px solid;
+  transform: skewY(27deg);
+}
+.xu .bpCard h3 {
+  font:
+    500 15px/21px Inter,
+    sans-serif;
+  margin: 4px 16px 12px;
+  letter-spacing: -0.23px;
+}
+.xu .bpCard ol {
+  list-style: none;
+  padding: 0;
+  margin: 0 6px;
+}
+.xu .bpCard li {
+  list-style: none;
+  display: flex;
+  align-items: flex-start;
+  position: relative;
+  gap: 10px;
+  height: 54px;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border-radius: 7px;
+  transition:
+    background-color 0.14s,
+    box-shadow 0.2s,
+    color 0.3s,
+    height 0.26s var(--bpEase),
+    opacity 0.18s,
+    padding 0.42s var(--bpEase);
+  font-weight: 400;
+}
+.xu .bpCard li[data-extra="true"] {
+  height: 36px;
+  animation: bpAddIn 380ms var(--bpEase) both;
+}
+.xu .bpCard li[data-state="Failed"] {
+  height: 112px;
+}
+.xu .bpCard li[data-gone="true"] {
+  height: 0;
+  opacity: 0;
+  overflow: hidden;
+  padding-block: 0;
+  pointer-events: none;
+}
+.bpCard li[data-state="edit"]:is(:hover, :focus-visible) {
+  background: #f7f7f7;
+}
+.bpCard li[data-state="edit"]:focus-visible {
+  outline: 2px solid #3388ff;
+  outline-offset: -1px;
+}
+.bpCard li[data-drag="true"] {
+  box-shadow:
+    0 0 0 1px #0001,
+    0 5px 20px #0002;
+  z-index: 10;
+  background: white !important;
+}
+.bpGrip {
+  width: 20px;
+  flex-shrink: 0;
+  height: 22px;
+  cursor: grab;
+  margin: 0 0 0 -10px;
+  opacity: 0;
+  transition: opacity 0.14s;
+  touch-action: none;
+  background: radial-gradient(circle, #999 1px, transparent 1.4px) 4px 1px/5px
+    5px;
+  clip-path: inset(4px 5px 3px 5px);
+}
+.bpCard .bpCount {
+  border: 1px solid #eee;
+  border-radius: 50%;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  text-align: center;
+  font:
+    11px/18px Inter,
+    sans-serif;
+  color: #888;
+}
+.bpCard li[data-state="Pending"] b {
+  color: #686868;
+}
+.bpCard li[data-state="Done"] .bpCount {
+  background: #3982ef;
+  border-color: transparent;
+  color: white;
+  animation: bpAddIn 0.36s both;
+}
+.bpCard li[data-state="Done"] .bpCount:before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 4px;
+  border-left: 1px solid;
+  border-bottom: 1px solid;
+  transform: translateY(-2px) rotate(-45deg);
+}
+.bpCard li[data-state="Failed"] .bpCount {
+  background: #fff0ef;
+  border-color: transparent;
+  color: #ef3434;
+}
+.bpCard li[data-state="Failed"] .bpCount:before,
+.bpFailed:before {
+  content: "!";
+  font-weight: 600;
+}
+.bpCard li:not([data-state="edit"]):not(:last-child):after {
+  position: absolute;
+  content: "";
+  background: #eee;
+  top: 31px;
+  bottom: -5px;
+  width: 1px;
+  left: 20px;
+}
+.bpCard li[data-state="Done"]:not(:last-child):after {
+  background: #387ff1;
+  animation: bpAddIn 0.42s 0.08s both;
+}
+.bpCard li[data-state="In progress"] .bpCount,
+.bpRunning:before {
+  content: "";
+  display: block;
+  width: 14px;
+  height: 14px;
+  margin: 3px;
+  border: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    #75aaff 0 18deg,
+    transparent 18deg 45deg
+  );
+  mask: radial-gradient(transparent 2px, black 2.5px);
+  animation: bpSpin 1s steps(8) infinite;
+}
+.bpText {
+  min-width: 0;
+  flex: 1;
+}
+.bpText b {
+  display: block;
+  line-height: 20px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bpText > div {
+  font:
+    12px/18px Inter,
+    sans-serif;
+  letter-spacing: 0;
+  color: #909090;
+}
+.xu .bpText code {
+  font:
+    10.5px/16px Consolas,
+    monospace;
+  display: inline-block;
+  padding: 0 5px;
+  color: #505050;
+  background: #f3f3f3;
+  border-radius: 4px;
+  vertical-align: 1px;
+}
+.bpText code {
+  margin-left: 4px;
+}
+.bpCard li:nth-child(5) code {
+  margin-left: 0;
+}
+.bpCard p.isHidden {
+  top: -1px;
+  left: -1px;
+  margin: 0;
+}
+.bpCard ol[data-edit="true"] li {
+  padding-left: 20px;
+}
+.bpCard .bpGrip {
+  margin-left: -20px;
+}
+.xu .bpCard input {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  font: inherit;
+  color: inherit;
+  padding: 0;
+  outline: 0;
+  box-shadow: none;
+}
+.xu .bpText input {
+  display: block;
+  margin: -4px 0 -4px -7px;
+  width: 340px;
+  height: 28px;
+  padding-left: 6px;
+  box-shadow: 0 0 0 1px #ddd;
+  background: white;
+  border-radius: 6px;
+  font-weight: 500;
+}
+.xu .bpCard button {
+  height: 28px;
+  border-radius: 6px;
+  background: white;
+  box-shadow:
+    0 0 0 1px #0001,
+    0 1px 2px #0001;
+  transition: background-color 0.14s;
+}
+.xu .bpCard button:hover {
+  background: #eee;
+}
+.xu .bpCard .bpDelete {
+  margin: -4px -6px 0 0;
+  width: 28px;
+  opacity: 0;
+  box-shadow: none;
+  color: #888;
+  background: transparent;
+  transition:
+    background-color 0.14s,
+    color 0.14s,
+    opacity 0.14s;
+}
+.xu .bpCard .bpDelete:hover {
+  background: #fce8e8;
+  color: #ee3030;
+}
+.xu .bpCard li:is(:focus-within, :hover) :is(.bpDelete, .bpGrip) {
+  opacity: 1;
+}
+.bpCard time {
+  font-size: 12px;
+  color: #909090;
+  font-variant-numeric: tabular-nums;
+}
+.bpAdd {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 16px;
+  height: 36px;
+  color: #aaa;
+}
+.bpAdd:before {
+  content: "+";
+  width: 20px;
+  margin-left: 20px;
+  text-align: center;
+  font-size: 16px;
+}
+.xu .bpAdd input {
+  width: 358px;
+  height: 20px;
+  color: #202020;
+}
+.xu .bpAdd input::placeholder {
+  color: #bbb;
+}
+.bpBottom {
+  animation: bpAddIn 0.32s both;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  border-top: 1px solid #eee;
+  margin-top: 6px;
+  padding: 0 10px 0 16px;
+}
+.bpBottom > span {
+  margin-right: auto;
+  color: #909090;
+  font-size: 12px;
+}
+.xu .bpBottom button {
+  width: 63px;
+}
+.xu .bpBottom .bpRun {
+  width: 94px;
+  background: #202020;
+  color: white;
+  font-weight: 600;
+}
+.xu .bpBottom .bpRun:after {
+  content: "";
+  border: 4px solid transparent;
+  border-left: 6px solid;
+  margin: 0 -4px 0 11px;
+}
+.xu .bpBottom .bpRun:hover {
+  background: #383838;
+}
+.xu .bpBottom .bpRun:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.xu .bpBottom .bpAgain {
+  width: 101px;
+}
+.bpText .bpError {
+  margin-top: 5px;
+  color: #ee3434;
+}
+.xu .bpError button {
+  width: 137px;
+  margin-top: 7px;
+  font-size: 13px;
+}
+.bpError button:before,
+.bpAgain:before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid #999;
+  border-right-color: transparent;
+  margin-right: 8px;
+}
+.bpBottom .bpRunning,
+.bpBottom .bpFailed,
+.bpBottom .bpDone {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.bpBottom .bpFailed {
+  color: #ef3838;
+}
+.bpBottom .bpDone {
+  color: #139561;
+}
+.bpFailed:before {
+  background: #fff0ef;
+  border-radius: 50%;
+  text-align: center;
+  width: 15px;
+  height: 15px;
+  font:
+    600 11px/15px Inter,
+    sans-serif;
+}
+@keyframes bpSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes bpAddIn {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.bpAddWrap {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-rows 0.42s var(--bpEase),
+    opacity 0.26s;
+}
+.bpAddWrap > div {
+  overflow: hidden;
+  min-height: 0;
+}
+.bpCard[data-idle="false"] .bpAddWrap {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+.bpCard .bpEta {
+  transition: opacity 0.3s 0.24s;
+}
+.bpCard[data-idle="false"] .bpEta {
+  opacity: 0;
+}
+.bpCard .bpDuration {
+  animation: bpAddIn 0.3s both;
+}
+.bpCard li[data-state="Pending"] .bpText {
+  color: #686868;
+}
+.bpCard .bpText {
+  color: #202020;
+  transition: color 0.3s;
+}
+.bpCard .bpCount {
+  transition:
+    background-color 0.32s,
+    color 0.32s,
+    box-shadow 0.32s;
+}
+.bpCard li[data-state="In progress"] .bpCount {
+  box-shadow: 0 0 0 2px #fff;
+  color: #3388ff;
+}
+.bpCard li[data-state="In progress"] .bpText {
+  animation: bpAddIn 0.36s both;
+}
+.bpCard li[data-drag="true"] .bpCount {
+  color: #3388ff;
+  transition: color 0.14s;
+}
+.bpCard li[data-state="Done"] .bpCount {
+  animation: bpAddIn 0.36s both;
+}
+
 .xu {
   --in: 160ms;
   --out: 160ms;
