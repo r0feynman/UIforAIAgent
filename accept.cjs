@@ -19,7 +19,11 @@ const cat = require("./catalog.json");
       root.getByRole("button", { name: text, exact: true }).first();
     const tap = (s) => button(s).click();
     const choose = (s) =>
-      root.getByRole("menuitem", { name: s, exact: true }).first().click();
+      root
+        .getByRole("menuitem", { name: s, exact: true })
+        .or(root.getByRole("option", { name: s, exact: true }))
+        .first()
+        .click();
     const go = async (i) => {
       await page.goto(
         pathToFileURL(resolve("index.html")).href +
@@ -70,7 +74,7 @@ const cat = require("./catalog.json");
     await go(82);
     await root.locator("input").fill("Test question?");
     await tap("Send comment");
-    await tap("Questions");
+    await root.getByRole("tab", { name: "Questions", exact: true }).click();
     await root.getByText("Test question?").first().waitFor();
     await go(151);
     const range = root.locator(".timeBand");
@@ -123,8 +127,63 @@ const cat = require("./catalog.json");
     assert.equal(await button("Slack Connect").count(), 0);
     await tap("Channels");
     await tap("Slack Connect");
+    await go(77);
+    await button("Auto").focus();
+    await page.keyboard.press("Enter");
+    const popup = root.getByRole("listbox", { name: "Select a model" });
+    await popup.waitFor();
+    assert.ok(await popup.evaluate((p) => p === document.activeElement));
+    await page.keyboard.press("End");
+    assert.equal(
+      await popup.evaluate((p) =>
+        document
+          .getElementById(p.getAttribute("aria-activedescendant"))
+          .textContent.trim(),
+      ),
+      "GPT-5 mini",
+    );
+    await page.keyboard.press("Escape");
+    assert.ok(
+      await button("Auto").evaluate((p) => p === document.activeElement),
+    );
+    await button("Add").press("Enter");
+    await page.keyboard.press("Home");
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("ArrowRight");
+    await root.getByRole("listbox", { name: "Work in a folder" }).waitFor();
+    await page.keyboard.press("ArrowLeft");
+    await root.getByRole("menu", { name: "Add to the chat" }).waitFor();
+    await page.keyboard.press("Escape");
+    assert.ok(
+      await button("Add").evaluate((p) => p === document.activeElement),
+    );
+    await go(9);
+    await root.getByRole("radio", { name: "Week" }).press("End");
+    assert.equal(
+      await root
+        .getByRole("radio", { name: "Quarter" })
+        .getAttribute("aria-checked"),
+      "true",
+    );
+    await page.keyboard.press("ArrowRight");
+    assert.equal(
+      await root
+        .getByRole("radio", { name: "Week" })
+        .getAttribute("aria-checked"),
+      "true",
+    );
+    await go(5);
+    await root.getByRole("tab", { name: "Reports" }).press("ArrowRight");
+    assert.equal(
+      await root
+        .getByRole("tab", { name: "Financials" })
+        .getAttribute("aria-selected"),
+      "true",
+    );
+
     assert.deepEqual(errors, []);
-    console.log("15 interaction scenarios passed");
+    console.log("19 interaction scenarios passed");
   } finally {
     await browser.close();
   }

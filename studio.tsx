@@ -2028,7 +2028,7 @@ function Circuit({ i }) {
       </Head>
       {i === 131 && (
         <Tabs
-          labels="Quality|Balanced|Cost"
+          labels="Cost|Balanced|Quality"
           v={q}
           set={(x) => {
             Q(x);
@@ -2310,7 +2310,6 @@ function Composer({ text, T, send, full = false }) {
       "Files and folders",
       "Attach Claude",
       "Work in a folder",
-      "Connect apps",
       "Goal",
       "Record a skill",
       "Draw",
@@ -2322,7 +2321,7 @@ function Composer({ text, T, send, full = false }) {
       "Claude Fable 5.1",
       "Claude Opus 5.5",
       "Claude Sonnet 5.5",
-      "Claude Haiku 4.5",
+      "Claude Haiku 5.5",
       "GPT-5",
       "GPT-5 mini",
     ],
@@ -2349,6 +2348,7 @@ function Composer({ text, T, send, full = false }) {
     if (menu === "Add") {
       if (s === "Files and folders") upload.current.click();
       else if (menus[s]) {
+        Parent(true);
         choose(s);
         return;
       } else if (s === "Attach Claude")
@@ -2364,8 +2364,10 @@ function Composer({ text, T, send, full = false }) {
           }[s] + text,
         );
     }
-    M("");
-    ref.current?.focus();
+    if (menu === "Add") {
+      M("");
+      ref.current?.focus();
+    } else dismiss();
   }
   useEffect(() => {
     if (!menu) return;
@@ -2376,34 +2378,128 @@ function Composer({ text, T, send, full = false }) {
     return () => document.removeEventListener("pointerdown", outside);
   }, [menu]);
   const options = menus[menu] || [];
+  const uid = useId(),
+    popup = useRef(null),
+    opener = useRef(null);
+  const isList = [
+    "Work in a folder",
+    "Select a model",
+    "How should actions be approved?",
+  ].includes(menu);
+  const title =
+    menu === "Add"
+      ? "Add to the chat"
+      : menu === "Connect apps"
+        ? "Apps"
+        : menu;
+  const [parent, Parent] = state(false);
+  const openFrom = (e, name) => {
+    opener.current = e.currentTarget;
+    Parent(false);
+    choose(name);
+  };
+  function dismiss(back = false) {
+    if (back && parent) {
+      Parent(false);
+      M("Add");
+      J(2);
+      return;
+    }
+    Parent(false);
+    M("");
+    requestAnimationFrame(() => opener.current?.focus({ preventScroll: true }));
+  }
+  useLayoutEffect(() => {
+    if (!menu) return;
+    popup.current?.focus({ preventScroll: true });
+    if (isList)
+      J(
+        Math.max(
+          0,
+          options.indexOf(
+            menu === "Select a model"
+              ? model
+              : menu === "Work in a folder"
+                ? folder
+                : policy,
+          ),
+        ),
+      );
+  }, [menu]);
+  useLayoutEffect(() => {
+    if (menu)
+      popup.current
+        ?.querySelector('[data-option="' + index + '"]')
+        ?.scrollIntoView({ block: "nearest" });
+  }, [index, menu]);
   function key(e) {
     if (e.key === "Escape" && (menu || rec)) {
       e.stopPropagation();
-      M("");
-      Vc(false);
-      ref.current?.focus();
+      e.preventDefault();
+      if (rec) {
+        Vc(false);
+        requestAnimationFrame(() => ref.current?.focus());
+      } else dismiss(true);
       return;
     }
-    if (!menu) return;
-    if (["ArrowUp", "ArrowDown", "Home", "End", "Enter"].includes(e.key)) {
+    if (!menu || e.nativeEvent.isComposing) return;
+    if (e.key === "Tab") {
+      dismiss();
+      return;
+    }
+    if (
+      e.target !== popup.current &&
+      e.target.matches("button:not([data-option])")
+    )
+      return;
+    if (
+      [
+        "ArrowUp",
+        "ArrowDown",
+        "ArrowLeft",
+        "ArrowRight",
+        "Home",
+        "End",
+        "Enter",
+        " ",
+      ].includes(e.key)
+    ) {
       e.preventDefault();
       e.stopPropagation();
-      let j =
+      if (e.key === "ArrowLeft") {
+        if (parent) dismiss(true);
+        return;
+      }
+      if (e.key === "ArrowRight") {
+        if (menu === "Add" && menus[options[index]])
+          select(options[index], index);
+        return;
+      }
+      if (e.key === "Enter" || e.key === " ") {
+        select(options[index], index);
+        return;
+      }
+      J(
         e.key === "Home"
           ? 0
           : e.key === "End"
             ? options.length - 1
             : (index + (e.key === "ArrowUp" ? -1 : 1) + options.length) %
-              options.length;
-      if (e.key === "Enter") select(options[index], index);
-      else {
-        J(j);
-        box.current
-          ?.querySelectorAll("[role=menuitem]")
-          [j]?.scrollIntoView({ block: "nearest" });
+              options.length,
+      );
+    } else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      let j = options.findIndex((_, o) =>
+        options[(index + 1 + o) % options.length]
+          .toLowerCase()
+          .startsWith(e.key.toLowerCase()),
+      );
+      if (j >= 0) {
+        e.preventDefault();
+        J((index + 1 + j) % options.length);
       }
     }
   }
+
   return (
     <div ref={box} onKeyDown={key} className="draftArea">
       <Box s={{ padding: 12, gap: 9 }}>
@@ -2477,7 +2573,9 @@ function Composer({ text, T, send, full = false }) {
                 c="flat"
                 aria-label="Add"
                 aria-expanded={menu === "Add"}
-                act={() => choose("Add")}
+                aria-haspopup="menu"
+                aria-controls={menu === "Add" ? uid : undefined}
+                act={(e) => openFrom(e, "Add")}
               >
                 <G n={3} />
               </B>
@@ -2485,7 +2583,11 @@ function Composer({ text, T, send, full = false }) {
                 c="flat"
                 aria-label={policy}
                 aria-expanded={menu.startsWith("How")}
-                act={() => choose("How should actions be approved?")}
+                aria-haspopup="listbox"
+                aria-controls={
+                  menu === "How should actions be approved?" ? uid : undefined
+                }
+                act={(e) => openFrom(e, "How should actions be approved?")}
               >
                 <G n={28} />
                 <span className="trunc">{policy}</span>
@@ -2493,8 +2595,11 @@ function Composer({ text, T, send, full = false }) {
               {space}
               <B
                 c="flat"
+                aria-label={model}
                 aria-expanded={menu === "Select a model"}
-                act={() => choose("Select a model")}
+                aria-haspopup="listbox"
+                aria-controls={menu === "Select a model" ? uid : undefined}
+                act={(e) => openFrom(e, "Select a model")}
               >
                 <span className="trunc">{model}</span>⌄
               </B>
@@ -2520,16 +2625,44 @@ function Composer({ text, T, send, full = false }) {
           </>
         )}
         {menu && (
-          <V key={menu} role="menu" c="draftMenu appear">
-            <Head a={menu}>
-              <B c="flat" aria-label="Close" act={() => M("")}>
+          <V
+            key={menu}
+            id={uid}
+            tabIndex={-1}
+            ref={popup}
+            role={isList ? "listbox" : "menu"}
+            aria-label={title}
+            aria-activedescendant={uid + "-" + index}
+            c="draftMenu appear"
+          >
+            <Head a={title}>
+              <B c="flat" aria-label="Close" act={() => dismiss()}>
                 ×
               </B>
             </Head>
             {options.map((s, j) => (
               <B
-                role="menuitem"
+                role={
+                  isList
+                    ? "option"
+                    : menu === "Connect apps"
+                      ? "menuitemcheckbox"
+                      : "menuitem"
+                }
+                aria-checked={
+                  menu === "Connect apps" ? links.includes(j) : undefined
+                }
+                aria-selected={
+                  isList ? [folder, model, policy].includes(s) : undefined
+                }
+                aria-haspopup={
+                  menu === "Add" && menus[s] ? "listbox" : undefined
+                }
+                data-option={j}
+                id={uid + "-" + j}
+                tabIndex={-1}
                 aria-label={s}
+                onMouseDown={(e) => e.preventDefault()}
                 onMouseEnter={() => J(j)}
                 key={s}
                 c={"row " + (index === j ? "sel" : "")}
@@ -2562,12 +2695,26 @@ function Composer({ text, T, send, full = false }) {
       </Box>
       {(full || folder) && (
         <R c="wraps">
-          <B c="flat" act={() => choose("Work in a folder")}>
+          <B
+            c="flat"
+            aria-label="Work in a folder"
+            aria-expanded={menu === "Work in a folder"}
+            aria-haspopup="listbox"
+            aria-controls={menu === "Work in a folder" ? uid : undefined}
+            act={(e) => openFrom(e, "Work in a folder")}
+          >
             <G n={1} />
             {folder || "Work in a folder"}
           </B>
           {space}
-          <B c="flat" act={() => choose("Connect apps")}>
+          <B
+            c="flat"
+            aria-label="Connect apps"
+            aria-expanded={menu === "Connect apps"}
+            aria-haspopup="menu"
+            aria-controls={menu === "Connect apps" ? uid : undefined}
+            act={(e) => openFrom(e, "Connect apps")}
+          >
             Connect apps{" "}
             {links.slice(0, 3).map((n) => (
               <Brand n={n} key={n} z={15} />
@@ -3084,7 +3231,7 @@ function B({
     .toLowerCase();
   const ms = timings[label] ?? timings[label.replace(/\s*⌄$/, " ⌄")];
   if (typeof ms === "number")
-    props.style = { ...props.style, "--in": ms + "ms" };
+    props.style = { ...props.style, "--in": ms + "ms", "--out": ms + "ms" };
   return (
     <button
       className={"xbtn " + (dark ? "solid " : "") + c}
@@ -3097,17 +3244,93 @@ function B({
   );
 }
 const space = <span style={{ flex: 1 }} />;
-function Tabs({ labels, v, set }) {
+const tabGroups = new Set([
+  "Context|Reports|Financials|Settings",
+  "Invoice|Credit note",
+  "All|Questions|Edits",
+  "Usage|Overview|Workflow Builder|Run Detail|Kanban Board",
+  "All|Connected|Available",
+  "All|Writing|Research|Engineering|Data|Documents",
+  "All agents|Working|Idle|Paused",
+  "All tasks|Needs you|Running|Done",
+  "All|Shared|Private",
+  "Members|Teams|Usage & limits",
+  "Researcher|Coder|Writer|Analyst",
+]);
+const pressGroups = new Set([
+  "Select|Comment",
+  "Stack|Cycle",
+  "Changes|Full context",
+  "Everyone|You|Researcher|Writer",
+  "Review|Follow up|Resolve",
+  "Any|First|All",
+  "All|Notes|Reports",
+]);
+function Tabs({
+  labels,
+  v,
+  set,
+  kind = tabGroups.has(labels)
+    ? "tab"
+    : pressGroups.has(labels)
+      ? "button"
+      : "radio",
+}) {
+  const values = split(labels),
+    tab = kind === "tab",
+    radio = kind === "radio";
+  function navigate(e, j) {
+    const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
+    const step = {
+      ArrowUp: -1,
+      ArrowLeft: rtl ? 1 : -1,
+      ArrowDown: 1,
+      ArrowRight: rtl ? -1 : 1,
+    }[e.key];
+    if (!step && e.key !== "Home" && e.key !== "End") return;
+    e.stopPropagation();
+    e.preventDefault();
+    const next =
+      e.key === "Home"
+        ? 0
+        : e.key === "End"
+          ? values.length - 1
+          : (j + values.length + step) % values.length;
+    const target = e.currentTarget.parentElement.children[next];
+    target?.focus({ preventScroll: true });
+    if (next !== v) set(next);
+  }
   return (
-    <R c="xtabs">
-      {map(labels, (a, i) => (
-        <B key={i} c={v === i ? "sel" : ""} act={() => set(i)}>
+    <R
+      c="xtabs"
+      role={tab ? "tablist" : radio ? "radiogroup" : "group"}
+      aria-label={values.join(", ")}
+    >
+      {values.map((a, j) => (
+        <B
+          key={j}
+          role={kind}
+          tabIndex={
+            tab || radio
+              ? j === v || (j === 0 && !(v >= 0 && v < values.length))
+                ? 0
+                : -1
+              : 0
+          }
+          aria-checked={radio ? v === j : undefined}
+          aria-selected={tab ? v === j : undefined}
+          aria-pressed={kind === "button" ? v === j : undefined}
+          onKeyDown={(e) => navigate(e, j)}
+          c={v === j ? "sel" : ""}
+          act={() => set(j)}
+        >
           {a}
         </B>
       ))}
     </R>
   );
 }
+
 function Bar({ v, n = 0, h = 6 }) {
   return (
     <div
@@ -4367,9 +4590,9 @@ function Welcome({ i }) {
             <b>Name</b>
             <input defaultValue={brand + " assistant"} />
             <small>Tone</small>
-            <Tabs labels="Friendly|Balanced|Formal" v={t} set={T} />
+            <Tabs labels="Friendly|Neutral|Formal" v={t} set={T} />
             <small>Reply length</small>
-            <Tabs labels="Short|Standard|Long" v={l} set={L} />
+            <Tabs labels="Short|Balanced|Detailed" v={l} set={L} />
             <Head a="Escalate to a human">
               <Switch defaultChecked />
             </Head>
@@ -5384,7 +5607,9 @@ function SettingsForm({ i }) {
             rows={more ? 7 : 2}
             placeholder="What should the model know?"
           />
-          <B act={() => O(!more)}>{more ? "Less room" : "More room"}</B>
+          <B aria-pressed={more} act={() => O(!more)}>
+            {more ? "Less room" : "More room"}
+          </B>
         </>
       )}
       {i === 261 && (
@@ -5392,7 +5617,9 @@ function SettingsForm({ i }) {
           {switches(
             "Ad measurement|Product analytics|Improve models with my data|Subscribe",
           )}
-          <B act={() => O(!more)}>Manage cookies</B>
+          <B aria-pressed={more} act={() => O(!more)}>
+            Manage cookies
+          </B>
           {more && switches("Analytics cookies|Personalization")}
           <Head a="Sessions">
             <B act={() => L([])}>Sign out others</B>
@@ -5457,7 +5684,9 @@ function SettingsForm({ i }) {
             options("Session length", "7 days|30 days|90 days"),
           )}
           <input placeholder="https://idp.example.com" />
-          <B act={() => O(!more)}>Add range</B>
+          <B aria-pressed={more} act={() => O(!more)}>
+            Add range
+          </B>
           {more && <input placeholder="IP range" />}
         </>
       )}
@@ -6217,7 +6446,7 @@ function Feed({ i }) {
   function headModel() {
     return (
       <Head a="MacBook Pro M3 Max" b="16 GB memory">
-        <Tabs labels="Q4|Q6|Q8|F16" v={v} set={S} />
+        <Tabs labels="Q4|Q5|Q8|F16" v={v} set={S} />
       </Head>
     );
   }

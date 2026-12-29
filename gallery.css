@@ -1936,6 +1936,16 @@ main.wrap > footer {
   z-index: 9;
 }
 
+.xu .draftMenu:focus {
+  outline: none;
+}
+.xu .xtabs .xbtn:focus-visible,
+.xu .workspaceMenu .xbtn:focus-visible,
+.xu .draftMenu .xbtn:focus-visible {
+  outline: 2px solid #588beb;
+  outline-offset: -2px;
+}
+
 .xu {
   --in: 160ms;
   --out: 160ms;
