@@ -936,7 +936,7 @@ function Block({ i }) {
   if (i === 8)
     return (
       <Grid s={{ gridTemplateColumns: "1fr 35%", gap: 40 }}>
-        <Collab />
+        <LiveThread />
         <V>
           <Box>
             <Head a="Launch plan" icon={<Bot />} />
@@ -1054,8 +1054,11 @@ function Block({ i }) {
               </R>
               <small>✓　Priority support</small>
               <small>✓　Project history</small>
-              <details>
-                <summary style={{ cursor: "pointer" }}>Plan details</summary>
+              <details open>
+                <summary style={{ cursor: "pointer" }}>
+                  <span className="expandPrice">Show details</span>
+                  <span className="foldPrice">Hide details</span>
+                </summary>
                 <p>Includes team support and {7 * (j + 1)} days of history.</p>
               </details>
             </Box>
@@ -1682,6 +1685,577 @@ function Subway() {
   );
 }
 
+function Composer({ text, T, send, full = false }) {
+  const [menu, M] = state(""),
+    [model, S] = state("Auto"),
+    [policy, P] = state("Request approval"),
+    [folder, F] = state(""),
+    [links, L] = state([4, 6, 14]),
+    [files, D] = state([]),
+    [rec, Vc] = state(false),
+    [index, J] = state(0);
+  const ref = useRef(null),
+    box = useRef(null),
+    upload = useRef(null),
+    ticks = useClock(rec ? 1000 : 0);
+  const menus = {
+    Add: [
+      "Files and folders",
+      "Attach Claude",
+      "Work in a folder",
+      "Connect apps",
+      "Goal",
+      "Record a skill",
+      "Draw",
+      "Documents",
+      "PDF",
+    ],
+    "Select a model": [
+      "Auto",
+      "Claude Fable 5.1",
+      "Claude Opus 5.5",
+      "Claude Sonnet 5.5",
+      "Claude Haiku 4.5",
+      "GPT-5",
+      "GPT-5 mini",
+    ],
+    "How should actions be approved?": [
+      "Request approval",
+      "Approve for me",
+      "Full access",
+    ],
+    "Work in a folder": ["Q3 Campaign", "Brand assets", "Hiring", "Research"],
+    "Connect apps": appNames.slice(0, 15),
+  };
+  function choose(name) {
+    M((m) => (m === name ? "" : name));
+    J(0);
+  }
+  function select(s, j) {
+    if (menu === "Connect apps") {
+      L((a) => (a.includes(j) ? a.filter((u) => u !== j) : [...a, j]));
+      return;
+    }
+    if (menu === "Select a model") S(s);
+    if (menu === "How should actions be approved?") P(s);
+    if (menu === "Work in a folder") F(folder === s ? "" : s);
+    if (menu === "Add") {
+      if (s === "Files and folders") upload.current.click();
+      else if (menus[s]) {
+        choose(s);
+        return;
+      } else if (s === "Attach Claude")
+        D((a) => [...new Set([...a, "Claude"])]);
+      else
+        T(
+          {
+            Goal: "Set a goal: ",
+            Draw: "Draw ",
+            Documents: "Create a document about ",
+            PDF: "Summarize this PDF: ",
+            "Record a skill": "Record the steps to ",
+          }[s] + text,
+        );
+    }
+    M("");
+    ref.current?.focus();
+  }
+  useEffect(() => {
+    if (!menu) return;
+    const outside = (e) => {
+      if (!box.current?.contains(e.target)) M("");
+    };
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, [menu]);
+  const options = menus[menu] || [];
+  function key(e) {
+    if (e.key === "Escape" && (menu || rec)) {
+      e.stopPropagation();
+      M("");
+      Vc(false);
+      ref.current?.focus();
+      return;
+    }
+    if (!menu) return;
+    if (["ArrowUp", "ArrowDown", "Home", "End", "Enter"].includes(e.key)) {
+      e.preventDefault();
+      e.stopPropagation();
+      let j =
+        e.key === "Home"
+          ? 0
+          : e.key === "End"
+            ? options.length - 1
+            : (index + (e.key === "ArrowUp" ? -1 : 1) + options.length) %
+              options.length;
+      if (e.key === "Enter") select(options[index], index);
+      else {
+        J(j);
+        box.current
+          ?.querySelectorAll("[role=menuitem]")
+          [j]?.scrollIntoView({ block: "nearest" });
+      }
+    }
+  }
+  return (
+    <div ref={box} onKeyDown={key} className="draftArea">
+      <Box s={{ padding: 12, gap: 9 }}>
+        <input
+          ref={upload}
+          hidden
+          type="file"
+          multiple
+          onChange={(e) =>
+            D((a) => a.concat([...e.target.files].map((f) => f.name)))
+          }
+        />
+        {!!files.length && (
+          <R c="wraps">
+            {files.map((s, j) => (
+              <B key={j} act={() => D(files.filter((_, k) => j !== k))}>
+                {s} ×
+              </B>
+            ))}
+          </R>
+        )}
+        {rec ? (
+          <V c="appear">
+            <Wave count={38} />
+            <R>
+              <small>{ticks}s · Demo</small>
+              {space}
+              <B aria-label="Discard recording" act={() => Vc(false)}>
+                ×
+              </B>
+              <B
+                aria-label="Use recording"
+                act={() => {
+                  T(text + " Please summarize the project.");
+                  Vc(false);
+                }}
+              >
+                ✓
+              </B>
+            </R>
+          </V>
+        ) : (
+          <>
+            <textarea
+              ref={ref}
+              aria-label="Message"
+              rows={2}
+              style={{
+                resize: "none",
+                border: 0,
+                width: "100%",
+                background: "transparent",
+              }}
+              placeholder="Start by typing…"
+              value={text}
+              onChange={(e) => T(e.target.value)}
+              onKeyDown={(e) => {
+                if (
+                  !menu &&
+                  !e.nativeEvent.isComposing &&
+                  e.key === "Enter" &&
+                  !e.shiftKey
+                ) {
+                  e.preventDefault();
+                  send();
+                }
+              }}
+            />
+            <R c="wraps" s={{ gap: 3 }}>
+              <B
+                c="flat"
+                aria-label="Add"
+                aria-expanded={menu === "Add"}
+                act={() => choose("Add")}
+              >
+                <G n={3} />
+              </B>
+              <B
+                c="flat"
+                aria-label={policy}
+                aria-expanded={menu.startsWith("How")}
+                act={() => choose("How should actions be approved?")}
+              >
+                <G n={28} />
+                <span className="trunc">{policy}</span>
+              </B>
+              {space}
+              <B
+                c="flat"
+                aria-expanded={menu === "Select a model"}
+                act={() => choose("Select a model")}
+              >
+                <span className="trunc">{model}</span>⌄
+              </B>
+              <B
+                c="flat"
+                aria-label="Voice input"
+                act={() => {
+                  M("");
+                  Vc(true);
+                }}
+              >
+                <G n={19} />
+              </B>
+              <B
+                aria-label="Send message"
+                disabled={!text.trim()}
+                dark={!!text.trim()}
+                act={send}
+              >
+                <G n={7} />
+              </B>
+            </R>
+          </>
+        )}
+        {menu && (
+          <V key={menu} role="menu" c="draftMenu appear">
+            <Head a={menu}>
+              <B c="flat" aria-label="Close" act={() => M("")}>
+                ×
+              </B>
+            </Head>
+            {options.map((s, j) => (
+              <B
+                role="menuitem"
+                aria-label={s}
+                onMouseEnter={() => J(j)}
+                key={s}
+                c={"row " + (index === j ? "sel" : "")}
+                act={() => select(s, j)}
+              >
+                {menu === "Connect apps" ? (
+                  <Brand n={j} />
+                ) : menu === "Select a model" ? (
+                  <Brand n={j > 4 ? 10 : 0} />
+                ) : (
+                  <G
+                    n={
+                      menu === "Work in a folder"
+                        ? 1
+                        : menu === "Add"
+                          ? [1, 24, 1, 22, 12, 19, 33, 14, 14][j]
+                          : 28
+                    }
+                  />
+                )}
+                {s}
+                {space}
+                {(menu === "Connect apps"
+                  ? links.includes(j)
+                  : [folder, model, policy].includes(s)) && <G n={12} />}
+              </B>
+            ))}
+          </V>
+        )}
+      </Box>
+      {(full || folder) && (
+        <R c="wraps">
+          <B c="flat" act={() => choose("Work in a folder")}>
+            <G n={1} />
+            {folder || "Work in a folder"}
+          </B>
+          {space}
+          <B c="flat" act={() => choose("Connect apps")}>
+            Connect apps{" "}
+            {links.slice(0, 3).map((n) => (
+              <Brand n={n} key={n} z={15} />
+            ))}
+          </B>
+        </R>
+      )}
+    </div>
+  );
+}
+function LiveThread() {
+  const [tab, T] = state(0),
+    [preview, P] = state(-1),
+    [msg, Q] = state(""),
+    [sent, S] = state([]),
+    [menu, M] = state(false),
+    [reply, Rp] = state("");
+  const posts = [
+    "Compare three plans and prepare a draft",
+    "Checking competitor pricing",
+    "Found the latest price table",
+    "I will update plans-copy.md",
+    "Review the launch brief",
+  ];
+  function send() {
+    if (msg.trim()) {
+      S([...sent, { msg, reply }]);
+      Q("");
+      Rp("");
+      M(false);
+      T(0);
+    }
+  }
+  return (
+    <V>
+      <Tabs labels="Everyone|You|Researcher|Writer" v={tab} set={T} />
+      {posts.map(
+        (s, j) =>
+          (!tab || j % 3 === tab - 1) && (
+            <V key={s} c="lineup">
+              <Head
+                a={["You", "Researcher", "Writer"][j % 3]}
+                icon={j % 3 ? <Bot n={j} /> : <Face />}
+              >
+                <B c="flat" act={() => Rp(s)}>
+                  Reply
+                </B>
+              </Head>
+              {s}
+              {j > 0 && j < 4 && (
+                <B act={() => P(j === preview ? -1 : j)}>
+                  {
+                    [
+                      "",
+                      "Open web_search ×3",
+                      "Open pricing-table.csv",
+                      "Open plans-copy.md",
+                    ][j]
+                  }
+                </B>
+              )}
+              {preview === j && (
+                <Box c="appear">
+                  <Head a="Preview">
+                    <B aria-label="Close preview" act={() => P(-1)}>
+                      ×
+                    </B>
+                  </Head>
+                  {j === 1
+                    ? "Search · competitor pricing"
+                    : j === 2
+                      ? "Product　　 Free　　 Team　　 Pro"
+                      : "The essentials to get your team started."}
+                </Box>
+              )}
+            </V>
+          ),
+      )}
+      {sent.map(({ msg, reply }, j) => (
+        <V key={j} c="soft appear">
+          <small>{reply ? "Replying to " + reply : "You"}</small>
+          {msg}
+        </V>
+      ))}
+      {reply && (
+        <R>
+          <small>{reply}</small>
+          {space}
+          <B act={() => Rp("")}>×</B>
+        </R>
+      )}
+      {menu && (
+        <R c="wraps appear">
+          {agents.slice(0, 4).map((a) => (
+            <B
+              key={a}
+              act={() => {
+                Q(msg + "@" + a + " ");
+                M(false);
+              }}
+            >
+              {a}
+            </B>
+          ))}
+        </R>
+      )}
+      <R>
+        <input
+          className="grow"
+          aria-label="Message the agents"
+          placeholder="Message the agents"
+          value={msg}
+          onChange={(e) => {
+            Q(e.target.value);
+            M(e.target.value.endsWith("@"));
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") send();
+          }}
+        />
+        <B aria-label="Name an agent" act={() => M(!menu)}>
+          @
+        </B>
+        <B aria-label="Send" disabled={!msg.trim()} act={send}>
+          ↑
+        </B>
+      </R>
+    </V>
+  );
+}
+function ReviewComments() {
+  const [tab, T] = state(0),
+    [sort, S] = state(false),
+    [menu, M] = state(false),
+    [shut, H] = state(false),
+    [msg, Q] = state(""),
+    [list, L] = state([
+      "Can we ship on Friday?",
+      "Shorten the headline",
+      "Please use a simpler example",
+      "What about the mobile view?",
+      "Add a sentence about pricing",
+    ]),
+    [done, D] = state([]),
+    [edits, E] = state([]);
+  if (shut) return <B act={() => H(false)}>Comments · {list.length}</B>;
+  function send() {
+    if (msg.trim()) {
+      L([msg, ...list]);
+      Q("");
+      T(0);
+    }
+  }
+  return (
+    <Box>
+      <Head a="Comments">
+        <B aria-label="Close comments" act={() => H(true)}>
+          ×
+        </B>
+      </Head>
+      <R>
+        <Tabs labels="All|Questions|Edits" v={tab} set={T} />
+        {space}
+        <B aria-label="Sort comments" act={() => M(!menu)}>
+          ⇅
+        </B>
+      </R>
+      {menu && (
+        <Tabs
+          labels="Newest first|Oldest first"
+          v={+sort}
+          set={(j) => {
+            S(!!j);
+            M(false);
+          }}
+        />
+      )}
+      {(sort ? [...list].reverse() : list).map((s, j) => {
+        let edit = /^(Add|Shorten)/.test(s);
+        return (
+          (!tab || (tab === 1 && s.endsWith("?")) || (tab === 2 && edit)) && (
+            <V key={s + j} c="hr">
+              <Head a={ppls[j % 6]} icon={<Face n={j} />}>
+                <B
+                  aria-label={done.includes(s) ? "Reopen" : "Resolve comment"}
+                  act={() =>
+                    D(
+                      done.includes(s)
+                        ? done.filter((a) => a !== s)
+                        : done.concat(s),
+                    )
+                  }
+                >
+                  {done.includes(s) ? "Reopen" : "Resolve"}
+                </B>
+              </Head>
+              {done.includes(s) ? <del>{s}</del> : s}
+              {edit && (
+                <B
+                  act={() =>
+                    E(
+                      edits.includes(s)
+                        ? edits.filter((a) => a !== s)
+                        : [...edits, s],
+                    )
+                  }
+                >
+                  {edits.includes(s) ? "Undo" : "Run edit"}
+                </B>
+              )}
+            </V>
+          )
+        );
+      })}
+      <R>
+        <input
+          className="grow"
+          placeholder="Add a comment"
+          value={msg}
+          onChange={(e) => Q(e.target.value)}
+          onKeyDown={(e) => e.key === "Enter" && send()}
+        />
+        <B aria-label="Send comment" disabled={!msg.trim()} act={send}>
+          ↑
+        </B>
+      </R>
+    </Box>
+  );
+}
+function ModelPick() {
+  const [open, O] = state(false),
+    [v, S] = state(1),
+    [opts, P] = state([true, false]);
+  const names = ["Opus 4.6", "Sonnet 4.5", "Haiku 4.5", "Auto"];
+  return (
+    <V
+      onKeyDown={(e) => {
+        if (open && e.key === "Escape") {
+          e.stopPropagation();
+          O(false);
+        }
+      }}
+    >
+      <B
+        aria-expanded={open}
+        aria-label={"Model: " + names[v]}
+        act={() => O(!open)}
+      >
+        <Brand n={0} />
+        {names[v]} ⌄
+      </B>
+      {open && (
+        <Box c="appear" role="menu">
+          <small>Model</small>
+          {names.map((s, j) => (
+            <B
+              key={s}
+              c="row"
+              act={() => {
+                S(j);
+                O(false);
+              }}
+            >
+              <V s={{ gap: 1 }}>
+                <b>{s}</b>
+                <small>
+                  {
+                    [
+                      "Hardest problems",
+                      "Everyday work",
+                      "Quick and light",
+                      "Picks per message",
+                    ][j]
+                  }
+                </small>
+              </V>
+              {space}
+              {v === j ? "✓" : ""}
+            </B>
+          ))}
+          {["Extended thinking", "Web search"].map((s, j) => (
+            <Head key={s} a={s}>
+              <Switch
+                aria-label={s}
+                checked={opts[j]}
+                onChange={() => P(opts.map((v, k) => (k === j ? !v : v)))}
+              />
+            </Head>
+          ))}
+        </Box>
+      )}
+    </V>
+  );
+}
+
 import React, {
   useState as state,
   useEffect,
@@ -2196,6 +2770,9 @@ const compactIds = [
   138, 152, 157, 162, 175,
 ];
 export function Preview({ i, clean = true }) {
+  if (i === 82) return <ReviewComments />;
+  if (i === 129) return <ModelPick />;
+  if (i === 79) return <LiveThread />;
   if ([32, 34, 36, 56, 57, 58, 105, 138].includes(i))
     return <Disclosure i={i} />;
   if (i === 37) return <Island />;
@@ -10311,72 +10888,21 @@ function Chat({ i = 77, initial = "" }) {
     C(0);
     H(false);
   }
-  const compose = (
-    <Box
-      s={{
-        gap: 14,
-        padding: 14,
-        background: paper,
-        boxShadow: "0 2px 6px #13183106",
-      }}
-    >
-      <textarea
-        style={{
-          resize: "none",
-          border: 0,
-          width: "100%",
-          background: "transparent",
-        }}
-        rows={2}
-        placeholder={i === 82 ? "Write a comment…" : "Start by typing…"}
-        value={text}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" && !e.shiftKey) {
-            e.preventDefault();
-            send();
-          }
-        }}
-        onChange={(e) => T(e.target.value)}
-      />
-      <R>
-        <B c="flat" aria-label="Connect apps" act={() => U(!links)}>
-          <G n={3} />
-        </B>
-        <B act={() => M(!mode)} c={mode ? "blue sel" : "flat"}>
-          <G n={28} />
-          {mode ? "Approval on" : "Request approval"}
-        </B>
-        {space}
-        <select
-          aria-label="Model"
-          value={model}
-          onChange={(e) => A(+e.target.value)}
-        >
-          {map("Auto|Claude|Gemini|Llama", (s, j) => (
-            <option value={j} key={s}>
-              {s}
-            </option>
-          ))}
-        </select>
-        <B c="flat" act={() => O(!open)}>
-          <G n={19} />
-        </B>
-        <B disabled={!text.trim()} aria-label="Send" dark={!!text} act={send}>
-          <G n={7} />
-        </B>
-      </R>
-      {links && (
-        <V role="menu" c="soft appear">
-          {[2, 4, 6].map((j) => (
-            <Head a={appNames[j]} key={j} icon={<Brand n={j} />}>
-              <Switch />
-            </Head>
-          ))}
-        </V>
-      )}
-      {open && <Wave count={48} />}
-    </Box>
-  );
+  const compose = <Composer text={text} T={T} send={send} full={i === 77} />;
+  useEffect(() => {
+    if (i !== 145) return;
+    const key = (e) => {
+      if (
+        e.key === "Escape" &&
+        document.querySelector(".detail .xu[data-motion='145']")
+      ) {
+        e.stopPropagation();
+        H(true);
+      }
+    };
+    document.addEventListener("keydown", key, true);
+    return () => document.removeEventListener("keydown", key, true);
+  }, [i]);
   if (i === 145)
     return (
       <V>
@@ -10406,6 +10932,17 @@ function Chat({ i = 77, initial = "" }) {
           >
             Retry
           </B>
+          {hold && (
+            <B
+              act={() => {
+                C(0);
+                H(false);
+                E([]);
+              }}
+            >
+              Dismiss
+            </B>
+          )}
           {space}
           <small>{Math.ceil(count / 4)} tokens</small>
         </R>
@@ -10685,37 +11222,45 @@ function Chat({ i = 77, initial = "" }) {
         </V>
       ))}
       {(!answer || i === 149) && compose}
-      {i === 77 && (
-        <R>
-          <small>Work in a folder</small>
-          {space}
-          <small>Connect apps</small>
-          <Brand n={4} />
-          <Brand n={14} />
-          <Brand n={6} />
-        </R>
-      )}
     </V>
   );
 }
 function Picker({ i }) {
-  const [q, Q] = state(""),
+  const [fold, X] = state(false),
+    [q, Q] = state(""),
     [v, S] = state(0),
     [chosen, T] = state([]),
     [extra, E] = state([]);
   const list = [
     ...(i === 80
-      ? ppls
+      ? [
+          ...ppls,
+          "Sara Okafor",
+          "Leo Martins",
+          "Elif Yilmaz",
+          "Daniel Kim",
+          "Lucas Moreau",
+        ]
       : i === 129
         ? ["Claude Sonnet", "Gemini Pro", "DeepSeek", "Llama", "Mistral"]
         : i === 81
           ? [
-              "New project",
-              "Schedule meeting",
-              "Add to Linear",
-              "Write email",
-              "Search files",
-              "Open settings",
+              "Write an email",
+              "Ask assistant",
+              "Create a task",
+              "Add contact to CRM",
+              "Schedule a meeting",
+              "Post an update",
+              "Save as page",
+              "New document",
+              "Invite teammates",
+              "Upload files",
+              "Switch to dark mode",
+              "Home",
+              "Inbox",
+              "Reports",
+              "Settings",
+              "Help & feedback",
             ]
           : appNames.slice(0, 9)),
     ...extra,
@@ -10744,14 +11289,24 @@ function Picker({ i }) {
           value={q}
           onChange={(e) => {
             Q(e.target.value);
+            X(false);
             S(0);
           }}
           onKeyDown={(e) => {
+            if (e.key === "Escape") {
+              X(true);
+              e.stopPropagation();
+            }
+            if (e.key === "Backspace" && !q && chosen.length)
+              T(chosen.slice(0, -1));
             if (e.key === "ArrowDown") S((v + 1) % filtered.length || 0);
             if (e.key === "ArrowUp") S(Math.max(v - 1, 0));
             if (e.key === "Enter" && filtered[v]) toggle(filtered[v]);
           }}
         />
+        <B aria-label={fold ? "Open list" : "Close list"} act={() => X(!fold)}>
+          {fold ? "⌄" : "×"}
+        </B>
       </R>
       {i === 117 && (
         <R c="center soft">
@@ -10771,10 +11326,16 @@ function Picker({ i }) {
           ))}
         </R>
       )}
-      <Grid n={i === 117 ? 2 : 1}>
+      <Grid
+        hidden={fold}
+        n={i === 117 ? 2 : 1}
+        s={{ display: fold ? "none" : "grid" }}
+      >
         <V s={{ gap: 3, maxHeight: 390, overflow: "auto" }}>
           {filtered.map((s, j) => (
             <B
+              role="option"
+              aria-selected={chosen.includes(s)}
               key={s}
               c={"row " + (j === v ? "sel" : "")}
               onMouseEnter={() => S(j)}
@@ -10865,6 +11426,12 @@ function Approve({ i, clean }) {
         e.target.closest("input,textarea,select")
       )
         return;
+      if (e.key === "Escape" && !result) {
+        e.preventDefault();
+        e.stopPropagation();
+        set("Denied");
+        return;
+      }
       if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
         set("Approved");
         return;
@@ -10873,8 +11440,8 @@ function Approve({ i, clean }) {
       if (!result && ["a", "d"].includes(e.key.toLowerCase()))
         set(e.key.toLowerCase() === "a" ? "Approved" : "Declined");
     };
-    window.addEventListener("keydown", key);
-    return () => window.removeEventListener("keydown", key);
+    window.addEventListener("keydown", key, true);
+    return () => window.removeEventListener("keydown", key, true);
   }, [result, i]);
   const [a, b] = {
     38: ["Fix checkout regression", "PR #482 · 124 users affected"],
@@ -10949,12 +11516,8 @@ function Approve({ i, clean }) {
               <input type="checkbox" />
               <small>Ctrl ↵　·　Allow　{Math.max(0, 90 - seconds)} s</small>
               {space}
-              <Btn
-                size="sm"
-                variant="secondary"
-                onClick={() => set("Declined")}
-              >
-                Decline
+              <Btn size="sm" variant="secondary" onClick={() => set("Denied")}>
+                Deny
               </Btn>
               <Btn size="sm" onClick={() => set("Approved")}>
                 {i === 113 ? "Take over" : i === 38 ? "Resolve" : "Approve"}
@@ -10967,6 +11530,7 @@ function Approve({ i, clean }) {
             {result}
             {space}
             <B act={() => set("")}>Undo</B>
+            <B act={() => set("")}>Replay</B>
           </R>
         )}
       </Box>

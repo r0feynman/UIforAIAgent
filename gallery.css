@@ -2187,6 +2187,53 @@ main.wrap > footer {
   }
 }
 
+.draftArea {
+  width: 100%;
+  position: relative;
+  min-width: 0;
+}
+.xu .draftArea .xbtn {
+  max-width: 100%;
+}
+.xu .draftMenu {
+  max-height: 235px;
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 7px;
+  box-shadow: var(--sh);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  gap: 2px;
+}
+.xu .draftMenu .xbtn.row {
+  padding: 7px 10px;
+}
+.xu .draftMenu .row:hover {
+  background: var(--soft);
+}
+.xu .draftMenu > .xr:first-child {
+  position: sticky;
+  top: -7px;
+  z-index: 2;
+  background: var(--card);
+  padding: 4px 6px;
+}
+.xu .tightcomposer .draftArea .xbtn:nth-child(2) {
+  display: inline-flex;
+}
+.xu .tightcomposer .draftArea .xbtn {
+  padding: 5px;
+}
+.xu .tightcomposer .draftArea .flat[aria-label] .trunc {
+  display: none;
+}
+.xu details[open] .expandPrice,
+.xu details:not([open]) .foldPrice {
+  display: none;
+}
+.xu details[open] p {
+  animation: enterPanel 260ms var(--ease);
+}
 .xu .orbButton {
   background: transparent;
   border: 0;
