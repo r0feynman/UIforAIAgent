@@ -1,0 +1,1009 @@
+{
+  "date": "2026-12-30",
+  "build": "0e9f38c",
+  "scope": "App Shell #235",
+  "status": "검증 중",
+  "samples": {
+    "base": {
+      "referenceSize": [
+        894,
+        559
+      ],
+      "localSize": [
+        895,
+        560
+      ],
+      "compared": [
+        894,
+        559
+      ],
+      "diff": 17433,
+      "percent": 3.488
+    },
+    "searchPixels": {
+      "referenceSize": [
+        894,
+        559
+      ],
+      "localSize": [
+        895,
+        560
+      ],
+      "compared": [
+        894,
+        559
+      ],
+      "diff": 29360,
+      "percent": 5.875
+    },
+    "hover": {
+      "pairs": 155,
+      "tests": 310,
+      "hit": 310,
+      "tips": 310,
+      "animations": 309,
+      "color": 310
+    },
+    "flow": [
+      {
+        "name": "base",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "workspace",
+        "values": [
+          {
+            "action": "start",
+            "equal": true,
+            "xDelta": 0
+          },
+          {
+            "action": "ArrowLeft",
+            "equal": true,
+            "xDelta": 0
+          },
+          {
+            "action": "ArrowRight",
+            "equal": true,
+            "xDelta": 0
+          },
+          {
+            "action": "Shift+ArrowLeft",
+            "equal": true,
+            "xDelta": 0
+          },
+          {
+            "action": "Shift+ArrowRight",
+            "equal": true,
+            "xDelta": 0
+          },
+          {
+            "action": "Home",
+            "equal": true,
+            "xDelta": 0
+          },
+          {
+            "action": "End",
+            "equal": true,
+            "xDelta": 0
+          },
+          {
+            "action": "Home",
+            "equal": true,
+            "xDelta": 0
+          },
+          {
+            "action": "ArrowRight",
+            "equal": true,
+            "xDelta": 0
+          },
+          {
+            "action": "ArrowUp",
+            "equal": true,
+            "xDelta": 0
+          },
+          {
+            "action": "ArrowDown",
+            "equal": true,
+            "xDelta": 0
+          },
+          {
+            "action": "Escape",
+            "equal": true,
+            "xDelta": 0
+          },
+          {
+            "action": "dblclick",
+            "equal": true,
+            "xDelta": 0
+          },
+          {
+            "action": 45,
+            "equal": true,
+            "xDelta": 0
+          },
+          {
+            "action": -120,
+            "equal": true,
+            "xDelta": 0
+          },
+          {
+            "action": 550,
+            "equal": true,
+            "xDelta": 0
+          },
+          {
+            "action": -570,
+            "equal": true,
+            "xDelta": 0
+          },
+          {
+            "action": "dblclick2",
+            "equal": true,
+            "xDelta": 0
+          }
+        ]
+      },
+      {
+        "name": "sidebar",
+        "values": [
+          {
+            "action": "start",
+            "equal": true,
+            "xDelta": 0
+          },
+          {
+            "action": "ArrowLeft",
+            "equal": true,
+            "xDelta": 0
+          },
+          {
+            "action": "ArrowRight",
+            "equal": true,
+            "xDelta": 0
+          },
+          {
+            "action": "Shift+ArrowLeft",
+            "equal": true,
+            "xDelta": 1
+          },
+          {
+            "action": "Shift+ArrowRight",
+            "equal": true,
+            "xDelta": 0
+          },
+          {
+            "action": "Home",
+            "equal": true,
+            "xDelta": 0
+          },
+          {
+            "action": "End",
+            "equal": true,
+            "xDelta": 0
+          },
+          {
+            "action": "Home",
+            "equal": true,
+            "xDelta": 0
+          },
+          {
+            "action": "ArrowRight",
+            "equal": true,
+            "xDelta": 0
+          },
+          {
+            "action": "ArrowUp",
+            "equal": true,
+            "xDelta": 0
+          },
+          {
+            "action": "ArrowDown",
+            "equal": true,
+            "xDelta": 0
+          },
+          {
+            "action": "Escape",
+            "equal": true,
+            "xDelta": 0
+          },
+          {
+            "action": "dblclick",
+            "equal": true,
+            "xDelta": 0
+          },
+          {
+            "action": 45,
+            "equal": true,
+            "xDelta": 0
+          },
+          {
+            "action": -120,
+            "equal": true,
+            "xDelta": 0
+          },
+          {
+            "action": 550,
+            "equal": true,
+            "xDelta": 0
+          },
+          {
+            "action": -570,
+            "equal": true,
+            "xDelta": 0
+          },
+          {
+            "action": "dblclick2",
+            "equal": true,
+            "xDelta": 0
+          }
+        ]
+      },
+      {
+        "name": "search",
+        "focus": true,
+        "controls": true,
+        "text": false
+      },
+      {
+        "name": "search ArrowUp",
+        "focus": true,
+        "controls": true,
+        "text": false
+      },
+      {
+        "name": "search Home",
+        "focus": true,
+        "controls": true,
+        "text": false
+      },
+      {
+        "name": "search End",
+        "focus": true,
+        "controls": true,
+        "text": false
+      },
+      {
+        "name": "search Tab",
+        "focus": true,
+        "controls": true,
+        "text": false
+      },
+      {
+        "name": "search Shift+Tab",
+        "focus": true,
+        "controls": true,
+        "text": false
+      },
+      {
+        "name": "search ArrowDown",
+        "focus": true,
+        "controls": true,
+        "text": false
+      },
+      {
+        "name": "search q",
+        "focus": true,
+        "controls": true,
+        "text": false
+      },
+      {
+        "name": "search z",
+        "focus": true,
+        "controls": true,
+        "text": false
+      },
+      {
+        "name": "search z",
+        "focus": true,
+        "controls": true,
+        "text": false
+      },
+      {
+        "name": "search Escape",
+        "focus": true,
+        "controls": true,
+        "text": false
+      },
+      {
+        "name": "closed search",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "url",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "urlEsc",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "Terminal ⌃`",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "More for Terminal",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "Browser ⌘⇧B",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "More for Browser",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "Notes ⌘⇧N",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "More for Notes",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "A GEO: Generative Engine Optimization arxiv.org",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "new",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "doc",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "Block style",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "Link",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "More formatting",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "close",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "reopen",
+        "focus": true,
+        "controls": true,
+        "text": true
+      }
+    ],
+    "editor": [
+      {
+        "name": "base",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "open 1",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "Block style",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "Block style ArrowUp",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "Block style Home",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "Block style End",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "Block style ArrowDown",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "Block style Escape",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "More formatting",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "More formatting ArrowUp",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "More formatting Home",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "More formatting End",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "More formatting ArrowDown",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "More formatting Escape",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "Link",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "exit Link",
+        "focus": true,
+        "controls": true,
+        "text": false
+      },
+      {
+        "name": "Bold",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "Italic",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "Underline",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "Undo",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "Redo",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "type",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "undo",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "redo",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "open 2",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "open 3",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "Number format",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "grid ArrowRight",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "grid ArrowDown",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "grid End",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "grid Home",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "grid F2",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "grid Escape",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "grid 3",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "grid Enter",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "grid Control+z",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "tab Home",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "tab ArrowLeft",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "tab End",
+        "focus": true,
+        "controls": true,
+        "text": false
+      },
+      {
+        "name": "tab ArrowRight",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "tab Delete",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "tab Delete",
+        "focus": true,
+        "controls": true,
+        "text": true
+      },
+      {
+        "name": "tab Delete",
+        "focus": true,
+        "controls": true,
+        "text": false
+      },
+      {
+        "name": "reopen",
+        "focus": true,
+        "controls": true,
+        "text": true
+      }
+    ],
+    "search": [
+      {
+        "name": "Tab",
+        "options": true,
+        "active": true
+      },
+      {
+        "name": "Tab",
+        "options": true,
+        "active": true
+      },
+      {
+        "name": "Tab",
+        "options": true,
+        "active": true
+      },
+      {
+        "name": "Tab",
+        "options": true,
+        "active": true
+      },
+      {
+        "name": "ArrowUp",
+        "options": true,
+        "active": true
+      },
+      {
+        "name": "ArrowDown",
+        "options": true,
+        "active": true
+      },
+      {
+        "name": "Shift+Tab",
+        "options": true,
+        "active": true
+      },
+      {
+        "name": "Home",
+        "options": true,
+        "active": true
+      },
+      {
+        "name": "ArrowLeft",
+        "options": true,
+        "active": true
+      },
+      {
+        "name": "ArrowRight",
+        "options": true,
+        "active": true
+      },
+      {
+        "name": "q",
+        "options": true,
+        "active": true
+      },
+      {
+        "name": "chat",
+        "options": true,
+        "active": true
+      },
+      {
+        "name": "sales",
+        "options": true,
+        "active": true
+      },
+      {
+        "name": "ask",
+        "options": true,
+        "active": true
+      },
+      {
+        "name": "a",
+        "options": true,
+        "active": true
+      },
+      {
+        "name": "mail",
+        "options": true,
+        "active": true
+      },
+      {
+        "name": " d ",
+        "options": true,
+        "active": true
+      },
+      {
+        "name": "  ",
+        "options": true,
+        "active": true
+      },
+      {
+        "name": "notes",
+        "options": true,
+        "active": true
+      },
+      {
+        "name": "dark",
+        "options": true,
+        "active": true
+      },
+      {
+        "name": "message",
+        "options": true,
+        "active": true
+      },
+      {
+        "name": "pick 0",
+        "reference": "app-shell",
+        "local": "index.html#app-shell",
+        "destination": true
+      },
+      {
+        "name": "pick 1",
+        "reference": "app-shell",
+        "local": "index.html#app-shell",
+        "destination": true
+      },
+      {
+        "name": "pick 2",
+        "reference": "app-shell",
+        "local": "index.html#app-shell",
+        "destination": true
+      },
+      {
+        "name": "pick 3",
+        "reference": "app-shell",
+        "local": "index.html#app-shell",
+        "destination": true
+      },
+      {
+        "name": "pick 4",
+        "reference": "app-shell",
+        "local": "index.html#app-shell",
+        "destination": true
+      },
+      {
+        "name": "pick 5",
+        "reference": "app-shell",
+        "local": "index.html#app-shell",
+        "destination": true
+      },
+      {
+        "name": "pick 6",
+        "reference": "app-shell",
+        "local": "index.html#app-shell",
+        "destination": true
+      },
+      {
+        "name": "pick 7",
+        "reference": "app-shell",
+        "local": "index.html#app-shell",
+        "destination": true
+      },
+      {
+        "name": "pick 8",
+        "reference": "app-shell",
+        "local": "index.html#app-shell",
+        "destination": true
+      },
+      {
+        "name": "pick 9",
+        "reference": "app-shell",
+        "local": "index.html#app-shell",
+        "destination": true
+      },
+      {
+        "name": "pick 10",
+        "reference": "app-shell",
+        "local": "index.html#app-shell",
+        "destination": true
+      },
+      {
+        "name": "pick 11",
+        "reference": "assistant-home",
+        "local": "index.html#assistant-home",
+        "destination": true
+      },
+      {
+        "name": "pick 12",
+        "reference": "files",
+        "local": "index.html#files",
+        "destination": true
+      },
+      {
+        "name": "pick 13",
+        "reference": "integrations",
+        "local": "index.html#integrations",
+        "destination": true
+      },
+      {
+        "name": "pick 14",
+        "reference": "folder?folder=Q3+Campaign",
+        "local": "index.html#folder",
+        "destination": true
+      },
+      {
+        "name": "pick 15",
+        "reference": "folder?folder=Brand+assets",
+        "local": "index.html#folder",
+        "destination": true
+      },
+      {
+        "name": "pick 16",
+        "reference": "folder?folder=Hiring",
+        "local": "index.html#folder",
+        "destination": true
+      },
+      {
+        "name": "pick 17",
+        "reference": "folder?folder=Research",
+        "local": "index.html#folder",
+        "destination": true
+      }
+    ],
+    "submenus": [
+      {
+        "path": "teamReverse",
+        "index": 0,
+        "cmd": "init",
+        "focus": true,
+        "motion": true,
+        "anchor": true
+      },
+      {
+        "path": "teamReverse",
+        "index": 1,
+        "cmd": "click|affectui|690",
+        "focus": true,
+        "motion": true,
+        "anchor": true
+      },
+      {
+        "path": "teamReverse",
+        "index": 2,
+        "cmd": "hover|@Learn more|800",
+        "focus": true,
+        "motion": true,
+        "anchor": true
+      },
+      {
+        "path": "teamReverse",
+        "index": 3,
+        "cmd": "hover|@Switch workspace|880",
+        "focus": true,
+        "motion": true,
+        "anchor": true
+      },
+      {
+        "path": "teamReverse",
+        "index": 4,
+        "cmd": "hover|@Learn more|850",
+        "focus": true,
+        "motion": true,
+        "anchor": true
+      },
+      {
+        "path": "teamReverse",
+        "index": 5,
+        "cmd": "key|Escape|600",
+        "focus": true,
+        "motion": true,
+        "anchor": true
+      },
+      {
+        "path": "teamReverse",
+        "index": 6,
+        "cmd": "key|Escape|610",
+        "focus": true,
+        "motion": true,
+        "anchor": true
+      },
+      {
+        "path": "accountReverse",
+        "index": 0,
+        "cmd": "init",
+        "focus": true,
+        "motion": true,
+        "anchor": true
+      },
+      {
+        "path": "accountReverse",
+        "index": 1,
+        "cmd": "click|~Alex Morgan|650",
+        "focus": true,
+        "motion": true,
+        "anchor": true
+      },
+      {
+        "path": "accountReverse",
+        "index": 2,
+        "cmd": "hover|@Learn more|830",
+        "focus": true,
+        "motion": true,
+        "anchor": true
+      },
+      {
+        "path": "accountReverse",
+        "index": 3,
+        "cmd": "hover|@Language|840",
+        "focus": true,
+        "motion": true,
+        "anchor": true
+      },
+      {
+        "path": "accountReverse",
+        "index": 4,
+        "cmd": "hover|@Appearance|880",
+        "focus": true,
+        "motion": true,
+        "anchor": true
+      },
+      {
+        "path": "accountReverse",
+        "index": 5,
+        "cmd": "hover|@Learn more|850",
+        "focus": true,
+        "motion": true,
+        "anchor": true
+      },
+      {
+        "path": "accountReverse",
+        "index": 6,
+        "cmd": "outside||780",
+        "focus": true,
+        "motion": true,
+        "anchor": true
+      }
+    ]
+  }
+}

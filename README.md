@@ -1,5 +1,7 @@
 # affectUI 로컬 데모 갤러리
 
+Pro 검증을 [266개 화면별 계획](planning/README.md)에 따라 진행하고 있습니다. [#235 App Shell 중간 검사 결과](verification/app-shell/README.md)와 [검증표](verification/app-shell/ledger.csv)에서 확인한 범위와 남은 차이를 확인할 수 있습니다.
+
 Node.js 22.20 이상에서 이 폴더를 열고 npm ci와 npm run build를 차례로 실행하면 index.html이 생성됩니다. 브라우저에서 직접 열 수 있습니다.
 
 - 빌드 후 progress.html을 열면 최근 수정한 예시 네 개와 기존 검사에서 차이가 남은 19개 화면으로 이동할 수 있습니다. 기존 578쌍 중 476쌍은 측정 시간까지 일치했고 71쌍은 양쪽에서 전환 시간을 검출하지 못했습니다. 31쌍은 차이 또는 미확인 항목이 남았습니다. 이 수치에는 모든 조작이 포함되지 않습니다.
