@@ -41644,6 +41644,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
     [q, Q] = state(""),
     [org, O] = state(0),
     [lang, L] = state(0),
+    [appearance, setAppearance] = state(0),
     [star, F] = state([0]),
     [threads, D] = state(
       split(
@@ -41815,7 +41816,9 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
       return closeMenu();
     }
     if (s === "Switch to dark mode") {
-      Theme(theme === 2 ? 1 : 2);
+      const next = theme === 2 ? 1 : 2;
+      Theme(next);
+      if (demoShell) setAppearance(next);
       return closeMenu();
     }
     if (projectIds.some((j) => threads[j] === s)) return pickProject(s);
@@ -42205,7 +42208,9 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
     return () => window.removeEventListener("keydown", handleSearchShortcut);
   }, []);
   const w = narrow
-    ? connect
+    ? demoShell
+      ? 43.6
+      : connect
       ? 44
       : 46
     : ((width + (projects ? 52 : 0)) * 1300) / 1440;
@@ -42346,6 +42351,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
     ["Language", "Appearance", "Learn more"].includes(menu);
   function selectPreference(j) {
     if (menu === "Language") L(j);
+    else if (demoShell) setAppearance(j);
     else Theme(j);
     closeMenu();
   }
@@ -42452,6 +42458,8 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
     } else if ((s === "Pinned") !== star.includes(active)) pin(active);
     closeMenu();
   }
+  const atWorkspace = demoShell && (menu === "Workspace" || teamSub);
+  const MainMenu = demoShell ? "nav" : React.Fragment;
   const actionName = (s) =>
     !connect || projectIds.includes(active)
       ? s
@@ -42468,6 +42476,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
     <div
       ref={root}
       className={fullAccount ? "workspaceAccount" : ""}
+      role={demoShell ? "complementary" : undefined}
       onFocusCapture={demoShell ? moveMenuHighlight : undefined}
       style={{
         position: "relative",
@@ -42490,7 +42499,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
       onKeyDown={handle}
     >
       <V
-        c="xnav"
+        c={demoShell && narrow ? "xnav wtFolded" : "xnav"}
         s={{
           width: "100%",
           height: "100%",
@@ -42601,7 +42610,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
 
         {!projects && (
           <>
-            <R s={{ justifyContent: narrow ? "center" : "unset" }}>
+            <R s={{ justifyContent: narrow && !demoShell ? "center" : "unset" }}>
               {i >= 256 && i <= 264 && !narrow ? (
                 <B c="flat grow" aria-label="Back to app" act={() => go(236)}>
                   {i === 263 ? (
@@ -42617,6 +42626,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                 (!narrow || demoShell) && (
                   <B
                     c={demoShell && narrow ? "flat wtFoldedTeam" : "flat grow"}
+                    id={demoShell ? panel + "-team" : undefined}
                     act={() => open("Workspace")}
                     aria-haspopup="menu"
                     aria-expanded={
@@ -42638,6 +42648,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                   </B>
                 )
               )}
+              {atWorkspace && menuOverlays()}
               <B
                 c="flat"
                 aria-label={narrow ? "Expand sidebar" : "Collapse sidebar"}
@@ -42686,6 +42697,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                 </>
               )}
             </B>
+            <MainMenu {...(demoShell ? { "aria-label": "Main menu", style: { display: "contents" } } : {})}>
             {nav.map((s, j) => (
               <React.Fragment key={s}>
                 {i === 225 && !narrow && j === 6 && (
@@ -42761,7 +42773,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
             ))}
             {demoShell && (
               <>
-                {!narrow && <small className="wtProjects">Projects</small>}
+                <small className="wtProjects" style={{ opacity: narrow ? 0 : 1 }}>Projects</small>
                 {map("Q3 Campaign|Brand assets|Hiring|Research", (s) => (
                   <B
                     key={s}
@@ -42776,6 +42788,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                 ))}
               </>
             )}
+            </MainMenu>
             {chat &&
               narrow &&
               !analytics &&
@@ -42927,6 +42940,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
               }
               aria-haspopup="menu"
               aria-expanded={menu === "Account" || accountSub}
+              id={demoShell ? panel + "-account" : undefined}
               act={() => open("Account")}
             >
               {connect || fullAccount || i === 263 || i === 225 ? (
@@ -42949,12 +42963,19 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
         )}
         {detailedSearch && <input type="file" hidden ref={file} />}
       </V>
-      {!narrow && <ResizeHandle label="sidebar" size={width} set={W} />}
+      {!demoShell && !narrow && <ResizeHandle label="sidebar" size={width} set={W} />}
+      {!atWorkspace && menuOverlays()}
+      {demoShell && !narrow && <ResizeHandle label="sidebar" size={width} set={W} />}
+    </div>
+  );
+  function menuOverlays() {
+    return (
+    <>
       {(teamRail || demoShell) && (menu === "Workspace" || teamSub) && (
         <Box
           role="menu"
           ref={menu === "Workspace" ? menuRef : undefined}
-          aria-label={demoShell ? "affectui" : undefined}
+          aria-labelledby={demoShell ? panel + "-team" : undefined}
           c="workspaceMenu secAccount teamWorkspace"
         >
           {demoShell && <span className="wtMenuHighlight" aria-hidden="true" />}
@@ -43017,7 +43038,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
             </div>
           </R>
           {demoShell ? (
-            <div role="menu" aria-label={narrow ? "AM" : "AM Alex Morgan"} className="wtAccountList">
+            <div role="menu" aria-labelledby={panel + "-account"} className="wtAccountList">
               <span className="wtMenuHighlight" aria-hidden="true" />
               {accountOptions()}
             </div>
@@ -43043,6 +43064,11 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
             key={demoShell && (teamSub || accountSub) ? "nested" : menu}
             id={panel}
             ref={menuRef}
+            onMouseOver={demoShell && (teamSub || accountSub) ? (e) => {
+              const option = e.target.closest('[role^="menuitem"]');
+              if (option && !option.contains(e.relatedTarget) && option !== document.activeElement)
+                option.focus({ preventScroll: true });
+            } : undefined}
             role={menu === "Search" ? "dialog" : "menu"}
             aria-label={
               i === 236 && (menu === "Chat" || projectSub) ? undefined : menu
@@ -43424,7 +43450,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                     role="menuitemradio"
                     tabIndex={settingsRail ? -1 : undefined}
                     aria-label={s}
-                    aria-checked={(menu === "Language" ? lang : theme) === j}
+                    aria-checked={(menu === "Language" ? lang : demoShell ? appearance : theme) === j}
                     c="row"
                     act={() => selectPreference(j)}
                   >
@@ -43433,7 +43459,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                     )}
                     {s}
                     {space}
-                    {(menu === "Language" ? lang : theme) === j &&
+                    {(menu === "Language" ? lang : demoShell ? appearance : theme) === j &&
                       (demoShell ? <HugeiconsIcon icon={Tick02Icon} size={16} aria-hidden="true"/> : "✓")}
                   </B>
                 ),
@@ -43450,8 +43476,9 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
             )}
           </Box>
         )}
-    </div>
+    </>
   );
+  }
 }
 
 function AccountGrid() {
@@ -49499,6 +49526,7 @@ function ShellGuide({ collapsed = false }) {
   const [news, News] = state(2),
     [show, setShow] = state(false),
     [closing, setClosing] = state(false),
+    [returning, setReturning] = state(false),
     [section, Section] = state(0),
     [done, Done] = state(["Name your workspace"]);
   const close = useRef(null),
@@ -49506,8 +49534,12 @@ function ShellGuide({ collapsed = false }) {
     panel = useRef(null);
   function Show(next) {
     setClosing(!next && show);
+    setReturning(!next && show);
     setShow(next);
   }
+  useEffect(() => {
+    if (collapsed) setReturning(false);
+  }, [collapsed]);
   useEffect(() => {
     if (!closing) return;
     const timer = setTimeout(() => setClosing(false), 490);
@@ -49595,7 +49627,7 @@ function ShellGuide({ collapsed = false }) {
         </div>
       )}
       {!show && (
-        <div className="wtIntroSurface">
+        <div className={returning ? "wtIntroSurface wtReturning" : "wtIntroSurface"}>
           <button
             ref={start}
             aria-label={
@@ -49623,6 +49655,8 @@ function ShellGuide({ collapsed = false }) {
       {(show || closing) && (
         <div
           className="wtGuide"
+          role="region"
+          aria-label="Getting started"
           inert={closing}
           style={{
             height: closing ? 63 : 169.65 + 25 * (steps[section]?.length || 0),
@@ -49630,7 +49664,7 @@ function ShellGuide({ collapsed = false }) {
         >
           <div className="wtGuideInner">
           <div>
-            Getting started{space}
+            <span role="heading" aria-level={3}>Getting started</span>{space}
             <button
               aria-label="Close setup guide"
               ref={close}
@@ -49642,7 +49676,7 @@ function ShellGuide({ collapsed = false }) {
               <HugeiconsIcon icon={Cancel01Icon} aria-hidden="true" size={11} />
             </button>
           </div>
-          <div>
+          <div role="progressbar" aria-label="Getting started progress" aria-valuemin={0} aria-valuemax={8} aria-valuenow={done.length}>
             <i>
               <span style={{ transform: "scaleX(" + progress / 100 + ")" }} />
             </i>
@@ -49658,10 +49692,10 @@ function ShellGuide({ collapsed = false }) {
                 <G n={15} z={11} />
               </button>
               <div className="wtSteps" inert={j !== section}>
-                <div>
+                <div role="list">
                   {steps[j].map((s, stepIndex) => (
+                    <div role="listitem" key={s}>
                     <button
-                      key={s}
                       disabled={
                         !done.includes(s) &&
                         steps[j]
@@ -49687,6 +49721,7 @@ function ShellGuide({ collapsed = false }) {
                       </span>
                       {s}
                     </button>
+                    </div>
                   ))}
                 </div>
               </div>

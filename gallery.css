@@ -31230,8 +31230,8 @@ main.wrap > footer {
   margin-bottom: 11px;
 }
 .xu .wtLayout .wtNews button:last-of-type {
-  margin-inline: -9px;
-  width: calc(100% + 18px);
+  margin-inline: -10px;
+  width: calc(100% + 20px);
   padding: 0 10px;
 }
 .xu .wtLayout .wtWelcome:has(.wtGuide) {
@@ -31264,7 +31264,7 @@ main.wrap > footer {
 .wtLayout
   .teamWorkspace
   button:is(:nth-of-type(2), :nth-of-type(7), :nth-of-type(8)) {
-  margin-top: 14px;
+  margin-top: 14.54px;
 }
 .xu .wtLayout .workspaceMenu.secNested.teamWorkspaceSub {
   left: 363px !important;
@@ -31540,7 +31540,7 @@ main.wrap > footer {
   gap: 1px;
   bottom: 46.6px;
   border: none;
-  padding: 5.82px 5.82px 7.27px;
+  padding: 5.82px;
 }
 .xu .wtLayout .workspaceAccount .workspaceMenu.secAccount:not(.teamWorkspace)
  .row:is([aria-label="Download apps"],[aria-label="Changelog"],[aria-label="Log out"]) {
@@ -31551,18 +31551,24 @@ main.wrap > footer {
 }
 .xu .wtLayout .workspaceAccount .workspaceMenu.secAccount.teamWorkspace {
   animation-name: wtTeamEnter;
+  border: none;
+  padding: 5.82px;
+  gap: 1.45px;
   left: 8.72px;
-  top: 43px;
+  top: 43.63px;
   transform-origin: top left;
   box-shadow: 0 0 0 1px #0001, 0 12px 32px -4px #0002;
   color: rgb(0 0 0 / 88%);
 }
-.xu .wtLayout .workspaceAccount .workspaceMenu.teamWorkspace .xbtn.row {
+.xu .wtLayout .workspaceAccount .workspaceMenu:is(.teamWorkspace,.teamWorkspaceSub) .xbtn.row {
   color: rgb(0 0 0 / 61%);
-  font-size: 18.9px;
+  font-size: 18.9px !important;
+  padding: 0 15px !important;
+  gap: 13px !important;
+  min-height: 46.53px;
   font-weight: 400;
 }
-.xu .wtLayout .workspaceAccount .workspaceMenu.teamWorkspace .xbtn.row:focus {
+.xu .wtLayout .workspaceAccount .workspaceMenu:is(.teamWorkspace,.teamWorkspaceSub) .xbtn.row:is(:focus,[aria-expanded=true]) {
   color: rgb(0 0 0 / 88%);
 }
 .xu .wtLayout .wtCheck svg { width: 12.4px; height: 12.4px; margin-left: -1.4px; }
@@ -31574,7 +31580,7 @@ main.wrap > footer {
   pointer-events: none;
 }
 @keyframes wtTeamEnter {
-  from { opacity: 0; transform: scale(.96) translateY(-4px); }
+  from { opacity: 0; transform: scale(.96) translateY(-5.82px); }
   to { opacity: 1; transform: none; }
 }
 .xu .wtLayout .workspaceAccount .workspaceMenu.secNested {
@@ -31663,7 +31669,7 @@ main.wrap > footer {
 }
 .xu .wtLayout .wtWelcome .wtGuide[inert] {
   box-shadow: 0 1px 2px #0001;
-  animation: wtGuideExit 260ms ease-in forwards;
+  animation: wtGuideExit 260ms ease forwards;
 }
 @keyframes wtGuideExit {
   from {
@@ -32220,4 +32226,68 @@ main.wrap > footer {
   .xu .wtLayout .workspaceAccount .secAccount:not(.teamWorkspace),
   .xu .wtLayout .workspaceAccount .workspaceMenu.secNested,
   .xu .wtLayout .workspaceAccount .secNested .xbtn.row[aria-checked=true] > svg:last-child path { animation: none; }
+}
+.xu .wtLayout .wtFolded .wtFoldedTeam ~ .xbtn[aria-label="Expand sidebar"] {
+  flex: none;
+  height: 25px;
+  min-height: 25px;
+  margin: 0 0 2px;
+  padding: 0;
+}
+.xu .wtLayout .wtFolded .xbtn.row[aria-label="Search"] {
+  margin: 10px 0 11px;
+  width: 27px;
+}
+.xu .wtLayout .wtFolded nav .xbtn.row {
+  width: 25px;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+.xu .wtLayout .wtFolded .wtProjects {
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+}
+.xu .wtLayout .wtFolded .connectAccount.xbtn.row {
+  width: 29px;
+  min-width: 29px;
+  min-height: 30px;
+  padding: 0;
+  justify-content: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .xu .wtLayout .wtIntroSurface.wtReturning {
+    animation: wtGuideFade 360ms 440ms cubic-bezier(.22,1,.36,1) backwards;
+  }
+}
+.xu .wtLayout .wtFolded .xbtn.row[aria-label="Search"] {
+  background-color: white;
+  box-shadow: 0 0 0 1px #0001, 0 1px 2px #0001;
+  padding: 0;
+  justify-content: center;
+}
+.xu .wtLayout .wtFolded .xbtn.row[aria-label="Search"] > svg {
+  width: 13px;
+  height: 13px;
+}
+.xu .wtLayout .workspaceAccount .workspaceMenu.secAccount .wtAccountList > .xbtn.row:is(:focus,[aria-expanded=true]),
+.xu .wtLayout .workspaceAccount .secNested .xbtn.row[aria-checked=true],
+.xu .wtLayout .workspaceAccount .secNested .xbtn.row:focus {
+  color: rgb(0 0 0 / 88%);
+}
+.xu .wtLayout .wtGuideInner > div:first-child {
+  padding-top: 10px;
+  padding-bottom: 4px;
+}
+.xu .wtLayout .wtGuide section:has(> button[aria-expanded=true]) {
+  padding-bottom: 4px;
+}
+.xu .wtLayout .wtGuideInner { padding-bottom: 4.35px; }
+.xu .wtLayout .wtFolded .wtFoldedTeam ~ .xbtn[aria-label="Expand sidebar"] {
+  opacity: 0;
+  width: 27px;
+}
+.xu .wtLayout .wtFolded .wtFoldedTeam ~ .xbtn[aria-label="Expand sidebar"]:is(:hover,:focus-visible) {
+  opacity: 1;
+  background: var(--card);
 }
