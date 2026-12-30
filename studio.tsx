@@ -11483,6 +11483,12 @@ import {
   Mic01Icon,
   Copy01Icon,
   Scissor01Icon,
+  UserAdd01Icon,
+  Analytics01Icon,
+  CreditCardIcon,
+  InformationCircleIcon,
+  ArrowDataTransferHorizontalIcon,
+  MoneySendSquareIcon,
   ClipboardPasteIcon,
   Sorting01Icon,
   ArrowRight01Icon,
@@ -15002,7 +15008,8 @@ function ToolEditor({ item, current, flat }) {
     // The menu is anchored in the scaled workspace, with an inset from the table.
     const rowHeader = pos[1] < 0;
     const x = (grid.left - box.left + (keyboard ? active.left + 11 - grid.left : e.clientX - grid.left) * .84) / scale + (rowHeader ? -2 : 1);
-    const y = (grid.top - box.top + (keyboard ? active.bottom - grid.top : e.clientY - grid.top) * .84) / scale + 106;
+    const pointerOffset = keyboard ? active.bottom - grid.top : e.clientY - grid.top;
+    const y = (grid.top - box.top + pointerOffset * .84 + (rowHeader ? (pointerOffset-40)*.021 : 0)) / scale + 106;
     Context({
       x:Math.min(frame.offsetWidth-148,Math.max(4,x)),
       y:Math.min(frame.offsetHeight-220,Math.max(4,y+1)),
@@ -42931,10 +42938,15 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
         <Box
           role="menu"
           ref={menu === "Workspace" ? menuRef : undefined}
+          aria-label={demoShell ? "affectui" : undefined}
           c="workspaceMenu secAccount teamWorkspace"
         >
           {demoShell && <span className="wtMenuHighlight" aria-hidden="true" />}
           {teamWorkspace.map((s, j) => (
+            <React.Fragment key={s}>
+            {demoShell && [1,6,7].includes(j) && (
+              <span role="separator" className="wtTeamRule" style={{top: [0,60,0,0,0,0,314,376][j]}} />
+            )}
             <B
               role="menuitem"
               key={s}
@@ -42964,11 +42976,15 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                 else follow([257, 257, 231, 264, 264, 257][j]);
               }}
             >
-              <G n={[13, 4, 8, 31, 22, 13, 23, 16][j]} z={20} />
+              <HugeiconsIcon aria-hidden="true"
+                icon={[UserAdd01Icon, Settings01Icon, Analytics01Icon, CreditCardIcon,
+                  MoneySendSquareIcon, UserGroupIcon, InformationCircleIcon, ArrowDataTransferHorizontalIcon][j]}
+                size={21} strokeWidth={1.4} />
               {s}
               {space}
-              {j > 5 && <G n={21} />}
+              {j > 5 && <HugeiconsIcon aria-hidden="true" icon={ArrowRight01Icon} size={16} />}
             </B>
+            </React.Fragment>
           ))}
         </Box>
       )}
@@ -49586,9 +49602,10 @@ function ShellGuide({ collapsed = false }) {
           className="wtGuide"
           inert={closing}
           style={{
-            height: closing ? 63 : 172 + 25 * (steps[section]?.length || 0),
+            height: closing ? 63 : 169.65 + 25 * (steps[section]?.length || 0),
           }}
         >
+          <div className="wtGuideInner">
           <div>
             Getting started{space}
             <button
@@ -49599,7 +49616,7 @@ function ShellGuide({ collapsed = false }) {
                 Show(false);
               }}
             >
-              <G n={17} z={11} />
+              <HugeiconsIcon icon={Cancel01Icon} aria-hidden="true" size={11} />
             </button>
           </div>
           <div>
@@ -49643,7 +49660,7 @@ function ShellGuide({ collapsed = false }) {
                       }}
                     >
                       <span aria-hidden="true" className="wtCheck">
-                        {done.includes(s) && <G n={12} z={9} />}
+                        {done.includes(s) && <HugeiconsIcon icon={Tick02Icon} size={12.4} />}
                       </span>
                       {s}
                     </button>
@@ -49652,6 +49669,7 @@ function ShellGuide({ collapsed = false }) {
               </div>
             </section>
           ))}
+          </div>
         </div>
       )}
     </div>
