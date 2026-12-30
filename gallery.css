@@ -8043,13 +8043,13 @@ main.wrap > footer {
 .xu :is(.layout263, .layout225) .flag3 {
   background: linear-gradient(#c60024 25%, #ffd647 25% 75%, #c60024 75%);
 }
-.xu :is(.layout263, .layout225) .secBackdrop {
+.xu :is(.layout263, .layout225, .wtLayout) .secBackdrop {
   position: absolute;
   inset: 0 auto 0 0;
   width: 1300px;
   background: #0002;
 }
-.xu :is(.layout263, .layout225) .workspaceMenu.secSearch {
+.xu :is(.layout263, .layout225, .wtLayout) .workspaceMenu.secSearch {
   left: 380px !important;
   top: 86px !important;
   width: 540px;
@@ -8059,7 +8059,7 @@ main.wrap > footer {
   padding: 0;
   overflow: hidden;
 }
-.xu :is(.layout263, .layout225) .secSearch input:not([type]) {
+.xu :is(.layout263, .layout225, .wtLayout) .secSearch input:not([type]) {
   width: 100%;
   height: 44px;
   min-height: 44px;
@@ -8069,14 +8069,14 @@ main.wrap > footer {
   font-size: 12px;
   border-bottom: 1px solid var(--line);
 }
-.xu :is(.layout263, .layout225) .secSearch [role="listbox"] {
+.xu :is(.layout263, .layout225, .wtLayout) .secSearch [role="listbox"] {
   flex: 1;
   overflow: auto;
   scrollbar-width: none;
   padding: 6px;
   gap: 0;
 }
-.xu :is(.layout263, .layout225) .secSearch .xbtn.row {
+.xu :is(.layout263, .layout225, .wtLayout) .secSearch .xbtn.row {
   height: 32px;
   min-height: 32px;
   font-size: 12px;
@@ -8085,19 +8085,19 @@ main.wrap > footer {
   box-shadow: none;
   gap: 8px;
 }
-.xu :is(.layout263, .layout225) .secSearch .xbtn.row[aria-selected="true"] {
+.xu :is(.layout263, .layout225, .wtLayout) .secSearch .xbtn.row[aria-selected="true"] {
   background: var(--hover);
 }
-.xu :is(.layout263, .layout225) .secSearch .xbtn.row small {
+.xu :is(.layout263, .layout225, .wtLayout) .secSearch .xbtn.row small {
   font-size: 11px;
 }
-.xu :is(.layout263, .layout225) .secCommandsTitle {
+.xu :is(.layout263, .layout225, .wtLayout) .secCommandsTitle {
   font-size: 9px;
   text-transform: uppercase;
   letter-spacing: 0.07em;
   padding: 6px;
 }
-.xu :is(.layout263, .layout225) .secShortcut {
+.xu :is(.layout263, .layout225, .wtLayout) .secShortcut {
   height: 36px;
   padding: 0 12px;
   color: var(--sec-low);
@@ -31203,3 +31203,98 @@ main.wrap > footer {
   --swap: 160ms;
   --progress: 160ms;
 }
+/* The shell uses the same inner coordinate system for both splitters. */
+.xu .wtLayout:not(.layout236) { border: none; }
+.xu .wtLayout .xnav .xbtn[aria-label="affectui"] {
+  flex: none;
+  width: 96px;
+  gap: 5px;
+  padding: 0 6px;
+  color: var(--ink);
+}
+.wtLayout .teamLogo {
+  display:grid; place-items:center; width:16px; height:16px;
+  border-radius:4px; color:var(--card); background:var(--ink);
+}
+.xu .wtLayout .xnav .xbtn[aria-label$="sidebar"] { margin-left:auto; }
+.xu .wtLayout .xnav .xbtn[aria-label="AM Alex Morgan"] { height:30px; min-height:30px; }
+.xu .wtLayout .xnav .xbtn[aria-label="Search… ⌘K"] {margin-bottom:11px}
+.xu .wtLayout .wtNews button:last-of-type { margin-inline:-9px; width:calc(100% + 18px); padding:0 10px; }
+.xu .wtLayout .wtWelcome:has(.wtGuide) { padding-bottom:71px; }
+.wtLayout .wtGuide { position:absolute; bottom:0; width:100%; padding:7px; }
+.wtLayout .wtGuide > div button {width:22px;height:22px}
+.wtLayout .wtGuide section > button:first-child {height:28px}
+.wtLayout .wtGuide section button[aria-pressed] {margin-left:4px;width:calc(100% - 4px);height:25px}
+.wtLayout .workspaceMenu.teamWorkspace {
+  top:43px; left:8px; bottom:auto; width:349px;
+}
+.wtLayout .teamWorkspace button:is(:nth-child(2),:nth-child(7),:nth-child(8)) { margin-top:14px; }
+.xu .wtLayout .workspaceMenu.secNested.teamWorkspaceSub {
+  left:363px!important; top:356px!important; bottom:auto!important; width:244px;
+}
+.xu .wtLayout .workspaceMenu.secNested.teamWorkspaceSub[aria-label="Switch workspace"] { top:422px!important; }
+.xu .wtLayout .workspaceMenu:is(.teamWorkspaceSub,.teamWorkspace) .xbtn.row { height:46px; min-height:46px; transition:background-color 120ms ease; }
+.xu .wtLayout .workspaceMenu.teamWorkspaceSub .xbtn.row[role="menuitemradio"] {height:72px}
+.xu .wtLayout .workspaceMenu.teamWorkspaceSub .xbtn.row[role="menuitemradio"] + .xbtn[role="menuitem"] { margin-top:14px; }
+.xu .wtLayout .workspaceMenu.teamWorkspace {animation-duration:220ms}
+.xu .wtLayout .workspaceMenu.teamWorkspaceSub {animation-duration:280ms}
+.xu .wtLayout .secSearch .xbtn.row > small + small {margin-left:auto}
+.xu .wtLayout .secSearch .secCommandsTitle {display:block; height:21px; padding:5px 6px;}
+.xu .wtLayout .wtQuery input {height:19px}
+.wtLayout .wtCenter i {background:#0000000a}
+.wtLayout .wtCenter small {width:225px}
+.xu .wtLayout .wtList > button, .xu .wtLayout .wtRow > button {color:var(--ink)}
+.xu .wtLayout .wtRow > button:last-child:hover {background-color:#e7e7e7}
+.xu .wtLayout .wtList > button:hover {background-color:#f5f5f5}
+.xu .wtLayout .wtPanel .railGrip {left:-7px;width:11px}
+.xu .wtLayout .workspaceAccount > .railGrip {top:7px; height:calc(100% - 14px)}
+.xu .wtLayout .xnav button[aria-label=affectui] > b {flex:none; max-width:62px}
+.xu .wtLayout .xnav .wtFoldedTeam.xbtn[aria-label] {
+  position:absolute; top:8px; left:8px; width:27px; padding:0;
+  justify-content:center;
+}
+.xu .wtLayout .xnav .wtFoldedTeam + .xbtn {
+  z-index:1; margin:0; width:27px; opacity:0;
+}
+.xu .wtLayout .xnav .wtFoldedTeam + .xbtn:is(:hover,:focus-visible) { opacity:1; background:var(--card); }
+.xu .wtLayout .workspaceAccount .workspaceMenu.secAccount.teamWorkspace {
+  left:8px;top:43px;bottom:auto;width:349px;gap:2px;padding:6px;
+}
+.xu .wtLayout .workspaceAccount .workspaceMenu.secNested.teamWorkspaceSub {
+  top:361px!important; width:244px; gap:2px; padding:6px;
+}
+.xu .wtLayout .workspaceAccount .workspaceMenu.secNested.teamWorkspaceSub[aria-label="Switch workspace"] { top:423px!important }
+.xu .wtLayout .workspaceAccount .workspaceMenu.teamWorkspaceSub .xbtn.row[role="menuitemradio"] {height:71px}
+.xu .wtLayout .workspaceAccount > .railGrip {width:10px!important;right:-5px!important}
+.xu .wtLayout .wtPanel .railGrip {left:-6px;width:10px}
+.xu .wtLayout .secSearch .secCommandsTitle {height:24px}
+.xu .wtLayout .secSearch [role=listbox] {padding:3px}
+.xu .wtLayout .secSearch .xbtn.row {height:32.5px;min-height:32.5px}
+.xu .wtLayout .secSearch .xbtn.row > small {opacity:.62}
+.xu .wtLayout .secSearch .xbtn.row > small + small {border:1px solid var(--line); padding:1px 5px;border-radius:5px}
+.xu .wtLayout .wtGuide {overflow:hidden;animation:wtGuideOpen 480ms cubic-bezier(.22,1,.36,1)}
+@keyframes wtGuideOpen {from{max-height:62px}to{max-height:245px}}
+.xu .wtLayout .wtGuide section[aria-hidden=false] {transition:grid-template-rows 380ms ease}
+.xu .wtLayout .wtGuide section button[aria-pressed] {
+  transition:color 260ms, text-decoration-color 260ms;
+  animation:wtStepOpen 420ms cubic-bezier(.22,1,.36,1);
+}
+.xu .wtLayout .wtGuide section button[aria-pressed]::before {transition:transform 700ms ease}
+.xu .wtLayout .wtGuide section button[aria-pressed=true]::before {transform:scale(1.1)}
+@keyframes wtStepOpen {from{opacity:0; transform:translateY(5px)} 62%{opacity:1} to{transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .xu .wtLayout .wtGuide, .xu .wtLayout .wtGuide section button[aria-pressed] {animation:none}
+}
+.xu .wtLayout .wtGrid td {position:relative}
+.xu .wtLayout .wtGrid td > input {
+  width:100%; height:100%; position:absolute; inset:0; border:0;
+  padding:0 5px; outline:none; font:inherit; background:var(--card); color:inherit;
+}
+.xu .wtLayout .wtDoc {line-height:1.5; padding:14px 16px 21px}
+.xu .wtLayout .wtDoc p {margin:8px 0}
+.xu .wtLayout .wtDoc ul {margin:8px 0}
+.xu .wtLayout .wtDoc li::marker {color:#aaa}
+.xu .wtLayout .wtDoc h2 {font-weight:500}
+.xu .wtLayout .wtCount {padding:6px 16px; color:#aaa}
+.xu .wtLayout .wtCenter small {font-size:12px; line-height:1.45}
+.xu .wtLayout .wtFile i {color:#3295ff}
