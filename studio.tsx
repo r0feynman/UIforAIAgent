@@ -11489,6 +11489,11 @@ import {
   InformationCircleIcon,
   ArrowDataTransferHorizontalIcon,
   MoneySendSquareIcon,
+  TranslateIcon,
+  PaintBoardIcon,
+  Plug01Icon,
+  Download04Icon,
+  Logout01Icon,
   ClipboardPasteIcon,
   Sorting01Icon,
   ArrowRight01Icon,
@@ -42240,6 +42245,8 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
     map(
       "Language|Appearance|Integrations|Settings|Download apps|Changelog|Learn more|Log out",
       (s, j) => (
+        <React.Fragment key={s}>
+        {demoShell && [4,5,7].includes(j) && <span role="separator" className="wtAccountRule" />}
         <B
           key={s}
           role="menuitem"
@@ -42284,7 +42291,15 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                 : M(s);
           }}
         >
-          {fullAccount ? (
+          {demoShell ? (
+            <>
+              <HugeiconsIcon icon={[TranslateIcon, PaintBoardIcon, Plug01Icon, Settings01Icon,
+                Download04Icon, Clock01Icon, InformationCircleIcon, Logout01Icon][j]}
+                aria-hidden="true" size={21} strokeWidth={1.45} />
+              {s}
+              {space}
+            </>
+          ) : fullAccount ? (
             <>
               <div className="accountGlyph">
                 <G n={[22, 30, 24, 4, 15, 23, 28, 25][j]} z={21} />
@@ -42301,13 +42316,14 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
             </>
           )}
           {settingsRail
-            ? [0, 1, 6].includes(j) && <G n={21} />
+            ? [0, 1, 6].includes(j) && <HugeiconsIcon icon={ArrowRight01Icon} size={16} aria-hidden="true" />
             : j === 0
               ? langs[lang]
               : j === 1
                 ? "›"
                 : ""}
         </B>
+        </React.Fragment>
       ),
     );
   const teamSub =
@@ -42990,18 +43006,22 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
       )}
       {settingsRail && (menu === "Account" || accountSub) && (
         <Box
-          role="menu"
+          role={demoShell ? undefined : "menu"}
           ref={menu === "Account" ? menuRef : undefined}
           c="workspaceMenu secAccount"
         >
-          {demoShell && <span className="wtMenuHighlight" aria-hidden="true" />}
           <R c="secIdentity">
             <span>AM</span>
             <div>
               Alex Morgan<small>alex@affectui.com</small>
             </div>
           </R>
-          {accountOptions()}
+          {demoShell ? (
+            <div role="menu" aria-label={narrow ? "AM" : "AM Alex Morgan"} className="wtAccountList">
+              <span className="wtMenuHighlight" aria-hidden="true" />
+              {accountOptions()}
+            </div>
+          ) : accountOptions()}
         </Box>
       )}
       {settingsRail && menu === "Search" && (
@@ -43097,6 +43117,8 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                 "Personal Free",
                 "Create workspace",
               ].map((s, j) => (
+                <React.Fragment key={s}>
+                {demoShell && j===2 && <span role="separator" className="wtWorkspaceRule" />}
                 <B
                   key={s}
                   c="row"
@@ -43108,7 +43130,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                 >
                   {j === 2 ? (
                     <>
-                      <G n={3} />
+                      <HugeiconsIcon icon={Add01Icon} size={16} aria-hidden="true" />
                       {s}
                     </>
                   ) : (
@@ -43118,8 +43140,9 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                     </div>
                   )}
                   {space}
-                  {org === j && <G n={12} />}
+                  {org === j && <HugeiconsIcon icon={Tick02Icon} size={16} aria-hidden="true" />}
                 </B>
+                </React.Fragment>
               ))
             ) : menu === "Switch workspace" ? (
               companies.map((s, j) => (
@@ -43411,7 +43434,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                     {s}
                     {space}
                     {(menu === "Language" ? lang : theme) === j &&
-                      (demoShell ? <G n={12} /> : "✓")}
+                      (demoShell ? <HugeiconsIcon icon={Tick02Icon} size={16} aria-hidden="true"/> : "✓")}
                   </B>
                 ),
               )

@@ -31538,11 +31538,13 @@ main.wrap > footer {
 }
 .xu .wtLayout .workspaceAccount .workspaceMenu.secAccount:not(.teamWorkspace) {
   gap: 1px;
-  bottom: 45px;
+  bottom: 46.6px;
+  border: none;
+  padding: 5.82px 5.82px 7.27px;
 }
 .xu .wtLayout .workspaceAccount .workspaceMenu.secAccount:not(.teamWorkspace)
  .row:is([aria-label="Download apps"],[aria-label="Changelog"],[aria-label="Log out"]) {
-  margin-top: 14px;
+  margin-top: 14.54px;
 }
 .xu .wtLayout .workspaceAccount .workspaceMenu.secAccount {
   animation: wtMenuEnter 220ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -32164,3 +32166,58 @@ main.wrap > footer {
 .xu .wtLayout .wtAddress input:first-child { width: 57.8px; }
 .xu .wtLayout .wtContext button { color: rgb(0 0 0 / 61%); }
 .xu .wtLayout .wtContext button:is(:focus,[aria-expanded=true]) { color: rgb(0 0 0 / 88%); }
+.xu .wtLayout .workspaceAccount .secAccount:not(.teamWorkspace) {
+  transform-origin: bottom left;
+  left: 8.7px;
+  width: 465.3px;
+  animation: wtAccountEnter 220ms cubic-bezier(.22,1,.36,1);
+  box-shadow: 0 0 0 1px #0001, 0 12px 32px -4px #0002;
+}
+.xu .wtLayout .workspaceAccount .secAccount .secIdentity {
+  height: 76.9px;
+  margin-bottom: 5px;
+  color: rgb(0 0 0 / 88%);
+  padding-inline: 14.54px;
+  font-weight: 500;
+}
+.xu .wtLayout .workspaceAccount .secAccount .secIdentity small {
+  color: rgb(0 0 0 / 42%);
+  font-size: 17.45px;
+  font-weight: 400;
+}
+.xu .wtLayout .wtAccountList { display: flex; flex-direction: column; gap: 1.45px; position: relative; }
+.xu .wtLayout .wtAccountList > .wtMenuHighlight { left: 0; right: 0; }
+.xu .wtLayout .workspaceAccount .secAccount .wtAccountList > .xbtn.row {
+  min-height: 46.53px;
+  font-size: 18.9px;
+  font-weight: 400;
+  color: rgb(0 0 0 / 61%);
+}
+.xu .wtLayout .workspaceAccount .secAccount .wtAccountList > .xbtn.row:focus { color: rgb(0 0 0 / 88%); }
+.xu .wtLayout .wtAccountRule { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.xu .wtLayout .wtWorkspaceRule { height: 1px; background: #0001; margin: 5.5px 8px; }
+.xu .wtLayout .workspaceAccount .workspaceMenu.secNested {
+  transform-origin: left top;
+  animation: wtNestedEnter 160ms cubic-bezier(.22,1,.36,1);
+}
+.xu .wtLayout .workspaceAccount .secNested .xbtn.row[aria-checked=true] > svg:last-child {
+  animation: none;
+}
+.xu .wtLayout .workspaceAccount .secNested .xbtn.row[aria-checked=true] > svg:last-child path {
+  stroke-dasharray: 28;
+  animation: wtMarkDraw 280ms 40ms cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes wtAccountEnter {
+  from { opacity: 0; transform: scale(.96) translateY(5.82px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes wtNestedEnter {
+  from { opacity: 0; transform: scale(.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes wtMarkDraw { from { stroke-dashoffset: 28; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .xu .wtLayout .workspaceAccount .secAccount:not(.teamWorkspace),
+  .xu .wtLayout .workspaceAccount .workspaceMenu.secNested,
+  .xu .wtLayout .workspaceAccount .secNested .xbtn.row[aria-checked=true] > svg:last-child path { animation: none; }
+}
