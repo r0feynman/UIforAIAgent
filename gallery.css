@@ -31995,3 +31995,24 @@ main.wrap > footer {
   .xu .wtLayout .wtPop, .xu .wtLayout .wtPop button > span { animation: none; }
   .xu .wtLayout .wtPop[role=menu]::before { transition: none; }
 }
+.xu .wtLayout .wtGrid td { background: transparent; }
+.xu .wtLayout .wtGrid td[aria-selected=true] {
+  outline: none;
+  background: rgb(0 96 226 / 7%);
+}
+.xu .wtLayout .wtGrid td[data-active=true] {
+  outline: 2px solid #0060e2;
+  outline-offset: -2px;
+  background: transparent;
+}
+.xu .wtLayout .wtGrid th { background: rgb(0 0 0 / 2.4%); cursor: pointer; }
+.xu .wtLayout .wtGrid th[data-sel=true] { background: rgb(0 96 226 / 10%); }
+.xu .wtLayout .wtGrid th:first-child { background: white; }
+.xu .wtLayout .wtGrid th {
+  transition: background-color 80ms ease, color 80ms ease;
+  color: rgb(0 0 0 / 45%);
+}
+.xu .wtLayout .wtGrid th[data-sel=true] { color: #0060e2; }
+.xu .wtLayout .wtAddress { transition: box-shadow 120ms ease; }
+.xu .wtLayout .wtAddress:focus-within { box-shadow: 0 0 0 2px rgb(0 96 226 / 25%); }
+.xu .wtLayout .wtBar > div:nth-child(-n+2) > button[aria-disabled] { transition: background-color 120ms ease; }

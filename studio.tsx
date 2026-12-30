@@ -14555,8 +14555,9 @@ function Disclosure({ i }) {
   );
 }
 
-const sheetCol = (n) => String.fromCharCode(65 + n);
-const cellName = (r, c) => sheetCol(c) + (r + 1);
+import {
+  sheetCol, cellName, parseAddress, clampCell, jump, extent, expand, reshape, calculator,
+} from "./sheet.mjs";
 const sheetData = () =>
   [
     ["Channel", "Weekly", "Weeks", "Total"],
@@ -14572,50 +14573,10 @@ const sheetData = () =>
   ].map((a, j) =>
     Array.from({ length: 6 }, (_, k) => ({
       text: a[k] || "",
-      bold: j === 0 || j === 5,
+      bold: j === 0 || (j === 5 && (k === 0 || k === 3)),
       fmt: j && k === 3 ? "Currency" : "General",
     })),
   );
-function cellNumber(rows, r, c, seen = new Set()) {
-  const key = cellName(r, c);
-  if (seen.has(key) || !rows[r]?.[c]) return NaN;
-  const val = rows[r][c].text;
-  if (!val.startsWith("=")) return Number(val.replaceAll(",", ""));
-  const trail = new Set(seen);
-  trail.add(key);
-  const get = (l, k) =>
-    cellNumber(rows, Number(k) - 1, l.charCodeAt(0) - 65, trail);
-  const sum = val.toUpperCase().match(/^=SUM\(([A-Z])(\d+):([A-Z])(\d+)\)$/);
-  if (sum) {
-    let total = 0;
-    for (let j = +sum[2]; j <= Math.min(rows.length, +sum[4]); j++)
-      for (let col = sum[1].charCodeAt(0); col <= sum[3].charCodeAt(0); col++)
-        total += get(String.fromCharCode(col), j);
-    return total;
-  }
-  const pair = val
-    .toUpperCase()
-    .match(/^=([A-Z])(\d+)(?:([+*/-])([A-Z])(\d+))?$/);
-  if (!pair) return NaN;
-  const a = get(pair[1], pair[2]);
-  if (!pair[3]) return a;
-  const b = get(pair[4], pair[5]);
-  return { "+": a + b, "-": a - b, "*": a * b, "/": a / b }[pair[3]];
-}
-function shownCell(rows, r, c) {
-  const { text, fmt } = rows[r][c],
-    num = cellNumber(rows, r, c);
-  if (!text) return "";
-  if (!Number.isFinite(num)) return text.startsWith("=") ? "#REF!" : text;
-  if (fmt === "Currency")
-    return num.toLocaleString("en-US", { style: "currency", currency: "USD" });
-  if (fmt === "Percent") return Math.round(num * 100) + "%";
-  return fmt === "Number"
-    ? num.toLocaleString("en-US")
-    : text.startsWith("=")
-      ? num.toLocaleString("en-US")
-      : text;
-}
 function ToolEditor({ item, current, flat }) {
   const uid = useId(),
     [linkAddress, LinkAddress] = state(""),
@@ -14636,10 +14597,16 @@ function ToolEditor({ item, current, flat }) {
     [block, Block] = state(0),
     [pressed, Press] = state([]),
     [summary, Summary] = state("");
+  const [edge, Edge] = state(null);
   const rows = history[step],
-    [r, c] = at,
+    [r, c] = clampCell(rows, at),
+    [ey, ex] = clampCell(rows, edge || at),
     cell = rows[r][c],
     col = sheetCol(c);
+  const selectedCell = (y, x) =>
+    y >= Math.min(r, ey) && y <= Math.max(r, ey) &&
+    x >= Math.min(c, ex) && x <= Math.max(c, ex);
+  const calc = calculator(rows);
   const buttons = useRef([]),
     popup = useRef(),
     editor = useRef(),
@@ -14774,33 +14741,54 @@ function ToolEditor({ item, current, flat }) {
       document.removeEventListener("pointerdown", outside);
     };
   }, [menu]);
-  function navigate(y, x, focus = true) {
-    const v = [
-      Math.min(rows.length - 1, Math.max(0, y)),
-      Math.min(rows[0].length - 1, Math.max(0, x)),
-    ];
-    At(v);
-    Address(cellName(...v));
+  function selectCells(start, end = start, data = rows, focus = true) {
+    const a = clampCell(data, start), b = clampCell(data, end);
+    const first = cellName(Math.min(a[0],b[0]), Math.min(a[1],b[1]));
+    const last = cellName(Math.max(a[0],b[0]), Math.max(a[1],b[1]));
+    At(a);
+    Edge(first === last ? null : b);
+    Address(first === last ? first : first + ":" + last);
     Draft(null);
     if (focus) table.current?.focus({ preventScroll: true });
+  }
+  function navigate(y,x) {
+    selectCells([y,x]);
   }
   function save(change, notice) {
     const next = rows.map((row) => row.map((v) => ({ ...v })));
     change(next, next[r][c]);
     Stack(history.slice(0, step + 1).concat([next]));
     Step(step + 1);
-    Say(notice || "");
+    if (notice) Say(notice);
+    return next;
+  }
+  function rangeEdit(change, notice) {
+    save(data => data.forEach((row,y) => row.forEach((v,x) => {
+      if (selectedCell(y,x)) change(v);
+    })), notice);
   }
   function editText(value) {
-    if (value !== cell.text) save((a, b) => (b.text = value), "");
+    if (value !== cell.text) {
+      const next = save((a, b) => {
+        b.text = value;
+        expand(a);
+      });
+      if (value.startsWith("=")) {
+        const result = calculator(next).number(r,c);
+        Say(cellName(r,c) + ": " + (Number.isFinite(result) ? result.toLocaleString("en-US") : "#REF!"));
+      }
+    }
     Draft(null);
   }
   function gridKey(e) {
-    if (editingCell) return;
-    let k = e.key;
-    if ((e.ctrlKey || e.metaKey) && ["z", "y", "b"].includes(k.toLowerCase())) {
+    if (editingCell || e.nativeEvent.isComposing) return;
+    const k = e.key, mod = e.ctrlKey || e.metaKey, lower = k.toLowerCase();
+    if (mod && ["z", "y", "b","a"].includes(lower)) {
       e.preventDefault();
-      run(k === "b" ? 2 : k === "y" || e.shiftKey ? 1 : 0);
+      if (lower === "a") {
+        selectCells([0,0],extent(rows));
+        Say("All cells selected");
+      } else run(lower === "b" ? 2 : lower === "y" || e.shiftKey ? 1 : 0);
       return;
     }
     if (k === "Escape") {
@@ -14808,20 +14796,30 @@ function ToolEditor({ item, current, flat }) {
       e.stopPropagation();
       return;
     }
-    const pos = {
-      ArrowLeft: [r, c - 1],
-      ArrowRight: [r, c + 1],
-      ArrowUp: [r - 1, c],
-      ArrowDown: [r + 1, c],
-      Tab: [r, c + (e.shiftKey ? -1 : 1)],
-      Enter: [r + (e.shiftKey ? -1 : 1), c],
-      Home: [r, 0],
-    }[k];
+    const anchor = [r,c], point = e.shiftKey ? [ey,ex] : anchor;
+    const delta = {ArrowLeft:[0,-1],ArrowRight:[0,1],ArrowUp:[-1,0],ArrowDown:[1,0]}[k];
+    const direction = e.shiftKey ? -1 : 1;
+    if (k === "Tab") {
+      const width = rows[0].length;
+      const index = r * width + c + direction;
+      if (index < 0 || index >= width * rows.length) return;
+      e.preventDefault();
+      navigate(Math.floor(index/width),index%width);
+      return;
+    }
+    let pos;
+    if (delta) pos = mod ? jump(rows, point, ...delta) :
+      [point[0]+delta[0], point[1]+delta[1]];
+    if (k === "Home") pos = [mod ? 0 : point[0], 0];
+    if (k === "End" && mod) pos = extent(rows);
+    if (k === "Enter") pos = [r + direction, c];
     if (pos) {
       e.preventDefault();
-      navigate(...pos);
-    } else if (k === "Delete" || k === "Backspace") editText("");
-    else if (k === "F2" || (k.length === 1 && !e.ctrlKey && !e.metaKey)) {
+      selectCells(e.shiftKey && k !== "Enter" ? anchor : pos, pos);
+    } else if (k === "Delete" || k === "Backspace") {
+      e.preventDefault();
+      rangeEdit(v => v.text = "");
+    } else if (k === "F2" || (k.length === 1 && !mod && !e.altKey)) {
       e.preventDefault();
       Draft(k === "F2" ? cell.text : k);
       EditingCell(true);
@@ -14932,33 +14930,33 @@ function ToolEditor({ item, current, flat }) {
 
       return;
     }
+    table.current?.focus({preventScroll:true});
     if (j < 2) {
-      if ((j === 0 && !step) || (j === 1 && step === history.length - 1))
-        return;
-      Step(Math.max(0, Math.min(history.length - 1, step + (j ? 1 : -1))));
+      const index = step + (j ? 1 : -1);
+      if (!history[index]) return;
+      Step(index);
+      selectCells([r,c], [ey,ex], history[index]);
       Say(j ? "Redone" : "Undone");
       return;
     }
     if (j === 2) {
-      save((a, b) => (b.bold = !b.bold), cell.bold ? "Regular" : "Bold");
+      rangeEdit(b => b.bold = !cell.bold, cell.bold ? "Not bold" : "Bold");
       return;
     }
     save(
       (a) => {
-        const sorted = a
-          .slice(1)
-          .filter((row) => row.some((x) => x.text))
-          .sort(
-            (u, v) =>
-              (j === 4 ? 1 : -1) *
-              u[c].text.localeCompare(v[c].text, "en", { numeric: true }),
-          );
-        a.splice(
-          1,
-          a.length - 1,
-          ...sorted,
-          ...a.slice(1).filter((row) => !row.some((x) => x.text)),
-        );
+        const sorted = a.slice(1).map((row,i) => ({
+          row, value:calc.number(i+1,c), text:row[c].text
+        })).filter(v => v.row.some(x=>x.text));
+        sorted.sort((u,v) => {
+          if (Number.isFinite(u.value) !== Number.isFinite(v.value))
+            return Number.isFinite(u.value) ? -1 : 1;
+          const diff = Number.isFinite(u.value) && Number.isFinite(v.value)
+            ? u.value-v.value : u.text.localeCompare(v.text,"en",{numeric:true});
+          return (j === 4 ? 1 : -1)*diff;
+        });
+        const empty = a.slice(1).filter(row=>!row.some(x=>x.text));
+        a.splice(1,a.length-1,...sorted.map(v=>v.row),...empty);
       },
       "Sorted by column " + col + ", " + (j === 4 ? "A to Z" : "Z to A"),
     );
@@ -14984,20 +14982,21 @@ function ToolEditor({ item, current, flat }) {
       );
       return;
     }
-    if (menu === "Number format") save((a, b) => (b.fmt = label), label);
-    else {
-      const blank = () => ({ text: "", bold: false, fmt: "General" });
-      save((a) => {
-        if (j === 0) a.splice(r, 0, a[0].map(blank));
-        if (j === 1 && a[0].length < 26)
-          a.forEach((row) => row.splice(c, 0, blank()));
-        if (j === 2 && a.length > 1) a.splice(r, 1);
-        if (j === 3 && a[0].length > 1) a.forEach((row) => row.splice(c, 1));
-      }, label);
-      if (j === 2 && r === rows.length - 1) navigate(r - 1, c);
-      if (j === 3 && c === rows[0].length - 1) navigate(r, c - 1);
+    if (menu === "Number format") {
+      rangeEdit(b => b.fmt = label, label + " format");
+      table.current?.focus({preventScroll:true});
+    } else {
+      const insert = j < 2, axis = j % 2, index = axis ? c : r;
+      const notice = ["Row inserted above " + (r+1), "Column inserted left of " + col,
+        "Row " + (r+1) + " deleted", "Column " + col + " deleted"][j];
+      if (!insert && (axis ? rows[0].length : rows.length) === 1) {
+        table.current?.focus();
+        return;
+      }
+      const next = save(a => reshape(a,axis,index,insert), notice);
+      const pos = [r + Number(j === 0), c + Number(j === 1)];
+      selectCells(pos,pos,next);
     }
-    buttons.current[tool]?.focus();
   }
   function keys(e, j) {
     const k = e.key;
@@ -15014,6 +15013,12 @@ function ToolEditor({ item, current, flat }) {
       : buttons.current;
     const n = nodes.length,
       idx = inMenu ? nodes.indexOf(document.activeElement) : j;
+    if (inMenu && idx >= 0 && (k === "Enter" || k === " ")) {
+      e.preventDefault();
+      e.stopPropagation();
+      choose(idx);
+      return;
+    }
     const dest = {
       Home: 0,
       End: n - 1,
@@ -15115,8 +15120,10 @@ function ToolEditor({ item, current, flat }) {
               onChange={(e) => Address(e.target.value)}
               onKeyDown={(e) => {
                 if (e.key === "Enter") {
-                  const m = address.toUpperCase().match(/^([A-Z])(\d+)$/);
-                  if (m) navigate(Number(m[2]) - 1, m[1].charCodeAt(0) - 65);
+                  e.preventDefault();
+                  const picks = parseAddress(address);
+                  if (picks) selectCells(...picks);
+                  else Say("Not a cell reference");
                 }
                 if (e.key === "Escape") {
                   e.stopPropagation();
@@ -15141,7 +15148,7 @@ function ToolEditor({ item, current, flat }) {
                 }
                 if (e.key === "Enter") {
                   e.preventDefault();
-                  navigate(r + 1, c);
+                  navigate(r + (e.shiftKey ? -1 : 1), c);
                 }
               }}
             />
@@ -15150,6 +15157,9 @@ function ToolEditor({ item, current, flat }) {
             className="wtGrid"
             ref={table}
             role="grid"
+            aria-multiselectable="true"
+            aria-rowcount={rows.length + 1}
+            aria-colcount={rows[0].length + 1}
             aria-activedescendant={uid + cellName(r, c)}
             tabIndex={0}
             aria-label={title + ", sheet"}
@@ -15157,10 +15167,13 @@ function ToolEditor({ item, current, flat }) {
           >
             <table>
               <thead>
-                <tr>
-                  <th />
+                <tr role="row">
+                  <th role="columnheader" aria-label="Select all"
+                    onClick={() => selectCells([0,0],[rows.length-1,rows[0].length-1])} />
                   {rows[0].map((_, x) => (
-                    <th key={x} data-sel={x === c}>
+                    <th key={x} role="columnheader" aria-label={"Column " + sheetCol(x)}
+                      onClick={() => selectCells([0,x],[rows.length-1,x])}
+                      data-sel={selectedCell(r,x)}>
                       {sheetCol(x)}
                     </th>
                   ))}
@@ -15168,20 +15181,24 @@ function ToolEditor({ item, current, flat }) {
               </thead>
               <tbody>
                 {rows.map((row, y) => (
-                  <tr key={y}>
-                    <th data-sel={y === r}>{y + 1}</th>
+                  <tr key={y} role="row">
+                    <th role="rowheader" aria-label={"Row " + (y+1)}
+                      onClick={() => selectCells([y,0],[y,row.length-1])}
+                      data-sel={selectedCell(y,c)}>{y + 1}</th>
                     {row.map((v, x) => (
                       <td
                         key={x}
+                        role="gridcell"
                         id={uid + cellName(y, x)}
                         aria-label={
-                          (shownCell(rows, y, x) || "Blank") +
+                          (calc.display(y, x) || "Empty") +
                           ", " +
                           cellName(y, x)
                         }
-                        aria-selected={r === y && c === x}
-                        style={{ fontWeight: v.bold ? 600 : 400 }}
-                        onClick={() => navigate(y, x)}
+                        aria-selected={selectedCell(y,x)}
+                        data-active={r === y && c === x}
+                        style={{ fontWeight: v.bold ? 500 : 400 }}
+                        onClick={(e) => selectCells(e.shiftKey ? [r,c] : [y,x],[y,x])}
                         onDoubleClick={() => {
                           Draft(v.text);
                           EditingCell(true);
@@ -15218,7 +15235,7 @@ function ToolEditor({ item, current, flat }) {
                             }}
                           />
                         ) : (
-                          shownCell(rows, y, x)
+                          draft !== null && y === r && x === c ? draft : calc.display(y, x)
                         )}
                       </td>
                     ))}
