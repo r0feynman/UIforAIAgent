@@ -86,11 +86,17 @@ const polys = require("topojson-client")
                   : 4;
     return [f.properties.name, reg, outline];
   });
-fs.writeFileSync(
-  "assets.ts",
+const output =
   "export const icons=" +
-    JSON.stringify(icons) +
-    ";export const countries=" +
-    JSON.stringify(polys) +
-    ";",
-);
+  JSON.stringify(icons) +
+  ";export const countries=" +
+  JSON.stringify(polys) +
+  ";";
+if (process.argv.includes("--check")) {
+  if (fs.readFileSync("assets.ts", "utf8") !== output) {
+    throw Error("assets.ts differs from the locked icon and map data");
+  }
+  console.log("Icon and map sources reproduce assets.ts");
+} else {
+  fs.writeFileSync("assets.ts", output);
+}

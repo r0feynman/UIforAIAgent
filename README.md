@@ -1,6 +1,8 @@
 # affectUI 로컬 데모 갤러리
 
-**[다른 컴퓨터에서 이어서 작업하기](HANDOFF.md)** 에 설치 순서, 마지막 작업 상태, #235의 남은 문제를 재현하는 명령과 Codex 재개 요청문을 정리했습니다.
+**[다른 컴퓨터에서 이어서 작업하기](HANDOFF.md)** 에 설치 순서와 새 세션용 요청문이 있습니다. [의존성 안내](DEPENDENCIES.md)에 따라 `npm run check:deps`와 `npm run check:browser`로 환경을 확인하세요.
+
+새 컴퓨터에서는 [1단계 등급표](verification/phase1.json)의 266개부터 병렬로 점검합니다. `npm run status:phase1`로 집계를 확인합니다. 2단계 정밀 승인은 별도로 관리합니다.
 
 Pro 검증을 [266개 화면별 계획](planning/README.md)에 따라 진행하고 있습니다. [#235 App Shell 중간 검사 결과](verification/app-shell/README.md)와 [검증표](verification/app-shell/ledger.csv)에서 확인한 범위와 남은 차이를 확인할 수 있습니다.
 

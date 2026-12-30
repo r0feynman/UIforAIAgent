@@ -1,6 +1,9 @@
 # 새 컴퓨터에서 AffectUI 갤러리 이어서 작업하기
 
-**2026-12-30 인계 시점에 구현은 일시 중지됐다.** 사용자가 계획을 승인했고 S1의 #235 App Shell Inset을 작업 중이다. 마지막 UI 변경은 [efe5142](https://github.com/r0feynman/UIforAIAgent/commit/efe514259a27d1cc05113d38fe801f4a5f5f83c7)다. 이 문서 이후의 진척은 `git log -5 --oneline`과 [화면별 기록](verification/app-shell/README.md)에서 확인한다.
+**이 컴퓨터의 구현은 중지 상태다. 새 컴퓨터에서 재개하면 [승인된 2단계 계획](planning/README.md)에 따라 266개 전체 현황부터 확인한다.** 마지막 UI 변경은 [efe5142](https://github.com/r0feynman/UIforAIAgent/commit/efe514259a27d1cc05113d38fe801f4a5f5f83c7)다. 이후 진척은 `git log -5 --oneline`과 [1단계 등급표](verification/phase1.json)에서 확인한다.
+
+- **1단계**는 한국시간 2026-12-30 23:59까지 266개 모두 B 이상과 가능한 한 많은 A가 목표다. 인계 시 기준은 미검증 266개다. 전체 상태를 병렬 점검하고 C·D·미검증을 우선 해결한다. #235 정밀 승인이나 앞 유형의 완료를 기다리지 않는다. 목표 시각을 넘겨 재개하면 실제 진척부터 보고한다.
+- **2단계**는 기존 전체 목록을 정밀 검증한다. 1단계 A도 최종 승인으로 환산하지 않는다. #235 B3의 재현 방법과 기존 증거는 아래에 보존했다.
 
 갤러리에는 무료 75개와 독립 구현한 Pro 266개가 있다. 새 검증 기준으로 승인된 화면은 **0/266개**다. #235의 계획 ID 847개 중 최종 일치 판정은 0개다. 기존 130개 경로의 1,436개 관찰 시점에는 여러 버전과 원본에서만 도달한 단계가 섞여 있다.
 
@@ -12,23 +15,30 @@ Git과 Node.js가 필요하다. 인계 당시 Node.js 22.20.0과 npm 10.9.3을 �
 git clone https://github.com/r0feynman/UIforAIAgent.git
 cd UIforAIAgent
 git status -sb
-npm ci
-npm run build
+npm ci --include=dev --include=optional
+npm run check:deps
+npm run status:phase1
 ```
 
 이미 복제했다면 작업 트리가 깨끗한지 확인하고 `git switch main`, `git pull --ff-only origin main` 후 설치·빌드한다. 새 컴퓨터에서 GitHub 인증이 필요하면 저장소 접근 권한이 있는 계정으로 `gh auth login`과 `gh auth setup-git`을 실행한다. 개인 인증 정보는 Git에 넣지 않는다.
 
 - `index.html`을 브라우저에서 직접 열고 App Shell Inset을 선택한다. 주소 끝에 `#app-shell`을 붙여도 된다. 서버나 API 키가 필요 없다.
 - `app-shell-checks.html`은 #235의 검증표다. 갤러리의 ‘App Shell 검증 기록’에서도 연다. 둘 다 빌드 결과이므로 소스나 검증표 변경 후 다시 빌드한다.
-- `progress.html`과 과거 578쌍의 통계는 이전 표본 조사다. 새 검증 상태는 [계획](planning/README.md)과 [검증표](verification/app-shell/ledger.csv)를 기준으로 읽는다.
+- `progress.html`과 과거 578쌍의 통계는 이전 표본 조사다. [전체 등급표](verification/phase1.json)와 [#235 정밀 검증표](verification/app-shell/ledger.csv)를 구분한다.
 - 별도 배포 폴더의 예전 비교 페이지, 탐색용 임시 스크립트, 과거 원본 캡처 전체, 브라우저 북마크와 대화 세션은 복제되지 않는다. 일반 빌드에는 `--with-audit` 옵션이 필요 없다. 빠진 근거는 재측정 전까지 미검증으로 둔다.
 
-## 2. 로컬 검사와 중단 지점 재현
+## 2. 브라우저 확인과 선택적 #235 재현
 
 `npm ci`로 Playwright 1.61.1이 설치된다. 브라우저는 아래 첫 줄로 설치한다. 이미 설치된 Chrome을 사용할 때는 첫 줄을 생략하고 같은 셸에서 `CHROME_BIN`을 지정한다. Windows PowerShell의 예는 `$env:CHROME_BIN = 'C:\Program Files\Google\Chrome\Application\chrome.exe'`이다. Linux에서 브라우저 실행에 필요한 시스템 라이브러리가 없다면 `npx playwright install --with-deps chromium`을 사용한다.
 
 ```sh
 npx playwright install chromium
+npm run check:browser
+```
+
+[의존성 안내](DEPENDENCIES.md)에 운영체제별 설정과 과거 조사 입력 자료가 정리돼 있다. 위 명령으로 환경을 확인한 뒤 4절 요청문을 사용한다. 아래 두 명령은 #235를 조사할 때 실행한다.
+
+```sh
 npm run test:app-shell
 npm run repro:b3
 ```
@@ -44,7 +54,7 @@ npm run repro:b3
 
 좌표는 프레임 좌상단 기준 CSS px이다. [기존 원본 기록](verification/app-shell/grid-position.json)은 창을 줄인 조건에서 얻었다. [인계 시 로컬 결과](verification/app-shell/b3-efe5142.json)는 두 진입 조건에서 같았다. 재현 명령은 공개 사이트에 접속하지 않는다. `centerHit`는 중앙점의 DOM 수신 여부만 나타낸다. 명령이 정상 종료돼도 불일치가 남을 수 있다.
 
-## 3. 구현을 재개할 때
+## 3. #235 작업을 맡을 때 참고할 내용
 
 1. [공개 App Shell](https://www.affectui.com/screens/app-shell)과 로컬에서 두 진입 조건을 다시 측정한다. 프레임·표·셀·실제 우클릭 좌표와 메뉴 위치, 잘림, 포커스, Insert의 네 항목 선택·취소·재진입을 확인한다. 과거 원본 기록은 위치를 찾는 단서로 쓴다.
 2. [studio.tsx](studio.tsx)의 `contextMenu`, `SheetMenu`, `Frame`과 [gallery.css](gallery.css)의 `.wtContext`, `.wtContextChild`를 살핀다. 셀, 행·열 머리글, 키보드 호출도 다시 확인한다. 연결된 #243 폴더, 파일 목록과 Integrations, 가이드 시간, 검색의 화면 크기별 재확인도 남았다.
@@ -56,4 +66,10 @@ npm run repro:b3
 
 다시 시작할 때 복제한 저장소를 작업 폴더로 열고 아래 요청을 전달한다. 이전 세션의 목표와 감시 에이전트는 새 환경에서 자동으로 시작되지 않는다.
 
-> HANDOFF.md, planning/README.md, verification/app-shell/README.md와 최신 커밋을 읽고 승인된 계획대로 재개해. 독립 감시 에이전트를 두고 S1 #235 App Shell의 B3 우클릭 → Insert 위치 차이부터 재현해. 공개 미리보기와 독립 구현의 모든 상호작용, 하위 상태, 키보드, 포커스와 애니메이션 타이밍을 화면별로 비교하고 차이를 반복 수정해. 누락과 증거를 독립 검수하고 완료 기준을 충족한 화면만 승인해. S1은 #235 → #232 → #233 → #234 순서이고, 전체는 Screens → Components → Blocks → Illustrations → Motion 순서야. 목표는 Pro 266개 전부의 동작 일치야. 작업 단위마다 갤러리와 검증표를 갱신하고 r0feynman/UIforAIAgent의 main에 커밋·푸시해.
+> HANDOFF.md, DEPENDENCIES.md, planning/README.md와 최신 커밋을 읽고 새 컴퓨터에서 아래 두 단계로 작업을 재개해. 설치와 브라우저를 확인하고 npm run status:phase1로 현재 집계를 읽어. 독립 감시 에이전트를 계속 두고 누락·근거·오류를 확인해.
+>
+> 1단계 목표는 한국시간 2026-12-30 자정 전까지 AffectUI Pro 266개 모두 최소 B, 가능한 한 많은 A야. #235 정밀 승인이나 이전 유형 완료를 기다리지 말고 266개 전체 상태를 먼저 조사해. Screens 69 → Components 156 → Blocks 20 → Illustrations 14 → Motion 7 순으로 우선하되 병렬로 진행해. 가능하면 메인은 통합과 공통 UI·반복 오류 일괄 수정을 맡고 작업 에이전트들은 겹치지 않는 영역을 분담해. C·D·미검증을 먼저 해결한 뒤 B를 A로 높여.
+>
+> 화면별로 공개 원본과 로컬을 기본 1회 비교하고 불일치는 재검해. 전체 클릭·호버·하위 메뉴를 탐색하고 주요 키보드, 드래그·입력·자동 상태와 빈번한 예외를 우선해. 외형은 육안상 원본에 가깝고 위치·크기 오차 3px 이내, 애니메이션 시간 오차 50ms 이내를 기준으로 해. A는 외형·주요 상호작용·모션 통과, B는 주요 기능 정상에 경미한 차이만 남음, C는 일부 미구현·뚜렷한 차이, D는 핵심 오류야. 근거가 부족하면 미검증으로 남겨. 갤러리와 verification/phase1.json에 등급·근거·잔여 차이·검사 커밋을 기록하고 전체 집계를 갱신해. 시한은 목표이고 실제 미달·미검증 수를 그대로 보고해.
+>
+> 2단계는 등급과 별개로 planning/README.md의 기존 전체 목록과 엄격한 최종 기준을 적용해. #235 B3 하위 메뉴 이슈와 기존 증거를 이어받고 모든 분기·키보드·예외·프레임·반복 측정·독립 검수를 마쳐. 미검증·불일치·검증 불가 및 나머지 미해결 항목과 회귀가 0건일 때만 최종 승인해. 두 단계 모두 작업 단위마다 r0feynman/UIforAIAgent의 main에 커밋·푸시해.
