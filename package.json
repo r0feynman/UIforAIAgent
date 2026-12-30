@@ -10,11 +10,14 @@
     "world-atlas": "^2.0.2"
   },
   "devDependencies": {
+    "playwright": "1.61.1",
     "prettier": "3.10.3",
     "rolldown": "1.1.5"
   },
   "scripts": {
-    "build": "node build.mjs"
+    "build": "node build.mjs",
+    "test:app-shell": "npm run build && node sheet-test.mjs && node app-shell-test.cjs && node navigation.cjs app-shell app-shell-flat app-shell-floating app-shell-island",
+    "repro:b3": "npm run build && node tools/repro-b3.cjs"
   },
   "private": true
 }

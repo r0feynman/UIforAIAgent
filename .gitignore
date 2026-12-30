@@ -2,6 +2,7 @@ node_modules/
 index.html
 app-shell-checks.html
 keyboard-results.json
+/artifacts/
 *.log
 .env*
 .DS_Store

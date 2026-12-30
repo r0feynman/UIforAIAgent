@@ -1,0 +1,220 @@
+{
+  "browser": "159.0.8154.112",
+  "platform": "win32",
+  "createdAt": "2026-12-30T03:55:14.955Z",
+  "unit": "CSS px relative to frame [left, top, right, bottom]. Center hit tests are diagnostic only.",
+  "cases": [
+    {
+      "name": "390-direct",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "errors": [],
+      "local": {
+        "size": [
+          358,
+          223.75
+        ],
+        "menu": [
+          300.45,
+          99.99,
+          348.09,
+          159.64
+        ],
+        "submenu": [
+          244.82,
+          127.08,
+          298.52,
+          162.12
+        ],
+        "items": [
+          {
+            "label": "Row above",
+            "centerHit": true
+          },
+          {
+            "label": "Row below",
+            "centerHit": true
+          },
+          {
+            "label": "Column left",
+            "centerHit": true
+          },
+          {
+            "label": "Column right",
+            "centerHit": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "390-resize",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "errors": [],
+      "local": {
+        "size": [
+          358,
+          223.75
+        ],
+        "menu": [
+          300.45,
+          99.99,
+          348.09,
+          159.64
+        ],
+        "submenu": [
+          244.82,
+          127.08,
+          298.52,
+          162.12
+        ],
+        "items": [
+          {
+            "label": "Row above",
+            "centerHit": true
+          },
+          {
+            "label": "Row below",
+            "centerHit": true
+          },
+          {
+            "label": "Column left",
+            "centerHit": true
+          },
+          {
+            "label": "Column right",
+            "centerHit": true
+          }
+        ]
+      },
+      "historicalReference": {
+        "size": [
+          358,
+          223.75
+        ],
+        "menu": [
+          137.09,
+          90.97,
+          184.83,
+          150.64
+        ],
+        "submenu": [
+          186.82,
+          118.07,
+          240.52,
+          153.12
+        ]
+      }
+    },
+    {
+      "name": "1024-direct",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "errors": [],
+      "local": {
+        "size": [
+          702,
+          438.75
+        ],
+        "menu": [
+          589.98,
+          195.86,
+          683.4,
+          312.81
+        ],
+        "submenu": [
+          687.18,
+          248.97,
+          792.48,
+          317.67
+        ],
+        "items": [
+          {
+            "label": "Row above",
+            "centerHit": false
+          },
+          {
+            "label": "Row below",
+            "centerHit": false
+          },
+          {
+            "label": "Column left",
+            "centerHit": false
+          },
+          {
+            "label": "Column right",
+            "centerHit": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "1024-resize",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "errors": [],
+      "local": {
+        "size": [
+          702,
+          438.75
+        ],
+        "menu": [
+          589.98,
+          195.86,
+          683.4,
+          312.81
+        ],
+        "submenu": [
+          687.18,
+          248.97,
+          792.48,
+          317.67
+        ],
+        "items": [
+          {
+            "label": "Row above",
+            "centerHit": false
+          },
+          {
+            "label": "Row below",
+            "centerHit": false
+          },
+          {
+            "label": "Column left",
+            "centerHit": false
+          },
+          {
+            "label": "Column right",
+            "centerHit": false
+          }
+        ]
+      },
+      "historicalReference": {
+        "size": [
+          702,
+          438.75
+        ],
+        "menu": [
+          515.82,
+          150.23,
+          609.42,
+          267.23
+        ],
+        "submenu": [
+          613.32,
+          203.37,
+          718.62,
+          272.11
+        ]
+      }
+    }
+  ]
+}
