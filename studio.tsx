@@ -14618,6 +14618,8 @@ function shownCell(rows, r, c) {
 }
 function ToolEditor({ item, current, flat }) {
   const uid = useId(),
+    [linkAddress, LinkAddress] = state(""),
+    linkFromEditor = useRef(false),
     [edited, Edited] = state(false),
     [styleLabel, StyleLabel] = state("Text");
   const sheet = item.type === 3,
@@ -14697,6 +14699,19 @@ function ToolEditor({ item, current, flat }) {
       Press([]);
       Tool(0);
       Menu("");
+      selected.current = null;
+      linkFromEditor.current = false;
+      if (!sheet) {
+        Block(0);
+        StyleLabel("Text");
+        // Detach the previous visit's selection and native edit history.
+        const host = editor.current;
+        const selection = window.getSelection();
+        if (host?.contains(selection.anchorNode)) selection.removeAllRanges();
+        if (host)
+          host.replaceChildren(...Array.from(host.childNodes, n => n.cloneNode(true)));
+        Say("");
+      }
     }
     if (!current && sheet) {
       Stack([rows]);
@@ -14707,13 +14722,43 @@ function ToolEditor({ item, current, flat }) {
   }, [current]);
   function back() {
     Menu("");
+    if (menu === "Link" && linkFromEditor.current) {
+      linkFromEditor.current = false;
+      Tool(controls.indexOf("Link"));
+      restoreSelection();
+      return;
+    }
     buttons.current[menu ? controls.indexOf(menu) : tool]?.focus({
       preventScroll: true,
     });
   }
   useLayoutEffect(() => {
     if (!menu) return;
-    const all = popup.current?.querySelectorAll("button,input");
+    const panel = popup.current;
+    const all = panel?.querySelectorAll("button,input");
+    const anchor = buttons.current[controls.indexOf(menu)];
+    const frame = panel.closest(".xu");
+    function position() {
+      const bounds = frame.getBoundingClientRect();
+      const scale = bounds.width / frame.offsetWidth;
+      const box = anchor.getBoundingClientRect();
+      const link = menu === "Link";
+      const start = menu === "Block style";
+      const width = Math.min(bounds.width - 16, link ? 280 : start ? 160 :
+        menu === "More formatting" ? 230 : 192);
+      const target = start ? box.left + 4 : box.right - width - (link ? 0 : 4);
+      const left = Math.max(bounds.left + 8, Math.min(bounds.right - 8 - width, target));
+      panel.style.width = width + "px";
+      panel.style.zoom = String(1 / scale);
+      panel.style.left = left - bounds.left + "px";
+      panel.style.top = box.bottom - bounds.top + (link ? 6 : 10) + "px";
+    }
+    position();
+    const resize = new ResizeObserver(position);
+    resize.observe(frame.parentElement);
+    resize.observe(anchor.closest(".wtBar"));
+    const body = anchor.closest(".wtBody");
+    body.addEventListener("scroll", position);
     all?.[Math.max(0, activeChoice)]?.focus({ preventScroll: true });
     const outside = (e) => {
       if (
@@ -14723,7 +14768,11 @@ function ToolEditor({ item, current, flat }) {
         Menu("");
     };
     document.addEventListener("pointerdown", outside);
-    return () => document.removeEventListener("pointerdown", outside);
+    return () => {
+      resize.disconnect();
+      body.removeEventListener("scroll", position);
+      document.removeEventListener("pointerdown", outside);
+    };
   }, [menu]);
   function navigate(y, x, focus = true) {
     const v = [
@@ -14791,34 +14840,90 @@ function ToolEditor({ item, current, flat }) {
   useLayoutEffect(() => {
     if (!sheet) updateDoc();
   }, []);
-  function mark(action, value) {
+  function restoreSelection() {
     const el = editor.current;
     if (!el) return;
+    const sel = window.getSelection();
+    if (document.activeElement === el && el.contains(sel.anchorNode)) return;
     el.focus({ preventScroll: true });
-    const range = selected.current,
-      sel = window.getSelection();
+    const range = selected.current;
     if (range && el.contains(range.commonAncestorContainer)) {
       sel.removeAllRanges();
       sel.addRange(range);
     }
-    document.execCommand(action, false, value);
+  }
+  function caretElement() {
+    const n = window.getSelection()?.anchorNode;
+    if (!n || !editor.current?.contains(n)) return null;
+    return n.nodeType === Node.ELEMENT_NODE ? n : n.parentElement;
+  }
+  function syncTools() {
+    const n = caretElement();
+    if (!n) return;
+    const tag = n.closest("h1,h2,h3,blockquote,p,li")?.localName;
+    const idx = Math.max(0, ["p", "h1", "h2", "h3", "blockquote"].indexOf(tag));
+    Block(idx);
+    StyleLabel(opts["Block style"][idx]);
+    const marks = ["Bold","Italic","Underline"].filter(name =>
+      document.queryCommandState(name.toLowerCase()));
+    if (n.closest("a")) marks.push("Link");
+    Press(marks);
+  }
+  function mark(action, value) {
+    restoreSelection();
+    const el = editor.current;
+    if (!el) return;
+    if (action === "code") {
+      const code = document.createElement("span");
+      code.className = "wtCode";
+      code.textContent = window.getSelection().toString().trim();
+      if (!code.textContent) return;
+      document.execCommand("insertHTML", false, code.outerHTML);
+    } else if (action === "checklist" || action === "insertUnorderedList") {
+      const list = caretElement()?.closest("ul");
+      const check = action === "checklist";
+      if (!list || check === list.hasAttribute("data-check"))
+        document.execCommand("insertUnorderedList");
+      caretElement()?.closest("ul")?.toggleAttribute("data-check", check);
+    } else {
+      document.execCommand(action, false, value);
+      if (action === "removeFormat") {
+        document.execCommand("unlink");
+        Say("Formatting cleared");
+      }
+    }
     updateDoc();
     Edited(true);
-    if (action === "formatBlock")
-      StyleLabel(
-        opts["Block style"][
-          ["p", "h1", "h2", "h3", "blockquote"].indexOf(value)
-        ],
-      );
-    Press(
-      ["Bold", "Italic", "Underline"].filter((name) =>
-        document.queryCommandState(name.toLowerCase()),
-      ),
-    );
+    syncTools();
+  }
+  function editorKey(e) {
+    const key = e.key.toLowerCase();
+    if (key === "escape") e.stopPropagation();
+    if (e.nativeEvent.isComposing || e.altKey) return;
+    if (key === "tab" && caretElement()?.closest("li")) {
+      e.preventDefault();
+      mark(e.shiftKey ? "outdent" : "indent");
+      return;
+    }
+    if (!(e.ctrlKey || e.metaKey)) return;
+    const cmd = e.shiftKey
+      ? {Digit7:"insertOrderedList",Digit8:"insertUnorderedList",Digit9:"checklist",KeyX:"strikeThrough"}[e.code]
+      : {k:"link",e:"code"}[key];
+    if (!cmd) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (cmd === "link") {
+      linkFromEditor.current = true;
+      LinkAddress(caretElement()?.closest("a")?.getAttribute("href") || "");
+      Menu("Link");
+    } else mark(cmd);
   }
   function run(j) {
     const name = controls[j];
     if (opts[name] || name === "Link") {
+      linkFromEditor.current = false;
+      if (name === "Link")
+        LinkAddress(caretElement()?.closest("a")?.getAttribute("href") || "");
       Menu(menu === name ? "" : name);
       return;
     }
@@ -14871,12 +14976,11 @@ function ToolEditor({ item, current, flat }) {
         [
           "insertUnorderedList",
           "insertOrderedList",
-          "insertUnorderedList",
+          "checklist",
           "strikeThrough",
-          "fontName",
+          "code",
           "removeFormat",
         ][j],
-        j === 4 ? "monospace" : undefined,
       );
       return;
     }
@@ -14972,11 +15076,19 @@ function ToolEditor({ item, current, flat }) {
                     Menu("");
                   }}
                 >
-                  <input aria-label="Link address" placeholder="Paste link" />
+                  <input aria-label="Link address" defaultValue={linkAddress} placeholder="Paste link" />
+                  {linkAddress && <button type="button" onClick={() => {
+                    mark("unlink");
+                    Menu("");
+                  }}>Remove</button>}
                   <button>Apply</button>
                 </form>
               ) : (
-                <div ref={popup} className="wtPop" role="menu">
+                <div ref={popup} className="wtPop" role="menu" data-popup={menu}
+                  onFocus={e => {
+                    const row = e.target.closest("button");
+                    if (row) e.currentTarget.style.setProperty("--highlight", row.offsetTop + "px");
+                  }}>
                   {opts[menu].map((s, k) => (
                     <button
                       key={s}
@@ -14986,6 +15098,7 @@ function ToolEditor({ item, current, flat }) {
                       onClick={() => choose(k)}
                     >
                       {s}
+                      {radio && k === activeChoice && <span aria-hidden="true"><HugeiconsIcon icon={Tick02Icon} size={14} /></span>}
                     </button>
                   ))}
                 </div>
@@ -15128,17 +15241,9 @@ function ToolEditor({ item, current, flat }) {
             onInput={() => {
               Edited(true);
               updateDoc();
-              Press(
-                ["Bold", "Italic", "Underline"].filter((name) =>
-                  document.queryCommandState(name.toLowerCase()),
-                ),
-              );
+              syncTools();
             }}
-            onPointerDown={() => {
-              StyleLabel("Text");
-              Block(0);
-              Press([]);
-            }}
+            onSelect={syncTools}
             onPaste={(e) => {
               e.preventDefault();
               document.execCommand(
@@ -15152,13 +15257,11 @@ function ToolEditor({ item, current, flat }) {
               if (s.rangeCount && editor.current?.contains(s.anchorNode))
                 selected.current = s.getRangeAt(0).cloneRange();
             }}
-            onKeyDown={(e) => {
-              if (e.key === "Escape") e.stopPropagation();
-            }}
+            onKeyDown={editorKey}
           >
             {item.type === 1 ? (
               <>
-                <h2>Design tokens – naming guide</h2>
+                <h1>Design tokens – naming guide</h1>
                 <p>
                   Tokens are named for what they do, not for how they look:
                   color-text-muted, not gray-500. A name reads from the general
@@ -15172,20 +15275,20 @@ function ToolEditor({ item, current, flat }) {
               </>
             ) : (
               <>
-                <h2>Q3 launch checklist</h2>
+                <h1>Q3 launch checklist</h1>
                 <p>
                   Everything that has to be true before the launch on Sep 30.
                   Tick it off as it lands.
                 </p>
-                <ul>
+                <ul data-check="">
                   {[
                     "Pricing page copy final",
                     "Changelog drafted",
                     "Onboarding emails scheduled",
                     "Support macros updated",
                     "Launch post reviewed",
-                  ].map((s) => (
-                    <li key={s}>{s}</li>
+                  ].map((s, j) => (
+                    <li data-done={j < 2 ? "" : undefined} key={s}>{s}</li>
                   ))}
                 </ul>
               </>

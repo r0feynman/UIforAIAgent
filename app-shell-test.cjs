@@ -166,6 +166,29 @@ async function run(browser) {
   for (let k of ["Bold", "Italic", "Underline"]) await tap(k);
   for (let k of ["Bold", "Italic", "Underline"])
     assert.equal(await btn(k).getAttribute("aria-pressed"), "true");
+  const doc = root.locator(".wtDoc:visible");
+  await doc.evaluate((el) => {
+    el.focus();
+    const text = el.querySelector("p").firstChild;
+    window.getSelection().setBaseAndExtent(text, 0, text, 7);
+  });
+  await press("Control+k");
+  await expectFocus(role("textbox", "Link address"));
+  await press("Escape");
+  await expectFocus(doc);
+  assert.equal(await p.evaluate(() => getSelection().toString()), "Tokens ");
+  await press("Control+Shift+x");
+  assert.equal(await doc.locator("strike").textContent(), "Tokens ");
+  await press("Control+e");
+  const inlineCode = doc.locator("p span").first();
+  assert.equal(await inlineCode.textContent(), "Tokens");
+  assert.match(await inlineCode.evaluate(el => getComputedStyle(el).fontFamily), /monospace/);
+  await root.getByText("45 words · 277 characters · Edited", { exact: true }).waitFor();
+  await press("Control+z");
+  await press("Control+Shift+8");
+  await press("Control+Shift+7");
+  await press("Control+Shift+9");
+  await doc.locator("ul[data-check] li").first().waitFor();
   await tap("New tab");
   await tap("L Q3 launch checklist linear.app");
   await root.getByText("36 words · 212 characters", { exact: true }).waitFor();
