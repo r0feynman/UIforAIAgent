@@ -44,7 +44,9 @@ export function extent(rows) {
 export function expand(rows) {
   const [r, c] = extent(rows);
   while (rows.length < r + 5) rows.push(rows[0].map(blankCell));
-  for (const row of rows) while (row.length < c + 3) row.push(blankCell());
+  for (const row of rows)
+    while (row.length < c + 3)
+      row.push({ ...blankCell(), bold: row === rows[0] });
 }
 export function jump(rows, [y, x], dy, dx) {
   const next = () => rows[y + dy]?.[x + dx];
@@ -64,7 +66,8 @@ export function reshape(rows, axis, index, insert) {
     else rows.splice(index, 1);
   } else {
     for (const row of rows) {
-      if (insert) row.splice(index, 0, blankCell());
+      if (insert)
+        row.splice(index, 0, { ...blankCell(), bold: row === rows[0] });
       else row.splice(index, 1);
     }
   }
@@ -94,20 +97,35 @@ export function reshape(rows, axis, index, insert) {
 // Memoize each cell per render, including the cycle sentinel.
 export function calculator(rows) {
   const memo = new Map();
+  const errors = new Map();
   function number(r, c) {
     const cell = rows[r]?.[c];
-    if (!cell) return NaN;
+    if (!cell) return 0;
     if (memo.has(cell)) return memo.get(cell);
     if (!cell.text.startsWith("="))
       return Number(cell.text.replaceAll(",", ""));
     memo.set(cell, NaN);
+    errors.set(cell, "#REF!");
     const expression = cell.text.slice(1).toUpperCase().replace(/\s/g, "");
+    if (expression.includes("#REF!")) return NaN;
+    let error = "#NAME?";
+    function readCell(y, x) {
+      const v = number(y, x);
+      if (!Number.isFinite(v)) error = errors.get(rows[y]?.[x]) || "#REF!";
+      return v;
+    }
     const tokens =
       expression.match(
-        /SUM\([A-Z]+\d+:[A-Z]+\d+\)|[A-Z]+\d+|\d*\.?\d+|[()+*/-]/g,
+        /(?:SUM|AVERAGE|MIN|MAX|COUNT)\([A-Z]+\d+:[A-Z]+\d+\)|[A-Z]+\d+|\d*\.?\d+|[()+*/-]/g,
       ) || [];
-    if (!tokens.length || tokens.length > 256 || tokens.join("") !== expression)
+    if (
+      !tokens.length ||
+      tokens.length > 256 ||
+      tokens.join("") !== expression
+    ) {
+      errors.set(cell, error);
       return NaN;
+    }
     let i = 0;
     function atom() {
       const s = tokens[i++];
@@ -117,21 +135,44 @@ export function calculator(rows) {
         const result = add();
         return tokens[i++] === ")" ? result : NaN;
       }
-      if (s.startsWith("SUM(")) {
-        const [[a, b], [y, x]] = parseAddress(s.slice(4, -1));
+      if (s.includes("(")) {
+        const op = s.slice(0, s.indexOf("("));
+        const [[a, b], [y, x]] = parseAddress(s.slice(op.length + 1, -1));
         if (!rows[a]?.[b] || !rows[y]?.[x]) return NaN;
-        let total = 0;
+        let total = 0,
+          count = 0,
+          min = Infinity,
+          max = -Infinity;
         for (let j = a; j <= y; j++)
-          for (let k = b; k <= x; k++) total += number(j, k);
+          for (let k = b; k <= x; k++) {
+            if (!rows[j][k].text) continue;
+            const v = readCell(j, k);
+            if (!Number.isFinite(v)) {
+              if (rows[j][k].text.startsWith("=")) return NaN;
+              continue;
+            }
+            count++;
+            total += v;
+            min = Math.min(min, v);
+            max = Math.max(max, v);
+          }
+        if (op === "COUNT") return count;
+        if (op === "AVERAGE") return total / count;
+        if (op === "MIN") return count ? min : 0;
+        if (op === "MAX") return count ? max : 0;
         return total;
       }
-      if (/^[A-Z]/.test(s)) return number(...parseAddress(s)[0]);
+      if (/^[A-Z]/.test(s)) return readCell(...parseAddress(s)[0]);
       return Number(s);
     }
     function multiply() {
       let v = atom();
-      while (tokens[i] === "*" || tokens[i] === "/")
-        v = tokens[i++] === "*" ? v * atom() : v / atom();
+      while (tokens[i] === "*" || tokens[i] === "/") {
+        const op = tokens[i++],
+          rhs = atom();
+        if (op === "/" && rhs === 0) error = "#DIV/0!";
+        v = op === "*" ? v * rhs : v / rhs;
+      }
       return v;
     }
     function add() {
@@ -142,6 +183,7 @@ export function calculator(rows) {
     }
     const result = add();
     const val = i === tokens.length && Number.isFinite(result) ? result : NaN;
+    if (!Number.isFinite(val)) errors.set(cell, error);
     memo.set(cell, val);
     return val;
   }
@@ -149,7 +191,8 @@ export function calculator(rows) {
     const { text, fmt } = rows[r][c];
     if (!text) return "";
     const num = number(r, c);
-    if (!Number.isFinite(num)) return text.startsWith("=") ? "#REF!" : text;
+    if (!Number.isFinite(num))
+      return text.startsWith("=") ? errors.get(rows[r][c]) : text;
     if (fmt === "Currency")
       return num.toLocaleString("en-US", {
         style: "currency",

@@ -14556,7 +14556,7 @@ function Disclosure({ i }) {
 }
 
 import {
-  sheetCol, cellName, parseAddress, clampCell, jump, extent, expand, reshape, calculator,
+  sheetCol, cellName, parseAddress, clampCell, jump, extent, blankCell, expand, reshape, calculator,
 } from "./sheet.mjs";
 const sheetData = () =>
   [
@@ -14598,6 +14598,7 @@ function ToolEditor({ item, current, flat }) {
     [pressed, Press] = state([]),
     [summary, Summary] = state("");
   const [edge, Edge] = state(null);
+  const drag = useRef(null), pendingCut = useRef(null), typing = useRef(false);
   const rows = history[step],
     [r, c] = clampCell(rows, at),
     [ey, ex] = clampCell(rows, edge || at),
@@ -14774,15 +14775,92 @@ function ToolEditor({ item, current, flat }) {
         expand(a);
       });
       if (value.startsWith("=")) {
-        const result = calculator(next).number(r,c);
-        Say(cellName(r,c) + ": " + (Number.isFinite(result) ? result.toLocaleString("en-US") : "#REF!"));
+        const model = calculator(next), result = model.number(r,c);
+        Say(cellName(r,c) + ": " + (Number.isFinite(result) ? result.toLocaleString("en-US") : model.display(r,c)));
       }
     }
     Draft(null);
   }
+  function cellAt(target) {
+    const el = target.closest("td,th");
+    if (!el || !table.current.contains(el)) return null;
+    return [el.parentElement.rowIndex - 1, el.cellIndex - 1];
+  }
+  function dragRange(start, end) {
+    const [y,x] = start;
+    selectCells([Math.max(0,y),Math.max(0,x)], [
+      y < 0 ? rows.length - 1 : Math.max(0,end[0]),
+      x < 0 ? rows[0].length - 1 : Math.max(0,end[1])
+    ]);
+  }
+  function startDrag(e) {
+    if (e.button !== 0 || e.target.closest("input")) return;
+    const hit = cellAt(e.target);
+    if (!hit) return;
+    e.preventDefault();
+    drag.current = e.shiftKey ? [r,c] : hit;
+    dragRange(drag.current, hit);
+  }
+  function moveDrag(e) {
+    if (!(e.buttons & 1)) drag.current = null;
+    const hit = cellAt(e.target);
+    if (hit && drag.current) dragRange(drag.current, hit);
+  }
+  function copyCells(cut, event) {
+    if (event && event.target !== table.current) return;
+    const data = [], points = [];
+    rows.forEach((row,y) => {
+      const values = [];
+      row.forEach((v,x) => {
+        if (!selectedCell(y,x)) return;
+        values.push(v.text);
+        points.push([y,x]);
+      });
+      if (values.length) data.push(values.join("\t"));
+    });
+    const text = data.join("\n");
+    pendingCut.current = cut ? {points,text} : null;
+    const description = points.length > 1 ? points.length + " cells" : cellName(r,c);
+    Say((cut ? "Cut " : "Copied ") + description);
+    if (event) {
+      event.preventDefault();
+      event.clipboardData.setData("text/plain",text);
+    } else {
+      navigator.clipboard?.writeText(text).catch(() => {
+        pendingCut.current = null;
+        Say("Could not copy");
+      });
+    }
+  }
+  function pasteCells(text) {
+    if (!text) return;
+    const data = text.replace(/\r\n?/g,"\n").replace(/\n$/,"").split("\n").map(row=>row.split("\t"));
+    const width = data.reduce((w,row)=>Math.max(w,row.length),0);
+    const count = data.reduce((n,row)=>n+row.length,0);
+    const cut = pendingCut.current;
+    pendingCut.current = null;
+    const next = save(a=>{
+      if (cut?.text === text) for (const [y,x] of cut.points)
+        if (a[y]?.[x]) a[y][x].text = "";
+      while (a.length < r+data.length) a.push(a[0].map(blankCell));
+      for (const row of a) while (row.length < c+width) row.push(blankCell());
+      data.forEach((row,y)=>row.forEach((value,x)=>a[r+y][c+x].text=value));
+      expand(a);
+    }, "Pasted " + count + (count === 1 ? " cell" : " cells"));
+    selectCells([r,c],[r+data.length-1,c+width-1],next);
+  }
+  function pasteClipboard() {
+    navigator.clipboard?.readText().then(pasteCells).catch(() => Say("Could not paste"));
+  }
   function gridKey(e) {
     if (editingCell || e.nativeEvent.isComposing) return;
     const k = e.key, mod = e.ctrlKey || e.metaKey, lower = k.toLowerCase();
+    if (mod && ["c","x","v"].includes(lower) && navigator.clipboard) {
+      e.preventDefault();
+      if (lower === "v") pasteClipboard();
+      else copyCells(lower === "x");
+      return;
+    }
     if (mod && ["z", "y", "b","a"].includes(lower)) {
       e.preventDefault();
       if (lower === "a") {
@@ -14818,9 +14896,10 @@ function ToolEditor({ item, current, flat }) {
       selectCells(e.shiftKey && k !== "Enter" ? anchor : pos, pos);
     } else if (k === "Delete" || k === "Backspace") {
       e.preventDefault();
-      rangeEdit(v => v.text = "");
+      rangeEdit(v => v.text = "", "Cleared");
     } else if (k === "F2" || (k.length === 1 && !mod && !e.altKey)) {
       e.preventDefault();
+      typing.current = k !== "F2";
       Draft(k === "F2" ? cell.text : k);
       EditingCell(true);
     }
@@ -14905,7 +14984,9 @@ function ToolEditor({ item, current, flat }) {
     if (e.nativeEvent.isComposing || e.altKey) return;
     if (key === "tab" && caretElement()?.closest("li")) {
       e.preventDefault();
+      const check = caretElement()?.closest("ul[data-check]");
       mark(e.shiftKey ? "outdent" : "indent");
+      if (check && !e.shiftKey) caretElement()?.closest("ul")?.setAttribute("data-check","");
       return;
     }
     if (!(e.ctrlKey || e.metaKey)) return;
@@ -14938,7 +15019,10 @@ function ToolEditor({ item, current, flat }) {
     table.current?.focus({preventScroll:true});
     if (j < 2) {
       const index = step + (j ? 1 : -1);
-      if (!history[index]) return;
+      if (!history[index]) {
+        Say(j ? "Nothing to redo" : "Nothing to undo");
+        return;
+      }
       Step(index);
       selectCells([r,c], [ey,ex], history[index]);
       Say(j ? "Redone" : "Undone");
@@ -15174,15 +15258,23 @@ function ToolEditor({ item, current, flat }) {
             tabIndex={0}
             aria-label={title + ", sheet"}
             onKeyDown={gridKey}
+            onMouseDown={startDrag}
+            onMouseOver={moveDrag}
+            onMouseUp={() => drag.current = null}
+            onCopy={e => copyCells(false,e)}
+            onCut={e => copyCells(true,e)}
+            onPaste={e => {
+              if (e.target !== table.current) return;
+              e.preventDefault();
+              pasteCells(e.clipboardData.getData("text/plain"));
+            }}
           >
             <table>
               <thead>
                 <tr role="row">
-                  <th role="columnheader" aria-label="Select all"
-                    onClick={() => selectCells([0,0],[rows.length-1,rows[0].length-1])} />
+                  <th role="columnheader" aria-label="Select all" />
                   {rows[0].map((_, x) => (
                     <th key={x} role="columnheader" aria-label={"Column " + sheetCol(x)}
-                      onClick={() => selectCells([0,x],[rows.length-1,x])}
                       data-sel={selectedCell(r,x)}>
                       {sheetCol(x)}
                     </th>
@@ -15193,7 +15285,6 @@ function ToolEditor({ item, current, flat }) {
                 {rows.map((row, y) => (
                   <tr key={y} role="row">
                     <th role="rowheader" aria-label={"Row " + (y+1)}
-                      onClick={() => selectCells([y,0],[y,row.length-1])}
                       data-sel={selectedCell(y,c)}>{y + 1}</th>
                     {row.map((v, x) => (
                       <td
@@ -15208,8 +15299,8 @@ function ToolEditor({ item, current, flat }) {
                         aria-selected={selectedCell(y,x)}
                         data-active={r === y && c === x}
                         style={{ fontWeight: v.bold ? 500 : 400 }}
-                        onClick={(e) => selectCells(e.shiftKey ? [r,c] : [y,x],[y,x])}
                         onDoubleClick={() => {
+                          typing.current = false;
                           Draft(v.text);
                           EditingCell(true);
                         }}
@@ -15227,8 +15318,11 @@ function ToolEditor({ item, current, flat }) {
                             }}
                             onKeyDown={(e) => {
                               e.stopPropagation();
+                              const arrow = typing.current && {
+                                ArrowLeft:[0,-1], ArrowRight:[0,1], ArrowDown:[1,0], ArrowUp:[-1,0],
+                              }[e.key];
                               if (
-                                !["Escape", "Enter", "Tab"].includes(e.key) ||
+                                (!arrow && !["Escape", "Enter", "Tab"].includes(e.key)) ||
                                 e.nativeEvent.isComposing
                               )
                                 return;
@@ -15239,8 +15333,8 @@ function ToolEditor({ item, current, flat }) {
                               EditingCell(false);
                               Draft(null);
                               const row =
-                                r + (e.key === "Enter" ? direction : 0);
-                              const col = c + (e.key === "Tab" ? direction : 0);
+                                r + (e.key === "Enter" ? direction : arrow ? arrow[0] : 0);
+                              const col = c + (e.key === "Tab" ? direction : arrow ? arrow[1] : 0);
                               requestAnimationFrame(() => navigate(row, col));
                             }}
                           />
