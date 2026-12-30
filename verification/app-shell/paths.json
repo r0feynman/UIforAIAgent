@@ -4,21 +4,13 @@
   {
    "id": "P235.T013.menu.Appearance0",
    "parent": "P235.T013.click",
-   "build": "7ec032f",
+   "build": "d3457bf",
    "steps": [
     {
      "i": 0,
      "action": "init",
      "focus": "BODY",
-     "diff": [
-      "motion"
-     ],
-     "motion": [
-      [
-       "animation 360"
-      ],
-      []
-     ]
+     "diff": []
     },
     {
      "i": 1,
@@ -66,20 +58,7 @@
      "i": 8,
      "action": "key|ArrowRight|420",
      "focus": "System",
-     "diff": [
-      "motion"
-     ],
-     "motion": [
-      [
-       "animation 160",
-       "animation 280",
-       "color 120"
-      ],
-      [
-       "animation 160",
-       "animation 280"
-      ]
-     ]
+     "diff": []
     },
     {
      "i": 9,
@@ -136,26 +115,18 @@
      "diff": []
     }
    ],
-   "status": "불일치"
+   "status": "미검증"
   },
   {
    "id": "P235.T013.menu.Appearance1",
    "parent": "P235.T013.click",
-   "build": "7ec032f",
+   "build": "d3457bf",
    "steps": [
     {
      "i": 0,
      "action": "init",
      "focus": "BODY",
-     "diff": [
-      "motion"
-     ],
-     "motion": [
-      [
-       "animation 360"
-      ],
-      []
-     ]
+     "diff": []
     },
     {
      "i": 1,
@@ -266,26 +237,18 @@
      "diff": []
     }
    ],
-   "status": "불일치"
+   "status": "미검증"
   },
   {
    "id": "P235.T013.menu.Appearance2",
    "parent": "P235.T013.click",
-   "build": "7ec032f",
+   "build": "d3457bf",
    "steps": [
     {
      "i": 0,
      "action": "init",
      "focus": "BODY",
-     "diff": [
-      "motion"
-     ],
-     "motion": [
-      [
-       "animation 360"
-      ],
-      []
-     ]
+     "diff": []
     },
     {
      "i": 1,
@@ -369,20 +332,7 @@
      "i": 14,
      "action": "key|ArrowRight|420",
      "focus": "System",
-     "diff": [
-      "motion"
-     ],
-     "motion": [
-      [
-       "animation 160",
-       "animation 280",
-       "color 120"
-      ],
-      [
-       "animation 160",
-       "animation 280"
-      ]
-     ]
+     "diff": []
     },
     {
      "i": 15,
@@ -397,26 +347,18 @@
      "diff": []
     }
    ],
-   "status": "불일치"
+   "status": "미검증"
   },
   {
    "id": "P235.T013.menu.Language0",
    "parent": "P235.T013.click",
-   "build": "7ec032f",
+   "build": "d3457bf",
    "steps": [
     {
      "i": 0,
      "action": "init",
      "focus": "BODY",
-     "diff": [
-      "motion"
-     ],
-     "motion": [
-      [
-       "animation 360"
-      ],
-      []
-     ]
+     "diff": []
     },
     {
      "i": 1,
@@ -509,26 +451,18 @@
      "diff": []
     }
    ],
-   "status": "불일치"
+   "status": "미검증"
   },
   {
    "id": "P235.T013.menu.Language1",
    "parent": "P235.T013.click",
-   "build": "7ec032f",
+   "build": "d3457bf",
    "steps": [
     {
      "i": 0,
      "action": "init",
      "focus": "BODY",
-     "diff": [
-      "motion"
-     ],
-     "motion": [
-      [
-       "animation 360"
-      ],
-      []
-     ]
+     "diff": []
     },
     {
      "i": 1,
@@ -627,26 +561,18 @@
      "diff": []
     }
    ],
-   "status": "불일치"
+   "status": "미검증"
   },
   {
    "id": "P235.T013.menu.Language2",
    "parent": "P235.T013.click",
-   "build": "7ec032f",
+   "build": "d3457bf",
    "steps": [
     {
      "i": 0,
      "action": "init",
      "focus": "BODY",
-     "diff": [
-      "motion"
-     ],
-     "motion": [
-      [
-       "animation 360"
-      ],
-      []
-     ]
+     "diff": []
     },
     {
      "i": 1,
@@ -751,26 +677,18 @@
      "diff": []
     }
    ],
-   "status": "불일치"
+   "status": "미검증"
   },
   {
    "id": "P235.T013.menu.Language3",
    "parent": "P235.T013.click",
-   "build": "7ec032f",
+   "build": "d3457bf",
    "steps": [
     {
      "i": 0,
      "action": "init",
      "focus": "BODY",
-     "diff": [
-      "motion"
-     ],
-     "motion": [
-      [
-       "animation 360"
-      ],
-      []
-     ]
+     "diff": []
     },
     {
      "i": 1,
@@ -857,26 +775,18 @@
      "diff": []
     }
    ],
-   "status": "불일치"
+   "status": "미검증"
   },
   {
    "id": "P235.T013.menu.accountReverse",
    "parent": "P235.T013.click",
-   "build": "7ec032f",
+   "build": "d3457bf",
    "steps": [
     {
      "i": 0,
      "action": "init",
      "focus": "BODY",
-     "diff": [
-      "motion"
-     ],
-     "motion": [
-      [
-       "animation 360"
-      ],
-      []
-     ]
+     "diff": []
     },
     {
      "i": 1,
@@ -915,26 +825,18 @@
      "diff": []
     }
    ],
-   "status": "불일치"
+   "status": "미검증"
   },
   {
    "id": "P235.T000.menu.teamReverse",
    "parent": "P235.T000.click",
-   "build": "7ec032f",
+   "build": "d3457bf",
    "steps": [
     {
      "i": 0,
      "action": "init",
      "focus": "BODY",
-     "diff": [
-      "motion"
-     ],
-     "motion": [
-      [
-       "animation 360"
-      ],
-      []
-     ]
+     "diff": []
     },
     {
      "i": 1,
@@ -973,7 +875,7 @@
      "diff": []
     }
    ],
-   "status": "불일치"
+   "status": "미검증"
   },
   {
    "id": "P235.T043.doc.block",
