@@ -11482,6 +11482,9 @@ import {
   FilterHorizontalIcon,
   Mic01Icon,
   Copy01Icon,
+  Scissor01Icon,
+  ClipboardPasteIcon,
+  Sorting01Icon,
   ArrowRight01Icon,
   DashboardSquare01Icon,
   Clock01Icon,
@@ -14577,6 +14580,117 @@ const sheetData = () =>
       fmt: j && k === 3 ? "Currency" : "General",
     })),
   );
+function SheetMenu({ point, col, cell, close, act, multipleRows, multipleCols }) {
+  const root = useRef(null), items = useRef([]), children = useRef([]);
+  const timer = useRef(null);
+  const icons = [Scissor01Icon, Copy01Icon, ClipboardPasteIcon, Add01Icon, Delete02Icon, Sorting01Icon, TextFontIcon];
+  const [branch, Branch] = state(-1);
+  const focusChild = useRef(false);
+  useLayoutEffect(() => {
+    if (branch >= 0 && focusChild.current)
+      children.current[0]?.focus({preventScroll:true});
+    focusChild.current = false;
+  }, [branch]);
+  const labels = ["Cut Ctrl+X", "Copy Ctrl+C", "Paste Ctrl+V", "Insert", "Delete", "Sort", "Format"];
+  const choices = {
+    3: ["Row above", "Row below", "Column left", "Column right"],
+    4: ["Clear contents ⌫", multipleRows ? "Delete rows" : "Delete row", multipleCols ? "Delete columns" : "Delete column"],
+    5: ["A to Z by " + col, "Z to A by " + col],
+    6: ["Bold Ctrl+B", "General", "Number", "Percent", "Currency"],
+  };
+  const focus = n => n?.focus({ preventScroll:true });
+  useLayoutEffect(() => {
+    focus(items.current[0]);
+    const outside = e => {
+      if (!root.current?.contains(e.target)) close(false);
+    };
+    document.addEventListener("pointerdown",outside,true);
+    return () => {
+      clearTimeout(timer.current);
+      document.removeEventListener("pointerdown",outside,true);
+    };
+  }, [point]);
+  function hover(e, i) {
+    clearTimeout(timer.current);
+    focus(e.currentTarget);
+    timer.current = setTimeout(() => Branch(choices[i] ? i : -1), choices[i] ? 100 : 190);
+  }
+  function open(index, move) {
+    if (!choices[index]) return act(index);
+    clearTimeout(timer.current);
+    focusChild.current = move && branch !== index;
+    Branch(index);
+  }
+  function keys(e, index, sub = false) {
+    clearTimeout(timer.current);
+    const key = e.key;
+    e.stopPropagation();
+    if (key === "Tab") return close();
+    e.preventDefault();
+    const group = sub ? children.current : items.current;
+    const n = sub ? choices[branch].length : labels.length;
+    const dest = {
+      Home:0, End:n-1, ArrowDown:(index+1)%n, ArrowUp:(index+n-1)%n,
+    }[key];
+    if (dest !== undefined) {
+      if (!sub) Branch(-1);
+      focus(group[dest]);
+    } else if (key === "Escape" || key === "ArrowLeft") {
+      if (sub || (key === "ArrowLeft" && branch >= 0)) {
+        focus(items.current[branch]);
+        Branch(-1);
+      } else if (key === "Escape") close();
+    } else if (key === "ArrowRight" && !sub && choices[index]) open(index,true);
+    else if (key === "Enter" || key === " ") {
+      if (sub) act(branch,index);
+      else open(index,true);
+    }
+  }
+  return (
+    <div className="wtContext" role="menu" ref={root} aria-label={point.label}
+      style={{left:point.x,top:point.y}} onContextMenu={e=>e.preventDefault()}>
+      {labels.map((name,i) => (
+        <div key={i} className="wtContextRow">
+          <button role="menuitem" tabIndex={-1} ref={el=>items.current[i]=el}
+            aria-haspopup={choices[i] ? "menu" : undefined}
+            aria-expanded={choices[i] ? branch === i : undefined}
+            onMouseEnter={e=>hover(e,i)}
+            onKeyDown={e=>keys(e,i)}
+            onClick={()=>open(i,false)}>
+            <HugeiconsIcon icon={icons[i]} aria-hidden="true" size={13} strokeWidth={1.65} />
+            {name.split(" ")[0]}
+            {choices[i] ? <G n={21} z={12} /> : <small>{name.split(" ")[1]}</small>}
+          </button>
+          {branch === i && (
+            <div className="wtContextChild" role="menu" aria-label={name} data-flip={point.flip}>
+              {choices[i].map((label,j) => (
+                <button key={label} ref={el=>children.current[j]=el}
+                  role={i===6?"menuitemcheckbox":"menuitem"} tabIndex={-1}
+                  aria-checked={i===6 ? (j===0?cell.bold:cell.fmt===label) : undefined}
+                  onMouseEnter={e=>{
+                    focus(e.currentTarget);
+                    const bounds = root.current.closest(".xu").getBoundingClientRect();
+                    if (e.clientX > bounds.right || e.clientX < bounds.left)
+                      timer.current = setTimeout(() => close(false), 12);
+                  }}
+                  onMouseDown={()=>clearTimeout(timer.current)}
+                  onKeyDown={e=>keys(e,j,true)}
+                  onClick={()=>act(i,j)}>
+                  {i===6 && j===0 && <HugeiconsIcon icon={TextBoldIcon} aria-hidden="true" size={13} />}
+                  {label.split(" Ctrl+")[0].replace(" ⌫","")}
+                  {label.endsWith("⌫") && <small>⌫</small>}
+                  {label.includes(" Ctrl+") && <small>Ctrl+B</small>}
+                  {i===6 && (j===0?cell.bold:cell.fmt===label) &&
+                    <HugeiconsIcon icon={Tick02Icon} aria-hidden="true" size={14} />}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
 function ToolEditor({ item, current, flat }) {
   const uid = useId(),
     [linkAddress, LinkAddress] = state(""),
@@ -14598,6 +14712,7 @@ function ToolEditor({ item, current, flat }) {
     [pressed, Press] = state([]),
     [summary, Summary] = state("");
   const [edge, Edge] = state(null);
+  const [context, Context] = state(null);
   const drag = useRef(null), pendingCut = useRef(null), typing = useRef(false);
   const rows = history[step],
     [r, c] = clampCell(rows, at),
@@ -14682,6 +14797,7 @@ function ToolEditor({ item, current, flat }) {
       }
     }
     if (!current && sheet) {
+      Context(null);
       Stack([rows]);
       Step(0);
       EditingCell(false);
@@ -14852,9 +14968,54 @@ function ToolEditor({ item, current, flat }) {
   function pasteClipboard() {
     navigator.clipboard?.readText().then(pasteCells).catch(() => Say("Could not paste"));
   }
+  function contextMenu(e, keyboard = false) {
+    if (editingCell) return;
+    const pos = keyboard ? [r,c] : cellAt(e.target);
+    if (!pos) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (!selectedCell(...pos)) dragRange(pos,pos);
+    const frame = table.current.closest(".xu");
+    const box = frame.getBoundingClientRect();
+    const scale = box.width / frame.offsetWidth;
+    const active = table.current.querySelector("[data-active=true]").getBoundingClientRect();
+    const grid = table.current.getBoundingClientRect();
+    // The menu is anchored in the scaled workspace, with an inset from the table.
+    const x = (grid.left - box.left + (keyboard ? active.left + 11 - grid.left : e.clientX - grid.left) * .84) / scale + 1;
+    const y = (grid.top - box.top + (keyboard ? active.bottom - grid.top : e.clientY - grid.top) * .84) / scale + 106;
+    Context({
+      x:Math.min(frame.offsetWidth-148,Math.max(4,x)),
+      y:Math.min(frame.offsetHeight-220,Math.max(4,y+1)),
+      label:cellName(...clampCell(rows,pos)),
+      flip:frame.offsetWidth - x < 185 || window.innerWidth - (x*scale + box.left) < 378*scale,
+    });
+  }
+  function closeContext(restore = true) {
+    Context(null);
+    if (restore) table.current?.focus({ preventScroll:true });
+  }
+  function contextAction(group,index) {
+    closeContext();
+    if (group < 2) copyCells(group === 0);
+    if (group === 2) pasteClipboard();
+    if (group === 3) changeGrid(index < 2 ? 0 : 1, index % 2 === 1);
+    if (group === 4) {
+      if (!index) rangeEdit(v=>v.text="", "Cleared");
+      else changeGrid(index+1);
+    }
+    if (group === 5) run(index + 4);
+    if (group === 6) {
+      if (!index) run(2);
+      else {
+        const label = opts["Number format"][index-1];
+        rangeEdit(v=>v.fmt=label,label+" format");
+      }
+    }
+  }
   function gridKey(e) {
     if (editingCell || e.nativeEvent.isComposing) return;
     const k = e.key, mod = e.ctrlKey || e.metaKey, lower = k.toLowerCase();
+    if (k === "ContextMenu" || (k === "F10" && e.shiftKey)) return contextMenu(e,true);
     if (mod && ["c","x","v"].includes(lower) && navigator.clipboard) {
       e.preventDefault();
       if (lower === "v") pasteClipboard();
@@ -15074,18 +15235,29 @@ function ToolEditor({ item, current, flat }) {
     if (menu === "Number format") {
       rangeEdit(b => b.fmt = label, label + " format");
       table.current?.focus({preventScroll:true});
-    } else {
-      const insert = j < 2, axis = j % 2, index = axis ? c : r;
-      const notice = ["Row inserted above " + (r+1), "Column inserted left of " + col,
-        "Row " + (r+1) + " deleted", "Column " + col + " deleted"][j];
-      if (!insert && (axis ? rows[0].length : rows.length) === 1) {
-        table.current?.focus();
-        return;
-      }
-      const next = save(a => reshape(a,axis,index,insert), notice);
-      const pos = [r + Number(j === 0), c + Number(j === 1)];
-      selectCells(pos,pos,next);
+    } else changeGrid(j);
+  }
+  function changeGrid(j, after = false) {
+    const insert = j < 2, axis = j % 2;
+    const lo = [Math.min(r,ey), Math.min(c,ex)], hi = [Math.max(r,ey), Math.max(c,ex)];
+    const index = after ? hi[axis] + 1 : lo[axis];
+    const count = insert ? 1 : hi[axis] - lo[axis] + 1;
+    const notice = [
+      after ? "Row inserted below " + (hi[0]+1) : "Row inserted above " + (lo[0]+1),
+      after ? "Column inserted right of " + sheetCol(hi[1]) : "Column inserted left of " + sheetCol(lo[1]),
+      (count === 1 ? "Row " : "Rows " + (lo[0]+1) + " to ") + (hi[0]+1) + " deleted",
+      (count === 1 ? "Column " : "Columns " + sheetCol(lo[1]) + " to ") + sheetCol(hi[1]) + " deleted",
+    ][j];
+    if (!insert && (axis ? rows[0].length : rows.length) <= count) {
+      table.current?.focus();
+      return;
     }
+    const next = save(a => {
+      for (let n=0; n<count; n++) reshape(a,axis,index,insert);
+    }, notice);
+    if (!insert) return selectCells(lo,lo,next);
+    const dy = Number(!after && j === 0), dx = Number(!after && j === 1);
+    selectCells([r+dy,c+dx],[ey+dy,ex+dx],next);
   }
   function keys(e, j) {
     const k = e.key;
@@ -15259,6 +15431,7 @@ function ToolEditor({ item, current, flat }) {
             aria-label={title + ", sheet"}
             onKeyDown={gridKey}
             onMouseDown={startDrag}
+            onContextMenu={e=>contextMenu(e)}
             onMouseOver={moveDrag}
             onMouseUp={() => drag.current = null}
             onCopy={e => copyCells(false,e)}
@@ -15348,6 +15521,8 @@ function ToolEditor({ item, current, flat }) {
               </tbody>
             </table>
           </div>
+          {context && <SheetMenu point={context} col={col} cell={cell} close={closeContext} act={contextAction}
+            multipleRows={ey!==r} multipleCols={ex!==c} />}
         </>
       ) : (
         <>

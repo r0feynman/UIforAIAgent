@@ -372,6 +372,8 @@ function App() {
     function key(e) {
       if (
         e.defaultPrevented ||
+        (e.target === document.body && e.key === "Escape" &&
+          document.querySelector(".detail .layout235:hover .wtGrid")) ||
         e.target.closest(
           "input,textarea,select,[contenteditable],[role=dialog]",
         ) ||
