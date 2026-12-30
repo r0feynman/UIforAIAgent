@@ -31369,7 +31369,7 @@ main.wrap > footer {
 }
 .xu .wtLayout .workspaceAccount .workspaceMenu.secNested.teamWorkspaceSub {
   top: 361px !important;
-  width: 244px;
+  width: 246px;
   gap: 2px;
   padding: 6px;
 }
@@ -31532,6 +31532,7 @@ main.wrap > footer {
   animation: wtMenuEnter 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .xu .wtLayout .workspaceAccount .workspaceMenu.secNested {
+  width: 246px;
   animation: wtMenuEnter 160ms ease-out;
 }
 .xu .wtLayout .workspaceAccount .secNested .xbtn.row[aria-checked=true] > svg:last-child {
@@ -31545,7 +31546,7 @@ main.wrap > footer {
   color: #111;
 }
 .xu .wtLayout .secAccount [aria-haspopup] > svg:last-child {
-  transition: transform 180ms;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .xu .wtLayout .teamWorkspace [aria-haspopup]:focus > svg:last-child,
 .xu .wtLayout .secAccount:not(.teamWorkspace) [aria-expanded=true] > svg:last-child {
@@ -31838,4 +31839,56 @@ main.wrap > footer {
 }
 .xu .wtLayout .secBackdrop {
   background: rgba(0, 0, 0, 0.12);
+}
+.xu .wtLayout .xnav .xbtn[aria-label="affectui"],
+.xu .wtLayout .wtQuery input {
+  color: var(--shell-active);
+}
+.xu .wtLayout .xnav .xbtn.row[aria-label="Search… ⌘K"]:hover {
+  background-color: white;
+}
+.xu .wtLayout .xnav .xbtn.row[aria-label="New chat"]:hover {
+  background-color: rgba(0, 0, 0, 0.055);
+}
+.xu .wtLayout .wtNews button:first-of-type:hover {
+  background-color: var(--shell-hover);
+}
+.xu .wtLayout .wtNews button:last-of-type:hover {
+  background-color: rgb(250, 250, 250);
+}
+.xu .wtLayout .wtWelcome .wtIntro:is(button, :hover) {
+  color: var(--shell-label);
+}
+.xu .wtLayout .wtPanel .wtSlot button[role="tab"][aria-selected="true"] {
+  background-color: transparent;
+  color: var(--shell-active);
+}
+.xu .wtLayout .wtPanel .wtSlot button[aria-selected="true"] + button {
+  color: var(--shell-muted);
+}
+.xu .wtLayout .wtPanel .wtSlot button[role="tab"] + button:hover {
+  color: var(--shell-active);
+  background-color: var(--shell-hover);
+}
+.xu .wtLayout .wtRow > button:last-child:not(:hover, :focus-visible) {
+  color: rgba(0, 0, 0, 0.27);
+}
+.xu .wtLayout .railGrip {
+  color: var(--shell-label);
+  background: transparent;
+  opacity: 1;
+  transition: none;
+}
+.xu .wtLayout .railGrip::after {
+  content: "";
+  position: absolute;
+  inset: 0 4px;
+  background: #008aff;
+  border-radius: 2px;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+.xu .wtLayout .railGrip:is(:hover, :active, :focus-visible)::after {
+  opacity: 1;
+  transition-delay: 100ms;
 }

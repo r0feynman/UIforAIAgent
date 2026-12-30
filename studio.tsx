@@ -11452,6 +11452,16 @@ import { CodeBlock } from "./affectui-source/components/code-block-clean";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   Search01Icon,
+  Undo02Icon,
+  Redo02Icon,
+  TextBoldIcon,
+  TextItalicIcon,
+  TextUnderlineIcon,
+  TextIcon,
+  TextFontIcon,
+  SortByUp01Icon,
+  SortByDown01Icon,
+  Table01Icon,
   Folder01Icon,
   Home01Icon,
   Add01Icon,
@@ -14655,8 +14665,8 @@ function ToolEditor({ item, current, flat }) {
         "More formatting",
       ];
   const icons = sheet
-    ? ["↶", "↷", "B", "Aa⌄", "A↓", "Z↓", "▦⌄"]
-    : ["↶", "↷", "T⌄", "B", "I", "U", "🔗", "···⌄"];
+    ? [Undo02Icon, Redo02Icon, TextBoldIcon, TextFontIcon, SortByUp01Icon, SortByDown01Icon, Table01Icon]
+    : [Undo02Icon, Redo02Icon, TextIcon, TextBoldIcon, TextItalicIcon, TextUnderlineIcon, Link01Icon, MoreHorizontalIcon];
   const opts = {
     "Block style": ["Text", "Heading 1", "Heading 2", "Heading 3", "Quote"],
     "More formatting": [
@@ -14946,7 +14956,8 @@ function ToolEditor({ item, current, flat }) {
               onFocus={() => Tool(j)}
               onClick={() => run(j)}
             >
-              {icons[j]}
+              <HugeiconsIcon icon={icons[j]} size={14} strokeWidth={1.65} aria-hidden="true" />
+              {opts[name] && <G n={15} z={9} />}
             </button>
             {menu === name &&
               (name === "Link" ? (
@@ -41513,7 +41524,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
       return;
     }
     const preferred =
-      connect && ["Language", "Appearance"].includes(menu)
+      (connect || demoShell) && ["Language", "Appearance"].includes(menu)
         ? buttons[0]
         : buttons.find((b) => b.getAttribute("aria-checked") === "true") ||
           buttons[0];
