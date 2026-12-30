@@ -31932,7 +31932,8 @@ main.wrap > footer {
   inset: 3px auto auto 1px;
   background: white;
   cursor: pointer;
-  border: 1px solid currentColor;
+  box-shadow: inset 0 0 0 1px currentColor;
+  transition: background-color 120ms ease, box-shadow 120ms ease;
   border-radius: 3px;
   width: 14px;
   height: 14px;
@@ -31942,7 +31943,7 @@ main.wrap > footer {
 }
 .xu .wtLayout .wtDoc ul[data-check] > li[data-done] { color: rgb(0 0 0 / 45%); text-decoration: line-through; }
 .xu .wtLayout .wtDoc ul[data-check] > li[data-done]::before {
-  content: "✓"; color: white; background: rgb(0 0 0 / 88%); border-color: transparent;
+  content: "✓"; color: white; background: rgb(0 0 0 / 88%); box-shadow: none;
 }
 .xu .wtLayout .wtDoc {
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -32009,7 +32010,7 @@ main.wrap > footer {
 }
 .xu .wtLayout .wtGrid th { background: rgb(0 0 0 / 2.4%); cursor: pointer; }
 .xu .wtLayout .wtGrid th[data-sel=true] { background: rgb(0 96 226 / 10%); }
-.xu .wtLayout .wtGrid th:first-child { background: white; }
+.xu .wtLayout .wtGrid th:first-child { position: sticky; left: 0; z-index: 1; background: white; }
 .xu .wtLayout .wtGrid th {
   transition: background-color 80ms ease, color 80ms ease;
   color: rgb(0 0 0 / 45%);
@@ -32035,10 +32036,10 @@ main.wrap > footer {
 .xu .wtLayout .wtContext { animation: wtContextEnter 120ms linear; }
 .xu .wtLayout .wtContextRow { position: relative; }
 .xu .wtLayout .wtContextRow:nth-child(4),
-.xu .wtLayout .wtContextChild button:nth-child(2):is([role=menuitemcheckbox],:nth-last-child(2)) {
+.xu .wtLayout .wtContextChild button:nth-of-type(2):is([role=menuitemcheckbox],:nth-last-of-type(2)) {
   margin-top: 9px;
 }
-.xu .wtLayout .wtContextRow:nth-child(4)::before {
+.xu .wtLayout .wtContextRow > .wtMenuDivider {
   content: "";
   position: absolute;
   top: -5px;
@@ -32087,7 +32088,16 @@ main.wrap > footer {
   color: #aaa;
   font-size: 11px;
 }
-.xu .wtLayout .wtContextChild:has(> button:nth-child(4):last-child) button:nth-child(3) { margin-top: 9px; }
+.xu .wtLayout .wtContextChild:has(> button:nth-of-type(4):last-child) button:nth-of-type(3) { margin-top: 9px; }
+.xu .wtLayout .wtContextChild > .wtMenuDivider {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 34px;
+  height: 1px;
+  background: #eee;
+}
+.xu .wtLayout .wtContextChild > .wtMenuDivider:nth-child(3) { top: 64px; }
 .xu .wtLayout .wtContextChild button[aria-checked=true] > svg:last-child { margin-left:auto; }
 .xu .wtLayout .wtGrid :is(td,th) { height: 23.45px; padding-block: 2px; line-height: 15px; }
 .xu .wtLayout .wtGrid th { font-size: 10px; }
@@ -32101,8 +32111,7 @@ main.wrap > footer {
   outline-offset: -1px;
 }
 @keyframes wtContextEnter {
-  from { opacity: 0; transform: scale(.98); }
-  45% { opacity: .85; transform: scale(.997); }
+  from { opacity: 0; transform: scale(.98); animation-timing-function: ease; }
   to { opacity: 1; transform: scale(1); }
 }
 .xu .wtLayout .wtGrid { padding-top: 1px; }

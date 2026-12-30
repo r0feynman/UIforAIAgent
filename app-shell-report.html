@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#235 App Shell · 검증 기록</title>
+<style>
+*{box-sizing:border-box}html{color:#182534;background:#fafafa;font:15px/1.6 'Pretendard','Malgun Gothic',system-ui,sans-serif;word-break:keep-all}
+body{margin:0}main{max-width:1150px;margin:auto;padding:26px 28px 80px}a{color:#164b82;text-underline-offset:3px}
+nav,.tools,.stats,summary{display:flex;gap:14px;align-items:center;flex-wrap:wrap}nav{justify-content:space-between}
+nav a{font-size:14px;text-decoration:none}nav a:hover{text-decoration:underline}
+h1{font-size:clamp(26px,4vw,42px);margin:34px 0 5px;letter-spacing:-.045em}p{margin:6px 0;color:#536273}
+.badge{background:#fcebc9;color:#7b5104;padding:4px 10px;border-radius:5px;font-size:13px;font-weight:600}
+.stats{margin:22px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#dfe3e7;border:1px solid #dfe3e7;border-radius:10px;overflow:hidden}
+.stats div{padding:15px 20px;background:white;color:#617081;font-size:13px}.stats b{display:block;font-size:27px;color:#143858;line-height:1.3;font-variant-numeric:tabular-nums}
+.tools{margin:16px 0;gap:8px}button,select,input{background:white;color:#182534;border:1px solid #cbd1d8;border-radius:7px;font:inherit;padding:8px 13px}
+button,select,summary{cursor:pointer}button[aria-pressed=true]{background:#12395e;color:white;border-color:#12395e}
+input{flex:1;min-width:170px}summary{padding:12px 14px;list-style:none;gap:9px}summary:before{content:"›";font-size:20px;color:#62778c}
+details[open]>summary:before{transform:rotate(90deg)}summary::-webkit-details-marker{display:none}
+details{border-bottom:1px solid #e4e8ed;background:white}details[open]{border:1px solid #c0cfdd;margin-block:8px;border-radius:8px;overflow:hidden}
+summary:hover{background:#f1f6fc}summary strong{flex:1;min-width:150px;overflow-wrap:anywhere;word-break:break-word}small,code{color:#546778;font-size:13px}
+em{font-style:normal;font-size:13px;color:#48617a}.diff{color:#a53d19}.inner{padding:0 16px 18px;overflow:auto;font-size:14px}table{border-collapse:collapse;width:100%;min-width:590px}td,th{text-align:left;vertical-align:top;padding:8px;border-bottom:1px solid #edf0f4}th{background:#f6f8fa}td{max-width:310px;overflow-wrap:anywhere;word-break:break-word}td:nth-child(1){width:35px}
+small{display:block;margin:10px 0}.inner code{white-space:pre-wrap;overflow-wrap:anywhere}.links{display:flex;gap:16px;margin:24px 0;font-size:14px}
+@media(max-width:700px){main{padding:15px}.stats{grid-template-columns:1fr 1fr}summary{font-size:14px;gap:6px}.tools input{flex-basis:100%}summary code{max-width:100%;overflow-wrap:anywhere}summary strong{flex-basis:72%}}
+</style>
+<main>
+<nav><a href="index.html#app-shell">← 갤러리에서 직접 조작</a><span class="badge">승인 보류</span></nav>
+<h1>#235 App Shell</h1>
+<p>검증 계획의 각 검사와 원본·로컬에서 실제로 비교한 경로를 확인할 수 있습니다. 경로마다 비교한 빌드를 표시합니다.</p>
+<div class="stats" id="stats"></div>
+<p>관찰 시점은 조작 직후나 초기 상태를 기록한 횟수입니다. 차이가 검출되지 않은 시점도 반복·화면 크기·프레임 검증이 남아 있습니다.</p>
+<div class="tools"><button id="routes" aria-pressed="true">비교 경로</button><button id="checks" aria-pressed="false">계획 검사표</button>
+<select id="mode" aria-label="검증 판정"><option value="">모든 판정</option><option>불일치</option><option>미검증</option></select>
+<input type="search" id="query" aria-label="검사 검색" placeholder="항목명, 키, 경로 ID 검색"></div>
+<small id="count" aria-live="polite"></small>
+<section id="list"></section>
+<div class="links"><a href="verification/app-shell/ledger.csv" download>검사표 CSV</a><a href="verification/app-shell/paths.json">비교 기록 JSON</a><a href="https://github.com/r0feynman/UIforAIAgent/tree/main/verification/app-shell">검증 문서</a></div>
+</main>
+<!--evidence-->
+<script>
+const {rows,cases}=JSON.parse(document.querySelector('#evidence').textContent);
+const find=s=>document.getElementById(s);
+const make=(tag,text='',cls='')=>{let el=document.createElement(tag);el.textContent=text;el.className=cls;return el};
+const kinds={grid:'표 편집',doc:'문서 편집',menu:'계정·작업공간',prose:'링크·체크리스트',advanced:'표 추가 조작',context:'우클릭 메뉴',actions:'우클릭 하위 메뉴'};
+const fields={focus:'초점',focusIndex:'초점 순번',control:'컨트롤',controls:'컨트롤',values:'표시값',menu:'메뉴',motion:'모션 설정',input:'입력 이벤트',events:'이벤트',ref:'셀 참조',weight:'글자 굵기',hint:'상태 안내',selected:'선택',selection:'선택 범위',active:'활성 셀',code:'본문 태그',list:'목록',unobserved:'관찰 누락'};
+const records=cases.map(c=>({...c,label:(kinds[c.id.split('.')[2]]||'')+' · '+c.id.split('.').at(-1)}));
+for(const [n,label] of [[rows.length,'계획 검사'],[rows.filter(r=>r[4]==='일치').length,'최종 일치'],[cases.length,'비교 경로'],[cases.reduce((n,c)=>n+c.steps.length,0),'관찰 시점']]){
+  const box=make('div',label);box.prepend(make('b',n.toLocaleString('ko-KR')));find('stats').append(box);
+}
+let route=true;
+function show(mode,term=''){
+  route=mode;find('query').value=term;find('mode').value='';draw();
+}
+function draw(){
+ const q=find('query').value.trim().toLowerCase(),filter=find('mode').value,list=find('list');
+ find('checks').setAttribute('aria-pressed',!route);find('routes').setAttribute('aria-pressed',route);
+ list.replaceChildren();
+ for(const item of route?records:rows){
+   const id=route?item.id:item[0],status=route?item.status:item[4];
+   if(filter&&filter!==status||q&&!JSON.stringify(item).toLowerCase().includes(q))continue;
+   const d=make('details'),h=make('summary'),body=make('div','','inner');
+   h.append(make('strong',route?item.label:item[2]+' · '+item[3]),make('code',id),make('em',status,status==='불일치'?'diff':''));
+   d.append(h,body);list.append(d);
+   d.addEventListener('toggle',()=>{
+    if(!d.open||body.childNodes.length)return;
+    if(!route){
+      body.append(make('p',item[5]||'기록된 근거 없음'),make('p','남은 검증　'+item[6]));
+      if(cases.some(c=>c.parent===id)){let b=make('button','연결된 비교 경로');b.onclick=()=>show(true,id);body.append(b)}
+      return;
+    }
+    const meta=make('p','빌드 '+item.build+'　·　'+item.steps.length+'시점　');
+    if(item.parent){const link=make('button',item.parent+' 검사 보기');link.onclick=()=>show(false,item.parent);meta.append(link)}
+    body.append(meta);
+    if(item.synthetic)body.append(make('p','격리된 메모리에서 합성 입력으로 검사했습니다. 실제 운영체제 클립보드는 검증하지 않았습니다.'));
+    const table=make('table'),head=make('tr');
+    for(const label of ['순서','실행','원본 초점','검출한 차이'])head.append(make('th',label));
+    table.append(head);
+    for(const s of item.steps){
+      const tr=make('tr'),diff=make('td',s.diff.map(k=>fields[k]||k).join(' · ')||'—',s.diff.length?'diff':'');
+      if(s.localFocus)diff.append(make('small','로컬 초점　'+s.localFocus));
+      if(s.motion)diff.append(make('small','원본　'+(s.motion[0]?.join(', ')||'미검출')+'　/　로컬　'+(s.motion[1]?.join(', ')||'미검출')));
+      if(s.excluded)diff.append(make('small',s.excluded+' 제외'));
+      tr.append(make('td',s.i),make('td',s.action.replaceAll('|',' · ')),make('td',s.focus||'—'),diff);table.append(tr);
+    }
+    body.append(table);
+   });
+ }
+ find('count').textContent=list.childElementCount+'개 표시 중';
+}
+find('query').oninput=draw;find('mode').onchange=draw;
+find('routes').onclick=()=>show(true);find('checks').onclick=()=>show(false);
+draw();
+</script></html>

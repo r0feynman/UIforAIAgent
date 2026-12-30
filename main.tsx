@@ -10,7 +10,12 @@ function MotionDetails({ index }) {
   return (
     <>
       <small>{data.note}</small>
-      {__AUDIT__ && (
+      {index === 235 && (
+        <a href="app-shell-checks.html" target="_blank" rel="noopener">
+          App Shell 검증 기록 ↗
+        </a>
+      )}
+      {__AUDIT__ && index !== 235 && (
         <a
           href={"interactions.html#" + pro[index].key}
           target="_blank"
@@ -372,8 +377,8 @@ function App() {
     function key(e) {
       if (
         e.defaultPrevented ||
-        (e.target === document.body && e.key === "Escape" &&
-          document.querySelector(".detail .layout235:hover .wtGrid")) ||
+        (e.target === document.body && e.key === "Escape" && view?.key === "app-shell" &&
+          document.querySelector(".detail .wtGrid")) ||
         e.target.closest(
           "input,textarea,select,[contenteditable],[role=dialog]",
         ) ||

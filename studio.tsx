@@ -14651,6 +14651,7 @@ function SheetMenu({ point, col, cell, close, act, multipleRows, multipleCols })
       style={{left:point.x,top:point.y}} onContextMenu={e=>e.preventDefault()}>
       {labels.map((name,i) => (
         <div key={i} className="wtContextRow">
+          {i===3 && <span role="separator" className="wtMenuDivider" />}
           <button role="menuitem" tabIndex={-1} ref={el=>items.current[i]=el}
             aria-haspopup={choices[i] ? "menu" : undefined}
             aria-expanded={choices[i] ? branch === i : undefined}
@@ -14659,11 +14660,13 @@ function SheetMenu({ point, col, cell, close, act, multipleRows, multipleCols })
             onClick={()=>open(i,false)}>
             <HugeiconsIcon icon={icons[i]} aria-hidden="true" size={13} strokeWidth={1.65} />
             {name.split(" ")[0]}
-            {choices[i] ? <G n={21} z={12} /> : <small>{name.split(" ")[1]}</small>}
+            {choices[i] ? <HugeiconsIcon icon={ArrowRight01Icon} size={12} aria-hidden="true"/> : <small>{name.split(" ")[1]}</small>}
           </button>
           {branch === i && (
             <div className="wtContextChild" role="menu" aria-label={name} data-flip={point.flip}>
               {choices[i].map((label,j) => (
+                <React.Fragment key={label}>
+                {((i===3 && j===2) || ((i===4 || i===6) && j===1)) && <span role="separator" className="wtMenuDivider" />}
                 <button key={label} ref={el=>children.current[j]=el}
                   role={i===6?"menuitemcheckbox":"menuitem"} tabIndex={-1}
                   aria-checked={i===6 ? (j===0?cell.bold:cell.fmt===label) : undefined}
@@ -14683,6 +14686,7 @@ function SheetMenu({ point, col, cell, close, act, multipleRows, multipleCols })
                   {i===6 && (j===0?cell.bold:cell.fmt===label) &&
                     <HugeiconsIcon icon={Tick02Icon} aria-hidden="true" size={14} />}
                 </button>
+                </React.Fragment>
               ))}
             </div>
           )}
@@ -14858,6 +14862,21 @@ function ToolEditor({ item, current, flat }) {
       document.removeEventListener("pointerdown", outside);
     };
   }, [menu]);
+  useLayoutEffect(() => {
+    const grid = table.current;
+    if (!current || !grid) return;
+    const row = grid.querySelector("table").rows[ey+1];
+    const target = row?.cells[ex+1];
+    if (!target) return;
+    const viewport = grid.getBoundingClientRect();
+    const bounds = target.getBoundingClientRect();
+    const inset = row.cells[0].getBoundingClientRect().width;
+    const scale = viewport.width / grid.offsetWidth;
+    const overflow = bounds.right - viewport.right;
+    const underflow = bounds.left - viewport.left - inset;
+    if (overflow > .5) grid.scrollLeft += Math.ceil(overflow/scale);
+    else if (underflow < -.5) grid.scrollLeft += Math.floor(underflow/scale);
+  }, [current,ex,ey]);
   function selectCells(start, end = start, data = rows, focus = true) {
     const a = clampCell(data, start), b = clampCell(data, end);
     const first = cellName(Math.min(a[0],b[0]), Math.min(a[1],b[1]));
@@ -14981,12 +15000,15 @@ function ToolEditor({ item, current, flat }) {
     const active = table.current.querySelector("[data-active=true]").getBoundingClientRect();
     const grid = table.current.getBoundingClientRect();
     // The menu is anchored in the scaled workspace, with an inset from the table.
-    const x = (grid.left - box.left + (keyboard ? active.left + 11 - grid.left : e.clientX - grid.left) * .84) / scale + 1;
+    const rowHeader = pos[1] < 0;
+    const x = (grid.left - box.left + (keyboard ? active.left + 11 - grid.left : e.clientX - grid.left) * .84) / scale + (rowHeader ? -2 : 1);
     const y = (grid.top - box.top + (keyboard ? active.bottom - grid.top : e.clientY - grid.top) * .84) / scale + 106;
     Context({
       x:Math.min(frame.offsetWidth-148,Math.max(4,x)),
       y:Math.min(frame.offsetHeight-220,Math.max(4,y+1)),
-      label:cellName(...clampCell(rows,pos)),
+      label:selectedCell(...pos) ? address : rowHeader
+        ? cellName(pos[0],0) + ":" + cellName(pos[0],rows[0].length - 1)
+        : pos[0]<0 ? cellName(0,pos[1]) + ":" + cellName(rows.length - 1,pos[1]) : cellName(...pos),
       flip:frame.offsetWidth - x < 185 || window.innerWidth - (x*scale + box.left) < 378*scale,
     });
   }
@@ -15432,6 +15454,7 @@ function ToolEditor({ item, current, flat }) {
             onKeyDown={gridKey}
             onMouseDown={startDrag}
             onContextMenu={e=>contextMenu(e)}
+            onScroll={() => { if (context) closeContext(false); }}
             onMouseOver={moveDrag}
             onMouseUp={() => drag.current = null}
             onCopy={e => copyCells(false,e)}

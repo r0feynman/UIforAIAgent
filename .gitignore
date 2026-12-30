@@ -1,5 +1,6 @@
 node_modules/
 index.html
+app-shell-checks.html
 keyboard-results.json
 *.log
 .env*

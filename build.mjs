@@ -1,4 +1,5 @@
 import { rolldown } from "rolldown";
+import "./app-shell-report.mjs";
 import { resolve } from "node:path";
 import {
   existsSync,
