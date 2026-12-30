@@ -42301,9 +42301,11 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
         >
           {demoShell ? (
             <>
+              <span className="wtActionGlyph" aria-hidden="true">
               <HugeiconsIcon icon={[TranslateIcon, PaintBoardIcon, Plug01Icon, Settings01Icon,
                 Download04Icon, Clock01Icon, InformationCircleIcon, Logout01Icon][j]}
-                aria-hidden="true" size={21} strokeWidth={1.45} />
+                aria-hidden="true" size={23.26} strokeWidth={1.45} />
+              </span>
               {s}
               {space}
             </>
@@ -43016,10 +43018,12 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                 else follow([257, 257, 231, 264, 264, 257][j]);
               }}
             >
+              <span className={demoShell ? "wtActionGlyph" : undefined} aria-hidden="true">
               <HugeiconsIcon aria-hidden="true"
                 icon={[UserAdd01Icon, Settings01Icon, Analytics01Icon, CreditCardIcon,
                   MoneySendSquareIcon, UserGroupIcon, InformationCircleIcon, ArrowDataTransferHorizontalIcon][j]}
-                size={21} strokeWidth={1.4} />
+                size={demoShell ? 23.26 : 21} strokeWidth={1.4} />
+              </span>
               {s}
               {space}
               {j > 5 && <HugeiconsIcon aria-hidden="true" icon={ArrowRight01Icon} size={16} />}

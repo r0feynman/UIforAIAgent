@@ -32257,12 +32257,12 @@ main.wrap > footer {
     animation-delay: 440ms;
   }
 }
-.xu .wtLayout .wtThemeGlyph {
+.xu .wtLayout :is(.wtThemeGlyph,.wtActionGlyph) {
   display: inline-flex;
   color: rgb(0 0 0 / 45%);
   transition: color 120ms ease;
 }
-.xu .wtLayout :is(:focus,:hover) > .wtThemeGlyph {
+.xu .wtLayout :is(:focus,:hover,[aria-expanded=true]) > :is(.wtThemeGlyph,.wtActionGlyph) {
   color: rgb(0 0 0 / 88%);
 }
 .xu .wtLayout .wtFolded .xbtn.row[aria-label="Search"] {
@@ -32295,4 +32295,25 @@ main.wrap > footer {
 .xu .wtLayout .wtFolded .wtFoldedTeam ~ .xbtn[aria-label="Expand sidebar"]:is(:hover,:focus-visible) {
   opacity: 1;
   background: var(--card);
+}
+.xu .wtLayout .workspaceMenu.secAccount .wtActionGlyph {
+  width: 23.26px;
+  height: 23.26px;
+  align-items: center;
+  justify-content: center;
+}
+.xu .wtLayout .workspaceMenu.secAccount .wtActionGlyph svg {
+  width: 21.81px;
+  height: 21.81px;
+}
+.xu .wtLayout .workspaceAccount .workspaceMenu.secAccount.teamWorkspace .xbtn.row {
+  color: rgb(0 0 0 / 61%);
+}
+.xu .wtLayout .workspaceAccount .workspaceMenu.secAccount.teamWorkspace .xbtn.row:is(:focus,[aria-expanded=true]) {
+  color: rgb(0 0 0 / 88%);
+}
+.xu .wtLayout .workspaceAccount .workspaceMenu.secAccount .xbtn.row > svg:last-child {
+  height: 20.36px;
+  width: 20.36px;
+  color: rgb(0 0 0 / 27%);
 }
