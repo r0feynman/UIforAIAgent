@@ -1,0 +1,4731 @@
+{
+ "note": "계획의 원래 ID 아래 실제로 조사한 경로와 시점. diff는 관측값이 달랐던 항목이다. 빈 배열은 해당 시점에 비교한 필드의 차이가 없다는 뜻이다. 전체 승인 근거로 사용할 수 없다. motion 순서는 원본, 로컬이다.",
+ "cases": [
+  {
+   "id": "P235.T013.menu.Appearance0",
+   "build": "d8acfc4",
+   "steps": [
+    {
+     "i": 0,
+     "action": "init",
+     "focus": "BODY",
+     "diff": []
+    },
+    {
+     "i": 1,
+     "action": "click|~Alex Morgan|380",
+     "focus": "Language",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 2,
+     "action": "hover|@Appearance|520",
+     "focus": "Appearance",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 3,
+     "action": "click|%System|460",
+     "focus": "AM Alex Morgan",
+     "diff": [
+      "events"
+     ]
+    },
+    {
+     "i": 4,
+     "action": "out||230",
+     "focus": "AM Alex Morgan",
+     "diff": []
+    },
+    {
+     "i": 5,
+     "action": "closeIfOpen||310",
+     "focus": "AM Alex Morgan",
+     "diff": []
+    },
+    {
+     "i": 6,
+     "action": "Enter|~Alex Morgan|380",
+     "focus": "Language",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 7,
+     "action": "key|ArrowDown|150",
+     "focus": "Appearance",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 8,
+     "action": "key|ArrowRight|420",
+     "focus": "System",
+     "diff": [
+      "motion",
+      "controls"
+     ],
+     "motion": [
+      [
+       "animation 160",
+       "animation 280",
+       "color 120"
+      ],
+      [
+       "animation 160",
+       "animation 280"
+      ]
+     ]
+    },
+    {
+     "i": 9,
+     "action": "key|Home|150",
+     "focus": "System",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 10,
+     "action": "key|ArrowDown|170",
+     "focus": "Light",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 11,
+     "action": "key|Enter|460",
+     "focus": "AM Alex Morgan",
+     "diff": []
+    },
+    {
+     "i": 12,
+     "action": "closeIfOpen||310",
+     "focus": "AM Alex Morgan",
+     "diff": []
+    },
+    {
+     "i": 13,
+     "action": "Enter|~Alex Morgan|380",
+     "focus": "Language",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 14,
+     "action": "key|ArrowDown|150",
+     "focus": "Appearance",
+     "diff": [
+      "motion",
+      "controls"
+     ],
+     "motion": [
+      [
+       "color 120",
+       "transform 180"
+      ],
+      [
+       "color 120",
+       "color 91",
+       "transform 180"
+      ]
+     ]
+    },
+    {
+     "i": 15,
+     "action": "key|ArrowRight|420",
+     "focus": "System",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 16,
+     "action": "key|Escape|410",
+     "focus": "Appearance",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 17,
+     "action": "key|Escape|410",
+     "focus": "AM Alex Morgan",
+     "diff": []
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T013.menu.Appearance1",
+   "build": "d8acfc4",
+   "steps": [
+    {
+     "i": 0,
+     "action": "init",
+     "focus": "BODY",
+     "diff": []
+    },
+    {
+     "i": 1,
+     "action": "click|~Alex Morgan|380",
+     "focus": "Language",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 2,
+     "action": "hover|@Appearance|520",
+     "focus": "Appearance",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 3,
+     "action": "click|%Light|460",
+     "focus": "AM Alex Morgan",
+     "diff": [
+      "events"
+     ]
+    },
+    {
+     "i": 4,
+     "action": "out||230",
+     "focus": "AM Alex Morgan",
+     "diff": []
+    },
+    {
+     "i": 5,
+     "action": "closeIfOpen||310",
+     "focus": "AM Alex Morgan",
+     "diff": []
+    },
+    {
+     "i": 6,
+     "action": "Enter|~Alex Morgan|380",
+     "focus": "Language",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 7,
+     "action": "key|ArrowDown|150",
+     "focus": "Appearance",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 8,
+     "action": "key|ArrowRight|420",
+     "focus": "System",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 9,
+     "action": "key|Home|150",
+     "focus": "System",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 10,
+     "action": "key|ArrowDown|170",
+     "focus": "Light",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 11,
+     "action": "key|ArrowDown|170",
+     "focus": "Dark",
+     "diff": [
+      "motion",
+      "controls"
+     ],
+     "motion": [
+      [
+       "color 120",
+       "transform 180"
+      ],
+      [
+       "color 120"
+      ]
+     ]
+    },
+    {
+     "i": 12,
+     "action": "key|Enter|460",
+     "focus": "AM Alex Morgan",
+     "diff": [
+      "motion"
+     ],
+     "motion": [
+      [],
+      [
+       "color 140"
+      ]
+     ]
+    },
+    {
+     "i": 13,
+     "action": "closeIfOpen||310",
+     "focus": "AM Alex Morgan",
+     "diff": []
+    },
+    {
+     "i": 14,
+     "action": "Enter|~Alex Morgan|380",
+     "focus": "Language",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 15,
+     "action": "key|ArrowDown|150",
+     "focus": "Appearance",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 16,
+     "action": "key|ArrowRight|420",
+     "focus": "System",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 17,
+     "action": "key|Escape|410",
+     "focus": "Appearance",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 18,
+     "action": "key|Escape|410",
+     "focus": "AM Alex Morgan",
+     "diff": []
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T013.menu.Appearance2",
+   "build": "d8acfc4",
+   "steps": [
+    {
+     "i": 0,
+     "action": "init",
+     "focus": "BODY",
+     "diff": []
+    },
+    {
+     "i": 1,
+     "action": "click|~Alex Morgan|380",
+     "focus": "Language",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 2,
+     "action": "hover|@Appearance|520",
+     "focus": "Appearance",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 3,
+     "action": "click|%Dark|460",
+     "focus": "AM Alex Morgan",
+     "diff": [
+      "motion",
+      "events"
+     ],
+     "motion": [
+      [],
+      [
+       "color 140"
+      ]
+     ]
+    },
+    {
+     "i": 4,
+     "action": "out||230",
+     "focus": "AM Alex Morgan",
+     "diff": []
+    },
+    {
+     "i": 5,
+     "action": "closeIfOpen||310",
+     "focus": "AM Alex Morgan",
+     "diff": []
+    },
+    {
+     "i": 6,
+     "action": "Enter|~Alex Morgan|380",
+     "focus": "Language",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 7,
+     "action": "key|ArrowDown|150",
+     "focus": "Appearance",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 8,
+     "action": "key|ArrowRight|420",
+     "focus": "System",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 9,
+     "action": "key|Home|150",
+     "focus": "System",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 10,
+     "action": "key|Enter|460",
+     "focus": "AM Alex Morgan",
+     "diff": [
+      "motion"
+     ],
+     "motion": [
+      [],
+      [
+       "color 140"
+      ]
+     ]
+    },
+    {
+     "i": 11,
+     "action": "closeIfOpen||310",
+     "focus": "AM Alex Morgan",
+     "diff": []
+    },
+    {
+     "i": 12,
+     "action": "Enter|~Alex Morgan|380",
+     "focus": "Language",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 13,
+     "action": "key|ArrowDown|150",
+     "focus": "Appearance",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 14,
+     "action": "key|ArrowRight|420",
+     "focus": "System",
+     "diff": [
+      "motion",
+      "controls"
+     ],
+     "motion": [
+      [
+       "animation 160",
+       "animation 280",
+       "color 120"
+      ],
+      [
+       "animation 160",
+       "animation 280"
+      ]
+     ]
+    },
+    {
+     "i": 15,
+     "action": "key|Escape|410",
+     "focus": "Appearance",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 16,
+     "action": "key|Escape|410",
+     "focus": "AM Alex Morgan",
+     "diff": []
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T013.menu.Language0",
+   "build": "d8acfc4",
+   "steps": [
+    {
+     "i": 0,
+     "action": "init",
+     "focus": "BODY",
+     "diff": []
+    },
+    {
+     "i": 1,
+     "action": "click|~Alex Morgan|380",
+     "focus": "Language",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 2,
+     "action": "hover|@Language|520",
+     "focus": "Language",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 3,
+     "action": "click|%English|460",
+     "focus": "AM Alex Morgan",
+     "diff": [
+      "events"
+     ]
+    },
+    {
+     "i": 4,
+     "action": "out||230",
+     "focus": "AM Alex Morgan",
+     "diff": []
+    },
+    {
+     "i": 5,
+     "action": "closeIfOpen||310",
+     "focus": "AM Alex Morgan",
+     "diff": []
+    },
+    {
+     "i": 6,
+     "action": "Enter|~Alex Morgan|380",
+     "focus": "Language",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 7,
+     "action": "key|ArrowRight|420",
+     "focus": "English",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 8,
+     "action": "key|Home|150",
+     "focus": "English",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 9,
+     "action": "key|ArrowDown|170",
+     "focus": "Deutsch",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 10,
+     "action": "key|Enter|460",
+     "focus": "AM Alex Morgan",
+     "diff": []
+    },
+    {
+     "i": 11,
+     "action": "closeIfOpen||310",
+     "focus": "AM Alex Morgan",
+     "diff": []
+    },
+    {
+     "i": 12,
+     "action": "Enter|~Alex Morgan|380",
+     "focus": "Language",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 13,
+     "action": "key|ArrowRight|420",
+     "focus": "English",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 14,
+     "action": "key|Escape|410",
+     "focus": "Language",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 15,
+     "action": "key|Escape|410",
+     "focus": "AM Alex Morgan",
+     "diff": []
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T013.menu.Language1",
+   "build": "d8acfc4",
+   "steps": [
+    {
+     "i": 0,
+     "action": "init",
+     "focus": "BODY",
+     "diff": []
+    },
+    {
+     "i": 1,
+     "action": "click|~Alex Morgan|380",
+     "focus": "Language",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 2,
+     "action": "hover|@Language|520",
+     "focus": "Language",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 3,
+     "action": "click|%Deutsch|460",
+     "focus": "AM Alex Morgan",
+     "diff": [
+      "events"
+     ]
+    },
+    {
+     "i": 4,
+     "action": "out||230",
+     "focus": "AM Alex Morgan",
+     "diff": []
+    },
+    {
+     "i": 5,
+     "action": "closeIfOpen||310",
+     "focus": "AM Alex Morgan",
+     "diff": []
+    },
+    {
+     "i": 6,
+     "action": "Enter|~Alex Morgan|380",
+     "focus": "Language",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 7,
+     "action": "key|ArrowRight|420",
+     "focus": "English",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 8,
+     "action": "key|Home|150",
+     "focus": "English",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 9,
+     "action": "key|ArrowDown|170",
+     "focus": "Deutsch",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 10,
+     "action": "key|ArrowDown|170",
+     "focus": "Français",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 11,
+     "action": "key|Enter|460",
+     "focus": "AM Alex Morgan",
+     "diff": []
+    },
+    {
+     "i": 12,
+     "action": "closeIfOpen||310",
+     "focus": "AM Alex Morgan",
+     "diff": []
+    },
+    {
+     "i": 13,
+     "action": "Enter|~Alex Morgan|380",
+     "focus": "Language",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 14,
+     "action": "key|ArrowRight|420",
+     "focus": "English",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 15,
+     "action": "key|Escape|410",
+     "focus": "Language",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 16,
+     "action": "key|Escape|410",
+     "focus": "AM Alex Morgan",
+     "diff": []
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T013.menu.Language2",
+   "build": "d8acfc4",
+   "steps": [
+    {
+     "i": 0,
+     "action": "init",
+     "focus": "BODY",
+     "diff": []
+    },
+    {
+     "i": 1,
+     "action": "click|~Alex Morgan|380",
+     "focus": "Language",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 2,
+     "action": "hover|@Language|520",
+     "focus": "Language",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 3,
+     "action": "click|%Français|460",
+     "focus": "AM Alex Morgan",
+     "diff": [
+      "events"
+     ]
+    },
+    {
+     "i": 4,
+     "action": "out||230",
+     "focus": "AM Alex Morgan",
+     "diff": []
+    },
+    {
+     "i": 5,
+     "action": "closeIfOpen||310",
+     "focus": "AM Alex Morgan",
+     "diff": []
+    },
+    {
+     "i": 6,
+     "action": "Enter|~Alex Morgan|380",
+     "focus": "Language",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 7,
+     "action": "key|ArrowRight|420",
+     "focus": "English",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 8,
+     "action": "key|Home|150",
+     "focus": "English",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 9,
+     "action": "key|ArrowDown|170",
+     "focus": "Deutsch",
+     "diff": [
+      "motion",
+      "controls"
+     ],
+     "motion": [
+      [
+       "color 120",
+       "transform 180"
+      ],
+      [
+       "color 120",
+       "color 63",
+       "transform 180"
+      ]
+     ]
+    },
+    {
+     "i": 10,
+     "action": "key|ArrowDown|170",
+     "focus": "Français",
+     "diff": [
+      "motion",
+      "controls"
+     ],
+     "motion": [
+      [
+       "color 120",
+       "transform 180"
+      ],
+      [
+       "color 60",
+       "transform 180"
+      ]
+     ]
+    },
+    {
+     "i": 11,
+     "action": "key|ArrowDown|170",
+     "focus": "Español",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 12,
+     "action": "key|Enter|460",
+     "focus": "AM Alex Morgan",
+     "diff": []
+    },
+    {
+     "i": 13,
+     "action": "closeIfOpen||310",
+     "focus": "AM Alex Morgan",
+     "diff": []
+    },
+    {
+     "i": 14,
+     "action": "Enter|~Alex Morgan|380",
+     "focus": "Language",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 15,
+     "action": "key|ArrowRight|420",
+     "focus": "English",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 16,
+     "action": "key|Escape|410",
+     "focus": "Language",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 17,
+     "action": "key|Escape|410",
+     "focus": "AM Alex Morgan",
+     "diff": []
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T013.menu.Language3",
+   "build": "d8acfc4",
+   "steps": [
+    {
+     "i": 0,
+     "action": "init",
+     "focus": "BODY",
+     "diff": []
+    },
+    {
+     "i": 1,
+     "action": "click|~Alex Morgan|380",
+     "focus": "Language",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 2,
+     "action": "hover|@Language|520",
+     "focus": "Language",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 3,
+     "action": "click|%Español|460",
+     "focus": "AM Alex Morgan",
+     "diff": [
+      "events"
+     ]
+    },
+    {
+     "i": 4,
+     "action": "out||230",
+     "focus": "AM Alex Morgan",
+     "diff": []
+    },
+    {
+     "i": 5,
+     "action": "closeIfOpen||310",
+     "focus": "AM Alex Morgan",
+     "diff": []
+    },
+    {
+     "i": 6,
+     "action": "Enter|~Alex Morgan|380",
+     "focus": "Language",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 7,
+     "action": "key|ArrowRight|420",
+     "focus": "English",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 8,
+     "action": "key|Home|150",
+     "focus": "English",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 9,
+     "action": "key|Enter|460",
+     "focus": "AM Alex Morgan",
+     "diff": []
+    },
+    {
+     "i": 10,
+     "action": "closeIfOpen||310",
+     "focus": "AM Alex Morgan",
+     "diff": []
+    },
+    {
+     "i": 11,
+     "action": "Enter|~Alex Morgan|380",
+     "focus": "Language",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 12,
+     "action": "key|ArrowRight|420",
+     "focus": "English",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 13,
+     "action": "key|Escape|410",
+     "focus": "Language",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 14,
+     "action": "key|Escape|410",
+     "focus": "AM Alex Morgan",
+     "diff": []
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T013.menu.accountReverse",
+   "build": "d8acfc4",
+   "steps": [
+    {
+     "i": 0,
+     "action": "init",
+     "focus": "BODY",
+     "diff": []
+    },
+    {
+     "i": 1,
+     "action": "click|~Alex Morgan|650",
+     "focus": "Language",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 2,
+     "action": "hover|@Learn more|830",
+     "focus": "Learn more",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 3,
+     "action": "hover|@Language|840",
+     "focus": "Language",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 4,
+     "action": "hover|@Appearance|880",
+     "focus": "Appearance",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 5,
+     "action": "hover|@Learn more|850",
+     "focus": "Learn more",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 6,
+     "action": "outside||780",
+     "focus": "BODY",
+     "diff": []
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T000.menu.teamReverse",
+   "build": "d8acfc4",
+   "steps": [
+    {
+     "i": 0,
+     "action": "init",
+     "focus": "BODY",
+     "diff": []
+    },
+    {
+     "i": 1,
+     "action": "click|affectui|690",
+     "focus": "Invite people",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 2,
+     "action": "hover|@Learn more|800",
+     "focus": "Learn more",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 3,
+     "action": "hover|@Switch workspace|880",
+     "focus": "Switch workspace",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 4,
+     "action": "hover|@Learn more|850",
+     "focus": "Learn more",
+     "diff": [
+      "controls"
+     ]
+    },
+    {
+     "i": 5,
+     "action": "key|Escape|600",
+     "focus": "affectui",
+     "diff": []
+    },
+    {
+     "i": 6,
+     "action": "key|Escape|610",
+     "focus": "affectui",
+     "diff": []
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T043.doc.block",
+   "build": "a86aaa5",
+   "steps": [
+    {
+     "i": 0,
+     "action": "init",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "motion": [
+      [
+       "animation/360/0/linear"
+      ],
+      []
+     ]
+    },
+    {
+     "i": 1,
+     "action": "click|~Design tokens . naming guide|500",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      false,
+      "",
+      null,
+      null
+     ],
+     "motion": [
+      [],
+      [
+       "animation/360/0/linear"
+      ]
+     ]
+    },
+    {
+     "i": 2,
+     "action": "selectWord|Tokens|250",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 3,
+     "action": "click|Block style|350",
+     "focus": "Text",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 4,
+     "action": "click|%Heading 2|480",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 5,
+     "action": "click|Block style|390",
+     "focus": "Heading 2",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ],
+     "motion": [
+      [
+       "animation/220/0/linear",
+       "animation/280/40/linear",
+       "background-color/120/0/ease",
+       "color/120/0/ease"
+      ],
+      [
+       "animation/220/0/linear",
+       "animation/280/40/linear",
+       "background-color/120/0/ease",
+       "color/120/0/ease",
+       "transform/180/0/cubic-bezier(0.22, 1, 0.36, 1)"
+      ]
+     ]
+    },
+    {
+     "i": 6,
+     "action": "key|End|290",
+     "focus": "Quote",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ],
+     "motion": [
+      [
+       "color/120/0/ease",
+       "transform/180/0/cubic-bezier(0.22, 1, 0.36, 1)"
+      ],
+      [
+       "color/120/0/ease",
+       "color/21/0/ease"
+      ]
+     ]
+    },
+    {
+     "i": 7,
+     "action": "key|Enter|410",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [
+      "events",
+      "motion"
+     ],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ],
+     "motion": [
+      [
+       "background-color/120/0/ease"
+      ],
+      []
+     ]
+    },
+    {
+     "i": 8,
+     "action": "key|Control+z|340",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 9,
+     "action": "key|Control+Shift+z|340",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 10,
+     "action": "click|Block style|330",
+     "focus": "Quote",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ],
+     "motion": [
+      [
+       "animation/220/0/linear",
+       "animation/280/40/linear",
+       "background-color/120/0/ease",
+       "color/120/0/ease"
+      ],
+      [
+       "animation/220/0/linear",
+       "animation/280/40/linear",
+       "color/120/0/ease",
+       "transform/180/0/cubic-bezier(0.22, 1, 0.36, 1)"
+      ]
+     ]
+    },
+    {
+     "i": 11,
+     "action": "click|%Text|450",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T043.doc.inline",
+   "build": "a86aaa5",
+   "steps": [
+    {
+     "i": 0,
+     "action": "init",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "motion": [
+      [
+       "animation/360/0/linear"
+      ],
+      []
+     ]
+    },
+    {
+     "i": 1,
+     "action": "click|~Design tokens . naming guide|500",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      false,
+      "",
+      null,
+      null
+     ],
+     "motion": [
+      [],
+      [
+       "animation/360/0/linear"
+      ]
+     ]
+    },
+    {
+     "i": 2,
+     "action": "selectWord|Tokens|250",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 3,
+     "action": "click|More formatting|360",
+     "focus": "Bulleted list Shift+Ctrl+8",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 4,
+     "action": "click|@~^Strikethrough|460",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 5,
+     "action": "click|More formatting|360",
+     "focus": "Bulleted list Shift+Ctrl+8",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 6,
+     "action": "click|@~^Inline code|460",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "",
+      34,
+      34
+     ]
+    },
+    {
+     "i": 7,
+     "action": "click|More formatting|360",
+     "focus": "Bulleted list Shift+Ctrl+8",
+     "diff": [],
+     "selection": [
+      true,
+      "",
+      34,
+      34
+     ]
+    },
+    {
+     "i": 8,
+     "action": "click|@Clear formatting|460",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "",
+      34,
+      34
+     ]
+    },
+    {
+     "i": 9,
+     "action": "key|Control+z|340",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 10,
+     "action": "key|Control+Shift+z|340",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "",
+      34,
+      34
+     ]
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T043.doc.keyList",
+   "build": "a86aaa5",
+   "steps": [
+    {
+     "i": 0,
+     "action": "init",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "motion": [
+      [
+       "animation/360/0/linear"
+      ],
+      []
+     ]
+    },
+    {
+     "i": 1,
+     "action": "click|~Design tokens . naming guide|500",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      false,
+      "",
+      null,
+      null
+     ],
+     "motion": [
+      [],
+      [
+       "animation/360/0/linear"
+      ]
+     ]
+    },
+    {
+     "i": 2,
+     "action": "selectWord|Tokens|250",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 3,
+     "action": "key|Control+Shift+8|330",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 4,
+     "action": "key|Control+Shift+7|330",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 5,
+     "action": "key|Control+Shift+9|330",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 6,
+     "action": "key|Enter|350",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "",
+      28,
+      28
+     ]
+    },
+    {
+     "i": 7,
+     "action": "typeText|task|300",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "",
+      32,
+      32
+     ]
+    },
+    {
+     "i": 8,
+     "action": "key|Tab|320",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "",
+      32,
+      32
+     ]
+    },
+    {
+     "i": 9,
+     "action": "key|Shift+Tab|320",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "",
+      32,
+      32
+     ]
+    },
+    {
+     "i": 10,
+     "action": "key|Control+z|340",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "",
+      32,
+      32
+     ]
+    },
+    {
+     "i": 11,
+     "action": "key|Control+Shift+z|340",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "",
+      32,
+      32
+     ]
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T043.doc.keys",
+   "build": "a86aaa5",
+   "steps": [
+    {
+     "i": 0,
+     "action": "init",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "motion": [
+      [
+       "animation/360/0/linear"
+      ],
+      []
+     ]
+    },
+    {
+     "i": 1,
+     "action": "click|~Design tokens . naming guide|500",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      false,
+      "",
+      null,
+      null
+     ],
+     "motion": [
+      [],
+      [
+       "animation/360/0/linear"
+      ]
+     ]
+    },
+    {
+     "i": 2,
+     "action": "selectWord|Tokens|250",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 3,
+     "action": "key|Control+b|280",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 4,
+     "action": "key|Control+i|280",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 5,
+     "action": "key|Control+u|280",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 6,
+     "action": "key|Control+Shift+x|280",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 7,
+     "action": "key|Control+e|280",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "",
+      34,
+      34
+     ]
+    },
+    {
+     "i": 8,
+     "action": "key|Control+z|340",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 9,
+     "action": "key|Control+Shift+z|340",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "",
+      34,
+      34
+     ]
+    },
+    {
+     "i": 10,
+     "action": "key|ArrowRight|220",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "",
+      35,
+      35
+     ]
+    },
+    {
+     "i": 11,
+     "action": "typeText|qz|310",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "",
+      37,
+      37
+     ]
+    },
+    {
+     "i": 12,
+     "action": "key|Control+z|340",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "",
+      35,
+      35
+     ]
+    },
+    {
+     "i": 13,
+     "action": "key|Control+Shift+z|340",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "",
+      37,
+      37
+     ]
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T043.doc.link",
+   "build": "a86aaa5",
+   "steps": [
+    {
+     "i": 0,
+     "action": "init",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "motion": [
+      [
+       "animation/360/0/linear"
+      ],
+      []
+     ]
+    },
+    {
+     "i": 1,
+     "action": "click|~Design tokens . naming guide|500",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      false,
+      "",
+      null,
+      null
+     ],
+     "motion": [
+      [],
+      [
+       "animation/360/0/linear"
+      ]
+     ]
+    },
+    {
+     "i": 2,
+     "action": "selectWord|Tokens|250",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 3,
+     "action": "click|Link|400",
+     "focus": "Link address",
+     "diff": [],
+     "selection": [
+      false,
+      "",
+      null,
+      null
+     ]
+    },
+    {
+     "i": 4,
+     "action": "typeText|https://example.invalid/demo|240",
+     "focus": "Link address",
+     "diff": [],
+     "selection": [
+      false,
+      "",
+      null,
+      null
+     ]
+    },
+    {
+     "i": 5,
+     "action": "key|Enter|400",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 6,
+     "action": "key|Control+z|340",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ],
+     "motion": [
+      [
+       "color/25/0/ease"
+      ],
+      [
+       "background-color/120/0/ease",
+       "color/120/0/ease"
+      ]
+     ]
+    },
+    {
+     "i": 7,
+     "action": "key|Control+Shift+z|340",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 8,
+     "action": "key|Control+k|390",
+     "focus": "Link address",
+     "diff": [],
+     "selection": [
+      false,
+      "",
+      null,
+      null
+     ]
+    },
+    {
+     "i": 9,
+     "action": "key|Escape|390",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [
+      "events",
+      "motion"
+     ],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ],
+     "motion": [
+      [
+       "animation/120/0/linear"
+      ],
+      []
+     ]
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T043.doc.lists",
+   "build": "a86aaa5",
+   "steps": [
+    {
+     "i": 0,
+     "action": "init",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "motion": [
+      [
+       "animation/360/0/linear"
+      ],
+      []
+     ]
+    },
+    {
+     "i": 1,
+     "action": "click|~Design tokens . naming guide|500",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      false,
+      "",
+      null,
+      null
+     ],
+     "motion": [
+      [],
+      [
+       "animation/360/0/linear"
+      ]
+     ]
+    },
+    {
+     "i": 2,
+     "action": "selectWord|Tokens|250",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 3,
+     "action": "click|More formatting|360",
+     "focus": "Bulleted list Shift+Ctrl+8",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 4,
+     "action": "click|@~^Bulleted list|430",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 5,
+     "action": "click|More formatting|360",
+     "focus": "Bulleted list Shift+Ctrl+8",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 6,
+     "action": "click|@~^Numbered list|430",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 7,
+     "action": "click|More formatting|360",
+     "focus": "Bulleted list Shift+Ctrl+8",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 8,
+     "action": "click|@~^Checklist|430",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 9,
+     "action": "key|Enter|320",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "",
+      28,
+      28
+     ]
+    },
+    {
+     "i": 10,
+     "action": "typeText|task|340",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "",
+      32,
+      32
+     ]
+    },
+    {
+     "i": 11,
+     "action": "key|Control+z|340",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 12,
+     "action": "key|Control+Shift+z|340",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "",
+      32,
+      32
+     ]
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T043.doc.marks",
+   "build": "a86aaa5",
+   "steps": [
+    {
+     "i": 0,
+     "action": "init",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "motion": [
+      [
+       "animation/360/0/linear"
+      ],
+      []
+     ]
+    },
+    {
+     "i": 1,
+     "action": "click|~Design tokens . naming guide|500",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      false,
+      "",
+      null,
+      null
+     ],
+     "motion": [
+      [],
+      [
+       "animation/360/0/linear"
+      ]
+     ]
+    },
+    {
+     "i": 2,
+     "action": "selectWord|Tokens|250",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 3,
+     "action": "click|Bold|340",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 4,
+     "action": "click|Italic|340",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 5,
+     "action": "click|Underline|340",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 6,
+     "action": "key|Control+z|340",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ],
+     "motion": [
+      [
+       "background-color/120/0/ease"
+      ],
+      []
+     ]
+    },
+    {
+     "i": 7,
+     "action": "key|Control+Shift+z|340",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ],
+     "motion": [
+      [
+       "background-color/120/0/ease"
+      ],
+      []
+     ]
+    },
+    {
+     "i": 8,
+     "action": "click|More formatting|330",
+     "focus": "Bulleted list Shift+Ctrl+8",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 9,
+     "action": "click|@Clear formatting|420",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 10,
+     "action": "key|Control+z|340",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T043.doc.returnTab",
+   "build": "a86aaa5",
+   "steps": [
+    {
+     "i": 0,
+     "action": "init",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "motion": [
+      [
+       "animation/360/0/linear"
+      ],
+      []
+     ]
+    },
+    {
+     "i": 1,
+     "action": "click|~Design tokens . naming guide|500",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      false,
+      "",
+      null,
+      null
+     ],
+     "motion": [
+      [],
+      [
+       "animation/360/0/linear"
+      ]
+     ]
+    },
+    {
+     "i": 2,
+     "action": "selectWord|Tokens|250",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 3,
+     "action": "click|Bold|320",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 4,
+     "action": "key|ArrowRight|180",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "",
+      35,
+      35
+     ]
+    },
+    {
+     "i": 5,
+     "action": "typeText|qz|350",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "",
+      37,
+      37
+     ]
+    },
+    {
+     "i": 6,
+     "action": "click|New tab|370",
+     "focus": "New tab",
+     "diff": [
+      "motion"
+     ],
+     "excluded": "비활성 또는 닫힌 문서의 본문",
+     "motion": [
+      [
+       "background-color/140/0/ease",
+       "color/140/0/ease",
+       "opacity/120/0/ease"
+      ],
+      [
+       "animation/360/0/linear",
+       "color/140/0/ease",
+       "opacity/120/0/ease",
+       "opacity/140/0/ease"
+      ]
+     ]
+    },
+    {
+     "i": 7,
+     "action": "click|~Q3 launch checklist|440",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "excluded": "비활성 또는 닫힌 문서의 본문",
+     "motion": [
+      [],
+      [
+       "animation/360/0/linear"
+      ]
+     ]
+    },
+    {
+     "i": 8,
+     "action": "prevDoc||460",
+     "focus": "design-tokens-naming.md",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      false,
+      "",
+      null,
+      null
+     ],
+     "motion": [
+      [
+       "background-color/140/0/ease",
+       "color/140/0/ease",
+       "opacity/120/0/ease"
+      ],
+      [
+       "animation/360/0/linear",
+       "color/140/0/ease",
+       "opacity/120/0/ease",
+       "opacity/140/0/ease"
+      ]
+     ]
+    },
+    {
+     "i": 9,
+     "action": "click|Undo|410",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "",
+      0,
+      0
+     ]
+    },
+    {
+     "i": 10,
+     "action": "click|Redo|410",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "",
+      0,
+      0
+     ]
+    },
+    {
+     "i": 11,
+     "action": "click|Close workspace|680",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "excluded": "비활성 또는 닫힌 문서의 본문",
+     "motion": [
+      [
+       "animation/140/0/linear",
+       "background-color/120/0/ease",
+       "color/120/0/ease",
+       "grid-template-columns/420/0/cubic-bezier(0.22, 1, 0.36, 1)",
+       "opacity/200/0/ease",
+       "opacity/260/160/ease",
+       "translate/420/0/cubic-bezier(0.22, 1, 0.36, 1)",
+       "visibility/0/420/ease"
+      ],
+      [
+       "background-color/120/0/ease",
+       "color/120/0/ease",
+       "grid-template-columns/420/0/cubic-bezier(0.22, 1, 0.36, 1)",
+       "opacity/200/0/ease",
+       "opacity/260/160/ease",
+       "translate/420/0/cubic-bezier(0.22, 1, 0.36, 1)",
+       "visibility/0/420/ease"
+      ]
+     ]
+    },
+    {
+     "i": 12,
+     "action": "click|Open workspace|700",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      true,
+      "",
+      0,
+      0
+     ],
+     "motion": [
+      [
+       "background-color/140/0/ease",
+       "color/140/0/ease",
+       "grid-template-columns/420/0/cubic-bezier(0.22, 1, 0.36, 1)",
+       "opacity/200/0/ease",
+       "opacity/260/0/ease",
+       "translate/420/0/cubic-bezier(0.22, 1, 0.36, 1)",
+       "visibility/0/200/ease"
+      ],
+      [
+       "background-color/140/0/ease",
+       "color/140/0/ease",
+       "grid-template-columns/420/0/cubic-bezier(0.22, 1, 0.36, 1)",
+       "opacity/120/0/ease",
+       "opacity/200/0/ease",
+       "opacity/260/0/ease",
+       "translate/420/0/cubic-bezier(0.22, 1, 0.36, 1)",
+       "visibility/0/200/ease"
+      ]
+     ]
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T043.doc.clearUndo",
+   "build": "a86aaa5",
+   "steps": [
+    {
+     "i": 0,
+     "action": "init",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "motion": [
+      [
+       "animation/360/0/linear"
+      ],
+      []
+     ]
+    },
+    {
+     "i": 1,
+     "action": "click|~Design tokens . naming guide|500",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      false,
+      "",
+      null,
+      null
+     ],
+     "motion": [
+      [],
+      [
+       "animation/360/0/linear"
+      ]
+     ]
+    },
+    {
+     "i": 2,
+     "action": "selectWord|Tokens|250",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 3,
+     "action": "click|Bold|330",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 4,
+     "action": "click|Italic|320",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 5,
+     "action": "click|Underline|310",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 6,
+     "action": "click|More formatting|380",
+     "focus": "Bulleted list Shift+Ctrl+8",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 7,
+     "action": "click|@Clear formatting|440",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 8,
+     "action": "key|Control+z|340",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 9,
+     "action": "key|Control+z|340",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 10,
+     "action": "key|Control+z|340",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 11,
+     "action": "key|Control+Shift+z|340",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 12,
+     "action": "key|Control+Shift+z|340",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ],
+     "motion": [
+      [
+       "background-color/120/0/ease",
+       "color/120/0/ease"
+      ],
+      []
+     ]
+    },
+    {
+     "i": 13,
+     "action": "key|Control+Shift+z|340",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ],
+     "motion": [
+      [],
+      [
+       "background-color/120/0/ease",
+       "color/115/0/ease",
+       "color/120/0/ease"
+      ]
+     ]
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T043.doc.initialTitle",
+   "build": "a86aaa5",
+   "steps": [
+    {
+     "i": 0,
+     "action": "init",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "motion": [
+      [
+       "animation/360/0/linear"
+      ],
+      []
+     ]
+    },
+    {
+     "i": 1,
+     "action": "click|~Design tokens . naming guide|500",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      false,
+      "",
+      null,
+      null
+     ],
+     "motion": [
+      [],
+      [
+       "animation/360/0/linear"
+      ]
+     ]
+    },
+    {
+     "i": 2,
+     "action": "selectWord|Design|290",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Design ",
+      0,
+      7
+     ]
+    },
+    {
+     "i": 3,
+     "action": "click|Block style|360",
+     "focus": "Heading 1",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      true,
+      "Design ",
+      0,
+      7
+     ],
+     "motion": [
+      [
+       "animation/220/0/linear",
+       "animation/280/40/linear",
+       "background-color/120/0/ease",
+       "color/120/0/ease"
+      ],
+      [
+       "animation/220/0/linear",
+       "animation/280/40/linear",
+       "background-color/120/0/ease",
+       "color/120/0/ease",
+       "transform/180/0/cubic-bezier(0.22, 1, 0.36, 1)"
+      ]
+     ]
+    },
+    {
+     "i": 4,
+     "action": "key|Escape|370",
+     "focus": "Block style",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      true,
+      "Design ",
+      0,
+      7
+     ],
+     "motion": [
+      [
+       "background-color/120/0/ease"
+      ],
+      []
+     ]
+    },
+    {
+     "i": 5,
+     "action": "click|Block style|360",
+     "focus": "Heading 1",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      true,
+      "Design ",
+      0,
+      7
+     ],
+     "motion": [
+      [
+       "animation/220/0/linear",
+       "animation/280/40/linear",
+       "background-color/120/0/ease",
+       "color/120/0/ease"
+      ],
+      [
+       "animation/220/0/linear",
+       "animation/280/40/linear",
+       "color/120/0/ease",
+       "transform/180/0/cubic-bezier(0.22, 1, 0.36, 1)"
+      ]
+     ]
+    },
+    {
+     "i": 6,
+     "action": "click|%Heading 3|390",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Design ",
+      0,
+      7
+     ]
+    },
+    {
+     "i": 7,
+     "action": "click|Block style|320",
+     "focus": "Heading 3",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      true,
+      "Design ",
+      0,
+      7
+     ],
+     "motion": [
+      [
+       "animation/220/0/linear",
+       "animation/280/40/linear",
+       "background-color/120/0/ease",
+       "color/120/0/ease"
+      ],
+      [
+       "animation/220/0/linear",
+       "animation/280/40/linear",
+       "background-color/120/0/ease",
+       "color/120/0/ease",
+       "transform/180/0/cubic-bezier(0.22, 1, 0.36, 1)"
+      ]
+     ]
+    },
+    {
+     "i": 8,
+     "action": "key|Escape|350",
+     "focus": "Block style",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      true,
+      "Design ",
+      0,
+      7
+     ],
+     "motion": [
+      [
+       "background-color/120/0/ease"
+      ],
+      []
+     ]
+    },
+    {
+     "i": 9,
+     "action": "key|Control+z|340",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Design ",
+      0,
+      7
+     ]
+    },
+    {
+     "i": 10,
+     "action": "key|Control+Shift+z|340",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Design ",
+      0,
+      7
+     ]
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T043.doc.linkCancel",
+   "build": "a86aaa5",
+   "steps": [
+    {
+     "i": 0,
+     "action": "init",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "motion": [
+      [
+       "animation/360/0/linear"
+      ],
+      []
+     ]
+    },
+    {
+     "i": 1,
+     "action": "click|~Design tokens . naming guide|500",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      false,
+      "",
+      null,
+      null
+     ],
+     "motion": [
+      [],
+      [
+       "animation/360/0/linear"
+      ]
+     ]
+    },
+    {
+     "i": 2,
+     "action": "selectWord|Tokens|250",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 3,
+     "action": "key|Control+k|420",
+     "focus": "Link address",
+     "diff": [],
+     "selection": [
+      false,
+      "",
+      null,
+      null
+     ]
+    },
+    {
+     "i": 4,
+     "action": "key|Escape|350",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [
+      "events"
+     ],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 5,
+     "action": "selectWord|Tokens|250",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      "Tokens ",
+      28,
+      35
+     ]
+    },
+    {
+     "i": 6,
+     "action": "click|Link|420",
+     "focus": "Link address",
+     "diff": [],
+     "selection": [
+      false,
+      "",
+      null,
+      null
+     ]
+    },
+    {
+     "i": 7,
+     "action": "key|Escape|370",
+     "focus": "Link",
+     "diff": [
+      "events",
+      "motion"
+     ],
+     "selection": [
+      false,
+      "",
+      null,
+      null
+     ],
+     "motion": [
+      [
+       "animation/120/0/linear"
+      ],
+      []
+     ]
+    },
+    {
+     "i": 8,
+     "action": "key|Control+b|430",
+     "focus": "Link",
+     "diff": [],
+     "selection": [
+      false,
+      "",
+      null,
+      null
+     ]
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T030.grid.bounds",
+   "build": "44b9c40",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "focus",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 2,
+     "action": "key:Control+End",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "D6"
+    },
+    {
+     "i": 3,
+     "action": "key:Control+Home",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "A1"
+    },
+    {
+     "i": 4,
+     "action": "cell:A1",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "A1"
+    },
+    {
+     "i": 5,
+     "action": "key:ArrowUp",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "A1"
+    },
+    {
+     "i": 6,
+     "action": "key:ArrowLeft",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "A1"
+    },
+    {
+     "i": 7,
+     "action": "key:Shift+Tab",
+     "focus": "Contents of A1",
+     "diff": [],
+     "address": "A1"
+    },
+    {
+     "i": 8,
+     "action": "cell:F10",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "F10"
+    },
+    {
+     "i": 9,
+     "action": "key:ArrowRight",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "F10"
+    },
+    {
+     "i": 10,
+     "action": "key:ArrowDown",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "F10"
+    },
+    {
+     "i": 11,
+     "action": "key:Tab",
+     "focus": "Unlock with Pro",
+     "diff": [
+      "focus"
+     ],
+     "address": "F10",
+     "localFocus": "공식 데모"
+    },
+    {
+     "i": 12,
+     "action": "cell:B2",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2"
+    },
+    {
+     "i": 13,
+     "action": "key:End",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2"
+    },
+    {
+     "i": 14,
+     "action": "key:Home",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 15,
+     "action": "key:Control+ArrowRight",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "D2"
+    },
+    {
+     "i": 16,
+     "action": "key:Control+ArrowDown",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "D6"
+    },
+    {
+     "i": 17,
+     "action": "key:Control+ArrowLeft",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [
+      "motion"
+     ],
+     "address": "B6",
+     "motion": [
+      [
+       "background-color 80 0 ease",
+       "color 23 0 ease",
+       "color 80 0 ease"
+      ],
+      [
+       "background-color 120 0 ease",
+       "background-color 80 0 ease",
+       "color 120 0 ease",
+       "color 80 0 ease"
+      ]
+     ]
+    },
+    {
+     "i": 18,
+     "action": "key:Control+ArrowUp",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B1"
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T030.grid.columnLeft",
+   "build": "44b9c40",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:B3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 2,
+     "action": "button:Rows and columns:365",
+     "focus": "Insert row above",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 3,
+     "action": "menuAt:1",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [
+      "weight"
+     ],
+     "address": "C3"
+    },
+    {
+     "i": 4,
+     "action": "key:Control+z",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "C3"
+    },
+    {
+     "i": 5,
+     "action": "key:Control+y",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [
+      "weight"
+     ],
+     "address": "C3"
+    },
+    {
+     "i": 6,
+     "action": "key:Control+z",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "C3"
+    },
+    {
+     "i": 7,
+     "action": "key:Control+Shift+z",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [
+      "weight"
+     ],
+     "address": "C3"
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T030.grid.deleteColumn",
+   "build": "44b9c40",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:B3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 2,
+     "action": "button:Rows and columns:365",
+     "focus": "Insert row above",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 3,
+     "action": "menuAt:3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 4,
+     "action": "key:Control+z",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 5,
+     "action": "key:Control+y",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 6,
+     "action": "key:Control+z",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 7,
+     "action": "key:Control+Shift+z",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    }
+   ],
+   "status": "미검증"
+  },
+  {
+   "id": "P235.T030.grid.deleteRow",
+   "build": "44b9c40",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:B3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 2,
+     "action": "button:Rows and columns:365",
+     "focus": "Insert row above",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 3,
+     "action": "menuAt:2",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 4,
+     "action": "key:Control+z",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 5,
+     "action": "key:Control+y",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 6,
+     "action": "key:Control+z",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 7,
+     "action": "key:Control+Shift+z",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    }
+   ],
+   "status": "미검증"
+  },
+  {
+   "id": "P235.T030.grid.edit",
+   "build": "44b9c40",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:B2",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2"
+    },
+    {
+     "i": 2,
+     "action": "key:4",
+     "focus": "Edit B2",
+     "diff": [],
+     "address": "B2"
+    },
+    {
+     "i": 3,
+     "action": "text:21",
+     "focus": "Edit B2",
+     "diff": [],
+     "address": "B2"
+    },
+    {
+     "i": 4,
+     "action": "key:Enter",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 5,
+     "action": "key:Control+z",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 6,
+     "action": "key:Control+y",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 7,
+     "action": "key:Control+z",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 8,
+     "action": "key:Control+Shift+z",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 9,
+     "action": "button:Undo",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [
+      "motion"
+     ],
+     "address": "B3",
+     "motion": [
+      [],
+      [
+       "background-color 120 0 ease"
+      ]
+     ]
+    },
+    {
+     "i": 10,
+     "action": "button:Redo",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [
+      "motion"
+     ],
+     "address": "B3",
+     "motion": [
+      [],
+      [
+       "background-color 120 0 ease"
+      ]
+     ]
+    },
+    {
+     "i": 11,
+     "action": "dbl:B3",
+     "focus": "Edit B3",
+     "diff": [
+      "motion"
+     ],
+     "address": "B3",
+     "motion": [
+      [],
+      [
+       "background-color 120 0 ease"
+      ]
+     ]
+    },
+    {
+     "i": 12,
+     "action": "key:Control+a",
+     "focus": "Edit B3",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 13,
+     "action": "text:42",
+     "focus": "Edit B3",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 14,
+     "action": "key:Escape",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 15,
+     "action": "key:F2",
+     "focus": "Edit B3",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 16,
+     "action": "key:Control+a",
+     "focus": "Edit B3",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 17,
+     "action": "text:15",
+     "focus": "Edit B3",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 18,
+     "action": "key:Tab",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "C3"
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T030.grid.format",
+   "build": "44b9c40",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:B2",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2"
+    },
+    {
+     "i": 2,
+     "action": "button:Number format:350",
+     "focus": "General",
+     "diff": [],
+     "address": "B2"
+    },
+    {
+     "i": 3,
+     "action": "radio:Percent",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2"
+    },
+    {
+     "i": 4,
+     "action": "button:Number format:350",
+     "focus": "Percent",
+     "diff": [
+      "motion"
+     ],
+     "address": "B2",
+     "motion": [
+      [
+       "animation 220 0 linear",
+       "animation 280 40 linear",
+       "background-color 120 0 ease",
+       "color 120 0 ease"
+      ],
+      [
+       "animation 220 0 linear",
+       "animation 280 40 linear",
+       "background-color 120 0 ease",
+       "color 120 0 ease",
+       "transform 180 0 cubic-bezier(0.22, 1, 0.36, 1)"
+      ]
+     ]
+    },
+    {
+     "i": 5,
+     "action": "radio:Currency",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2"
+    },
+    {
+     "i": 6,
+     "action": "button:Number format:350",
+     "focus": "Currency",
+     "diff": [
+      "motion"
+     ],
+     "address": "B2",
+     "motion": [
+      [
+       "animation 220 0 linear",
+       "animation 280 40 linear",
+       "background-color 120 0 ease",
+       "color 120 0 ease"
+      ],
+      [
+       "animation 220 0 linear",
+       "animation 280 40 linear",
+       "background-color 120 0 ease",
+       "color 120 0 ease",
+       "transform 180 0 cubic-bezier(0.22, 1, 0.36, 1)"
+      ]
+     ]
+    },
+    {
+     "i": 7,
+     "action": "radio:General",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2"
+    },
+    {
+     "i": 8,
+     "action": "button:Number format:350",
+     "focus": "General",
+     "diff": [],
+     "address": "B2"
+    },
+    {
+     "i": 9,
+     "action": "radio:Number",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2"
+    },
+    {
+     "i": 10,
+     "action": "key:Control+z",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2"
+    },
+    {
+     "i": 11,
+     "action": "key:Control+y",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2"
+    },
+    {
+     "i": 12,
+     "action": "button:Bold",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2"
+    },
+    {
+     "i": 13,
+     "action": "key:Control+b",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [
+      "motion"
+     ],
+     "address": "B2",
+     "motion": [
+      [
+       "background-color 120 0 ease"
+      ],
+      []
+     ]
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T030.grid.formatKeys",
+   "build": "44b9c40",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:D2",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "D2"
+    },
+    {
+     "i": 2,
+     "action": "button:Number format:350",
+     "focus": "Currency",
+     "diff": [
+      "motion"
+     ],
+     "address": "D2",
+     "motion": [
+      [
+       "animation 220 0 linear",
+       "animation 280 40 linear",
+       "background-color 120 0 ease",
+       "color 120 0 ease"
+      ],
+      [
+       "animation 220 0 linear",
+       "animation 280 40 linear",
+       "background-color 120 0 ease",
+       "color 120 0 ease",
+       "transform 180 0 cubic-bezier(0.22, 1, 0.36, 1)"
+      ]
+     ]
+    },
+    {
+     "i": 3,
+     "action": "key:ArrowUp",
+     "focus": "Percent",
+     "diff": [
+      "motion"
+     ],
+     "address": "D2",
+     "motion": [
+      [
+       "color 120 0 ease",
+       "color 60 0 ease",
+       "transform 180 0 cubic-bezier(0.22, 1, 0.36, 1)"
+      ],
+      [
+       "color 120 0 ease",
+       "transform 180 0 cubic-bezier(0.22, 1, 0.36, 1)"
+      ]
+     ]
+    },
+    {
+     "i": 4,
+     "action": "key:Home",
+     "focus": "General",
+     "diff": [],
+     "address": "D2"
+    },
+    {
+     "i": 5,
+     "action": "key:End",
+     "focus": "Currency",
+     "diff": [],
+     "address": "D2"
+    },
+    {
+     "i": 6,
+     "action": "key:ArrowDown",
+     "focus": "General",
+     "diff": [],
+     "address": "D2"
+    },
+    {
+     "i": 7,
+     "action": "key:Enter",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [
+      "motion"
+     ],
+     "address": "D2",
+     "motion": [
+      [
+       "background-color 120 0 ease"
+      ],
+      []
+     ]
+    },
+    {
+     "i": 8,
+     "action": "button:Number format:350",
+     "focus": "General",
+     "diff": [
+      "motion"
+     ],
+     "address": "D2",
+     "motion": [
+      [
+       "animation 220 0 linear",
+       "animation 280 40 linear",
+       "background-color 120 0 ease",
+       "color 120 0 ease"
+      ],
+      [
+       "animation 220 0 linear",
+       "animation 280 40 linear",
+       "color 120 0 ease"
+      ]
+     ]
+    },
+    {
+     "i": 9,
+     "action": "key:Escape",
+     "focus": "Number format",
+     "diff": [
+      "motion"
+     ],
+     "address": "D2",
+     "motion": [
+      [
+       "background-color 120 0 ease"
+      ],
+      []
+     ]
+    },
+    {
+     "i": 10,
+     "action": "cell:B3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 11,
+     "action": "key:Shift+ArrowDown",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [
+      "motion"
+     ],
+     "address": "B3:B4",
+     "motion": [
+      [],
+      [
+       "color 80 0 ease"
+      ]
+     ]
+    },
+    {
+     "i": 12,
+     "action": "button:Number format:350",
+     "focus": "General",
+     "diff": [
+      "motion"
+     ],
+     "address": "B3:B4",
+     "motion": [
+      [
+       "animation 220 0 linear",
+       "animation 280 40 linear",
+       "background-color 120 0 ease",
+       "color 120 0 ease",
+       "color 80 0 ease"
+      ],
+      [
+       "animation 220 0 linear",
+       "animation 280 40 linear",
+       "background-color 120 0 ease",
+       "color 120 0 ease"
+      ]
+     ]
+    },
+    {
+     "i": 13,
+     "action": "radio:Currency",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3:B4"
+    },
+    {
+     "i": 14,
+     "action": "key:Control+z",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3:B4"
+    },
+    {
+     "i": 15,
+     "action": "key:Control+y",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3:B4"
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T030.grid.formula",
+   "build": "44b9c40",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:D2",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "D2"
+    },
+    {
+     "i": 2,
+     "action": "contents:=B2*C2+2",
+     "focus": "Contents of D2",
+     "diff": [],
+     "address": "D2"
+    },
+    {
+     "i": 3,
+     "action": "key:Enter",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "D3"
+    },
+    {
+     "i": 4,
+     "action": "key:Control+z",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "D3"
+    },
+    {
+     "i": 5,
+     "action": "key:Control+y",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "D3"
+    },
+    {
+     "i": 6,
+     "action": "key:Control+z",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "D3"
+    },
+    {
+     "i": 7,
+     "action": "key:Control+Shift+z",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "D3"
+    },
+    {
+     "i": 8,
+     "action": "cell:B2",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2"
+    },
+    {
+     "i": 9,
+     "action": "contents:1500",
+     "focus": "Contents of B2",
+     "diff": [],
+     "address": "B2"
+    },
+    {
+     "i": 10,
+     "action": "key:Enter",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 11,
+     "action": "cell:D2",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "D2"
+    },
+    {
+     "i": 12,
+     "action": "cell:D6",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [
+      "motion"
+     ],
+     "address": "D6",
+     "motion": [
+      [
+       "background-color 120 0 ease",
+       "color 120 0 ease",
+       "color 80 0 ease"
+      ],
+      [
+       "background-color 120 0 ease",
+       "color 120 0 ease",
+       "color 75 0 ease",
+       "color 80 0 ease"
+      ]
+     ]
+    },
+    {
+     "i": 13,
+     "action": "contents:333",
+     "focus": "Contents of D6",
+     "diff": [],
+     "address": "D6"
+    },
+    {
+     "i": 14,
+     "action": "key:Escape",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "D6"
+    },
+    {
+     "i": 15,
+     "action": "cell:D6",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "D6"
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T030.grid.range",
+   "build": "44b9c40",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:B2",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2"
+    },
+    {
+     "i": 2,
+     "action": "key:Shift+ArrowRight",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2:C2"
+    },
+    {
+     "i": 3,
+     "action": "key:Shift+ArrowDown",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2:C3"
+    },
+    {
+     "i": 4,
+     "action": "button:Bold",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2:C3"
+    },
+    {
+     "i": 5,
+     "action": "key:Control+z",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [
+      "motion"
+     ],
+     "address": "B2:C3",
+     "motion": [
+      [
+       "background-color 120 0 ease"
+      ],
+      []
+     ]
+    },
+    {
+     "i": 6,
+     "action": "key:Control+y",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2:C3"
+    },
+    {
+     "i": 7,
+     "action": "cell:B3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [
+      "motion"
+     ],
+     "address": "B3",
+     "motion": [
+      [
+       "background-color 80 0 ease",
+       "color 80 0 ease"
+      ],
+      [
+       "background-color 120 0 ease",
+       "background-color 80 0 ease",
+       "color 120 0 ease",
+       "color 80 0 ease"
+      ]
+     ]
+    },
+    {
+     "i": 8,
+     "action": "key:Control+a",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "A1:D6"
+    },
+    {
+     "i": 9,
+     "action": "key:Escape",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "A1:D6"
+    },
+    {
+     "i": 10,
+     "action": "cell:B0",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B1:B10"
+    },
+    {
+     "i": 11,
+     "action": "cell:@3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "A3:F3"
+    },
+    {
+     "i": 12,
+     "action": "cell:@0",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "A1:F10"
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T030.grid.reference",
+   "build": "44b9c40",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "ref:b3",
+     "focus": "Cell reference – type one to go there",
+     "diff": [],
+     "address": "b3"
+    },
+    {
+     "i": 2,
+     "action": "key:Enter",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 3,
+     "action": "ref:D6",
+     "focus": "Cell reference – type one to go there",
+     "diff": [],
+     "address": "D6"
+    },
+    {
+     "i": 4,
+     "action": "key:Enter",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "D6"
+    },
+    {
+     "i": 5,
+     "action": "ref:F10",
+     "focus": "Cell reference – type one to go there",
+     "diff": [],
+     "address": "F10"
+    },
+    {
+     "i": 6,
+     "action": "key:Enter",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [
+      "motion"
+     ],
+     "address": "F10",
+     "motion": [
+      [
+       "background-color 120 0 ease",
+       "background-color 80 0 ease",
+       "box-shadow 60 0 ease",
+       "color 120 0 ease",
+       "color 80 0 ease"
+      ],
+      [
+       "background-color 120 0 ease",
+       "background-color 80 0 ease",
+       "box-shadow 120 0 ease",
+       "color 120 0 ease",
+       "color 80 0 ease"
+      ]
+     ]
+    },
+    {
+     "i": 7,
+     "action": "ref:G11",
+     "focus": "Cell reference – type one to go there",
+     "diff": [],
+     "address": "G11"
+    },
+    {
+     "i": 8,
+     "action": "key:Enter",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "F10"
+    },
+    {
+     "i": 9,
+     "action": "ref:Z99",
+     "focus": "Cell reference – type one to go there",
+     "diff": [],
+     "address": "Z99"
+    },
+    {
+     "i": 10,
+     "action": "key:Enter",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "F10"
+    },
+    {
+     "i": 11,
+     "action": "ref:A0",
+     "focus": "Cell reference – type one to go there",
+     "diff": [],
+     "address": "A0"
+    },
+    {
+     "i": 12,
+     "action": "key:Enter",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "A1"
+    },
+    {
+     "i": 13,
+     "action": "ref:bad",
+     "focus": "Cell reference – type one to go there",
+     "diff": [],
+     "address": "bad"
+    },
+    {
+     "i": 14,
+     "action": "key:Enter",
+     "focus": "Cell reference – type one to go there",
+     "diff": [],
+     "address": "bad"
+    },
+    {
+     "i": 15,
+     "action": "ref: B2 ",
+     "focus": "Cell reference – type one to go there",
+     "diff": [],
+     "address": " B2 "
+    },
+    {
+     "i": 16,
+     "action": "key:Enter",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2"
+    },
+    {
+     "i": 17,
+     "action": "ref:C5",
+     "focus": "Cell reference – type one to go there",
+     "diff": [],
+     "address": "C5"
+    },
+    {
+     "i": 18,
+     "action": "key:Escape",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [
+      "motion"
+     ],
+     "address": "B2",
+     "motion": [
+      [
+       "box-shadow 120 0 ease"
+      ],
+      [
+       "box-shadow 89 0 ease"
+      ]
+     ]
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T030.grid.rowAbove",
+   "build": "44b9c40",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:B3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 2,
+     "action": "button:Rows and columns:365",
+     "focus": "Insert row above",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 3,
+     "action": "menuAt:0",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B4"
+    },
+    {
+     "i": 4,
+     "action": "key:Control+z",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B4"
+    },
+    {
+     "i": 5,
+     "action": "key:Control+y",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B4"
+    },
+    {
+     "i": 6,
+     "action": "key:Control+z",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B4"
+    },
+    {
+     "i": 7,
+     "action": "key:Control+Shift+z",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B4"
+    }
+   ],
+   "status": "미검증"
+  },
+  {
+   "id": "P235.T030.grid.rowKeys",
+   "build": "44b9c40",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:C4",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "C4"
+    },
+    {
+     "i": 2,
+     "action": "button:Rows and columns:365",
+     "focus": "Insert row above",
+     "diff": [],
+     "address": "C4"
+    },
+    {
+     "i": 3,
+     "action": "key:End",
+     "focus": "Delete column",
+     "diff": [],
+     "address": "C4"
+    },
+    {
+     "i": 4,
+     "action": "key:ArrowDown",
+     "focus": "Insert row above",
+     "diff": [],
+     "address": "C4"
+    },
+    {
+     "i": 5,
+     "action": "key:ArrowUp",
+     "focus": "Delete column",
+     "diff": [],
+     "address": "C4"
+    },
+    {
+     "i": 6,
+     "action": "key:Home",
+     "focus": "Insert row above",
+     "diff": [],
+     "address": "C4"
+    },
+    {
+     "i": 7,
+     "action": "key:ArrowDown",
+     "focus": "Insert column left",
+     "diff": [],
+     "address": "C4"
+    },
+    {
+     "i": 8,
+     "action": "key:Enter",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [
+      "weight",
+      "motion"
+     ],
+     "address": "D4",
+     "motion": [
+      [
+       "background-color 120 0 ease",
+       "background-color 80 0 ease",
+       "color 80 0 ease"
+      ],
+      [
+       "background-color 80 0 ease",
+       "color 80 0 ease"
+      ]
+     ]
+    },
+    {
+     "i": 9,
+     "action": "button:Undo",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "D4"
+    },
+    {
+     "i": 10,
+     "action": "button:Redo",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [
+      "weight",
+      "motion"
+     ],
+     "address": "D4",
+     "motion": [
+      [],
+      [
+       "background-color 120 0 ease"
+      ]
+     ]
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T030.grid.sortA",
+   "build": "44b9c40",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:A2",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 2,
+     "action": "button:~Sort A to Z",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 3,
+     "action": "key:Control+z",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 4,
+     "action": "key:Control+y",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 5,
+     "action": "button:~Sort Z to A",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 6,
+     "action": "key:Control+z",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 7,
+     "action": "key:Control+Shift+z",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "A2"
+    }
+   ],
+   "status": "미검증"
+  },
+  {
+   "id": "P235.T030.grid.sortB",
+   "build": "44b9c40",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:B2",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2"
+    },
+    {
+     "i": 2,
+     "action": "button:~Sort Z to A",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2"
+    },
+    {
+     "i": 3,
+     "action": "cell:B2",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2"
+    },
+    {
+     "i": 4,
+     "action": "button:~Sort A to Z",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2"
+    },
+    {
+     "i": 5,
+     "action": "button:Undo",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2"
+    },
+    {
+     "i": 6,
+     "action": "button:Redo",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [
+      "motion"
+     ],
+     "address": "B2",
+     "motion": [
+      [
+       "background-color 120 0 ease",
+       "color 120 0 ease"
+      ],
+      [
+       "background-color 120 0 ease"
+      ]
+     ]
+    }
+   ],
+   "status": "불일치"
+  }
+ ]
+}
