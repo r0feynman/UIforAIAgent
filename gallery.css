@@ -31524,26 +31524,31 @@ main.wrap > footer {
     transform: scale(1);
   }
 }
-.xu .wtLayout .workspaceMenu.teamWorkspace {
+.xu .wtLayout .workspaceAccount .workspaceMenu.secAccount:not(.teamWorkspace) {
+  gap: 2px;
+  bottom: 46px;
+}
+.xu .wtLayout .workspaceAccount .workspaceMenu.secAccount {
   animation: wtMenuEnter 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.xu .wtLayout .workspaceMenu.teamWorkspaceSub {
+.xu .wtLayout .workspaceAccount .workspaceMenu.secNested {
   animation: wtMenuEnter 160ms ease-out;
 }
-.xu .wtLayout .teamWorkspaceSub .xbtn.row {
+.xu .wtLayout .workspaceAccount .secNested .xbtn.row[aria-checked=true] > svg:last-child {
   animation: wtMenuEnter 280ms 40ms both;
 }
-.xu .wtLayout .workspaceMenu.teamWorkspace .xbtn.row {
+.xu .wtLayout .workspaceAccount .workspaceMenu.secAccount .xbtn.row {
   transition: color 120ms;
   color: #555;
 }
-.xu .wtLayout .workspaceMenu.teamWorkspace .xbtn.row:focus {
+.xu .wtLayout .workspaceAccount .workspaceMenu.secAccount .xbtn.row:focus {
   color: #111;
 }
-.xu .wtLayout .teamWorkspace [aria-haspopup] > svg:last-child {
+.xu .wtLayout .secAccount [aria-haspopup] > svg:last-child {
   transition: transform 180ms;
 }
-.xu .wtLayout .teamWorkspace [aria-haspopup]:focus > svg:last-child {
+.xu .wtLayout .teamWorkspace [aria-haspopup]:focus > svg:last-child,
+.xu .wtLayout .secAccount:not(.teamWorkspace) [aria-expanded=true] > svg:last-child {
   transform: translateX(2px);
 }
 @keyframes wtMenuEnter {

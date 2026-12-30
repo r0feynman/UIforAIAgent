@@ -42518,7 +42518,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
         !((teamRail || demoShell) && menu === "Workspace") &&
         !(settingsRail && menu === "Account") && (
           <Box
-            key={menu}
+            key={demoShell && (teamSub || accountSub) ? "nested" : menu}
             id={panel}
             ref={menuRef}
             role={menu === "Search" ? "dialog" : "menu"}
@@ -42909,7 +42909,8 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                     )}
                     {s}
                     {space}
-                    {(menu === "Language" ? lang : theme) === j ? "✓" : ""}
+                    {(menu === "Language" ? lang : theme) === j &&
+                      (demoShell ? <G n={12} /> : "✓")}
                   </B>
                 ),
               )
