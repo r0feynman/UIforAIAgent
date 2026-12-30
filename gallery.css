@@ -32502,3 +32502,102 @@ main.wrap > footer {
 .xu .wtLayout .workspaceAccount .workspaceMenu.teamWorkspaceSub .xbtn.row[role=menuitem] > span:empty {
   display: none;
 }
+.xu .wtLayout .wtSearchLayer {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 1300px;
+  z-index: 10;
+}
+.xu .wtSearchLayer .workspaceMenu.secSearch {
+  border: 0;
+  background: white;
+  box-shadow: 0 0 0 .5px #0001,0 12px 24px -6px #0002;
+  border-radius: 11px;
+  color: var(--shell-active);
+  letter-spacing: normal;
+}
+.xu .wtLayout .wtSearchInputIcons {
+  position: absolute;
+  pointer-events: none;
+  top: 0;
+  left: 12px;
+  right: 11px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--shell-muted);
+}
+.xu .wtSearchLayer .workspaceMenu.secSearch input:not([type]) {
+  padding: 0;
+  margin: 13.5px 37px;
+  height: 18px;
+  min-height: 18px;
+  font-size: 11.74px;
+  width: calc(100% - 78px);
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  flex: none;
+}
+.xu .wtSearchLayer .workspaceMenu.secSearch input::placeholder { color: #0004; }
+.xu .wtSearchLayer .workspaceMenu.secSearch [role=listbox] { border-top: 1px solid #0001; padding: 2px 3px; }
+.xu .wtSearchLayer .workspaceMenu.secSearch .secCommandsTitle {
+  height: 27.1px;
+  padding: 7px 7.8px 4px;
+  font-size: 9.03px;
+  font-weight: 500;
+  line-height: 14px;
+  color: var(--shell-muted);
+  letter-spacing: .04em;
+}
+.xu .wtSearchLayer .workspaceMenu.secSearch .secCommandsTitle:first-child { height: 22px; padding-top: 4px; }
+.xu .wtSearchLayer .workspaceMenu.secSearch .xbtn.row {
+  padding: 0 7.5px;
+  gap: 7.2px;
+  color: var(--shell-active);
+  font-weight: 400;
+  font-size: 11.74px;
+  letter-spacing: normal;
+  border-radius: 6px;
+}
+.xu .wtSearchLayer .workspaceMenu.secSearch .xbtn.row[aria-selected=true] { background: #0000000e; }
+.xu .wtSearchLayer .workspaceMenu.secSearch .xbtn.row > small {
+  font: inherit;
+  opacity: 1;
+  color: var(--shell-muted);
+}
+.xu .wtCommandLogo,.xu .wtCommandSymbol {
+  width: 19px;
+  height: 19px;
+  color: var(--shell-muted);
+  display: grid;
+  place-items: center;
+}
+.xu .wtCommandLogo {
+  background: white;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px #0001;
+}
+.xu .wtSearchLayer .wtSearchKeys { margin-left: auto; display: flex; gap: 3px; }
+.xu .wtSearchLayer .secShortcut {
+  font-size: 10.84px;
+  border-top-color: #0001;
+  color: var(--shell-muted);
+  gap: 5px;
+  flex: none;
+}
+.xu .wtSearchLayer kbd {
+  min-width: 18px;
+  height: 17px;
+  padding: 0 4px;
+  display: inline-grid;
+  place-items: center;
+  color: var(--shell-muted);
+  border-radius: 4px;
+  font: 500 9.93px/1 Inter,sans-serif;
+  letter-spacing: normal;
+  box-shadow: 0 0 0 1px #0001;
+  background: none;
+  border: 0;
+}

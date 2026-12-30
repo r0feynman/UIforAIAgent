@@ -11492,6 +11492,7 @@ import {
   MoneySendSquareIcon,
   TranslateIcon,
   ComputerIcon,
+  Upload04Icon,
   Sun02Icon,
   Moon02Icon,
   PaintBoardIcon,
@@ -43020,8 +43021,10 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
     </div>
   );
   function menuOverlays() {
+    const searching = demoShell && menu === "Search";
+    const Layer = searching ? "div" : React.Fragment;
     return (
-    <>
+    <Layer {...(searching ? {className: "wtSearchLayer", role: "dialog", "aria-label": "Search"} : {})}>
       {(teamRail || demoShell) && (menu === "Workspace" || teamSub) && (
         <Box
           role="menu"
@@ -43122,9 +43125,9 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
               if (option && !option.contains(e.relatedTarget) && option !== document.activeElement)
                 option.focus({ preventScroll: true });
             } : undefined}
-            role={menu === "Search" ? "dialog" : "menu"}
+            role={searching ? undefined : menu === "Search" ? "dialog" : "menu"}
             aria-label={
-              i === 236 && (menu === "Chat" || projectSub) ? undefined : menu
+              searching || (i === 236 && (menu === "Chat" || projectSub)) ? undefined : menu
             }
             c={
               "workspaceMenu appear" +
@@ -43264,6 +43267,10 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
               )
             ) : menu === "Search" ? (
               <>
+                {demoShell && <div className="wtSearchInputIcons" aria-hidden="true">
+                  <HugeiconsIcon icon={Search01Icon} size={13.5}/>
+                  <kbd><svg viewBox="0 0 12 12" width="10" height="10"><path d="M10 3v4H2m3-3L2 7l3 3" fill="none" stroke="currentColor" strokeLinecap="round"/></svg></kbd>
+                </div>}
                 <input
                   autoFocus
                   aria-label="Command"
@@ -43330,7 +43337,9 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
                         c={"row " + (command === j ? "sel" : "")}
                         act={() => runCommand(s)}
                       >
-                        {settingsRail && (
+                        {demoShell ? (
+                          <CommandGlyph index={commands.indexOf(s)} />
+                        ) : settingsRail && (
                           <G
                             n={
                               [9, 22, 12, 13, 6, 5, 14, 14, 13, 7, 30][
@@ -43341,16 +43350,21 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
                         )}
                         {s}
                         {detailedSearch && hints[commands.indexOf(s)] && (
-                          <small>{hints[commands.indexOf(s)]}</small>
+                          demoShell && commands.indexOf(s) >= 7
+                          ? <span className="wtSearchKeys">
+                              {hints[commands.indexOf(s)].split(" ").map(key=><kbd key={key}>{key}</kbd>)}
+                            </span>
+                          : <small>{hints[commands.indexOf(s)]}</small>
                         )}
                         {(detailedSearch
                           ? commands.indexOf(s) >= 0 && commands.indexOf(s) < 5
                           : j < 5 && !q) && (
+                          demoShell ? <span className="wtSearchKeys">
+                            <kbd>Ctrl</kbd> <kbd>{suggestionNumber(s)}</kbd>
+                          </span> :
                           <small>
                             Ctrl{" "}
-                            {demoShell
-                              ? suggestionNumber(s)
-                              : (detailedSearch ? commands.indexOf(s) : j) + 1}
+                            {(detailedSearch ? commands.indexOf(s) : j) + 1}
                           </small>
                         )}
                       </B>
@@ -43534,9 +43548,23 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
             )}
           </Box>
         )}
-    </>
-  );
+    </Layer>
+    );
   }
+}
+
+function CommandGlyph({ index }) {
+  const brand = [4,7,-1,15,19,-1,3][index];
+  return <span aria-hidden="true" className={index < 7 ? "wtCommandLogo" : "wtCommandSymbol"}>
+    {index === 2 ? <svg width="11" height="11" viewBox="0 0 16 16" fill="none" strokeWidth="2.5">
+      <path stroke="#ff4c75" d="m3 7 5-5 5 5"/>
+      <path stroke="#8157f1" d="M2 10q6 7 12 0"/>
+    </svg> : index === 5 ? <svg width="11" height="11" viewBox="0 0 16 16" strokeWidth="3.2" strokeLinecap="round">
+      {["#36c5f0","#2eb67d","#ecb22e","#e01e5a"].map((color,i)=><path key={color} transform={"rotate("+90*i+" 8 8)"} stroke={color} d="M2.5 6H6M6 2.5h.01"/>)}
+    </svg> : brand >= 0 ? <Brand n={brand} z={11}/> :
+      <HugeiconsIcon size={13} icon={index===9 ? Upload04Icon : index===10 ? Moon02Icon :
+        glyphs[({7:14,8:13,11:33,12:1,13:22})[index] ?? 1]} />}
+  </span>;
 }
 
 function AccountGrid() {
