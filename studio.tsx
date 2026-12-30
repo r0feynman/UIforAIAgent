@@ -14871,7 +14871,12 @@ function ToolEditor({ item, current, flat }) {
     restoreSelection();
     const el = editor.current;
     if (!el) return;
-    if (action === "code") {
+    if (action === "createLink" && window.getSelection().isCollapsed) {
+      const link = document.createElement("a");
+      link.setAttribute("href", value);
+      link.textContent = value;
+      document.execCommand("insertHTML", false, link.outerHTML);
+    } else if (action === "code") {
       const code = document.createElement("span");
       code.className = "wtCode";
       code.textContent = window.getSelection().toString().trim();
@@ -15077,7 +15082,12 @@ function ToolEditor({ item, current, flat }) {
                   onSubmit={(e) => {
                     e.preventDefault();
                     const val = e.target.elements[0].value.trim();
-                    if (/^https?:\/\//i.test(val)) mark("createLink", val);
+                    if (!val) mark("unlink");
+                    else {
+                      const address = /^(?:https?:\/\/|mailto:|tel:|\/|#)/i.test(val)
+                        ? val : "https://" + val;
+                      mark("createLink", address);
+                    }
                     Menu("");
                   }}
                 >
@@ -15255,12 +15265,29 @@ function ToolEditor({ item, current, flat }) {
             aria-multiline="true"
             contentEditable
             suppressContentEditableWarning
-            onInput={() => {
+            onInput={e => {
+              if (e.nativeEvent.inputType === "insertParagraph")
+                caretElement()?.closest("ul[data-check] > li")?.removeAttribute("data-done");
               Edited(true);
               updateDoc();
               syncTools();
             }}
             onSelect={syncTools}
+            onMouseDown={e => {
+              if (e.button !== 0) return;
+              const row = e.target.closest("ul[data-check] > li");
+              if (!row || !editor.current.contains(row)) return;
+              const b = row.getBoundingClientRect();
+              const scale = b.width / row.offsetWidth;
+              if (e.clientX - b.left > 20 * scale || e.clientY - b.top > 21 * scale)
+                return;
+              e.preventDefault();
+              row.toggleAttribute("data-done");
+              Edited(true);
+            }}
+            onClick={e => {
+              if (e.target.closest("a")) e.preventDefault();
+            }}
             onPaste={(e) => {
               e.preventDefault();
               document.execCommand(
