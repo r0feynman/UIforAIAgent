@@ -11490,6 +11490,9 @@ import {
   ArrowDataTransferHorizontalIcon,
   MoneySendSquareIcon,
   TranslateIcon,
+  ComputerIcon,
+  Sun02Icon,
+  Moon02Icon,
   PaintBoardIcon,
   Plug01Icon,
   Download04Icon,
@@ -42388,7 +42391,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
       const scale = parent.height / root.current.offsetHeight;
       anchor.current = {
         stack,
-        top: (trigger.getBoundingClientRect().top - parent.top) / scale - 6,
+        top: (trigger.getBoundingClientRect().top - parent.top) / scale - 7,
       };
     }
     popup.style.setProperty("top", anchor.current.top + "px", "important");
@@ -43456,6 +43459,11 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                   >
                     {settingsRail && menu === "Language" && (
                       <span aria-hidden="true" className={"secFlag flag" + j} />
+                    )}
+                    {demoShell && menu === "Appearance" && (
+                      <span aria-hidden="true" className="wtThemeGlyph">
+                        <HugeiconsIcon icon={[ComputerIcon, Sun02Icon, Moon02Icon][j]} size={23.26} strokeWidth={1.5} />
+                      </span>
                     )}
                     {s}
                     {space}

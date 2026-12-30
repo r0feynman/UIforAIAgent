@@ -8031,16 +8031,16 @@ main.wrap > footer {
   border-radius: 3px;
   background: linear-gradient(#222 33%, #e92330 33% 66%, #ffd647 66%);
 }
-.xu :is(.layout263, .layout225) .flag0 {
+.xu :is(.layout263, .layout225, .wtLayout .secNested) .flag0 {
   background:
     linear-gradient(transparent 40%, #ee2935 40% 60%, transparent 60%),
     linear-gradient(90deg, transparent 42%, #ee2935 42% 57%, transparent 57%),
     linear-gradient(35deg, #164584 42%, white 42% 58%, #164584 58%);
 }
-.xu :is(.layout263, .layout225) .flag2 {
+.xu :is(.layout263, .layout225, .wtLayout .secNested) .flag2 {
   background: linear-gradient(90deg, #134493 33%, white 33% 66%, #e92330 66%);
 }
-.xu :is(.layout263, .layout225) .flag3 {
+.xu :is(.layout263, .layout225, .wtLayout .secNested) .flag3 {
   background: linear-gradient(#c60024 25%, #ffd647 25% 75%, #c60024 75%);
 }
 .xu :is(.layout263, .layout225, .wtLayout) .secBackdrop {
@@ -12675,12 +12675,6 @@ main.wrap > footer {
 .wtLayout .wtPanel .wtSlot button[role="tab"][aria-selected="true"]:hover {
   background: white;
   color: #222;
-}
-.wtLayout .wtIntro:hover i {
-  animation: wtProgress 0.36s linear;
-}
-.wtLayout .wtIntro:not(:hover) i {
-  animation: wtSettle 0.36s linear;
 }
 @keyframes wtProgress {
   from {
@@ -32256,9 +32250,20 @@ main.wrap > footer {
   justify-content: center;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .xu .wtLayout .wtIntroSurface.wtReturning {
-    animation: wtGuideFade 360ms 440ms cubic-bezier(.22,1,.36,1) backwards;
+  .xu .wtLayout .wtIntroSurface .wtIntro {
+    animation: wtGuideFade 360ms cubic-bezier(.22,1,.36,1) both;
   }
+  .xu .wtLayout .wtIntroSurface.wtReturning .wtIntro {
+    animation-delay: 440ms;
+  }
+}
+.xu .wtLayout .wtThemeGlyph {
+  display: inline-flex;
+  color: rgb(0 0 0 / 45%);
+  transition: color 120ms ease;
+}
+.xu .wtLayout :is(:focus,:hover) > .wtThemeGlyph {
+  color: rgb(0 0 0 / 88%);
 }
 .xu .wtLayout .wtFolded .xbtn.row[aria-label="Search"] {
   background-color: white;
