@@ -1,0 +1,26 @@
+{
+"meta":{"i":134,"key":"parallel-attempts","title":"답변 후보 비교","cat":"components","dual":true,"url":"https://www.affectui.com/components/parallel-attempts","group":"C5","rank":191,"journey":"답변별 펼치기 → 후보 선택 변경 → 최종 결과","notes":"동시 실행 후보 세 줄과 성과 막대","stats":{"t":1,"steps":3,"inactive":0,"changed":0,"k":0,"tab":0,"keys":0,"m":0,"options":0,"skip":0,"local":4,"extra":4,"sample":0,"flag":0,"n":18}},
+"targets":[
+{"id":0,"role":"surface","op":"surface","depth":0,"parent":null,"name":"","order":0,"xy":[50,50],"method":"first","hit":"Best of 3 Fix the flaky checkout test 0 of 3 done $0.0","changed":false,"events":{"hover":{"ms":[],"diff":[]},"leave":{"ms":[600],"diff":[]},"move":{"ms":[],"diff":[]}},"active":"move","reason":"","visited":true,"match":null,"previous":"missing","codes":["REACH","hover","leave","move"]}],
+"local":[{"id":0,"role":"button","name":"Pause","op":"click","depth":0,"parent":null,"order":0},{"id":1,"role":"button","name":"Sonnet Selected","op":"click","depth":0,"parent":null,"order":0},{"id":2,"role":"button","name":"Gemini 75%","op":"click","depth":0,"parent":null,"order":0},{"id":3,"role":"button","name":"Mistral 66%","op":"click","depth":0,"parent":null,"order":0}],
+"discovery":{"visited":0,"activated":0,"blocked":0,"keyboard":[],"tab":[],"shortcuts":[],"skipped":[],"items":[],"finished":true},
+"cases":[
+["P134.S.BASE","화면","답변 후보 비교","BASE","계획","",""],
+["P134.S.PATH","화면","답변별 펼치기 → 후보 선택 변경 → 최종 결과","PATH","계획","",""],
+["P134.S.AUTO","화면","답변 후보 비교","AUTO","계획","기존 시간 신호 [600,320,1500,1100,420]","original.ambient"],
+["P134.S.FIND","화면","답변 후보 비교","FIND","계획","",""],
+["P134.S.ENV","화면","답변 후보 비교","ENV","계획","",""],
+["P134.S.SCROLL","화면","답변 후보 비교","SCROLL","계획","",""],
+["P134.S.SEQ","화면","답변 후보 비교","SEQ","계획","",""],
+["P134.S.TABLOOP","화면","답변 후보 비교","TABLOOP","계획","",""],
+["P134.S.ALT","화면","답변 후보 비교","ALT","계획","",""],
+["P134.S.PIX","화면","답변 후보 비교","PIX","계획","",""],
+["P134.T000.REACH","대상","T000 surface 이름 없음","REACH","탐색 후보","xy [50,50] / surface / Best of 3 Fix the flaky checkout test 0 of 3 done $0.0","original.list[0]"],
+["P134.T000.hover","대상","T000 surface 이름 없음","hover","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.hover"],
+["P134.T000.leave","대상","T000 surface 이름 없음","leave","단계 기록","{\"ms\":[600],\"diff\":[]}","original.list[0].events.leave"],
+["P134.T000.move","대상","T000 surface 이름 없음","move","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.move"],
+["P134.L000.LOCAL","역추적","L000 button Pause","LOCAL","로컬 단독","click ","local.list[0]"],
+["P134.L001.LOCAL","역추적","L001 button Sonnet Selected","LOCAL","로컬 단독","click ","local.list[1]"],
+["P134.L002.LOCAL","역추적","L002 button Gemini 75%","LOCAL","로컬 단독","click ","local.list[2]"],
+["P134.L003.LOCAL","역추적","L003 button Mistral 66%","LOCAL","로컬 단독","click ","local.list[3]"]]
+}

@@ -1,0 +1,31 @@
+{
+"meta":{"i":113,"key":"handoff-request","title":"사람에게 상담 이관","cat":"components","dual":true,"url":"https://www.affectui.com/components/handoff-request","group":"C4","rank":175,"journey":"상담 이관 수락·보류 → 인계된 메시지 범위","notes":"채널 배지·고객명·인계 버튼이 있는 작은 카드","stats":{"t":1,"steps":3,"inactive":0,"changed":0,"k":1,"tab":1,"keys":0,"m":0,"options":0,"skip":0,"local":2,"extra":2,"sample":0,"flag":0,"n":23}},
+"targets":[
+{"id":0,"role":"button","op":"click","depth":0,"parent":null,"name":"Take over the email with Tyler Brooks","order":0,"xy":[64,56],"method":"first","hit":"Take over the email with Tyler Brooks","changed":false,"events":{"hover":{"ms":[300],"diff":[]},"leave":{"ms":[41],"diff":[]},"click":{"ms":[220,260],"diff":["focus"]}},"active":"click","reason":"","visited":true,"match":null,"previous":"missing","codes":["REACH","hover","leave","click","FOCUS","TOUCH","ENTER","SPACE","OPEN"]}],
+"local":[{"id":0,"role":"button","name":"Take over","op":"click","depth":0,"parent":null,"order":0},{"id":1,"role":"button","name":"Return","op":"click","depth":1,"parent":0,"order":0}],
+"discovery":{"visited":1,"activated":0,"blocked":0,"keyboard":[["Take over the email with Tyler Brooks","button","","Take over the email with Tyler Brooks"]],"tab":["Take over the email with Tyler Brooks"],"shortcuts":[],"skipped":[],"items":[],"finished":true},
+"cases":[
+["P113.S.BASE","화면","사람에게 상담 이관","BASE","계획","",""],
+["P113.S.PATH","화면","상담 이관 수락·보류 → 인계된 메시지 범위","PATH","계획","",""],
+["P113.S.AUTO","화면","사람에게 상담 이관","AUTO","계획","기존 시간 신호 [420,800]","original.ambient"],
+["P113.S.FIND","화면","사람에게 상담 이관","FIND","계획","",""],
+["P113.S.ENV","화면","사람에게 상담 이관","ENV","계획","",""],
+["P113.S.SCROLL","화면","사람에게 상담 이관","SCROLL","계획","",""],
+["P113.S.SEQ","화면","사람에게 상담 이관","SEQ","계획","",""],
+["P113.S.TABLOOP","화면","사람에게 상담 이관","TABLOOP","계획","",""],
+["P113.S.ALT","화면","사람에게 상담 이관","ALT","계획","",""],
+["P113.T000.REACH","대상","T000 button Take over the email with Tyler Brooks","REACH","탐색 후보","xy [64,56] / click / Take over the email with Tyler Brooks","original.list[0]"],
+["P113.T000.hover","대상","T000 button Take over the email with Tyler Brooks","hover","단계 기록","{\"ms\":[300],\"diff\":[]}","original.list[0].events.hover"],
+["P113.T000.leave","대상","T000 button Take over the email with Tyler Brooks","leave","단계 기록","{\"ms\":[41],\"diff\":[]}","original.list[0].events.leave"],
+["P113.T000.click","대상","T000 button Take over the email with Tyler Brooks","click","단계 기록","{\"ms\":[220,260],\"diff\":[\"focus\"]}","original.list[0].events.click"],
+["P113.T000.FOCUS","대상","T000 button Take over the email with Tyler Brooks","FOCUS","탐색 후보","","original.list[0]"],
+["P113.T000.TOUCH","대상","T000 button Take over the email with Tyler Brooks","TOUCH","탐색 후보","","original.list[0]"],
+["P113.T000.ENTER","대상","T000 button Take over the email with Tyler Brooks","ENTER","탐색 후보","","original.list[0]"],
+["P113.T000.SPACE","대상","T000 button Take over the email with Tyler Brooks","SPACE","탐색 후보","","original.list[0]"],
+["P113.T000.OPEN","대상","T000 button Take over the email with Tyler Brooks","OPEN","탐색 후보","","original.list[0]"],
+["P113.L000.LOCAL","역추적","L000 button Take over","LOCAL","로컬 단독","click ","local.list[0]"],
+["P113.L001.LOCAL","역추적","L000 button Take over › L001 button Return","LOCAL","로컬 단독","click ","local.list[1]"],
+["P113.K000.TAB","키보드","button Take over the email with Tyler Brooks","TAB","포커스 기록","표시명 미확인","review.original.keyboard[0]"],
+["P113.K000.BACK","키보드","button Take over the email with Tyler Brooks","BACK","포커스 기록","Take over the email with Tyler Brooks","review.original.keyboard[0]"],
+["P113.N000.TAB","키보드","자연 순서 1번째","TAB","자연 순회","Take over the email with Tyler Brooks","review.original.tab[0]"]]
+}

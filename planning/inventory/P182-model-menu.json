@@ -1,0 +1,28 @@
+{
+"meta":{"i":182,"key":"model-menu","title":"AI 모델 메뉴","cat":"illustrations","dual":false,"url":"https://www.affectui.com/illustrations/model-menu","group":"I","rank":252,"journey":"모델 메뉴 열림 → 강조 항목 이동과 닫힘","notes":"모델 목록과 이동하는 선택 강조","stats":{"t":1,"steps":3,"inactive":0,"changed":0,"k":0,"tab":0,"keys":0,"m":0,"options":0,"skip":0,"local":7,"extra":7,"sample":0,"flag":0,"n":20}},
+"targets":[
+{"id":0,"role":"surface","op":"surface","depth":0,"parent":null,"name":"","order":0,"xy":[50,50],"method":"first","hit":"Best models DeepSeek GPT Claude Opus Gemini Mistral La","changed":false,"events":{"hover":{"ms":[],"diff":[]},"leave":{"ms":[],"diff":[]},"move":{"ms":[],"diff":[]}},"active":"move","reason":"","visited":true,"match":null,"previous":"missing","codes":["REACH","hover","leave","move"]}],
+"local":[{"id":0,"role":"button","name":"DeepSeek","op":"click","depth":0,"parent":null,"order":0},{"id":1,"role":"button","name":"GPT","op":"click","depth":0,"parent":null,"order":0},{"id":2,"role":"button","name":"Claude Opus","op":"click","depth":0,"parent":null,"order":0},{"id":3,"role":"button","name":"Gemini","op":"click","depth":0,"parent":null,"order":0},{"id":4,"role":"button","name":"Mistral Large","op":"click","depth":0,"parent":null,"order":0},{"id":5,"role":"button","name":"Llama","op":"click","depth":0,"parent":null,"order":0},{"id":6,"role":"button","name":"Qwen","op":"click","depth":0,"parent":null,"order":0}],
+"discovery":{"visited":0,"activated":0,"blocked":0,"keyboard":[],"tab":[],"shortcuts":[],"skipped":[],"items":[],"finished":true},
+"cases":[
+["P182.S.BASE","화면","AI 모델 메뉴","BASE","계획","",""],
+["P182.S.PATH","화면","모델 메뉴 열림 → 강조 항목 이동과 닫힘","PATH","계획","",""],
+["P182.S.AUTO","화면","AI 모델 메뉴","AUTO","계획","기존 시간 신호 []","original.ambient"],
+["P182.S.FIND","화면","AI 모델 메뉴","FIND","계획","",""],
+["P182.S.ENV","화면","AI 모델 메뉴","ENV","계획","",""],
+["P182.S.SCROLL","화면","AI 모델 메뉴","SCROLL","계획","",""],
+["P182.S.SEQ","화면","AI 모델 메뉴","SEQ","계획","",""],
+["P182.S.TABLOOP","화면","AI 모델 메뉴","TABLOOP","계획","",""],
+["P182.S.PIX","화면","AI 모델 메뉴","PIX","계획","",""],
+["P182.T000.REACH","대상","T000 surface 이름 없음","REACH","탐색 후보","xy [50,50] / surface / Best models DeepSeek GPT Claude Opus Gemini Mistral La","original.list[0]"],
+["P182.T000.hover","대상","T000 surface 이름 없음","hover","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.hover"],
+["P182.T000.leave","대상","T000 surface 이름 없음","leave","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.leave"],
+["P182.T000.move","대상","T000 surface 이름 없음","move","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.move"],
+["P182.L000.LOCAL","역추적","L000 button DeepSeek","LOCAL","로컬 단독","click ","local.list[0]"],
+["P182.L001.LOCAL","역추적","L001 button GPT","LOCAL","로컬 단독","click ","local.list[1]"],
+["P182.L002.LOCAL","역추적","L002 button Claude Opus","LOCAL","로컬 단독","click ","local.list[2]"],
+["P182.L003.LOCAL","역추적","L003 button Gemini","LOCAL","로컬 단독","click ","local.list[3]"],
+["P182.L004.LOCAL","역추적","L004 button Mistral Large","LOCAL","로컬 단독","click ","local.list[4]"],
+["P182.L005.LOCAL","역추적","L005 button Llama","LOCAL","로컬 단독","click ","local.list[5]"],
+["P182.L006.LOCAL","역추적","L006 button Qwen","LOCAL","로컬 단독","click ","local.list[6]"]]
+}

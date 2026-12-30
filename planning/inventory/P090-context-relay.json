@@ -1,0 +1,23 @@
+{
+"meta":{"i":90,"key":"context-relay","title":"문맥 인계","cat":"components","dual":true,"url":"https://www.affectui.com/components/context-relay","group":"C4","rank":159,"journey":"인계 전후 보존·축약된 문맥과 토큰 비교","notes":"두 에이전트의 대기열과 인계 표시","stats":{"t":1,"steps":3,"inactive":0,"changed":0,"k":0,"tab":0,"keys":0,"m":0,"options":0,"skip":0,"local":2,"extra":1,"sample":0,"flag":0,"n":15}},
+"targets":[
+{"id":0,"role":"surface","op":"surface","depth":0,"parent":null,"name":"","order":0,"xy":[50,50],"method":"first","hit":"Handoff Researcher #1 Claude Sonnet Working Reading No","changed":false,"events":{"hover":{"ms":[],"diff":[]},"leave":{"ms":[],"diff":[]},"move":{"ms":[],"diff":[]}},"active":"move","reason":"","visited":true,"match":1,"previous":"candidate","codes":["REACH","hover","leave","move"]}],
+"local":[{"id":0,"role":"button","name":"Transfer context →","op":"click","depth":0,"parent":null,"order":0},{"id":1,"role":"svg","name":"","op":"surface","depth":0,"parent":null,"order":0}],
+"discovery":{"visited":0,"activated":0,"blocked":0,"keyboard":[],"tab":[],"shortcuts":[],"skipped":[],"items":[],"finished":true},
+"cases":[
+["P090.S.BASE","화면","문맥 인계","BASE","계획","",""],
+["P090.S.PATH","화면","인계 전후 보존·축약된 문맥과 토큰 비교","PATH","계획","",""],
+["P090.S.AUTO","화면","문맥 인계","AUTO","계획","기존 시간 신호 [420,1200,900,2000]","original.ambient"],
+["P090.S.FIND","화면","문맥 인계","FIND","계획","",""],
+["P090.S.ENV","화면","문맥 인계","ENV","계획","",""],
+["P090.S.SCROLL","화면","문맥 인계","SCROLL","계획","",""],
+["P090.S.SEQ","화면","문맥 인계","SEQ","계획","",""],
+["P090.S.TABLOOP","화면","문맥 인계","TABLOOP","계획","",""],
+["P090.S.ALT","화면","문맥 인계","ALT","계획","",""],
+["P090.S.PIX","화면","문맥 인계","PIX","계획","",""],
+["P090.T000.REACH","대상","T000 surface 이름 없음","REACH","탐색 후보","xy [50,50] / surface / Handoff Researcher #1 Claude Sonnet Working Reading No","original.list[0]"],
+["P090.T000.hover","대상","T000 surface 이름 없음","hover","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.hover"],
+["P090.T000.leave","대상","T000 surface 이름 없음","leave","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.leave"],
+["P090.T000.move","대상","T000 surface 이름 없음","move","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.move"],
+["P090.L000.LOCAL","역추적","L000 button Transfer context →","LOCAL","로컬 단독","click ","local.list[0]"]]
+}

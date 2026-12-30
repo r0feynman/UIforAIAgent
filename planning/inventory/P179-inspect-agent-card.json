@@ -1,0 +1,21 @@
+{
+"meta":{"i":179,"key":"inspect-agent-card","title":"디자인 도구 속 작업 카드","cat":"illustrations","dual":false,"url":"https://www.affectui.com/illustrations/inspect-agent-card","group":"I","rank":249,"journey":"카드 진입 → 선택 윤곽·조절점 등장과 해제","notes":"작업 카드의 선택 테두리와 치수선","stats":{"t":1,"steps":3,"inactive":0,"changed":0,"k":0,"tab":0,"keys":0,"m":0,"options":0,"skip":0,"local":1,"extra":0,"sample":0,"flag":0,"n":13}},
+"targets":[
+{"id":0,"role":"surface","op":"surface","depth":0,"parent":null,"name":"","order":0,"xy":[50,50],"method":"first","hit":"Researcher Sonnet 5.5 Done Compare the pricing of five","changed":false,"events":{"hover":{"ms":[220,260],"diff":[]},"leave":{"ms":[],"diff":[]},"move":{"ms":[],"diff":[]}},"active":"move","reason":"","visited":true,"match":0,"previous":"candidate","codes":["REACH","hover","leave","move"]}],
+"local":[{"id":0,"role":"surface","name":"","op":"surface","depth":0,"parent":null,"order":0}],
+"discovery":{"visited":0,"activated":0,"blocked":0,"keyboard":[],"tab":[],"shortcuts":[],"skipped":[],"items":[],"finished":true},
+"cases":[
+["P179.S.BASE","화면","디자인 도구 속 작업 카드","BASE","계획","",""],
+["P179.S.PATH","화면","카드 진입 → 선택 윤곽·조절점 등장과 해제","PATH","계획","",""],
+["P179.S.AUTO","화면","디자인 도구 속 작업 카드","AUTO","계획","기존 시간 신호 [900]","original.ambient"],
+["P179.S.FIND","화면","디자인 도구 속 작업 카드","FIND","계획","",""],
+["P179.S.ENV","화면","디자인 도구 속 작업 카드","ENV","계획","",""],
+["P179.S.SCROLL","화면","디자인 도구 속 작업 카드","SCROLL","계획","",""],
+["P179.S.SEQ","화면","디자인 도구 속 작업 카드","SEQ","계획","",""],
+["P179.S.TABLOOP","화면","디자인 도구 속 작업 카드","TABLOOP","계획","",""],
+["P179.S.PIX","화면","디자인 도구 속 작업 카드","PIX","계획","",""],
+["P179.T000.REACH","대상","T000 surface 이름 없음","REACH","탐색 후보","xy [50,50] / surface / Researcher Sonnet 5.5 Done Compare the pricing of five","original.list[0]"],
+["P179.T000.hover","대상","T000 surface 이름 없음","hover","단계 기록","{\"ms\":[220,260],\"diff\":[]}","original.list[0].events.hover"],
+["P179.T000.leave","대상","T000 surface 이름 없음","leave","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.leave"],
+["P179.T000.move","대상","T000 surface 이름 없음","move","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.move"]]
+}

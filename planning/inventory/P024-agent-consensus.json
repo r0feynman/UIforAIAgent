@@ -1,0 +1,32 @@
+{
+"meta":{"i":24,"key":"agent-consensus","title":"에이전트 합의 과정","cat":"components","dual":true,"url":"https://www.affectui.com/components/agent-consensus","group":"C3","rank":103,"journey":"의견 도착 순서 → 합의 전후 각 참여자 상태","notes":"다섯 의견이 후보 세 개로 모이는 곡선","stats":{"t":1,"steps":3,"inactive":0,"changed":0,"k":0,"tab":0,"keys":0,"m":0,"options":0,"skip":0,"local":11,"extra":10,"sample":0,"flag":0,"n":24}},
+"targets":[
+{"id":0,"role":"surface","op":"surface","depth":0,"parent":null,"name":"","order":0,"xy":[50,50],"method":"first","hit":"Consensus Which database for the analytics events? 4 o","changed":false,"events":{"hover":{"ms":[],"diff":[]},"leave":{"ms":[],"diff":[]},"move":{"ms":[],"diff":[]}},"active":"move","reason":"","visited":true,"match":9,"previous":"candidate","codes":["REACH","hover","leave","move"]}],
+"local":[{"id":0,"role":"button","name":"Pause","op":"click","depth":0,"parent":null,"order":0},{"id":1,"role":"button","name":"Architect","op":"click","depth":0,"parent":null,"order":0},{"id":2,"role":"button","name":"Cost agent","op":"click","depth":0,"parent":null,"order":0},{"id":3,"role":"button","name":"Security agent","op":"click","depth":0,"parent":null,"order":0},{"id":4,"role":"button","name":"Data agent","op":"click","depth":0,"parent":null,"order":0},{"id":5,"role":"button","name":"Ops agent","op":"click","depth":0,"parent":null,"order":0},{"id":6,"role":"button","name":"ClickHouse","op":"click","depth":0,"parent":null,"order":0},{"id":7,"role":"button","name":"Postgres + Timescale","op":"click","depth":0,"parent":null,"order":0},{"id":8,"role":"button","name":"BigQuery","op":"click","depth":0,"parent":null,"order":0},{"id":9,"role":"svg","name":"","op":"surface","depth":0,"parent":null,"order":0},{"id":10,"role":"button","name":"Close","op":"click","depth":1,"parent":5,"order":0}],
+"discovery":{"visited":0,"activated":0,"blocked":0,"keyboard":[],"tab":[],"shortcuts":[],"skipped":[],"items":[],"finished":true},
+"cases":[
+["P024.S.BASE","화면","에이전트 합의 과정","BASE","계획","",""],
+["P024.S.PATH","화면","의견 도착 순서 → 합의 전후 각 참여자 상태","PATH","계획","",""],
+["P024.S.AUTO","화면","에이전트 합의 과정","AUTO","계획","기존 시간 신호 [400,300]","original.ambient"],
+["P024.S.FIND","화면","에이전트 합의 과정","FIND","계획","",""],
+["P024.S.ENV","화면","에이전트 합의 과정","ENV","계획","",""],
+["P024.S.SCROLL","화면","에이전트 합의 과정","SCROLL","계획","",""],
+["P024.S.SEQ","화면","에이전트 합의 과정","SEQ","계획","",""],
+["P024.S.TABLOOP","화면","에이전트 합의 과정","TABLOOP","계획","",""],
+["P024.S.ALT","화면","에이전트 합의 과정","ALT","계획","",""],
+["P024.S.PIX","화면","에이전트 합의 과정","PIX","계획","",""],
+["P024.T000.REACH","대상","T000 surface 이름 없음","REACH","탐색 후보","xy [50,50] / surface / Consensus Which database for the analytics events? 4 o","original.list[0]"],
+["P024.T000.hover","대상","T000 surface 이름 없음","hover","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.hover"],
+["P024.T000.leave","대상","T000 surface 이름 없음","leave","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.leave"],
+["P024.T000.move","대상","T000 surface 이름 없음","move","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.move"],
+["P024.L000.LOCAL","역추적","L000 button Pause","LOCAL","로컬 단독","click ","local.list[0]"],
+["P024.L001.LOCAL","역추적","L001 button Architect","LOCAL","로컬 단독","click ","local.list[1]"],
+["P024.L002.LOCAL","역추적","L002 button Cost agent","LOCAL","로컬 단독","click ","local.list[2]"],
+["P024.L003.LOCAL","역추적","L003 button Security agent","LOCAL","로컬 단독","click ","local.list[3]"],
+["P024.L004.LOCAL","역추적","L004 button Data agent","LOCAL","로컬 단독","click ","local.list[4]"],
+["P024.L005.LOCAL","역추적","L005 button Ops agent","LOCAL","로컬 단독","click ","local.list[5]"],
+["P024.L006.LOCAL","역추적","L006 button ClickHouse","LOCAL","로컬 단독","click ","local.list[6]"],
+["P024.L007.LOCAL","역추적","L007 button Postgres + Timescale","LOCAL","로컬 단독","click ","local.list[7]"],
+["P024.L008.LOCAL","역추적","L008 button BigQuery","LOCAL","로컬 단독","click ","local.list[8]"],
+["P024.L010.LOCAL","역추적","L005 button Ops agent › L010 button Close","LOCAL","로컬 단독","click ","local.list[10]"]]
+}

@@ -1,0 +1,32 @@
+{
+"meta":{"i":109,"key":"feedback-memory","title":"피드백 규칙 관리","cat":"components","dual":true,"url":"https://www.affectui.com/components/feedback-memory","group":"C4","rank":173,"journey":"피드백 규칙 추가·수정 → 비활성화와 삭제 취소","notes":"사용자 피드백에서 규칙으로 이어지는 색상선","stats":{"t":1,"steps":3,"inactive":0,"changed":0,"k":0,"tab":0,"keys":0,"m":0,"options":0,"skip":0,"local":11,"extra":10,"sample":0,"flag":0,"n":24}},
+"targets":[
+{"id":0,"role":"surface","op":"surface","depth":0,"parent":null,"name":"","order":0,"xy":[50,50],"method":"first","hit":"3 rules kept Your feedback What Writer learned 1 new M","changed":false,"events":{"hover":{"ms":[],"diff":[]},"leave":{"ms":[],"diff":[]},"move":{"ms":[],"diff":[]}},"active":"move","reason":"","visited":true,"match":9,"previous":"candidate","codes":["REACH","hover","leave","move"]}],
+"local":[{"id":0,"role":"button","name":"Pause","op":"click","depth":0,"parent":null,"order":0},{"id":1,"role":"button","name":"Use title case","op":"click","depth":0,"parent":null,"order":0},{"id":2,"role":"button","name":"Avoid acronyms","op":"click","depth":0,"parent":null,"order":0},{"id":3,"role":"button","name":"Short paragraphs","op":"click","depth":0,"parent":null,"order":0},{"id":4,"role":"button","name":"Clear subject","op":"click","depth":0,"parent":null,"order":0},{"id":5,"role":"button","name":"Limit to 200 words","op":"click","depth":0,"parent":null,"order":0},{"id":6,"role":"button","name":"Copy guidelines","op":"excluded","depth":0,"parent":null,"order":0},{"id":7,"role":"button","name":"Editorial memory","op":"click","depth":0,"parent":null,"order":0},{"id":8,"role":"button","name":"Document length","op":"click","depth":0,"parent":null,"order":0},{"id":9,"role":"svg","name":"","op":"surface","depth":0,"parent":null,"order":0},{"id":10,"role":"button","name":"Close","op":"click","depth":1,"parent":5,"order":0}],
+"discovery":{"visited":0,"activated":0,"blocked":0,"keyboard":[],"tab":[],"shortcuts":[],"skipped":[],"items":[],"finished":true},
+"cases":[
+["P109.S.BASE","화면","피드백 규칙 관리","BASE","계획","",""],
+["P109.S.PATH","화면","피드백 규칙 추가·수정 → 비활성화와 삭제 취소","PATH","계획","",""],
+["P109.S.AUTO","화면","피드백 규칙 관리","AUTO","계획","기존 시간 신호 [300,320]","original.ambient"],
+["P109.S.FIND","화면","피드백 규칙 관리","FIND","계획","",""],
+["P109.S.ENV","화면","피드백 규칙 관리","ENV","계획","",""],
+["P109.S.SCROLL","화면","피드백 규칙 관리","SCROLL","계획","",""],
+["P109.S.SEQ","화면","피드백 규칙 관리","SEQ","계획","",""],
+["P109.S.TABLOOP","화면","피드백 규칙 관리","TABLOOP","계획","",""],
+["P109.S.ALT","화면","피드백 규칙 관리","ALT","계획","",""],
+["P109.S.PIX","화면","피드백 규칙 관리","PIX","계획","",""],
+["P109.T000.REACH","대상","T000 surface 이름 없음","REACH","탐색 후보","xy [50,50] / surface / 3 rules kept Your feedback What Writer learned 1 new M","original.list[0]"],
+["P109.T000.hover","대상","T000 surface 이름 없음","hover","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.hover"],
+["P109.T000.leave","대상","T000 surface 이름 없음","leave","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.leave"],
+["P109.T000.move","대상","T000 surface 이름 없음","move","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.move"],
+["P109.L000.LOCAL","역추적","L000 button Pause","LOCAL","로컬 단독","click ","local.list[0]"],
+["P109.L001.LOCAL","역추적","L001 button Use title case","LOCAL","로컬 단독","click ","local.list[1]"],
+["P109.L002.LOCAL","역추적","L002 button Avoid acronyms","LOCAL","로컬 단독","click ","local.list[2]"],
+["P109.L003.LOCAL","역추적","L003 button Short paragraphs","LOCAL","로컬 단독","click ","local.list[3]"],
+["P109.L004.LOCAL","역추적","L004 button Clear subject","LOCAL","로컬 단독","click ","local.list[4]"],
+["P109.L005.LOCAL","역추적","L005 button Limit to 200 words","LOCAL","로컬 단독","click ","local.list[5]"],
+["P109.L006.LOCAL","역추적","L006 button Copy guidelines","LOCAL","로컬 단독","excluded excluded","local.list[6]"],
+["P109.L007.LOCAL","역추적","L007 button Editorial memory","LOCAL","로컬 단독","click ","local.list[7]"],
+["P109.L008.LOCAL","역추적","L008 button Document length","LOCAL","로컬 단독","click ","local.list[8]"],
+["P109.L010.LOCAL","역추적","L005 button Limit to 200 words › L010 button Close","LOCAL","로컬 단독","click ","local.list[10]"]]
+}

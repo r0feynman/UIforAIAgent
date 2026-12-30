@@ -1,0 +1,21 @@
+{
+"meta":{"i":195,"key":"lagoon-gradient","title":"물결 그라데이션","cat":"motion","dual":false,"url":"https://www.affectui.com/motion/lagoon-gradient","group":"M","rank":266,"journey":"물결 꼭짓점·골의 이동 속도 → 양끝 연속성","notes":"청록색 주름의 색과 이동","stats":{"t":1,"steps":3,"inactive":0,"changed":0,"k":0,"tab":0,"keys":0,"m":0,"options":0,"skip":0,"local":1,"extra":0,"sample":0,"flag":0,"n":13}},
+"targets":[
+{"id":0,"role":"surface","op":"surface","depth":0,"parent":null,"name":"","order":0,"xy":[50,50],"method":"region","hit":"","changed":false,"events":{"hover":{"ms":[],"diff":[]},"leave":{"ms":[],"diff":[]},"move":{"ms":[],"diff":[]}},"active":"move","reason":"","visited":true,"match":0,"previous":"candidate","codes":["REACH","hover","leave","move"]}],
+"local":[{"id":0,"role":"canvas","name":"","op":"surface","depth":0,"parent":null,"order":0}],
+"discovery":{"visited":0,"activated":0,"blocked":0,"keyboard":[],"tab":[],"shortcuts":[],"skipped":[],"items":[],"finished":true},
+"cases":[
+["P195.S.BASE","화면","물결 그라데이션","BASE","계획","",""],
+["P195.S.PATH","화면","물결 꼭짓점·골의 이동 속도 → 양끝 연속성","PATH","계획","",""],
+["P195.S.AUTO","화면","물결 그라데이션","AUTO","계획","기존 시간 신호 [400]","original.ambient"],
+["P195.S.FIND","화면","물결 그라데이션","FIND","계획","",""],
+["P195.S.ENV","화면","물결 그라데이션","ENV","계획","",""],
+["P195.S.SCROLL","화면","물결 그라데이션","SCROLL","계획","",""],
+["P195.S.SEQ","화면","물결 그라데이션","SEQ","계획","",""],
+["P195.S.TABLOOP","화면","물결 그라데이션","TABLOOP","계획","",""],
+["P195.S.PIX","화면","물결 그라데이션","PIX","계획","",""],
+["P195.T000.REACH","대상","T000 surface 이름 없음","REACH","탐색 후보","xy [50,50] / surface / ","original.list[0]"],
+["P195.T000.hover","대상","T000 surface 이름 없음","hover","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.hover"],
+["P195.T000.leave","대상","T000 surface 이름 없음","leave","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.leave"],
+["P195.T000.move","대상","T000 surface 이름 없음","move","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.move"]]
+}

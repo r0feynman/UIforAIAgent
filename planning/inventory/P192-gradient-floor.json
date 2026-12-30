@@ -1,0 +1,21 @@
+{
+"meta":{"i":192,"key":"gradient-floor","title":"하단 색상 번짐","cat":"motion","dual":false,"url":"https://www.affectui.com/motion/gradient-floor","group":"M","rank":263,"journey":"하단 빛 번짐 높이·폭의 최대점 → 원상 복귀","notes":"바닥에서 번지는 파랑·분홍 빛","stats":{"t":1,"steps":3,"inactive":0,"changed":0,"k":0,"tab":0,"keys":0,"m":0,"options":0,"skip":0,"local":1,"extra":0,"sample":0,"flag":0,"n":13}},
+"targets":[
+{"id":0,"role":"surface","op":"surface","depth":0,"parent":null,"name":"","order":0,"xy":[50,50],"method":"first","hit":"","changed":false,"events":{"hover":{"ms":[],"diff":[]},"leave":{"ms":[],"diff":[]},"move":{"ms":[],"diff":[]}},"active":"move","reason":"","visited":true,"match":0,"previous":"candidate","codes":["REACH","hover","leave","move"]}],
+"local":[{"id":0,"role":"surface","name":"","op":"surface","depth":0,"parent":null,"order":0}],
+"discovery":{"visited":0,"activated":0,"blocked":0,"keyboard":[],"tab":[],"shortcuts":[],"skipped":[],"items":[],"finished":true},
+"cases":[
+["P192.S.BASE","화면","하단 색상 번짐","BASE","계획","",""],
+["P192.S.PATH","화면","하단 빛 번짐 높이·폭의 최대점 → 원상 복귀","PATH","계획","",""],
+["P192.S.AUTO","화면","하단 색상 번짐","AUTO","계획","기존 시간 신호 [2500]","original.ambient"],
+["P192.S.FIND","화면","하단 색상 번짐","FIND","계획","",""],
+["P192.S.ENV","화면","하단 색상 번짐","ENV","계획","",""],
+["P192.S.SCROLL","화면","하단 색상 번짐","SCROLL","계획","",""],
+["P192.S.SEQ","화면","하단 색상 번짐","SEQ","계획","",""],
+["P192.S.TABLOOP","화면","하단 색상 번짐","TABLOOP","계획","",""],
+["P192.S.PIX","화면","하단 색상 번짐","PIX","계획","",""],
+["P192.T000.REACH","대상","T000 surface 이름 없음","REACH","탐색 후보","xy [50,50] / surface / ","original.list[0]"],
+["P192.T000.hover","대상","T000 surface 이름 없음","hover","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.hover"],
+["P192.T000.leave","대상","T000 surface 이름 없음","leave","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.leave"],
+["P192.T000.move","대상","T000 surface 이름 없음","move","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.move"]]
+}

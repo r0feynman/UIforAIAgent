@@ -1,0 +1,21 @@
+{
+"meta":{"i":181,"key":"integration-flow","title":"데이터 연동 경로","cat":"illustrations","dual":false,"url":"https://www.affectui.com/illustrations/integration-flow","group":"I","rank":251,"journey":"앱별 연결 경로의 점 이동 → 합류와 반복","notes":"주황 배경과 곡선 위의 연동 앱 캡슐","stats":{"t":1,"steps":3,"inactive":0,"changed":0,"k":0,"tab":0,"keys":0,"m":0,"options":0,"skip":0,"local":1,"extra":0,"sample":0,"flag":0,"n":13}},
+"targets":[
+{"id":0,"role":"surface","op":"surface","depth":0,"parent":null,"name":"","order":0,"xy":[50,50],"method":"first","hit":"Data Analysis Centralized Data Processing API Integrat","changed":false,"events":{"hover":{"ms":[500],"diff":[]},"leave":{"ms":[1100],"diff":[]},"move":{"ms":[],"diff":[]}},"active":"move","reason":"","visited":true,"match":0,"previous":"candidate","codes":["REACH","hover","leave","move"]}],
+"local":[{"id":0,"role":"svg","name":"","op":"surface","depth":0,"parent":null,"order":0}],
+"discovery":{"visited":0,"activated":0,"blocked":0,"keyboard":[],"tab":[],"shortcuts":[],"skipped":[],"items":[],"finished":true},
+"cases":[
+["P181.S.BASE","화면","데이터 연동 경로","BASE","계획","",""],
+["P181.S.PATH","화면","앱별 연결 경로의 점 이동 → 합류와 반복","PATH","계획","",""],
+["P181.S.AUTO","화면","데이터 연동 경로","AUTO","계획","기존 시간 신호 [16000,8000]","original.ambient"],
+["P181.S.FIND","화면","데이터 연동 경로","FIND","계획","",""],
+["P181.S.ENV","화면","데이터 연동 경로","ENV","계획","",""],
+["P181.S.SCROLL","화면","데이터 연동 경로","SCROLL","계획","",""],
+["P181.S.SEQ","화면","데이터 연동 경로","SEQ","계획","",""],
+["P181.S.TABLOOP","화면","데이터 연동 경로","TABLOOP","계획","",""],
+["P181.S.PIX","화면","데이터 연동 경로","PIX","계획","",""],
+["P181.T000.REACH","대상","T000 surface 이름 없음","REACH","탐색 후보","xy [50,50] / surface / Data Analysis Centralized Data Processing API Integrat","original.list[0]"],
+["P181.T000.hover","대상","T000 surface 이름 없음","hover","단계 기록","{\"ms\":[500],\"diff\":[]}","original.list[0].events.hover"],
+["P181.T000.leave","대상","T000 surface 이름 없음","leave","단계 기록","{\"ms\":[1100],\"diff\":[]}","original.list[0].events.leave"],
+["P181.T000.move","대상","T000 surface 이름 없음","move","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.move"]]
+}

@@ -1,0 +1,33 @@
+{
+"meta":{"i":120,"key":"kpi-chart","title":"성과 지표 차트","cat":"components","dual":true,"url":"https://www.affectui.com/components/kpi-chart","group":"C5","rank":179,"journey":"지표·기간 변경 → 첫 점과 끝 점의 보조선·수치","notes":"매출 추세를 나타내는 여러 색의 선","stats":{"t":1,"steps":3,"inactive":0,"changed":0,"k":1,"tab":1,"keys":0,"m":0,"options":0,"skip":0,"local":4,"extra":4,"sample":0,"flag":0,"n":25}},
+"targets":[
+{"id":0,"role":"group","op":"click","depth":0,"parent":null,"name":"Revenue chart – use the arrow keys to read the values ","order":0,"xy":[52,52],"method":"first","hit":"Revenue chart – use the arrow keys to read the values ","changed":false,"events":{"hover":{"ms":[140,90,180],"diff":[]},"leave":{"ms":[],"diff":[]},"click":{"ms":[],"diff":["focus"]}},"active":"click","reason":"","visited":true,"match":null,"previous":"missing","codes":["REACH","hover","leave","click","FOCUS","TOUCH","ENTER","SPACE","OPEN"]}],
+"local":[{"id":0,"role":"button","name":"7d","op":"click","depth":0,"parent":null,"order":0},{"id":1,"role":"button","name":"30d","op":"click","depth":0,"parent":null,"order":0},{"id":2,"role":"button","name":"90d","op":"click","depth":0,"parent":null,"order":0},{"id":3,"role":"svg","name":"","op":"surface","depth":0,"parent":null,"order":0}],
+"discovery":{"visited":1,"activated":0,"blocked":0,"keyboard":[["Revenue chart – use the arrow keys to read the values ","group","","Revenue chart – use the arrow keys to read the values "]],"tab":["Revenue chart – use the arrow keys to read the values "],"shortcuts":[],"skipped":[],"items":[],"finished":true},
+"cases":[
+["P120.S.BASE","화면","성과 지표 차트","BASE","계획","",""],
+["P120.S.PATH","화면","지표·기간 변경 → 첫 점과 끝 점의 보조선·수치","PATH","계획","",""],
+["P120.S.AUTO","화면","성과 지표 차트","AUTO","계획","기존 시간 신호 [320,1100]","original.ambient"],
+["P120.S.FIND","화면","성과 지표 차트","FIND","계획","",""],
+["P120.S.ENV","화면","성과 지표 차트","ENV","계획","",""],
+["P120.S.SCROLL","화면","성과 지표 차트","SCROLL","계획","",""],
+["P120.S.SEQ","화면","성과 지표 차트","SEQ","계획","",""],
+["P120.S.TABLOOP","화면","성과 지표 차트","TABLOOP","계획","",""],
+["P120.S.ALT","화면","성과 지표 차트","ALT","계획","",""],
+["P120.T000.REACH","대상","T000 group Revenue chart – use the arrow keys to read the values ","REACH","탐색 후보","이름 잘림 확인 | xy [52,52] / click / Revenue chart – use the arrow keys to read the values ","original.list[0]"],
+["P120.T000.hover","대상","T000 group Revenue chart – use the arrow keys to read the values ","hover","단계 기록","이름 잘림 확인 | {\"ms\":[140,90,180],\"diff\":[]}","original.list[0].events.hover"],
+["P120.T000.leave","대상","T000 group Revenue chart – use the arrow keys to read the values ","leave","단계 기록","이름 잘림 확인 | {\"ms\":[],\"diff\":[]}","original.list[0].events.leave"],
+["P120.T000.click","대상","T000 group Revenue chart – use the arrow keys to read the values ","click","단계 기록","이름 잘림 확인 | {\"ms\":[],\"diff\":[\"focus\"]}","original.list[0].events.click"],
+["P120.T000.FOCUS","대상","T000 group Revenue chart – use the arrow keys to read the values ","FOCUS","탐색 후보","이름 잘림 확인","original.list[0]"],
+["P120.T000.TOUCH","대상","T000 group Revenue chart – use the arrow keys to read the values ","TOUCH","탐색 후보","이름 잘림 확인","original.list[0]"],
+["P120.T000.ENTER","대상","T000 group Revenue chart – use the arrow keys to read the values ","ENTER","탐색 후보","이름 잘림 확인","original.list[0]"],
+["P120.T000.SPACE","대상","T000 group Revenue chart – use the arrow keys to read the values ","SPACE","탐색 후보","이름 잘림 확인","original.list[0]"],
+["P120.T000.OPEN","대상","T000 group Revenue chart – use the arrow keys to read the values ","OPEN","탐색 후보","이름 잘림 확인","original.list[0]"],
+["P120.L000.LOCAL","역추적","L000 button 7d","LOCAL","로컬 단독","click ","local.list[0]"],
+["P120.L001.LOCAL","역추적","L001 button 30d","LOCAL","로컬 단독","click ","local.list[1]"],
+["P120.L002.LOCAL","역추적","L002 button 90d","LOCAL","로컬 단독","click ","local.list[2]"],
+["P120.L003.LOCAL","역추적","L003 svg 이름 없음","LOCAL","로컬 단독","surface ","local.list[3]"],
+["P120.K000.TAB","키보드","group Revenue chart – use the arrow keys to read the values ","TAB","포커스 기록","표시명 미확인","review.original.keyboard[0]"],
+["P120.K000.BACK","키보드","group Revenue chart – use the arrow keys to read the values ","BACK","포커스 기록","Revenue chart – use the arrow keys to read the values ","review.original.keyboard[0]"],
+["P120.N000.TAB","키보드","자연 순서 1번째","TAB","자연 순회","Revenue chart – use the arrow keys to read the values ","review.original.tab[0]"]]
+}

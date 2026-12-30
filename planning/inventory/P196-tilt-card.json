@@ -1,0 +1,21 @@
+{
+"meta":{"i":196,"key":"tilt-card","title":"포인터에 따라 기울어지는 카드","cat":"motion","dual":false,"url":"https://www.affectui.com/motion/tilt-card","group":"M","rank":260,"journey":"중앙·네 모서리·빠른 횡단 → 기울기와 이탈 복원","notes":"기울어지는 카드 크기와 아래 포인터 안내","stats":{"t":1,"steps":3,"inactive":0,"changed":0,"k":0,"tab":0,"keys":0,"m":0,"options":0,"skip":0,"local":1,"extra":0,"sample":0,"flag":0,"n":13}},
+"targets":[
+{"id":0,"role":"surface","op":"surface","depth":0,"parent":null,"name":"","order":0,"xy":[50,50],"method":"first","hit":"affectUI Pro •••• •••• •••• 4821 MEMBER Alex Morgan SI","changed":false,"events":{"hover":{"ms":[300,140,400],"diff":[]},"leave":{"ms":[157,700,79],"diff":[]},"move":{"ms":[140],"diff":[]}},"active":"move","reason":"","visited":true,"match":0,"previous":"candidate","codes":["REACH","hover","leave","move"]}],
+"local":[{"id":0,"role":"surface","name":"","op":"surface","depth":0,"parent":null,"order":0}],
+"discovery":{"visited":0,"activated":0,"blocked":0,"keyboard":[],"tab":[],"shortcuts":[],"skipped":[],"items":[],"finished":true},
+"cases":[
+["P196.S.BASE","화면","포인터에 따라 기울어지는 카드","BASE","계획","",""],
+["P196.S.PATH","화면","중앙·네 모서리·빠른 횡단 → 기울기와 이탈 복원","PATH","계획","",""],
+["P196.S.AUTO","화면","포인터에 따라 기울어지는 카드","AUTO","계획","기존 시간 신호 []","original.ambient"],
+["P196.S.FIND","화면","포인터에 따라 기울어지는 카드","FIND","계획","",""],
+["P196.S.ENV","화면","포인터에 따라 기울어지는 카드","ENV","계획","",""],
+["P196.S.SCROLL","화면","포인터에 따라 기울어지는 카드","SCROLL","계획","",""],
+["P196.S.SEQ","화면","포인터에 따라 기울어지는 카드","SEQ","계획","",""],
+["P196.S.TABLOOP","화면","포인터에 따라 기울어지는 카드","TABLOOP","계획","",""],
+["P196.S.PIX","화면","포인터에 따라 기울어지는 카드","PIX","계획","",""],
+["P196.T000.REACH","대상","T000 surface 이름 없음","REACH","탐색 후보","xy [50,50] / surface / affectUI Pro •••• •••• •••• 4821 MEMBER Alex Morgan SI","original.list[0]"],
+["P196.T000.hover","대상","T000 surface 이름 없음","hover","단계 기록","{\"ms\":[300,140,400],\"diff\":[]}","original.list[0].events.hover"],
+["P196.T000.leave","대상","T000 surface 이름 없음","leave","단계 기록","{\"ms\":[157,700,79],\"diff\":[]}","original.list[0].events.leave"],
+["P196.T000.move","대상","T000 surface 이름 없음","move","단계 기록","{\"ms\":[140],\"diff\":[]}","original.list[0].events.move"]]
+}

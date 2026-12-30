@@ -1,0 +1,29 @@
+{
+"meta":{"i":130,"key":"model-pull","title":"모델 다운로드 진행","cat":"components","dual":true,"url":"https://www.affectui.com/components/model-pull","group":"C5","rank":187,"journey":"다운로드 진행 → 중단·재시도 → 완료 버튼 상태","notes":"다운로드 레이어별 진행률과 검증 상태","stats":{"t":1,"steps":3,"inactive":0,"changed":0,"k":0,"tab":0,"keys":0,"m":0,"options":0,"skip":0,"local":7,"extra":7,"sample":0,"flag":0,"n":21}},
+"targets":[
+{"id":0,"role":"surface","op":"surface","depth":0,"parent":null,"name":"","order":0,"xy":[50,50],"method":"first","hit":"Qwen 2.5 Coder 7B 4.7 GB Pulling 6% Weights 1 of 3 234","changed":false,"events":{"hover":{"ms":[],"diff":[]},"leave":{"ms":[],"diff":[]},"move":{"ms":[],"diff":[]}},"active":"move","reason":"","visited":true,"match":null,"previous":"missing","codes":["REACH","hover","leave","move"]}],
+"local":[{"id":0,"role":"button","name":"Pause","op":"click","depth":0,"parent":null,"order":0},{"id":1,"role":"button","name":"Weights 1 of 3 0%","op":"click","depth":0,"parent":null,"order":0},{"id":2,"role":"button","name":"Weights 2 of 3 4%","op":"click","depth":0,"parent":null,"order":0},{"id":3,"role":"button","name":"Weights 3 of 3 8%","op":"click","depth":0,"parent":null,"order":0},{"id":4,"role":"button","name":"Tokenizer ✓ Ready","op":"click","depth":0,"parent":null,"order":0},{"id":5,"role":"button","name":"Template ✓ Ready","op":"click","depth":0,"parent":null,"order":0},{"id":6,"role":"button","name":"License ✓ Ready","op":"click","depth":0,"parent":null,"order":0}],
+"discovery":{"visited":0,"activated":0,"blocked":0,"keyboard":[],"tab":[],"shortcuts":[],"skipped":[],"items":[],"finished":true},
+"cases":[
+["P130.S.BASE","화면","모델 다운로드 진행","BASE","계획","",""],
+["P130.S.PATH","화면","다운로드 진행 → 중단·재시도 → 완료 버튼 상태","PATH","계획","",""],
+["P130.S.AUTO","화면","모델 다운로드 진행","AUTO","계획","기존 시간 신호 [260,900,420,1500,320]","original.ambient"],
+["P130.S.FIND","화면","모델 다운로드 진행","FIND","계획","",""],
+["P130.S.ENV","화면","모델 다운로드 진행","ENV","계획","",""],
+["P130.S.SCROLL","화면","모델 다운로드 진행","SCROLL","계획","",""],
+["P130.S.SEQ","화면","모델 다운로드 진행","SEQ","계획","",""],
+["P130.S.TABLOOP","화면","모델 다운로드 진행","TABLOOP","계획","",""],
+["P130.S.ALT","화면","모델 다운로드 진행","ALT","계획","",""],
+["P130.S.PIX","화면","모델 다운로드 진행","PIX","계획","",""],
+["P130.T000.REACH","대상","T000 surface 이름 없음","REACH","탐색 후보","xy [50,50] / surface / Qwen 2.5 Coder 7B 4.7 GB Pulling 6% Weights 1 of 3 234","original.list[0]"],
+["P130.T000.hover","대상","T000 surface 이름 없음","hover","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.hover"],
+["P130.T000.leave","대상","T000 surface 이름 없음","leave","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.leave"],
+["P130.T000.move","대상","T000 surface 이름 없음","move","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.move"],
+["P130.L000.LOCAL","역추적","L000 button Pause","LOCAL","로컬 단독","click ","local.list[0]"],
+["P130.L001.LOCAL","역추적","L001 button Weights 1 of 3 0%","LOCAL","로컬 단독","click ","local.list[1]"],
+["P130.L002.LOCAL","역추적","L002 button Weights 2 of 3 4%","LOCAL","로컬 단독","click ","local.list[2]"],
+["P130.L003.LOCAL","역추적","L003 button Weights 3 of 3 8%","LOCAL","로컬 단독","click ","local.list[3]"],
+["P130.L004.LOCAL","역추적","L004 button Tokenizer ✓ Ready","LOCAL","로컬 단독","click ","local.list[4]"],
+["P130.L005.LOCAL","역추적","L005 button Template ✓ Ready","LOCAL","로컬 단독","click ","local.list[5]"],
+["P130.L006.LOCAL","역추적","L006 button License ✓ Ready","LOCAL","로컬 단독","click ","local.list[6]"]]
+}

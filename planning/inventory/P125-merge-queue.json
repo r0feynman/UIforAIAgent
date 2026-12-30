@@ -1,0 +1,23 @@
+{
+"meta":{"i":125,"key":"merge-queue","title":"브랜치 병합 대기열","cat":"components","dual":true,"url":"https://www.affectui.com/components/merge-queue","group":"C5","rank":183,"journey":"병합 순번 이동 → 충돌 시 정지 → 다음 처리","notes":"메인 브랜치로 합쳐지는 가로 경로","stats":{"t":1,"steps":3,"inactive":0,"changed":0,"k":0,"tab":0,"keys":0,"m":0,"options":0,"skip":0,"local":2,"extra":1,"sample":0,"flag":0,"n":15}},
+"targets":[
+{"id":0,"role":"surface","op":"surface","depth":0,"parent":null,"name":"","order":0,"xy":[50,50],"method":"first","hit":"Merge queue feat/voice-notes main 3 in queue feat/voic","changed":false,"events":{"hover":{"ms":[],"diff":[]},"leave":{"ms":[],"diff":[]},"move":{"ms":[],"diff":[]}},"active":"move","reason":"","visited":true,"match":1,"previous":"candidate","codes":["REACH","hover","leave","move"]}],
+"local":[{"id":0,"role":"button","name":"","op":"click","depth":0,"parent":null,"order":0},{"id":1,"role":"svg","name":"","op":"surface","depth":0,"parent":null,"order":0}],
+"discovery":{"visited":0,"activated":0,"blocked":0,"keyboard":[],"tab":[],"shortcuts":[],"skipped":[],"items":[],"finished":true},
+"cases":[
+["P125.S.BASE","화면","브랜치 병합 대기열","BASE","계획","",""],
+["P125.S.PATH","화면","병합 순번 이동 → 충돌 시 정지 → 다음 처리","PATH","계획","",""],
+["P125.S.AUTO","화면","브랜치 병합 대기열","AUTO","계획","기존 시간 신호 []","original.ambient"],
+["P125.S.FIND","화면","브랜치 병합 대기열","FIND","계획","",""],
+["P125.S.ENV","화면","브랜치 병합 대기열","ENV","계획","",""],
+["P125.S.SCROLL","화면","브랜치 병합 대기열","SCROLL","계획","",""],
+["P125.S.SEQ","화면","브랜치 병합 대기열","SEQ","계획","",""],
+["P125.S.TABLOOP","화면","브랜치 병합 대기열","TABLOOP","계획","",""],
+["P125.S.ALT","화면","브랜치 병합 대기열","ALT","계획","",""],
+["P125.S.PIX","화면","브랜치 병합 대기열","PIX","계획","",""],
+["P125.T000.REACH","대상","T000 surface 이름 없음","REACH","탐색 후보","xy [50,50] / surface / Merge queue feat/voice-notes main 3 in queue feat/voic","original.list[0]"],
+["P125.T000.hover","대상","T000 surface 이름 없음","hover","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.hover"],
+["P125.T000.leave","대상","T000 surface 이름 없음","leave","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.leave"],
+["P125.T000.move","대상","T000 surface 이름 없음","move","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.move"],
+["P125.L000.LOCAL","역추적","L000 button 이름 없음","LOCAL","로컬 단독","click ","local.list[0]"]]
+}

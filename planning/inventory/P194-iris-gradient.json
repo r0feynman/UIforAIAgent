@@ -1,0 +1,21 @@
+{
+"meta":{"i":194,"key":"iris-gradient","title":"보랏빛 그라데이션","cat":"motion","dual":false,"url":"https://www.affectui.com/motion/iris-gradient","group":"M","rank":265,"journey":"보라색 광원 둘의 겹침·위치 → 반복점","notes":"연보라색 빛이 번지는 위치와 밀도","stats":{"t":1,"steps":3,"inactive":0,"changed":0,"k":0,"tab":0,"keys":0,"m":0,"options":0,"skip":0,"local":1,"extra":0,"sample":0,"flag":0,"n":13}},
+"targets":[
+{"id":0,"role":"surface","op":"surface","depth":0,"parent":null,"name":"","order":0,"xy":[50,50],"method":"region","hit":"","changed":false,"events":{"hover":{"ms":[],"diff":[]},"leave":{"ms":[],"diff":[]},"move":{"ms":[],"diff":[]}},"active":"move","reason":"","visited":true,"match":0,"previous":"candidate","codes":["REACH","hover","leave","move"]}],
+"local":[{"id":0,"role":"canvas","name":"","op":"surface","depth":0,"parent":null,"order":0}],
+"discovery":{"visited":0,"activated":0,"blocked":0,"keyboard":[],"tab":[],"shortcuts":[],"skipped":[],"items":[],"finished":true},
+"cases":[
+["P194.S.BASE","화면","보랏빛 그라데이션","BASE","계획","",""],
+["P194.S.PATH","화면","보라색 광원 둘의 겹침·위치 → 반복점","PATH","계획","",""],
+["P194.S.AUTO","화면","보랏빛 그라데이션","AUTO","계획","기존 시간 신호 [400]","original.ambient"],
+["P194.S.FIND","화면","보랏빛 그라데이션","FIND","계획","",""],
+["P194.S.ENV","화면","보랏빛 그라데이션","ENV","계획","",""],
+["P194.S.SCROLL","화면","보랏빛 그라데이션","SCROLL","계획","",""],
+["P194.S.SEQ","화면","보랏빛 그라데이션","SEQ","계획","",""],
+["P194.S.TABLOOP","화면","보랏빛 그라데이션","TABLOOP","계획","",""],
+["P194.S.PIX","화면","보랏빛 그라데이션","PIX","계획","",""],
+["P194.T000.REACH","대상","T000 surface 이름 없음","REACH","탐색 후보","xy [50,50] / surface / ","original.list[0]"],
+["P194.T000.hover","대상","T000 surface 이름 없음","hover","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.hover"],
+["P194.T000.leave","대상","T000 surface 이름 없음","leave","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.leave"],
+["P194.T000.move","대상","T000 surface 이름 없음","move","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.move"]]
+}

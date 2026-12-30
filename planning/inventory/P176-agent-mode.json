@@ -1,0 +1,21 @@
+{
+"meta":{"i":176,"key":"agent-mode","title":"에이전트 모드 전환","cat":"illustrations","dual":false,"url":"https://www.affectui.com/illustrations/agent-mode","group":"I","rank":246,"journey":"모드 전환 전후 아이콘·라벨·반복 경계","notes":"확대한 입력창과 움직이는 포인터","stats":{"t":1,"steps":3,"inactive":0,"changed":0,"k":0,"tab":0,"keys":0,"m":0,"options":0,"skip":0,"local":1,"extra":0,"sample":0,"flag":0,"n":13}},
+"targets":[
+{"id":0,"role":"surface","op":"surface","depth":0,"parent":null,"name":"","order":0,"xy":[50,50],"method":"first","hit":"Ask anything Give the agent a task Agent","changed":false,"events":{"hover":{"ms":[320,420,220,700,340,1200,300],"diff":[]},"leave":{"ms":[],"diff":[]},"move":{"ms":[],"diff":[]}},"active":"move","reason":"","visited":true,"match":0,"previous":"candidate","codes":["REACH","hover","leave","move"]}],
+"local":[{"id":0,"role":"surface","name":"","op":"surface","depth":0,"parent":null,"order":0}],
+"discovery":{"visited":0,"activated":0,"blocked":0,"keyboard":[],"tab":[],"shortcuts":[],"skipped":[],"items":[],"finished":true},
+"cases":[
+["P176.S.BASE","화면","에이전트 모드 전환","BASE","계획","",""],
+["P176.S.PATH","화면","모드 전환 전후 아이콘·라벨·반복 경계","PATH","계획","",""],
+["P176.S.AUTO","화면","에이전트 모드 전환","AUTO","계획","기존 시간 신호 [9000,13000,11000,1060]","original.ambient"],
+["P176.S.FIND","화면","에이전트 모드 전환","FIND","계획","",""],
+["P176.S.ENV","화면","에이전트 모드 전환","ENV","계획","",""],
+["P176.S.SCROLL","화면","에이전트 모드 전환","SCROLL","계획","",""],
+["P176.S.SEQ","화면","에이전트 모드 전환","SEQ","계획","",""],
+["P176.S.TABLOOP","화면","에이전트 모드 전환","TABLOOP","계획","",""],
+["P176.S.PIX","화면","에이전트 모드 전환","PIX","계획","",""],
+["P176.T000.REACH","대상","T000 surface 이름 없음","REACH","탐색 후보","xy [50,50] / surface / Ask anything Give the agent a task Agent","original.list[0]"],
+["P176.T000.hover","대상","T000 surface 이름 없음","hover","단계 기록","{\"ms\":[320,420,220,700,340,1200,300],\"diff\":[]}","original.list[0].events.hover"],
+["P176.T000.leave","대상","T000 surface 이름 없음","leave","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.leave"],
+["P176.T000.move","대상","T000 surface 이름 없음","move","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.move"]]
+}

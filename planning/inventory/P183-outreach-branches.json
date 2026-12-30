@@ -1,0 +1,21 @@
+{
+"meta":{"i":183,"key":"outreach-branches","title":"채널별 업무 분기","cat":"illustrations","dual":false,"url":"https://www.affectui.com/illustrations/outreach-branches","group":"I","rank":253,"journey":"채널 분기 전후 이동체의 순서와 도착","notes":"세 갈래 곡선과 도구 아이콘 타일","stats":{"t":1,"steps":3,"inactive":0,"changed":0,"k":0,"tab":0,"keys":0,"m":0,"options":0,"skip":0,"local":1,"extra":0,"sample":0,"flag":0,"n":13}},
+"targets":[
+{"id":0,"role":"surface","op":"surface","depth":0,"parent":null,"name":"","order":0,"xy":[50,50],"method":"first","hit":"Lines branching out to Gmail, Slack and Notion tiles","changed":false,"events":{"hover":{"ms":[],"diff":[]},"leave":{"ms":[],"diff":[]},"move":{"ms":[],"diff":[]}},"active":"move","reason":"","visited":true,"match":0,"previous":"candidate","codes":["REACH","hover","leave","move"]}],
+"local":[{"id":0,"role":"svg","name":"","op":"surface","depth":0,"parent":null,"order":0}],
+"discovery":{"visited":0,"activated":0,"blocked":0,"keyboard":[],"tab":[],"shortcuts":[],"skipped":[],"items":[],"finished":true},
+"cases":[
+["P183.S.BASE","화면","채널별 업무 분기","BASE","계획","",""],
+["P183.S.PATH","화면","채널 분기 전후 이동체의 순서와 도착","PATH","계획","",""],
+["P183.S.AUTO","화면","채널별 업무 분기","AUTO","계획","기존 시간 신호 [4200]","original.ambient"],
+["P183.S.FIND","화면","채널별 업무 분기","FIND","계획","",""],
+["P183.S.ENV","화면","채널별 업무 분기","ENV","계획","",""],
+["P183.S.SCROLL","화면","채널별 업무 분기","SCROLL","계획","",""],
+["P183.S.SEQ","화면","채널별 업무 분기","SEQ","계획","",""],
+["P183.S.TABLOOP","화면","채널별 업무 분기","TABLOOP","계획","",""],
+["P183.S.PIX","화면","채널별 업무 분기","PIX","계획","",""],
+["P183.T000.REACH","대상","T000 surface 이름 없음","REACH","탐색 후보","xy [50,50] / surface / Lines branching out to Gmail, Slack and Notion tiles","original.list[0]"],
+["P183.T000.hover","대상","T000 surface 이름 없음","hover","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.hover"],
+["P183.T000.leave","대상","T000 surface 이름 없음","leave","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.leave"],
+["P183.T000.move","대상","T000 surface 이름 없음","move","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.move"]]
+}

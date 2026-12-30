@@ -1,0 +1,22 @@
+{
+"meta":{"i":177,"key":"glass-folder","title":"반투명 폴더 열기","cat":"illustrations","dual":false,"url":"https://www.affectui.com/illustrations/glass-folder","group":"I","rank":247,"journey":"폴더 진입·이탈 → 열림 각도와 내용물 복귀","notes":"청록색 폴더 탭과 반투명 앞면","stats":{"t":1,"steps":3,"inactive":0,"changed":0,"k":0,"tab":0,"keys":0,"m":0,"options":0,"skip":0,"local":2,"extra":1,"sample":0,"flag":0,"n":14}},
+"targets":[
+{"id":0,"role":"surface","op":"surface","depth":0,"parent":null,"name":"","order":0,"xy":[50,50],"method":"first","hit":"Blue folder holding three documents behind a frosted f","changed":false,"events":{"hover":{"ms":[600,550],"diff":[]},"leave":{"ms":[],"diff":[]},"move":{"ms":[],"diff":[]}},"active":"move","reason":"","visited":true,"match":1,"previous":"candidate","codes":["REACH","hover","leave","move"]}],
+"local":[{"id":0,"role":"div","name":"","op":"click","depth":0,"parent":null,"order":0},{"id":1,"role":"surface","name":"","op":"surface","depth":0,"parent":null,"order":0}],
+"discovery":{"visited":0,"activated":0,"blocked":0,"keyboard":[],"tab":[],"shortcuts":[],"skipped":[],"items":[],"finished":true},
+"cases":[
+["P177.S.BASE","화면","반투명 폴더 열기","BASE","계획","",""],
+["P177.S.PATH","화면","폴더 진입·이탈 → 열림 각도와 내용물 복귀","PATH","계획","",""],
+["P177.S.AUTO","화면","반투명 폴더 열기","AUTO","계획","기존 시간 신호 []","original.ambient"],
+["P177.S.FIND","화면","반투명 폴더 열기","FIND","계획","",""],
+["P177.S.ENV","화면","반투명 폴더 열기","ENV","계획","",""],
+["P177.S.SCROLL","화면","반투명 폴더 열기","SCROLL","계획","",""],
+["P177.S.SEQ","화면","반투명 폴더 열기","SEQ","계획","",""],
+["P177.S.TABLOOP","화면","반투명 폴더 열기","TABLOOP","계획","",""],
+["P177.S.PIX","화면","반투명 폴더 열기","PIX","계획","",""],
+["P177.T000.REACH","대상","T000 surface 이름 없음","REACH","탐색 후보","xy [50,50] / surface / Blue folder holding three documents behind a frosted f","original.list[0]"],
+["P177.T000.hover","대상","T000 surface 이름 없음","hover","단계 기록","{\"ms\":[600,550],\"diff\":[]}","original.list[0].events.hover"],
+["P177.T000.leave","대상","T000 surface 이름 없음","leave","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.leave"],
+["P177.T000.move","대상","T000 surface 이름 없음","move","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.move"],
+["P177.L000.LOCAL","역추적","L000 div 이름 없음","LOCAL","로컬 단독","click ","local.list[0]"]]
+}

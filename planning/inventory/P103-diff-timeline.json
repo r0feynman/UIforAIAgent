@@ -1,0 +1,31 @@
+{
+"meta":{"i":103,"key":"diff-timeline","title":"코드 변경 추이","cat":"components","dual":true,"url":"https://www.affectui.com/components/diff-timeline","group":"C4","rank":168,"journey":"파일별 변경 시점 이동 → 추가·삭제 수치","notes":"추가·삭제 추세와 파일별 변경 막대","stats":{"t":1,"steps":3,"inactive":0,"changed":0,"k":1,"tab":2,"keys":0,"m":0,"options":0,"skip":0,"local":1,"extra":1,"sample":0,"flag":0,"n":23}},
+"targets":[
+{"id":0,"role":"group","op":"click","depth":0,"parent":null,"name":"Frontend agent – lines added and removed over time; us","order":0,"xy":[51,35],"method":"first","hit":"Frontend agent – lines added and removed over time; us","changed":false,"events":{"hover":{"ms":[520,700,600,400],"diff":["chars"]},"leave":{"ms":[],"diff":[]},"click":{"ms":[],"diff":["focus"]}},"active":"click","reason":"","visited":true,"match":null,"previous":"missing","codes":["REACH","hover","leave","click","FOCUS","TOUCH","ENTER","SPACE","OPEN"]}],
+"local":[{"id":0,"role":"svg","name":"","op":"surface","depth":0,"parent":null,"order":0}],
+"discovery":{"visited":1,"activated":0,"blocked":0,"keyboard":[["Frontend agent – lines added and removed over time; us","group","app/ page.tsx +36 −10 components/ landing-page.tsx +74","Frontend agent – lines added and removed over time; us"]],"tab":["Frontend agent – lines added and removed over time; us","app/ page.tsx +36 −10 components/ landing-page.tsx +74"],"shortcuts":[],"skipped":[],"items":[],"finished":true},
+"cases":[
+["P103.S.BASE","화면","코드 변경 추이","BASE","계획","",""],
+["P103.S.PATH","화면","파일별 변경 시점 이동 → 추가·삭제 수치","PATH","계획","",""],
+["P103.S.AUTO","화면","코드 변경 추이","AUTO","계획","기존 시간 신호 [1200,1600]","original.ambient"],
+["P103.S.FIND","화면","코드 변경 추이","FIND","계획","",""],
+["P103.S.ENV","화면","코드 변경 추이","ENV","계획","",""],
+["P103.S.SCROLL","화면","코드 변경 추이","SCROLL","계획","",""],
+["P103.S.SEQ","화면","코드 변경 추이","SEQ","계획","",""],
+["P103.S.TABLOOP","화면","코드 변경 추이","TABLOOP","계획","",""],
+["P103.S.ALT","화면","코드 변경 추이","ALT","계획","",""],
+["P103.T000.REACH","대상","T000 group Frontend agent – lines added and removed over time; us","REACH","탐색 후보","이름 잘림 확인 | xy [51,35] / click / Frontend agent – lines added and removed over time; us","original.list[0]"],
+["P103.T000.hover","대상","T000 group Frontend agent – lines added and removed over time; us","hover","단계 기록","이름 잘림 확인 | {\"ms\":[520,700,600,400],\"diff\":[\"chars\"]}","original.list[0].events.hover"],
+["P103.T000.leave","대상","T000 group Frontend agent – lines added and removed over time; us","leave","단계 기록","이름 잘림 확인 | {\"ms\":[],\"diff\":[]}","original.list[0].events.leave"],
+["P103.T000.click","대상","T000 group Frontend agent – lines added and removed over time; us","click","단계 기록","이름 잘림 확인 | {\"ms\":[],\"diff\":[\"focus\"]}","original.list[0].events.click"],
+["P103.T000.FOCUS","대상","T000 group Frontend agent – lines added and removed over time; us","FOCUS","탐색 후보","이름 잘림 확인","original.list[0]"],
+["P103.T000.TOUCH","대상","T000 group Frontend agent – lines added and removed over time; us","TOUCH","탐색 후보","이름 잘림 확인","original.list[0]"],
+["P103.T000.ENTER","대상","T000 group Frontend agent – lines added and removed over time; us","ENTER","탐색 후보","이름 잘림 확인","original.list[0]"],
+["P103.T000.SPACE","대상","T000 group Frontend agent – lines added and removed over time; us","SPACE","탐색 후보","이름 잘림 확인","original.list[0]"],
+["P103.T000.OPEN","대상","T000 group Frontend agent – lines added and removed over time; us","OPEN","탐색 후보","이름 잘림 확인","original.list[0]"],
+["P103.L000.LOCAL","역추적","L000 svg 이름 없음","LOCAL","로컬 단독","surface ","local.list[0]"],
+["P103.K000.TAB","키보드","group Frontend agent – lines added and removed over time; us","TAB","포커스 기록","app/ page.tsx +36 −10 components/ landing-page.tsx +74","review.original.keyboard[0]"],
+["P103.K000.BACK","키보드","group Frontend agent – lines added and removed over time; us","BACK","포커스 기록","Frontend agent – lines added and removed over time; us","review.original.keyboard[0]"],
+["P103.N000.TAB","키보드","자연 순서 1번째","TAB","자연 순회","Frontend agent – lines added and removed over time; us","review.original.tab[0]"],
+["P103.N001.TAB","키보드","자연 순서 2번째","TAB","자연 순회","app/ page.tsx +36 −10 components/ landing-page.tsx +74","review.original.tab[1]"]]
+}

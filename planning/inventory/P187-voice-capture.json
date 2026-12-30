@@ -1,0 +1,23 @@
+{
+"meta":{"i":187,"key":"voice-capture","title":"음성 받아쓰기","cat":"illustrations","dual":false,"url":"https://www.affectui.com/illustrations/voice-capture","group":"I","rank":257,"journey":"발화 시작·종료 → 받아쓰기 텍스트와 파형","notes":"한 줄 파형과 하단 녹음 제어부","stats":{"t":1,"steps":3,"inactive":0,"changed":0,"k":0,"tab":0,"keys":0,"m":0,"options":0,"skip":0,"local":2,"extra":2,"sample":0,"flag":0,"n":15}},
+"targets":[
+{"id":0,"role":"surface","op":"surface","depth":0,"parent":null,"name":"","order":0,"xy":[50,50],"method":"region","hit":"0:08 Done ⌥ Space Cancel Esc","changed":false,"events":{"hover":{"ms":[],"diff":[]},"leave":{"ms":[],"diff":[]},"move":{"ms":[],"diff":[]}},"active":"move","reason":"","visited":true,"match":null,"previous":"missing","codes":["REACH","hover","leave","move"]}],
+"local":[{"id":0,"role":"button","name":"Done ↵","op":"click","depth":0,"parent":null,"order":0},{"id":1,"role":"button","name":"Cancel Esc","op":"click","depth":0,"parent":null,"order":0}],
+"discovery":{"visited":0,"activated":0,"blocked":0,"keyboard":[],"tab":[],"shortcuts":[],"skipped":[],"items":[],"finished":true},
+"cases":[
+["P187.S.BASE","화면","음성 받아쓰기","BASE","계획","",""],
+["P187.S.PATH","화면","발화 시작·종료 → 받아쓰기 텍스트와 파형","PATH","계획","",""],
+["P187.S.AUTO","화면","음성 받아쓰기","AUTO","계획","기존 시간 신호 [9000,1600]","original.ambient"],
+["P187.S.FIND","화면","음성 받아쓰기","FIND","계획","",""],
+["P187.S.ENV","화면","음성 받아쓰기","ENV","계획","",""],
+["P187.S.SCROLL","화면","음성 받아쓰기","SCROLL","계획","",""],
+["P187.S.SEQ","화면","음성 받아쓰기","SEQ","계획","",""],
+["P187.S.TABLOOP","화면","음성 받아쓰기","TABLOOP","계획","",""],
+["P187.S.PIX","화면","음성 받아쓰기","PIX","계획","",""],
+["P187.T000.REACH","대상","T000 surface 이름 없음","REACH","탐색 후보","xy [50,50] / surface / 0:08 Done ⌥ Space Cancel Esc","original.list[0]"],
+["P187.T000.hover","대상","T000 surface 이름 없음","hover","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.hover"],
+["P187.T000.leave","대상","T000 surface 이름 없음","leave","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.leave"],
+["P187.T000.move","대상","T000 surface 이름 없음","move","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.move"],
+["P187.L000.LOCAL","역추적","L000 button Done ↵","LOCAL","로컬 단독","click ","local.list[0]"],
+["P187.L001.LOCAL","역추적","L001 button Cancel Esc","LOCAL","로컬 단독","click ","local.list[1]"]]
+}

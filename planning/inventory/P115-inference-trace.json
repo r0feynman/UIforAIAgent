@@ -1,0 +1,29 @@
+{
+"meta":{"i":115,"key":"inference-trace","title":"모델 추론 시간","cat":"components","dual":true,"url":"https://www.affectui.com/components/inference-trace","group":"C4","rank":177,"journey":"추론 구간 탐색 → 첫 응답과 총 소요 시간","notes":"모델 로딩과 토큰 생성 구간의 길이·색상","stats":{"t":1,"steps":3,"inactive":0,"changed":0,"k":0,"tab":0,"keys":0,"m":0,"options":0,"skip":0,"local":7,"extra":7,"sample":0,"flag":0,"n":21}},
+"targets":[
+{"id":0,"role":"surface","op":"surface","depth":0,"parent":null,"name":"","order":0,"xy":[50,50],"method":"first","hit":"Llama 3.1 8B Q4_K_M · MacBook Pro M3 Max Generating 2.","changed":false,"events":{"hover":{"ms":[160],"diff":[]},"leave":{"ms":[160,1500,900],"diff":["style","chars"]},"move":{"ms":[],"diff":[]}},"active":"move","reason":"","visited":true,"match":null,"previous":"missing","codes":["REACH","hover","leave","move"]}],
+"local":[{"id":0,"role":"button","name":"","op":"click","depth":0,"parent":null,"order":0},{"id":1,"role":"button","name":"Load model 92ms","op":"click","depth":0,"parent":null,"order":0},{"id":2,"role":"button","name":"Prefill 184ms","op":"click","depth":0,"parent":null,"order":0},{"id":3,"role":"button","name":"Decode 276ms","op":"click","depth":0,"parent":null,"order":0},{"id":4,"role":"button","name":"First token 368ms","op":"click","depth":0,"parent":null,"order":0},{"id":5,"role":"button","name":"Stream 460ms","op":"click","depth":0,"parent":null,"order":0},{"id":6,"role":"button","name":"Write the first draft 552ms","op":"click","depth":0,"parent":null,"order":0}],
+"discovery":{"visited":0,"activated":0,"blocked":0,"keyboard":[],"tab":[],"shortcuts":[],"skipped":[],"items":[],"finished":true},
+"cases":[
+["P115.S.BASE","화면","모델 추론 시간","BASE","계획","",""],
+["P115.S.PATH","화면","추론 구간 탐색 → 첫 응답과 총 소요 시간","PATH","계획","",""],
+["P115.S.AUTO","화면","모델 추론 시간","AUTO","계획","기존 시간 신호 [160,320,420,900,600,1500]","original.ambient"],
+["P115.S.FIND","화면","모델 추론 시간","FIND","계획","",""],
+["P115.S.ENV","화면","모델 추론 시간","ENV","계획","",""],
+["P115.S.SCROLL","화면","모델 추론 시간","SCROLL","계획","",""],
+["P115.S.SEQ","화면","모델 추론 시간","SEQ","계획","",""],
+["P115.S.TABLOOP","화면","모델 추론 시간","TABLOOP","계획","",""],
+["P115.S.ALT","화면","모델 추론 시간","ALT","계획","",""],
+["P115.S.PIX","화면","모델 추론 시간","PIX","계획","",""],
+["P115.T000.REACH","대상","T000 surface 이름 없음","REACH","탐색 후보","xy [50,50] / surface / Llama 3.1 8B Q4_K_M · MacBook Pro M3 Max Generating 2.","original.list[0]"],
+["P115.T000.hover","대상","T000 surface 이름 없음","hover","단계 기록","{\"ms\":[160],\"diff\":[]}","original.list[0].events.hover"],
+["P115.T000.leave","대상","T000 surface 이름 없음","leave","단계 기록","{\"ms\":[160,1500,900],\"diff\":[\"style\",\"chars\"]}","original.list[0].events.leave"],
+["P115.T000.move","대상","T000 surface 이름 없음","move","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.move"],
+["P115.L000.LOCAL","역추적","L000 button 이름 없음","LOCAL","로컬 단독","click ","local.list[0]"],
+["P115.L001.LOCAL","역추적","L001 button Load model 92ms","LOCAL","로컬 단독","click ","local.list[1]"],
+["P115.L002.LOCAL","역추적","L002 button Prefill 184ms","LOCAL","로컬 단독","click ","local.list[2]"],
+["P115.L003.LOCAL","역추적","L003 button Decode 276ms","LOCAL","로컬 단독","click ","local.list[3]"],
+["P115.L004.LOCAL","역추적","L004 button First token 368ms","LOCAL","로컬 단독","click ","local.list[4]"],
+["P115.L005.LOCAL","역추적","L005 button Stream 460ms","LOCAL","로컬 단독","click ","local.list[5]"],
+["P115.L006.LOCAL","역추적","L006 button Write the first draft 552ms","LOCAL","로컬 단독","click ","local.list[6]"]]
+}

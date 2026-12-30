@@ -1,0 +1,28 @@
+{
+"meta":{"i":127,"key":"model-cascade","title":"단계별 모델 배정","cat":"components","dual":true,"url":"https://www.affectui.com/components/model-cascade","group":"C5","rank":185,"journey":"단계마다 모델 교체 → 이후 단계와 비용 변화","notes":"요청 한 개와 세 단계 모델 후보","stats":{"t":1,"steps":3,"inactive":0,"changed":0,"k":0,"tab":0,"keys":0,"m":0,"options":0,"skip":0,"local":7,"extra":6,"sample":0,"flag":0,"n":20}},
+"targets":[
+{"id":0,"role":"surface","op":"surface","depth":0,"parent":null,"name":"","order":0,"xy":[50,50],"method":"first","hit":"Receipt – Blue Bottle Coffee: answered by Jev, total $","changed":false,"events":{"hover":{"ms":[],"diff":[]},"leave":{"ms":[],"diff":[]},"move":{"ms":[],"diff":[]}},"active":"move","reason":"","visited":true,"match":5,"previous":"candidate","codes":["REACH","hover","leave","move"]}],
+"local":[{"id":0,"role":"button","name":"Pause","op":"click","depth":0,"parent":null,"order":0},{"id":1,"role":"button","name":"Customer request","op":"click","depth":0,"parent":null,"order":0},{"id":2,"role":"button","name":"Fast model","op":"click","depth":0,"parent":null,"order":0},{"id":3,"role":"button","name":"Large model","op":"click","depth":0,"parent":null,"order":0},{"id":4,"role":"button","name":"Human review","op":"click","depth":0,"parent":null,"order":0},{"id":5,"role":"svg","name":"","op":"surface","depth":0,"parent":null,"order":0},{"id":6,"role":"button","name":"Close","op":"click","depth":1,"parent":4,"order":0}],
+"discovery":{"visited":0,"activated":0,"blocked":0,"keyboard":[],"tab":[],"shortcuts":[],"skipped":[],"items":[],"finished":true},
+"cases":[
+["P127.S.BASE","화면","단계별 모델 배정","BASE","계획","",""],
+["P127.S.PATH","화면","단계마다 모델 교체 → 이후 단계와 비용 변화","PATH","계획","",""],
+["P127.S.AUTO","화면","단계별 모델 배정","AUTO","계획","기존 시간 신호 []","original.ambient"],
+["P127.S.FIND","화면","단계별 모델 배정","FIND","계획","",""],
+["P127.S.ENV","화면","단계별 모델 배정","ENV","계획","",""],
+["P127.S.SCROLL","화면","단계별 모델 배정","SCROLL","계획","",""],
+["P127.S.SEQ","화면","단계별 모델 배정","SEQ","계획","",""],
+["P127.S.TABLOOP","화면","단계별 모델 배정","TABLOOP","계획","",""],
+["P127.S.ALT","화면","단계별 모델 배정","ALT","계획","",""],
+["P127.S.PIX","화면","단계별 모델 배정","PIX","계획","",""],
+["P127.T000.REACH","대상","T000 surface 이름 없음","REACH","탐색 후보","xy [50,50] / surface / Receipt – Blue Bottle Coffee: answered by Jev, total $","original.list[0]"],
+["P127.T000.hover","대상","T000 surface 이름 없음","hover","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.hover"],
+["P127.T000.leave","대상","T000 surface 이름 없음","leave","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.leave"],
+["P127.T000.move","대상","T000 surface 이름 없음","move","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.move"],
+["P127.L000.LOCAL","역추적","L000 button Pause","LOCAL","로컬 단독","click ","local.list[0]"],
+["P127.L001.LOCAL","역추적","L001 button Customer request","LOCAL","로컬 단독","click ","local.list[1]"],
+["P127.L002.LOCAL","역추적","L002 button Fast model","LOCAL","로컬 단독","click ","local.list[2]"],
+["P127.L003.LOCAL","역추적","L003 button Large model","LOCAL","로컬 단독","click ","local.list[3]"],
+["P127.L004.LOCAL","역추적","L004 button Human review","LOCAL","로컬 단독","click ","local.list[4]"],
+["P127.L006.LOCAL","역추적","L004 button Human review › L006 button Close","LOCAL","로컬 단독","click ","local.list[6]"]]
+}

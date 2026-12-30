@@ -1,0 +1,21 @@
+{
+"meta":{"i":180,"key":"inspect-composer","title":"입력창 간격 측정","cat":"illustrations","dual":false,"url":"https://www.affectui.com/illustrations/inspect-composer","group":"I","rank":250,"journey":"입력창 요소별 간격선·치수 등장과 퇴장","notes":"도구가 달린 작성창과 선택 영역","stats":{"t":1,"steps":3,"inactive":0,"changed":0,"k":0,"tab":0,"keys":0,"m":0,"options":0,"skip":0,"local":1,"extra":0,"sample":0,"flag":0,"n":13}},
+"targets":[
+{"id":0,"role":"surface","op":"surface","depth":0,"parent":null,"name":"","order":0,"xy":[50,50],"method":"first","hit":"Summarize the pricing research for the team Auto Work ","changed":false,"events":{"hover":{"ms":[220,260],"diff":[]},"leave":{"ms":[],"diff":[]},"move":{"ms":[],"diff":[]}},"active":"move","reason":"","visited":true,"match":0,"previous":"candidate","codes":["REACH","hover","leave","move"]}],
+"local":[{"id":0,"role":"surface","name":"","op":"surface","depth":0,"parent":null,"order":0}],
+"discovery":{"visited":0,"activated":0,"blocked":0,"keyboard":[],"tab":[],"shortcuts":[],"skipped":[],"items":[],"finished":true},
+"cases":[
+["P180.S.BASE","화면","입력창 간격 측정","BASE","계획","",""],
+["P180.S.PATH","화면","입력창 요소별 간격선·치수 등장과 퇴장","PATH","계획","",""],
+["P180.S.AUTO","화면","입력창 간격 측정","AUTO","계획","기존 시간 신호 []","original.ambient"],
+["P180.S.FIND","화면","입력창 간격 측정","FIND","계획","",""],
+["P180.S.ENV","화면","입력창 간격 측정","ENV","계획","",""],
+["P180.S.SCROLL","화면","입력창 간격 측정","SCROLL","계획","",""],
+["P180.S.SEQ","화면","입력창 간격 측정","SEQ","계획","",""],
+["P180.S.TABLOOP","화면","입력창 간격 측정","TABLOOP","계획","",""],
+["P180.S.PIX","화면","입력창 간격 측정","PIX","계획","",""],
+["P180.T000.REACH","대상","T000 surface 이름 없음","REACH","탐색 후보","xy [50,50] / surface / Summarize the pricing research for the team Auto Work ","original.list[0]"],
+["P180.T000.hover","대상","T000 surface 이름 없음","hover","단계 기록","{\"ms\":[220,260],\"diff\":[]}","original.list[0].events.hover"],
+["P180.T000.leave","대상","T000 surface 이름 없음","leave","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.leave"],
+["P180.T000.move","대상","T000 surface 이름 없음","move","단계 기록","{\"ms\":[],\"diff\":[]}","original.list[0].events.move"]]
+}
