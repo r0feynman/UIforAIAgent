@@ -4,115 +4,187 @@
   {
    "id": "P235.T013.menu.Appearance0",
    "parent": "P235.T013.click",
-   "build": "d3457bf",
+   "build": "695d904",
    "steps": [
     {
      "i": 0,
      "action": "init",
      "focus": "BODY",
-     "diff": []
+     "diff": [],
+     "counts": [
+      1,
+      1
+     ]
     },
     {
      "i": 1,
      "action": "click|~Alex Morgan|380",
      "focus": "Language",
-     "diff": []
+     "diff": [],
+     "counts": [
+      3,
+      3
+     ]
     },
     {
      "i": 2,
      "action": "hover|@Appearance|520",
      "focus": "Appearance",
-     "diff": []
+     "diff": [],
+     "counts": [
+      7,
+      7
+     ]
     },
     {
      "i": 3,
      "action": "click|%System|460",
      "focus": "AM Alex Morgan",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 4,
      "action": "out||230",
      "focus": "AM Alex Morgan",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 5,
      "action": "closeIfOpen||310",
      "focus": "AM Alex Morgan",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 6,
      "action": "Enter|~Alex Morgan|380",
      "focus": "Language",
-     "diff": []
+     "diff": [],
+     "counts": [
+      3,
+      3
+     ]
     },
     {
      "i": 7,
      "action": "key|ArrowDown|150",
      "focus": "Appearance",
-     "diff": []
+     "diff": [],
+     "counts": [
+      5,
+      5
+     ]
     },
     {
      "i": 8,
      "action": "key|ArrowRight|420",
      "focus": "System",
-     "diff": []
+     "diff": [],
+     "counts": [
+      3,
+      3
+     ]
     },
     {
      "i": 9,
      "action": "key|Home|150",
      "focus": "System",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 10,
      "action": "key|ArrowDown|170",
      "focus": "Light",
-     "diff": []
+     "diff": [],
+     "counts": [
+      4,
+      4
+     ]
     },
     {
      "i": 11,
      "action": "key|Enter|460",
      "focus": "AM Alex Morgan",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 12,
      "action": "closeIfOpen||310",
      "focus": "AM Alex Morgan",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 13,
      "action": "Enter|~Alex Morgan|380",
      "focus": "Language",
-     "diff": []
+     "diff": [],
+     "counts": [
+      3,
+      3
+     ]
     },
     {
      "i": 14,
      "action": "key|ArrowDown|150",
      "focus": "Appearance",
-     "diff": []
+     "diff": [],
+     "counts": [
+      5,
+      5
+     ]
     },
     {
      "i": 15,
      "action": "key|ArrowRight|420",
      "focus": "System",
-     "diff": []
+     "diff": [],
+     "counts": [
+      4,
+      4
+     ]
     },
     {
      "i": 16,
      "action": "key|Escape|410",
      "focus": "Appearance",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 17,
      "action": "key|Escape|410",
      "focus": "AM Alex Morgan",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     }
    ],
    "status": "미검증"
@@ -120,121 +192,197 @@
   {
    "id": "P235.T013.menu.Appearance1",
    "parent": "P235.T013.click",
-   "build": "d3457bf",
+   "build": "695d904",
    "steps": [
     {
      "i": 0,
      "action": "init",
      "focus": "BODY",
-     "diff": []
+     "diff": [],
+     "counts": [
+      1,
+      1
+     ]
     },
     {
      "i": 1,
      "action": "click|~Alex Morgan|380",
      "focus": "Language",
-     "diff": []
+     "diff": [],
+     "counts": [
+      3,
+      3
+     ]
     },
     {
      "i": 2,
      "action": "hover|@Appearance|520",
      "focus": "Appearance",
-     "diff": []
+     "diff": [],
+     "counts": [
+      7,
+      7
+     ]
     },
     {
      "i": 3,
      "action": "click|%Light|460",
      "focus": "AM Alex Morgan",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 4,
      "action": "out||230",
      "focus": "AM Alex Morgan",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 5,
      "action": "closeIfOpen||310",
      "focus": "AM Alex Morgan",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 6,
      "action": "Enter|~Alex Morgan|380",
      "focus": "Language",
-     "diff": []
+     "diff": [],
+     "counts": [
+      3,
+      3
+     ]
     },
     {
      "i": 7,
      "action": "key|ArrowDown|150",
      "focus": "Appearance",
-     "diff": []
+     "diff": [],
+     "counts": [
+      5,
+      5
+     ]
     },
     {
      "i": 8,
      "action": "key|ArrowRight|420",
      "focus": "System",
-     "diff": []
+     "diff": [],
+     "counts": [
+      4,
+      4
+     ]
     },
     {
      "i": 9,
      "action": "key|Home|150",
      "focus": "System",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 10,
      "action": "key|ArrowDown|170",
      "focus": "Light",
-     "diff": []
+     "diff": [],
+     "counts": [
+      4,
+      4
+     ]
     },
     {
      "i": 11,
      "action": "key|ArrowDown|170",
      "focus": "Dark",
-     "diff": []
+     "diff": [],
+     "counts": [
+      4,
+      4
+     ]
     },
     {
      "i": 12,
      "action": "key|Enter|460",
      "focus": "AM Alex Morgan",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 13,
      "action": "closeIfOpen||310",
      "focus": "AM Alex Morgan",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 14,
      "action": "Enter|~Alex Morgan|380",
      "focus": "Language",
-     "diff": []
+     "diff": [],
+     "counts": [
+      3,
+      3
+     ]
     },
     {
      "i": 15,
      "action": "key|ArrowDown|150",
      "focus": "Appearance",
-     "diff": []
+     "diff": [],
+     "counts": [
+      5,
+      5
+     ]
     },
     {
      "i": 16,
      "action": "key|ArrowRight|420",
      "focus": "System",
-     "diff": []
+     "diff": [],
+     "counts": [
+      4,
+      4
+     ]
     },
     {
      "i": 17,
      "action": "key|Escape|410",
      "focus": "Appearance",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 18,
      "action": "key|Escape|410",
      "focus": "AM Alex Morgan",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     }
    ],
    "status": "미검증"
@@ -242,109 +390,177 @@
   {
    "id": "P235.T013.menu.Appearance2",
    "parent": "P235.T013.click",
-   "build": "d3457bf",
+   "build": "695d904",
    "steps": [
     {
      "i": 0,
      "action": "init",
      "focus": "BODY",
-     "diff": []
+     "diff": [],
+     "counts": [
+      1,
+      1
+     ]
     },
     {
      "i": 1,
      "action": "click|~Alex Morgan|380",
      "focus": "Language",
-     "diff": []
+     "diff": [],
+     "counts": [
+      3,
+      3
+     ]
     },
     {
      "i": 2,
      "action": "hover|@Appearance|520",
      "focus": "Appearance",
-     "diff": []
+     "diff": [],
+     "counts": [
+      7,
+      7
+     ]
     },
     {
      "i": 3,
      "action": "click|%Dark|460",
      "focus": "AM Alex Morgan",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 4,
      "action": "out||230",
      "focus": "AM Alex Morgan",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 5,
      "action": "closeIfOpen||310",
      "focus": "AM Alex Morgan",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 6,
      "action": "Enter|~Alex Morgan|380",
      "focus": "Language",
-     "diff": []
+     "diff": [],
+     "counts": [
+      3,
+      3
+     ]
     },
     {
      "i": 7,
      "action": "key|ArrowDown|150",
      "focus": "Appearance",
-     "diff": []
+     "diff": [],
+     "counts": [
+      5,
+      5
+     ]
     },
     {
      "i": 8,
      "action": "key|ArrowRight|420",
      "focus": "System",
-     "diff": []
+     "diff": [],
+     "counts": [
+      4,
+      4
+     ]
     },
     {
      "i": 9,
      "action": "key|Home|150",
      "focus": "System",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 10,
      "action": "key|Enter|460",
      "focus": "AM Alex Morgan",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 11,
      "action": "closeIfOpen||310",
      "focus": "AM Alex Morgan",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 12,
      "action": "Enter|~Alex Morgan|380",
      "focus": "Language",
-     "diff": []
+     "diff": [],
+     "counts": [
+      3,
+      3
+     ]
     },
     {
      "i": 13,
      "action": "key|ArrowDown|150",
      "focus": "Appearance",
-     "diff": []
+     "diff": [],
+     "counts": [
+      5,
+      5
+     ]
     },
     {
      "i": 14,
      "action": "key|ArrowRight|420",
      "focus": "System",
-     "diff": []
+     "diff": [],
+     "counts": [
+      3,
+      3
+     ]
     },
     {
      "i": 15,
      "action": "key|Escape|410",
      "focus": "Appearance",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 16,
      "action": "key|Escape|410",
      "focus": "AM Alex Morgan",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     }
    ],
    "status": "미검증"
@@ -352,103 +568,167 @@
   {
    "id": "P235.T013.menu.Language0",
    "parent": "P235.T013.click",
-   "build": "d3457bf",
+   "build": "695d904",
    "steps": [
     {
      "i": 0,
      "action": "init",
      "focus": "BODY",
-     "diff": []
+     "diff": [],
+     "counts": [
+      1,
+      1
+     ]
     },
     {
      "i": 1,
      "action": "click|~Alex Morgan|380",
      "focus": "Language",
-     "diff": []
+     "diff": [],
+     "counts": [
+      3,
+      3
+     ]
     },
     {
      "i": 2,
      "action": "hover|@Language|520",
      "focus": "Language",
-     "diff": []
+     "diff": [],
+     "counts": [
+      2,
+      2
+     ]
     },
     {
      "i": 3,
      "action": "click|%English|460",
      "focus": "AM Alex Morgan",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 4,
      "action": "out||230",
      "focus": "AM Alex Morgan",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 5,
      "action": "closeIfOpen||310",
      "focus": "AM Alex Morgan",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 6,
      "action": "Enter|~Alex Morgan|380",
      "focus": "Language",
-     "diff": []
+     "diff": [],
+     "counts": [
+      3,
+      3
+     ]
     },
     {
      "i": 7,
      "action": "key|ArrowRight|420",
      "focus": "English",
-     "diff": []
+     "diff": [],
+     "counts": [
+      2,
+      2
+     ]
     },
     {
      "i": 8,
      "action": "key|Home|150",
      "focus": "English",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 9,
      "action": "key|ArrowDown|170",
      "focus": "Deutsch",
-     "diff": []
+     "diff": [],
+     "counts": [
+      2,
+      2
+     ]
     },
     {
      "i": 10,
      "action": "key|Enter|460",
      "focus": "AM Alex Morgan",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 11,
      "action": "closeIfOpen||310",
      "focus": "AM Alex Morgan",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 12,
      "action": "Enter|~Alex Morgan|380",
      "focus": "Language",
-     "diff": []
+     "diff": [],
+     "counts": [
+      3,
+      3
+     ]
     },
     {
      "i": 13,
      "action": "key|ArrowRight|420",
      "focus": "English",
-     "diff": []
+     "diff": [],
+     "counts": [
+      3,
+      3
+     ]
     },
     {
      "i": 14,
      "action": "key|Escape|410",
      "focus": "Language",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 15,
      "action": "key|Escape|410",
      "focus": "AM Alex Morgan",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     }
    ],
    "status": "미검증"
@@ -456,225 +736,374 @@
   {
    "id": "P235.T013.menu.Language1",
    "parent": "P235.T013.click",
-   "build": "d3457bf",
+   "build": "695d904",
    "steps": [
     {
      "i": 0,
      "action": "init",
      "focus": "BODY",
-     "diff": []
+     "diff": [],
+     "counts": [
+      1,
+      1
+     ]
     },
     {
      "i": 1,
      "action": "click|~Alex Morgan|380",
      "focus": "Language",
-     "diff": []
+     "diff": [],
+     "counts": [
+      3,
+      3
+     ]
     },
     {
      "i": 2,
      "action": "hover|@Language|520",
      "focus": "Language",
-     "diff": []
+     "diff": [],
+     "counts": [
+      2,
+      2
+     ]
     },
     {
      "i": 3,
      "action": "click|%Deutsch|460",
      "focus": "AM Alex Morgan",
-     "diff": []
+     "diff": [
+      "motion",
+      "fxCount"
+     ],
+     "motion": [
+      [],
+      [
+       "Deutsch color 120 0 ease"
+      ]
+     ],
+     "counts": [
+      0,
+      1
+     ]
     },
     {
      "i": 4,
      "action": "out||230",
      "focus": "AM Alex Morgan",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 5,
      "action": "closeIfOpen||310",
      "focus": "AM Alex Morgan",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 6,
      "action": "Enter|~Alex Morgan|380",
      "focus": "Language",
-     "diff": []
+     "diff": [],
+     "counts": [
+      3,
+      3
+     ]
     },
     {
      "i": 7,
      "action": "key|ArrowRight|420",
      "focus": "English",
-     "diff": []
+     "diff": [],
+     "counts": [
+      3,
+      3
+     ]
     },
     {
      "i": 8,
      "action": "key|Home|150",
      "focus": "English",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 9,
      "action": "key|ArrowDown|170",
      "focus": "Deutsch",
-     "diff": []
+     "diff": [],
+     "counts": [
+      2,
+      2
+     ]
     },
     {
      "i": 10,
      "action": "key|ArrowDown|170",
      "focus": "Français",
-     "diff": []
+     "diff": [],
+     "counts": [
+      2,
+      2
+     ]
     },
     {
      "i": 11,
      "action": "key|Enter|460",
      "focus": "AM Alex Morgan",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 12,
      "action": "closeIfOpen||310",
      "focus": "AM Alex Morgan",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 13,
      "action": "Enter|~Alex Morgan|380",
      "focus": "Language",
-     "diff": []
+     "diff": [],
+     "counts": [
+      3,
+      3
+     ]
     },
     {
      "i": 14,
      "action": "key|ArrowRight|420",
      "focus": "English",
-     "diff": []
+     "diff": [],
+     "counts": [
+      3,
+      3
+     ]
     },
     {
      "i": 15,
      "action": "key|Escape|410",
      "focus": "Language",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 16,
      "action": "key|Escape|410",
      "focus": "AM Alex Morgan",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     }
    ],
-   "status": "미검증"
+   "status": "불일치"
   },
   {
    "id": "P235.T013.menu.Language2",
    "parent": "P235.T013.click",
-   "build": "d3457bf",
+   "build": "695d904",
    "steps": [
     {
      "i": 0,
      "action": "init",
      "focus": "BODY",
-     "diff": []
+     "diff": [],
+     "counts": [
+      1,
+      1
+     ]
     },
     {
      "i": 1,
      "action": "click|~Alex Morgan|380",
      "focus": "Language",
-     "diff": []
+     "diff": [],
+     "counts": [
+      3,
+      3
+     ]
     },
     {
      "i": 2,
      "action": "hover|@Language|520",
      "focus": "Language",
-     "diff": []
+     "diff": [],
+     "counts": [
+      2,
+      2
+     ]
     },
     {
      "i": 3,
      "action": "click|%Français|460",
      "focus": "AM Alex Morgan",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 4,
      "action": "out||230",
      "focus": "AM Alex Morgan",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 5,
      "action": "closeIfOpen||310",
      "focus": "AM Alex Morgan",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 6,
      "action": "Enter|~Alex Morgan|380",
      "focus": "Language",
-     "diff": []
+     "diff": [],
+     "counts": [
+      3,
+      3
+     ]
     },
     {
      "i": 7,
      "action": "key|ArrowRight|420",
      "focus": "English",
-     "diff": []
+     "diff": [],
+     "counts": [
+      3,
+      3
+     ]
     },
     {
      "i": 8,
      "action": "key|Home|150",
      "focus": "English",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 9,
      "action": "key|ArrowDown|170",
      "focus": "Deutsch",
-     "diff": []
+     "diff": [],
+     "counts": [
+      3,
+      3
+     ]
     },
     {
      "i": 10,
      "action": "key|ArrowDown|170",
      "focus": "Français",
-     "diff": []
+     "diff": [],
+     "counts": [
+      2,
+      2
+     ]
     },
     {
      "i": 11,
      "action": "key|ArrowDown|170",
      "focus": "Español",
-     "diff": []
+     "diff": [],
+     "counts": [
+      2,
+      2
+     ]
     },
     {
      "i": 12,
      "action": "key|Enter|460",
      "focus": "AM Alex Morgan",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 13,
      "action": "closeIfOpen||310",
      "focus": "AM Alex Morgan",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 14,
      "action": "Enter|~Alex Morgan|380",
      "focus": "Language",
-     "diff": []
+     "diff": [],
+     "counts": [
+      3,
+      3
+     ]
     },
     {
      "i": 15,
      "action": "key|ArrowRight|420",
      "focus": "English",
-     "diff": []
+     "diff": [],
+     "counts": [
+      3,
+      3
+     ]
     },
     {
      "i": 16,
      "action": "key|Escape|410",
      "focus": "Language",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 17,
      "action": "key|Escape|410",
      "focus": "AM Alex Morgan",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     }
    ],
    "status": "미검증"
@@ -682,97 +1111,157 @@
   {
    "id": "P235.T013.menu.Language3",
    "parent": "P235.T013.click",
-   "build": "d3457bf",
+   "build": "695d904",
    "steps": [
     {
      "i": 0,
      "action": "init",
      "focus": "BODY",
-     "diff": []
+     "diff": [],
+     "counts": [
+      1,
+      1
+     ]
     },
     {
      "i": 1,
      "action": "click|~Alex Morgan|380",
      "focus": "Language",
-     "diff": []
+     "diff": [],
+     "counts": [
+      3,
+      3
+     ]
     },
     {
      "i": 2,
      "action": "hover|@Language|520",
      "focus": "Language",
-     "diff": []
+     "diff": [],
+     "counts": [
+      2,
+      2
+     ]
     },
     {
      "i": 3,
      "action": "click|%Español|460",
      "focus": "AM Alex Morgan",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 4,
      "action": "out||230",
      "focus": "AM Alex Morgan",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 5,
      "action": "closeIfOpen||310",
      "focus": "AM Alex Morgan",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 6,
      "action": "Enter|~Alex Morgan|380",
      "focus": "Language",
-     "diff": []
+     "diff": [],
+     "counts": [
+      3,
+      3
+     ]
     },
     {
      "i": 7,
      "action": "key|ArrowRight|420",
      "focus": "English",
-     "diff": []
+     "diff": [],
+     "counts": [
+      3,
+      3
+     ]
     },
     {
      "i": 8,
      "action": "key|Home|150",
      "focus": "English",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 9,
      "action": "key|Enter|460",
      "focus": "AM Alex Morgan",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 10,
      "action": "closeIfOpen||310",
      "focus": "AM Alex Morgan",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 11,
      "action": "Enter|~Alex Morgan|380",
      "focus": "Language",
-     "diff": []
+     "diff": [],
+     "counts": [
+      3,
+      3
+     ]
     },
     {
      "i": 12,
      "action": "key|ArrowRight|420",
      "focus": "English",
-     "diff": []
+     "diff": [],
+     "counts": [
+      2,
+      2
+     ]
     },
     {
      "i": 13,
      "action": "key|Escape|410",
      "focus": "Language",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 14,
      "action": "key|Escape|410",
      "focus": "AM Alex Morgan",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     }
    ],
    "status": "미검증"
@@ -780,49 +1269,77 @@
   {
    "id": "P235.T013.menu.accountReverse",
    "parent": "P235.T013.click",
-   "build": "d3457bf",
+   "build": "695d904",
    "steps": [
     {
      "i": 0,
      "action": "init",
      "focus": "BODY",
-     "diff": []
+     "diff": [],
+     "counts": [
+      1,
+      1
+     ]
     },
     {
      "i": 1,
      "action": "click|~Alex Morgan|650",
      "focus": "Language",
-     "diff": []
+     "diff": [],
+     "counts": [
+      3,
+      3
+     ]
     },
     {
      "i": 2,
      "action": "hover|@Learn more|830",
      "focus": "Learn more",
-     "diff": []
+     "diff": [],
+     "counts": [
+      6,
+      6
+     ]
     },
     {
      "i": 3,
      "action": "hover|@Language|840",
      "focus": "Language",
-     "diff": []
+     "diff": [],
+     "counts": [
+      6,
+      6
+     ]
     },
     {
      "i": 4,
      "action": "hover|@Appearance|880",
      "focus": "Appearance",
-     "diff": []
+     "diff": [],
+     "counts": [
+      6,
+      6
+     ]
     },
     {
      "i": 5,
      "action": "hover|@Learn more|850",
      "focus": "Learn more",
-     "diff": []
+     "diff": [],
+     "counts": [
+      5,
+      5
+     ]
     },
     {
      "i": 6,
      "action": "outside||780",
      "focus": "BODY",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     }
    ],
    "status": "미검증"
@@ -830,49 +1347,77 @@
   {
    "id": "P235.T000.menu.teamReverse",
    "parent": "P235.T000.click",
-   "build": "d3457bf",
+   "build": "695d904",
    "steps": [
     {
      "i": 0,
      "action": "init",
      "focus": "BODY",
-     "diff": []
+     "diff": [],
+     "counts": [
+      1,
+      1
+     ]
     },
     {
      "i": 1,
      "action": "click|affectui|690",
      "focus": "Invite people",
-     "diff": []
+     "diff": [],
+     "counts": [
+      3,
+      3
+     ]
     },
     {
      "i": 2,
      "action": "hover|@Learn more|800",
      "focus": "Learn more",
-     "diff": []
+     "diff": [],
+     "counts": [
+      6,
+      6
+     ]
     },
     {
      "i": 3,
      "action": "hover|@Switch workspace|880",
      "focus": "Switch workspace",
-     "diff": []
+     "diff": [],
+     "counts": [
+      6,
+      6
+     ]
     },
     {
      "i": 4,
      "action": "hover|@Learn more|850",
      "focus": "Learn more",
-     "diff": []
+     "diff": [],
+     "counts": [
+      5,
+      5
+     ]
     },
     {
      "i": 5,
      "action": "key|Escape|600",
      "focus": "affectui",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     },
     {
      "i": 6,
      "action": "key|Escape|610",
      "focus": "affectui",
-     "diff": []
+     "diff": [],
+     "counts": [
+      0,
+      0
+     ]
     }
    ],
    "status": "미검증"
@@ -16216,6 +16761,1940 @@
     "audit-s1-ref-nav37c/6.json",
     "audit-s1-local-nav37c/6.json"
    ]
+  },
+  {
+   "id": "P235.U097.folder.Q3 Campaign",
+   "parent": "P235.U097.ENTER",
+   "steps": [
+    {
+     "path": "Q3 Campaign",
+     "i": 0,
+     "action": "arrive",
+     "focus": "BODY",
+     "diff": [
+      "events"
+     ],
+     "delta": [],
+     "events": [
+      [
+       [
+        "keydown",
+        "Enter",
+        "Q3 Campaign",
+        true
+       ],
+       [
+        "click",
+        null,
+        "Q3 Campaign",
+        true
+       ],
+       [
+        "keyup",
+        "Enter",
+        "Q3 Campaign",
+        true
+       ]
+      ],
+      [
+       [
+        "keydown",
+        "Enter",
+        "Q3 Campaign",
+        true
+       ],
+       [
+        "click",
+        null,
+        "Q3 Campaign",
+        true
+       ],
+       [
+        "keyup",
+        "Enter",
+        "affectUI UI 갤러리 GitHub 목록 320 / 341 Folders / DetailPro 재구현 스크린 · 폴더 내부 파일 ",
+        true
+       ]
+      ]
+     ],
+     "boxCount": 11,
+     "treeSample": true,
+     "clipSample": false
+    },
+    {
+     "path": "Q3 Campaign",
+     "i": 1,
+     "action": "hover Campaign-Brief",
+     "focus": "BODY",
+     "diff": [],
+     "delta": [],
+     "boxCount": 11,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Q3 Campaign",
+     "i": 2,
+     "action": "leave Campaign-Brief",
+     "focus": "BODY",
+     "diff": [],
+     "delta": [],
+     "boxCount": 11,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Q3 Campaign",
+     "i": 3,
+     "action": "hover Launch-Plan",
+     "focus": "BODY",
+     "diff": [],
+     "delta": [],
+     "boxCount": 11,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Q3 Campaign",
+     "i": 4,
+     "action": "leave Launch-Plan",
+     "focus": "BODY",
+     "diff": [],
+     "delta": [],
+     "boxCount": 11,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Q3 Campaign",
+     "i": 5,
+     "action": "hover Media-Budget",
+     "focus": "BODY",
+     "diff": [],
+     "delta": [],
+     "boxCount": 11,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Q3 Campaign",
+     "i": 6,
+     "action": "leave Media-Budget",
+     "focus": "BODY",
+     "diff": [],
+     "delta": [],
+     "boxCount": 11,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Q3 Campaign",
+     "i": 7,
+     "action": "hover Ad-Copy",
+     "focus": "BODY",
+     "diff": [],
+     "delta": [],
+     "boxCount": 11,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Q3 Campaign",
+     "i": 8,
+     "action": "leave Ad-Copy",
+     "focus": "BODY",
+     "diff": [],
+     "delta": [],
+     "boxCount": 11,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Q3 Campaign",
+     "i": 9,
+     "action": "hover Results-Q2",
+     "focus": "BODY",
+     "diff": [],
+     "delta": [],
+     "boxCount": 11,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Q3 Campaign",
+     "i": 10,
+     "action": "leave Results-Q2",
+     "focus": "BODY",
+     "diff": [],
+     "delta": [],
+     "boxCount": 11,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Q3 Campaign",
+     "i": 11,
+     "action": "seed Resize sidebar",
+     "focus": "Resize sidebar",
+     "diff": [],
+     "delta": [],
+     "boxCount": 11,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Q3 Campaign",
+     "i": 12,
+     "action": "Tab Files breadcrumb",
+     "focus": "Files",
+     "diff": [],
+     "delta": [],
+     "boxCount": 11,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Q3 Campaign",
+     "i": 13,
+     "action": "Tab Files parent",
+     "focus": "Files",
+     "diff": [],
+     "delta": [],
+     "boxCount": 11,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Q3 Campaign",
+     "i": 14,
+     "action": "Tab More",
+     "focus": "More",
+     "diff": [],
+     "delta": [],
+     "boxCount": 11,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Q3 Campaign",
+     "i": 15,
+     "action": "More Space",
+     "focus": "Rename",
+     "diff": [],
+     "delta": [],
+     "boxCount": 15,
+     "treeSample": true,
+     "clipSample": true
+    },
+    {
+     "path": "Q3 Campaign",
+     "i": 16,
+     "action": "End",
+     "focus": "Delete folder",
+     "diff": [],
+     "delta": [],
+     "boxCount": 15,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Q3 Campaign",
+     "i": 17,
+     "action": "ArrowDown",
+     "focus": "Rename",
+     "diff": [],
+     "delta": [],
+     "boxCount": 15,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Q3 Campaign",
+     "i": 18,
+     "action": "ArrowDown to Copy",
+     "focus": "Copy link",
+     "diff": [],
+     "delta": [],
+     "boxCount": 15,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Q3 Campaign",
+     "i": 19,
+     "action": "Copy Enter",
+     "focus": "More",
+     "diff": [
+      "events"
+     ],
+     "delta": [],
+     "events": [
+      [
+       [
+        "keydown",
+        "Enter",
+        "Copy link",
+        true
+       ],
+       [
+        "keyup",
+        "Enter",
+        "affectUI Mobile is here – 50% off until Jan 12 → Skip to content affectUI ⌘",
+        true
+       ],
+       [
+        "focusin",
+        null,
+        "More",
+        true
+       ]
+      ],
+      [
+       [
+        "keydown",
+        "Enter",
+        "Copy link",
+        true
+       ],
+       [
+        "focusin",
+        null,
+        "More",
+        true
+       ],
+       [
+        "keyup",
+        "Enter",
+        "More",
+        true
+       ]
+      ]
+     ],
+     "boxCount": 11,
+     "treeSample": true,
+     "clipSample": true
+    },
+    {
+     "path": "Q3 Campaign",
+     "i": 20,
+     "action": "More Enter",
+     "focus": "Rename",
+     "diff": [],
+     "delta": [],
+     "boxCount": 15,
+     "treeSample": true,
+     "clipSample": true
+    },
+    {
+     "path": "Q3 Campaign",
+     "i": 21,
+     "action": "Rename Space",
+     "focus": "More",
+     "diff": [
+      "events"
+     ],
+     "delta": [],
+     "events": [
+      [
+       [
+        "keydown",
+        " ",
+        "Rename",
+        true
+       ],
+       [
+        "keyup",
+        " ",
+        "affectUI Mobile is here – 50% off until Jan 12 → Skip to content affectUI ⌘",
+        true
+       ],
+       [
+        "focusin",
+        null,
+        "More",
+        true
+       ]
+      ],
+      [
+       [
+        "keydown",
+        " ",
+        "Rename",
+        true
+       ],
+       [
+        "keyup",
+        " ",
+        "affectUI UI 갤러리 GitHub 목록 320 / 341 Folders / DetailPro 재구현 스크린 · 폴더 내부 파일 ",
+        true
+       ],
+       [
+        "focusin",
+        null,
+        "More",
+        true
+       ]
+      ]
+     ],
+     "boxCount": 11,
+     "treeSample": true,
+     "clipSample": true
+    },
+    {
+     "path": "Q3 Campaign",
+     "i": 22,
+     "action": "Tab Share",
+     "focus": "Share",
+     "diff": [],
+     "delta": [],
+     "boxCount": 11,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Q3 Campaign",
+     "i": 23,
+     "action": "Share Space",
+     "focus": "Share",
+     "diff": [],
+     "delta": [],
+     "boxCount": 11,
+     "treeSample": true,
+     "clipSample": true
+    },
+    {
+     "path": "Q3 Campaign",
+     "i": 24,
+     "action": "Tab Upload files",
+     "focus": "Upload files",
+     "diff": [],
+     "delta": [],
+     "boxCount": 11,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Q3 Campaign",
+     "i": 25,
+     "action": "Tab Campaign-Brief",
+     "focus": "DOC Campaign-Brief Document · 2 hours ago",
+     "diff": [],
+     "delta": [],
+     "boxCount": 11,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Q3 Campaign",
+     "i": 26,
+     "action": "Space Campaign-Brief",
+     "focus": "DOC Campaign-Brief Document · 2 hours ago",
+     "diff": [
+      "controls",
+      "status"
+     ],
+     "delta": [],
+     "boxCount": 11,
+     "treeSample": false,
+     "clipSample": true,
+     "status": [
+      [],
+      [
+       "Link copied"
+      ]
+     ]
+    },
+    {
+     "path": "Q3 Campaign",
+     "i": 27,
+     "action": "Tab Launch-Plan",
+     "focus": "PDF Launch-Plan PDF · Yesterday",
+     "diff": [
+      "controls",
+      "status"
+     ],
+     "delta": [],
+     "boxCount": 11,
+     "treeSample": false,
+     "clipSample": true,
+     "status": [
+      [],
+      [
+       "Link copied"
+      ]
+     ]
+    },
+    {
+     "path": "Q3 Campaign",
+     "i": 28,
+     "action": "Space Launch-Plan",
+     "focus": "PDF Launch-Plan PDF · Yesterday",
+     "diff": [
+      "controls",
+      "status"
+     ],
+     "delta": [],
+     "boxCount": 11,
+     "treeSample": false,
+     "clipSample": true,
+     "status": [
+      [],
+      [
+       "Link copied"
+      ]
+     ]
+    },
+    {
+     "path": "Q3 Campaign",
+     "i": 29,
+     "action": "Tab Media-Budget",
+     "focus": "XLS Media-Budget Spreadsheet · Yesterday",
+     "diff": [
+      "controls",
+      "status"
+     ],
+     "delta": [],
+     "boxCount": 11,
+     "treeSample": false,
+     "clipSample": true,
+     "status": [
+      [],
+      [
+       "Link copied"
+      ]
+     ]
+    },
+    {
+     "path": "Q3 Campaign",
+     "i": 30,
+     "action": "Space Media-Budget",
+     "focus": "XLS Media-Budget Spreadsheet · Yesterday",
+     "diff": [],
+     "delta": [],
+     "boxCount": 11,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Q3 Campaign",
+     "i": 31,
+     "action": "Tab Ad-Copy",
+     "focus": "DOC Ad-Copy Document · 3 days ago",
+     "diff": [],
+     "delta": [],
+     "boxCount": 11,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Q3 Campaign",
+     "i": 32,
+     "action": "Space Ad-Copy",
+     "focus": "DOC Ad-Copy Document · 3 days ago",
+     "diff": [],
+     "delta": [],
+     "boxCount": 11,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Q3 Campaign",
+     "i": 33,
+     "action": "Tab Results-Q2",
+     "focus": "XLS Results-Q2 Spreadsheet · Last week",
+     "diff": [],
+     "delta": [],
+     "boxCount": 11,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Q3 Campaign",
+     "i": 34,
+     "action": "Space Results-Q2",
+     "focus": "XLS Results-Q2 Spreadsheet · Last week",
+     "diff": [],
+     "delta": [],
+     "boxCount": 11,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Q3 Campaign",
+     "i": 35,
+     "action": "Shift+Tab",
+     "focus": "DOC Ad-Copy Document · 3 days ago",
+     "diff": [],
+     "delta": [],
+     "boxCount": 11,
+     "treeSample": false,
+     "clipSample": true
+    }
+   ],
+   "build": "b6d8bc4",
+   "status": "불일치"
+  },
+  {
+   "id": "P235.U098.folder.Brand assets",
+   "parent": "P235.U098.ENTER",
+   "steps": [
+    {
+     "path": "Brand assets",
+     "i": 0,
+     "action": "arrive",
+     "focus": "BODY",
+     "diff": [
+      "events"
+     ],
+     "delta": [],
+     "events": [
+      [
+       [
+        "keydown",
+        "Enter",
+        "Brand assets",
+        true
+       ],
+       [
+        "click",
+        null,
+        "Brand assets",
+        true
+       ],
+       [
+        "keyup",
+        "Enter",
+        "Brand assets",
+        true
+       ]
+      ],
+      [
+       [
+        "keydown",
+        "Enter",
+        "Brand assets",
+        true
+       ],
+       [
+        "click",
+        null,
+        "Brand assets",
+        true
+       ],
+       [
+        "keyup",
+        "Enter",
+        "affectUI UI 갤러리 GitHub 목록 320 / 341 Folders / DetailPro 재구현 스크린 · 폴더 내부 파일 ",
+        true
+       ]
+      ]
+     ],
+     "boxCount": 9,
+     "treeSample": true,
+     "clipSample": false
+    },
+    {
+     "path": "Brand assets",
+     "i": 1,
+     "action": "hover Brand-Guidelines",
+     "focus": "BODY",
+     "diff": [],
+     "delta": [],
+     "boxCount": 9,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Brand assets",
+     "i": 2,
+     "action": "leave Brand-Guidelines",
+     "focus": "BODY",
+     "diff": [],
+     "delta": [],
+     "boxCount": 9,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Brand assets",
+     "i": 3,
+     "action": "hover Tone-of-Voice",
+     "focus": "BODY",
+     "diff": [],
+     "delta": [],
+     "boxCount": 9,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Brand assets",
+     "i": 4,
+     "action": "leave Tone-of-Voice",
+     "focus": "BODY",
+     "diff": [],
+     "delta": [],
+     "boxCount": 9,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Brand assets",
+     "i": 5,
+     "action": "hover Logo-Usage",
+     "focus": "BODY",
+     "diff": [],
+     "delta": [],
+     "boxCount": 9,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Brand assets",
+     "i": 6,
+     "action": "leave Logo-Usage",
+     "focus": "BODY",
+     "diff": [],
+     "delta": [],
+     "boxCount": 9,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Brand assets",
+     "i": 7,
+     "action": "seed Resize sidebar",
+     "focus": "Resize sidebar",
+     "diff": [],
+     "delta": [],
+     "boxCount": 9,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Brand assets",
+     "i": 8,
+     "action": "Tab Files breadcrumb",
+     "focus": "Files",
+     "diff": [],
+     "delta": [],
+     "boxCount": 9,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Brand assets",
+     "i": 9,
+     "action": "Tab Files parent",
+     "focus": "Files",
+     "diff": [],
+     "delta": [],
+     "boxCount": 9,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Brand assets",
+     "i": 10,
+     "action": "Tab More",
+     "focus": "More",
+     "diff": [],
+     "delta": [],
+     "boxCount": 9,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Brand assets",
+     "i": 11,
+     "action": "More Space",
+     "focus": "Rename",
+     "diff": [],
+     "delta": [],
+     "boxCount": 13,
+     "treeSample": true,
+     "clipSample": true
+    },
+    {
+     "path": "Brand assets",
+     "i": 12,
+     "action": "End",
+     "focus": "Delete folder",
+     "diff": [],
+     "delta": [],
+     "boxCount": 13,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Brand assets",
+     "i": 13,
+     "action": "ArrowDown",
+     "focus": "Rename",
+     "diff": [],
+     "delta": [],
+     "boxCount": 13,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Brand assets",
+     "i": 14,
+     "action": "ArrowDown to Copy",
+     "focus": "Copy link",
+     "diff": [],
+     "delta": [],
+     "boxCount": 13,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Brand assets",
+     "i": 15,
+     "action": "Copy Enter",
+     "focus": "More",
+     "diff": [
+      "events"
+     ],
+     "delta": [],
+     "events": [
+      [
+       [
+        "keydown",
+        "Enter",
+        "Copy link",
+        true
+       ],
+       [
+        "keyup",
+        "Enter",
+        "affectUI Mobile is here – 50% off until Jan 12 → Skip to content affectUI ⌘",
+        true
+       ],
+       [
+        "focusin",
+        null,
+        "More",
+        true
+       ]
+      ],
+      [
+       [
+        "keydown",
+        "Enter",
+        "Copy link",
+        true
+       ],
+       [
+        "focusin",
+        null,
+        "More",
+        true
+       ],
+       [
+        "keyup",
+        "Enter",
+        "More",
+        true
+       ]
+      ]
+     ],
+     "boxCount": 9,
+     "treeSample": true,
+     "clipSample": true
+    },
+    {
+     "path": "Brand assets",
+     "i": 16,
+     "action": "More Enter",
+     "focus": "Rename",
+     "diff": [],
+     "delta": [],
+     "boxCount": 13,
+     "treeSample": true,
+     "clipSample": true
+    },
+    {
+     "path": "Brand assets",
+     "i": 17,
+     "action": "Rename Space",
+     "focus": "More",
+     "diff": [
+      "events"
+     ],
+     "delta": [],
+     "events": [
+      [
+       [
+        "keydown",
+        " ",
+        "Rename",
+        true
+       ],
+       [
+        "keyup",
+        " ",
+        "affectUI Mobile is here – 50% off until Jan 12 → Skip to content affectUI ⌘",
+        true
+       ],
+       [
+        "focusin",
+        null,
+        "More",
+        true
+       ]
+      ],
+      [
+       [
+        "keydown",
+        " ",
+        "Rename",
+        true
+       ],
+       [
+        "keyup",
+        " ",
+        "affectUI UI 갤러리 GitHub 목록 320 / 341 Folders / DetailPro 재구현 스크린 · 폴더 내부 파일 ",
+        true
+       ],
+       [
+        "focusin",
+        null,
+        "More",
+        true
+       ]
+      ]
+     ],
+     "boxCount": 9,
+     "treeSample": true,
+     "clipSample": true
+    },
+    {
+     "path": "Brand assets",
+     "i": 18,
+     "action": "Tab Share",
+     "focus": "Share",
+     "diff": [],
+     "delta": [],
+     "boxCount": 9,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Brand assets",
+     "i": 19,
+     "action": "Share Space",
+     "focus": "Share",
+     "diff": [],
+     "delta": [],
+     "boxCount": 9,
+     "treeSample": true,
+     "clipSample": true
+    },
+    {
+     "path": "Brand assets",
+     "i": 20,
+     "action": "Tab Upload files",
+     "focus": "Upload files",
+     "diff": [],
+     "delta": [],
+     "boxCount": 9,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Brand assets",
+     "i": 21,
+     "action": "Tab Brand-Guidelines",
+     "focus": "PDF Brand-Guidelines PDF · 4 days ago",
+     "diff": [],
+     "delta": [],
+     "boxCount": 9,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Brand assets",
+     "i": 22,
+     "action": "Space Brand-Guidelines",
+     "focus": "PDF Brand-Guidelines PDF · 4 days ago",
+     "diff": [],
+     "delta": [],
+     "boxCount": 9,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Brand assets",
+     "i": 23,
+     "action": "Tab Tone-of-Voice",
+     "focus": "DOC Tone-of-Voice Document · Last week",
+     "diff": [],
+     "delta": [],
+     "boxCount": 9,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Brand assets",
+     "i": 24,
+     "action": "Space Tone-of-Voice",
+     "focus": "DOC Tone-of-Voice Document · Last week",
+     "diff": [],
+     "delta": [],
+     "boxCount": 9,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Brand assets",
+     "i": 25,
+     "action": "Tab Logo-Usage",
+     "focus": "PDF Logo-Usage PDF · 2 weeks ago",
+     "diff": [
+      "controls",
+      "status"
+     ],
+     "delta": [],
+     "boxCount": 9,
+     "treeSample": false,
+     "clipSample": true,
+     "status": [
+      [],
+      [
+       "Link copied"
+      ]
+     ]
+    },
+    {
+     "path": "Brand assets",
+     "i": 26,
+     "action": "Space Logo-Usage",
+     "focus": "PDF Logo-Usage PDF · 2 weeks ago",
+     "diff": [],
+     "delta": [],
+     "boxCount": 9,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Brand assets",
+     "i": 27,
+     "action": "Shift+Tab",
+     "focus": "DOC Tone-of-Voice Document · Last week",
+     "diff": [],
+     "delta": [],
+     "boxCount": 9,
+     "treeSample": false,
+     "clipSample": true
+    }
+   ],
+   "build": "b6d8bc4",
+   "status": "불일치"
+  },
+  {
+   "id": "P235.U099.folder.Hiring",
+   "parent": "P235.U099.ENTER",
+   "steps": [
+    {
+     "path": "Hiring",
+     "i": 0,
+     "action": "arrive",
+     "focus": "BODY",
+     "diff": [
+      "events"
+     ],
+     "delta": [],
+     "events": [
+      [
+       [
+        "keydown",
+        "Enter",
+        "Hiring",
+        true
+       ],
+       [
+        "click",
+        null,
+        "Hiring",
+        true
+       ],
+       [
+        "keyup",
+        "Enter",
+        "Hiring",
+        true
+       ]
+      ],
+      [
+       [
+        "keydown",
+        "Enter",
+        "Hiring",
+        true
+       ],
+       [
+        "click",
+        null,
+        "Hiring",
+        true
+       ],
+       [
+        "keyup",
+        "Enter",
+        "affectUI UI 갤러리 GitHub 목록 320 / 341 Folders / DetailPro 재구현 스크린 · 폴더 내부 파일 ",
+        true
+       ]
+      ]
+     ],
+     "boxCount": 10,
+     "treeSample": true,
+     "clipSample": false
+    },
+    {
+     "path": "Hiring",
+     "i": 1,
+     "action": "hover Job-Description",
+     "focus": "BODY",
+     "diff": [],
+     "delta": [],
+     "boxCount": 10,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Hiring",
+     "i": 2,
+     "action": "leave Job-Description",
+     "focus": "BODY",
+     "diff": [],
+     "delta": [],
+     "boxCount": 10,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Hiring",
+     "i": 3,
+     "action": "hover Candidates",
+     "focus": "BODY",
+     "diff": [],
+     "delta": [],
+     "boxCount": 10,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Hiring",
+     "i": 4,
+     "action": "leave Candidates",
+     "focus": "BODY",
+     "diff": [],
+     "delta": [],
+     "boxCount": 10,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Hiring",
+     "i": 5,
+     "action": "hover Interview-Guide",
+     "focus": "BODY",
+     "diff": [],
+     "delta": [],
+     "boxCount": 10,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Hiring",
+     "i": 6,
+     "action": "leave Interview-Guide",
+     "focus": "BODY",
+     "diff": [],
+     "delta": [],
+     "boxCount": 10,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Hiring",
+     "i": 7,
+     "action": "hover Offer-Template",
+     "focus": "BODY",
+     "diff": [],
+     "delta": [],
+     "boxCount": 10,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Hiring",
+     "i": 8,
+     "action": "leave Offer-Template",
+     "focus": "BODY",
+     "diff": [],
+     "delta": [],
+     "boxCount": 10,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Hiring",
+     "i": 9,
+     "action": "seed Resize sidebar",
+     "focus": "Resize sidebar",
+     "diff": [],
+     "delta": [],
+     "boxCount": 10,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Hiring",
+     "i": 10,
+     "action": "Tab Files breadcrumb",
+     "focus": "Files",
+     "diff": [],
+     "delta": [],
+     "boxCount": 10,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Hiring",
+     "i": 11,
+     "action": "Tab Files parent",
+     "focus": "Files",
+     "diff": [],
+     "delta": [],
+     "boxCount": 10,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Hiring",
+     "i": 12,
+     "action": "Tab More",
+     "focus": "More",
+     "diff": [],
+     "delta": [],
+     "boxCount": 10,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Hiring",
+     "i": 13,
+     "action": "More Space",
+     "focus": "Rename",
+     "diff": [],
+     "delta": [],
+     "boxCount": 14,
+     "treeSample": true,
+     "clipSample": true
+    },
+    {
+     "path": "Hiring",
+     "i": 14,
+     "action": "End",
+     "focus": "Delete folder",
+     "diff": [],
+     "delta": [],
+     "boxCount": 14,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Hiring",
+     "i": 15,
+     "action": "ArrowDown",
+     "focus": "Rename",
+     "diff": [],
+     "delta": [],
+     "boxCount": 14,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Hiring",
+     "i": 16,
+     "action": "ArrowDown to Copy",
+     "focus": "Copy link",
+     "diff": [],
+     "delta": [],
+     "boxCount": 14,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Hiring",
+     "i": 17,
+     "action": "Copy Enter",
+     "focus": "More",
+     "diff": [
+      "events"
+     ],
+     "delta": [],
+     "events": [
+      [
+       [
+        "keydown",
+        "Enter",
+        "Copy link",
+        true
+       ],
+       [
+        "keyup",
+        "Enter",
+        "affectUI Mobile is here – 50% off until Jan 12 → Skip to content affectUI ⌘",
+        true
+       ],
+       [
+        "focusin",
+        null,
+        "More",
+        true
+       ]
+      ],
+      [
+       [
+        "keydown",
+        "Enter",
+        "Copy link",
+        true
+       ],
+       [
+        "focusin",
+        null,
+        "More",
+        true
+       ],
+       [
+        "keyup",
+        "Enter",
+        "More",
+        true
+       ]
+      ]
+     ],
+     "boxCount": 10,
+     "treeSample": true,
+     "clipSample": true
+    },
+    {
+     "path": "Hiring",
+     "i": 18,
+     "action": "More Enter",
+     "focus": "Rename",
+     "diff": [],
+     "delta": [],
+     "boxCount": 14,
+     "treeSample": true,
+     "clipSample": true
+    },
+    {
+     "path": "Hiring",
+     "i": 19,
+     "action": "Rename Space",
+     "focus": "More",
+     "diff": [
+      "events"
+     ],
+     "delta": [],
+     "events": [
+      [
+       [
+        "keydown",
+        " ",
+        "Rename",
+        true
+       ],
+       [
+        "keyup",
+        " ",
+        "affectUI Mobile is here – 50% off until Jan 12 → Skip to content affectUI ⌘",
+        true
+       ],
+       [
+        "focusin",
+        null,
+        "More",
+        true
+       ]
+      ],
+      [
+       [
+        "keydown",
+        " ",
+        "Rename",
+        true
+       ],
+       [
+        "focusin",
+        null,
+        "More",
+        true
+       ],
+       [
+        "keyup",
+        " ",
+        "More",
+        true
+       ]
+      ]
+     ],
+     "boxCount": 10,
+     "treeSample": true,
+     "clipSample": true
+    },
+    {
+     "path": "Hiring",
+     "i": 20,
+     "action": "Tab Share",
+     "focus": "Share",
+     "diff": [],
+     "delta": [],
+     "boxCount": 10,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Hiring",
+     "i": 21,
+     "action": "Share Space",
+     "focus": "Share",
+     "diff": [],
+     "delta": [],
+     "boxCount": 10,
+     "treeSample": true,
+     "clipSample": true
+    },
+    {
+     "path": "Hiring",
+     "i": 22,
+     "action": "Tab Upload files",
+     "focus": "Upload files",
+     "diff": [],
+     "delta": [],
+     "boxCount": 10,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Hiring",
+     "i": 23,
+     "action": "Tab Job-Description",
+     "focus": "DOC Job-Description Document · Today",
+     "diff": [],
+     "delta": [],
+     "boxCount": 10,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Hiring",
+     "i": 24,
+     "action": "Space Job-Description",
+     "focus": "DOC Job-Description Document · Today",
+     "diff": [],
+     "delta": [],
+     "boxCount": 10,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Hiring",
+     "i": 25,
+     "action": "Tab Candidates",
+     "focus": "XLS Candidates Spreadsheet · Yesterday",
+     "diff": [],
+     "delta": [],
+     "boxCount": 10,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Hiring",
+     "i": 26,
+     "action": "Space Candidates",
+     "focus": "XLS Candidates Spreadsheet · Yesterday",
+     "diff": [],
+     "delta": [],
+     "boxCount": 10,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Hiring",
+     "i": 27,
+     "action": "Tab Interview-Guide",
+     "focus": "PDF Interview-Guide PDF · 5 days ago",
+     "diff": [],
+     "delta": [],
+     "boxCount": 10,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Hiring",
+     "i": 28,
+     "action": "Space Interview-Guide",
+     "focus": "PDF Interview-Guide PDF · 5 days ago",
+     "diff": [],
+     "delta": [],
+     "boxCount": 10,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Hiring",
+     "i": 29,
+     "action": "Tab Offer-Template",
+     "focus": "DOC Offer-Template Document · Last month",
+     "diff": [],
+     "delta": [],
+     "boxCount": 10,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Hiring",
+     "i": 30,
+     "action": "Space Offer-Template",
+     "focus": "DOC Offer-Template Document · Last month",
+     "diff": [],
+     "delta": [],
+     "boxCount": 10,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Hiring",
+     "i": 31,
+     "action": "Shift+Tab",
+     "focus": "PDF Interview-Guide PDF · 5 days ago",
+     "diff": [],
+     "delta": [],
+     "boxCount": 10,
+     "treeSample": false,
+     "clipSample": true
+    }
+   ],
+   "build": "b6d8bc4",
+   "status": "불일치"
+  },
+  {
+   "id": "P235.U100.folder.Research",
+   "parent": "P235.U100.ENTER",
+   "steps": [
+    {
+     "path": "Research",
+     "i": 0,
+     "action": "arrive",
+     "focus": "BODY",
+     "diff": [
+      "events"
+     ],
+     "delta": [],
+     "events": [
+      [
+       [
+        "keydown",
+        "Enter",
+        "Research",
+        true
+       ],
+       [
+        "click",
+        null,
+        "Research",
+        true
+       ],
+       [
+        "keyup",
+        "Enter",
+        "Research",
+        true
+       ]
+      ],
+      [
+       [
+        "keydown",
+        "Enter",
+        "Research",
+        true
+       ],
+       [
+        "click",
+        null,
+        "Research",
+        true
+       ],
+       [
+        "keyup",
+        "Enter",
+        "affectUI UI 갤러리 GitHub 목록 320 / 341 Folders / DetailPro 재구현 스크린 · 폴더 내부 파일 ",
+        true
+       ]
+      ]
+     ],
+     "boxCount": 8,
+     "treeSample": true,
+     "clipSample": false
+    },
+    {
+     "path": "Research",
+     "i": 1,
+     "action": "hover Market-Study",
+     "focus": "BODY",
+     "diff": [],
+     "delta": [],
+     "boxCount": 8,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Research",
+     "i": 2,
+     "action": "leave Market-Study",
+     "focus": "BODY",
+     "diff": [],
+     "delta": [],
+     "boxCount": 8,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Research",
+     "i": 3,
+     "action": "hover Survey-Results",
+     "focus": "BODY",
+     "diff": [],
+     "delta": [],
+     "boxCount": 8,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Research",
+     "i": 4,
+     "action": "leave Survey-Results",
+     "focus": "BODY",
+     "diff": [],
+     "delta": [],
+     "boxCount": 8,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Research",
+     "i": 5,
+     "action": "seed Resize sidebar",
+     "focus": "Resize sidebar",
+     "diff": [],
+     "delta": [],
+     "boxCount": 8,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Research",
+     "i": 6,
+     "action": "Tab Files breadcrumb",
+     "focus": "Files",
+     "diff": [],
+     "delta": [],
+     "boxCount": 8,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Research",
+     "i": 7,
+     "action": "Tab Files parent",
+     "focus": "Files",
+     "diff": [],
+     "delta": [],
+     "boxCount": 8,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Research",
+     "i": 8,
+     "action": "Tab More",
+     "focus": "More",
+     "diff": [],
+     "delta": [],
+     "boxCount": 8,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Research",
+     "i": 9,
+     "action": "More Space",
+     "focus": "Rename",
+     "diff": [],
+     "delta": [],
+     "boxCount": 12,
+     "treeSample": true,
+     "clipSample": true
+    },
+    {
+     "path": "Research",
+     "i": 10,
+     "action": "End",
+     "focus": "Delete folder",
+     "diff": [],
+     "delta": [],
+     "boxCount": 12,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Research",
+     "i": 11,
+     "action": "ArrowDown",
+     "focus": "Rename",
+     "diff": [],
+     "delta": [],
+     "boxCount": 12,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Research",
+     "i": 12,
+     "action": "ArrowDown to Copy",
+     "focus": "Copy link",
+     "diff": [],
+     "delta": [],
+     "boxCount": 12,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Research",
+     "i": 13,
+     "action": "Copy Enter",
+     "focus": "More",
+     "diff": [
+      "events"
+     ],
+     "delta": [],
+     "events": [
+      [
+       [
+        "keydown",
+        "Enter",
+        "Copy link",
+        true
+       ],
+       [
+        "keyup",
+        "Enter",
+        "affectUI Mobile is here – 50% off until Jan 12 → Skip to content affectUI ⌘",
+        true
+       ],
+       [
+        "focusin",
+        null,
+        "More",
+        true
+       ]
+      ],
+      [
+       [
+        "keydown",
+        "Enter",
+        "Copy link",
+        true
+       ],
+       [
+        "focusin",
+        null,
+        "More",
+        true
+       ],
+       [
+        "keyup",
+        "Enter",
+        "More",
+        true
+       ]
+      ]
+     ],
+     "boxCount": 8,
+     "treeSample": true,
+     "clipSample": true
+    },
+    {
+     "path": "Research",
+     "i": 14,
+     "action": "More Enter",
+     "focus": "Rename",
+     "diff": [],
+     "delta": [],
+     "boxCount": 12,
+     "treeSample": true,
+     "clipSample": true
+    },
+    {
+     "path": "Research",
+     "i": 15,
+     "action": "Rename Space",
+     "focus": "More",
+     "diff": [
+      "events"
+     ],
+     "delta": [],
+     "events": [
+      [
+       [
+        "keydown",
+        " ",
+        "Rename",
+        true
+       ],
+       [
+        "keyup",
+        " ",
+        "affectUI Mobile is here – 50% off until Jan 12 → Skip to content affectUI ⌘",
+        true
+       ],
+       [
+        "focusin",
+        null,
+        "More",
+        true
+       ]
+      ],
+      [
+       [
+        "keydown",
+        " ",
+        "Rename",
+        true
+       ],
+       [
+        "keyup",
+        " ",
+        "affectUI UI 갤러리 GitHub 목록 320 / 341 Folders / DetailPro 재구현 스크린 · 폴더 내부 파일 ",
+        true
+       ],
+       [
+        "focusin",
+        null,
+        "More",
+        true
+       ]
+      ]
+     ],
+     "boxCount": 8,
+     "treeSample": true,
+     "clipSample": true
+    },
+    {
+     "path": "Research",
+     "i": 16,
+     "action": "Tab Share",
+     "focus": "Share",
+     "diff": [],
+     "delta": [],
+     "boxCount": 8,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Research",
+     "i": 17,
+     "action": "Share Space",
+     "focus": "Share",
+     "diff": [],
+     "delta": [],
+     "boxCount": 8,
+     "treeSample": true,
+     "clipSample": true
+    },
+    {
+     "path": "Research",
+     "i": 18,
+     "action": "Tab Upload files",
+     "focus": "Upload files",
+     "diff": [],
+     "delta": [],
+     "boxCount": 8,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Research",
+     "i": 19,
+     "action": "Tab Market-Study",
+     "focus": "PDF Market-Study PDF · 3 days ago",
+     "diff": [],
+     "delta": [],
+     "boxCount": 8,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Research",
+     "i": 20,
+     "action": "Space Market-Study",
+     "focus": "PDF Market-Study PDF · 3 days ago",
+     "diff": [],
+     "delta": [],
+     "boxCount": 8,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Research",
+     "i": 21,
+     "action": "Tab Survey-Results",
+     "focus": "XLS Survey-Results Spreadsheet · Last week",
+     "diff": [],
+     "delta": [],
+     "boxCount": 8,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Research",
+     "i": 22,
+     "action": "Space Survey-Results",
+     "focus": "XLS Survey-Results Spreadsheet · Last week",
+     "diff": [],
+     "delta": [],
+     "boxCount": 8,
+     "treeSample": false,
+     "clipSample": true
+    },
+    {
+     "path": "Research",
+     "i": 23,
+     "action": "Shift+Tab",
+     "focus": "PDF Market-Study PDF · 3 days ago",
+     "diff": [
+      "controls",
+      "status"
+     ],
+     "delta": [],
+     "boxCount": 8,
+     "treeSample": false,
+     "clipSample": true,
+     "status": [
+      [
+       "Link copied"
+      ],
+      []
+     ]
+    }
+   ],
+   "build": "b6d8bc4",
+   "status": "불일치"
   }
  ]
 }
