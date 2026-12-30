@@ -3814,8 +3814,67 @@ const cat = require("./catalog.json");
       await page.keyboard.press("Escape");
     }
 
+    await go(88);
+    {
+      const compact = button("Compact now"),
+        list = root.locator("li[tabindex]"),
+        tools = list.nth(1);
+      const focus = async (e) =>
+        assert.ok(await e.evaluate((n) => n === document.activeElement));
+      await list.nth(7).waitFor();
+      await compact.focus();
+      const n = await list.count();
+      assert.ok(n >= 8 && n <= 15);
+      await page.keyboard.press("Shift+Tab");
+      await focus(list.nth(n - 1));
+      await page.keyboard.press("ArrowDown");
+      await focus(list.nth(n - 1));
+      await page.keyboard.press("Home");
+      await page.keyboard.press("ArrowUp");
+      await focus(list.first());
+      await page.keyboard.press("ArrowDown");
+      await focus(tools);
+      const tooltip = root.getByRole("tooltip");
+      assert.match(await tooltip.innerText(), /GitHub/);
+      await page.keyboard.press("Enter");
+      await page.keyboard.press("ArrowDown");
+      assert.equal(await tools.getAttribute("aria-expanded"), "true");
+      await page.keyboard.press("Escape");
+      assert.equal(await tools.getAttribute("aria-expanded"), "false");
+      await focus(list.nth(2));
+      await tools.hover();
+      assert.equal(await tools.getAttribute("aria-expanded"), "true");
+      await tools.click();
+      await page.mouse.move(5, 15);
+      assert.equal(await tools.getAttribute("aria-expanded"), "true");
+      await page.keyboard.press("Escape");
+      await page.keyboard.press("End");
+      await page.keyboard.press("Tab");
+      await focus(compact);
+      await compact.press("Space");
+      assert.equal(await compact.isDisabled(), true);
+      assert.equal(
+        await root.locator('li[aria-label$="being compacted"]').count(),
+        (await list.count()) - 4,
+      );
+      const fold = root.locator('li[aria-label^="Summary,"]');
+      await fold.waitFor();
+      assert.equal(await fold.getAttribute("aria-expanded"), null);
+      await root
+        .locator('li[aria-label^="Summary,"][aria-expanded=false]')
+        .waitFor();
+      assert.equal(await compact.isEnabled(), true);
+      await fold.focus();
+      await fold.press("Space");
+      await page.keyboard.press("ArrowDown");
+      assert.match(await tooltip.innerText(), /entries in one summary/);
+      await page.keyboard.press("Escape");
+      assert.equal(await tooltip.count(), 0);
+      assert.match(await root.getByRole("status").innerText(), /Compacted/);
+    }
+
     assert.deepEqual(errors, []);
-    console.log("377 interaction scenarios passed");
+    console.log("396 interaction scenarios passed");
   } finally {
     await browser.close();
   }

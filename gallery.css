@@ -28402,6 +28402,511 @@ main.wrap > footer {
   margin: 0;
 }
 
+.xu[data-motion="88"] {
+  padding: 0;
+}
+.xu .cpDesk {
+  display: grid;
+  place-items: center;
+  height: 640px;
+  font:
+    400 13px/20px Inter,
+    system-ui,
+    sans-serif;
+  color: rgba(0, 0, 0, 0.88);
+  --cpQuiet: rgba(0, 0, 0, 0.447);
+  --cpDim: rgba(0, 0, 0, 0.61);
+  --cpThin: rgba(0, 0, 0, 0.06);
+  --cpBlue: #1971ea;
+}
+.cpPanel {
+  position: relative;
+  width: 460px;
+  height: 369px;
+  padding: 14px 16px 10px;
+  border-radius: 11px;
+  background: white;
+  box-shadow:
+    0 0 0 1px #00000009,
+    0 1px 2px #0001;
+}
+.cpHead,
+.cpFoot,
+.cpMeta,
+.cpPanel li,
+.cpTop,
+.cpLine,
+.cpTools > div,
+.cpPile,
+.cpHead > span,
+.cpFoot > span {
+  display: flex;
+  align-items: center;
+}
+.cpPanel b,
+.cpPanel strong {
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.88);
+}
+.cpHead {
+  gap: 7px;
+  height: 20px;
+}
+.cpHead > span:not(:empty) {
+  padding: 0 6px;
+  gap: 5px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.04);
+  color: var(--cpDim);
+  font-size: 12px;
+  font-weight: 500;
+}
+.cpHead > span.cpWarn,
+.cpHead > span.cpProgress {
+  animation: cpBadge 240ms ease both;
+  margin-right: 7px;
+}
+.cpHead > span.cpWarn {
+  background: #fff5dc;
+  color: #a45e00;
+}
+.cpHead > span.cpProgress {
+  background: #e9f2ff;
+  color: var(--cpBlue);
+}
+.cpHead strong {
+  font-size: 13px;
+  transition: color 0.2s;
+}
+.cpTrack {
+  position: relative;
+  margin-top: 16px;
+  height: 8px;
+  background: rgba(0, 0, 0, 0.04);
+  display: flex;
+  gap: 1px;
+  border-radius: 3px;
+  overflow: visible;
+}
+.cpTrack > span {
+  height: 8px;
+  min-width: 1px;
+  flex-shrink: 0;
+  transform-origin: left;
+  transition:
+    opacity 0.2s,
+    filter 0.2s;
+  animation: cpGrow 700ms cubic-bezier(0.23, 0.8, 0.27, 1) both;
+}
+.cpTrack > span:first-child {
+  border-radius: 3px 0 0 3px;
+}
+.cpTrack > i {
+  position: absolute;
+  left: 80%;
+  height: 16px;
+  top: -4px;
+  border-left: 1px dashed #ec9c24;
+}
+.cpMeta {
+  margin: 6px 0 8px;
+  height: 20px;
+  font-size: 12px;
+  color: var(--cpQuiet);
+}
+.cpPanel ul {
+  position: relative;
+  margin: 0 -8px;
+  width: 444px;
+  height: 224px;
+  list-style: none;
+  padding: 0;
+  overflow: auto;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+.cpPanel li {
+  position: relative;
+  gap: 8px;
+  cursor: default;
+  border-radius: 6px;
+  width: 100%;
+  height: 32px;
+  padding: 0 8px;
+  outline: none;
+  transition: background-color 0.16s;
+  animation: cpEnter 320ms ease both;
+  overflow: hidden;
+}
+.cpPanel li[data-hot="true"] {
+  background: rgba(0, 0, 0, 0.03);
+}
+.cpPanel li:focus-visible {
+  box-shadow: inset 0 0 0 1px #168cff73;
+}
+.cpPanel li[data-busy="true"] {
+  color: var(--cpQuiet);
+}
+.cpPanel :is(li, span)[data-busy="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    transparent 26%,
+    #3575d517,
+    transparent 75%
+  );
+  animation: cpBusy 1300ms ease-in-out infinite;
+}
+.cpTrack > span[data-busy="true"] {
+  position: relative;
+  overflow: hidden;
+}
+.cpName,
+.cpLine > span:nth-child(2) {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cpPanel small,
+.cpPile {
+  font-size: 12px;
+  color: var(--cpQuiet);
+  white-space: nowrap;
+}
+.cpName + .cpPile {
+  margin-right: auto;
+}
+.cpName:has(+ .cpPile) {
+  flex: 0 0 auto;
+  margin-right: 10px;
+}
+.cpPanel li > small:last-of-type {
+  min-width: 40px;
+  text-align: right;
+}
+.cpFoot {
+  height: 38px;
+  padding-top: 8px;
+  margin-top: 6px;
+  gap: 15px;
+  border-top: 1px solid var(--cpThin);
+  color: var(--cpQuiet);
+  font-size: 12px;
+}
+.cpFoot > span {
+  gap: 5px;
+}
+.cpFoot i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+.cpPanel button {
+  font:
+    500 13px/20px Inter,
+    system-ui,
+    sans-serif;
+  padding: 0 10px;
+  height: 28px;
+  background: #fff;
+  color: black;
+  border-radius: 7px;
+  border: 0;
+  box-shadow:
+    0 0 0 0.5px #0001,
+    0 1px 2px #0001;
+  transition:
+    background-color 0.16s,
+    opacity 0.16s;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.cpPanel button:enabled:hover {
+  background: #fafafa;
+}
+.cpPanel button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.cpStatus {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  left: 0;
+  top: 0;
+}
+.cpDots {
+  display: grid;
+  grid-template-columns: repeat(3, 3px);
+  gap: 1.5px;
+  width: 16px;
+  justify-content: center;
+}
+.cpDots i {
+  width: 3px;
+  height: 3px;
+  background: currentColor;
+}
+.cpRobot i:nth-child(odd) {
+  visibility: hidden;
+}
+.cpProgress .cpRobot i:nth-child(even) {
+  animation: cpBlink 1200ms linear infinite;
+  animation-delay: 120ms;
+}
+.cpProgress .cpRobot i:nth-child(4) {
+  animation-delay: 360ms;
+}
+.cpProgress .cpRobot i:nth-child(6) {
+  animation-delay: 240ms;
+}
+.cpProgress .cpRobot i:nth-child(8) {
+  animation-delay: 480ms;
+}
+.cpFile {
+  position: relative;
+  width: 16px;
+  font: bold 5px/21px Inter;
+  text-align: center;
+  color: #5a94cb;
+  height: 16px;
+}
+.cpFile::before {
+  position: absolute;
+  content: "";
+  inset: 0 2px;
+  border-radius: 2px;
+  border: 1px solid #dadada;
+}
+.cpLogo {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background: white;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 0 1px var(--cpThin);
+}
+.cpPile .cpLogo {
+  margin-left: -2px;
+}
+.cpPile .cpLogo:last-child {
+  margin-right: 6px;
+}
+.cpTool {
+  position: absolute;
+  left: 8px;
+  width: 300px;
+  padding: 12px;
+  background: white;
+  border-radius: 11px;
+  box-shadow:
+    0 0 0 0.5px var(--cpThin),
+    0 2px 4px #0001,
+    0 6px 18px #0001;
+  font-size: 12px;
+  color: var(--cpDim);
+  pointer-events: none;
+  z-index: 5;
+  animation: cpIn 0.16s ease both;
+}
+.cpTop {
+  color: var(--cpQuiet);
+  margin-bottom: 8px;
+}
+.cpTop b {
+  font-size: 13px;
+}
+.cpTools {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 10px;
+}
+.cpTools > div {
+  height: 19.5px;
+  gap: 8px;
+}
+.cpLine {
+  height: 23px;
+  gap: 7px;
+}
+.cpTool > small {
+  display: block;
+  margin-top: 4px;
+}
+@keyframes cpGrow {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes cpEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes cpIn {
+  from {
+    opacity: 0;
+    transform: translateY(3px) scale(0.985);
+  }
+}
+@keyframes cpBadge {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+@keyframes cpBusy {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes cpBlink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.cpHead > span:not(:empty) {
+  padding-inline: 7px;
+}
+.cpName:has(+ .cpPile) {
+  margin-right: 14px;
+}
+.cpPanel .cpFile {
+  height: 17px;
+  font-size: 5px;
+}
+.cpPanel .cpFile::before {
+  inset: 0 1px;
+}
+.cpPanel .cpFoot {
+  gap: 16px;
+}
+.cpPanel .cpFoot > span:not(:empty) {
+  font-weight: 450;
+}
+.cpPanel .cpMeta {
+  font-weight: 450;
+}
+
+.cpTrack > i {
+  pointer-events: none;
+}
+.cpPanel li {
+  color: var(--cpDim);
+}
+.cpPanel li:not([data-busy="true"]) .cpName {
+  color: rgba(0, 0, 0, 0.88);
+}
+.cpHead[data-near="true"] strong {
+  color: #ab6200;
+}
+.cpHead[data-busy="true"] strong {
+  color: #1867da;
+}
+.cpPanel button:disabled {
+  background: #fff;
+}
+.cpTool:has(.cpLine) {
+  padding-bottom: 11px;
+}
+
+.cpPanel li[aria-expanded] {
+  cursor: pointer;
+}
+.cpPanel .cpTrack {
+  color: var(--cpDim);
+}
+.cpPanel .cpTrack > span {
+  min-width: 0.86px;
+}
+
+.cpPanel .cpTrack > span[data-busy="true"] {
+  overflow: hidden;
+}
+.cpPanel li.cpFolding {
+  align-items: flex-start;
+  padding-top: 6px;
+  animation: none;
+}
+.cpPanel li.cpFolding > svg {
+  margin-top: 2px;
+}
+.cpHistory {
+  position: absolute;
+  inset: 32px 0 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.cpHistory > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px;
+  white-space: nowrap;
+}
+.cpHistory > div > span:nth-child(2) {
+  flex: 1;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.cpPanel .cpProgress .cpRobot i:first-child {
+  animation: cpBlink 1200ms 120ms linear infinite;
+}
+.cpPanel button:enabled:hover {
+  background: rgb(250, 250, 250);
+}
+
+.cpPanel .cpHead > span:not(:empty),
+.cpPanel .cpName,
+.cpPanel small,
+.cpPanel .cpFoot,
+.cpPanel .cpMeta {
+  letter-spacing: 0.1px;
+}
+.cpPanel li:has(.cpName + small + s) .cpName,
+.cpPanel li:has(s) .cpName {
+  font-weight: 500;
+}
+.cpHead[data-near="true"] strong {
+  color: #ff8500;
+}
+.cpPanel .cpHead .cpWarn {
+  background: #fff1de;
+  color: #db7700;
+}
+.cpPanel button:focus:not(:focus-visible) {
+  outline: none;
+}
+.cpPanel .cpHistory > div > small {
+  margin-left: auto;
+}
+.cpPanel li.cpFolding .cpHistory {
+  color: rgba(0, 0, 0, 0.88);
+}
+.cpPanel .cpFoot {
+  gap: 14px;
+  letter-spacing: 0;
+}
+.cpPanel .cpFoot > span:empty {
+  margin-inline: -6px;
+}
+.cpPanel .cpFoot button {
+  letter-spacing: 0;
+  flex-shrink: 0;
+}
+
 .xu {
   --in: 160ms;
   --out: 160ms;

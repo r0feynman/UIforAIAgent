@@ -7242,6 +7242,579 @@ function DiaryCalendar() {
   );
 }
 
+const compKinds = [
+  "System prompt",
+  "Tool definitions",
+  "You",
+  "Agent",
+  "Tool result",
+  "File",
+  "Summary",
+];
+const compPalette = [
+  "rgba(0,0,0,.3)",
+  "#e8b000",
+  "#ee3e9e",
+  "#0190fe",
+  "#13b3a0",
+  "#a651f0",
+  "#5fc88a",
+];
+const compTools = [
+  "GitHub",
+  "Linear",
+  "Vercel",
+  "Terminal",
+  "File system",
+  "Code search",
+  "Test runner",
+  "Browser",
+  "Postgres",
+  "Stripe",
+  "Slack",
+  "Notion",
+  "Figma",
+  "Docs search",
+];
+const compStory = [
+  [0, "System prompt", 3200],
+  [1, "14 tools", 9800],
+  [2, "The cart total is off by a cent – can you fix it?", 400],
+  [3, "Looking at how the cart adds up", 600],
+  [4, "search_code · cart total", 6200],
+  [5, "src/cart/cart.ts", 18400],
+  [4, "read_file · pricing.ts", 14100],
+  [3, "Rounding happens per line, not on the total", 1200],
+  [5, "src/cart/cart.test.ts", 22600],
+  [4, "run_tests · 48 tests, 2 failed", 26300],
+  [3, "Both failures are on the discount path", 900],
+  [5, "src/cart/discounts.ts", 19800],
+  [4, "edit_file · cart.ts", 8700],
+  [4, "run_tests · 48 tests passed", 27400],
+  [3, "All 48 pass – rounding moved to the total", 1100],
+  [2, "Nice. Round the tax line the same way?", 300],
+  [3, "On it – the tax sits in its own file", 700],
+  [5, "src/cart/tax.ts", 12200],
+].map(([kind, text, tokens], id) => ({
+  kind: +kind,
+  text: String(text),
+  tokens: +tokens,
+  id,
+  old: [],
+  sum: 0,
+}));
+function compTotal(a) {
+  return a.reduce((n, b) => n + b.tokens, 0);
+}
+function compFmt(n) {
+  return n >= 100000
+    ? Math.round(n / 1000) + "K"
+    : n >= 1000
+      ? +(n / 1000).toFixed(1) + "K"
+      : Math.round(n) + "";
+}
+function CompGlyph({ r }) {
+  const color = compPalette[r.kind];
+  if ([9, 13].includes(r.id))
+    return (
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke={color}
+        strokeLinejoin="round"
+        strokeLinecap="round"
+      >
+        <path d="M5.4 1.5h5.2M6.4 2v4.6l-4.1 6Q1.6 14 3.1 14h9.8q1.5 0 .8-1.4l-4.1-6V2M4.6 9.4h6.8M7 11h.05M9 12.3h.05" />
+      </svg>
+    );
+  if (r.id === 6)
+    return (
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke={color}
+        strokeLinecap="round"
+      >
+        <rect x="2" y="2" width="12" height="12" rx="3" />
+        <path d="m4 5 1.4 1.5L4 8m3 0h2" />
+      </svg>
+    );
+  if (r.kind === 5) return <span className="cpFile">TS</span>;
+  if (r.kind === 2 || r.kind === 3)
+    return (
+      <span
+        className={"cpDots " + (r.kind === 3 ? "cpRobot" : "")}
+        style={{ color: r.kind === 3 ? color : "#222" }}
+      >
+        {Array.from({ length: 9 }, (_, j) => (
+          <i key={j} />
+        ))}
+      </span>
+    );
+  if (r.kind === 1 || r.kind === 6)
+    return (
+      <svg
+        width="16"
+        height="16"
+        fill="none"
+        viewBox="0 0 16 16"
+        stroke={color}
+        strokeLinejoin="round"
+        strokeLinecap="round"
+      >
+        <path
+          d={
+            r.kind === 1
+              ? "M13 2 9.7 5.3 11 7l3.6-3.6Q16 10 9 9L4 14Q1 15 1 12l5.2-5.2Q5.3 1.7 11 1.5Z"
+              : "M2 4l6-3 6 3-6 3zM2 8l6 3 6-3M2 12l6 3 6-3"
+          }
+        />
+      </svg>
+    );
+  return (
+    <span style={{ color, display: "grid" }}>
+      <G
+        n={
+          r.kind === 0
+            ? 4
+            : r.id === 4
+              ? 0
+              : r.id === 12
+                ? 33
+                : r.id === 6
+                  ? 14
+                  : 8
+        }
+        z={15}
+      />
+    </span>
+  );
+}
+function CompLogo({ j }) {
+  let b = [1, 2, 13, -1, -1, -1, -1, -1, -1, 12, -1, 3, 5, -1][j];
+  return (
+    <span className="cpLogo">
+      {b >= 0 ? (
+        <Brand n={b} z={11} />
+      ) : (
+        <G n={[0, 0, 0, 22, 1, 8, 4, 2, 29, 0, 10, 0, 0, 14][j]} z={11} />
+      )}
+    </span>
+  );
+}
+function Compaction() {
+  const [items, change] = state(compStory.slice(0, 2)),
+    [step, advance] = state(2),
+    [busy, setBusy] = state(false),
+    [status, announce] = state("");
+  const [pause, hold] = state(false),
+    [look, point] = state(-1),
+    [focus, mark] = state(-1),
+    [active, select] = state(-1),
+    [rolling, roll] = state<number | null>(null);
+  const list = useRef(null),
+    keyUsed = useRef(false),
+    keyboard = useRef(true),
+    serial = useRef(20),
+    delay = useRef(null),
+    raf = useRef(0),
+    panel = useRef(null);
+  const folding = (r) => r?.kind === 6 && rolling != null;
+  const value = (r) =>
+    folding(r) ? Math.round(r.tokens + (r.sum - r.tokens) * rolling) : r.tokens;
+  const total = compTotal(items),
+    count = items.length,
+    amount = items.reduce((n, r) => n + value(r), 0),
+    near = amount >= 160000;
+  const selected = look >= 0 ? look : focus;
+  const [pinned, pin] = state(-1);
+  const tooltip =
+    pinned >= 0 ? pinned : folding(items[selected]) ? -1 : selected;
+  const tip = items[tooltip],
+    kind = tip?.kind,
+    compressing = (j) => busy && j >= 2 && j < count - 2;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const [place, setPlace] = state(0);
+  useLayoutEffect(() => {
+    if (kind !== 1 && kind !== 6) return;
+    const row = list.current?.children[tooltip];
+    if (row) setPlace(row.offsetTop - list.current.scrollTop + 34);
+  }, [tooltip, kind]);
+  useEffect(() => {
+    const key = () => {
+      keyboard.current = true;
+      keyUsed.current = true;
+    };
+    const release = () => {
+      if (keyUsed.current) keyboard.current = true;
+    };
+    const pointer = (e) => {
+      keyboard.current = false;
+      if (panel.current?.contains(e.target)) hold(false);
+      if (
+        !panel.current?.contains(e.target) ||
+        !e.target.closest("li[tabindex],.cpTool")
+      )
+        pin(-1);
+    };
+    window.addEventListener("keydown", key, true);
+    window.addEventListener("pointerup", release, true);
+    window.addEventListener("pointerdown", pointer, true);
+    return () => {
+      window.removeEventListener("keydown", key, true);
+      window.removeEventListener("pointerup", release, true);
+      window.removeEventListener("pointerdown", pointer, true);
+      clearTimeout(delay.current);
+      cancelAnimationFrame(raf.current);
+    };
+  }, []);
+  function compact() {
+    if (count < 6 || busy) return;
+    hold(false);
+    setBusy(true);
+  }
+  useEffect(() => {
+    if (busy) {
+      const timer = setTimeout(() => {
+        const old = items.slice(2, -2),
+          sum = compTotal(old),
+          tokens = Math.max(1200, Math.round(sum * 0.03));
+        const summary = {
+          kind: 6,
+          text: "Summary – bug found and fixed, all tests pass",
+          tokens,
+          id: serial.current++,
+          old,
+          sum,
+        };
+        const next = [...items.slice(0, 2), summary, ...items.slice(-2)];
+        const start = performance.now();
+        setBusy(false);
+        change(next);
+        select(-1);
+        point(-1);
+        mark(-1);
+        pin(-1);
+        const tick = (now) => {
+          const f = Math.min(1, Math.max(0, (now - start) / 950));
+          roll(f === 1 ? null : (1 - f) ** 3);
+          if (f < 1) raf.current = requestAnimationFrame(tick);
+        };
+        if (!reduced) tick(start);
+        clearTimeout(delay.current);
+        delay.current = setTimeout(
+          () =>
+            announce(
+              "Compacted " +
+                old.length +
+                " entries, " +
+                compFmt(sum) +
+                " to " +
+                compFmt(tokens) +
+                " tokens",
+            ),
+          950,
+        );
+      }, 1690);
+      return () => clearTimeout(timer);
+    }
+    if (pause) return;
+    const timer = setTimeout(
+      () => {
+        if (total >= 160000) {
+          compact();
+          return;
+        }
+        if (step === compStory.length) {
+          change(compStory.slice(0, 2));
+          advance(2);
+          select(-1);
+          point(-1);
+          mark(-1);
+          pin(-1);
+          return;
+        }
+        change([...items, compStory[step]]);
+        advance(step + 1);
+      },
+      step === 2 ? 900 : step === compStory.length ? 3600 : 630,
+    );
+    return () => clearTimeout(timer);
+  }, [items, step, busy, pause]);
+  useLayoutEffect(() => {
+    const l = list.current;
+    if (!l || active >= 0 || rolling != null || (!busy && l.matches(":hover")))
+      return;
+    l.scrollTo({
+      top: busy ? 0 : l.scrollHeight,
+      behavior: reduced ? "instant" : "smooth",
+    });
+  }, [count, busy]);
+  function togglePin(j) {
+    if (folding(items[j])) return;
+    if (items[j].kind === 1 || items[j].kind === 6)
+      pin((k) => (k === j ? -1 : j));
+    else pin(-1);
+  }
+  function onKey(e, j) {
+    hold(true);
+    if (e.key === "Escape") {
+      e.stopPropagation();
+      pin(-1);
+      mark(-1);
+      return;
+    }
+    if (
+      (e.key === "Enter" || e.key === " ") &&
+      [1, 6].includes(items[j].kind)
+    ) {
+      e.preventDefault();
+      togglePin(j);
+      return;
+    }
+    const next = {
+      Home: 0,
+      End: count - 1,
+      ArrowUp: Math.max(0, j - 1),
+      ArrowDown: Math.min(count - 1, j + 1),
+    }[e.key];
+    if (next == null) return;
+    e.preventDefault();
+    e.stopPropagation();
+    list.current.children[next]?.focus();
+  }
+  function focusIn(j) {
+    select(j);
+    if (keyboard.current) {
+      hold(true);
+      mark(j);
+    }
+  }
+  function badge(r, j) {
+    return (
+      compKinds[r.kind] +
+      ", " +
+      r.text +
+      ", " +
+      compFmt(r.tokens) +
+      " tokens" +
+      (r.sum ? ", was " + compFmt(r.sum) : "") +
+      (compressing(j) ? ", being compacted" : "")
+    );
+  }
+  return (
+    <div className="cpDesk">
+      <div
+        className="cpPanel"
+        ref={panel}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") {
+            e.stopPropagation();
+            pin(-1);
+            mark(-1);
+          }
+        }}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget)) {
+            hold(false);
+            mark(-1);
+          }
+        }}
+      >
+        <div className="cpHead" data-busy={busy} data-near={near}>
+          <b>Fix the cart total</b>
+          <span>Claude Sonnet</span>
+          {space}
+          {(busy || near) && (
+            <span
+              key={busy ? "busy" : "near"}
+              className={busy ? "cpProgress" : "cpWarn"}
+            >
+              {busy ? (
+                <>
+                  <CompGlyph r={{ kind: 3 }} />
+                  Compacting {count - 4}
+                </>
+              ) : (
+                "Near the limit"
+              )}
+            </span>
+          )}
+          <strong>{Math.round(amount / 2000)}%</strong>
+        </div>
+        <div className="cpTrack">
+          {items.map((r, j) => (
+            <span
+              key={r.id}
+              data-busy={compressing(j)}
+              style={{
+                animationName: r.kind === 6 ? "none" : undefined,
+                width: value(r) / 2000 + "%",
+                backgroundColor: compPalette[r.kind],
+                filter:
+                  selected === j ? "saturate(1.15) brightness(.95)" : "none",
+                opacity: selected < 0 || selected === j ? 1 : 0.35,
+              }}
+              onMouseEnter={() => {
+                point(j);
+                const row = list.current?.children[j];
+                if (row) {
+                  const l = list.current;
+                  if (
+                    row.offsetTop < l.scrollTop ||
+                    row.offsetTop + 32 > l.scrollTop + l.clientHeight
+                  )
+                    l.scrollTo({
+                      top: row.offsetTop - 96,
+                      behavior: reduced ? "instant" : "smooth",
+                    });
+                }
+              }}
+              onMouseLeave={() => point(-1)}
+            />
+          ))}
+          <i />
+        </div>
+        <div className="cpMeta">
+          <span>
+            <b>{compFmt(amount)}</b> of 200K
+          </span>
+          {space}
+          <span>{compFmt(200000 - amount)} left · compacts at 160K</span>
+        </div>
+        <ul ref={list}>
+          {items.map((r, j) => (
+            <li
+              key={r.id + (folding(r) ? "-fold" : "")}
+              className={folding(r) ? "cpFolding" : undefined}
+              style={
+                folding(r)
+                  ? { height: 32 + 32 * r.old.length * rolling }
+                  : undefined
+              }
+              aria-label={badge(r, j)}
+              aria-expanded={
+                !folding(r) && [1, 6].includes(r.kind)
+                  ? tooltip === j
+                  : undefined
+              }
+              onClick={() => togglePin(j)}
+              tabIndex={(active < 0 ? count - 1 : active) === j ? 0 : -1}
+              data-hot={selected === j}
+              data-busy={compressing(j)}
+              onFocus={() => focusIn(j)}
+              onBlur={() => mark(-1)}
+              onMouseEnter={() => point(j)}
+              onMouseLeave={() => point(-1)}
+              onKeyDown={(e) => onKey(e, j)}
+            >
+              <CompGlyph r={r} />
+              <span
+                className="cpName"
+                style={{ color: j < 2 ? "rgba(0,0,0,.61)" : undefined }}
+              >
+                {r.text}
+              </span>
+              {r.kind === 1 && (
+                <div className="cpPile">
+                  {[0, 1, 2].map((n) => (
+                    <CompLogo key={n} j={n} />
+                  ))}
+                  +11
+                </div>
+              )}
+              {r.sum > 0 && (
+                <small>
+                  {r.old.length} entries · <s>{compFmt(r.sum)}</s>
+                </small>
+              )}
+              <small>{compFmt(value(r))}</small>
+              {folding(r) && (
+                <div
+                  className="cpHistory"
+                  style={{ opacity: Math.max(0, rolling - 0.24) }}
+                >
+                  {r.old.map((row) => (
+                    <div key={row.id} style={{ height: 32 * rolling }}>
+                      <CompGlyph r={row} />
+                      <span>{row.text}</span>
+                      <small>{compFmt(row.tokens)}</small>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </li>
+          ))}
+        </ul>
+        <div className="cpFoot">
+          {["You", "Agent", "Tools", "Files", "Summary"].map((s, j) => (
+            <span key={s}>
+              <i style={{ background: compPalette[j + 2] }} />
+              {s}
+            </span>
+          ))}
+          {space}
+          <button
+            disabled={busy}
+            onFocus={() => {
+              if (keyboard.current) hold(true);
+            }}
+            onKeyDown={() => hold(true)}
+            onClick={compact}
+          >
+            Compact now
+          </button>
+        </div>
+        {(kind === 1 || kind === 6) && (
+          <div className="cpTool" role="tooltip" style={{ top: place + 92 }}>
+            <div className="cpTop">
+              <b>
+                {kind === 1
+                  ? "14 tools"
+                  : tip.old.length + " entries in one summary"}
+              </b>
+              {space}
+              {kind === 1
+                ? "9.8K tokens"
+                : compFmt(tip.sum) + " → " + compFmt(tip.tokens)}
+            </div>
+            {kind === 1 ? (
+              <div className="cpTools">
+                {compTools.map((s, j) => (
+                  <div key={s}>
+                    <CompLogo j={j} />
+                    {s}
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <>
+                {tip.old.slice(0, 8).map((r) => (
+                  <div className="cpLine" key={r.id}>
+                    <CompGlyph r={r} />
+                    <span>{r.text}</span>
+                    <small>{compFmt(r.tokens)}</small>
+                  </div>
+                ))}
+                {tip.old.length > 8 && (
+                  <small>and {tip.old.length - 8} more</small>
+                )}
+              </>
+            )}
+          </div>
+        )}
+        <span role="status" className="cpStatus">
+          {status}
+        </span>
+      </div>
+    </div>
+  );
+}
+
 const nets = {
   21: [
     "Launch|Pricing|Docs|Sales",
@@ -11363,9 +11936,9 @@ function Frame({ index, clean, big }) {
     inner = useRef(null);
   const base = [
     0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 15, 18, 19, 31, 37, 38, 41, 42, 44, 48,
-    52, 53, 54, 59, 60, 65, 67, 68, 71, 75, 77, 78, 79, 82, 84, 96, 116, 121,
-    123, 128, 132, 135, 144, 145, 150, 151, 155, 162, 163, 166, 167, 168, 171,
-    173, 175,
+    52, 53, 54, 59, 60, 65, 67, 68, 71, 75, 77, 78, 79, 82, 84, 88, 96, 116,
+    121, 123, 128, 132, 135, 144, 145, 150, 151, 155, 162, 163, 166, 167, 168,
+    171, 173, 175,
   ].includes(index)
     ? 894
     : screen
@@ -11487,6 +12060,7 @@ export function Preview({ i, clean = true }) {
   if (i === 67) return <ApprovalGates />;
   if (i === 68) return <Autonomy />;
   if (i === 116) return <Edits />;
+  if (i === 88) return <Compaction />;
   if (i === 168) return <ToolLens />;
   if (i === 173) return <BillingDemo />;
   if (i === 82) return <ReviewComments />;
@@ -16729,25 +17303,6 @@ function Feed({ i }) {
       </V>
     );
   if (i === 79) return <Collab />;
-  if (i === 88)
-    return (
-      <Box>
-        {heading("Fix the cart link", <b>{open ? 32 : 88}%</b>)}
-        <Strip i={0} />
-        {rail(
-          [
-            "Tools",
-            "Read billing rules",
-            "Discussed pricing",
-            "Memory notes",
-            "Summary.md",
-            "New log",
-          ],
-          open ? 3 : 6,
-        )}
-        <B act={() => O(!open)}>{open ? "Restore context" : "Compact now"}</B>
-      </Box>
-    );
   if (i === 90 || i === 101 || i === 102 || i === 146 || i === 140)
     return (
       <Box>
@@ -45779,7 +46334,7 @@ function Widget({ i, clean = true }) {
   if (
     [
       20, 23, 27, 28, 32, 37, 40, 44, 45, 48, 49, 55, 57, 58, 59, 62, 69, 79,
-      83, 88, 90, 101, 102, 112, 124, 130, 133, 134, 139, 140, 146, 152, 153,
+      83, 90, 101, 102, 112, 124, 130, 133, 134, 139, 140, 146, 152, 153,
     ].includes(i)
   )
     return <Feed i={i} />;
