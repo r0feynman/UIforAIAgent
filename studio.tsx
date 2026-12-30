@@ -14697,7 +14697,9 @@ function ToolEditor({ item, current, flat }) {
   }, [current]);
   function back() {
     Menu("");
-    buttons.current[menu ? controls.indexOf(menu) : tool]?.focus({ preventScroll: true });
+    buttons.current[menu ? controls.indexOf(menu) : tool]?.focus({
+      preventScroll: true,
+    });
   }
   useLayoutEffect(() => {
     if (!menu) return;
@@ -14768,8 +14770,9 @@ function ToolEditor({ item, current, flat }) {
   }
   function updateDoc() {
     const text = editor.current?.textContent || "";
+    const words = editor.current?.innerText.trim() || "";
     Summary(
-      text.trim().split(/\s+/).filter(Boolean).length +
+      words.split(/\s+/).filter(Boolean).length +
         " words · " +
         text.length +
         " characters",
@@ -14791,8 +14794,17 @@ function ToolEditor({ item, current, flat }) {
     document.execCommand(action, false, value);
     updateDoc();
     Edited(true);
-    if (action === "formatBlock") StyleLabel(opts["Block style"][["p","h1","h2","h3","blockquote"].indexOf(value)]);
-    Press(["Bold", "Italic", "Underline"].filter((name) => document.queryCommandState(name.toLowerCase())));
+    if (action === "formatBlock")
+      StyleLabel(
+        opts["Block style"][
+          ["p", "h1", "h2", "h3", "blockquote"].indexOf(value)
+        ],
+      );
+    Press(
+      ["Bold", "Italic", "Underline"].filter((name) =>
+        document.queryCommandState(name.toLowerCase()),
+      ),
+    );
   }
   function run(j) {
     const name = controls[j];
@@ -14916,7 +14928,6 @@ function ToolEditor({ item, current, flat }) {
               aria-label={
                 flat && name === "Block style" ? name + ": " + styleLabel : name
               }
-              title={name}
               aria-disabled={
                 sheet &&
                 ((j === 0 && !step) || (j === 1 && step === history.length - 1))
@@ -15065,18 +15076,26 @@ function ToolEditor({ item, current, flat }) {
                             }}
                             onKeyDown={(e) => {
                               e.stopPropagation();
-                              if (!["Escape", "Enter", "Tab"].includes(e.key) || e.nativeEvent.isComposing) return;
+                              if (
+                                !["Escape", "Enter", "Tab"].includes(e.key) ||
+                                e.nativeEvent.isComposing
+                              )
+                                return;
                               e.preventDefault();
                               const direction = e.shiftKey ? -1 : 1;
-                              if (e.key !== "Escape") editText(e.currentTarget.value);
+                              if (e.key !== "Escape")
+                                editText(e.currentTarget.value);
                               EditingCell(false);
                               Draft(null);
-                              const row = r + (e.key === "Enter" ? direction : 0);
+                              const row =
+                                r + (e.key === "Enter" ? direction : 0);
                               const col = c + (e.key === "Tab" ? direction : 0);
                               requestAnimationFrame(() => navigate(row, col));
                             }}
                           />
-                        ) : shownCell(rows, y, x)}
+                        ) : (
+                          shownCell(rows, y, x)
+                        )}
                       </td>
                     ))}
                   </tr>
@@ -15098,6 +15117,11 @@ function ToolEditor({ item, current, flat }) {
             onInput={() => {
               Edited(true);
               updateDoc();
+              Press(
+                ["Bold", "Italic", "Underline"].filter((name) =>
+                  document.queryCommandState(name.toLowerCase()),
+                ),
+              );
             }}
             onPointerDown={() => {
               StyleLabel("Text");
@@ -15125,7 +15149,9 @@ function ToolEditor({ item, current, flat }) {
               <>
                 <h2>Design tokens – naming guide</h2>
                 <p>
-                  Tokens are named for what they do, not for how they look: color-text-muted, not gray-500. A name reads from the general to the specific.
+                  Tokens are named for what they do, not for how they look:
+                  color-text-muted, not gray-500. A name reads from the general
+                  to the specific.
                 </p>
                 <ul>
                   <li>Category first: color, space, radius, shadow</li>
@@ -15136,7 +15162,10 @@ function ToolEditor({ item, current, flat }) {
             ) : (
               <>
                 <h2>Q3 launch checklist</h2>
-                <p>Everything that has to be true before the launch on Sep 30. Tick it off as it lands.</p>
+                <p>
+                  Everything that has to be true before the launch on Sep 30.
+                  Tick it off as it lands.
+                </p>
                 <ul>
                   {[
                     "Pricing page copy final",
@@ -15163,7 +15192,6 @@ function ToolEditor({ item, current, flat }) {
     </>
   );
 }
-
 function FlowEditor() {
   const types = split(
     "New signup|Document upload|Schedule|Webhook|AI Agent|HTTP request|Calculation|File parser|Validation|Branch|Merge|Wait|Loop|Database|Notification|Send email|Webhook call|End",
@@ -41055,7 +41083,10 @@ function ResizeHandle({
             : 16
           : 12;
       apply(size + (e.key === "ArrowRight" ? step : -step) * side);
-    } else if ((home || sidebar || workspace) && (e.key === "Home" || e.key === "End")) {
+    } else if (
+      (home || sidebar || workspace) &&
+      (e.key === "Home" || e.key === "End")
+    ) {
       e.preventDefault();
       apply(e.key === "Home" ? lo : hi);
     }
@@ -41081,7 +41112,9 @@ function ResizeHandle({
       }
       onKeyDown={key}
       onDoubleClick={() =>
-        apply(home ?? (sidebar ? 272 : workspace ? 360 : side === 1 ? 254 : 320))
+        apply(
+          home ?? (sidebar ? 272 : workspace ? 360 : side === 1 ? 254 : 320),
+        )
       }
       onPointerDown={(e) => {
         if (e.button !== 0) return;
@@ -41248,10 +41281,10 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
     ...(demoShell
       ? [...nav, ...projectIds.map((j) => threads[j])]
       : settingsRail
-      ? teamRail
-        ? nav.slice(6)
-        : nav
-      : ["New chat", ...projectIds.map((j) => threads[j])]),
+        ? teamRail
+          ? nav.slice(6)
+          : nav
+        : ["New chat", ...projectIds.map((j) => threads[j])]),
   ];
   const hints = [
     "Gmail",
@@ -41268,7 +41301,15 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
   ];
   const detailedSearch = projects || settingsRail || demoShell;
   const query = demoShell ? q.trim() : q;
-  const shellTerms = ["draft", "question chat", "todo", "", "", "message", "document"];
+  const shellTerms = [
+    "draft",
+    "question chat",
+    "todo",
+    "",
+    "",
+    "message",
+    "document",
+  ];
   const paths = (detailedSearch ? commands : Object.keys(choices)).filter((s) =>
     (
       s +
@@ -41576,17 +41617,23 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
       e.preventDefault();
       e.stopPropagation();
       const starts = demoShell
-        ? paths.map((s, j) => j === 0 || commandGroup(s) !== commandGroup(paths[j - 1]) ? j : -1).filter(j => j >= 0)
+        ? paths
+            .map((s, j) =>
+              j === 0 || commandGroup(s) !== commandGroup(paths[j - 1])
+                ? j
+                : -1,
+            )
+            .filter((j) => j >= 0)
         : (settingsRail ? [0, 5, 7, 11] : [0, 5, 7, 11, 12])
-        .map((a, j) =>
-          paths.findIndex(
-            (s) =>
-              commands.indexOf(s) >= a &&
-              commands.indexOf(s) <
-                (settingsRail ? [5, 7, 11, 20] : [5, 7, 11, 12, 16])[j],
-          ),
-        )
-        .filter((n) => n >= 0);
+            .map((a, j) =>
+              paths.findIndex(
+                (s) =>
+                  commands.indexOf(s) >= a &&
+                  commands.indexOf(s) <
+                    (settingsRail ? [5, 7, 11, 20] : [5, 7, 11, 12, 16])[j],
+              ),
+            )
+            .filter((n) => n >= 0);
       if (starts.length) {
         const group = starts.findLastIndex((n) => n <= command),
           index =
@@ -41811,6 +41858,30 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
     !teamSub &&
     (connect || settingsRail) &&
     ["Language", "Appearance", "Learn more"].includes(menu);
+  // Sibling submenus share the position of the first trigger until the stack closes.
+  const anchor = useRef(null);
+  useLayoutEffect(() => {
+    if (!demoShell || (!teamSub && !accountSub)) {
+      anchor.current = null;
+      return;
+    }
+    const trigger = root.current?.querySelector(
+      '.secAccount [role="menuitem"][aria-label="' + menu + '"]',
+    );
+    const popup = menuRef.current;
+    if (!trigger || !popup) return;
+    const stack = teamSub ? "team" : "account";
+    if (anchor.current?.stack !== stack) {
+      const parent = root.current.getBoundingClientRect();
+      const scale = parent.height / root.current.offsetHeight;
+      anchor.current = {
+        stack,
+        top: (trigger.getBoundingClientRect().top - parent.top) / scale - 6,
+      };
+    }
+    popup.style.setProperty("top", anchor.current.top + "px", "important");
+    popup.style.setProperty("bottom", "auto", "important");
+  }, [menu, demoShell, teamSub, accountSub]);
   const children =
     i === 236 ? ["Section", "Project", "Copy"] : ["Section", "Project"];
   const projectSub = connect && children.includes(menu);
@@ -42041,7 +42112,9 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                     c={demoShell && narrow ? "flat wtFoldedTeam" : "flat grow"}
                     act={() => open("Workspace")}
                     aria-haspopup="menu"
-                    aria-expanded={menu === "Workspace" || (demoShell && teamSub)}
+                    aria-expanded={
+                      menu === "Workspace" || (demoShell && teamSub)
+                    }
                     aria-label={companies[org]}
                   >
                     {teamRail || demoShell ? (
@@ -42053,7 +42126,8 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                     )}
                     {!narrow && <b className="trunc">{companies[org]}</b>}
                     {!demoShell && space}
-                    {!narrow && (i === 225 || demoShell ? <G n={15} z={11} /> : "⌄")}
+                    {!narrow &&
+                      (i === 225 || demoShell ? <G n={15} z={11} /> : "⌄")}
                   </B>
                 )
               )}
@@ -42066,7 +42140,11 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                 act={() => N(!narrow)}
               >
                 {demoShell ? <ShellIcon name="left" /> : <G n={10} />}
-                {demoShell && <PanelHint label={narrow ? "Expand sidebar" : "Collapse sidebar"} />}
+                {demoShell && (
+                  <PanelHint
+                    label={narrow ? "Expand sidebar" : "Collapse sidebar"}
+                  />
+                )}
               </B>
             </R>
             {i === 232 && (
@@ -42131,7 +42209,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                           : "Inbox 5"
                         : s
                   }
-                  title={s}
+                  title={demoShell ? undefined : s}
                   c={
                     "row " +
                     (pages[s] === page ? "sel" : "") +
@@ -42150,8 +42228,8 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                       demoShell
                         ? [33, 1, 22][j]
                         : s === "Settings"
-                        ? 4
-                        : [2, 9, 22, 1, 14, 1, 8, 23, 4, 30, 31][j]
+                          ? 4
+                          : [2, 9, 22, 1, 14, 1, 8, 23, 4, 30, 31][j]
                     }
                   />
                   {fullAccount ? (
@@ -42181,7 +42259,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                   <B
                     key={s}
                     c="row"
-                    title={s}
+                    title={narrow ? s : undefined}
                     aria-label={s}
                     act={() => visitShellFolder(s)}
                   >
@@ -42314,7 +42392,11 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
               </>
             )}
             {space}
-            {demoShell ? <ShellGuide collapsed={narrow} /> : i === 236 && !narrow && <ShellGuide />}
+            {demoShell ? (
+              <ShellGuide collapsed={narrow} />
+            ) : (
+              i === 236 && !narrow && <ShellGuide />
+            )}
             {archived.length > 0 && !narrow && (
               <B c="row" act={() => Archive([])}>
                 Restore archived · {archived.length}
@@ -42348,7 +42430,11 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
               {!narrow && (
                 <>
                   Alex Morgan{space}
-                  {i === 263 || i === 225 || demoShell ? <G n={15} z={11} /> : "···"}
+                  {i === 263 || i === 225 || demoShell ? (
+                    <G n={15} z={11} />
+                  ) : (
+                    "···"
+                  )}
                 </>
               )}
             </B>
@@ -42500,7 +42586,9 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
               ))
             ) : teamSub && menu === "Switch workspace" ? (
               [
-                demoShell ? "affectui Pro · 8 members" : "affectui Pro · Personal",
+                demoShell
+                  ? "affectui Pro · 8 members"
+                  : "affectui Pro · Personal",
                 "Personal Free",
                 "Create workspace",
               ].map((s, j) => (
@@ -42598,24 +42686,33 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                 >
                   {paths.map((s, j) => (
                     <React.Fragment key={s}>
-                      {demoShell && commandGroup(s) >= 0 &&
-                        (j === 0 || commandGroup(s) !== commandGroup(paths[j-1])) && (
+                      {demoShell &&
+                        commandGroup(s) >= 0 &&
+                        (j === 0 ||
+                          commandGroup(s) !== commandGroup(paths[j - 1])) && (
                           <small className="secCommandsTitle">
-                            {["Suggestions", "Share", "General", "Go to"][commandGroup(s)]}
+                            {
+                              ["Suggestions", "Share", "General", "Go to"][
+                                commandGroup(s)
+                              ]
+                            }
                           </small>
                         )}
-                      {settingsRail && !demoShell && !q && [0, 5, 7, 11].includes(j) && (
-                        <small className="secCommandsTitle">
-                          {
+                      {settingsRail &&
+                        !demoShell &&
+                        !q &&
+                        [0, 5, 7, 11].includes(j) && (
+                          <small className="secCommandsTitle">
                             {
-                              0: "Suggestions",
-                              5: "Share",
-                              7: "General",
-                              11: "Settings",
-                            }[j]
-                          }
-                        </small>
-                      )}
+                              {
+                                0: "Suggestions",
+                                5: "Share",
+                                7: "General",
+                                11: "Settings",
+                              }[j]
+                            }
+                          </small>
+                        )}
                       <B
                         key={s}
                         onMouseMove={settingsRail ? () => Cmd(j) : undefined}
@@ -42644,7 +42741,9 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                           : j < 5 && !q) && (
                           <small>
                             Ctrl{" "}
-                            {demoShell ? suggestionNumber(s) : (detailedSearch ? commands.indexOf(s) : j) + 1}
+                            {demoShell
+                              ? suggestionNumber(s)
+                              : (detailedSearch ? commands.indexOf(s) : j) + 1}
                           </small>
                         )}
                       </B>
@@ -42778,7 +42877,11 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                     role="menuitem"
                     tabIndex={settingsRail ? -1 : undefined}
                     act={() =>
-                      teamRail || demoShell ? closeMenu() : j === 1 ? go(198) : M(s)
+                      teamRail || demoShell
+                        ? closeMenu()
+                        : j === 1
+                          ? go(198)
+                          : M(s)
                     }
                   >
                     {s}
@@ -48595,14 +48698,28 @@ function ShellIcon({ name, size = 16 }) {
     left: "M8 4v16",
     right: "M16 4v16",
     terminal: "m6 9 3 3-3 3m5 0h5",
-    globe: "M2 12h20M12 2c5 4 5 16 0 20-5-4-5-16 0-20ZM12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20Z",
+    globe:
+      "M2 12h20M12 2c5 4 5 16 0 20-5-4-5-16 0-20ZM12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20Z",
     folder: "M2 19V6q0-2 2-2h5l3 3h7q2 0 2 2v2M2 19l3-8h17l-3 9H3Z",
   };
-  return <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true"
-    fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
-    {["left","right","terminal"].includes(name) && <rect x="2" y="4" width="20" height="16" rx="4" />}
-    <path d={shapes[name]} />
-  </svg>;
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.65"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {["left", "right", "terminal"].includes(name) && (
+        <rect x="2" y="4" width="20" height="16" rx="4" />
+      )}
+      <path d={shapes[name]} />
+    </svg>
+  );
 }
 
 const toolPages = [
@@ -48635,12 +48752,18 @@ function ToolStart({ item, change }) {
           <div className="wtRow" key={s}>
             <button aria-label={s + " " + ["⌃`", "⌘⇧B", "⌘⇧N"][j]}>
               <i>
-                  {j === 2 ? <G n={33} z={14} /> : <ShellIcon name={j ? "globe" : "terminal"} size={14} />}
+                {j === 2 ? (
+                  <G n={33} z={14} />
+                ) : (
+                  <ShellIcon name={j ? "globe" : "terminal"} size={14} />
+                )}
               </i>
               {s}
               <span>{["⌃`", "⌘⇧B", "⌘⇧N"][j]}</span>
             </button>
-            <button aria-label={"More for " + s}><G n={11} z={14} /></button>
+            <button aria-label={"More for " + s}>
+              <G n={11} z={14} />
+            </button>
           </div>
         ))}
       </div>
@@ -48666,10 +48789,12 @@ function ToolStart({ item, change }) {
 function ToolPanel({ open, setOpen, width, W, i, back, toggle, tip, hover }) {
   const shell = i >= 232 && i <= 235;
   // Match the shell's 1440-unit design space inside the 1300px preview.
-  const dockWidth = shell ? width * 1300 / 1440 - (i === 232 ? 0 : 3) : width;
+  const dockWidth = shell ? (width * 1300) / 1440 - (i === 232 ? 0 : 3) : width;
   const lastWidth = useRef(width);
   const resizing = lastWidth.current !== width;
-  useLayoutEffect(() => { lastWidth.current = width; }, [width]);
+  useLayoutEffect(() => {
+    lastWidth.current = width;
+  }, [width]);
   const count = useRef(1),
     refs = useRef({}),
     pending = useRef(null);
@@ -48694,6 +48819,7 @@ function ToolPanel({ open, setOpen, width, W, i, back, toggle, tip, hover }) {
     const left = list.filter((_, k) => k !== j);
     if (!left.length) {
       setOpen(false);
+      if (key) hover("Open workspace", true);
       pending.current = "back";
       const n = count.current++;
       List([{ id: n, type: 0, query: "" }]);
@@ -48759,10 +48885,15 @@ function ToolPanel({ open, setOpen, width, W, i, back, toggle, tip, hover }) {
                     tabIndex={id === key ? 0 : -1}
                     aria-selected={id === key}
                     aria-label={name}
+                    title={name}
                     onKeyDown={(e) => tabKey(e, j)}
                     onClick={() => ID(key)}
                   >
-                    {type ? <G n={14} z={12} /> : <ShellIcon name="globe" size={12} />}
+                    {type ? (
+                      <G n={14} z={12} />
+                    ) : (
+                      <ShellIcon name="globe" size={12} />
+                    )}
                     <span>{name}</span>
                   </button>
                   <button
@@ -48786,7 +48917,7 @@ function ToolPanel({ open, setOpen, width, W, i, back, toggle, tip, hover }) {
               );
             })}
           </div>
-          <button aria-label="New tab" onClick={add}>
+          <button aria-label="New tab" title="New tab" onClick={add}>
             <G n={3} z={14} />
           </button>
           {space}
@@ -48841,12 +48972,22 @@ function ToolPanel({ open, setOpen, width, W, i, back, toggle, tip, hover }) {
 }
 function ShellGuide({ collapsed = false }) {
   const [news, News] = state(2),
-    [show, Show] = state(false),
+    [show, setShow] = state(false),
+    [closing, setClosing] = state(false),
     [section, Section] = state(0),
     [done, Done] = state(["Name your workspace"]);
   const close = useRef(null),
     start = useRef(null),
     panel = useRef(null);
+  function Show(next) {
+    setClosing(!next && show);
+    setShow(next);
+  }
+  useEffect(() => {
+    if (!closing) return;
+    const timer = setTimeout(() => setClosing(false), 490);
+    return () => clearTimeout(timer);
+  }, [closing]);
   const progress = Math.round(done.length * 12.5),
     restore = useRef(false);
   useLayoutEffect(() => {
@@ -48865,8 +49006,14 @@ function ShellGuide({ collapsed = false }) {
     if (!show || collapsed) return;
     function escape(e) {
       if (e.key !== "Escape" || e.defaultPrevented) return;
-      const outside = document.activeElement !== document.body && !panel.current?.contains(document.activeElement);
-      if (outside && !document.activeElement.matches('[aria-label="Collapse sidebar"]')) return;
+      const outside =
+        document.activeElement !== document.body &&
+        !panel.current?.contains(document.activeElement);
+      if (
+        outside &&
+        !document.activeElement.matches('[aria-label="Collapse sidebar"]')
+      )
+        return;
       e.stopPropagation();
       e.preventDefault();
       restore.current = !outside;
@@ -48881,8 +49028,13 @@ function ShellGuide({ collapsed = false }) {
     ["Create a folder", "Start your first chat", "Upload a file"],
     ["Add a profile picture", "Choose your notifications"],
   ];
-  const encouragement = !progress ? "Let's go!" : progress === 100 ? "All done!" :
-    progress > 50 ? "Almost there!" : "Great start!";
+  const encouragement = !progress
+    ? "Let's go!"
+    : progress === 100
+      ? "All done!"
+      : progress > 50
+        ? "Almost there!"
+        : "Great start!";
   if (collapsed) return null;
   return (
     <div
@@ -48910,29 +49062,47 @@ function ShellGuide({ collapsed = false }) {
             >
               <G n={17} z={11} />
             </button>
-            <button aria-label="Full changelog">Full changelog {space}<G n={21} z={11} /></button>
+            <button aria-label="Full changelog">
+              Full changelog {space}
+              <G n={21} z={11} />
+            </button>
           </div>
         </div>
       )}
-      {!show ? (
-        <button
-          ref={start}
-          aria-label={"Getting started " + progress + "% done · " + encouragement}
-          className="wtIntro"
-          aria-expanded="false"
-          onClick={() => {
-            Section(steps.findIndex((items) => items.some((step) => !done.includes(step))));
-            Show(true);
+      {!show && (
+        <div className="wtIntroSurface">
+          <button
+            ref={start}
+            aria-label={
+              "Getting started " + progress + "% done · " + encouragement
+            }
+            className="wtIntro"
+            aria-expanded="false"
+            onClick={() => {
+              Section(
+                steps.findIndex((items) =>
+                  items.some((step) => !done.includes(step)),
+                ),
+              );
+              Show(true);
+            }}
+          >
+            Getting started
+            <small>
+              {progress}% done · <span>{encouragement}</span>
+            </small>
+            <i style={{ "--progress": progress + "%" }} />
+          </button>
+        </div>
+      )}
+      {(show || closing) && (
+        <div
+          className="wtGuide"
+          inert={closing}
+          style={{
+            height: closing ? 63 : 172 + 25 * (steps[section]?.length || 0),
           }}
         >
-          Getting started
-          <small>
-            {progress}% done · <span>{encouragement}</span>
-          </small>
-          <i style={{ "--progress": progress + "%" }} />
-        </button>
-      ) : (
-        <div className="wtGuide">
           <div>
             Getting started{space}
             <button
@@ -48943,11 +49113,13 @@ function ShellGuide({ collapsed = false }) {
                 Show(false);
               }}
             >
-              <G n={12} z={11} />
+              <G n={17} z={11} />
             </button>
           </div>
           <div>
-            <i style={{ "--progress": progress + "%" }} />
+            <i>
+              <span style={{ transform: "scaleX(" + progress / 100 + ")" }} />
+            </i>
             {done.length}/8
           </div>
           {titles.map((name, j) => (
@@ -48959,27 +49131,39 @@ function ShellGuide({ collapsed = false }) {
                 {name}
                 <G n={15} z={11} />
               </button>
-              {j === section &&
-                steps[j].map((s) => (
-                  <button
-                    key={s}
-                    disabled={
-                      steps[j].indexOf(s) > 0 &&
-                      !done.includes(steps[j][steps[j].indexOf(s) - 1])
-                    }
-                    aria-pressed={done.includes(s)}
-                    onClick={() => {
-                      const next = done.includes(s)
-                        ? done.filter((n) => n !== s)
-                        : [...done, s];
-                      Done(next);
-                      if (steps[j].every((step) => next.includes(step)))
-                        Section(steps.findIndex((items) => items.some((step) => !next.includes(step))));
-                    }}
-                  >
-                    {s}
-                  </button>
-                ))}
+              <div className="wtSteps" inert={j !== section}>
+                <div>
+                  {steps[j].map((s, stepIndex) => (
+                    <button
+                      key={s}
+                      disabled={
+                        !done.includes(s) &&
+                        steps[j]
+                          .slice(0, stepIndex)
+                          .some((prior) => !done.includes(prior))
+                      }
+                      aria-pressed={done.includes(s)}
+                      onClick={() => {
+                        const next = done.includes(s)
+                          ? done.filter((n) => n !== s)
+                          : [...done, s];
+                        Done(next);
+                        if (steps[j].every((step) => next.includes(step)))
+                          Section(
+                            steps.findIndex((items) =>
+                              items.some((step) => !next.includes(step)),
+                            ),
+                          );
+                      }}
+                    >
+                      <span aria-hidden="true" className="wtCheck">
+                        {done.includes(s) && <G n={12} z={9} />}
+                      </span>
+                      {s}
+                    </button>
+                  ))}
+                </div>
+              </div>
             </section>
           ))}
         </div>
@@ -48995,10 +49179,10 @@ function PanelDemo({ i, rail }) {
     delay = useRef(null),
     swapped = useRef(0);
   useEffect(() => () => clearTimeout(delay.current), []);
-  function hover(name) {
+  function hover(name, immediate = false) {
     if (performance.now() < swapped.current && !name) return;
     clearTimeout(delay.current);
-    if (!name) return Tip("");
+    if (!name || immediate) return Tip(name);
     delay.current = setTimeout(() => Tip(name), 400);
   }
   function toggle(e, next) {
@@ -49017,6 +49201,7 @@ function PanelDemo({ i, rail }) {
         data-open={open}
         aria-label="Open workspace"
         inert={open}
+        onBlur={() => hover("")}
         onMouseEnter={() => hover("Open workspace")}
         onMouseLeave={() => hover("")}
         onClick={(e) => toggle(e, true)}
@@ -49040,7 +49225,8 @@ function PanelDemo({ i, rail }) {
             </i>
             <b>Your page goes here</b>
             <small>
-              The shell brings both sidebars and the scroll container – put any screen inside.
+              The shell brings both sidebars and the scroll container – put any
+              screen inside.
             </small>
           </div>
         )}
@@ -49075,14 +49261,25 @@ function PanelHint({ label = "Collapse sidebar" }) {
       clearTimeout(timer);
       Show(false);
     };
+    const keyboard = () => {
+      if (!el.matches(":focus-visible")) return;
+      clearTimeout(timer);
+      timer = setTimeout(() => Show(true), 350);
+    };
+    el.addEventListener("focus", keyboard);
+    el.addEventListener("blur", cancel);
+    el.addEventListener("pointerdown", cancel);
     el.addEventListener("pointerenter", start);
     el.addEventListener("pointerleave", cancel);
     return () => {
       clearTimeout(timer);
       el.removeEventListener("pointerenter", start);
       el.removeEventListener("pointerleave", cancel);
+      el.removeEventListener("focus", keyboard);
+      el.removeEventListener("blur", cancel);
+      el.removeEventListener("pointerdown", cancel);
     };
-  }, []);
+  }, [label]);
   return (
     <span ref={ref}>
       {show && (

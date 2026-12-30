@@ -12,7 +12,9 @@ const bundle = await rolldown({
   transform: {
     jsx: { runtime: "automatic" },
     define: {
-      __AUDIT__: JSON.stringify(existsSync("interactions.html")),
+      __AUDIT__: JSON.stringify(
+        existsSync("interactions.html") || process.argv.includes("--with-audit"),
+      ),
       "process.env.NODE_ENV": '"production"',
     },
   },

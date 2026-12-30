@@ -12126,7 +12126,7 @@ main.wrap > footer {
   box-shadow: 0 1px 2px #0001;
   color: #999;
 }
-.xu .wtLayout .xnav [title="New chat"] {
+.xu .wtLayout .xnav [aria-label="New chat"] {
   background: #0000000c;
 }
 .wtProjects {
@@ -12483,8 +12483,8 @@ main.wrap > footer {
   height: 25px;
 }
 
-.xu .wtLayout .xnav .xbtn[title="New chat"],
-.xu .wtLayout .xnav .xbtn[title="New chat"]:hover {
+.xu .wtLayout .xnav .xbtn[aria-label="New chat"],
+.xu .wtLayout .xnav .xbtn[aria-label="New chat"]:hover {
   transition: none;
   background: #0000000c;
   color: #181818;
@@ -12587,20 +12587,20 @@ main.wrap > footer {
   visibility: visible;
   transition-delay: 400ms;
 }
-.xu .wtLayout .xnav .xbtn[title],
+.xu .wtLayout .xnav .xbtn:is([title],.row),
 .xu .wtLayout .xnav .xbtn[aria-label$="sidebar"] {
   color: #585858;
   transition:
     background-color 0.14s ease,
     color 0.14s ease;
 }
-.xu .wtLayout .xnav .xbtn[title]:hover,
+.xu .wtLayout .xnav .xbtn:is([title],.row):hover,
 .xu .wtLayout .xnav .xbtn[aria-label$="sidebar"]:hover {
   color: #151515;
   background-color: #eee;
 }
-.xu .wtLayout .xnav .xbtn[title="New chat"],
-.xu .wtLayout .xnav .xbtn[title="New chat"]:hover {
+.xu .wtLayout .xnav .xbtn[aria-label="New chat"],
+.xu .wtLayout .xnav .xbtn[aria-label="New chat"]:hover {
   background: #0000000c;
   color: #181818;
   transition: none;
@@ -31204,7 +31204,9 @@ main.wrap > footer {
   --progress: 160ms;
 }
 /* The shell uses the same inner coordinate system for both splitters. */
-.xu .wtLayout:not(.layout236) { border: none; }
+.xu .wtLayout:not(.layout236) {
+  border: none;
+}
 .xu .wtLayout .xnav .xbtn[aria-label="affectui"] {
   flex: none;
   width: 96px;
@@ -31213,88 +31215,622 @@ main.wrap > footer {
   color: var(--ink);
 }
 .wtLayout .teamLogo {
-  display:grid; place-items:center; width:16px; height:16px;
-  border-radius:4px; color:var(--card); background:var(--ink);
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  color: var(--card);
+  background: var(--ink);
 }
-.xu .wtLayout .xnav .xbtn[aria-label$="sidebar"] { margin-left:auto; }
-.xu .wtLayout .xnav .xbtn[aria-label="AM Alex Morgan"] { height:30px; min-height:30px; }
-.xu .wtLayout .xnav .xbtn[aria-label="Search… ⌘K"] {margin-bottom:11px}
-.xu .wtLayout .wtNews button:last-of-type { margin-inline:-9px; width:calc(100% + 18px); padding:0 10px; }
-.xu .wtLayout .wtWelcome:has(.wtGuide) { padding-bottom:71px; }
-.wtLayout .wtGuide { position:absolute; bottom:0; width:100%; padding:7px; }
-.wtLayout .wtGuide > div button {width:22px;height:22px}
-.wtLayout .wtGuide section > button:first-child {height:28px}
-.wtLayout .wtGuide section button[aria-pressed] {margin-left:4px;width:calc(100% - 4px);height:25px}
+.xu .wtLayout .xnav .xbtn[aria-label$="sidebar"] {
+  margin-left: auto;
+}
+.xu .wtLayout .xnav .xbtn[aria-label="AM Alex Morgan"] {
+  height: 30px;
+  min-height: 30px;
+}
+.xu .wtLayout .xnav .xbtn[aria-label="Search… ⌘K"] {
+  margin-bottom: 11px;
+}
+.xu .wtLayout .wtNews button:last-of-type {
+  margin-inline: -9px;
+  width: calc(100% + 18px);
+  padding: 0 10px;
+}
+.xu .wtLayout .wtWelcome:has(.wtGuide) {
+  padding-bottom: 71px;
+}
+.wtLayout .wtGuide {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 7px;
+}
+.wtLayout .wtGuide > div button {
+  width: 22px;
+  height: 22px;
+}
+.wtLayout .wtGuide section > button:first-child {
+  height: 28px;
+}
+.wtLayout .wtGuide section button[aria-pressed] {
+  margin-left: 4px;
+  width: calc(100% - 4px);
+  height: 25px;
+}
 .wtLayout .workspaceMenu.teamWorkspace {
-  top:43px; left:8px; bottom:auto; width:349px;
+  top: 43px;
+  left: 8px;
+  bottom: auto;
+  width: 349px;
 }
-.wtLayout .teamWorkspace button:is(:nth-child(2),:nth-child(7),:nth-child(8)) { margin-top:14px; }
+.wtLayout
+  .teamWorkspace
+  button:is(:nth-child(2), :nth-child(7), :nth-child(8)) {
+  margin-top: 14px;
+}
 .xu .wtLayout .workspaceMenu.secNested.teamWorkspaceSub {
-  left:363px!important; top:356px!important; bottom:auto!important; width:244px;
+  left: 363px !important;
+  top: 356px !important;
+  bottom: auto !important;
+  width: 244px;
 }
-.xu .wtLayout .workspaceMenu.secNested.teamWorkspaceSub[aria-label="Switch workspace"] { top:422px!important; }
-.xu .wtLayout .workspaceMenu:is(.teamWorkspaceSub,.teamWorkspace) .xbtn.row { height:46px; min-height:46px; transition:background-color 120ms ease; }
-.xu .wtLayout .workspaceMenu.teamWorkspaceSub .xbtn.row[role="menuitemradio"] {height:72px}
-.xu .wtLayout .workspaceMenu.teamWorkspaceSub .xbtn.row[role="menuitemradio"] + .xbtn[role="menuitem"] { margin-top:14px; }
-.xu .wtLayout .workspaceMenu.teamWorkspace {animation-duration:220ms}
-.xu .wtLayout .workspaceMenu.teamWorkspaceSub {animation-duration:280ms}
-.xu .wtLayout .secSearch .xbtn.row > small + small {margin-left:auto}
-.xu .wtLayout .secSearch .secCommandsTitle {display:block; height:21px; padding:5px 6px;}
-.xu .wtLayout .wtQuery input {height:19px}
-.wtLayout .wtCenter i {background:#0000000a}
-.wtLayout .wtCenter small {width:225px}
-.xu .wtLayout .wtList > button, .xu .wtLayout .wtRow > button {color:var(--ink)}
-.xu .wtLayout .wtRow > button:last-child:hover {background-color:#e7e7e7}
-.xu .wtLayout .wtList > button:hover {background-color:#f5f5f5}
-.xu .wtLayout .wtPanel .railGrip {left:-7px;width:11px}
-.xu .wtLayout .workspaceAccount > .railGrip {top:7px; height:calc(100% - 14px)}
-.xu .wtLayout .xnav button[aria-label=affectui] > b {flex:none; max-width:62px}
+.xu
+  .wtLayout
+  .workspaceMenu.secNested.teamWorkspaceSub[aria-label="Switch workspace"] {
+  top: 422px !important;
+}
+.xu .wtLayout .workspaceMenu:is(.teamWorkspaceSub, .teamWorkspace) .xbtn.row {
+  height: 46px;
+  min-height: 46px;
+  transition: background-color 120ms ease;
+}
+.xu .wtLayout .workspaceMenu.teamWorkspaceSub .xbtn.row[role="menuitemradio"] {
+  height: 72px;
+}
+.xu
+  .wtLayout
+  .workspaceMenu.teamWorkspaceSub
+  .xbtn.row[role="menuitemradio"]
+  + .xbtn[role="menuitem"] {
+  margin-top: 14px;
+}
+.xu .wtLayout .workspaceMenu.teamWorkspace {
+  animation-duration: 220ms;
+}
+.xu .wtLayout .workspaceMenu.teamWorkspaceSub {
+  animation-duration: 280ms;
+}
+.xu .wtLayout .secSearch .xbtn.row > small + small {
+  margin-left: auto;
+}
+.xu .wtLayout .secSearch .secCommandsTitle {
+  display: block;
+  height: 21px;
+  padding: 5px 6px;
+}
+.xu .wtLayout .wtQuery input {
+  height: 19px;
+}
+.wtLayout .wtCenter i {
+  background: #0000000a;
+}
+.wtLayout .wtCenter small {
+  width: 225px;
+}
+.xu .wtLayout .wtList > button,
+.xu .wtLayout .wtRow > button {
+  color: var(--ink);
+}
+.xu .wtLayout .wtRow > button:last-child:hover {
+  background-color: #e7e7e7;
+}
+.xu .wtLayout .wtList > button:hover {
+  background-color: #f5f5f5;
+}
+.xu .wtLayout .wtPanel .railGrip {
+  left: -7px;
+  width: 11px;
+}
+.xu .wtLayout .workspaceAccount > .railGrip {
+  top: 7px;
+  height: calc(100% - 14px);
+}
+.xu .wtLayout .xnav button[aria-label="affectui"] > b {
+  flex: none;
+  max-width: 62px;
+}
 .xu .wtLayout .xnav .wtFoldedTeam.xbtn[aria-label] {
-  position:absolute; top:8px; left:8px; width:27px; padding:0;
-  justify-content:center;
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 27px;
+  padding: 0;
+  justify-content: center;
 }
 .xu .wtLayout .xnav .wtFoldedTeam + .xbtn {
-  z-index:1; margin:0; width:27px; opacity:0;
+  z-index: 1;
+  margin: 0;
+  width: 27px;
+  opacity: 0;
 }
-.xu .wtLayout .xnav .wtFoldedTeam + .xbtn:is(:hover,:focus-visible) { opacity:1; background:var(--card); }
+.xu .wtLayout .xnav .wtFoldedTeam + .xbtn:is(:hover, :focus-visible) {
+  opacity: 1;
+  background: var(--card);
+}
 .xu .wtLayout .workspaceAccount .workspaceMenu.secAccount.teamWorkspace {
-  left:8px;top:43px;bottom:auto;width:349px;gap:2px;padding:6px;
+  left: 8px;
+  top: 43px;
+  bottom: auto;
+  width: 349px;
+  gap: 2px;
+  padding: 6px;
 }
 .xu .wtLayout .workspaceAccount .workspaceMenu.secNested.teamWorkspaceSub {
-  top:361px!important; width:244px; gap:2px; padding:6px;
+  top: 361px !important;
+  width: 244px;
+  gap: 2px;
+  padding: 6px;
 }
-.xu .wtLayout .workspaceAccount .workspaceMenu.secNested.teamWorkspaceSub[aria-label="Switch workspace"] { top:423px!important }
-.xu .wtLayout .workspaceAccount .workspaceMenu.teamWorkspaceSub .xbtn.row[role="menuitemradio"] {height:71px}
-.xu .wtLayout .workspaceAccount > .railGrip {width:10px!important;right:-5px!important}
-.xu .wtLayout .wtPanel .railGrip {left:-6px;width:10px}
-.xu .wtLayout .secSearch .secCommandsTitle {height:24px}
-.xu .wtLayout .secSearch [role=listbox] {padding:3px}
-.xu .wtLayout .secSearch .xbtn.row {height:32.5px;min-height:32.5px}
-.xu .wtLayout .secSearch .xbtn.row > small {opacity:.62}
-.xu .wtLayout .secSearch .xbtn.row > small + small {border:1px solid var(--line); padding:1px 5px;border-radius:5px}
-.xu .wtLayout .wtGuide {overflow:hidden;animation:wtGuideOpen 480ms cubic-bezier(.22,1,.36,1)}
-@keyframes wtGuideOpen {from{max-height:62px}to{max-height:245px}}
-.xu .wtLayout .wtGuide section[aria-hidden=false] {transition:grid-template-rows 380ms ease}
+.xu
+  .wtLayout
+  .workspaceAccount
+  .workspaceMenu.secNested.teamWorkspaceSub[aria-label="Switch workspace"] {
+  top: 423px !important;
+}
+.xu
+  .wtLayout
+  .workspaceAccount
+  .workspaceMenu.teamWorkspaceSub
+  .xbtn.row[role="menuitemradio"] {
+  height: 71px;
+}
+.xu .wtLayout .workspaceAccount > .railGrip {
+  width: 10px !important;
+  right: -5px !important;
+}
+.xu .wtLayout .wtPanel .railGrip {
+  left: -6px;
+  width: 10px;
+}
+.xu .wtLayout .secSearch .secCommandsTitle {
+  height: 24px;
+}
+.xu .wtLayout .secSearch [role="listbox"] {
+  padding: 3px;
+}
+.xu .wtLayout .secSearch .xbtn.row {
+  height: 32.5px;
+  min-height: 32.5px;
+}
+.xu .wtLayout .secSearch .xbtn.row > small {
+  opacity: 0.62;
+}
+.xu .wtLayout .secSearch .xbtn.row > small + small {
+  border: 1px solid var(--line);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+.xu .wtLayout .wtGuide {
+  overflow: hidden;
+  transition:
+    height 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms ease;
+  animation: wtGuideFade 360ms ease-out;
+}
+@starting-style {
+  .xu .wtLayout .wtGuide {
+    height: 63px !important;
+    box-shadow: 0 1px 2px #0001;
+  }
+}
+@keyframes wtGuideFade {
+  from {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.wtGuide .wtSteps {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.wtGuide .wtSteps > div {
+  min-height: 0;
+  overflow: hidden;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 260ms 80ms,
+    transform 320ms 80ms;
+}
+.wtGuide .wtSteps[inert] {
+  grid-template-rows: 0fr;
+}
+.wtGuide .wtSteps[inert] > div {
+  opacity: 0;
+  transform: translateY(-4px);
+  transition-delay: 0s;
+}
+.wtGuide section {
+  transition: background-color 200ms;
+}
+.wtGuide section > button svg {
+  transition: transform 420ms;
+}
+.wtGuide section > button[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.wtGuide section > button {
+  transition: color 300ms;
+}
+.wtGuide section:has([aria-expanded="true"]) > button {
+  color: var(--ink);
+}
+.wtGuide section:has([aria-expanded="false"]) > button {
+  color: #777;
+}
+.wtGuide i {
+  overflow: hidden;
+  background: #eee;
+  margin-top: 0;
+}
+.wtGuide i span {
+  display: block;
+  height: 100%;
+  background: #008aff;
+  transform-origin: left;
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
 .xu .wtLayout .wtGuide section button[aria-pressed] {
-  transition:color 260ms, text-decoration-color 260ms;
-  animation:wtStepOpen 420ms cubic-bezier(.22,1,.36,1);
+  text-decoration: line-through transparent;
+  transition:
+    color 260ms,
+    text-decoration-color 260ms;
 }
-.xu .wtLayout .wtGuide section button[aria-pressed]::before {transition:transform 700ms ease}
-.xu .wtLayout .wtGuide section button[aria-pressed=true]::before {transform:scale(1.1)}
-@keyframes wtStepOpen {from{opacity:0; transform:translateY(5px)} 62%{opacity:1} to{transform:none}}
-@media (prefers-reduced-motion:reduce){
-  .xu .wtLayout .wtGuide, .xu .wtLayout .wtGuide section button[aria-pressed] {animation:none}
+.xu .wtLayout .wtGuide section button[aria-pressed="true"] {
+  text-decoration-color: currentColor;
 }
-.xu .wtLayout .wtGrid td {position:relative}
+.wtGuide section button[aria-pressed]::before {
+  display: none;
+}
+.wtCheck {
+  display: grid;
+  place-items: center;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #ccc;
+  transition: box-shadow 160ms;
+}
+[aria-pressed="true"] .wtCheck {
+  box-shadow: inset 0 0 0 7px #008aff;
+  color: white;
+}
+.wtCheck svg {
+  animation: wtTick 420ms ease-out;
+}
+@keyframes wtTick {
+  from {
+    transform: scale(0.35);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.xu .wtLayout .workspaceMenu.teamWorkspace {
+  animation: wtMenuEnter 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.xu .wtLayout .workspaceMenu.teamWorkspaceSub {
+  animation: wtMenuEnter 160ms ease-out;
+}
+.xu .wtLayout .teamWorkspaceSub .xbtn.row {
+  animation: wtMenuEnter 280ms 40ms both;
+}
+.xu .wtLayout .workspaceMenu.teamWorkspace .xbtn.row {
+  transition: color 120ms;
+  color: #555;
+}
+.xu .wtLayout .workspaceMenu.teamWorkspace .xbtn.row:focus {
+  color: #111;
+}
+.xu .wtLayout .teamWorkspace [aria-haspopup] > svg:last-child {
+  transition: transform 180ms;
+}
+.xu .wtLayout .teamWorkspace [aria-haspopup]:focus > svg:last-child {
+  transform: translateX(2px);
+}
+@keyframes wtMenuEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xu .wtLayout .wtGuide,
+  .xu .wtLayout .wtGuide section button[aria-pressed] {
+    animation: none;
+  }
+}
+.xu .wtLayout .wtGrid td {
+  position: relative;
+}
 .xu .wtLayout .wtGrid td > input {
-  width:100%; height:100%; position:absolute; inset:0; border:0;
-  padding:0 5px; outline:none; font:inherit; background:var(--card); color:inherit;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  border: 0;
+  padding: 0 5px;
+  outline: none;
+  font: inherit;
+  background: var(--card);
+  color: inherit;
 }
-.xu .wtLayout .wtDoc {line-height:1.5; padding:14px 16px 21px}
-.xu .wtLayout .wtDoc p {margin:8px 0}
-.xu .wtLayout .wtDoc ul {margin:8px 0}
-.xu .wtLayout .wtDoc li::marker {color:#aaa}
-.xu .wtLayout .wtDoc h2 {font-weight:500}
-.xu .wtLayout .wtCount {padding:6px 16px; color:#aaa}
-.xu .wtLayout .wtCenter small {font-size:12px; line-height:1.45}
-.xu .wtLayout .wtFile i {color:#3295ff}
+.xu .wtLayout .wtDoc {
+  line-height: 1.5;
+  padding: 14px 16px 21px;
+}
+.xu .wtLayout .wtDoc p {
+  margin: 8px 0;
+}
+.xu .wtLayout .wtDoc ul {
+  margin: 8px 0;
+}
+.xu .wtLayout .wtDoc li::marker {
+  color: #aaa;
+}
+.xu .wtLayout .wtDoc h2 {
+  font-weight: 500;
+}
+.xu .wtLayout .wtCount {
+  padding: 6px 16px;
+  color: #aaa;
+}
+.xu .wtLayout .wtCenter small {
+  font-size: 12px;
+  line-height: 1.45;
+}
+.xu .wtLayout .wtFile i {
+  color: #3295ff;
+}
+.xu .wtLayout .wtWelcome:has(.wtGuide[inert]) {
+  padding-bottom: 0;
+}
+.xu .wtLayout .wtWelcome .wtGuide[inert] {
+  box-shadow: 0 1px 2px #0001;
+  animation: wtGuideExit 260ms ease-in forwards;
+}
+@keyframes wtGuideExit {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+.xu .wtLayout .wtGuide section > button {
+  transition:
+    color 300ms,
+    background-color 100ms;
+}
+.xu .wtLayout .wtGuide section > button[aria-expanded="true"] {
+  color: #181818;
+}
+.xu .wtLayout .wtGuide section > button[aria-expanded="false"] {
+  color: #777;
+}
+.xu .wtLayout .wtGuide section button[aria-pressed] {
+  transition:
+    color 260ms,
+    text-decoration-color 260ms,
+    background-color 100ms;
+}
+.xu .wtLayout .wtGuide > div button {
+  transition: color 100ms;
+}
+.xu .wtLayout .wtBar > div > button {
+  width: 24px;
+  padding: 0;
+}
+.xu .wtLayout .wtBar > div:has([aria-haspopup="menu"]) > button {
+  width: 36px;
+}
+.xu .wtLayout .wtBar > div:has([aria-haspopup="menu"]) {
+  margin-inline: 3px;
+}
+.xu .wtLayout .wtBar {
+  padding-inline: 10px;
+  gap: 3px;
+}
+.xu .wtLayout .wtDoc {
+  min-height: 199px;
+  margin-inline: 16px;
+  padding-inline: 0;
+}
+.xu .wtLayout .wtGuide section [aria-pressed="true"] {
+  color: #888;
+}
+.xu .wtLayout .wtGuide section [aria-pressed="false"]:not(:disabled) {
+  color: #171717;
+}
+/* Shell text and pointer states at the gallery's preview scale. */
+.xu .wtLayout:not(.layout236) {
+  --shell-muted: rgba(0, 0, 0, 0.45);
+  --shell-label: rgba(0, 0, 0, 0.61);
+  --shell-active: rgba(0, 0, 0, 0.88);
+  --shell-hover: rgba(0, 0, 0, 0.03);
+}
+.xu .wtLayout.insideDark {
+  --shell-muted: rgba(255, 255, 255, 0.45);
+  --shell-label: rgba(255, 255, 255, 0.61);
+  --shell-active: rgba(255, 255, 255, 0.88);
+  --shell-hover: rgba(255, 255, 255, 0.05);
+}
+.xu .wtLayout .xnav .xbtn.row {
+  color: var(--shell-label);
+  font-weight: 400;
+  gap: 6px;
+  padding-inline: 6px;
+  font-size: 11.74px;
+}
+.xu .wtLayout .xnav .xbtn.row:hover,
+.xu .wtLayout .xnav .xbtn[aria-label="affectui"]:hover,
+.xu .wtLayout .xnav .xbtn[aria-label$="sidebar"]:hover,
+.xu .wtLayout .wtPanel .wtHead > button:hover {
+  color: var(--shell-active);
+  background-color: var(--shell-hover);
+}
+.xu .wtLayout .xnav .xbtn[aria-label="affectui"] b {
+  font-size: 12.64px;
+  font-weight: 500;
+}
+.xu .wtLayout .xnav .xbtn[aria-label="AM Alex Morgan"] {
+  font-weight: 500;
+  color: var(--shell-active);
+}
+.xu .wtLayout .xnav .xbtn[aria-label="New chat"] {
+  background-color: rgba(0, 0, 0, 0.055);
+  color: var(--shell-active);
+  font-weight: 500;
+}
+.xu .wtLayout .xnav .xbtn[aria-label="Search… ⌘K"] {
+  color: var(--shell-muted);
+  background-color: white;
+}
+.xu .wtLayout .xnav .xbtn[aria-label="Search… ⌘K"]:hover {
+  color: var(--shell-label);
+}
+.xu .wtLayout .xnav .xbtn[aria-label$="sidebar"],
+.xu .wtLayout .wtPanel .wtHead > button {
+  color: var(--shell-muted);
+}
+.xu .wtLayout .xnav .xbtn[aria-label$="sidebar"] svg {
+  flex: none;
+}
+.xu .wtLayout .xnav .wtProjects {
+  font-size: 11.28px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.xu .wtLayout .wtNews > div {
+  font-size: 11.74px;
+  font-weight: 500;
+  padding-inline: 10px;
+}
+.xu .wtLayout .wtNews button:first-of-type {
+  color: rgba(0, 0, 0, 0.27);
+}
+.xu .wtLayout .wtNews button:last-of-type {
+  font-size: 11.28px;
+  font-weight: 400;
+  color: var(--shell-muted);
+}
+.xu .wtLayout .wtNews button:hover {
+  color: var(--shell-active);
+}
+.xu .wtLayout .wtIntroSurface {
+  background: white;
+  box-shadow:
+    0 0 0 0.7px #0001,
+    0 1px 2px #0001;
+  border-radius: 10px;
+  transition: box-shadow 200ms ease;
+}
+.xu .wtLayout .wtWelcome .wtIntro {
+  width: 100%;
+  font-size: 11.74px;
+  font-weight: 500;
+  box-shadow: none;
+  background: transparent;
+}
+.xu .wtLayout .wtIntroSurface:hover {
+  box-shadow:
+    0 0 0 0.7px #0001,
+    0 2px 7px #0002;
+}
+.xu .wtLayout .wtIntro small {
+  font-size: 11.28px;
+  margin-top: 2px;
+  font-weight: 400;
+}
+.xu .wtLayout .wtCenter {
+  gap: 5px;
+}
+.xu .wtLayout .wtCenter small {
+  line-height: 1.39;
+  color: var(--shell-muted);
+}
+.xu .wtLayout .wtPanel .wtSlot button[role="tab"] {
+  font-size: 11.74px;
+  padding-left: 10px;
+}
+.xu .wtLayout:not(.layout232, .layout236) .wtPanel {
+  margin-top: 7px;
+  height: calc(100% - 13px);
+}
+.xu .wtLayout .wtQuery {
+  height: 30px;
+}
+.xu .wtLayout .wtQuery input {
+  font-size: 11.74px;
+}
+.xu .wtLayout .wtPage > small {
+  font-size: 10.83px;
+  font-weight: 500;
+  line-height: 15px;
+  margin: 19px 4px 7px;
+}
+.xu .wtLayout .wtList > button,
+.xu .wtLayout .wtRow > button {
+  font-size: 11.74px;
+  font-weight: 450;
+  line-height: 16.25px;
+  gap: 8px;
+  color: var(--shell-label);
+}
+.xu .wtLayout .wtList small {
+  font-size: 10.83px;
+  line-height: 14.45px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.xu .wtLayout .wtList > button > i {
+  transition:
+    opacity 140ms ease,
+    translate 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.xu .wtLayout .wtList > button:hover,
+.xu .wtLayout .wtRow > button:last-child:hover {
+  background-color: var(--shell-hover);
+}
+.xu .wtLayout .wtRow {
+  transition: background-color 140ms ease;
+  border-radius: 8px;
+}
+.xu .wtLayout .wtRow:is(:hover, :focus-within) {
+  background-color: var(--shell-hover);
+}
+.xu .wtLayout .wtRow:is(:hover, :focus-within) > button:first-child {
+  background: transparent;
+}
+.xu .wtLayout .wtRow span {
+  font-size: 10px;
+}
+.xu .wtLayout .wtList i {
+  font-size: 10.38px;
+  font-weight: 500;
+}
+.xu .wtLayout .secBackdrop {
+  background: rgba(0, 0, 0, 0.12);
+}
