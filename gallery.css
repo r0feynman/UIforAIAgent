@@ -1370,15 +1370,15 @@ main.wrap > footer {
   .xouter.xbig {
     overflow: hidden;
   }
-  .xouter.xbig.xscreen,
+  .xouter.xbig.xscreen:not(.fitScreen),
   .xouter.xbig.xblock {
     overflow: auto;
   }
-  .xscreen.xbig,
+  .xscreen.xbig:not(.fitScreen),
   .xblock.xbig {
     height: 480px !important;
   }
-  .xscreen.xbig .xu,
+  .xscreen.xbig:not(.fitScreen) .xu,
   .xblock.xbig .xu {
     transform: scale(0.7) !important;
     left: 0;
@@ -32464,4 +32464,41 @@ main.wrap > footer {
 }
 @media (prefers-reduced-motion: reduce) {
   .xu .pfMain *, .xu .pfMain button { transition: none !important; }
+}
+/* Scale the demo to the public frame, keeping the gallery card centered. */
+.detail:has(.fitScreen) { max-width: min(894px, calc(100vw - 322px)); }
+.detail .stage.custom:has(.fitScreen) { min-height: 0; }
+.fitScreen .xu .xdesktop { height: 812.5px; }
+@media (max-width: 860px) {
+  .detail:has(.fitScreen) { max-width: calc(100vw - 56px); }
+}
+@media (max-width: 640px) {
+  .detail:has(.fitScreen) { max-width: calc(100vw - 32px); }
+}
+.fitScreen .xu .wtLayout .workspaceAccount .workspaceMenu:is(.secAccount,.secNested) {
+  scale: calc(.6876923077 / var(--frame-zoom));
+}
+.fitScreen .xu .wtLayout .workspaceAccount .workspaceMenu.secAccount.teamWorkspace {
+  top: calc(35px + 6px / var(--frame-zoom));
+}
+.fitScreen .xu .wtLayout .workspaceAccount .workspaceMenu.secAccount:not(.teamWorkspace) {
+  bottom: calc(38px + 6px / var(--frame-zoom));
+}
+.detail .stage.custom:has(.fitScreen .secAccount),
+.detail .fitScreen:has(.secAccount),
+.detail .fitScreen .xdesktop:has(.secAccount) {
+  overflow: visible;
+}
+.detail .stage.custom:has(.fitScreen .secAccount) { position: relative; z-index: 10; }
+.xu .wtLayout .workspaceAccount .workspaceMenu.teamWorkspaceSub .xbtn.row {
+  white-space: nowrap;
+  text-align: left;
+  justify-content: flex-start;
+}
+.xu .wtLayout .workspaceAccount .workspaceMenu.teamWorkspaceSub .xbtn.row[role=menuitem] {
+  gap: 8px !important;
+  padding-inline: 11px !important;
+}
+.xu .wtLayout .workspaceAccount .workspaceMenu.teamWorkspaceSub .xbtn.row[role=menuitem] > span:empty {
+  display: none;
 }

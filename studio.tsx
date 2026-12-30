@@ -12039,6 +12039,7 @@ function Frame({ index, clean, big }) {
       className={
         "xouter " +
         (screen ? "xscreen" : art ? "xart" : block ? "xblock" : "xcomp") +
+        (big && (index === 235 || index === 243) ? " fitScreen" : "") +
         (big ? " xbig" : "")
       }
       ref={el}
@@ -12049,6 +12050,7 @@ function Frame({ index, clean, big }) {
         style={{
           width: base,
           transform: "scale(" + (zoom || 0.6) + ")",
+          "--frame-zoom": zoom || 0.6,
           visibility: zoom ? "visible" : "hidden",
         }}
         ref={inner}
@@ -42405,16 +42407,43 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
     const popup = menuRef.current;
     if (!trigger || !popup) return;
     const stack = teamSub ? "team" : "account";
-    if (anchor.current?.stack !== stack) {
-      const parent = root.current.getBoundingClientRect();
-      const scale = parent.height / root.current.offsetHeight;
-      anchor.current = {
-        stack,
-        top: (trigger.getBoundingClientRect().top - parent.top) / scale - 7,
-      };
+    if (anchor.current?.stack !== stack) anchor.current = {stack, trigger};
+    const canvas = root.current.closest(".fitScreen");
+    function align() {
+      const parent = root.current?.getBoundingClientRect();
+      if (!parent || !anchor.current || !parent.width) return;
+      const scale = canvas ? canvas.clientWidth / 1300 : parent.height / root.current.offsetHeight;
+      if (!scale) return;
+      const rect = anchor.current.trigger.getBoundingClientRect();
+      let top = (rect.top - parent.top) / scale - 7;
+      if (canvas) {
+        const edge = anchor.current.trigger.closest(".secAccount").getBoundingClientRect();
+        const targetWidth = 894 / 1300 * popup.offsetWidth;
+        let x = edge.right + 3.25, y = rect.top - 4.8;
+        if (x + targetWidth > innerWidth - 8) {
+          x = Math.max(8, Math.min(rect.left + 11.2, innerWidth - targetWidth - 8));
+          y = rect.bottom + 1.2;
+        }
+        const menuHeight = popup.offsetHeight * 894 / 1300;
+        if (y + menuHeight > innerHeight - 8) y = Math.max(8, rect.top - menuHeight - 6);
+        popup.style.setProperty("left", (x - parent.left) / scale + "px", "important");
+        top = (y - parent.top) / scale;
+      }
+      popup.style.setProperty("top", top + "px", "important");
+      popup.style.setProperty("bottom", "auto", "important");
     }
-    popup.style.setProperty("top", anchor.current.top + "px", "important");
-    popup.style.setProperty("bottom", "auto", "important");
+    align();
+    if (!canvas) return;
+    let frame = 0;
+    const observer = new ResizeObserver(() => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(align);
+    });
+    observer.observe(canvas);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
   }, [menu, demoShell, teamSub, accountSub]);
   const children =
     i === 236 ? ["Section", "Project", "Copy"] : ["Section", "Project"];

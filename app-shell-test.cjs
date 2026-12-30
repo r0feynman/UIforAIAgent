@@ -416,6 +416,44 @@ async function run(browser) {
   await role("heading", "Research").waitFor();
   await btn("Files").click();
   await p.waitForURL("**#files");
+  await p.goto(url);
+  await p.reload();
+  await root.waitFor();
+  for (const [width, expected] of [
+    [1440, 894],
+    [1024, 702],
+    [861, 539],
+    [860, 804],
+    [641, 585],
+    [640, 608],
+    [390, 358],
+  ]) {
+    await p.setViewportSize({ width, height: 844 });
+    await p.waitForFunction(
+      (target) => {
+        const node = document.querySelector(".detail .xu");
+        const box = node.getBoundingClientRect();
+        return (
+          Math.abs(box.width - target) < 0.1 &&
+          Math.abs(box.height - target * 0.625) < 0.1 &&
+          node.parentElement.scrollWidth === node.parentElement.clientWidth
+        );
+      },
+      expected,
+      { timeout: 3500 },
+    );
+    await tap("AM Alex Morgan");
+    await p.waitForTimeout(260);
+    const language = role("menuitem", "Language");
+    assert.ok(Math.abs((await language.boundingBox()).width - 312) < 1);
+    await press("ArrowRight");
+    await p.waitForTimeout(220);
+    const english = role("menuitemradio", "English");
+    assert.ok(Math.abs((await english.boundingBox()).width - 160) < 1);
+    await english.click({ trial: true });
+    await press("Escape");
+    await press("Escape");
+  }
   assert.deepEqual(errors, []);
   console.log("App Shell state and keyboard checks passed");
 }
