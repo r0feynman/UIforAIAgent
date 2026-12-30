@@ -8222,17 +8222,17 @@ const clientLedger = [
       [
         "Monthly P&L",
         "1d ago",
-        "Revenue rose 7% after the Hamburg routes opened. Freight costs held steady and margin grew 1.3 points.",
+        "Revenue up 7% on the new Hamburg routes; freight costs flat, so margin improved by 1.3 points.",
       ],
       [
         "Cash runway",
         "6d ago",
-        "Cash covers 17 months of spending. Signing the Q1 fleet lease in January would reduce that to 15 months.",
+        "17 months at the current burn. The Q1 fleet lease pushes it to 15 if signed in January.",
       ],
       [
         "Board pack Q3",
         "2w ago",
-        "Key figures and decisions on pricing, the fleet lease and the Nordics pilot.",
+        "Highlights, KPIs and the three decisions for the board: pricing, fleet lease and the Nordics pilot.",
       ],
     ],
     entries: [
@@ -8268,7 +8268,7 @@ const clientLedger = [
       [
         "Runway forecast",
         "today",
-        "The four engineering hires planned for Q1 reduce runway by two months, leaving 17 months.",
+        "Hiring four engineers in Q1 shortens the runway from 19 to 17 months.",
       ],
     ],
     entries: [
@@ -8297,7 +8297,7 @@ const clientLedger = [
       [
         "Clinic margins",
         "3d ago",
-        "Two clinics opened this year have margins below 40%. The other seven are above that threshold.",
+        "Two of nine clinics run below 40% margin; both opened this year.",
       ],
     ],
     entries: [
@@ -8342,7 +8342,8 @@ function ClientPage() {
     [files, attach] = state([]);
   const [active, highlight] = state(0),
     [hidden, hide] = state(false),
-    [sync, update] = state(0);
+    [synchronizing, update] = state<Record<number, number>>({});
+  const sync = synchronizing[id] || 0;
   const client = clients[id],
     area = useRef(null),
     popup = useRef(null),
@@ -8369,7 +8370,6 @@ function ClientPage() {
       });
     display("");
     create(false);
-    rename("");
   }
   const list = () =>
     Array.from(
@@ -8431,44 +8431,72 @@ function ClientPage() {
         detail: "New client · connect their books under Settings",
         color: "#6c65e8",
         settings: [true, false, false],
-        metrics: clientLedger[0].metrics.map(([n]) => [n, "–", "–", ""]),
+        metrics: client.metrics.map(([n]) => [n, "–", "–", ""]),
         reports: [],
         entries: [],
         connected: false,
       }),
     );
+    rename("");
     change(clients.length);
   }
   function setTab(j) {
     show(j);
-    expand(-1);
     display("");
   }
   function selectMetric(j, fromCard = false) {
     select(metric === j && tab === 2 && !fromCard ? -1 : j);
     setTab(2);
   }
-  const needle = text.match(/(?:^|\s)@([^@\n]*?)(?=\s@|$)/)?.[1];
+  const [trigger, mark] = state(-1),
+    [caret, moveCaret] = state(0);
+  function input(e: React.ChangeEvent<HTMLTextAreaElement>) {
+    const value = e.target.value,
+      end = e.target.selectionStart;
+    const at = value.lastIndexOf("@", end - 1);
+    write(value);
+    moveCaret(end);
+    highlight(0);
+    hide(false);
+    mark(
+      at >= 0 &&
+        (at === 0 || /\s/.test(value[at - 1])) &&
+        !value.slice(at, end).includes("\n")
+        ? at
+        : -1,
+    );
+  }
+  const needle =
+    trigger < 0
+      ? null
+      : text
+          .slice(trigger + 1, caret)
+          .trim()
+          .toLowerCase();
   const suggestions =
     hidden || needle == null
       ? []
-      : client.reports.filter(([t]) =>
-          t.toLowerCase().includes(needle.toLowerCase()),
-        );
+      : client.reports.filter(([t]) => t.toLowerCase().includes(needle));
   const mention = (title, replace = false) => {
-    write(
-      (replace
-        ? text.slice(0, text.lastIndexOf("@"))
-        : text + (text && !text.endsWith(" ") ? " " : "")) +
-        "@" +
-        title +
-        " ",
-    );
-    hide(replace || needle == null);
-    highlight(0);
-    setTab(0);
-    setFilter(0);
-    requestAnimationFrame(() => area.current?.focus());
+    if (replace) {
+      const before = text.slice(0, trigger) + "@" + title + " ";
+      write(before + text.slice(caret));
+      hide(true);
+      highlight(0);
+      mark(-1);
+      requestAnimationFrame(() => {
+        area.current?.focus();
+        area.current?.setSelectionRange(before.length, before.length);
+      });
+    } else {
+      write(
+        text + (text && !text.endsWith(" ") ? " " : "") + "@" + title + " ",
+      );
+      highlight(0);
+      setTab(0);
+      setFilter(0);
+      requestAnimationFrame(() => area.current?.focus());
+    }
   };
   function addEntry(item) {
     const uid = ++serial.current;
@@ -8489,6 +8517,7 @@ function ClientPage() {
     ]);
     attach([]);
     write("");
+    mark(-1);
     setFilter(0);
     search("");
     hide(false);
@@ -8500,16 +8529,17 @@ function ClientPage() {
       hide(true);
       return;
     }
+    if (suggestions.length && (e.key === "Enter" || e.key === "Tab")) {
+      e.preventDefault();
+      mention((suggestions[active] || suggestions[0])[0], true);
+      return;
+    }
     if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
       e.preventDefault();
       send();
       return;
     }
     if (!suggestions.length) return;
-    if (e.key === "Enter") {
-      e.preventDefault();
-      mention(suggestions[active][0], true);
-    }
     if (e.key === "ArrowUp" || e.key === "ArrowDown") {
       e.preventDefault();
       highlight(
@@ -8519,6 +8549,7 @@ function ClientPage() {
     }
   }
   function generate(j) {
+    if (client.reports.some((r) => r[1] === "…")) return;
     const revise = (c, age) => ({
       ...c,
       reports: c.reports.map((r, k) => (j === k ? [r[0], age, r[2]] : r)),
@@ -8582,7 +8613,7 @@ function ClientPage() {
       height="19"
       viewBox="0 0 46 19"
       preserveAspectRatio="none"
-      style={{ "--delay": j * 90 + "ms" }}
+      style={{ "--delay": (wide ? 0 : j) * 90 + "ms" }}
     >
       <path
         d={
@@ -8624,11 +8655,11 @@ function ClientPage() {
           data-busy={sync === 1}
           onClick={() => {
             if (sync === 1) return;
-            update(1);
-            after(930, () => update(2));
+            update((m) => ({ ...m, [id]: 1 }));
+            after(900, () => update((m) => ({ ...m, [id]: 2 })));
           }}
         >
-          <i />
+          <span className="bookLight" />
           {sync === 1
             ? "Syncing…"
             : sync === 2
@@ -8644,7 +8675,17 @@ function ClientPage() {
             ref={switcher}
             onClick={() => (menu === "client" ? close() : display("client"))}
           >
-            Switch client <G n={15} z={12} />
+            Switch client{" "}
+            <svg
+              aria-hidden
+              width="10"
+              height="11"
+              stroke="currentColor"
+              fill="none"
+              opacity={0.48}
+            >
+              <path d="M3 4l2-2 2 2M3 7l2 2 2-2" />
+            </svg>
           </button>
           {menu === "client" && (
             <div
@@ -8669,24 +8710,24 @@ function ClientPage() {
                 </button>
               ))}
               {creating ? (
-                <div className="bookNew">
+                <form
+                  className="bookNew"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    addClient();
+                  }}
+                >
                   <input
                     aria-label="New client name"
                     autoFocus
                     placeholder="Client name"
                     value={name}
                     onChange={(e) => rename(e.target.value)}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" && !e.nativeEvent.isComposing) {
-                        e.preventDefault();
-                        addClient();
-                      }
-                    }}
                   />
-                  <button disabled={!name.trim()} onClick={addClient}>
+                  <button type="submit" disabled={!name.trim()}>
                     Add
                   </button>
-                </div>
+                </form>
               ) : (
                 <button data-create tabIndex={-1} onClick={() => create(true)}>
                   <G n={3} z={12} />
@@ -8819,10 +8860,23 @@ function ClientPage() {
                     value={text}
                     ref={area}
                     onKeyDown={keys}
-                    onChange={(e) => {
-                      write(e.target.value);
-                      highlight(0);
-                      hide(false);
+                    onChange={input}
+                    onSelect={(e) => {
+                      if (
+                        trigger >= 0 &&
+                        document.activeElement === e.currentTarget &&
+                        e.currentTarget.selectionStart !== 0
+                      )
+                        moveCaret(e.currentTarget.selectionStart);
+                    }}
+                    onKeyUp={(e) => {
+                      if (
+                        ["ArrowLeft", "ArrowRight", "Home", "End"].includes(
+                          e.key,
+                        ) &&
+                        trigger >= 0
+                      )
+                        moveCaret(e.currentTarget.selectionStart);
                     }}
                     aria-activedescendant={
                       suggestions.length ? key + active : undefined
@@ -8842,7 +8896,6 @@ function ClientPage() {
                           role="option"
                           aria-selected={active === j}
                           tabIndex={-1}
-                          onMouseEnter={() => highlight(j)}
                           onMouseDown={(e) => e.preventDefault()}
                           onClick={() => mention(n, true)}
                         >
@@ -9008,7 +9061,7 @@ function ClientPage() {
                           className="bookBtn"
                           onClick={() => mention(title)}
                         >
-                          <G n={24} z={11} />
+                          <span aria-hidden="true" className="bookAt" />
                           Mention in context
                         </button>
                         <button

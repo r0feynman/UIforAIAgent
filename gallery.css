@@ -4267,7 +4267,7 @@ main.wrap > footer {
   padding: 0;
 }
 .xu .clientStage {
-  width: 738px;
+  width: 738.5px;
   margin: 32px auto;
   font:
     11px/1.4 Inter,
@@ -4278,7 +4278,9 @@ main.wrap > footer {
   --bookMuted: color-mix(in srgb, var(--ink) 48%, transparent);
   --bookDim: color-mix(in srgb, var(--ink) 67%, transparent);
   --bookLight: #80808012;
-  --bookBorder: 0 0 0 1px #8080801a, 0 1px 2px #0000000a;
+  --bookBorder:
+    0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 1px -1px rgba(0, 0, 0, 0.1),
+    0 1px 2px rgba(0, 0, 0, 0.05);
 }
 .xu .clientStage button {
   font: inherit;
@@ -4376,8 +4378,11 @@ main.wrap > footer {
   padding: 0 8px;
   box-shadow: var(--bookBorder);
   background: var(--card);
-  font-weight: 480;
-  transition: background-color 160ms;
+  font-weight: 500;
+  transition:
+    background-color 160ms,
+    box-shadow 160ms,
+    transform 120ms;
 }
 .xu .clientStage .bookBtn:hover,
 .xu .bookReport > button:hover,
@@ -4390,11 +4395,19 @@ main.wrap > footer {
   gap: 6px;
   padding: 0 9px;
 }
-.xu .bookSync i {
+.xu .bookSync .bookLight {
   width: 5px;
   height: 5px;
   background: #8889;
   border-radius: 50%;
+}
+.xu .bookSync[data-busy="true"] .bookLight {
+  animation: bookBusy 900ms linear infinite;
+}
+@keyframes bookBusy {
+  50% {
+    opacity: 0.32;
+  }
 }
 .xu .bookSync[data-busy="true"] svg {
   animation: bookSync 0.9s linear infinite;
@@ -4471,13 +4484,15 @@ main.wrap > footer {
   border-radius: 9px;
   transition:
     box-shadow 200ms,
-    opacity 200ms;
+    opacity 240ms,
+    transform 160ms;
   animation: bookMetric 480ms var(--stagger) both;
 }
 .xu .bookMetrics button:is(:hover, [aria-pressed="true"]) {
   box-shadow:
-    0 3px 10px #0001,
-    0 0 0 1px #8882;
+    0 0 0 0.5px rgba(0, 0, 0, 0.08),
+    0 1px 1px -1px rgba(0, 0, 0, 0.12),
+    0 4px 10px -2px rgba(0, 0, 0, 0.08);
 }
 .xu .bookMetrics:has([aria-pressed="true"]) button[aria-pressed="false"] {
   opacity: 0.52;
@@ -4527,7 +4542,7 @@ main.wrap > footer {
 .xu .bookTabs button {
   flex: 1;
   position: relative;
-  font-weight: 480;
+  font-weight: 500;
   color: var(--bookDim);
   transition: color 200ms;
 }
@@ -4640,9 +4655,11 @@ main.wrap > footer {
 }
 .xu .bookCopy .bookRef,
 .xu .bookCopy .bookLink {
-  font-weight: 480;
+  font-weight: 500;
   transition:
     background-color 160ms,
+    box-shadow 160ms,
+    transform 120ms,
     color 160ms;
 }
 .xu .bookCopy .bookRef {
@@ -4691,7 +4708,7 @@ main.wrap > footer {
   transition: transform 260ms cubic-bezier(0.34, 1.2, 0.64, 1);
 }
 .xu .bookSetting [role="switch"][aria-checked="true"] {
-  background: #0871dc;
+  background: #0070d6;
 }
 .xu .bookSetting [role="switch"][aria-checked="true"] i {
   transform: translateX(10px);
@@ -4712,7 +4729,7 @@ main.wrap > footer {
   justify-content: flex-start;
   gap: 10px;
   padding: 5px 7px;
-  font-weight: 490;
+  font-weight: 400;
   transition: background-color 160ms ease;
 }
 .xu .bookReportContent {
@@ -4737,8 +4754,8 @@ main.wrap > footer {
   margin: 0 -6px;
   transition: background-color 200ms;
 }
-.xu .bookNumber[aria-pressed="true"] {
-  background: #8882;
+.xu .clientStage .bookNumber[aria-pressed="true"] {
+  background: rgba(0, 0, 0, 0.06);
 }
 .xu .bookNumber span:last-child {
   min-width: 70px;
@@ -4841,16 +4858,19 @@ main.wrap > footer {
   background: var(--card);
   box-shadow: var(--bookBorder);
 }
-.xu .bookNumber .bookChart * {
-  animation: none;
+.xu .bookReportContent .bookBtn:disabled svg {
+  animation: bookSync 0.9s linear infinite;
 }
 .xu .bookMetrics button[aria-pressed="true"]:not(:hover) {
-  transition: opacity 200ms;
+  transition:
+    opacity 240ms,
+    transform 160ms;
 }
 .xu .bookMetrics button[aria-pressed="false"]:not(:hover) {
   transition:
-    opacity 200ms,
-    box-shadow 200ms;
+    box-shadow 200ms,
+    opacity 240ms,
+    transform 160ms;
 }
 
 .xu .bookPopup > button:focus-visible {
@@ -4864,15 +4884,10 @@ main.wrap > footer {
   transition: opacity 160ms;
 }
 .xu .bookNew button {
-  transition:
-    background-color 160ms,
-    box-shadow 160ms,
-    opacity 160ms;
+  transition: opacity 160ms;
 }
 .xu .bookNew button:disabled {
   opacity: 0.35;
-  background: var(--bookLight);
-  box-shadow: none;
 }
 .xu .bookAttached {
   animation: bookPop 200ms;
@@ -4897,6 +4912,130 @@ main.wrap > footer {
 .xu .bookSearch:focus-within {
   background: var(--card);
   box-shadow: var(--bookBorder);
+}
+
+.xu .clientStage {
+  --bookDim: rgba(0, 0, 0, 0.61);
+  --bookLight: rgba(0, 0, 0, 0.04);
+  color: rgba(0, 0, 0, 0.88);
+}
+.xu .clientStage .bookBtn:not(.bookSync) {
+  color: #000;
+}
+.xu .clientStage .bookBtn:hover,
+.xu .bookNew button:hover {
+  background: #fafafa;
+}
+.xu .clientStage .bookBtn:active {
+  transform: scale(0.98);
+}
+.xu .clientStage .bookAttach {
+  width: 23px;
+  color: rgba(0, 0, 0, 0.45);
+  transition:
+    background-color 0.16s,
+    color 0.16s;
+}
+.xu .clientStage .bookAttach:hover {
+  color: rgba(0, 0, 0, 0.88);
+}
+.xu .bookTabs button:is(:hover, [aria-selected="true"]) {
+  color: rgba(0, 0, 0, 0.88);
+}
+.xu .bookReportContent p {
+  margin: 0;
+}
+
+.xu .bookAt::before {
+  content: "@";
+}
+.xu .clientStage {
+  font-size: 10.66px;
+}
+.xu .clientStage .bookBtn,
+.xu .bookNew button,
+.xu .bookCompose .bookAdd,
+.xu .clientStage .bookAttach {
+  height: 22.953125px;
+}
+.xu .clientStage .bookAttach {
+  width: 22.953125px;
+}
+.xu .bookMetrics button {
+  height: 72.125px;
+}
+.xu .bookTabs {
+  width: 278.78px;
+  height: 22.953125px;
+  padding: 1.65px;
+}
+.xu .bookTabs i {
+  inset: 1.64px auto 1.64px 1.64px;
+  width: calc(25% - 0.82px);
+}
+.xu .bookTabs button[aria-selected="true"] {
+  color: black;
+}
+.xu .bookReport > button {
+  min-height: 45.90625px;
+}
+.xu .clientStage .bookNumber {
+  min-height: 47.515625px;
+}
+.xu .bookCard {
+  padding: 13px 13.125px;
+}
+.xu .bookReport,
+.xu .clientStage .bookNumber {
+  margin-inline: -6.3125px;
+}
+.xu .clientStage .bookNumber {
+  width: calc(100% + 12.625px);
+}
+.xu .bookSetting [role="switch"] {
+  width: 26.234375px;
+  height: 16.390625px;
+  background: rgba(0, 0, 0, 0.12);
+}
+.xu .bookSearch {
+  width: 185px;
+  padding-inline: 7px;
+}
+.xu .bookSearch input {
+  height: 23px;
+}
+.xu .bookCard .bookAnchor > .bookBtn {
+  padding-inline: 7px;
+}
+.xu .bookCompose > div:last-child {
+  padding: 0 0 6px;
+}
+.xu .bookCompose textarea {
+  height: 43px;
+  padding: 7px;
+}
+.xu .bookCompose .bookRow {
+  margin: 6px;
+}
+.xu .bookCopy .bookRef {
+  padding-block: 0;
+}
+.xu .bookCompose {
+  margin-bottom: 11px;
+}
+
+.xu .bookHead .bookBtn,
+.xu .bookReportContent .bookBtn {
+  padding-inline: 8.875px;
+}
+.xu .bookReportContent .bookBtn:disabled:hover {
+  background: var(--card);
+}
+.xu .bookReportContent .bookBtn:has(.bookAt) {
+  padding-inline: 8.625px;
+}
+.xu .bookSetting .bookBtn {
+  padding-inline: 8.1875px;
 }
 
 .xu .streamShell {

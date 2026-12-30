@@ -3711,8 +3711,111 @@ const cat = require("./catalog.json");
       await focused(graph);
     }
 
+    await go(5);
+    {
+      const area = root.getByLabel("New context"),
+        tab = (name) => root.getByRole("tab", { name, exact: true });
+      const option = (name) =>
+        root.getByRole("option", { name: new RegExp(name + "$") });
+      const pick = async (name) => {
+        await tap("Switch client");
+        await option(name).click();
+      };
+      const report = (title) =>
+        root.getByRole("button", { name: new RegExp("^" + title) }).first();
+      const add = async (name) => {
+        await tap("Switch client");
+        await tap("New client");
+        await page.keyboard.type(name);
+        await page.keyboard.press("Enter");
+      };
+      const regenerate = root.getByRole("button", {
+        name: "Regenerate",
+        exact: true,
+      });
+      await area.fill("suffix");
+      await area.press("Home");
+      await page.keyboard.type("@");
+      await area.press("ArrowDown");
+      await area.press("Tab");
+      assert.equal(await area.inputValue(), "@Cash runway suffix");
+      assert.equal(await area.evaluate((el) => el.selectionStart), 13);
+      await area.fill("@");
+      await area.press("ArrowUp");
+      await area.press("Shift+Tab");
+      assert.equal(await area.inputValue(), "@Board pack Q3 ");
+      await area.fill("@");
+      await option("Board pack Q3").hover();
+      assert.equal(
+        await option("Monthly P&L").getAttribute("aria-selected"),
+        "true",
+      );
+      await area.press("Control+Enter");
+      assert.equal(await area.inputValue(), "@Monthly P&L ");
+      await area.fill("@");
+      await area.press("Escape");
+      assert.equal(await root.getByRole("option").count(), 0);
+      await area.fill("");
+      await tab("Reports").click();
+      await report("Monthly P").click();
+      await tab("Context").click();
+      await tab("Reports").press("Space");
+      assert.equal(
+        await report("Monthly P").getAttribute("aria-expanded"),
+        "true",
+      );
+      await regenerate.click();
+      await report("Cash runway").click();
+      await regenerate.press("Enter");
+      assert.match(await report("Monthly P").innerText(), /Regenerating/);
+      assert.match(await report("Cash runway").innerText(), /6d ago/);
+      await root.getByRole("button", { name: /Monthly P.*just now/ }).waitFor();
+      await regenerate.press("Space");
+      await root
+        .getByRole("button", { name: /Cash runway.*just now/ })
+        .waitFor();
+      await tap("Mention in context");
+      assert.equal(await area.inputValue(), "@Cash runway ");
+      await tab("Reports").click();
+      assert.equal(
+        await report("Cash runway").getAttribute("aria-expanded"),
+        "true",
+      );
+      await tap("Sync now");
+      await pick("Lumen Labs");
+      assert.match(await button("Sync now").innerText(), /3m ago/);
+      assert.equal(
+        await report("Runway forecast").getAttribute("aria-expanded"),
+        "false",
+      );
+      await pick("Northwind Logistics");
+      await root.getByText("Synced just now", { exact: true }).waitFor();
+      assert.equal(
+        await report("Cash runway").getAttribute("aria-expanded"),
+        "false",
+      );
+      await pick("Halcyon Health");
+      await tap("Switch client");
+      await tap("New client");
+      await page.keyboard.type("  Newco  ");
+      await page.keyboard.press("Escape");
+      await tap("Switch client");
+      await tap("New client");
+      assert.equal(
+        await root.getByLabel("New client name").inputValue(),
+        "  Newco  ",
+      );
+      await page.keyboard.press("Enter");
+      assert.match(await root.innerText(), /Revenue/);
+      assert.match(await root.innerText(), /Net profit/);
+      await add("Fifth");
+      await tap("Switch client");
+      assert.equal(await option("Fifth").getAttribute("aria-selected"), "true");
+      await page.keyboard.press("Escape");
+    }
+
     assert.deepEqual(errors, []);
-    console.log("359 interaction scenarios passed");
+    console.log("377 interaction scenarios passed");
   } finally {
     await browser.close();
   }
