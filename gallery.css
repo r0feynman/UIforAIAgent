@@ -31267,7 +31267,7 @@ main.wrap > footer {
 }
 .wtLayout
   .teamWorkspace
-  button:is(:nth-child(2), :nth-child(7), :nth-child(8)) {
+  button:is(:nth-of-type(2), :nth-of-type(7), :nth-of-type(8)) {
   margin-top: 14px;
 }
 .xu .wtLayout .workspaceMenu.secNested.teamWorkspaceSub {
@@ -31525,14 +31525,19 @@ main.wrap > footer {
   }
 }
 .xu .wtLayout .workspaceAccount .workspaceMenu.secAccount:not(.teamWorkspace) {
-  gap: 2px;
-  bottom: 46px;
+  gap: 1px;
+  bottom: 45px;
+}
+.xu .wtLayout .workspaceAccount .workspaceMenu.secAccount:not(.teamWorkspace)
+ .row:is([aria-label="Download apps"],[aria-label="Changelog"],[aria-label="Log out"]) {
+  margin-top: 14px;
 }
 .xu .wtLayout .workspaceAccount .workspaceMenu.secAccount {
   animation: wtMenuEnter 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .xu .wtLayout .workspaceAccount .workspaceMenu.secNested {
   width: 246px;
+  gap: 2px;
   animation: wtMenuEnter 160ms ease-out;
 }
 .xu .wtLayout .workspaceAccount .secNested .xbtn.row[aria-checked=true] > svg:last-child {
@@ -31542,15 +31547,13 @@ main.wrap > footer {
   transition: color 120ms;
   color: #555;
 }
-.xu .wtLayout .workspaceAccount .workspaceMenu.secAccount .xbtn.row:focus {
+.xu .wtLayout .workspaceAccount .workspaceMenu.secAccount .xbtn.row:is(:focus,[aria-expanded=true]),
+.xu .wtLayout .workspaceAccount .workspaceMenu.secNested .xbtn.row[aria-checked=true] {
   color: #111;
 }
-.xu .wtLayout .secAccount [aria-haspopup] > svg:last-child {
-  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-.xu .wtLayout .teamWorkspace [aria-haspopup]:focus > svg:last-child,
-.xu .wtLayout .secAccount:not(.teamWorkspace) [aria-expanded=true] > svg:last-child {
-  transform: translateX(2px);
+.xu .wtLayout .workspaceAccount .secAccount .row :is(.accountGlyph, .accountText) {
+  color: inherit;
+  transition: none;
 }
 @keyframes wtMenuEnter {
   from {
@@ -31891,4 +31894,23 @@ main.wrap > footer {
 .xu .wtLayout .railGrip:is(:hover, :active, :focus-visible)::after {
   opacity: 1;
   transition-delay: 100ms;
+}
+.xu .wtLayout .wtMenuHighlight {
+  position: absolute;
+  pointer-events: none;
+  top: 0;
+  left: 6px;
+  right: 6px;
+  border-radius: 11px;
+  background: var(--sec-soft, #0001);
+  transition: transform 180ms cubic-bezier(.22,1,.36,1);
+}
+.xu .wtLayout .workspaceAccount .workspaceMenu .wtMenuHighlight ~ .xbtn.row,
+.xu .wtLayout .workspaceAccount .workspaceMenu .wtMenuHighlight ~ .xbtn.row:is(:hover, :focus, [aria-expanded=true]) {
+  background-color: transparent;
+  transition: color 120ms ease;
+  z-index: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .xu .wtLayout .wtMenuHighlight {transition:none}
 }

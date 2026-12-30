@@ -41671,6 +41671,19 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
     const items = entries(),
       j = menu === "Search" ? command : items.indexOf(document.activeElement);
     if (!items.length) return;
+    if (demoShell && j >= 0 && ["Enter", " ", "ArrowRight"].includes(e.key)) {
+      const parent = items[j].getAttribute("aria-haspopup") === "menu";
+      const select = e.key !== "ArrowRight";
+      if (parent || (select && (accountSub || teamSub))) {
+        e.preventDefault();
+        e.stopPropagation();
+        accountClick.current = false;
+        if (parent) M(items[j].getAttribute("aria-label"));
+        else if (menu === "Language" || menu === "Appearance") selectPreference(j);
+        else closeMenu();
+        return;
+      }
+    }
     if (e.key === "ArrowRight" && items[j]?.getAttribute("aria-haspopup")) {
       e.preventDefault();
       e.stopPropagation();
@@ -41869,6 +41882,26 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
     !teamSub &&
     (connect || settingsRail) &&
     ["Language", "Appearance", "Learn more"].includes(menu);
+  function selectPreference(j) {
+    if (menu === "Language") L(j);
+    else Theme(j);
+    closeMenu();
+  }
+  function moveMenuHighlight(e) {
+    const item = e.target.closest('[role^="menuitem"]');
+    const surface = item?.parentElement;
+    const highlight = surface?.querySelector(":scope > .wtMenuHighlight");
+    if (!highlight) return;
+    const transform = "translateY(" + item.offsetTop + "px)";
+    if (!highlight.style.transform) {
+      highlight.style.transition = "none";
+      highlight.style.transform = transform;
+      highlight.getBoundingClientRect();
+      highlight.style.removeProperty("transition");
+    }
+    highlight.style.height = item.offsetHeight + "px";
+    highlight.style.transform = transform;
+  }
   // Sibling submenus share the position of the first trigger until the stack closes.
   const anchor = useRef(null);
   useLayoutEffect(() => {
@@ -41973,6 +42006,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
     <div
       ref={root}
       className={fullAccount ? "workspaceAccount" : ""}
+      onFocusCapture={demoShell ? moveMenuHighlight : undefined}
       style={{
         position: "relative",
         height: "100%",
@@ -42460,6 +42494,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
           ref={menu === "Workspace" ? menuRef : undefined}
           c="workspaceMenu secAccount teamWorkspace"
         >
+          {demoShell && <span className="wtMenuHighlight" aria-hidden="true" />}
           {teamWorkspace.map((s, j) => (
             <B
               role="menuitem"
@@ -42504,6 +42539,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
           ref={menu === "Account" ? menuRef : undefined}
           c="workspaceMenu secAccount"
         >
+          {demoShell && <span className="wtMenuHighlight" aria-hidden="true" />}
           <R c="secIdentity">
             <span>AM</span>
             <div>
@@ -42569,6 +42605,9 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                 : 45,
             }}
           >
+            {demoShell && (accountSub || teamSub) && (
+              <span key={menu} className="wtMenuHighlight" aria-hidden="true" />
+            )}
             {!connect &&
               !settingsRail &&
               menu !== "Project filter" &&
@@ -42909,11 +42948,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                     aria-label={s}
                     aria-checked={(menu === "Language" ? lang : theme) === j}
                     c="row"
-                    act={() => {
-                      if (menu === "Language") L(j);
-                      else Theme(j);
-                      closeMenu();
-                    }}
+                    act={() => selectPreference(j)}
                   >
                     {settingsRail && menu === "Language" && (
                       <span aria-hidden="true" className={"secFlag flag" + j} />
