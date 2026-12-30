@@ -1,6 +1,12 @@
 # affectUI 로컬 데모 갤러리
 
-**[다른 컴퓨터에서 이어서 작업하기](HANDOFF.md)** 에 설치 순서와 새 세션용 요청문이 있습니다. [의존성 안내](DEPENDENCIES.md)에 따라 `npm run check:deps`와 `npm run check:browser`로 환경을 확인하세요.
+## 다른 컴퓨터에서 Codex로 재개하기
+
+새 대화에 아래 한 줄을 입력하세요.
+
+> https://github.com/r0feynman/UIforAIAgent 를 클론해. 이미 있으면 최신 main과 동기화하고, 루트의 START.md를 읽고 그대로 실행해.
+
+[전체 실행 프롬프트](START.md)에는 환경 설정, 독립 감시 에이전트 구성, 2단계 구현과 검증, 커밋·푸시 절차가 있습니다. [인계 문서](HANDOFF.md)에서 기존 작업 상태를, [의존성 안내](DEPENDENCIES.md)에서 설치와 검사 방법을 확인할 수 있습니다.
 
 [과거 원본 관찰 자료 533개](planning/planning-inputs-20261230.zip)도 일반 Git 복제에 포함됩니다. `npm ci` 후 `npm run check:deps`를 실행하면 자료를 `artifacts/planning-inputs/`에 자동으로 복원하고 검증한 뒤 갤러리를 빌드합니다.
 
