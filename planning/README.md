@@ -110,7 +110,7 @@
 
 - 예를 들어 P197.T001.hover는 #197 화면의 원본 대상 1번 호버다. T는 원본 대상, L은 로컬 역추적, R은 기존 표본, S는 화면 공통 검사다. K·N은 포커스와 자연 순회, H·D는 단축키, M·X는 메뉴와 건너뜀, A·Y는 별도 키 조사, U는 화면 이동, F는 후속 자료, B는 #88 막대 구간이다.
 - inventory의 각 JSON에는 meta, targets, local, discovery, cases가 있다. cases의 열은 ID, 분류, 시작 경로, 조작 코드, 근거 종류, 이전 관찰, 자료 위치 순이다. criteria.json의 book에서 코드별 입력과 확인할 결과를 읽는다. targets의 match와 previous는 과거 자동 대조 결과다.
-- 자료 위치는 기존 로컬 interaction-data.json의 output[화면 번호] 아래 경로다. @ 표시는 별도 파일 기준이다. key-ref와 menus-ref는 로컬 조사 자료, route-tests.json은 저장소의 경로 목록이다. 원자료를 읽지 않아도 대상과 검토할 항목을 확인할 수 있다. 짧은 이름, 좌표, 기존 시각 정보는 대상 식별 단서로만 사용한다.
+- [과거 관찰 자료 533개](planning-inputs-20261230.zip)는 저장소 루트에서 `npm ci` 후 `npm run check:deps`를 실행하면 `artifacts/planning-inputs/`에 복원된다. 자료 위치는 이 폴더의 `interaction-data.json`에서 `output[화면 번호]` 아래 경로다. `@key-ref/235.json`과 `@menus-ref/235.json`은 같은 폴더 아래의 해당 파일을 뜻한다. `route-tests.json`은 저장소 루트에 있다. 짧은 이름, 좌표, 기존 시각 정보는 대상 식별 단서로만 사용한다.
 - 대상마다 모든 동작을 실제로 지원한다고 가정하지 않는다. 예를 들어 메뉴의 새 항목이 컨테이너인지 선택지인지, 키 조사에서 열린 상태가 실제 메뉴인지부터 구별한다. 후속 자료 한 묶음이나 프레임 여러 장을 고유 동작 한 건으로 집계하지 않는다.
 
 

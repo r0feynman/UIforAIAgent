@@ -10,12 +10,14 @@
     "world-atlas": "^2.0.2"
   },
   "devDependencies": {
+    "fflate": "0.8.2",
     "playwright": "1.61.1",
     "prettier": "3.10.3",
     "rolldown": "1.1.5"
   },
   "scripts": {
-    "check:deps": "node tools/check-deps.mjs && node assets.cjs --check && npm run build",
+    "check:deps": "node tools/check-deps.mjs && node assets.cjs --check && npm run restore:inputs && npm run build",
+    "restore:inputs": "node tools/restore-inputs.mjs",
     "check:browser": "node tools/check-browser.cjs",
     "status:phase1": "node tools/phase1-status.cjs",
     "build": "node build.mjs",

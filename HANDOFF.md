@@ -20,6 +20,8 @@ npm run check:deps
 npm run status:phase1
 ```
 
+`npm run check:deps`는 [저장소에 포함된 관찰 자료](planning/planning-inputs-20261230.zip)를 `artifacts/planning-inputs/`에 복원한다. `Verified 533 historical records`가 표시되면 전체 상호작용 기록 1개와 화면별 키보드·메뉴 기록 각 266개가 확인된 것이다. 별도 파일 전송이나 Git LFS가 필요 없다.
+
 이미 복제했다면 작업 트리가 깨끗한지 확인하고 `git switch main`, `git pull --ff-only origin main` 후 설치·빌드한다. 새 컴퓨터에서 GitHub 인증이 필요하면 저장소 접근 권한이 있는 계정으로 `gh auth login`과 `gh auth setup-git`을 실행한다. 개인 인증 정보는 Git에 넣지 않는다.
 
 - `index.html`을 브라우저에서 직접 열고 App Shell Inset을 선택한다. 주소 끝에 `#app-shell`을 붙여도 된다. 서버나 API 키가 필요 없다.
