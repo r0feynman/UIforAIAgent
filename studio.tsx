@@ -11439,6 +11439,7 @@ import React, {
   useId,
 } from "react";
 import records from "./catalog.json";
+import { ProjectFolder } from "./folder";
 import { icons, countries } from "./assets";
 import { portrait, toast } from "./data";
 import { Avatar } from "./affectui-source/components/avatar-clean";
@@ -23564,6 +23565,17 @@ function Screen({ i }) {
     222, 225, 244,
   ].includes(page);
   if (i >= 248 && i <= 251) return <Welcome i={i} />;
+  if (i === 243 && page === i)
+    return (
+      <R c="xdesktop layout243 wtLayout" onKeyDown={(e) => {
+        if (e.key === "Escape") e.stopPropagation();
+      }}>
+        <ProjectFolder rail={(folder, select) => (
+          <WorkspaceRail i={i} page={page} P={P} narrow={narrow} N={N}
+            theme={theme} Theme={Theme} currentFolder={folder} selectFolder={select} />
+        )} />
+      </R>
+    );
   if ((shell || i === 236) && i === page)
     return (
       <R
@@ -41604,8 +41616,8 @@ function ResizeHandle({
     />
   );
 }
-function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
-  const demoShell = i >= 232 && i <= 235;
+function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, selectFolder }) {
+  const demoShell = (i >= 232 && i <= 235) || i === 243;
   const accountDelay = useRef(null),
     fullAccount =
       demoShell ||
@@ -41796,6 +41808,11 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
   const suggestionNumber = (s) =>
     paths.filter((path) => commandGroup(path) === 0).indexOf(s) + 1;
   function visitShellFolder(name) {
+    if (selectFolder) {
+      M("");
+      selectFolder(name);
+      return;
+    }
     follow(243);
     if (location.hash === "#folder")
       history.replaceState({ ...history.state, folder: name }, "");
@@ -42782,7 +42799,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme }) {
                 {map("Q3 Campaign|Brand assets|Hiring|Research", (s) => (
                   <B
                     key={s}
-                    c="row"
+                    c={s === currentFolder ? "row pfActive" : "row"}
                     title={narrow ? s : undefined}
                     aria-label={s}
                     act={() => visitShellFolder(s)}

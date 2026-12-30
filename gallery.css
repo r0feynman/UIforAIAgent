@@ -12104,7 +12104,7 @@ main.wrap > footer {
   gap: 0 !important;
   font-size: 12px;
 }
-.xu .wtLayout:not(.layout232, .layout235) .xnav {
+.xu .wtLayout:not(.layout232, .layout235, .layout243) .xnav {
   margin: 7px;
   width: calc(100% - 7px) !important;
   height: calc(100% - 14px) !important;
@@ -32316,4 +32316,152 @@ main.wrap > footer {
   height: 20.36px;
   width: 20.36px;
   color: rgb(0 0 0 / 27%);
+}
+
+/* Project folders reached from the shell. The gallery scales the canvas, while menus retain their screen size. */
+.xu .wtLayout.layout243 { background: #f8f8f8; }
+.xu .wtLayout.layout243 .xnav .xbtn[aria-label="New chat"] { background: transparent; font-weight: 400; color: var(--shell-label); }
+.xu .wtLayout.layout243 .xnav .xbtn[aria-label="New chat"]:hover { background: var(--shell-hover); }
+.xu .wtLayout.layout243 .xnav .xbtn.pfActive { background: rgb(0 0 0 / 5.5%); color: var(--shell-active); font-weight: 500; }
+.xu .wtLayout .pfMain {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  margin: 8px 8px 8px 0;
+  background: #fff;
+  color: var(--shell-active);
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px #00000009;
+  font: 400 11.75px/16.75px Inter, sans-serif;
+  letter-spacing: -.01em;
+  text-align: left;
+}
+.xu .pfMain button {
+  display: inline-flex;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  border-radius: 5px;
+}
+.xu .pfMain button:focus-visible { outline: 2px solid #3986ff; outline-offset: 2.4px; }
+.xu .pfMain nav { display: flex; align-items: center; height: 43px; padding: 0 15px; gap: 7px; color: var(--shell-muted); }
+.xu .pfMain nav span { color: var(--shell-active); }
+.xu .pfMain .pfBody { padding: 11px 29px 38px 29.8px; height: calc(100% - 43px); overflow: auto; scrollbar-width: none; }
+.xu .pfMain .pfParent { gap: 4px; color: var(--shell-muted); }
+.xu .pfMain nav button,.xu .pfMain .pfParent { transition: color .14s ease; }
+.xu .pfMain nav button:hover,.xu .pfMain .pfParent:hover { color: var(--shell-active); }
+.xu .pfToolbar { display: flex; align-items: center; gap: 7.2px; height: 28.9px; margin: 18.9px 0 18px; }
+.xu .pfToolbar .pfFolder { width: 21.7px; height: 21.7px; margin-right: 3.6px; }
+.xu .pfToolbar h1 { flex: 1; margin: 0 3.7px 0 0; font: 500 21.67px/28.9px Inter, sans-serif; letter-spacing: -.026em; }
+.xu .pfToolbar .pfMore { position: relative; width: 21.7px; height: 21.7px; }
+.xu .pfToolbar :is(.pfTrigger,.pfShare,.pfUpload) {
+  height: 21.7px;
+  gap: 4px;
+  font-size: 10.84px;
+  font-weight: 500;
+  transition: background-color 140ms, box-shadow 140ms;
+}
+.xu .pfToolbar .pfTrigger { width: 21.7px; color: var(--shell-muted); }
+.xu .pfToolbar .pfShare { width: 58.9px; box-shadow: 0 0 0 1px #0001,0 1px 2px #0001; }
+.xu .pfToolbar .pfShare svg { color: var(--shell-muted); }
+.xu .pfToolbar :is(.pfTrigger,.pfShare):hover { background: #f6f6f6; }
+.xu .pfToolbar .pfUpload { width: 90.54px; background: #202020; color: white; }
+.xu .pfToolbar .pfUpload:hover { background: #333; }
+.xu .pfGrid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); max-width: 895.55px; gap: 10.83px; }
+.xu .pfGrid .pfTile { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; padding-top: 2.7px; text-align: left; min-width: 0; height: 176.95px; }
+.xu .pfTile :is(.pfTitle,.pfMeta) { display: block; overflow: hidden; text-overflow: ellipsis; }
+.xu .pfTitle { line-height: 14.45px; font-size: 11.74px; font-weight: 500; }
+.xu .pfTile .pfMeta { margin-top: 1.81px; line-height: 13.55px; font-size: 10.84px; color: var(--shell-muted); }
+.xu .pfTile .pfPreview {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 131.8px;
+  flex: none;
+  margin: 0 2.7px 11.74px;
+  box-shadow: 0 0 0 1px #0001, 0 0 0 3px #f7f7f7, 0 2px 4px #0001;
+  border-radius: 8px;
+  transition: box-shadow 160ms ease;
+}
+.xu .pfTile:hover .pfPreview { box-shadow: 0 0 0 1px #0001, 0 0 0 3px #eee, 0 5px 10px #0001; }
+.xu .pfSheet { position: relative; width: 46.94px; height: 62.3px; transform: translateX(3.6px); }
+.xu .pfPDF .pfSheet { height: 65px; }
+.xu .pfXLS .pfSheet { height: 55.97px; }
+.xu .pfSheet svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 3px 4px #0000000c); }
+.xu .pfBadge {
+  position: absolute;
+  top: 65%;
+  left: -7.2px;
+  height: 12.23px;
+  width: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 2px;
+  font: 650 8.13px/1 Inter,sans-serif;
+  letter-spacing: .02em;
+  color: white;
+  background: #4fb0fe;
+  box-shadow: 0 3px 6px #0002;
+}
+.xu .pfPDF .pfBadge { background: #f04438; width: 23.84px; }
+.xu .pfXLS .pfBadge { background: #13b3a0; width: 23.69px; }
+.xu .pfSheet :is(svg,.pfBadge) { transition: transform 420ms cubic-bezier(.22,1,.36,1); }
+.xu .pfTile:hover .pfSheet svg { transform: translateY(-1.81px); }
+.xu .pfTile:hover .pfBadge { transform: translate(-.903px,-2.71px); }
+.xu .pfMain .pfMenuSurface {
+  position: absolute;
+  top: calc(100% + var(--popup-top));
+  right: 0;
+  width: 168px;
+  padding: 4px;
+  z-index: 3;
+  background: white;
+  box-shadow: 0 0 0 1px #0001,0 12px 32px -4px #0002;
+  border-radius: 13px;
+  scale: var(--popup-scale);
+  transform-origin: top right;
+}
+.xu .pfMenuSurface [role=menu] { display: grid; position: relative; gap: 1px; }
+.xu .pfHighlight { pointer-events: none; position: absolute; inset: 0 0 auto; height: 32px; background: #00000009; border-radius: 8px; transition: transform 180ms cubic-bezier(.22,1,.36,1); }
+.xu .pfMenuSurface:has(button:last-child:focus) .pfHighlight { background: rgb(240 68 56 / 8%); }
+.xu .pfMenuSurface button svg { color: var(--shell-muted); transition: color 120ms ease; }
+.xu .pfMenuSurface button:last-child svg { color: #f04438; }
+.xu .pfMenuSurface button:focus svg { color: var(--shell-active); }
+.xu .pfMenuSurface [role=menuitem] {
+  width: 160px;
+  height: 32px;
+  gap: 10px;
+  border-radius: 8px;
+  justify-content: start;
+  padding-inline: 10px;
+  font-size: 13px;
+  color: var(--shell-label);
+  transition: color 120ms;
+}
+.xu .pfMenuSurface [role=menuitem]:focus { color: var(--shell-active); }
+.xu .pfMenuSurface [role=menuitem]:focus-visible { outline-offset: -2px; }
+.xu .pfMenuSurface [role=menuitem]:last-child { color: #f04438; }
+.xu .pfNotice { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 6px; border-radius: 25px; font-weight: 500; height: 32px; padding: 0 12px; background: #202020; color: white; box-shadow: 0 6px 18px #0002; }
+@keyframes pfMessage {
+  from { opacity: 0; transform: translate(-50%,10.83px) scale(.96); }
+  12%,85% { opacity: 1; transform: translate(-50%,0); }
+  to { opacity: 0; transform: translate(-50%,5.42px); }
+}
+@keyframes pfOpen {
+  from { opacity: 0; transform: scale(.96) translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .xu .pfMenuSurface { animation: pfOpen 220ms cubic-bezier(.22,1,.36,1); }
+  .xu .pfNotice { animation: pfMessage 2200ms cubic-bezier(.22,1,.36,1) both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xu .pfMain *, .xu .pfMain button { transition: none !important; }
 }

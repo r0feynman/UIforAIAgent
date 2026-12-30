@@ -87,11 +87,15 @@ async function run(browser) {
   await press("Escape");
   await press("Escape");
   await expectFocus(btn("affectui"));
-  const logoColor = () => btn("affectui").evaluate(el => getComputedStyle(el).color);
+  const logoColor = () =>
+    btn("affectui").evaluate((el) => getComputedStyle(el).color);
   const initialColor = await logoColor();
   await tap("AM Alex Morgan");
   await expectFocus(role("menuitem", "Language"));
-  assert.equal(await role("menu", "AM Alex Morgan").getByRole("separator").count(), 3);
+  assert.equal(
+    await role("menu", "AM Alex Morgan").getByRole("separator").count(),
+    3,
+  );
   await press("ArrowDown");
   await press("ArrowRight");
   const dark = role("menuitemradio", "Dark");
@@ -133,9 +137,20 @@ async function run(browser) {
   await press("Escape");
   await expectFocus(btn("Search… ⌘K"));
   await tap("Getting started 13% done · Great start!");
-  assert.equal(await role("heading", "Getting started").getAttribute("aria-level"), "3");
-  assert.equal(await role("progressbar", "Getting started progress").getAttribute("aria-valuenow"), "1");
-  assert.equal(await role("navigation", "Main menu").getByRole("button").count(), 7);
+  assert.equal(
+    await role("heading", "Getting started").getAttribute("aria-level"),
+    "3",
+  );
+  assert.equal(
+    await role("progressbar", "Getting started progress").getAttribute(
+      "aria-valuenow",
+    ),
+    "1",
+  );
+  assert.equal(
+    await role("navigation", "Main menu").getByRole("button").count(),
+    7,
+  );
   await expectFocus(btn("Close setup guide"));
   await tap("Invite your teammates");
   await tap("Name your workspace");
@@ -204,8 +219,13 @@ async function run(browser) {
   await press("Control+e");
   const inlineCode = doc.locator("p span").first();
   assert.equal(await inlineCode.textContent(), "Tokens");
-  assert.match(await inlineCode.evaluate(el => getComputedStyle(el).fontFamily), /monospace/);
-  await root.getByText("45 words · 277 characters · Edited", { exact: true }).waitFor();
+  assert.match(
+    await inlineCode.evaluate((el) => getComputedStyle(el).fontFamily),
+    /monospace/,
+  );
+  await root
+    .getByText("45 words · 277 characters · Edited", { exact: true })
+    .waitFor();
   await press("Control+z");
   await press("Control+Shift+8");
   await press("Control+Shift+7");
@@ -235,14 +255,16 @@ async function run(browser) {
   await press("Control+z");
   await press("ArrowUp");
   assert.equal(await role("textbox", "Contents of A3").inputValue(), "Social");
-  const ref = root.getByRole("textbox", {name: /^Cell reference/});
+  const ref = root.getByRole("textbox", { name: /^Cell reference/ });
   const selectRange = async (address) => {
     await ref.fill(address);
     await ref.press("Enter");
     await expectFocus(grid);
   };
-  const active = async (address) => assert.equal(await ref.inputValue(), address);
-  const read = (address) => grid.locator('[id$="' + address + '"]').textContent();
+  const active = async (address) =>
+    assert.equal(await ref.inputValue(), address);
+  const read = (address) =>
+    grid.locator('[id$="' + address + '"]').textContent();
   await press("Control+End");
   await active("D6");
   await press("Control+Home");
@@ -251,9 +273,12 @@ async function run(browser) {
   await press("Shift+ArrowRight");
   await press("Shift+ArrowDown");
   await active("B2:C3");
-  assert.equal(await grid.getByRole("gridcell", {selected:true}).count(), 4);
+  assert.equal(await grid.getByRole("gridcell", { selected: true }).count(), 4);
   await press("Control+a");
-  assert.equal(await grid.getByRole("gridcell", {selected:true}).count(), 24);
+  assert.equal(
+    await grid.getByRole("gridcell", { selected: true }).count(),
+    24,
+  );
   await selectRange("B3");
   await tap("Rows and columns");
   await press("Enter");
@@ -263,7 +288,7 @@ async function run(browser) {
   await press("Control+z");
   await active("B4");
   await selectRange("D2");
-  const formula = role("textbox","Contents of D2");
+  const formula = role("textbox", "Contents of D2");
   await formula.fill("=B2*C2+2");
   assert.equal(await read("D2"), "=B2*C2+2");
   await formula.press("Enter");
@@ -274,14 +299,14 @@ async function run(browser) {
   assert.equal(await read("D6"), "$15,700.00");
   await selectRange("B3");
   await press("Shift+F10");
-  await expectFocus(role("menuitem","Cut Ctrl+X"));
+  await expectFocus(role("menuitem", "Cut Ctrl+X"));
   await press("End");
   await press("ArrowRight");
-  await expectFocus(role("menuitemcheckbox","Bold Ctrl+B"));
+  await expectFocus(role("menuitemcheckbox", "Bold Ctrl+B"));
   await press("End");
   await press("Enter");
   await expectFocus(grid);
-  assert.equal(await read("B3"),"$800.00");
+  assert.equal(await read("B3"), "$800.00");
   await press("Control+z");
   await selectRange("B2:C3");
   await press("Shift+F10");
@@ -290,7 +315,7 @@ async function run(browser) {
   await press("ArrowUp");
   await press("ArrowRight");
   await press("ArrowDown");
-  await expectFocus(role("menuitem","Delete rows"));
+  await expectFocus(role("menuitem", "Delete rows"));
   await press("Enter");
   await expectFocus(grid);
   await active("B2");
@@ -309,6 +334,88 @@ async function run(browser) {
   await tap("Open workspace");
   await p.waitForTimeout(520);
   assert.equal(await root.getByRole("tab").count(), 1);
+  const copied = [];
+  await p.exposeFunction("testCopy", (text) => copied.push(text));
+  await p.evaluate(() =>
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText: window.testCopy },
+    }),
+  );
+  for (const [name, files] of [
+    [
+      "Q3 Campaign",
+      [
+        "Campaign-Brief",
+        "Launch-Plan",
+        "Media-Budget",
+        "Ad-Copy",
+        "Results-Q2",
+      ],
+    ],
+    ["Brand assets", ["Brand-Guidelines", "Tone-of-Voice", "Logo-Usage"]],
+    [
+      "Hiring",
+      ["Job-Description", "Candidates", "Interview-Guide", "Offer-Template"],
+    ],
+    ["Research", ["Market-Study", "Survey-Results"]],
+  ]) {
+    await btn(name).press("Enter");
+    await role("heading", name).waitFor();
+    const tiles = root.locator(".pfTile");
+    assert.deepEqual(
+      await tiles.evaluateAll((nodes) => nodes.map((n) => n.title)),
+      files,
+    );
+    await role("separator", "Resize sidebar").focus();
+    for (const label of ["Files", "Files", "More"]) {
+      await press("Tab");
+      assert.equal(
+        await p.evaluate(
+          () =>
+            document.activeElement.getAttribute("aria-label") ||
+            document.activeElement.innerText,
+        ),
+        label,
+      );
+    }
+    await press("ArrowUp");
+    await expectFocus(role("menuitem", "Delete folder"));
+    await press("ArrowDown");
+    await expectFocus(role("menuitem", "Rename"));
+    await press("c");
+    await expectFocus(role("menuitem", "Copy link"));
+    await press("Enter");
+    await root.getByRole("status").filter({ hasText: "Link copied" }).waitFor();
+    await p.waitForFunction(
+      () => document.activeElement.getAttribute("aria-label") === "More",
+    );
+    assert.equal(new URL(copied.at(-1)).searchParams.get("folder"), name);
+    await press("Space");
+    await press("Tab");
+    await expectFocus(btn("Share"));
+    assert.equal(await root.getByRole("menu").count(), 0);
+    await press("Tab");
+    await expectFocus(btn("Upload files"));
+    const [chooser] = await Promise.all([
+      p.waitForEvent("filechooser"),
+      press("Enter"),
+    ]);
+    assert.ok(chooser.isMultiple());
+    await chooser.setFiles([]);
+    await tiles.first().focus();
+    for (let i = 0; i < files.length; i++) {
+      if (i) await press("Tab");
+      await press("Space");
+      await expectFocus(tiles.nth(i));
+    }
+  }
+  await p.goBack();
+  await role("heading", "Hiring").waitFor();
+  await p.goForward();
+  await role("heading", "Research").waitFor();
+  await btn("Files").click();
+  await p.waitForURL("**#files");
   assert.deepEqual(errors, []);
   console.log("App Shell state and keyboard checks passed");
 }
