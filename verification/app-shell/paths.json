@@ -3,6 +3,7 @@
  "cases": [
   {
    "id": "P235.T013.menu.Appearance0",
+   "parent": "P235.T013.click",
    "build": "d8acfc4",
    "steps": [
     {
@@ -16,7 +17,12 @@
      "action": "click|~Alex Morgan|380",
      "focus": "Language",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      15,
+      16
      ]
     },
     {
@@ -24,7 +30,12 @@
      "action": "hover|@Appearance|520",
      "focus": "Appearance",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      16,
+      17
      ]
     },
     {
@@ -52,7 +63,12 @@
      "action": "Enter|~Alex Morgan|380",
      "focus": "Language",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      15,
+      16
      ]
     },
     {
@@ -60,7 +76,12 @@
      "action": "key|ArrowDown|150",
      "focus": "Appearance",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      16,
+      17
      ]
     },
     {
@@ -68,6 +89,7 @@
      "action": "key|ArrowRight|420",
      "focus": "System",
      "diff": [
+      "focusIndex",
       "motion",
       "controls"
      ],
@@ -81,6 +103,10 @@
        "animation 160",
        "animation 280"
       ]
+     ],
+     "focusOrder": [
+      24,
+      25
      ]
     },
     {
@@ -88,7 +114,12 @@
      "action": "key|Home|150",
      "focus": "System",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      24,
+      25
      ]
     },
     {
@@ -96,7 +127,12 @@
      "action": "key|ArrowDown|170",
      "focus": "Light",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      25,
+      26
      ]
     },
     {
@@ -116,7 +152,12 @@
      "action": "Enter|~Alex Morgan|380",
      "focus": "Language",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      15,
+      16
      ]
     },
     {
@@ -124,6 +165,7 @@
      "action": "key|ArrowDown|150",
      "focus": "Appearance",
      "diff": [
+      "focusIndex",
       "motion",
       "controls"
      ],
@@ -137,6 +179,10 @@
        "color 91",
        "transform 180"
       ]
+     ],
+     "focusOrder": [
+      16,
+      17
      ]
     },
     {
@@ -144,7 +190,12 @@
      "action": "key|ArrowRight|420",
      "focus": "System",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      24,
+      25
      ]
     },
     {
@@ -152,7 +203,12 @@
      "action": "key|Escape|410",
      "focus": "Appearance",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      16,
+      17
      ]
     },
     {
@@ -166,6 +222,7 @@
   },
   {
    "id": "P235.T013.menu.Appearance1",
+   "parent": "P235.T013.click",
    "build": "d8acfc4",
    "steps": [
     {
@@ -179,7 +236,12 @@
      "action": "click|~Alex Morgan|380",
      "focus": "Language",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      15,
+      16
      ]
     },
     {
@@ -187,7 +249,12 @@
      "action": "hover|@Appearance|520",
      "focus": "Appearance",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      16,
+      17
      ]
     },
     {
@@ -215,7 +282,12 @@
      "action": "Enter|~Alex Morgan|380",
      "focus": "Language",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      15,
+      16
      ]
     },
     {
@@ -223,7 +295,12 @@
      "action": "key|ArrowDown|150",
      "focus": "Appearance",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      16,
+      17
      ]
     },
     {
@@ -231,7 +308,12 @@
      "action": "key|ArrowRight|420",
      "focus": "System",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      24,
+      25
      ]
     },
     {
@@ -239,7 +321,12 @@
      "action": "key|Home|150",
      "focus": "System",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      24,
+      25
      ]
     },
     {
@@ -247,7 +334,12 @@
      "action": "key|ArrowDown|170",
      "focus": "Light",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      25,
+      26
      ]
     },
     {
@@ -255,6 +347,7 @@
      "action": "key|ArrowDown|170",
      "focus": "Dark",
      "diff": [
+      "focusIndex",
       "motion",
       "controls"
      ],
@@ -266,6 +359,10 @@
       [
        "color 120"
       ]
+     ],
+     "focusOrder": [
+      26,
+      27
      ]
     },
     {
@@ -293,7 +390,12 @@
      "action": "Enter|~Alex Morgan|380",
      "focus": "Language",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      15,
+      16
      ]
     },
     {
@@ -301,7 +403,12 @@
      "action": "key|ArrowDown|150",
      "focus": "Appearance",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      16,
+      17
      ]
     },
     {
@@ -309,7 +416,12 @@
      "action": "key|ArrowRight|420",
      "focus": "System",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      24,
+      25
      ]
     },
     {
@@ -317,7 +429,12 @@
      "action": "key|Escape|410",
      "focus": "Appearance",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      16,
+      17
      ]
     },
     {
@@ -331,6 +448,7 @@
   },
   {
    "id": "P235.T013.menu.Appearance2",
+   "parent": "P235.T013.click",
    "build": "d8acfc4",
    "steps": [
     {
@@ -344,7 +462,12 @@
      "action": "click|~Alex Morgan|380",
      "focus": "Language",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      15,
+      16
      ]
     },
     {
@@ -352,7 +475,12 @@
      "action": "hover|@Appearance|520",
      "focus": "Appearance",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      16,
+      17
      ]
     },
     {
@@ -387,7 +515,12 @@
      "action": "Enter|~Alex Morgan|380",
      "focus": "Language",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      15,
+      16
      ]
     },
     {
@@ -395,7 +528,12 @@
      "action": "key|ArrowDown|150",
      "focus": "Appearance",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      16,
+      17
      ]
     },
     {
@@ -403,7 +541,12 @@
      "action": "key|ArrowRight|420",
      "focus": "System",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      24,
+      25
      ]
     },
     {
@@ -411,7 +554,12 @@
      "action": "key|Home|150",
      "focus": "System",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      24,
+      25
      ]
     },
     {
@@ -439,7 +587,12 @@
      "action": "Enter|~Alex Morgan|380",
      "focus": "Language",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      15,
+      16
      ]
     },
     {
@@ -447,7 +600,12 @@
      "action": "key|ArrowDown|150",
      "focus": "Appearance",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      16,
+      17
      ]
     },
     {
@@ -455,6 +613,7 @@
      "action": "key|ArrowRight|420",
      "focus": "System",
      "diff": [
+      "focusIndex",
       "motion",
       "controls"
      ],
@@ -468,6 +627,10 @@
        "animation 160",
        "animation 280"
       ]
+     ],
+     "focusOrder": [
+      24,
+      25
      ]
     },
     {
@@ -475,7 +638,12 @@
      "action": "key|Escape|410",
      "focus": "Appearance",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      16,
+      17
      ]
     },
     {
@@ -489,6 +657,7 @@
   },
   {
    "id": "P235.T013.menu.Language0",
+   "parent": "P235.T013.click",
    "build": "d8acfc4",
    "steps": [
     {
@@ -502,7 +671,12 @@
      "action": "click|~Alex Morgan|380",
      "focus": "Language",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      15,
+      16
      ]
     },
     {
@@ -510,7 +684,12 @@
      "action": "hover|@Language|520",
      "focus": "Language",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      15,
+      16
      ]
     },
     {
@@ -538,7 +717,12 @@
      "action": "Enter|~Alex Morgan|380",
      "focus": "Language",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      15,
+      16
      ]
     },
     {
@@ -546,7 +730,12 @@
      "action": "key|ArrowRight|420",
      "focus": "English",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      24,
+      25
      ]
     },
     {
@@ -554,7 +743,12 @@
      "action": "key|Home|150",
      "focus": "English",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      24,
+      25
      ]
     },
     {
@@ -562,7 +756,12 @@
      "action": "key|ArrowDown|170",
      "focus": "Deutsch",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      25,
+      26
      ]
     },
     {
@@ -582,7 +781,12 @@
      "action": "Enter|~Alex Morgan|380",
      "focus": "Language",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      15,
+      16
      ]
     },
     {
@@ -590,7 +794,12 @@
      "action": "key|ArrowRight|420",
      "focus": "English",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      24,
+      25
      ]
     },
     {
@@ -598,7 +807,12 @@
      "action": "key|Escape|410",
      "focus": "Language",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      15,
+      16
      ]
     },
     {
@@ -612,6 +826,7 @@
   },
   {
    "id": "P235.T013.menu.Language1",
+   "parent": "P235.T013.click",
    "build": "d8acfc4",
    "steps": [
     {
@@ -625,7 +840,12 @@
      "action": "click|~Alex Morgan|380",
      "focus": "Language",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      15,
+      16
      ]
     },
     {
@@ -633,7 +853,12 @@
      "action": "hover|@Language|520",
      "focus": "Language",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      15,
+      16
      ]
     },
     {
@@ -661,7 +886,12 @@
      "action": "Enter|~Alex Morgan|380",
      "focus": "Language",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      15,
+      16
      ]
     },
     {
@@ -669,7 +899,12 @@
      "action": "key|ArrowRight|420",
      "focus": "English",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      24,
+      25
      ]
     },
     {
@@ -677,7 +912,12 @@
      "action": "key|Home|150",
      "focus": "English",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      24,
+      25
      ]
     },
     {
@@ -685,7 +925,12 @@
      "action": "key|ArrowDown|170",
      "focus": "Deutsch",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      25,
+      26
      ]
     },
     {
@@ -693,7 +938,12 @@
      "action": "key|ArrowDown|170",
      "focus": "Français",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      26,
+      27
      ]
     },
     {
@@ -713,7 +963,12 @@
      "action": "Enter|~Alex Morgan|380",
      "focus": "Language",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      15,
+      16
      ]
     },
     {
@@ -721,7 +976,12 @@
      "action": "key|ArrowRight|420",
      "focus": "English",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      24,
+      25
      ]
     },
     {
@@ -729,7 +989,12 @@
      "action": "key|Escape|410",
      "focus": "Language",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      15,
+      16
      ]
     },
     {
@@ -743,6 +1008,7 @@
   },
   {
    "id": "P235.T013.menu.Language2",
+   "parent": "P235.T013.click",
    "build": "d8acfc4",
    "steps": [
     {
@@ -756,7 +1022,12 @@
      "action": "click|~Alex Morgan|380",
      "focus": "Language",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      15,
+      16
      ]
     },
     {
@@ -764,7 +1035,12 @@
      "action": "hover|@Language|520",
      "focus": "Language",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      15,
+      16
      ]
     },
     {
@@ -792,7 +1068,12 @@
      "action": "Enter|~Alex Morgan|380",
      "focus": "Language",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      15,
+      16
      ]
     },
     {
@@ -800,7 +1081,12 @@
      "action": "key|ArrowRight|420",
      "focus": "English",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      24,
+      25
      ]
     },
     {
@@ -808,7 +1094,12 @@
      "action": "key|Home|150",
      "focus": "English",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      24,
+      25
      ]
     },
     {
@@ -816,6 +1107,7 @@
      "action": "key|ArrowDown|170",
      "focus": "Deutsch",
      "diff": [
+      "focusIndex",
       "motion",
       "controls"
      ],
@@ -829,6 +1121,10 @@
        "color 63",
        "transform 180"
       ]
+     ],
+     "focusOrder": [
+      25,
+      26
      ]
     },
     {
@@ -836,6 +1132,7 @@
      "action": "key|ArrowDown|170",
      "focus": "Français",
      "diff": [
+      "focusIndex",
       "motion",
       "controls"
      ],
@@ -848,6 +1145,10 @@
        "color 60",
        "transform 180"
       ]
+     ],
+     "focusOrder": [
+      26,
+      27
      ]
     },
     {
@@ -855,7 +1156,12 @@
      "action": "key|ArrowDown|170",
      "focus": "Español",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      27,
+      28
      ]
     },
     {
@@ -875,7 +1181,12 @@
      "action": "Enter|~Alex Morgan|380",
      "focus": "Language",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      15,
+      16
      ]
     },
     {
@@ -883,7 +1194,12 @@
      "action": "key|ArrowRight|420",
      "focus": "English",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      24,
+      25
      ]
     },
     {
@@ -891,7 +1207,12 @@
      "action": "key|Escape|410",
      "focus": "Language",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      15,
+      16
      ]
     },
     {
@@ -905,6 +1226,7 @@
   },
   {
    "id": "P235.T013.menu.Language3",
+   "parent": "P235.T013.click",
    "build": "d8acfc4",
    "steps": [
     {
@@ -918,7 +1240,12 @@
      "action": "click|~Alex Morgan|380",
      "focus": "Language",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      15,
+      16
      ]
     },
     {
@@ -926,7 +1253,12 @@
      "action": "hover|@Language|520",
      "focus": "Language",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      15,
+      16
      ]
     },
     {
@@ -954,7 +1286,12 @@
      "action": "Enter|~Alex Morgan|380",
      "focus": "Language",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      15,
+      16
      ]
     },
     {
@@ -962,7 +1299,12 @@
      "action": "key|ArrowRight|420",
      "focus": "English",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      24,
+      25
      ]
     },
     {
@@ -970,7 +1312,12 @@
      "action": "key|Home|150",
      "focus": "English",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      24,
+      25
      ]
     },
     {
@@ -990,7 +1337,12 @@
      "action": "Enter|~Alex Morgan|380",
      "focus": "Language",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      15,
+      16
      ]
     },
     {
@@ -998,7 +1350,12 @@
      "action": "key|ArrowRight|420",
      "focus": "English",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      24,
+      25
      ]
     },
     {
@@ -1006,7 +1363,12 @@
      "action": "key|Escape|410",
      "focus": "Language",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      15,
+      16
      ]
     },
     {
@@ -1020,6 +1382,7 @@
   },
   {
    "id": "P235.T013.menu.accountReverse",
+   "parent": "P235.T013.click",
    "build": "d8acfc4",
    "steps": [
     {
@@ -1033,7 +1396,12 @@
      "action": "click|~Alex Morgan|650",
      "focus": "Language",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      15,
+      16
      ]
     },
     {
@@ -1041,7 +1409,12 @@
      "action": "hover|@Learn more|830",
      "focus": "Learn more",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      21,
+      22
      ]
     },
     {
@@ -1049,7 +1422,12 @@
      "action": "hover|@Language|840",
      "focus": "Language",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      15,
+      16
      ]
     },
     {
@@ -1057,7 +1435,12 @@
      "action": "hover|@Appearance|880",
      "focus": "Appearance",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      16,
+      17
      ]
     },
     {
@@ -1065,7 +1448,12 @@
      "action": "hover|@Learn more|850",
      "focus": "Learn more",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      21,
+      22
      ]
     },
     {
@@ -1079,6 +1467,7 @@
   },
   {
    "id": "P235.T000.menu.teamReverse",
+   "parent": "P235.T000.click",
    "build": "d8acfc4",
    "steps": [
     {
@@ -1092,7 +1481,12 @@
      "action": "click|affectui|690",
      "focus": "Invite people",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      2,
+      16
      ]
     },
     {
@@ -1100,7 +1494,12 @@
      "action": "hover|@Learn more|800",
      "focus": "Learn more",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      8,
+      22
      ]
     },
     {
@@ -1108,7 +1507,12 @@
      "action": "hover|@Switch workspace|880",
      "focus": "Switch workspace",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      9,
+      23
      ]
     },
     {
@@ -1116,7 +1520,12 @@
      "action": "hover|@Learn more|850",
      "focus": "Learn more",
      "diff": [
+      "focusIndex",
       "controls"
+     ],
+     "focusOrder": [
+      8,
+      22
      ]
     },
     {
@@ -1136,6 +1545,7 @@
   },
   {
    "id": "P235.T043.doc.block",
+   "parent": "P235.T043.type",
    "build": "a86aaa5",
    "steps": [
     {
@@ -1351,6 +1761,7 @@
   },
   {
    "id": "P235.T043.doc.inline",
+   "parent": "P235.T043.type",
    "build": "a86aaa5",
    "steps": [
     {
@@ -1500,6 +1911,7 @@
   },
   {
    "id": "P235.T043.doc.keyList",
+   "parent": "P235.T043.type",
    "build": "a86aaa5",
    "steps": [
     {
@@ -1661,6 +2073,7 @@
   },
   {
    "id": "P235.T043.doc.keys",
+   "parent": "P235.T043.type",
    "build": "a86aaa5",
    "steps": [
     {
@@ -1846,6 +2259,7 @@
   },
   {
    "id": "P235.T043.doc.link",
+   "parent": "P235.T043.type",
    "build": "a86aaa5",
    "steps": [
     {
@@ -2003,6 +2417,7 @@
   },
   {
    "id": "P235.T043.doc.lists",
+   "parent": "P235.T043.type",
    "build": "a86aaa5",
    "steps": [
     {
@@ -2176,6 +2591,7 @@
   },
   {
    "id": "P235.T043.doc.marks",
+   "parent": "P235.T043.type",
    "build": "a86aaa5",
    "steps": [
     {
@@ -2341,6 +2757,7 @@
   },
   {
    "id": "P235.T043.doc.returnTab",
+   "parent": "P235.T043.type",
    "build": "a86aaa5",
    "steps": [
     {
@@ -2583,6 +3000,7 @@
   },
   {
    "id": "P235.T043.doc.clearUndo",
+   "parent": "P235.T043.type",
    "build": "a86aaa5",
    "steps": [
     {
@@ -2787,6 +3205,7 @@
   },
   {
    "id": "P235.T043.doc.initialTitle",
+   "parent": "P235.T043.type",
    "build": "a86aaa5",
    "steps": [
     {
@@ -3002,6 +3421,7 @@
   },
   {
    "id": "P235.T043.doc.linkCancel",
+   "parent": "P235.T043.type",
    "build": "a86aaa5",
    "steps": [
     {
@@ -3138,6 +3558,7 @@
   },
   {
    "id": "P235.T030.grid.bounds",
+   "parent": "P235.T030.click",
    "build": "44b9c40",
    "steps": [
     {
@@ -3296,6 +3717,7 @@
   },
   {
    "id": "P235.T030.grid.columnLeft",
+   "parent": "P235.T030.click",
    "build": "44b9c40",
    "steps": [
     {
@@ -3326,14 +3748,20 @@
      "diff": [
       "weight"
      ],
-     "address": "C3"
+     "address": "C3",
+     "notice": [
+      "Column inserted left of B"
+     ]
     },
     {
      "i": 4,
      "action": "key:Control+z",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "C3"
+     "address": "C3",
+     "notice": [
+      "Undone"
+     ]
     },
     {
      "i": 5,
@@ -3342,14 +3770,20 @@
      "diff": [
       "weight"
      ],
-     "address": "C3"
+     "address": "C3",
+     "notice": [
+      "Redone"
+     ]
     },
     {
      "i": 6,
      "action": "key:Control+z",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "C3"
+     "address": "C3",
+     "notice": [
+      "Undone"
+     ]
     },
     {
      "i": 7,
@@ -3358,13 +3792,17 @@
      "diff": [
       "weight"
      ],
-     "address": "C3"
+     "address": "C3",
+     "notice": [
+      "Redone"
+     ]
     }
    ],
    "status": "불일치"
   },
   {
    "id": "P235.T030.grid.deleteColumn",
+   "parent": "P235.T030.click",
    "build": "44b9c40",
    "steps": [
     {
@@ -3393,41 +3831,57 @@
      "action": "menuAt:3",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "B3"
+     "address": "B3",
+     "notice": [
+      "Column B deleted"
+     ]
     },
     {
      "i": 4,
      "action": "key:Control+z",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "B3"
+     "address": "B3",
+     "notice": [
+      "Undone"
+     ]
     },
     {
      "i": 5,
      "action": "key:Control+y",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "B3"
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
     },
     {
      "i": 6,
      "action": "key:Control+z",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "B3"
+     "address": "B3",
+     "notice": [
+      "Undone"
+     ]
     },
     {
      "i": 7,
      "action": "key:Control+Shift+z",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "B3"
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
     }
    ],
    "status": "미검증"
   },
   {
    "id": "P235.T030.grid.deleteRow",
+   "parent": "P235.T030.click",
    "build": "44b9c40",
    "steps": [
     {
@@ -3456,41 +3910,57 @@
      "action": "menuAt:2",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "B3"
+     "address": "B3",
+     "notice": [
+      "Row 3 deleted"
+     ]
     },
     {
      "i": 4,
      "action": "key:Control+z",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "B3"
+     "address": "B3",
+     "notice": [
+      "Undone"
+     ]
     },
     {
      "i": 5,
      "action": "key:Control+y",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "B3"
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
     },
     {
      "i": 6,
      "action": "key:Control+z",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "B3"
+     "address": "B3",
+     "notice": [
+      "Undone"
+     ]
     },
     {
      "i": 7,
      "action": "key:Control+Shift+z",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "B3"
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
     }
    ],
    "status": "미검증"
   },
   {
    "id": "P235.T030.grid.edit",
+   "parent": "P235.T030.click",
    "build": "44b9c40",
    "steps": [
     {
@@ -3533,28 +4003,40 @@
      "action": "key:Control+z",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "B3"
+     "address": "B3",
+     "notice": [
+      "Undone"
+     ]
     },
     {
      "i": 6,
      "action": "key:Control+y",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "B3"
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
     },
     {
      "i": 7,
      "action": "key:Control+z",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "B3"
+     "address": "B3",
+     "notice": [
+      "Undone"
+     ]
     },
     {
      "i": 8,
      "action": "key:Control+Shift+z",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "B3"
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
     },
     {
      "i": 9,
@@ -3569,6 +4051,9 @@
       [
        "background-color 120 0 ease"
       ]
+     ],
+     "notice": [
+      "Undone"
      ]
     },
     {
@@ -3584,6 +4069,9 @@
       [
        "background-color 120 0 ease"
       ]
+     ],
+     "notice": [
+      "Redone"
      ]
     },
     {
@@ -3599,6 +4087,9 @@
       [
        "background-color 120 0 ease"
       ]
+     ],
+     "notice": [
+      "Redone"
      ]
     },
     {
@@ -3606,55 +4097,77 @@
      "action": "key:Control+a",
      "focus": "Edit B3",
      "diff": [],
-     "address": "B3"
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
     },
     {
      "i": 13,
      "action": "text:42",
      "focus": "Edit B3",
      "diff": [],
-     "address": "B3"
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
     },
     {
      "i": 14,
      "action": "key:Escape",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "B3"
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
     },
     {
      "i": 15,
      "action": "key:F2",
      "focus": "Edit B3",
      "diff": [],
-     "address": "B3"
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
     },
     {
      "i": 16,
      "action": "key:Control+a",
      "focus": "Edit B3",
      "diff": [],
-     "address": "B3"
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
     },
     {
      "i": 17,
      "action": "text:15",
      "focus": "Edit B3",
      "diff": [],
-     "address": "B3"
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
     },
     {
      "i": 18,
      "action": "key:Tab",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "C3"
+     "address": "C3",
+     "notice": [
+      "Redone"
+     ]
     }
    ],
    "status": "불일치"
   },
   {
    "id": "P235.T030.grid.format",
+   "parent": "P235.T030.click",
    "build": "44b9c40",
    "steps": [
     {
@@ -3683,7 +4196,10 @@
      "action": "radio:Percent",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "B2"
+     "address": "B2",
+     "notice": [
+      "Percent format"
+     ]
     },
     {
      "i": 4,
@@ -3707,6 +4223,9 @@
        "color 120 0 ease",
        "transform 180 0 cubic-bezier(0.22, 1, 0.36, 1)"
       ]
+     ],
+     "notice": [
+      "Percent format"
      ]
     },
     {
@@ -3714,7 +4233,10 @@
      "action": "radio:Currency",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "B2"
+     "address": "B2",
+     "notice": [
+      "Currency format"
+     ]
     },
     {
      "i": 6,
@@ -3738,6 +4260,9 @@
        "color 120 0 ease",
        "transform 180 0 cubic-bezier(0.22, 1, 0.36, 1)"
       ]
+     ],
+     "notice": [
+      "Currency format"
      ]
     },
     {
@@ -3745,42 +4270,60 @@
      "action": "radio:General",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "B2"
+     "address": "B2",
+     "notice": [
+      "General format"
+     ]
     },
     {
      "i": 8,
      "action": "button:Number format:350",
      "focus": "General",
      "diff": [],
-     "address": "B2"
+     "address": "B2",
+     "notice": [
+      "General format"
+     ]
     },
     {
      "i": 9,
      "action": "radio:Number",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "B2"
+     "address": "B2",
+     "notice": [
+      "Number format"
+     ]
     },
     {
      "i": 10,
      "action": "key:Control+z",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "B2"
+     "address": "B2",
+     "notice": [
+      "Undone"
+     ]
     },
     {
      "i": 11,
      "action": "key:Control+y",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "B2"
+     "address": "B2",
+     "notice": [
+      "Redone"
+     ]
     },
     {
      "i": 12,
      "action": "button:Bold",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "B2"
+     "address": "B2",
+     "notice": [
+      "Bold"
+     ]
     },
     {
      "i": 13,
@@ -3795,6 +4338,9 @@
        "background-color 120 0 ease"
       ],
       []
+     ],
+     "notice": [
+      "Not bold"
      ]
     }
    ],
@@ -3802,6 +4348,7 @@
   },
   {
    "id": "P235.T030.grid.formatKeys",
+   "parent": "P235.T030.click",
    "build": "44b9c40",
    "steps": [
     {
@@ -3896,6 +4443,9 @@
        "background-color 120 0 ease"
       ],
       []
+     ],
+     "notice": [
+      "General format"
      ]
     },
     {
@@ -3918,6 +4468,9 @@
        "animation 280 40 linear",
        "color 120 0 ease"
       ]
+     ],
+     "notice": [
+      "General format"
      ]
     },
     {
@@ -3933,6 +4486,9 @@
        "background-color 120 0 ease"
       ],
       []
+     ],
+     "notice": [
+      "General format"
      ]
     },
     {
@@ -3940,7 +4496,10 @@
      "action": "cell:B3",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "B3"
+     "address": "B3",
+     "notice": [
+      "General format"
+     ]
     },
     {
      "i": 11,
@@ -3955,6 +4514,9 @@
       [
        "color 80 0 ease"
       ]
+     ],
+     "notice": [
+      "General format"
      ]
     },
     {
@@ -3979,6 +4541,9 @@
        "background-color 120 0 ease",
        "color 120 0 ease"
       ]
+     ],
+     "notice": [
+      "General format"
      ]
     },
     {
@@ -3986,27 +4551,37 @@
      "action": "radio:Currency",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "B3:B4"
+     "address": "B3:B4",
+     "notice": [
+      "Currency format"
+     ]
     },
     {
      "i": 14,
      "action": "key:Control+z",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "B3:B4"
+     "address": "B3:B4",
+     "notice": [
+      "Undone"
+     ]
     },
     {
      "i": 15,
      "action": "key:Control+y",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "B3:B4"
+     "address": "B3:B4",
+     "notice": [
+      "Redone"
+     ]
     }
    ],
    "status": "불일치"
   },
   {
    "id": "P235.T030.grid.formula",
+   "parent": "P235.T030.click",
    "build": "44b9c40",
    "steps": [
     {
@@ -4035,63 +4610,90 @@
      "action": "key:Enter",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "D3"
+     "address": "D3",
+     "notice": [
+      "D2: 7,202"
+     ]
     },
     {
      "i": 4,
      "action": "key:Control+z",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "D3"
+     "address": "D3",
+     "notice": [
+      "Undone"
+     ]
     },
     {
      "i": 5,
      "action": "key:Control+y",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "D3"
+     "address": "D3",
+     "notice": [
+      "Redone"
+     ]
     },
     {
      "i": 6,
      "action": "key:Control+z",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "D3"
+     "address": "D3",
+     "notice": [
+      "Undone"
+     ]
     },
     {
      "i": 7,
      "action": "key:Control+Shift+z",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "D3"
+     "address": "D3",
+     "notice": [
+      "Redone"
+     ]
     },
     {
      "i": 8,
      "action": "cell:B2",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "B2"
+     "address": "B2",
+     "notice": [
+      "Redone"
+     ]
     },
     {
      "i": 9,
      "action": "contents:1500",
      "focus": "Contents of B2",
      "diff": [],
-     "address": "B2"
+     "address": "B2",
+     "notice": [
+      "Redone"
+     ]
     },
     {
      "i": 10,
      "action": "key:Enter",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "B3"
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
     },
     {
      "i": 11,
      "action": "cell:D2",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "D2"
+     "address": "D2",
+     "notice": [
+      "Redone"
+     ]
     },
     {
      "i": 12,
@@ -4113,6 +4715,9 @@
        "color 75 0 ease",
        "color 80 0 ease"
       ]
+     ],
+     "notice": [
+      "Redone"
      ]
     },
     {
@@ -4120,27 +4725,37 @@
      "action": "contents:333",
      "focus": "Contents of D6",
      "diff": [],
-     "address": "D6"
+     "address": "D6",
+     "notice": [
+      "Redone"
+     ]
     },
     {
      "i": 14,
      "action": "key:Escape",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "D6"
+     "address": "D6",
+     "notice": [
+      "Redone"
+     ]
     },
     {
      "i": 15,
      "action": "cell:D6",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "D6"
+     "address": "D6",
+     "notice": [
+      "Redone"
+     ]
     }
    ],
    "status": "불일치"
   },
   {
    "id": "P235.T030.grid.range",
+   "parent": "P235.T030.click",
    "build": "44b9c40",
    "steps": [
     {
@@ -4176,7 +4791,10 @@
      "action": "button:Bold",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "B2:C3"
+     "address": "B2:C3",
+     "notice": [
+      "Bold"
+     ]
     },
     {
      "i": 5,
@@ -4191,6 +4809,9 @@
        "background-color 120 0 ease"
       ],
       []
+     ],
+     "notice": [
+      "Undone"
      ]
     },
     {
@@ -4198,7 +4819,10 @@
      "action": "key:Control+y",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "B2:C3"
+     "address": "B2:C3",
+     "notice": [
+      "Redone"
+     ]
     },
     {
      "i": 7,
@@ -4219,6 +4843,9 @@
        "color 120 0 ease",
        "color 80 0 ease"
       ]
+     ],
+     "notice": [
+      "Redone"
      ]
     },
     {
@@ -4226,41 +4853,57 @@
      "action": "key:Control+a",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "A1:D6"
+     "address": "A1:D6",
+     "notice": [
+      "All cells selected"
+     ]
     },
     {
      "i": 9,
      "action": "key:Escape",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "A1:D6"
+     "address": "A1:D6",
+     "notice": [
+      "All cells selected"
+     ]
     },
     {
      "i": 10,
      "action": "cell:B0",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "B1:B10"
+     "address": "B1:B10",
+     "notice": [
+      "All cells selected"
+     ]
     },
     {
      "i": 11,
      "action": "cell:@3",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "A3:F3"
+     "address": "A3:F3",
+     "notice": [
+      "All cells selected"
+     ]
     },
     {
      "i": 12,
      "action": "cell:@0",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "A1:F10"
+     "address": "A1:F10",
+     "notice": [
+      "All cells selected"
+     ]
     }
    ],
    "status": "불일치"
   },
   {
    "id": "P235.T030.grid.reference",
+   "parent": "P235.T030.click",
    "build": "44b9c40",
    "steps": [
     {
@@ -4384,28 +5027,40 @@
      "action": "key:Enter",
      "focus": "Cell reference – type one to go there",
      "diff": [],
-     "address": "bad"
+     "address": "bad",
+     "notice": [
+      "Not a cell reference"
+     ]
     },
     {
      "i": 15,
      "action": "ref: B2 ",
      "focus": "Cell reference – type one to go there",
      "diff": [],
-     "address": " B2 "
+     "address": " B2 ",
+     "notice": [
+      "Not a cell reference"
+     ]
     },
     {
      "i": 16,
      "action": "key:Enter",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "B2"
+     "address": "B2",
+     "notice": [
+      "Not a cell reference"
+     ]
     },
     {
      "i": 17,
      "action": "ref:C5",
      "focus": "Cell reference – type one to go there",
      "diff": [],
-     "address": "C5"
+     "address": "C5",
+     "notice": [
+      "Not a cell reference"
+     ]
     },
     {
      "i": 18,
@@ -4422,6 +5077,9 @@
       [
        "box-shadow 89 0 ease"
       ]
+     ],
+     "notice": [
+      "Not a cell reference"
      ]
     }
    ],
@@ -4429,6 +5087,7 @@
   },
   {
    "id": "P235.T030.grid.rowAbove",
+   "parent": "P235.T030.click",
    "build": "44b9c40",
    "steps": [
     {
@@ -4457,41 +5116,57 @@
      "action": "menuAt:0",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "B4"
+     "address": "B4",
+     "notice": [
+      "Row inserted above 3"
+     ]
     },
     {
      "i": 4,
      "action": "key:Control+z",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "B4"
+     "address": "B4",
+     "notice": [
+      "Undone"
+     ]
     },
     {
      "i": 5,
      "action": "key:Control+y",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "B4"
+     "address": "B4",
+     "notice": [
+      "Redone"
+     ]
     },
     {
      "i": 6,
      "action": "key:Control+z",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "B4"
+     "address": "B4",
+     "notice": [
+      "Undone"
+     ]
     },
     {
      "i": 7,
      "action": "key:Control+Shift+z",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "B4"
+     "address": "B4",
+     "notice": [
+      "Redone"
+     ]
     }
    ],
    "status": "미검증"
   },
   {
    "id": "P235.T030.grid.rowKeys",
+   "parent": "P235.T030.click",
    "build": "44b9c40",
    "steps": [
     {
@@ -4555,8 +5230,8 @@
      "action": "key:Enter",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [
-      "weight",
-      "motion"
+      "motion",
+      "weight"
      ],
      "address": "D4",
      "motion": [
@@ -4569,6 +5244,9 @@
        "background-color 80 0 ease",
        "color 80 0 ease"
       ]
+     ],
+     "notice": [
+      "Column inserted left of C"
      ]
     },
     {
@@ -4576,15 +5254,18 @@
      "action": "button:Undo",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "D4"
+     "address": "D4",
+     "notice": [
+      "Undone"
+     ]
     },
     {
      "i": 10,
      "action": "button:Redo",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [
-      "weight",
-      "motion"
+      "motion",
+      "weight"
      ],
      "address": "D4",
      "motion": [
@@ -4592,6 +5273,9 @@
       [
        "background-color 120 0 ease"
       ]
+     ],
+     "notice": [
+      "Redone"
      ]
     }
    ],
@@ -4599,6 +5283,7 @@
   },
   {
    "id": "P235.T030.grid.sortA",
+   "parent": "P235.T030.click",
    "build": "44b9c40",
    "steps": [
     {
@@ -4620,48 +5305,67 @@
      "action": "button:~Sort A to Z",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "A2"
+     "address": "A2",
+     "notice": [
+      "Sorted by column A, A to Z"
+     ]
     },
     {
      "i": 3,
      "action": "key:Control+z",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "A2"
+     "address": "A2",
+     "notice": [
+      "Undone"
+     ]
     },
     {
      "i": 4,
      "action": "key:Control+y",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "A2"
+     "address": "A2",
+     "notice": [
+      "Redone"
+     ]
     },
     {
      "i": 5,
      "action": "button:~Sort Z to A",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "A2"
+     "address": "A2",
+     "notice": [
+      "Sorted by column A, Z to A"
+     ]
     },
     {
      "i": 6,
      "action": "key:Control+z",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "A2"
+     "address": "A2",
+     "notice": [
+      "Undone"
+     ]
     },
     {
      "i": 7,
      "action": "key:Control+Shift+z",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "A2"
+     "address": "A2",
+     "notice": [
+      "Redone"
+     ]
     }
    ],
    "status": "미검증"
   },
   {
    "id": "P235.T030.grid.sortB",
+   "parent": "P235.T030.click",
    "build": "44b9c40",
    "steps": [
     {
@@ -4683,28 +5387,40 @@
      "action": "button:~Sort Z to A",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "B2"
+     "address": "B2",
+     "notice": [
+      "Sorted by column B, Z to A"
+     ]
     },
     {
      "i": 3,
      "action": "cell:B2",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "B2"
+     "address": "B2",
+     "notice": [
+      "Sorted by column B, Z to A"
+     ]
     },
     {
      "i": 4,
      "action": "button:~Sort A to Z",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "B2"
+     "address": "B2",
+     "notice": [
+      "Sorted by column B, A to Z"
+     ]
     },
     {
      "i": 5,
      "action": "button:Undo",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [],
-     "address": "B2"
+     "address": "B2",
+     "notice": [
+      "Undone"
+     ]
     },
     {
      "i": 6,
@@ -4722,10 +5438,7076 @@
       [
        "background-color 120 0 ease"
       ]
+     ],
+     "notice": [
+      "Redone"
      ]
     }
    ],
    "status": "불일치"
+  },
+  {
+   "id": "P235.T030.advanced.cellPointer",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "dbl:A2",
+     "focus": "Edit A2",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 2,
+     "action": "key:End",
+     "focus": "Edit A2",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 3,
+     "action": "text:Q",
+     "focus": "Edit A2",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 4,
+     "action": "key:ArrowLeft",
+     "focus": "Edit A2",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 5,
+     "action": "key:ArrowDown",
+     "focus": "Edit A2",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 6,
+     "action": "key:Escape",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 7,
+     "action": "dbl:B2",
+     "focus": "Edit B2",
+     "diff": [],
+     "address": "B2"
+    },
+    {
+     "i": 8,
+     "action": "key:Control+a",
+     "focus": "Edit B2",
+     "diff": [],
+     "address": "B2"
+    },
+    {
+     "i": 9,
+     "action": "text:42",
+     "focus": "Edit B2",
+     "diff": [],
+     "address": "B2"
+    },
+    {
+     "i": 10,
+     "action": "key:Shift+Tab",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 11,
+     "action": "key:Control+z",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "A2",
+     "notice": [
+      "Undone"
+     ]
+    },
+    {
+     "i": 12,
+     "action": "key:Control+y",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "A2",
+     "notice": [
+      "Redone"
+     ]
+    }
+   ],
+   "status": "미검증"
+  },
+  {
+   "id": "P235.T030.advanced.cellTyping",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:B3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 2,
+     "action": "key:F2",
+     "focus": "Edit B3",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 3,
+     "action": "key:Control+a",
+     "focus": "Edit B3",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 4,
+     "action": "text:794",
+     "focus": "Edit B3",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 5,
+     "action": "key:ArrowLeft",
+     "focus": "Edit B3",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 6,
+     "action": "key:ArrowUp",
+     "focus": "Edit B3",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 7,
+     "action": "key:Escape",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 8,
+     "action": "cell:B3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 9,
+     "action": "key:6",
+     "focus": "Edit B3",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 10,
+     "action": "key:ArrowRight",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "C3"
+    },
+    {
+     "i": 11,
+     "action": "key:ArrowDown",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "C4"
+    },
+    {
+     "i": 12,
+     "action": "key:Escape",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "C4"
+    },
+    {
+     "i": 13,
+     "action": "cell:B3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 14,
+     "action": "key:7",
+     "focus": "Edit B3",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 15,
+     "action": "key:ArrowLeft",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "A3"
+    },
+    {
+     "i": 16,
+     "action": "key:Escape",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "A3"
+    }
+   ],
+   "status": "미검증"
+  },
+  {
+   "id": "P235.T030.advanced.clipboardCopy",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:B2",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2"
+    },
+    {
+     "i": 2,
+     "action": "key:Shift+ArrowRight",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2:C2"
+    },
+    {
+     "i": 3,
+     "action": "key:Shift+ArrowDown",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2:C3"
+    },
+    {
+     "i": 4,
+     "action": "clip:copy",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2:C3",
+     "notice": [
+      "Copied 4 cells"
+     ]
+    },
+    {
+     "i": 5,
+     "action": "cell:A7",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "A7",
+     "notice": [
+      "Copied 4 cells"
+     ]
+    },
+    {
+     "i": 6,
+     "action": "clip:paste",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "A7:B8",
+     "notice": [
+      "Pasted 4 cells"
+     ]
+    },
+    {
+     "i": 7,
+     "action": "key:Control+z",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "A7:B8",
+     "notice": [
+      "Undone"
+     ]
+    },
+    {
+     "i": 8,
+     "action": "key:Control+y",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "A7:B8",
+     "notice": [
+      "Redone"
+     ]
+    }
+   ],
+   "status": "미검증",
+   "synthetic": true
+  },
+  {
+   "id": "P235.T030.advanced.clipboardCut",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:B3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 2,
+     "action": "clip:cut",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Cut B3"
+     ]
+    },
+    {
+     "i": 3,
+     "action": "cell:C7",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "C7",
+     "notice": [
+      "Cut B3"
+     ]
+    },
+    {
+     "i": 4,
+     "action": "clip:paste",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "C7",
+     "notice": [
+      "Pasted 1 cell"
+     ]
+    },
+    {
+     "i": 5,
+     "action": "key:Control+z",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "C7",
+     "notice": [
+      "Undone"
+     ]
+    },
+    {
+     "i": 6,
+     "action": "key:Control+z",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "C7",
+     "notice": [
+      "Nothing to undo"
+     ]
+    },
+    {
+     "i": 7,
+     "action": "key:Control+y",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "C7",
+     "notice": [
+      "Redone"
+     ]
+    },
+    {
+     "i": 8,
+     "action": "key:Control+y",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "C7",
+     "notice": [
+      "Nothing to redo"
+     ]
+    }
+   ],
+   "status": "미검증",
+   "synthetic": true
+  },
+  {
+   "id": "P235.T030.advanced.clipboardRows",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:B7",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B7"
+    },
+    {
+     "i": 2,
+     "action": "clip:sample",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B7:C8",
+     "notice": [
+      "Pasted 4 cells"
+     ]
+    },
+    {
+     "i": 3,
+     "action": "key:Control+z",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B7:C8",
+     "notice": [
+      "Undone"
+     ]
+    },
+    {
+     "i": 4,
+     "action": "key:Control+y",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B7:C8",
+     "notice": [
+      "Redone"
+     ]
+    },
+    {
+     "i": 5,
+     "action": "cell:B7",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B7",
+     "notice": [
+      "Redone"
+     ]
+    },
+    {
+     "i": 6,
+     "action": "key:Shift+ArrowRight",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [
+      "motion"
+     ],
+     "address": "B7:C7",
+     "motion": [
+      [
+       "color 79 0 ease"
+      ],
+      [
+       "background-color 80 0 ease",
+       "color 80 0 ease"
+      ]
+     ],
+     "notice": [
+      "Redone"
+     ]
+    },
+    {
+     "i": 7,
+     "action": "clip:value",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B7",
+     "notice": [
+      "Pasted 1 cell"
+     ]
+    },
+    {
+     "i": 8,
+     "action": "key:Control+z",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B7",
+     "notice": [
+      "Undone"
+     ]
+    }
+   ],
+   "status": "불일치",
+   "synthetic": true
+  },
+  {
+   "id": "P235.T030.advanced.clipKeys",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:B2",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2"
+    },
+    {
+     "i": 2,
+     "action": "simkey:c",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2",
+     "notice": [
+      "Copied B2"
+     ]
+    },
+    {
+     "i": 3,
+     "action": "cell:B7",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B7",
+     "notice": [
+      "Copied B2"
+     ]
+    },
+    {
+     "i": 4,
+     "action": "simkey:v",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B7",
+     "notice": [
+      "Pasted 1 cell"
+     ]
+    },
+    {
+     "i": 5,
+     "action": "cell:B3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Pasted 1 cell"
+     ]
+    },
+    {
+     "i": 6,
+     "action": "simkey:x",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Cut B3"
+     ]
+    },
+    {
+     "i": 7,
+     "action": "cell:C7",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "C7",
+     "notice": [
+      "Cut B3"
+     ]
+    },
+    {
+     "i": 8,
+     "action": "simkey:v",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "C7",
+     "notice": [
+      "Pasted 1 cell"
+     ]
+    }
+   ],
+   "status": "미검증",
+   "synthetic": true
+  },
+  {
+   "id": "P235.T030.advanced.context",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:B3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 2,
+     "action": "right:B3",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 3,
+     "action": "key:Escape",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 4,
+     "action": "right:C4",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "C4"
+    },
+    {
+     "i": 5,
+     "action": "key:Escape",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "C4"
+    },
+    {
+     "i": 6,
+     "action": "key:Shift+F10",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "C4"
+    },
+    {
+     "i": 7,
+     "action": "key:Escape",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "C4"
+    },
+    {
+     "i": 8,
+     "action": "right:B0",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B1:B10"
+    },
+    {
+     "i": 9,
+     "action": "key:Escape",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B1:B10"
+    },
+    {
+     "i": 10,
+     "action": "right:@2",
+     "focus": "BODY",
+     "diff": [
+      "focus",
+      "menu"
+     ],
+     "address": "A2:F2",
+     "localFocus": "Cut Ctrl+X"
+    },
+    {
+     "i": 11,
+     "action": "key:Escape",
+     "focus": "BODY",
+     "diff": [
+      "focus",
+      "input"
+     ],
+     "address": "A2:F2",
+     "localFocus": "q3-launch-budget.csv, sheet"
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T030.advanced.drag",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "drag:A2-C4",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "A2:C4"
+    },
+    {
+     "i": 2,
+     "action": "drag:C4-A2",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "A2:C4"
+    },
+    {
+     "i": 3,
+     "action": "drag:B2-B5",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2:B5"
+    },
+    {
+     "i": 4,
+     "action": "drag:A3-C3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "A3:C3"
+    },
+    {
+     "i": 5,
+     "action": "cell:B2",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2"
+    },
+    {
+     "i": 6,
+     "action": "shift:C5",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2:C5"
+    },
+    {
+     "i": 7,
+     "action": "key:Escape",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2:C5"
+    },
+    {
+     "i": 8,
+     "action": "key:Delete",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2:C5",
+     "notice": [
+      "Cleared"
+     ]
+    },
+    {
+     "i": 9,
+     "action": "key:Control+z",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2:C5",
+     "notice": [
+      "Undone"
+     ]
+    },
+    {
+     "i": 10,
+     "action": "key:Control+y",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2:C5",
+     "notice": [
+      "Redone"
+     ]
+    }
+   ],
+   "status": "미검증"
+  },
+  {
+   "id": "P235.T030.advanced.dragHeader",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "drag:A0-C0",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [
+      "motion"
+     ],
+     "address": "A1:C10",
+     "motion": [
+      [
+       "background-color 120 0 ease",
+       "background-color 80 0 ease",
+       "color 120 0 ease",
+       "color 80 0 ease",
+       "opacity 120 0 ease",
+       "opacity 21 0 ease",
+       "opacity 22 0 ease"
+      ],
+      [
+       "background-color 120 0 ease",
+       "background-color 80 0 ease",
+       "color 120 0 ease",
+       "color 80 0 ease"
+      ]
+     ]
+    },
+    {
+     "i": 2,
+     "action": "drag:@2-@5",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "A2:F5"
+    },
+    {
+     "i": 3,
+     "action": "cell:B2",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2"
+    },
+    {
+     "i": 4,
+     "action": "key:Shift+ArrowDown",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2:B3"
+    },
+    {
+     "i": 5,
+     "action": "shift:C4",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2:C4"
+    },
+    {
+     "i": 6,
+     "action": "key:Shift+ArrowLeft",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2:B4"
+    },
+    {
+     "i": 7,
+     "action": "key:Escape",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2:B4"
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T030.advanced.formulaA",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:E2",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "E2"
+    },
+    {
+     "i": 2,
+     "action": "contents:=1/0",
+     "focus": "Contents of E2",
+     "diff": [],
+     "address": "E2"
+    },
+    {
+     "i": 3,
+     "action": "key:Enter",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "E3",
+     "notice": [
+      "E2: #DIV/0!"
+     ]
+    },
+    {
+     "i": 4,
+     "action": "cell:E2",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "E2",
+     "notice": [
+      "E2: #DIV/0!"
+     ]
+    },
+    {
+     "i": 5,
+     "action": "cell:E2",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "E2",
+     "notice": [
+      "E2: #DIV/0!"
+     ]
+    },
+    {
+     "i": 6,
+     "action": "contents:=1+2*3",
+     "focus": "Contents of E2",
+     "diff": [],
+     "address": "E2",
+     "notice": [
+      "E2: #DIV/0!"
+     ]
+    },
+    {
+     "i": 7,
+     "action": "key:Enter",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "E3",
+     "notice": [
+      "E2: 7"
+     ]
+    },
+    {
+     "i": 8,
+     "action": "cell:E2",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "E2",
+     "notice": [
+      "E2: 7"
+     ]
+    },
+    {
+     "i": 9,
+     "action": "cell:E2",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "E2",
+     "notice": [
+      "E2: 7"
+     ]
+    },
+    {
+     "i": 10,
+     "action": "contents:=(1+2)*3",
+     "focus": "Contents of E2",
+     "diff": [],
+     "address": "E2",
+     "notice": [
+      "E2: 7"
+     ]
+    },
+    {
+     "i": 11,
+     "action": "key:Enter",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "E3",
+     "notice": [
+      "E2: 9"
+     ]
+    },
+    {
+     "i": 12,
+     "action": "cell:E2",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "E2",
+     "notice": [
+      "E2: 9"
+     ]
+    },
+    {
+     "i": 13,
+     "action": "cell:E2",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "E2",
+     "notice": [
+      "E2: 9"
+     ]
+    },
+    {
+     "i": 14,
+     "action": "contents:=B2/0",
+     "focus": "Contents of E2",
+     "diff": [],
+     "address": "E2",
+     "notice": [
+      "E2: 9"
+     ]
+    },
+    {
+     "i": 15,
+     "action": "key:Enter",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "E3",
+     "notice": [
+      "E2: #DIV/0!"
+     ]
+    },
+    {
+     "i": 16,
+     "action": "cell:E2",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "E2",
+     "notice": [
+      "E2: #DIV/0!"
+     ]
+    }
+   ],
+   "status": "미검증"
+  },
+  {
+   "id": "P235.T030.advanced.formulaB",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:E2",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "E2"
+    },
+    {
+     "i": 2,
+     "action": "contents:=AVERAGE(B2%3AB5)",
+     "focus": "Contents of E2",
+     "diff": [],
+     "address": "E2"
+    },
+    {
+     "i": 3,
+     "action": "key:Enter",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "E3",
+     "notice": [
+      "E2: 1,200"
+     ]
+    },
+    {
+     "i": 4,
+     "action": "cell:E2",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "E2",
+     "notice": [
+      "E2: 1,200"
+     ]
+    },
+    {
+     "i": 5,
+     "action": "cell:E2",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "E2",
+     "notice": [
+      "E2: 1,200"
+     ]
+    },
+    {
+     "i": 6,
+     "action": "contents:=SUM(B2%3AB5)",
+     "focus": "Contents of E2",
+     "diff": [],
+     "address": "E2",
+     "notice": [
+      "E2: 1,200"
+     ]
+    },
+    {
+     "i": 7,
+     "action": "key:Enter",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "E3",
+     "notice": [
+      "E2: 4,800"
+     ]
+    },
+    {
+     "i": 8,
+     "action": "cell:E2",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "E2",
+     "notice": [
+      "E2: 4,800"
+     ]
+    },
+    {
+     "i": 9,
+     "action": "cell:E2",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "E2",
+     "notice": [
+      "E2: 4,800"
+     ]
+    },
+    {
+     "i": 10,
+     "action": "contents:=MAX(B2%3AB5)",
+     "focus": "Contents of E2",
+     "diff": [],
+     "address": "E2",
+     "notice": [
+      "E2: 4,800"
+     ]
+    },
+    {
+     "i": 11,
+     "action": "key:Enter",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "E3",
+     "notice": [
+      "E2: 2,500"
+     ]
+    },
+    {
+     "i": 12,
+     "action": "cell:E2",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "E2",
+     "notice": [
+      "E2: 2,500"
+     ]
+    },
+    {
+     "i": 13,
+     "action": "cell:E2",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "E2",
+     "notice": [
+      "E2: 2,500"
+     ]
+    },
+    {
+     "i": 14,
+     "action": "contents:=B2+C2*2",
+     "focus": "Contents of E2",
+     "diff": [],
+     "address": "E2",
+     "notice": [
+      "E2: 2,500"
+     ]
+    },
+    {
+     "i": 15,
+     "action": "key:Enter",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "E3",
+     "notice": [
+      "E2: 1,212"
+     ]
+    },
+    {
+     "i": 16,
+     "action": "cell:E2",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "E2",
+     "notice": [
+      "E2: 1,212"
+     ]
+    }
+   ],
+   "status": "미검증"
+  },
+  {
+   "id": "P235.T030.advanced.formulaBar",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:B3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 2,
+     "action": "contents:9",
+     "focus": "Contents of B3",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 3,
+     "action": "key:ArrowLeft",
+     "focus": "Contents of B3",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 4,
+     "action": "key:ArrowDown",
+     "focus": "Contents of B3",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 5,
+     "action": "key:Escape",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 6,
+     "action": "cell:B3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 7,
+     "action": "contents:100",
+     "focus": "Contents of B3",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 8,
+     "action": "cell:C3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "C3"
+    },
+    {
+     "i": 9,
+     "action": "key:Control+z",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "C3",
+     "notice": [
+      "Undone"
+     ]
+    },
+    {
+     "i": 10,
+     "action": "key:Control+y",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "C3",
+     "notice": [
+      "Redone"
+     ]
+    },
+    {
+     "i": 11,
+     "action": "cell:D3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "D3",
+     "notice": [
+      "Redone"
+     ]
+    },
+    {
+     "i": 12,
+     "action": "key:F2",
+     "focus": "Edit D3",
+     "diff": [],
+     "address": "D3",
+     "notice": [
+      "Redone"
+     ]
+    },
+    {
+     "i": 13,
+     "action": "key:End",
+     "focus": "Edit D3",
+     "diff": [],
+     "address": "D3",
+     "notice": [
+      "Redone"
+     ]
+    },
+    {
+     "i": 14,
+     "action": "text:+1",
+     "focus": "Edit D3",
+     "diff": [],
+     "address": "D3",
+     "notice": [
+      "Redone"
+     ]
+    },
+    {
+     "i": 15,
+     "action": "key:Escape",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "D3",
+     "notice": [
+      "Redone"
+     ]
+    }
+   ],
+   "status": "미검증"
+  },
+  {
+   "id": "P235.T030.advanced.formulaC",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:E2",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "E2"
+    },
+    {
+     "i": 2,
+     "action": "contents:=ZZ99",
+     "focus": "Contents of E2",
+     "diff": [],
+     "address": "E2"
+    },
+    {
+     "i": 3,
+     "action": "key:Enter",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "E3",
+     "notice": [
+      "E2: 0"
+     ]
+    },
+    {
+     "i": 4,
+     "action": "cell:E2",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "E2",
+     "notice": [
+      "E2: 0"
+     ]
+    },
+    {
+     "i": 5,
+     "action": "cell:E2",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "E2",
+     "notice": [
+      "E2: 0"
+     ]
+    },
+    {
+     "i": 6,
+     "action": "contents:=1+",
+     "focus": "Contents of E2",
+     "diff": [],
+     "address": "E2",
+     "notice": [
+      "E2: 0"
+     ]
+    },
+    {
+     "i": 7,
+     "action": "key:Enter",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "E3",
+     "notice": [
+      "E2: #NAME?"
+     ]
+    },
+    {
+     "i": 8,
+     "action": "cell:E2",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "E2",
+     "notice": [
+      "E2: #NAME?"
+     ]
+    },
+    {
+     "i": 9,
+     "action": "cell:E2",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "E2",
+     "notice": [
+      "E2: #NAME?"
+     ]
+    },
+    {
+     "i": 10,
+     "action": "contents:=SUM(",
+     "focus": "Contents of E2",
+     "diff": [],
+     "address": "E2",
+     "notice": [
+      "E2: #NAME?"
+     ]
+    },
+    {
+     "i": 11,
+     "action": "key:Enter",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "E3",
+     "notice": [
+      "E2: #NAME?"
+     ]
+    },
+    {
+     "i": 12,
+     "action": "cell:E2",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "E2",
+     "notice": [
+      "E2: #NAME?"
+     ]
+    },
+    {
+     "i": 13,
+     "action": "cell:E2",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "E2",
+     "notice": [
+      "E2: #NAME?"
+     ]
+    },
+    {
+     "i": 14,
+     "action": "contents:=E2",
+     "focus": "Contents of E2",
+     "diff": [],
+     "address": "E2",
+     "notice": [
+      "E2: #NAME?"
+     ]
+    },
+    {
+     "i": 15,
+     "action": "key:Enter",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "E3",
+     "notice": [
+      "E2: #REF!"
+     ]
+    },
+    {
+     "i": 16,
+     "action": "cell:E2",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "E2",
+     "notice": [
+      "E2: #REF!"
+     ]
+    }
+   ],
+   "status": "미검증"
+  },
+  {
+   "id": "P235.T030.actions.kbAtoZbyB",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:B3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 2,
+     "action": "key:Shift+F10:470",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 3,
+     "action": "key:End:180",
+     "focus": "Format",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 4,
+     "action": "key:ArrowUp:190",
+     "focus": "Sort",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 5,
+     "action": "key:ArrowRight:450",
+     "focus": "A to Z by B",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 6,
+     "action": "activate:A to Z by B:420",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Sorted by column B, A to Z"
+     ]
+    },
+    {
+     "i": 7,
+     "action": "key:Control+z:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Undone"
+     ]
+    },
+    {
+     "i": 8,
+     "action": "key:Control+y:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
+    }
+   ],
+   "status": "미검증"
+  },
+  {
+   "id": "P235.T030.actions.kbBold",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:B3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 2,
+     "action": "key:Shift+F10:470",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 3,
+     "action": "key:End:180",
+     "focus": "Format",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 4,
+     "action": "key:ArrowRight:450",
+     "focus": "Bold Ctrl+B",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 5,
+     "action": "activate:Bold:420",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Bold"
+     ]
+    },
+    {
+     "i": 6,
+     "action": "key:Control+z:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Undone"
+     ]
+    },
+    {
+     "i": 7,
+     "action": "key:Control+y:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
+    }
+   ],
+   "status": "미검증"
+  },
+  {
+   "id": "P235.T030.actions.kbClearcontents",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:B3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 2,
+     "action": "key:Shift+F10:470",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 3,
+     "action": "key:End:180",
+     "focus": "Format",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 4,
+     "action": "key:ArrowUp:190",
+     "focus": "Sort",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 5,
+     "action": "key:ArrowUp:190",
+     "focus": "Delete",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 6,
+     "action": "key:ArrowRight:450",
+     "focus": "Clear contents ⌫",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 7,
+     "action": "activate:Clear contents:420",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Cleared"
+     ]
+    },
+    {
+     "i": 8,
+     "action": "key:Control+z:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Undone"
+     ]
+    },
+    {
+     "i": 9,
+     "action": "key:Control+y:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
+    }
+   ],
+   "status": "미검증"
+  },
+  {
+   "id": "P235.T030.actions.kbColumnleft",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:B3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 2,
+     "action": "key:Shift+F10:470",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 3,
+     "action": "key:End:180",
+     "focus": "Format",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 4,
+     "action": "key:ArrowUp:190",
+     "focus": "Sort",
+     "diff": [
+      "motion"
+     ],
+     "address": "B3",
+     "motion": [
+      [
+       "background-color 120 0 ease",
+       "color 105 0 ease",
+       "color 120 0 ease"
+      ],
+      [
+       "background-color 120 0 ease",
+       "color 106 0 ease",
+       "color 120 0 ease"
+      ]
+     ]
+    },
+    {
+     "i": 5,
+     "action": "key:ArrowUp:190",
+     "focus": "Delete",
+     "diff": [
+      "motion"
+     ],
+     "address": "B3",
+     "motion": [
+      [
+       "background-color 120 0 ease",
+       "color 120 0 ease"
+      ],
+      [
+       "background-color 115 0 ease",
+       "background-color 120 0 ease",
+       "color 115 0 ease",
+       "color 120 0 ease"
+      ]
+     ]
+    },
+    {
+     "i": 6,
+     "action": "key:ArrowUp:190",
+     "focus": "Insert",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 7,
+     "action": "key:ArrowRight:450",
+     "focus": "Row above",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 8,
+     "action": "key:ArrowDown:165",
+     "focus": "Row below",
+     "diff": [
+      "motion"
+     ],
+     "address": "B3",
+     "motion": [
+      [
+       "background-color 120 0 ease",
+       "color 120 0 ease"
+      ],
+      [
+       "background-color 120 0 ease",
+       "color 105 0 ease",
+       "color 120 0 ease"
+      ]
+     ]
+    },
+    {
+     "i": 9,
+     "action": "key:ArrowDown:165",
+     "focus": "Column left",
+     "diff": [
+      "motion"
+     ],
+     "address": "B3",
+     "motion": [
+      [],
+      [
+       "background-color 120 0 ease",
+       "color 120 0 ease"
+      ]
+     ]
+    },
+    {
+     "i": 10,
+     "action": "activate:Column left:420",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "C3",
+     "notice": [
+      "Column inserted left of B"
+     ]
+    },
+    {
+     "i": 11,
+     "action": "key:Control+z:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "C3",
+     "notice": [
+      "Undone"
+     ]
+    },
+    {
+     "i": 12,
+     "action": "key:Control+y:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "C3",
+     "notice": [
+      "Redone"
+     ]
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T030.actions.kbColumnright",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:B3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 2,
+     "action": "key:Shift+F10:470",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 3,
+     "action": "key:End:180",
+     "focus": "Format",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 4,
+     "action": "key:ArrowUp:190",
+     "focus": "Sort",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 5,
+     "action": "key:ArrowUp:190",
+     "focus": "Delete",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 6,
+     "action": "key:ArrowUp:190",
+     "focus": "Insert",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 7,
+     "action": "key:ArrowRight:450",
+     "focus": "Row above",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 8,
+     "action": "key:ArrowDown:165",
+     "focus": "Row below",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 9,
+     "action": "key:ArrowDown:165",
+     "focus": "Column left",
+     "diff": [
+      "motion"
+     ],
+     "address": "B3",
+     "motion": [
+      [
+       "background-color 120 0 ease",
+       "color 112 0 ease",
+       "color 120 0 ease"
+      ],
+      [
+       "background-color 120 0 ease",
+       "color 120 0 ease"
+      ]
+     ]
+    },
+    {
+     "i": 10,
+     "action": "key:ArrowDown:165",
+     "focus": "Column right",
+     "diff": [
+      "motion"
+     ],
+     "address": "B3",
+     "motion": [
+      [
+       "background-color 105 0 ease",
+       "background-color 120 0 ease",
+       "color 105 0 ease",
+       "color 120 0 ease"
+      ],
+      [
+       "background-color 120 0 ease",
+       "color 120 0 ease"
+      ]
+     ]
+    },
+    {
+     "i": 11,
+     "action": "activate:Column right:420",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Column inserted right of B"
+     ]
+    },
+    {
+     "i": 12,
+     "action": "key:Control+z:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Undone"
+     ]
+    },
+    {
+     "i": 13,
+     "action": "key:Control+y:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T030.actions.kbCurrency",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:B3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 2,
+     "action": "key:Shift+F10:470",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 3,
+     "action": "key:End:180",
+     "focus": "Format",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 4,
+     "action": "key:ArrowRight:450",
+     "focus": "Bold Ctrl+B",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 5,
+     "action": "key:ArrowDown:165",
+     "focus": "General",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 6,
+     "action": "key:ArrowDown:165",
+     "focus": "Number",
+     "diff": [
+      "motion"
+     ],
+     "address": "B3",
+     "motion": [
+      [
+       "background-color 120 0 ease",
+       "color 120 0 ease"
+      ],
+      [
+       "background-color 120 0 ease",
+       "color 105 0 ease",
+       "color 120 0 ease"
+      ]
+     ]
+    },
+    {
+     "i": 7,
+     "action": "key:ArrowDown:165",
+     "focus": "Percent",
+     "diff": [
+      "motion"
+     ],
+     "address": "B3",
+     "motion": [
+      [
+       "background-color 120 0 ease",
+       "background-color 88 0 ease",
+       "color 120 0 ease",
+       "color 88 0 ease"
+      ],
+      [
+       "background-color 120 0 ease",
+       "color 120 0 ease"
+      ]
+     ]
+    },
+    {
+     "i": 8,
+     "action": "key:ArrowDown:165",
+     "focus": "Currency",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 9,
+     "action": "activate:Currency:420",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Currency format"
+     ]
+    },
+    {
+     "i": 10,
+     "action": "key:Control+z:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Undone"
+     ]
+    },
+    {
+     "i": 11,
+     "action": "key:Control+y:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T030.actions.kbDeletecolumn",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:B3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 2,
+     "action": "key:Shift+F10:470",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 3,
+     "action": "key:End:180",
+     "focus": "Format",
+     "diff": [
+      "motion"
+     ],
+     "address": "B3",
+     "motion": [
+      [],
+      [
+       "background-color 120 0 ease",
+       "color 120 0 ease"
+      ]
+     ]
+    },
+    {
+     "i": 4,
+     "action": "key:ArrowUp:190",
+     "focus": "Sort",
+     "diff": [
+      "motion"
+     ],
+     "address": "B3",
+     "motion": [
+      [
+       "background-color 120 0 ease",
+       "color 115 0 ease",
+       "color 120 0 ease"
+      ],
+      []
+     ]
+    },
+    {
+     "i": 5,
+     "action": "key:ArrowUp:190",
+     "focus": "Delete",
+     "diff": [
+      "motion"
+     ],
+     "address": "B3",
+     "motion": [
+      [
+       "background-color 120 0 ease",
+       "color 120 0 ease"
+      ],
+      [
+       "background-color 120 0 ease",
+       "color 120 0 ease",
+       "color 22 0 ease"
+      ]
+     ]
+    },
+    {
+     "i": 6,
+     "action": "key:ArrowRight:450",
+     "focus": "Clear contents ⌫",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 7,
+     "action": "key:ArrowDown:165",
+     "focus": "Delete row",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 8,
+     "action": "key:ArrowDown:165",
+     "focus": "Delete column",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 9,
+     "action": "activate:Delete column:420",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Column B deleted"
+     ]
+    },
+    {
+     "i": 10,
+     "action": "key:Control+z:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Undone"
+     ]
+    },
+    {
+     "i": 11,
+     "action": "key:Control+y:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T030.actions.kbDeleterow",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:B3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 2,
+     "action": "key:Shift+F10:470",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 3,
+     "action": "key:End:180",
+     "focus": "Format",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 4,
+     "action": "key:ArrowUp:190",
+     "focus": "Sort",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 5,
+     "action": "key:ArrowUp:190",
+     "focus": "Delete",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 6,
+     "action": "key:ArrowRight:450",
+     "focus": "Clear contents ⌫",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 7,
+     "action": "key:ArrowDown:165",
+     "focus": "Delete row",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 8,
+     "action": "activate:Delete row:420",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Row 3 deleted"
+     ]
+    },
+    {
+     "i": 9,
+     "action": "key:Control+z:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Undone"
+     ]
+    },
+    {
+     "i": 10,
+     "action": "key:Control+y:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
+    }
+   ],
+   "status": "미검증"
+  },
+  {
+   "id": "P235.T030.actions.kbGeneral",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:B3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 2,
+     "action": "key:Shift+F10:470",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 3,
+     "action": "key:End:180",
+     "focus": "Format",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 4,
+     "action": "key:ArrowRight:450",
+     "focus": "Bold Ctrl+B",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 5,
+     "action": "key:ArrowDown:165",
+     "focus": "General",
+     "diff": [
+      "motion"
+     ],
+     "address": "B3",
+     "motion": [
+      [
+       "background-color 120 0 ease",
+       "color 120 0 ease"
+      ],
+      []
+     ]
+    },
+    {
+     "i": 6,
+     "action": "activate:General:420",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "General format"
+     ]
+    },
+    {
+     "i": 7,
+     "action": "key:Control+z:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Undone"
+     ]
+    },
+    {
+     "i": 8,
+     "action": "key:Control+y:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T030.actions.kbNumber",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:B3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 2,
+     "action": "key:Shift+F10:470",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 3,
+     "action": "key:End:180",
+     "focus": "Format",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 4,
+     "action": "key:ArrowRight:450",
+     "focus": "Bold Ctrl+B",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 5,
+     "action": "key:ArrowDown:165",
+     "focus": "General",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 6,
+     "action": "key:ArrowDown:165",
+     "focus": "Number",
+     "diff": [
+      "motion"
+     ],
+     "address": "B3",
+     "motion": [
+      [],
+      [
+       "background-color 120 0 ease",
+       "color 120 0 ease"
+      ]
+     ]
+    },
+    {
+     "i": 7,
+     "action": "activate:Number:420",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Number format"
+     ]
+    },
+    {
+     "i": 8,
+     "action": "key:Control+z:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Undone"
+     ]
+    },
+    {
+     "i": 9,
+     "action": "key:Control+y:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T030.actions.kbPercent",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:B3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 2,
+     "action": "key:Shift+F10:470",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 3,
+     "action": "key:End:180",
+     "focus": "Format",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 4,
+     "action": "key:ArrowRight:450",
+     "focus": "Bold Ctrl+B",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 5,
+     "action": "key:ArrowDown:165",
+     "focus": "General",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 6,
+     "action": "key:ArrowDown:165",
+     "focus": "Number",
+     "diff": [
+      "motion"
+     ],
+     "address": "B3",
+     "motion": [
+      [
+       "background-color 120 0 ease",
+       "color 120 0 ease"
+      ],
+      [
+       "background-color 120 0 ease",
+       "color 105 0 ease",
+       "color 120 0 ease"
+      ]
+     ]
+    },
+    {
+     "i": 7,
+     "action": "key:ArrowDown:165",
+     "focus": "Percent",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 8,
+     "action": "activate:Percent:420",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Percent format"
+     ]
+    },
+    {
+     "i": 9,
+     "action": "key:Control+z:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Undone"
+     ]
+    },
+    {
+     "i": 10,
+     "action": "key:Control+y:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T030.actions.kbRowabove",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:B3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 2,
+     "action": "key:Shift+F10:470",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 3,
+     "action": "key:End:180",
+     "focus": "Format",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 4,
+     "action": "key:ArrowUp:190",
+     "focus": "Sort",
+     "diff": [
+      "motion"
+     ],
+     "address": "B3",
+     "motion": [
+      [],
+      [
+       "background-color 120 0 ease",
+       "color 120 0 ease"
+      ]
+     ]
+    },
+    {
+     "i": 5,
+     "action": "key:ArrowUp:190",
+     "focus": "Delete",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 6,
+     "action": "key:ArrowUp:190",
+     "focus": "Insert",
+     "diff": [
+      "motion"
+     ],
+     "address": "B3",
+     "motion": [
+      [
+       "background-color 120 0 ease",
+       "color 120 0 ease"
+      ],
+      []
+     ]
+    },
+    {
+     "i": 7,
+     "action": "key:ArrowRight:450",
+     "focus": "Row above",
+     "diff": [
+      "motion"
+     ],
+     "address": "B3",
+     "motion": [
+      [
+       "background-color 120 0 ease",
+       "color 120 0 ease"
+      ],
+      [
+       "background-color 120 0 ease",
+       "color 106 0 ease",
+       "color 120 0 ease"
+      ]
+     ]
+    },
+    {
+     "i": 8,
+     "action": "activate:Row above:420",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B4",
+     "notice": [
+      "Row inserted above 3"
+     ]
+    },
+    {
+     "i": 9,
+     "action": "key:Control+z:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B4",
+     "notice": [
+      "Undone"
+     ]
+    },
+    {
+     "i": 10,
+     "action": "key:Control+y:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B4",
+     "notice": [
+      "Redone"
+     ]
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T030.actions.kbRowbelow",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:B3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 2,
+     "action": "key:Shift+F10:470",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 3,
+     "action": "key:End:180",
+     "focus": "Format",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 4,
+     "action": "key:ArrowUp:190",
+     "focus": "Sort",
+     "diff": [
+      "motion"
+     ],
+     "address": "B3",
+     "motion": [
+      [
+       "background-color 120 0 ease",
+       "color 120 0 ease"
+      ],
+      []
+     ]
+    },
+    {
+     "i": 5,
+     "action": "key:ArrowUp:190",
+     "focus": "Delete",
+     "diff": [
+      "motion"
+     ],
+     "address": "B3",
+     "motion": [
+      [
+       "background-color 120 0 ease",
+       "color 120 0 ease"
+      ],
+      [
+       "background-color 120 0 ease",
+       "color 106 0 ease",
+       "color 120 0 ease"
+      ]
+     ]
+    },
+    {
+     "i": 6,
+     "action": "key:ArrowUp:190",
+     "focus": "Insert",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 7,
+     "action": "key:ArrowRight:450",
+     "focus": "Row above",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 8,
+     "action": "key:ArrowDown:165",
+     "focus": "Row below",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 9,
+     "action": "activate:Row below:420",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Row inserted below 3"
+     ]
+    },
+    {
+     "i": 10,
+     "action": "key:Control+z:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Undone"
+     ]
+    },
+    {
+     "i": 11,
+     "action": "key:Control+y:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T030.actions.kbZtoAbyB",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:B3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 2,
+     "action": "key:Shift+F10:470",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 3,
+     "action": "key:End:180",
+     "focus": "Format",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 4,
+     "action": "key:ArrowUp:190",
+     "focus": "Sort",
+     "diff": [
+      "motion"
+     ],
+     "address": "B3",
+     "motion": [
+      [
+       "background-color 120 0 ease",
+       "color 106 0 ease",
+       "color 120 0 ease"
+      ],
+      []
+     ]
+    },
+    {
+     "i": 5,
+     "action": "key:ArrowRight:450",
+     "focus": "A to Z by B",
+     "diff": [
+      "motion"
+     ],
+     "address": "B3",
+     "motion": [
+      [
+       "background-color 120 0 ease",
+       "color 120 0 ease"
+      ],
+      [
+       "background-color 120 0 ease",
+       "color 107 0 ease",
+       "color 120 0 ease"
+      ]
+     ]
+    },
+    {
+     "i": 6,
+     "action": "key:ArrowDown:165",
+     "focus": "Z to A by B",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 7,
+     "action": "activate:Z to A by B:420",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Sorted by column B, Z to A"
+     ]
+    },
+    {
+     "i": 8,
+     "action": "key:Control+z:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Undone"
+     ]
+    },
+    {
+     "i": 9,
+     "action": "key:Control+y:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T030.actions.leave",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "right:B3:550",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 2,
+     "action": "hoverMenu:Insert:590",
+     "focus": "Insert",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 3,
+     "action": "hoverMenu:Row above:540",
+     "focus": "BODY",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 4,
+     "action": "outside:now:600",
+     "focus": "BODY",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 5,
+     "action": "key:Escape:420",
+     "focus": "BODY",
+     "diff": [],
+     "address": "B3"
+    }
+   ],
+   "status": "미검증"
+  },
+  {
+   "id": "P235.T030.actions.openClick",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "right:B3:550",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 2,
+     "action": "item:Insert:600",
+     "focus": "Insert",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 3,
+     "action": "key:ArrowDown",
+     "focus": "Delete",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 4,
+     "action": "key:Escape:400",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 5,
+     "action": "key:Escape:410",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    }
+   ],
+   "status": "미검증"
+  },
+  {
+   "id": "P235.T030.actions.openKey",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:B3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 2,
+     "action": "key:Shift+F10:510",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 3,
+     "action": "key:End",
+     "focus": "Format",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 4,
+     "action": "key:ArrowUp",
+     "focus": "Sort",
+     "diff": [
+      "motion"
+     ],
+     "address": "B3",
+     "motion": [
+      [
+       "background-color 120 0 ease",
+       "color 120 0 ease"
+      ],
+      [
+       "background-color 120 0 ease",
+       "color 105 0 ease",
+       "color 120 0 ease"
+      ]
+     ]
+    },
+    {
+     "i": 5,
+     "action": "key:ArrowUp",
+     "focus": "Delete",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 6,
+     "action": "key:ArrowUp",
+     "focus": "Insert",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 7,
+     "action": "key:ArrowRight:520",
+     "focus": "Row above",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 8,
+     "action": "key:End",
+     "focus": "Column right",
+     "diff": [
+      "motion"
+     ],
+     "address": "B3",
+     "motion": [
+      [],
+      [
+       "background-color 120 0 ease",
+       "color 120 0 ease"
+      ]
+     ]
+    },
+    {
+     "i": 9,
+     "action": "key:ArrowLeft:370",
+     "focus": "Insert",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 10,
+     "action": "key:ArrowDown",
+     "focus": "Delete",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 11,
+     "action": "key:ArrowRight:510",
+     "focus": "Clear contents ⌫",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 12,
+     "action": "key:End",
+     "focus": "Delete column",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 13,
+     "action": "key:Escape:440",
+     "focus": "Delete",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 14,
+     "action": "key:Escape:440",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T030.actions.ptAtoZbyB",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:B3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 2,
+     "action": "right:B3:550",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 3,
+     "action": "hoverMenu:Sort:590",
+     "focus": "Sort",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 4,
+     "action": "choose:A to Z by B:510",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Sorted by column B, A to Z"
+     ]
+    },
+    {
+     "i": 5,
+     "action": "key:Control+z:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Undone"
+     ]
+    },
+    {
+     "i": 6,
+     "action": "key:Control+y:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
+    }
+   ],
+   "status": "미검증"
+  },
+  {
+   "id": "P235.T030.actions.ptBold",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:B3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 2,
+     "action": "right:B3:550",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 3,
+     "action": "hoverMenu:Format:590",
+     "focus": "Format",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 4,
+     "action": "choose:Bold:510",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Bold"
+     ]
+    },
+    {
+     "i": 5,
+     "action": "key:Control+z:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Undone"
+     ]
+    },
+    {
+     "i": 6,
+     "action": "key:Control+y:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
+    },
+    {
+     "i": 7,
+     "action": "right:B3:550",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
+    },
+    {
+     "i": 8,
+     "action": "hoverMenu:Format:530",
+     "focus": "Format",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
+    },
+    {
+     "i": 9,
+     "action": "key:Escape:340",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
+    }
+   ],
+   "status": "미검증"
+  },
+  {
+   "id": "P235.T030.actions.ptClearcontents",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:B3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 2,
+     "action": "right:B3:550",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 3,
+     "action": "hoverMenu:Delete:590",
+     "focus": "Delete",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 4,
+     "action": "choose:Clear contents:510",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Cleared"
+     ]
+    },
+    {
+     "i": 5,
+     "action": "key:Control+z:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Undone"
+     ]
+    },
+    {
+     "i": 6,
+     "action": "key:Control+y:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
+    }
+   ],
+   "status": "미검증"
+  },
+  {
+   "id": "P235.T030.actions.ptColumnleft",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:B3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 2,
+     "action": "right:B3:550",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 3,
+     "action": "hoverMenu:Insert:590",
+     "focus": "Insert",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 4,
+     "action": "choose:Column left:510",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "C3",
+     "notice": [
+      "Column inserted left of B"
+     ]
+    },
+    {
+     "i": 5,
+     "action": "key:Control+z:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "C3",
+     "notice": [
+      "Undone"
+     ]
+    },
+    {
+     "i": 6,
+     "action": "key:Control+y:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "C3",
+     "notice": [
+      "Redone"
+     ]
+    }
+   ],
+   "status": "미검증"
+  },
+  {
+   "id": "P235.T030.actions.ptColumnright",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:B3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 2,
+     "action": "right:B3:550",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 3,
+     "action": "hoverMenu:Insert:590",
+     "focus": "Insert",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 4,
+     "action": "choose:Column right:510",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Column inserted right of B"
+     ]
+    },
+    {
+     "i": 5,
+     "action": "key:Control+z:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Undone"
+     ]
+    },
+    {
+     "i": 6,
+     "action": "key:Control+y:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
+    }
+   ],
+   "status": "미검증"
+  },
+  {
+   "id": "P235.T030.actions.ptCurrency",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:B3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 2,
+     "action": "right:B3:550",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 3,
+     "action": "hoverMenu:Format:590",
+     "focus": "Format",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 4,
+     "action": "choose:Currency:510",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Currency format"
+     ]
+    },
+    {
+     "i": 5,
+     "action": "key:Control+z:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Undone"
+     ]
+    },
+    {
+     "i": 6,
+     "action": "key:Control+y:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
+    },
+    {
+     "i": 7,
+     "action": "right:B3:550",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
+    },
+    {
+     "i": 8,
+     "action": "hoverMenu:Format:530",
+     "focus": "Format",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
+    },
+    {
+     "i": 9,
+     "action": "key:Escape:340",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
+    }
+   ],
+   "status": "미검증"
+  },
+  {
+   "id": "P235.T030.actions.ptDeletecolumn",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:B3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 2,
+     "action": "right:B3:550",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 3,
+     "action": "hoverMenu:Delete:590",
+     "focus": "Delete",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 4,
+     "action": "choose:Delete column:510",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Column B deleted"
+     ]
+    },
+    {
+     "i": 5,
+     "action": "key:Control+z:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Undone"
+     ]
+    },
+    {
+     "i": 6,
+     "action": "key:Control+y:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
+    }
+   ],
+   "status": "미검증"
+  },
+  {
+   "id": "P235.T030.actions.ptDeleterow",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:B3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 2,
+     "action": "right:B3:550",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 3,
+     "action": "hoverMenu:Delete:590",
+     "focus": "Delete",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 4,
+     "action": "choose:Delete row:510",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Row 3 deleted"
+     ]
+    },
+    {
+     "i": 5,
+     "action": "key:Control+z:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Undone"
+     ]
+    },
+    {
+     "i": 6,
+     "action": "key:Control+y:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
+    }
+   ],
+   "status": "미검증"
+  },
+  {
+   "id": "P235.T030.actions.ptGeneral",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:B3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 2,
+     "action": "right:B3:550",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 3,
+     "action": "hoverMenu:Format:590",
+     "focus": "Format",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 4,
+     "action": "choose:General:510",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "General format"
+     ]
+    },
+    {
+     "i": 5,
+     "action": "key:Control+z:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Undone"
+     ]
+    },
+    {
+     "i": 6,
+     "action": "key:Control+y:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
+    },
+    {
+     "i": 7,
+     "action": "right:B3:550",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
+    },
+    {
+     "i": 8,
+     "action": "hoverMenu:Format:530",
+     "focus": "Format",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
+    },
+    {
+     "i": 9,
+     "action": "key:Escape:340",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
+    }
+   ],
+   "status": "미검증"
+  },
+  {
+   "id": "P235.T030.actions.ptNumber",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:B3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 2,
+     "action": "right:B3:550",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 3,
+     "action": "hoverMenu:Format:590",
+     "focus": "Format",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 4,
+     "action": "choose:Number:510",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Number format"
+     ]
+    },
+    {
+     "i": 5,
+     "action": "key:Control+z:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Undone"
+     ]
+    },
+    {
+     "i": 6,
+     "action": "key:Control+y:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
+    },
+    {
+     "i": 7,
+     "action": "right:B3:550",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
+    },
+    {
+     "i": 8,
+     "action": "hoverMenu:Format:530",
+     "focus": "Format",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
+    },
+    {
+     "i": 9,
+     "action": "key:Escape:340",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
+    }
+   ],
+   "status": "미검증"
+  },
+  {
+   "id": "P235.T030.actions.ptPercent",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:B3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 2,
+     "action": "right:B3:550",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 3,
+     "action": "hoverMenu:Format:590",
+     "focus": "Format",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 4,
+     "action": "choose:Percent:510",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Percent format"
+     ]
+    },
+    {
+     "i": 5,
+     "action": "key:Control+z:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Undone"
+     ]
+    },
+    {
+     "i": 6,
+     "action": "key:Control+y:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
+    },
+    {
+     "i": 7,
+     "action": "right:B3:550",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
+    },
+    {
+     "i": 8,
+     "action": "hoverMenu:Format:530",
+     "focus": "Format",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
+    },
+    {
+     "i": 9,
+     "action": "key:Escape:340",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
+    }
+   ],
+   "status": "미검증"
+  },
+  {
+   "id": "P235.T030.actions.ptRowabove",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:B3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 2,
+     "action": "right:B3:550",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 3,
+     "action": "hoverMenu:Insert:590",
+     "focus": "Insert",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 4,
+     "action": "choose:Row above:510",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B4",
+     "notice": [
+      "Row inserted above 3"
+     ]
+    },
+    {
+     "i": 5,
+     "action": "key:Control+z:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B4",
+     "notice": [
+      "Undone"
+     ]
+    },
+    {
+     "i": 6,
+     "action": "key:Control+y:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B4",
+     "notice": [
+      "Redone"
+     ]
+    }
+   ],
+   "status": "미검증"
+  },
+  {
+   "id": "P235.T030.actions.ptRowbelow",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:B3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 2,
+     "action": "right:B3:550",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 3,
+     "action": "hoverMenu:Insert:590",
+     "focus": "Insert",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 4,
+     "action": "choose:Row below:510",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Row inserted below 3"
+     ]
+    },
+    {
+     "i": 5,
+     "action": "key:Control+z:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Undone"
+     ]
+    },
+    {
+     "i": 6,
+     "action": "key:Control+y:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
+    }
+   ],
+   "status": "미검증"
+  },
+  {
+   "id": "P235.T030.actions.ptZtoAbyB",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:B3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 2,
+     "action": "right:B3:550",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 3,
+     "action": "hoverMenu:Sort:590",
+     "focus": "Sort",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 4,
+     "action": "choose:Z to A by B:510",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Sorted by column B, Z to A"
+     ]
+    },
+    {
+     "i": 5,
+     "action": "key:Control+z:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Undone"
+     ]
+    },
+    {
+     "i": 6,
+     "action": "key:Control+y:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3",
+     "notice": [
+      "Redone"
+     ]
+    }
+   ],
+   "status": "미검증"
+  },
+  {
+   "id": "P235.T030.actions.rangeClearcontents",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "drag:B2-C3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2:C3"
+    },
+    {
+     "i": 2,
+     "action": "right:B3:550",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B2:C3"
+    },
+    {
+     "i": 3,
+     "action": "hoverMenu:Delete:660",
+     "focus": "Delete",
+     "diff": [],
+     "address": "B2:C3"
+    },
+    {
+     "i": 4,
+     "action": "choose:Clear contents:530",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2:C3",
+     "notice": [
+      "Cleared"
+     ]
+    },
+    {
+     "i": 5,
+     "action": "key:Control+z:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2:C3",
+     "notice": [
+      "Undone"
+     ]
+    },
+    {
+     "i": 6,
+     "action": "key:Control+y:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2:C3",
+     "notice": [
+      "Redone"
+     ]
+    }
+   ],
+   "status": "미검증"
+  },
+  {
+   "id": "P235.T030.actions.rangeColumnright",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "drag:B2-C3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2:C3"
+    },
+    {
+     "i": 2,
+     "action": "right:B3:550",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B2:C3"
+    },
+    {
+     "i": 3,
+     "action": "hoverMenu:Insert:660",
+     "focus": "Insert",
+     "diff": [],
+     "address": "B2:C3"
+    },
+    {
+     "i": 4,
+     "action": "choose:Column right:530",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2:C3",
+     "notice": [
+      "Column inserted right of C"
+     ]
+    },
+    {
+     "i": 5,
+     "action": "key:Control+z:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2:C3",
+     "notice": [
+      "Undone"
+     ]
+    },
+    {
+     "i": 6,
+     "action": "key:Control+y:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2:C3",
+     "notice": [
+      "Redone"
+     ]
+    }
+   ],
+   "status": "미검증"
+  },
+  {
+   "id": "P235.T030.actions.rangeCurrency",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "drag:B2-C3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2:C3"
+    },
+    {
+     "i": 2,
+     "action": "right:B3:550",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B2:C3"
+    },
+    {
+     "i": 3,
+     "action": "hoverMenu:Format:660",
+     "focus": "Format",
+     "diff": [],
+     "address": "B2:C3"
+    },
+    {
+     "i": 4,
+     "action": "choose:Currency:530",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2:C3",
+     "notice": [
+      "Currency format"
+     ]
+    },
+    {
+     "i": 5,
+     "action": "key:Control+z:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2:C3",
+     "notice": [
+      "Undone"
+     ]
+    },
+    {
+     "i": 6,
+     "action": "key:Control+y:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2:C3",
+     "notice": [
+      "Redone"
+     ]
+    }
+   ],
+   "status": "미검증"
+  },
+  {
+   "id": "P235.T030.actions.rangeDeletecolumn",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "drag:B2-C3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2:C3"
+    },
+    {
+     "i": 2,
+     "action": "right:B3:550",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B2:C3"
+    },
+    {
+     "i": 3,
+     "action": "hoverMenu:Delete:660",
+     "focus": "Delete",
+     "diff": [],
+     "address": "B2:C3"
+    },
+    {
+     "i": 4,
+     "action": "choose:Delete column:530",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2",
+     "notice": [
+      "Columns B to C deleted"
+     ]
+    },
+    {
+     "i": 5,
+     "action": "key:Control+z:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2",
+     "notice": [
+      "Undone"
+     ]
+    },
+    {
+     "i": 6,
+     "action": "key:Control+y:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2",
+     "notice": [
+      "Redone"
+     ]
+    }
+   ],
+   "status": "미검증"
+  },
+  {
+   "id": "P235.T030.actions.rangeDeleterow",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "drag:B2-C3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2:C3"
+    },
+    {
+     "i": 2,
+     "action": "right:B3:550",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B2:C3"
+    },
+    {
+     "i": 3,
+     "action": "hoverMenu:Delete:660",
+     "focus": "Delete",
+     "diff": [],
+     "address": "B2:C3"
+    },
+    {
+     "i": 4,
+     "action": "choose:Delete row:530",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2",
+     "notice": [
+      "Rows 2 to 3 deleted"
+     ]
+    },
+    {
+     "i": 5,
+     "action": "key:Control+z:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2",
+     "notice": [
+      "Undone"
+     ]
+    },
+    {
+     "i": 6,
+     "action": "key:Control+y:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2",
+     "notice": [
+      "Redone"
+     ]
+    }
+   ],
+   "status": "미검증"
+  },
+  {
+   "id": "P235.T030.actions.rangeRowbelow",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "drag:B2-C3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2:C3"
+    },
+    {
+     "i": 2,
+     "action": "right:B3:550",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B2:C3"
+    },
+    {
+     "i": 3,
+     "action": "hoverMenu:Insert:660",
+     "focus": "Insert",
+     "diff": [],
+     "address": "B2:C3"
+    },
+    {
+     "i": 4,
+     "action": "choose:Row below:530",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2:C3",
+     "notice": [
+      "Row inserted below 3"
+     ]
+    },
+    {
+     "i": 5,
+     "action": "key:Control+z:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2:C3",
+     "notice": [
+      "Undone"
+     ]
+    },
+    {
+     "i": 6,
+     "action": "key:Control+y:300",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B2:C3",
+     "notice": [
+      "Redone"
+     ]
+    }
+   ],
+   "status": "미검증"
+  },
+  {
+   "id": "P235.T030.actions.viaArrow",
+   "parent": "P235.T030.click",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "right:B3:550",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 2,
+     "action": "hoverMenu:Format:540",
+     "focus": "Format",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 3,
+     "action": "key:ArrowRight:440",
+     "focus": "Format",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 4,
+     "action": "key:ArrowDown:420",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 5,
+     "action": "key:ArrowLeft:450",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 6,
+     "action": "key:Escape:420",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    }
+   ],
+   "status": "미검증"
+  },
+  {
+   "id": "P235.T043.prose.addRemove",
+   "parent": "P235.T043.type",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "init",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "selection": null,
+     "motion": [
+      [
+       "animation/360/0/linear"
+      ],
+      []
+     ]
+    },
+    {
+     "i": 1,
+     "action": "click|~Design tokens . naming guide|490",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      false,
+      null,
+      null,
+      ""
+     ],
+     "motion": [
+      [],
+      [
+       "animation/360/0/linear"
+      ]
+     ]
+    },
+    {
+     "i": 2,
+     "action": "selectWord|Tokens|270",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      28,
+      35,
+      "Tokens "
+     ]
+    },
+    {
+     "i": 3,
+     "action": "click|Link|310",
+     "focus": "Link address",
+     "diff": [],
+     "selection": [
+      false,
+      null,
+      null,
+      ""
+     ]
+    },
+    {
+     "i": 4,
+     "action": "typeText|https://example.invalid/demo|255",
+     "focus": "Link address",
+     "diff": [],
+     "selection": [
+      false,
+      null,
+      null,
+      ""
+     ]
+    },
+    {
+     "i": 5,
+     "action": "click|Apply|380",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      28,
+      35,
+      "Tokens "
+     ]
+    },
+    {
+     "i": 6,
+     "action": "click|Link|310",
+     "focus": "Link address",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      false,
+      null,
+      null,
+      ""
+     ],
+     "motion": [
+      [
+       "animation/220/0/linear"
+      ],
+      [
+       "animation/220/0/linear",
+       "background-color/120/0/ease",
+       "color/120/0/ease"
+      ]
+     ]
+    },
+    {
+     "i": 7,
+     "action": "click|Remove|420",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      28,
+      35,
+      "Tokens "
+     ]
+    },
+    {
+     "i": 8,
+     "action": "key|Control+z|290",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      28,
+      35,
+      "Tokens "
+     ]
+    },
+    {
+     "i": 9,
+     "action": "key|Control+Shift+z|325",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      28,
+      35,
+      "Tokens "
+     ]
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T043.prose.blank",
+   "parent": "P235.T043.type",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "init",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "selection": null,
+     "motion": [
+      [
+       "animation/360/0/linear"
+      ],
+      []
+     ]
+    },
+    {
+     "i": 1,
+     "action": "click|~Design tokens . naming guide|490",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      false,
+      null,
+      null,
+      ""
+     ],
+     "motion": [
+      [],
+      [
+       "animation/360/0/linear"
+      ]
+     ]
+    },
+    {
+     "i": 2,
+     "action": "selectWord|Tokens|270",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      28,
+      35,
+      "Tokens "
+     ]
+    },
+    {
+     "i": 3,
+     "action": "click|Link|310",
+     "focus": "Link address",
+     "diff": [],
+     "selection": [
+      false,
+      null,
+      null,
+      ""
+     ]
+    },
+    {
+     "i": 4,
+     "action": "click|Apply|380",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      28,
+      35,
+      "Tokens "
+     ]
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T043.prose.checklist",
+   "parent": "P235.T043.type",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "init",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "selection": null,
+     "motion": [
+      [
+       "animation/360/0/linear"
+      ],
+      []
+     ]
+    },
+    {
+     "i": 1,
+     "action": "click|~Design tokens . naming guide|490",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      false,
+      null,
+      null,
+      ""
+     ],
+     "motion": [
+      [],
+      [
+       "animation/360/0/linear"
+      ]
+     ]
+    },
+    {
+     "i": 2,
+     "action": "selectWord|Tokens|270",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      28,
+      35,
+      "Tokens "
+     ]
+    },
+    {
+     "i": 3,
+     "action": "click|More formatting|340",
+     "focus": "Bulleted list Shift+Ctrl+8",
+     "diff": [],
+     "selection": [
+      true,
+      28,
+      35,
+      "Tokens "
+     ]
+    },
+    {
+     "i": 4,
+     "action": "click|@~^Checklist|415",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      28,
+      35,
+      "Tokens "
+     ]
+    },
+    {
+     "i": 5,
+     "action": "mark|0|350",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      true,
+      28,
+      35,
+      "Tokens "
+     ],
+     "motion": [
+      [
+       "background-color/120/0/ease",
+       "box-shadow/120/0/ease"
+      ],
+      []
+     ],
+     "marker": [
+      true,
+      true,
+      "LI"
+     ]
+    },
+    {
+     "i": 6,
+     "action": "mark|0|390",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      true,
+      28,
+      35,
+      "Tokens "
+     ],
+     "motion": [
+      [
+       "background-color/120/0/ease",
+       "box-shadow/120/0/ease"
+      ],
+      []
+     ],
+     "marker": [
+      true,
+      true,
+      "LI"
+     ]
+    },
+    {
+     "i": 7,
+     "action": "mark|1|345",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      true,
+      28,
+      35,
+      "Tokens "
+     ],
+     "motion": [
+      [
+       "background-color/120/0/ease",
+       "box-shadow/120/0/ease"
+      ],
+      []
+     ],
+     "marker": [
+      true,
+      true,
+      "LI"
+     ]
+    },
+    {
+     "i": 8,
+     "action": "key|Control+z|290",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      28,
+      35,
+      "Tokens "
+     ]
+    },
+    {
+     "i": 9,
+     "action": "key|Control+Shift+z|325",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      28,
+      35,
+      "Tokens "
+     ]
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T043.prose.checklistKeys",
+   "parent": "P235.T043.type",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "init",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "selection": null,
+     "motion": [
+      [
+       "animation/360/0/linear"
+      ],
+      []
+     ]
+    },
+    {
+     "i": 1,
+     "action": "click|~Design tokens . naming guide|490",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      false,
+      null,
+      null,
+      ""
+     ],
+     "motion": [
+      [],
+      [
+       "animation/360/0/linear"
+      ]
+     ]
+    },
+    {
+     "i": 2,
+     "action": "selectWord|Tokens|270",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      28,
+      35,
+      "Tokens "
+     ]
+    },
+    {
+     "i": 3,
+     "action": "click|More formatting|340",
+     "focus": "Bulleted list Shift+Ctrl+8",
+     "diff": [],
+     "selection": [
+      true,
+      28,
+      35,
+      "Tokens "
+     ]
+    },
+    {
+     "i": 4,
+     "action": "click|@~^Checklist|415",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      28,
+      35,
+      "Tokens "
+     ]
+    },
+    {
+     "i": 5,
+     "action": "mark|0|415",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      true,
+      28,
+      35,
+      "Tokens "
+     ],
+     "motion": [
+      [
+       "background-color/120/0/ease",
+       "box-shadow/120/0/ease"
+      ],
+      []
+     ],
+     "marker": [
+      true,
+      true,
+      "LI"
+     ]
+    },
+    {
+     "i": 6,
+     "action": "key|ArrowRight|240",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      35,
+      35,
+      ""
+     ]
+    },
+    {
+     "i": 7,
+     "action": "key|Enter|380",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      true,
+      35,
+      35,
+      ""
+     ],
+     "motion": [
+      [
+       "background-color/120/0/ease",
+       "box-shadow/120/0/ease"
+      ],
+      []
+     ]
+    },
+    {
+     "i": 8,
+     "action": "typeText|task|330",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      39,
+      39,
+      ""
+     ]
+    },
+    {
+     "i": 9,
+     "action": "mark|1|360",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      true,
+      39,
+      39,
+      ""
+     ],
+     "motion": [
+      [
+       "background-color/120/0/ease",
+       "box-shadow/120/0/ease"
+      ],
+      []
+     ],
+     "marker": [
+      true,
+      true,
+      "LI"
+     ]
+    },
+    {
+     "i": 10,
+     "action": "key|Tab|280",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      39,
+      39,
+      ""
+     ]
+    },
+    {
+     "i": 11,
+     "action": "key|Shift+Tab|280",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      39,
+      39,
+      ""
+     ]
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T043.prose.clearAddress",
+   "parent": "P235.T043.type",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "init",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "selection": null,
+     "motion": [
+      [
+       "animation/360/0/linear"
+      ],
+      []
+     ]
+    },
+    {
+     "i": 1,
+     "action": "click|~Design tokens . naming guide|490",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      false,
+      null,
+      null,
+      ""
+     ],
+     "motion": [
+      [],
+      [
+       "animation/360/0/linear"
+      ]
+     ]
+    },
+    {
+     "i": 2,
+     "action": "selectWord|Tokens|270",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      28,
+      35,
+      "Tokens "
+     ]
+    },
+    {
+     "i": 3,
+     "action": "click|Link|310",
+     "focus": "Link address",
+     "diff": [],
+     "selection": [
+      false,
+      null,
+      null,
+      ""
+     ]
+    },
+    {
+     "i": 4,
+     "action": "typeText|https://example.invalid/demo|255",
+     "focus": "Link address",
+     "diff": [],
+     "selection": [
+      false,
+      null,
+      null,
+      ""
+     ]
+    },
+    {
+     "i": 5,
+     "action": "click|Apply|380",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      28,
+      35,
+      "Tokens "
+     ]
+    },
+    {
+     "i": 6,
+     "action": "click|Link|310",
+     "focus": "Link address",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      false,
+      null,
+      null,
+      ""
+     ],
+     "motion": [
+      [
+       "animation/220/0/linear"
+      ],
+      [
+       "animation/220/0/linear",
+       "background-color/120/0/ease",
+       "color/120/0/ease"
+      ]
+     ]
+    },
+    {
+     "i": 7,
+     "action": "key|Control+a|190",
+     "focus": "Link address",
+     "diff": [],
+     "selection": [
+      false,
+      null,
+      null,
+      ""
+     ]
+    },
+    {
+     "i": 8,
+     "action": "key|Backspace|195",
+     "focus": "Link address",
+     "diff": [],
+     "selection": [
+      false,
+      null,
+      null,
+      ""
+     ]
+    },
+    {
+     "i": 9,
+     "action": "click|Apply|380",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      28,
+      35,
+      "Tokens "
+     ]
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T043.prose.codeEmpty",
+   "parent": "P235.T043.type",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "init",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "selection": null,
+     "motion": [
+      [
+       "animation/360/0/linear"
+      ],
+      []
+     ]
+    },
+    {
+     "i": 1,
+     "action": "click|~Design tokens . naming guide|490",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      false,
+      null,
+      null,
+      ""
+     ],
+     "motion": [
+      [],
+      [
+       "animation/360/0/linear"
+      ]
+     ]
+    },
+    {
+     "i": 2,
+     "action": "selectWord|Tokens|270",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      28,
+      35,
+      "Tokens "
+     ]
+    },
+    {
+     "i": 3,
+     "action": "key|ArrowRight|240",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      35,
+      35,
+      ""
+     ]
+    },
+    {
+     "i": 4,
+     "action": "click|More formatting|340",
+     "focus": "Bulleted list Shift+Ctrl+8",
+     "diff": [],
+     "selection": [
+      true,
+      35,
+      35,
+      ""
+     ]
+    },
+    {
+     "i": 5,
+     "action": "click|@~^Inline code|430",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      35,
+      35,
+      ""
+     ]
+    },
+    {
+     "i": 6,
+     "action": "typeText|qz|330",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      37,
+      37,
+      ""
+     ]
+    },
+    {
+     "i": 7,
+     "action": "key|Control+z|290",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      35,
+      35,
+      ""
+     ]
+    },
+    {
+     "i": 8,
+     "action": "key|Control+Shift+z|325",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      37,
+      37,
+      ""
+     ]
+    },
+    {
+     "i": 9,
+     "action": "key|ArrowRight|280",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      38,
+      38,
+      ""
+     ]
+    },
+    {
+     "i": 10,
+     "action": "typeText|ab|310",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      40,
+      40,
+      ""
+     ]
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T043.prose.codeEmptyKey",
+   "parent": "P235.T043.type",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "init",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "selection": null,
+     "motion": [
+      [
+       "animation/360/0/linear"
+      ],
+      []
+     ]
+    },
+    {
+     "i": 1,
+     "action": "click|~Design tokens . naming guide|490",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      false,
+      null,
+      null,
+      ""
+     ],
+     "motion": [
+      [],
+      [
+       "animation/360/0/linear"
+      ]
+     ]
+    },
+    {
+     "i": 2,
+     "action": "selectWord|Tokens|270",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      28,
+      35,
+      "Tokens "
+     ]
+    },
+    {
+     "i": 3,
+     "action": "key|ArrowRight|240",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      35,
+      35,
+      ""
+     ]
+    },
+    {
+     "i": 4,
+     "action": "key|Control+e|390",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      35,
+      35,
+      ""
+     ]
+    },
+    {
+     "i": 5,
+     "action": "typeText|qz|305",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      37,
+      37,
+      ""
+     ]
+    },
+    {
+     "i": 6,
+     "action": "key|Control+z|290",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      35,
+      35,
+      ""
+     ]
+    },
+    {
+     "i": 7,
+     "action": "key|Control+Shift+z|325",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      37,
+      37,
+      ""
+     ]
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T043.prose.emptyLink",
+   "parent": "P235.T043.type",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "init",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "selection": null,
+     "motion": [
+      [
+       "animation/360/0/linear"
+      ],
+      []
+     ]
+    },
+    {
+     "i": 1,
+     "action": "click|~Design tokens . naming guide|490",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      false,
+      null,
+      null,
+      ""
+     ],
+     "motion": [
+      [],
+      [
+       "animation/360/0/linear"
+      ]
+     ]
+    },
+    {
+     "i": 2,
+     "action": "selectWord|Tokens|270",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      28,
+      35,
+      "Tokens "
+     ]
+    },
+    {
+     "i": 3,
+     "action": "key|ArrowRight|240",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      35,
+      35,
+      ""
+     ]
+    },
+    {
+     "i": 4,
+     "action": "click|Link|310",
+     "focus": "Link address",
+     "diff": [],
+     "selection": [
+      false,
+      null,
+      null,
+      ""
+     ]
+    },
+    {
+     "i": 5,
+     "action": "typeText|https://example.invalid/demo|255",
+     "focus": "Link address",
+     "diff": [],
+     "selection": [
+      false,
+      null,
+      null,
+      ""
+     ]
+    },
+    {
+     "i": 6,
+     "action": "click|Apply|380",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      63,
+      63,
+      ""
+     ]
+    },
+    {
+     "i": 7,
+     "action": "key|Control+z|290",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      35,
+      35,
+      ""
+     ]
+    },
+    {
+     "i": 8,
+     "action": "key|Control+Shift+z|325",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      63,
+      63,
+      ""
+     ]
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T043.prose.invalid",
+   "parent": "P235.T043.type",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "init",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "selection": null,
+     "motion": [
+      [
+       "animation/360/0/linear"
+      ],
+      []
+     ]
+    },
+    {
+     "i": 1,
+     "action": "click|~Design tokens . naming guide|490",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      false,
+      null,
+      null,
+      ""
+     ],
+     "motion": [
+      [],
+      [
+       "animation/360/0/linear"
+      ]
+     ]
+    },
+    {
+     "i": 2,
+     "action": "selectWord|Tokens|270",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      28,
+      35,
+      "Tokens "
+     ]
+    },
+    {
+     "i": 3,
+     "action": "click|Link|310",
+     "focus": "Link address",
+     "diff": [],
+     "selection": [
+      false,
+      null,
+      null,
+      ""
+     ]
+    },
+    {
+     "i": 4,
+     "action": "typeText|not a link|280",
+     "focus": "Link address",
+     "diff": [],
+     "selection": [
+      false,
+      null,
+      null,
+      ""
+     ]
+    },
+    {
+     "i": 5,
+     "action": "click|Apply|380",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      28,
+      35,
+      "Tokens "
+     ]
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T043.prose.mail",
+   "parent": "P235.T043.type",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "init",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "selection": null,
+     "motion": [
+      [
+       "animation/360/0/linear"
+      ],
+      []
+     ]
+    },
+    {
+     "i": 1,
+     "action": "click|~Design tokens . naming guide|490",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      false,
+      null,
+      null,
+      ""
+     ],
+     "motion": [
+      [],
+      [
+       "animation/360/0/linear"
+      ]
+     ]
+    },
+    {
+     "i": 2,
+     "action": "selectWord|Tokens|270",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      28,
+      35,
+      "Tokens "
+     ]
+    },
+    {
+     "i": 3,
+     "action": "click|Link|310",
+     "focus": "Link address",
+     "diff": [],
+     "selection": [
+      false,
+      null,
+      null,
+      ""
+     ]
+    },
+    {
+     "i": 4,
+     "action": "typeText|mailto:a@example.invalid|260",
+     "focus": "Link address",
+     "diff": [],
+     "selection": [
+      false,
+      null,
+      null,
+      ""
+     ]
+    },
+    {
+     "i": 5,
+     "action": "click|Apply|380",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      28,
+      35,
+      "Tokens "
+     ]
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T043.prose.plain",
+   "parent": "P235.T043.type",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "init",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "selection": null,
+     "motion": [
+      [
+       "animation/360/0/linear"
+      ],
+      []
+     ]
+    },
+    {
+     "i": 1,
+     "action": "click|~Design tokens . naming guide|490",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      false,
+      null,
+      null,
+      ""
+     ],
+     "motion": [
+      [],
+      [
+       "animation/360/0/linear"
+      ]
+     ]
+    },
+    {
+     "i": 2,
+     "action": "selectWord|Tokens|270",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      28,
+      35,
+      "Tokens "
+     ]
+    },
+    {
+     "i": 3,
+     "action": "click|Link|310",
+     "focus": "Link address",
+     "diff": [],
+     "selection": [
+      false,
+      null,
+      null,
+      ""
+     ]
+    },
+    {
+     "i": 4,
+     "action": "typeText|example.invalid/path|260",
+     "focus": "Link address",
+     "diff": [],
+     "selection": [
+      false,
+      null,
+      null,
+      ""
+     ]
+    },
+    {
+     "i": 5,
+     "action": "key|Enter|360",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      28,
+      35,
+      "Tokens "
+     ]
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T043.prose.relative",
+   "parent": "P235.T043.type",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "init",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "selection": null,
+     "motion": [
+      [
+       "animation/360/0/linear"
+      ],
+      []
+     ]
+    },
+    {
+     "i": 1,
+     "action": "click|~Design tokens . naming guide|490",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      false,
+      null,
+      null,
+      ""
+     ],
+     "motion": [
+      [],
+      [
+       "animation/360/0/linear"
+      ]
+     ]
+    },
+    {
+     "i": 2,
+     "action": "selectWord|Tokens|270",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      28,
+      35,
+      "Tokens "
+     ]
+    },
+    {
+     "i": 3,
+     "action": "click|Link|310",
+     "focus": "Link address",
+     "diff": [],
+     "selection": [
+      false,
+      null,
+      null,
+      ""
+     ]
+    },
+    {
+     "i": 4,
+     "action": "typeText|/folder|260",
+     "focus": "Link address",
+     "diff": [],
+     "selection": [
+      false,
+      null,
+      null,
+      ""
+     ]
+    },
+    {
+     "i": 5,
+     "action": "click|Apply|380",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      28,
+      35,
+      "Tokens "
+     ]
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T043.prose.replace",
+   "parent": "P235.T043.type",
+   "build": "4aa8a62",
+   "steps": [
+    {
+     "i": 0,
+     "action": "init",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "selection": null,
+     "motion": [
+      [
+       "animation/360/0/linear"
+      ],
+      []
+     ]
+    },
+    {
+     "i": 1,
+     "action": "click|~Design tokens . naming guide|490",
+     "focus": "BODY",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      false,
+      null,
+      null,
+      ""
+     ],
+     "motion": [
+      [],
+      [
+       "animation/360/0/linear"
+      ]
+     ]
+    },
+    {
+     "i": 2,
+     "action": "selectWord|Tokens|270",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      28,
+      35,
+      "Tokens "
+     ]
+    },
+    {
+     "i": 3,
+     "action": "click|Link|310",
+     "focus": "Link address",
+     "diff": [],
+     "selection": [
+      false,
+      null,
+      null,
+      ""
+     ]
+    },
+    {
+     "i": 4,
+     "action": "typeText|https://example.invalid/demo|255",
+     "focus": "Link address",
+     "diff": [],
+     "selection": [
+      false,
+      null,
+      null,
+      ""
+     ]
+    },
+    {
+     "i": 5,
+     "action": "key|Enter|380",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      28,
+      35,
+      "Tokens "
+     ]
+    },
+    {
+     "i": 6,
+     "action": "click|Link|310",
+     "focus": "Link address",
+     "diff": [],
+     "selection": [
+      false,
+      null,
+      null,
+      ""
+     ]
+    },
+    {
+     "i": 7,
+     "action": "key|Control+a|180",
+     "focus": "Link address",
+     "diff": [],
+     "selection": [
+      false,
+      null,
+      null,
+      ""
+     ]
+    },
+    {
+     "i": 8,
+     "action": "typeText|https://example.invalid/next|230",
+     "focus": "Link address",
+     "diff": [],
+     "selection": [
+      false,
+      null,
+      null,
+      ""
+     ]
+    },
+    {
+     "i": 9,
+     "action": "click|Apply|380",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [
+      "motion"
+     ],
+     "selection": [
+      true,
+      28,
+      35,
+      "Tokens "
+     ],
+     "motion": [
+      [],
+      [
+       "background-color/120/0/ease",
+       "color/120/0/ease"
+      ]
+     ]
+    },
+    {
+     "i": 10,
+     "action": "key|Control+z|290",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      28,
+      35,
+      "Tokens "
+     ]
+    },
+    {
+     "i": 11,
+     "action": "key|Control+Shift+z|325",
+     "focus": "design-tokens-naming.md, document",
+     "diff": [],
+     "selection": [
+      true,
+      28,
+      35,
+      "Tokens "
+     ]
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T030.context.rowContext",
+   "parent": "P235.T030.click",
+   "build": "77b9f52",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "right:@2:920",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2:F2"
+    },
+    {
+     "i": 2,
+     "action": "key:Escape",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2:F2"
+    },
+    {
+     "i": 3,
+     "action": "right:@4:880",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "A4:F4"
+    },
+    {
+     "i": 4,
+     "action": "key:Escape",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "A4:F4"
+    },
+    {
+     "i": 5,
+     "action": "drag:A2-C3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "A2:C3"
+    },
+    {
+     "i": 6,
+     "action": "right:B2:740",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "A2:C3"
+    },
+    {
+     "i": 7,
+     "action": "key:Escape",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "A2:C3"
+    },
+    {
+     "i": 8,
+     "action": "right:C4:710",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "C4"
+    },
+    {
+     "i": 9,
+     "action": "key:Escape",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "C4"
+    }
+   ],
+   "status": "미검증"
+  },
+  {
+   "id": "P235.T030.context.subDelete",
+   "parent": "P235.T030.click",
+   "build": "77b9f52",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "right:B3:620",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 2,
+     "action": "hoverMenu:Delete:780",
+     "focus": "Delete",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 3,
+     "action": "key:ArrowRight",
+     "focus": "Delete",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 4,
+     "action": "key:Home",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 5,
+     "action": "key:End",
+     "focus": "Format",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 6,
+     "action": "key:ArrowLeft",
+     "focus": "Format",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 7,
+     "action": "key:Escape",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 8,
+     "action": "key:Escape",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    }
+   ],
+   "status": "미검증"
+  },
+  {
+   "id": "P235.T030.context.subFormat",
+   "parent": "P235.T030.click",
+   "build": "77b9f52",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "right:B3:620",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 2,
+     "action": "hoverMenu:Format:780",
+     "focus": "Format",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 3,
+     "action": "key:ArrowRight",
+     "focus": "Format",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 4,
+     "action": "key:Home",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 5,
+     "action": "key:End",
+     "focus": "Format",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 6,
+     "action": "key:ArrowLeft",
+     "focus": "Format",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 7,
+     "action": "key:Escape",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 8,
+     "action": "key:Escape",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    }
+   ],
+   "status": "미검증"
+  },
+  {
+   "id": "P235.T030.context.subHover",
+   "parent": "P235.T030.click",
+   "build": "77b9f52",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "right:B3:720",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 2,
+     "action": "hoverMenu:Insert:700",
+     "focus": "Insert",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 3,
+     "action": "hoverMenu:Delete:700",
+     "focus": "Delete",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 4,
+     "action": "hoverMenu:Sort:700",
+     "focus": "Sort",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 5,
+     "action": "hoverMenu:Format:700",
+     "focus": "Format",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 6,
+     "action": "hoverMenu:Copy:550",
+     "focus": "Copy Ctrl+C",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 7,
+     "action": "key:Escape",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    }
+   ],
+   "status": "미검증"
+  },
+  {
+   "id": "P235.T030.context.subInsert",
+   "parent": "P235.T030.click",
+   "build": "77b9f52",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "right:B3:620",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 2,
+     "action": "hoverMenu:Insert:780",
+     "focus": "Insert",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 3,
+     "action": "key:ArrowRight",
+     "focus": "Insert",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 4,
+     "action": "key:Home",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 5,
+     "action": "key:End",
+     "focus": "Format",
+     "diff": [
+      "motion"
+     ],
+     "address": "B3",
+     "motion": [
+      [
+       "background-color 120 0 ease",
+       "color 120 0 ease",
+       "color 37 0 ease"
+      ],
+      [
+       "background-color 120 0 ease",
+       "color 120 0 ease"
+      ]
+     ]
+    },
+    {
+     "i": 6,
+     "action": "key:ArrowLeft",
+     "focus": "Format",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 7,
+     "action": "key:Escape",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 8,
+     "action": "key:Escape",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T030.context.subKeys",
+   "parent": "P235.T030.click",
+   "build": "77b9f52",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "cell:C3",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "C3"
+    },
+    {
+     "i": 2,
+     "action": "key:Shift+F10",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "C3"
+    },
+    {
+     "i": 3,
+     "action": "key:End",
+     "focus": "Format",
+     "diff": [
+      "motion"
+     ],
+     "address": "C3",
+     "motion": [
+      [
+       "background-color 120 0 ease",
+       "color 120 0 ease"
+      ],
+      [
+       "background-color 120 0 ease",
+       "background-color 89 0 ease",
+       "color 120 0 ease",
+       "color 89 0 ease"
+      ]
+     ]
+    },
+    {
+     "i": 4,
+     "action": "key:ArrowRight",
+     "focus": "Bold Ctrl+B",
+     "diff": [],
+     "address": "C3"
+    },
+    {
+     "i": 5,
+     "action": "key:End",
+     "focus": "Currency",
+     "diff": [],
+     "address": "C3"
+    },
+    {
+     "i": 6,
+     "action": "key:Home",
+     "focus": "Bold Ctrl+B",
+     "diff": [],
+     "address": "C3"
+    },
+    {
+     "i": 7,
+     "action": "key:Escape",
+     "focus": "Format",
+     "diff": [],
+     "address": "C3"
+    },
+    {
+     "i": 8,
+     "action": "key:Escape",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "C3"
+    },
+    {
+     "i": 9,
+     "action": "key:Escape",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "C3"
+    }
+   ],
+   "status": "불일치"
+  },
+  {
+   "id": "P235.T030.context.subSort",
+   "parent": "P235.T030.click",
+   "build": "77b9f52",
+   "steps": [
+    {
+     "i": 0,
+     "action": "button:~Q3 launch budget",
+     "focus": "BODY",
+     "diff": [],
+     "address": "A2"
+    },
+    {
+     "i": 1,
+     "action": "right:B3:620",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 2,
+     "action": "hoverMenu:Sort:780",
+     "focus": "Sort",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 3,
+     "action": "key:ArrowRight",
+     "focus": "Sort",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 4,
+     "action": "key:Home",
+     "focus": "Cut Ctrl+X",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 5,
+     "action": "key:End",
+     "focus": "Format",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 6,
+     "action": "key:ArrowLeft",
+     "focus": "Format",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 7,
+     "action": "key:Escape",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    },
+    {
+     "i": 8,
+     "action": "key:Escape",
+     "focus": "q3-launch-budget.csv, sheet",
+     "diff": [],
+     "address": "B3"
+    }
+   ],
+   "status": "미검증"
   }
  ]
 }
