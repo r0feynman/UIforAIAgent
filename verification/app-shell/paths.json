@@ -4,47 +4,39 @@
   {
    "id": "P235.T013.menu.Appearance0",
    "parent": "P235.T013.click",
-   "build": "d8acfc4",
+   "build": "7ec032f",
    "steps": [
     {
      "i": 0,
      "action": "init",
      "focus": "BODY",
-     "diff": []
+     "diff": [
+      "motion"
+     ],
+     "motion": [
+      [
+       "animation 360"
+      ],
+      []
+     ]
     },
     {
      "i": 1,
      "action": "click|~Alex Morgan|380",
      "focus": "Language",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      15,
-      16
-     ]
+     "diff": []
     },
     {
      "i": 2,
      "action": "hover|@Appearance|520",
      "focus": "Appearance",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      16,
-      17
-     ]
+     "diff": []
     },
     {
      "i": 3,
      "action": "click|%System|460",
      "focus": "AM Alex Morgan",
-     "diff": [
-      "events"
-     ]
+     "diff": []
     },
     {
      "i": 4,
@@ -62,36 +54,20 @@
      "i": 6,
      "action": "Enter|~Alex Morgan|380",
      "focus": "Language",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      15,
-      16
-     ]
+     "diff": []
     },
     {
      "i": 7,
      "action": "key|ArrowDown|150",
      "focus": "Appearance",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      16,
-      17
-     ]
+     "diff": []
     },
     {
      "i": 8,
      "action": "key|ArrowRight|420",
      "focus": "System",
      "diff": [
-      "focusIndex",
-      "motion",
-      "controls"
+      "motion"
      ],
      "motion": [
       [
@@ -103,37 +79,19 @@
        "animation 160",
        "animation 280"
       ]
-     ],
-     "focusOrder": [
-      24,
-      25
      ]
     },
     {
      "i": 9,
      "action": "key|Home|150",
      "focus": "System",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      24,
-      25
-     ]
+     "diff": []
     },
     {
      "i": 10,
      "action": "key|ArrowDown|170",
      "focus": "Light",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      25,
-      26
-     ]
+     "diff": []
     },
     {
      "i": 11,
@@ -151,65 +109,25 @@
      "i": 13,
      "action": "Enter|~Alex Morgan|380",
      "focus": "Language",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      15,
-      16
-     ]
+     "diff": []
     },
     {
      "i": 14,
      "action": "key|ArrowDown|150",
      "focus": "Appearance",
-     "diff": [
-      "focusIndex",
-      "motion",
-      "controls"
-     ],
-     "motion": [
-      [
-       "color 120",
-       "transform 180"
-      ],
-      [
-       "color 120",
-       "color 91",
-       "transform 180"
-      ]
-     ],
-     "focusOrder": [
-      16,
-      17
-     ]
+     "diff": []
     },
     {
      "i": 15,
      "action": "key|ArrowRight|420",
      "focus": "System",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      24,
-      25
-     ]
+     "diff": []
     },
     {
      "i": 16,
      "action": "key|Escape|410",
      "focus": "Appearance",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      16,
-      17
-     ]
+     "diff": []
     },
     {
      "i": 17,
@@ -223,47 +141,39 @@
   {
    "id": "P235.T013.menu.Appearance1",
    "parent": "P235.T013.click",
-   "build": "d8acfc4",
+   "build": "7ec032f",
    "steps": [
     {
      "i": 0,
      "action": "init",
      "focus": "BODY",
-     "diff": []
+     "diff": [
+      "motion"
+     ],
+     "motion": [
+      [
+       "animation 360"
+      ],
+      []
+     ]
     },
     {
      "i": 1,
      "action": "click|~Alex Morgan|380",
      "focus": "Language",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      15,
-      16
-     ]
+     "diff": []
     },
     {
      "i": 2,
      "action": "hover|@Appearance|520",
      "focus": "Appearance",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      16,
-      17
-     ]
+     "diff": []
     },
     {
      "i": 3,
      "action": "click|%Light|460",
      "focus": "AM Alex Morgan",
-     "diff": [
-      "events"
-     ]
+     "diff": []
     },
     {
      "i": 4,
@@ -281,103 +191,43 @@
      "i": 6,
      "action": "Enter|~Alex Morgan|380",
      "focus": "Language",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      15,
-      16
-     ]
+     "diff": []
     },
     {
      "i": 7,
      "action": "key|ArrowDown|150",
      "focus": "Appearance",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      16,
-      17
-     ]
+     "diff": []
     },
     {
      "i": 8,
      "action": "key|ArrowRight|420",
      "focus": "System",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      24,
-      25
-     ]
+     "diff": []
     },
     {
      "i": 9,
      "action": "key|Home|150",
      "focus": "System",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      24,
-      25
-     ]
+     "diff": []
     },
     {
      "i": 10,
      "action": "key|ArrowDown|170",
      "focus": "Light",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      25,
-      26
-     ]
+     "diff": []
     },
     {
      "i": 11,
      "action": "key|ArrowDown|170",
      "focus": "Dark",
-     "diff": [
-      "focusIndex",
-      "motion",
-      "controls"
-     ],
-     "motion": [
-      [
-       "color 120",
-       "transform 180"
-      ],
-      [
-       "color 120"
-      ]
-     ],
-     "focusOrder": [
-      26,
-      27
-     ]
+     "diff": []
     },
     {
      "i": 12,
      "action": "key|Enter|460",
      "focus": "AM Alex Morgan",
-     "diff": [
-      "motion"
-     ],
-     "motion": [
-      [],
-      [
-       "color 140"
-      ]
-     ]
+     "diff": []
     },
     {
      "i": 13,
@@ -389,53 +239,25 @@
      "i": 14,
      "action": "Enter|~Alex Morgan|380",
      "focus": "Language",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      15,
-      16
-     ]
+     "diff": []
     },
     {
      "i": 15,
      "action": "key|ArrowDown|150",
      "focus": "Appearance",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      16,
-      17
-     ]
+     "diff": []
     },
     {
      "i": 16,
      "action": "key|ArrowRight|420",
      "focus": "System",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      24,
-      25
-     ]
+     "diff": []
     },
     {
      "i": 17,
      "action": "key|Escape|410",
      "focus": "Appearance",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      16,
-      17
-     ]
+     "diff": []
     },
     {
      "i": 18,
@@ -449,54 +271,39 @@
   {
    "id": "P235.T013.menu.Appearance2",
    "parent": "P235.T013.click",
-   "build": "d8acfc4",
+   "build": "7ec032f",
    "steps": [
     {
      "i": 0,
      "action": "init",
      "focus": "BODY",
-     "diff": []
+     "diff": [
+      "motion"
+     ],
+     "motion": [
+      [
+       "animation 360"
+      ],
+      []
+     ]
     },
     {
      "i": 1,
      "action": "click|~Alex Morgan|380",
      "focus": "Language",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      15,
-      16
-     ]
+     "diff": []
     },
     {
      "i": 2,
      "action": "hover|@Appearance|520",
      "focus": "Appearance",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      16,
-      17
-     ]
+     "diff": []
     },
     {
      "i": 3,
      "action": "click|%Dark|460",
      "focus": "AM Alex Morgan",
-     "diff": [
-      "motion",
-      "events"
-     ],
-     "motion": [
-      [],
-      [
-       "color 140"
-      ]
-     ]
+     "diff": []
     },
     {
      "i": 4,
@@ -514,67 +321,31 @@
      "i": 6,
      "action": "Enter|~Alex Morgan|380",
      "focus": "Language",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      15,
-      16
-     ]
+     "diff": []
     },
     {
      "i": 7,
      "action": "key|ArrowDown|150",
      "focus": "Appearance",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      16,
-      17
-     ]
+     "diff": []
     },
     {
      "i": 8,
      "action": "key|ArrowRight|420",
      "focus": "System",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      24,
-      25
-     ]
+     "diff": []
     },
     {
      "i": 9,
      "action": "key|Home|150",
      "focus": "System",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      24,
-      25
-     ]
+     "diff": []
     },
     {
      "i": 10,
      "action": "key|Enter|460",
      "focus": "AM Alex Morgan",
-     "diff": [
-      "motion"
-     ],
-     "motion": [
-      [],
-      [
-       "color 140"
-      ]
-     ]
+     "diff": []
     },
     {
      "i": 11,
@@ -586,36 +357,20 @@
      "i": 12,
      "action": "Enter|~Alex Morgan|380",
      "focus": "Language",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      15,
-      16
-     ]
+     "diff": []
     },
     {
      "i": 13,
      "action": "key|ArrowDown|150",
      "focus": "Appearance",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      16,
-      17
-     ]
+     "diff": []
     },
     {
      "i": 14,
      "action": "key|ArrowRight|420",
      "focus": "System",
      "diff": [
-      "focusIndex",
-      "motion",
-      "controls"
+      "motion"
      ],
      "motion": [
       [
@@ -627,24 +382,13 @@
        "animation 160",
        "animation 280"
       ]
-     ],
-     "focusOrder": [
-      24,
-      25
      ]
     },
     {
      "i": 15,
      "action": "key|Escape|410",
      "focus": "Appearance",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      16,
-      17
-     ]
+     "diff": []
     },
     {
      "i": 16,
@@ -658,47 +402,39 @@
   {
    "id": "P235.T013.menu.Language0",
    "parent": "P235.T013.click",
-   "build": "d8acfc4",
+   "build": "7ec032f",
    "steps": [
     {
      "i": 0,
      "action": "init",
      "focus": "BODY",
-     "diff": []
+     "diff": [
+      "motion"
+     ],
+     "motion": [
+      [
+       "animation 360"
+      ],
+      []
+     ]
     },
     {
      "i": 1,
      "action": "click|~Alex Morgan|380",
      "focus": "Language",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      15,
-      16
-     ]
+     "diff": []
     },
     {
      "i": 2,
      "action": "hover|@Language|520",
      "focus": "Language",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      15,
-      16
-     ]
+     "diff": []
     },
     {
      "i": 3,
      "action": "click|%English|460",
      "focus": "AM Alex Morgan",
-     "diff": [
-      "events"
-     ]
+     "diff": []
     },
     {
      "i": 4,
@@ -716,53 +452,25 @@
      "i": 6,
      "action": "Enter|~Alex Morgan|380",
      "focus": "Language",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      15,
-      16
-     ]
+     "diff": []
     },
     {
      "i": 7,
      "action": "key|ArrowRight|420",
      "focus": "English",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      24,
-      25
-     ]
+     "diff": []
     },
     {
      "i": 8,
      "action": "key|Home|150",
      "focus": "English",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      24,
-      25
-     ]
+     "diff": []
     },
     {
      "i": 9,
      "action": "key|ArrowDown|170",
      "focus": "Deutsch",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      25,
-      26
-     ]
+     "diff": []
     },
     {
      "i": 10,
@@ -780,40 +488,19 @@
      "i": 12,
      "action": "Enter|~Alex Morgan|380",
      "focus": "Language",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      15,
-      16
-     ]
+     "diff": []
     },
     {
      "i": 13,
      "action": "key|ArrowRight|420",
      "focus": "English",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      24,
-      25
-     ]
+     "diff": []
     },
     {
      "i": 14,
      "action": "key|Escape|410",
      "focus": "Language",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      15,
-      16
-     ]
+     "diff": []
     },
     {
      "i": 15,
@@ -827,47 +514,39 @@
   {
    "id": "P235.T013.menu.Language1",
    "parent": "P235.T013.click",
-   "build": "d8acfc4",
+   "build": "7ec032f",
    "steps": [
     {
      "i": 0,
      "action": "init",
      "focus": "BODY",
-     "diff": []
+     "diff": [
+      "motion"
+     ],
+     "motion": [
+      [
+       "animation 360"
+      ],
+      []
+     ]
     },
     {
      "i": 1,
      "action": "click|~Alex Morgan|380",
      "focus": "Language",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      15,
-      16
-     ]
+     "diff": []
     },
     {
      "i": 2,
      "action": "hover|@Language|520",
      "focus": "Language",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      15,
-      16
-     ]
+     "diff": []
     },
     {
      "i": 3,
      "action": "click|%Deutsch|460",
      "focus": "AM Alex Morgan",
-     "diff": [
-      "events"
-     ]
+     "diff": []
     },
     {
      "i": 4,
@@ -885,66 +564,31 @@
      "i": 6,
      "action": "Enter|~Alex Morgan|380",
      "focus": "Language",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      15,
-      16
-     ]
+     "diff": []
     },
     {
      "i": 7,
      "action": "key|ArrowRight|420",
      "focus": "English",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      24,
-      25
-     ]
+     "diff": []
     },
     {
      "i": 8,
      "action": "key|Home|150",
      "focus": "English",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      24,
-      25
-     ]
+     "diff": []
     },
     {
      "i": 9,
      "action": "key|ArrowDown|170",
      "focus": "Deutsch",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      25,
-      26
-     ]
+     "diff": []
     },
     {
      "i": 10,
      "action": "key|ArrowDown|170",
      "focus": "Français",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      26,
-      27
-     ]
+     "diff": []
     },
     {
      "i": 11,
@@ -962,40 +606,19 @@
      "i": 13,
      "action": "Enter|~Alex Morgan|380",
      "focus": "Language",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      15,
-      16
-     ]
+     "diff": []
     },
     {
      "i": 14,
      "action": "key|ArrowRight|420",
      "focus": "English",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      24,
-      25
-     ]
+     "diff": []
     },
     {
      "i": 15,
      "action": "key|Escape|410",
      "focus": "Language",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      15,
-      16
-     ]
+     "diff": []
     },
     {
      "i": 16,
@@ -1009,47 +632,39 @@
   {
    "id": "P235.T013.menu.Language2",
    "parent": "P235.T013.click",
-   "build": "d8acfc4",
+   "build": "7ec032f",
    "steps": [
     {
      "i": 0,
      "action": "init",
      "focus": "BODY",
-     "diff": []
+     "diff": [
+      "motion"
+     ],
+     "motion": [
+      [
+       "animation 360"
+      ],
+      []
+     ]
     },
     {
      "i": 1,
      "action": "click|~Alex Morgan|380",
      "focus": "Language",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      15,
-      16
-     ]
+     "diff": []
     },
     {
      "i": 2,
      "action": "hover|@Language|520",
      "focus": "Language",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      15,
-      16
-     ]
+     "diff": []
     },
     {
      "i": 3,
      "action": "click|%Français|460",
      "focus": "AM Alex Morgan",
-     "diff": [
-      "events"
-     ]
+     "diff": []
     },
     {
      "i": 4,
@@ -1067,102 +682,37 @@
      "i": 6,
      "action": "Enter|~Alex Morgan|380",
      "focus": "Language",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      15,
-      16
-     ]
+     "diff": []
     },
     {
      "i": 7,
      "action": "key|ArrowRight|420",
      "focus": "English",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      24,
-      25
-     ]
+     "diff": []
     },
     {
      "i": 8,
      "action": "key|Home|150",
      "focus": "English",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      24,
-      25
-     ]
+     "diff": []
     },
     {
      "i": 9,
      "action": "key|ArrowDown|170",
      "focus": "Deutsch",
-     "diff": [
-      "focusIndex",
-      "motion",
-      "controls"
-     ],
-     "motion": [
-      [
-       "color 120",
-       "transform 180"
-      ],
-      [
-       "color 120",
-       "color 63",
-       "transform 180"
-      ]
-     ],
-     "focusOrder": [
-      25,
-      26
-     ]
+     "diff": []
     },
     {
      "i": 10,
      "action": "key|ArrowDown|170",
      "focus": "Français",
-     "diff": [
-      "focusIndex",
-      "motion",
-      "controls"
-     ],
-     "motion": [
-      [
-       "color 120",
-       "transform 180"
-      ],
-      [
-       "color 60",
-       "transform 180"
-      ]
-     ],
-     "focusOrder": [
-      26,
-      27
-     ]
+     "diff": []
     },
     {
      "i": 11,
      "action": "key|ArrowDown|170",
      "focus": "Español",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      27,
-      28
-     ]
+     "diff": []
     },
     {
      "i": 12,
@@ -1180,40 +730,19 @@
      "i": 14,
      "action": "Enter|~Alex Morgan|380",
      "focus": "Language",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      15,
-      16
-     ]
+     "diff": []
     },
     {
      "i": 15,
      "action": "key|ArrowRight|420",
      "focus": "English",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      24,
-      25
-     ]
+     "diff": []
     },
     {
      "i": 16,
      "action": "key|Escape|410",
      "focus": "Language",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      15,
-      16
-     ]
+     "diff": []
     },
     {
      "i": 17,
@@ -1227,47 +756,39 @@
   {
    "id": "P235.T013.menu.Language3",
    "parent": "P235.T013.click",
-   "build": "d8acfc4",
+   "build": "7ec032f",
    "steps": [
     {
      "i": 0,
      "action": "init",
      "focus": "BODY",
-     "diff": []
+     "diff": [
+      "motion"
+     ],
+     "motion": [
+      [
+       "animation 360"
+      ],
+      []
+     ]
     },
     {
      "i": 1,
      "action": "click|~Alex Morgan|380",
      "focus": "Language",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      15,
-      16
-     ]
+     "diff": []
     },
     {
      "i": 2,
      "action": "hover|@Language|520",
      "focus": "Language",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      15,
-      16
-     ]
+     "diff": []
     },
     {
      "i": 3,
      "action": "click|%Español|460",
      "focus": "AM Alex Morgan",
-     "diff": [
-      "events"
-     ]
+     "diff": []
     },
     {
      "i": 4,
@@ -1285,40 +806,19 @@
      "i": 6,
      "action": "Enter|~Alex Morgan|380",
      "focus": "Language",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      15,
-      16
-     ]
+     "diff": []
     },
     {
      "i": 7,
      "action": "key|ArrowRight|420",
      "focus": "English",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      24,
-      25
-     ]
+     "diff": []
     },
     {
      "i": 8,
      "action": "key|Home|150",
      "focus": "English",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      24,
-      25
-     ]
+     "diff": []
     },
     {
      "i": 9,
@@ -1336,40 +836,19 @@
      "i": 11,
      "action": "Enter|~Alex Morgan|380",
      "focus": "Language",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      15,
-      16
-     ]
+     "diff": []
     },
     {
      "i": 12,
      "action": "key|ArrowRight|420",
      "focus": "English",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      24,
-      25
-     ]
+     "diff": []
     },
     {
      "i": 13,
      "action": "key|Escape|410",
      "focus": "Language",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      15,
-      16
-     ]
+     "diff": []
     },
     {
      "i": 14,
@@ -1383,78 +862,51 @@
   {
    "id": "P235.T013.menu.accountReverse",
    "parent": "P235.T013.click",
-   "build": "d8acfc4",
+   "build": "7ec032f",
    "steps": [
     {
      "i": 0,
      "action": "init",
      "focus": "BODY",
-     "diff": []
+     "diff": [
+      "motion"
+     ],
+     "motion": [
+      [
+       "animation 360"
+      ],
+      []
+     ]
     },
     {
      "i": 1,
      "action": "click|~Alex Morgan|650",
      "focus": "Language",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      15,
-      16
-     ]
+     "diff": []
     },
     {
      "i": 2,
      "action": "hover|@Learn more|830",
      "focus": "Learn more",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      21,
-      22
-     ]
+     "diff": []
     },
     {
      "i": 3,
      "action": "hover|@Language|840",
      "focus": "Language",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      15,
-      16
-     ]
+     "diff": []
     },
     {
      "i": 4,
      "action": "hover|@Appearance|880",
      "focus": "Appearance",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      16,
-      17
-     ]
+     "diff": []
     },
     {
      "i": 5,
      "action": "hover|@Learn more|850",
      "focus": "Learn more",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      21,
-      22
-     ]
+     "diff": []
     },
     {
      "i": 6,
@@ -1468,65 +920,45 @@
   {
    "id": "P235.T000.menu.teamReverse",
    "parent": "P235.T000.click",
-   "build": "d8acfc4",
+   "build": "7ec032f",
    "steps": [
     {
      "i": 0,
      "action": "init",
      "focus": "BODY",
-     "diff": []
+     "diff": [
+      "motion"
+     ],
+     "motion": [
+      [
+       "animation 360"
+      ],
+      []
+     ]
     },
     {
      "i": 1,
      "action": "click|affectui|690",
      "focus": "Invite people",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      2,
-      16
-     ]
+     "diff": []
     },
     {
      "i": 2,
      "action": "hover|@Learn more|800",
      "focus": "Learn more",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      8,
-      22
-     ]
+     "diff": []
     },
     {
      "i": 3,
      "action": "hover|@Switch workspace|880",
      "focus": "Switch workspace",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      9,
-      23
-     ]
+     "diff": []
     },
     {
      "i": 4,
      "action": "hover|@Learn more|850",
      "focus": "Learn more",
-     "diff": [
-      "focusIndex",
-      "controls"
-     ],
-     "focusOrder": [
-      8,
-      22
-     ]
+     "diff": []
     },
     {
      "i": 5,
@@ -3559,7 +2991,7 @@
   {
    "id": "P235.T030.grid.bounds",
    "parent": "P235.T030.click",
-   "build": "44b9c40",
+   "build": "77b9f52",
    "steps": [
     {
      "i": 0,
@@ -3718,7 +3150,7 @@
   {
    "id": "P235.T030.grid.columnLeft",
    "parent": "P235.T030.click",
-   "build": "44b9c40",
+   "build": "77b9f52",
    "steps": [
     {
      "i": 0,
@@ -3745,9 +3177,7 @@
      "i": 3,
      "action": "menuAt:1",
      "focus": "q3-launch-budget.csv, sheet",
-     "diff": [
-      "weight"
-     ],
+     "diff": [],
      "address": "C3",
      "notice": [
       "Column inserted left of B"
@@ -3767,9 +3197,7 @@
      "i": 5,
      "action": "key:Control+y",
      "focus": "q3-launch-budget.csv, sheet",
-     "diff": [
-      "weight"
-     ],
+     "diff": [],
      "address": "C3",
      "notice": [
       "Redone"
@@ -3789,21 +3217,19 @@
      "i": 7,
      "action": "key:Control+Shift+z",
      "focus": "q3-launch-budget.csv, sheet",
-     "diff": [
-      "weight"
-     ],
+     "diff": [],
      "address": "C3",
      "notice": [
       "Redone"
      ]
     }
    ],
-   "status": "불일치"
+   "status": "미검증"
   },
   {
    "id": "P235.T030.grid.deleteColumn",
    "parent": "P235.T030.click",
-   "build": "44b9c40",
+   "build": "77b9f52",
    "steps": [
     {
      "i": 0,
@@ -3882,7 +3308,7 @@
   {
    "id": "P235.T030.grid.deleteRow",
    "parent": "P235.T030.click",
-   "build": "44b9c40",
+   "build": "77b9f52",
    "steps": [
     {
      "i": 0,
@@ -3961,7 +3387,7 @@
   {
    "id": "P235.T030.grid.edit",
    "parent": "P235.T030.click",
-   "build": "44b9c40",
+   "build": "77b9f52",
    "steps": [
     {
      "i": 0,
@@ -4168,7 +3594,7 @@
   {
    "id": "P235.T030.grid.format",
    "parent": "P235.T030.click",
-   "build": "44b9c40",
+   "build": "77b9f52",
    "steps": [
     {
      "i": 0,
@@ -4349,7 +3775,7 @@
   {
    "id": "P235.T030.grid.formatKeys",
    "parent": "P235.T030.click",
-   "build": "44b9c40",
+   "build": "77b9f52",
    "steps": [
     {
      "i": 0,
@@ -4582,7 +4008,7 @@
   {
    "id": "P235.T030.grid.formula",
    "parent": "P235.T030.click",
-   "build": "44b9c40",
+   "build": "77b9f52",
    "steps": [
     {
      "i": 0,
@@ -4699,23 +4125,8 @@
      "i": 12,
      "action": "cell:D6",
      "focus": "q3-launch-budget.csv, sheet",
-     "diff": [
-      "motion"
-     ],
+     "diff": [],
      "address": "D6",
-     "motion": [
-      [
-       "background-color 120 0 ease",
-       "color 120 0 ease",
-       "color 80 0 ease"
-      ],
-      [
-       "background-color 120 0 ease",
-       "color 120 0 ease",
-       "color 75 0 ease",
-       "color 80 0 ease"
-      ]
-     ],
      "notice": [
       "Redone"
      ]
@@ -4751,12 +4162,12 @@
      ]
     }
    ],
-   "status": "불일치"
+   "status": "미검증"
   },
   {
    "id": "P235.T030.grid.range",
    "parent": "P235.T030.click",
-   "build": "44b9c40",
+   "build": "77b9f52",
    "steps": [
     {
      "i": 0,
@@ -4904,7 +4315,7 @@
   {
    "id": "P235.T030.grid.reference",
    "parent": "P235.T030.click",
-   "build": "44b9c40",
+   "build": "77b9f52",
    "steps": [
     {
      "i": 0,
@@ -5012,8 +4423,26 @@
      "i": 12,
      "action": "key:Enter",
      "focus": "q3-launch-budget.csv, sheet",
-     "diff": [],
-     "address": "A1"
+     "diff": [
+      "motion"
+     ],
+     "address": "A1",
+     "motion": [
+      [
+       "background-color 120 0 ease",
+       "background-color 80 0 ease",
+       "box-shadow 120 0 ease",
+       "color 120 0 ease",
+       "color 80 0 ease"
+      ],
+      [
+       "background-color 120 0 ease",
+       "background-color 80 0 ease",
+       "box-shadow 21 0 ease",
+       "color 120 0 ease",
+       "color 80 0 ease"
+      ]
+     ]
     },
     {
      "i": 13,
@@ -5066,18 +4495,8 @@
      "i": 18,
      "action": "key:Escape",
      "focus": "q3-launch-budget.csv, sheet",
-     "diff": [
-      "motion"
-     ],
+     "diff": [],
      "address": "B2",
-     "motion": [
-      [
-       "box-shadow 120 0 ease"
-      ],
-      [
-       "box-shadow 89 0 ease"
-      ]
-     ],
      "notice": [
       "Not a cell reference"
      ]
@@ -5088,7 +4507,7 @@
   {
    "id": "P235.T030.grid.rowAbove",
    "parent": "P235.T030.click",
-   "build": "44b9c40",
+   "build": "77b9f52",
    "steps": [
     {
      "i": 0,
@@ -5167,7 +4586,7 @@
   {
    "id": "P235.T030.grid.rowKeys",
    "parent": "P235.T030.click",
-   "build": "44b9c40",
+   "build": "77b9f52",
    "steps": [
     {
      "i": 0,
@@ -5201,15 +4620,36 @@
      "i": 4,
      "action": "key:ArrowDown",
      "focus": "Insert row above",
-     "diff": [],
-     "address": "C4"
+     "diff": [
+      "motion"
+     ],
+     "address": "C4",
+     "motion": [
+      [
+       "color 120 0 ease",
+       "transform 180 0 cubic-bezier(0.22, 1, 0.36, 1)"
+      ],
+      []
+     ]
     },
     {
      "i": 5,
      "action": "key:ArrowUp",
      "focus": "Delete column",
-     "diff": [],
-     "address": "C4"
+     "diff": [
+      "motion"
+     ],
+     "address": "C4",
+     "motion": [
+      [
+       "color 120 0 ease",
+       "transform 180 0 cubic-bezier(0.22, 1, 0.36, 1)"
+      ],
+      [
+       "color 15 0 ease",
+       "transform 16 0 cubic-bezier(0.22, 1, 0.36, 1)"
+      ]
+     ]
     },
     {
      "i": 6,
@@ -5230,8 +4670,7 @@
      "action": "key:Enter",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [
-      "motion",
-      "weight"
+      "motion"
      ],
      "address": "D4",
      "motion": [
@@ -5264,8 +4703,7 @@
      "action": "button:Redo",
      "focus": "q3-launch-budget.csv, sheet",
      "diff": [
-      "motion",
-      "weight"
+      "motion"
      ],
      "address": "D4",
      "motion": [
@@ -5284,7 +4722,7 @@
   {
    "id": "P235.T030.grid.sortA",
    "parent": "P235.T030.click",
-   "build": "44b9c40",
+   "build": "77b9f52",
    "steps": [
     {
      "i": 0,
@@ -5366,7 +4804,7 @@
   {
    "id": "P235.T030.grid.sortB",
    "parent": "P235.T030.click",
-   "build": "44b9c40",
+   "build": "77b9f52",
    "steps": [
     {
      "i": 0,
@@ -12508,6 +11946,4374 @@
     }
    ],
    "status": "미검증"
+  },
+  {
+   "id": "P235.U102.nav.New chat click",
+   "parent": "P235.U102.click",
+   "build": "84d08ce 이전 v37",
+   "steps": [
+    {
+     "i": 0,
+     "action": "arrive",
+     "focus": "BODY",
+     "diff": []
+    }
+   ],
+   "status": "미검증",
+   "raw": [
+    "audit-s1-ref-nav37/0.json",
+    "audit-s1-local-nav37/0.json"
+   ]
+  },
+  {
+   "id": "P235.U102.nav.New chat Enter",
+   "parent": "P235.U102.ENTER",
+   "build": "84d08ce 이전 v37",
+   "steps": [
+    {
+     "i": 0,
+     "action": "arrive",
+     "focus": "BODY",
+     "diff": []
+    },
+    {
+     "i": 1,
+     "action": "seed resize",
+     "focus": "Resize sidebar",
+     "diff": []
+    },
+    {
+     "i": 2,
+     "action": "Tab",
+     "focus": "Message",
+     "diff": []
+    },
+    {
+     "i": 3,
+     "action": "Tab",
+     "focus": "Add",
+     "diff": []
+    },
+    {
+     "i": 4,
+     "action": "Tab",
+     "focus": "Request approval",
+     "diff": []
+    },
+    {
+     "i": 5,
+     "action": "Tab",
+     "focus": "Auto",
+     "diff": []
+    },
+    {
+     "i": 6,
+     "action": "Tab",
+     "focus": "Voice input",
+     "diff": []
+    },
+    {
+     "i": 7,
+     "action": "Tab",
+     "focus": "Work in a folder",
+     "diff": []
+    },
+    {
+     "i": 8,
+     "action": "Shift+Tab",
+     "focus": "Voice input",
+     "diff": []
+    },
+    {
+     "i": 9,
+     "action": "Work in a folder",
+     "focus": "Q3 Campaign",
+     "diff": []
+    },
+    {
+     "i": 10,
+     "action": "ArrowDown",
+     "focus": "Brand assets",
+     "diff": []
+    },
+    {
+     "i": 11,
+     "action": "Escape",
+     "focus": "Work in a folder",
+     "diff": []
+    },
+    {
+     "i": 12,
+     "action": "Connect apps",
+     "focus": "Gmail",
+     "diff": []
+    },
+    {
+     "i": 13,
+     "action": "ArrowDown",
+     "focus": "Slack",
+     "diff": []
+    },
+    {
+     "i": 14,
+     "action": "Escape",
+     "focus": "Connect apps",
+     "diff": []
+    },
+    {
+     "i": 15,
+     "action": "Request approval",
+     "focus": "How should actions be approved?",
+     "diff": [
+      "controlCount",
+      "state"
+     ],
+     "count": [
+      56,
+      59
+     ],
+     "state": [
+      [
+       [
+        "BUTTON",
+        "Q3 Campaign",
+        null
+       ],
+       [
+        "TEXTAREA",
+        "Message",
+        ""
+       ],
+       [
+        "BUTTON",
+        "Request approval",
+        null
+       ]
+      ],
+      [
+       [
+        "BUTTON",
+        "Q3 Campaign",
+        null
+       ],
+       [
+        "TEXTAREA",
+        "Message",
+        ""
+       ],
+       [
+        "BUTTON",
+        "Request approval",
+        null
+       ],
+       [
+        "option",
+        "Request approval Always ask before editing outside files or using the internet",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 16,
+     "action": "ArrowDown",
+     "focus": "How should actions be approved?",
+     "diff": [
+      "controlCount",
+      "state"
+     ],
+     "count": [
+      56,
+      59
+     ],
+     "state": [
+      [
+       [
+        "BUTTON",
+        "Q3 Campaign",
+        null
+       ],
+       [
+        "TEXTAREA",
+        "Message",
+        ""
+       ],
+       [
+        "BUTTON",
+        "Request approval",
+        null
+       ]
+      ],
+      [
+       [
+        "BUTTON",
+        "Q3 Campaign",
+        null
+       ],
+       [
+        "TEXTAREA",
+        "Message",
+        ""
+       ],
+       [
+        "BUTTON",
+        "Request approval",
+        null
+       ],
+       [
+        "option",
+        "Request approval Always ask before editing outside files or using the internet",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 17,
+     "action": "Escape",
+     "focus": "Request approval",
+     "diff": []
+    },
+    {
+     "i": 18,
+     "action": "Auto",
+     "focus": "Select a model",
+     "diff": [
+      "controlCount",
+      "state"
+     ],
+     "count": [
+      55,
+      62
+     ],
+     "state": [
+      [
+       [
+        "BUTTON",
+        "Q3 Campaign",
+        null
+       ],
+       [
+        "TEXTAREA",
+        "Message",
+        ""
+       ],
+       [
+        "BUTTON",
+        "Auto",
+        null
+       ]
+      ],
+      [
+       [
+        "BUTTON",
+        "Q3 Campaign",
+        null
+       ],
+       [
+        "TEXTAREA",
+        "Message",
+        ""
+       ],
+       [
+        "BUTTON",
+        "Auto",
+        null
+       ],
+       [
+        "option",
+        "Auto",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 19,
+     "action": "ArrowDown",
+     "focus": "Select a model",
+     "diff": [
+      "controlCount",
+      "state"
+     ],
+     "count": [
+      55,
+      62
+     ],
+     "state": [
+      [
+       [
+        "BUTTON",
+        "Q3 Campaign",
+        null
+       ],
+       [
+        "TEXTAREA",
+        "Message",
+        ""
+       ],
+       [
+        "BUTTON",
+        "Auto",
+        null
+       ]
+      ],
+      [
+       [
+        "BUTTON",
+        "Q3 Campaign",
+        null
+       ],
+       [
+        "TEXTAREA",
+        "Message",
+        ""
+       ],
+       [
+        "BUTTON",
+        "Auto",
+        null
+       ],
+       [
+        "option",
+        "Auto",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 20,
+     "action": "Escape",
+     "focus": "Auto",
+     "diff": []
+    },
+    {
+     "i": 21,
+     "action": "Create document",
+     "focus": "BODY",
+     "diff": []
+    }
+   ],
+   "status": "불일치",
+   "raw": [
+    "audit-s1-ref-nav37b/0.json",
+    "audit-s1-local-nav37b/0.json"
+   ]
+  },
+  {
+   "id": "P235.T003.nav.New chat Space",
+   "parent": "P235.T003.SPACE",
+   "build": "84d08ce 이전 v37",
+   "steps": [
+    {
+     "i": 0,
+     "action": "arrive",
+     "focus": "BODY",
+     "diff": []
+    },
+    {
+     "i": 1,
+     "action": "Work in a folder",
+     "focus": "Q3 Campaign",
+     "diff": []
+    },
+    {
+     "i": 2,
+     "action": "ArrowDown",
+     "focus": "Brand assets",
+     "diff": []
+    },
+    {
+     "i": 3,
+     "action": "Choose Brand assets",
+     "focus": "Brand assets",
+     "diff": []
+    },
+    {
+     "i": 4,
+     "action": "Draft check",
+     "focus": "Message",
+     "diff": []
+    },
+    {
+     "i": 5,
+     "action": "Tab",
+     "focus": "Add",
+     "diff": []
+    },
+    {
+     "i": 6,
+     "action": "Shift+Tab",
+     "focus": "Message",
+     "diff": []
+    },
+    {
+     "i": 7,
+     "action": "Undo draft",
+     "focus": "Message",
+     "diff": []
+    }
+   ],
+   "status": "미검증",
+   "raw": [
+    "audit-s1-ref-nav37c/0.json",
+    "audit-s1-local-nav37c/0.json"
+   ]
+  },
+  {
+   "id": "P235.U095.nav.Folders click",
+   "parent": "P235.U095.click",
+   "build": "84d08ce 이전 v37",
+   "steps": [
+    {
+     "i": 0,
+     "action": "arrive",
+     "focus": "BODY",
+     "diff": [
+      "controlCount",
+      "state"
+     ],
+     "count": [
+      38,
+      19
+     ],
+     "state": [
+      [
+       [
+        "tab",
+        "All",
+        null
+       ],
+       [
+        "radio",
+        "Grid",
+        null
+       ],
+       [
+        "INPUT",
+        "Search folders...",
+        ""
+       ],
+       [
+        "tab",
+        "All",
+        null
+       ],
+       [
+        "INPUT",
+        "Search templates...",
+        ""
+       ]
+      ],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    }
+   ],
+   "status": "불일치",
+   "raw": [
+    "audit-s1-ref-nav37/1.json",
+    "audit-s1-local-nav37/1.json"
+   ]
+  },
+  {
+   "id": "P235.U095.nav.Folders Enter",
+   "parent": "P235.U095.ENTER",
+   "build": "84d08ce 이전 v37",
+   "steps": [
+    {
+     "i": 0,
+     "action": "arrive",
+     "focus": "BODY",
+     "diff": [
+      "controlCount",
+      "state"
+     ],
+     "count": [
+      38,
+      19
+     ],
+     "state": [
+      [
+       [
+        "tab",
+        "All",
+        null
+       ],
+       [
+        "radio",
+        "Grid",
+        null
+       ],
+       [
+        "INPUT",
+        "Search folders...",
+        ""
+       ],
+       [
+        "tab",
+        "All",
+        null
+       ],
+       [
+        "INPUT",
+        "Search templates...",
+        ""
+       ]
+      ],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 1,
+     "action": "seed resize",
+     "focus": "Resize sidebar",
+     "diff": [
+      "controlCount",
+      "state"
+     ],
+     "count": [
+      38,
+      19
+     ],
+     "state": [
+      [
+       [
+        "tab",
+        "All",
+        null
+       ],
+       [
+        "radio",
+        "Grid",
+        null
+       ],
+       [
+        "INPUT",
+        "Search folders...",
+        ""
+       ],
+       [
+        "tab",
+        "All",
+        null
+       ],
+       [
+        "INPUT",
+        "Search templates...",
+        ""
+       ]
+      ],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 2,
+     "action": "Tab",
+     "focus": "Learn more",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "BUTTON",
+     "count": [
+      38,
+      19
+     ],
+     "state": [
+      [
+       [
+        "tab",
+        "All",
+        null
+       ],
+       [
+        "radio",
+        "Grid",
+        null
+       ],
+       [
+        "INPUT",
+        "Search folders...",
+        ""
+       ],
+       [
+        "tab",
+        "All",
+        null
+       ],
+       [
+        "INPUT",
+        "Search templates...",
+        ""
+       ]
+      ],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 3,
+     "action": "Tab",
+     "focus": "All",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "＋ New",
+     "count": [
+      38,
+      19
+     ],
+     "state": [
+      [
+       [
+        "tab",
+        "All",
+        null
+       ],
+       [
+        "radio",
+        "Grid",
+        null
+       ],
+       [
+        "INPUT",
+        "Search folders...",
+        ""
+       ],
+       [
+        "tab",
+        "All",
+        null
+       ],
+       [
+        "INPUT",
+        "Search templates...",
+        ""
+       ]
+      ],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 4,
+     "action": "Tab",
+     "focus": "Sorted A to Z – sort Z to A",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "Search…",
+     "count": [
+      38,
+      19
+     ],
+     "state": [
+      [
+       [
+        "tab",
+        "All",
+        null
+       ],
+       [
+        "radio",
+        "Grid",
+        null
+       ],
+       [
+        "INPUT",
+        "Search folders...",
+        ""
+       ],
+       [
+        "tab",
+        "All",
+        null
+       ],
+       [
+        "INPUT",
+        "Search templates...",
+        ""
+       ]
+      ],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 5,
+     "action": "Tab",
+     "focus": "Grid",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "All",
+     "count": [
+      38,
+      19
+     ],
+     "state": [
+      [
+       [
+        "tab",
+        "All",
+        null
+       ],
+       [
+        "radio",
+        "Grid",
+        null
+       ],
+       [
+        "INPUT",
+        "Search folders...",
+        ""
+       ],
+       [
+        "tab",
+        "All",
+        null
+       ],
+       [
+        "INPUT",
+        "Search templates...",
+        ""
+       ]
+      ],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 6,
+     "action": "Tab",
+     "focus": "Search folders...",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "BUTTON",
+     "count": [
+      38,
+      19
+     ],
+     "state": [
+      [
+       [
+        "tab",
+        "All",
+        null
+       ],
+       [
+        "radio",
+        "Grid",
+        null
+       ],
+       [
+        "INPUT",
+        "Search folders...",
+        ""
+       ],
+       [
+        "tab",
+        "All",
+        null
+       ],
+       [
+        "INPUT",
+        "Search templates...",
+        ""
+       ]
+      ],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 7,
+     "action": "Tab",
+     "focus": "Create folder",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "Acme Studio 2",
+     "count": [
+      38,
+      19
+     ],
+     "state": [
+      [
+       [
+        "tab",
+        "All",
+        null
+       ],
+       [
+        "radio",
+        "Grid",
+        null
+       ],
+       [
+        "INPUT",
+        "Search folders...",
+        ""
+       ],
+       [
+        "tab",
+        "All",
+        null
+       ],
+       [
+        "INPUT",
+        "Search templates...",
+        ""
+       ]
+      ],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 8,
+     "action": "Shift+Tab",
+     "focus": "Search folders...",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "BUTTON",
+     "count": [
+      38,
+      19
+     ],
+     "state": [
+      [
+       [
+        "tab",
+        "All",
+        null
+       ],
+       [
+        "radio",
+        "Grid",
+        null
+       ],
+       [
+        "INPUT",
+        "Search folders...",
+        ""
+       ],
+       [
+        "tab",
+        "All",
+        null
+       ],
+       [
+        "INPUT",
+        "Search templates...",
+        ""
+       ]
+      ],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 9,
+     "action": "Shared",
+     "focus": "Shared",
+     "diff": [
+      "controlCount",
+      "state"
+     ],
+     "count": [
+      36,
+      16
+     ],
+     "state": [
+      [
+       [
+        "tab",
+        "Shared",
+        null
+       ],
+       [
+        "radio",
+        "Grid",
+        null
+       ],
+       [
+        "INPUT",
+        "Search folders...",
+        ""
+       ],
+       [
+        "tab",
+        "All",
+        null
+       ],
+       [
+        "INPUT",
+        "Search templates...",
+        ""
+       ]
+      ],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "Shared",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 10,
+     "action": "ArrowRight",
+     "focus": "Private",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "All",
+     "count": [
+      36,
+      19
+     ],
+     "state": [
+      [
+       [
+        "tab",
+        "Private",
+        null
+       ],
+       [
+        "radio",
+        "Grid",
+        null
+       ],
+       [
+        "INPUT",
+        "Search folders...",
+        ""
+       ],
+       [
+        "tab",
+        "All",
+        null
+       ],
+       [
+        "INPUT",
+        "Search templates...",
+        ""
+       ]
+      ],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 11,
+     "action": "List",
+     "focus": "List",
+     "diff": [
+      "absent"
+     ]
+    },
+    {
+     "i": 12,
+     "action": "Search folders",
+     "focus": "Search folders...",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "Search…",
+     "count": [
+      36,
+      16
+     ],
+     "state": [
+      [
+       [
+        "tab",
+        "Private",
+        null
+       ],
+       [
+        "radio",
+        "List",
+        null
+       ],
+       [
+        "INPUT",
+        "Search folders...",
+        "Research"
+       ],
+       [
+        "tab",
+        "All",
+        null
+       ],
+       [
+        "INPUT",
+        "Search templates...",
+        ""
+       ]
+      ],
+      [
+       [
+        "INPUT",
+        "Search…",
+        "Research"
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 13,
+     "action": "Research folder",
+     "focus": null,
+     "diff": [
+      "absent"
+     ]
+    }
+   ],
+   "status": "불일치",
+   "raw": [
+    "audit-s1-ref-nav37b/1.json",
+    "audit-s1-local-nav37b/1.json"
+   ]
+  },
+  {
+   "id": "P235.T004.nav.Folders Space",
+   "parent": "P235.T004.SPACE",
+   "build": "84d08ce 이전 v37",
+   "steps": [
+    {
+     "i": 0,
+     "action": "arrive",
+     "focus": "BODY",
+     "diff": [
+      "controlCount",
+      "state"
+     ],
+     "count": [
+      38,
+      19
+     ],
+     "state": [
+      [
+       [
+        "tab",
+        "All",
+        null
+       ],
+       [
+        "radio",
+        "Grid",
+        null
+       ],
+       [
+        "INPUT",
+        "Search folders...",
+        ""
+       ],
+       [
+        "tab",
+        "All",
+        null
+       ],
+       [
+        "INPUT",
+        "Search templates...",
+        ""
+       ]
+      ],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 1,
+     "action": "Create folder",
+     "focus": "Create folder",
+     "diff": [
+      "absent"
+     ]
+    },
+    {
+     "i": 2,
+     "action": "Escape",
+     "focus": "Create folder",
+     "diff": [
+      "unobserved"
+     ]
+    },
+    {
+     "i": 3,
+     "action": "Order",
+     "focus": "Sorted Z to A – sort A to Z",
+     "diff": [
+      "absent"
+     ]
+    },
+    {
+     "i": 4,
+     "action": "Type",
+     "focus": "Type 3",
+     "diff": [
+      "absent"
+     ]
+    },
+    {
+     "i": 5,
+     "action": "ArrowDown",
+     "focus": "Document",
+     "diff": [
+      "unobserved"
+     ]
+    },
+    {
+     "i": 6,
+     "action": "Escape",
+     "focus": "Type",
+     "diff": [
+      "unobserved"
+     ]
+    },
+    {
+     "i": 7,
+     "action": "Mine",
+     "focus": "Mine",
+     "diff": [
+      "absent"
+     ]
+    },
+    {
+     "i": 8,
+     "action": "Add template",
+     "focus": "Add template",
+     "diff": [
+      "absent"
+     ]
+    },
+    {
+     "i": 9,
+     "action": "Escape",
+     "focus": "Add template",
+     "diff": [
+      "unobserved"
+     ]
+    }
+   ],
+   "status": "불일치",
+   "raw": [
+    "audit-s1-ref-nav37c/1.json",
+    "audit-s1-local-nav37c/1.json"
+   ]
+  },
+  {
+   "id": "P235.U096.nav.Integrations click",
+   "parent": "P235.U096.click",
+   "build": "84d08ce 이전 v37",
+   "steps": [
+    {
+     "i": 0,
+     "action": "arrive",
+     "focus": "BODY",
+     "diff": [
+      "controlCount",
+      "state"
+     ],
+     "count": [
+      37,
+      36
+     ],
+     "state": [
+      [
+       [
+        "tab",
+        "All",
+        null
+       ],
+       [
+        "INPUT",
+        "Search integrations",
+        ""
+       ]
+      ],
+      [
+       [
+        "INPUT",
+        "Search integrations",
+        ""
+       ],
+       [
+        "tab",
+        "All",
+        null
+       ]
+      ]
+     ]
+    }
+   ],
+   "status": "불일치",
+   "raw": [
+    "audit-s1-ref-nav37/2.json",
+    "audit-s1-local-nav37/2.json"
+   ]
+  },
+  {
+   "id": "P235.U096.nav.Integrations Enter",
+   "parent": "P235.U096.ENTER",
+   "build": "84d08ce 이전 v37",
+   "steps": [
+    {
+     "i": 0,
+     "action": "arrive",
+     "focus": "BODY",
+     "diff": [
+      "controlCount",
+      "state"
+     ],
+     "count": [
+      37,
+      36
+     ],
+     "state": [
+      [
+       [
+        "tab",
+        "All",
+        null
+       ],
+       [
+        "INPUT",
+        "Search integrations",
+        ""
+       ]
+      ],
+      [
+       [
+        "INPUT",
+        "Search integrations",
+        ""
+       ],
+       [
+        "tab",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 1,
+     "action": "seed resize",
+     "focus": "Resize sidebar",
+     "diff": [
+      "controlCount",
+      "state"
+     ],
+     "count": [
+      37,
+      36
+     ],
+     "state": [
+      [
+       [
+        "tab",
+        "All",
+        null
+       ],
+       [
+        "INPUT",
+        "Search integrations",
+        ""
+       ]
+      ],
+      [
+       [
+        "INPUT",
+        "Search integrations",
+        ""
+       ],
+       [
+        "tab",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 2,
+     "action": "Tab",
+     "focus": "All",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "BUTTON",
+     "count": [
+      37,
+      36
+     ],
+     "state": [
+      [
+       [
+        "tab",
+        "All",
+        null
+       ],
+       [
+        "INPUT",
+        "Search integrations",
+        ""
+       ]
+      ],
+      [
+       [
+        "INPUT",
+        "Search integrations",
+        ""
+       ],
+       [
+        "tab",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 3,
+     "action": "Tab",
+     "focus": "Search integrations",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "Request",
+     "count": [
+      37,
+      36
+     ],
+     "state": [
+      [
+       [
+        "tab",
+        "All",
+        null
+       ],
+       [
+        "INPUT",
+        "Search integrations",
+        ""
+       ]
+      ],
+      [
+       [
+        "INPUT",
+        "Search integrations",
+        ""
+       ],
+       [
+        "tab",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 4,
+     "action": "Tab",
+     "focus": "Request",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "Search integrations",
+     "count": [
+      37,
+      36
+     ],
+     "state": [
+      [
+       [
+        "tab",
+        "All",
+        null
+       ],
+       [
+        "INPUT",
+        "Search integrations",
+        ""
+       ]
+      ],
+      [
+       [
+        "INPUT",
+        "Search integrations",
+        ""
+       ],
+       [
+        "tab",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 5,
+     "action": "Tab",
+     "focus": "Disconnect Slack",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "All",
+     "count": [
+      37,
+      36
+     ],
+     "state": [
+      [
+       [
+        "tab",
+        "All",
+        null
+       ],
+       [
+        "INPUT",
+        "Search integrations",
+        ""
+       ]
+      ],
+      [
+       [
+        "INPUT",
+        "Search integrations",
+        ""
+       ],
+       [
+        "tab",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 6,
+     "action": "Tab",
+     "focus": "Connect Notion",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "Disconnect Slack",
+     "count": [
+      37,
+      36
+     ],
+     "state": [
+      [
+       [
+        "tab",
+        "All",
+        null
+       ],
+       [
+        "INPUT",
+        "Search integrations",
+        ""
+       ]
+      ],
+      [
+       [
+        "INPUT",
+        "Search integrations",
+        ""
+       ],
+       [
+        "tab",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 7,
+     "action": "Tab",
+     "focus": "Connect Linear",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "Connect Notion",
+     "count": [
+      37,
+      36
+     ],
+     "state": [
+      [
+       [
+        "tab",
+        "All",
+        null
+       ],
+       [
+        "INPUT",
+        "Search integrations",
+        ""
+       ]
+      ],
+      [
+       [
+        "INPUT",
+        "Search integrations",
+        ""
+       ],
+       [
+        "tab",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 8,
+     "action": "Shift+Tab",
+     "focus": "Connect Notion",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "Disconnect Slack",
+     "count": [
+      37,
+      36
+     ],
+     "state": [
+      [
+       [
+        "tab",
+        "All",
+        null
+       ],
+       [
+        "INPUT",
+        "Search integrations",
+        ""
+       ]
+      ],
+      [
+       [
+        "INPUT",
+        "Search integrations",
+        ""
+       ],
+       [
+        "tab",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 9,
+     "action": "Connected",
+     "focus": "Connected",
+     "diff": [
+      "controlCount",
+      "state"
+     ],
+     "count": [
+      21,
+      15
+     ],
+     "state": [
+      [
+       [
+        "tab",
+        "Connected",
+        null
+       ],
+       [
+        "INPUT",
+        "Search integrations",
+        ""
+       ]
+      ],
+      [
+       [
+        "INPUT",
+        "Search integrations",
+        ""
+       ],
+       [
+        "tab",
+        "Connected",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 10,
+     "action": "ArrowRight",
+     "focus": "Available",
+     "diff": [
+      "controlCount",
+      "state"
+     ],
+     "count": [
+      41,
+      35
+     ],
+     "state": [
+      [
+       [
+        "tab",
+        "Available",
+        null
+       ],
+       [
+        "INPUT",
+        "Search integrations",
+        ""
+       ]
+      ],
+      [
+       [
+        "INPUT",
+        "Search integrations",
+        ""
+       ],
+       [
+        "tab",
+        "Available",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 11,
+     "action": "Home",
+     "focus": "All",
+     "diff": [
+      "controlCount",
+      "state"
+     ],
+     "count": [
+      37,
+      36
+     ],
+     "state": [
+      [
+       [
+        "tab",
+        "All",
+        null
+       ],
+       [
+        "INPUT",
+        "Search integrations",
+        ""
+       ]
+      ],
+      [
+       [
+        "INPUT",
+        "Search integrations",
+        ""
+       ],
+       [
+        "tab",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 12,
+     "action": "Filter Slack",
+     "focus": "Search integrations",
+     "diff": [
+      "controlCount",
+      "state"
+     ],
+     "count": [
+      22,
+      15
+     ],
+     "state": [
+      [
+       [
+        "tab",
+        "All",
+        null
+       ],
+       [
+        "INPUT",
+        "Search integrations",
+        "Slack"
+       ]
+      ],
+      [
+       [
+        "INPUT",
+        "Search integrations",
+        "Slack"
+       ],
+       [
+        "tab",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 13,
+     "action": "Escape",
+     "focus": "Search integrations",
+     "diff": [
+      "controlCount",
+      "state"
+     ],
+     "count": [
+      37,
+      15
+     ],
+     "state": [
+      [
+       [
+        "tab",
+        "All",
+        null
+       ],
+       [
+        "INPUT",
+        "Search integrations",
+        ""
+       ]
+      ],
+      [
+       [
+        "INPUT",
+        "Search integrations",
+        "Slack"
+       ],
+       [
+        "tab",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 14,
+     "action": "Request",
+     "focus": "Tool name",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "Request",
+     "count": [
+      40,
+      18
+     ],
+     "state": [
+      [
+       [
+        "tab",
+        "All",
+        null
+       ],
+       [
+        "INPUT",
+        "Search integrations",
+        ""
+       ],
+       [
+        "BUTTON",
+        "Request",
+        null
+       ],
+       [
+        "INPUT",
+        "Tool name",
+        ""
+       ]
+      ],
+      [
+       [
+        "BUTTON",
+        "Request",
+        null
+       ],
+       [
+        "INPUT",
+        "Name of integration",
+        ""
+       ],
+       [
+        "INPUT",
+        "Search integrations",
+        "Slack"
+       ],
+       [
+        "tab",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 15,
+     "action": "Tab",
+     "focus": "Request",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "Name of integration",
+     "count": [
+      37,
+      18
+     ],
+     "state": [
+      [
+       [
+        "tab",
+        "All",
+        null
+       ],
+       [
+        "INPUT",
+        "Search integrations",
+        ""
+       ]
+      ],
+      [
+       [
+        "BUTTON",
+        "Request",
+        null
+       ],
+       [
+        "INPUT",
+        "Name of integration",
+        ""
+       ],
+       [
+        "INPUT",
+        "Search integrations",
+        "Slack"
+       ],
+       [
+        "tab",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 16,
+     "action": "Escape",
+     "focus": "Request",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "Name of integration",
+     "count": [
+      37,
+      18
+     ],
+     "state": [
+      [
+       [
+        "tab",
+        "All",
+        null
+       ],
+       [
+        "INPUT",
+        "Search integrations",
+        ""
+       ]
+      ],
+      [
+       [
+        "BUTTON",
+        "Request",
+        null
+       ],
+       [
+        "INPUT",
+        "Name of integration",
+        ""
+       ],
+       [
+        "INPUT",
+        "Search integrations",
+        "Slack"
+       ],
+       [
+        "tab",
+        "All",
+        null
+       ]
+      ]
+     ]
+    }
+   ],
+   "status": "불일치",
+   "raw": [
+    "audit-s1-ref-nav37b/2.json",
+    "audit-s1-local-nav37b/2.json"
+   ]
+  },
+  {
+   "id": "P235.T005.nav.Integrations Space",
+   "parent": "P235.T005.SPACE",
+   "build": "84d08ce 이전 v37",
+   "steps": [
+    {
+     "i": 0,
+     "action": "arrive",
+     "focus": "BODY",
+     "diff": [
+      "controlCount",
+      "state"
+     ],
+     "count": [
+      37,
+      36
+     ],
+     "state": [
+      [
+       [
+        "tab",
+        "All",
+        null
+       ],
+       [
+        "INPUT",
+        "Search integrations",
+        ""
+       ]
+      ],
+      [
+       [
+        "INPUT",
+        "Search integrations",
+        ""
+       ],
+       [
+        "tab",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 1,
+     "action": "Stripe, Zapier and 2 more",
+     "focus": "BODY",
+     "diff": [
+      "absent"
+     ]
+    },
+    {
+     "i": 2,
+     "action": "Escape",
+     "focus": "BODY",
+     "diff": [
+      "unobserved"
+     ]
+    },
+    {
+     "i": 3,
+     "action": "Mixpanel, Make and 1 more",
+     "focus": "BODY",
+     "diff": [
+      "absent"
+     ]
+    },
+    {
+     "i": 4,
+     "action": "Escape",
+     "focus": "BODY",
+     "diff": [
+      "unobserved"
+     ]
+    },
+    {
+     "i": 5,
+     "action": "Available",
+     "focus": "Available",
+     "diff": [
+      "controlCount",
+      "state"
+     ],
+     "count": [
+      41,
+      35
+     ],
+     "state": [
+      [
+       [
+        "tab",
+        "Available",
+        null
+       ],
+       [
+        "INPUT",
+        "Search integrations",
+        ""
+       ]
+      ],
+      [
+       [
+        "INPUT",
+        "Search integrations",
+        ""
+       ],
+       [
+        "tab",
+        "Available",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 6,
+     "action": "ArrowLeft",
+     "focus": "Connected",
+     "diff": [
+      "controlCount",
+      "state"
+     ],
+     "count": [
+      21,
+      15
+     ],
+     "state": [
+      [
+       [
+        "tab",
+        "Connected",
+        null
+       ],
+       [
+        "INPUT",
+        "Search integrations",
+        ""
+       ]
+      ],
+      [
+       [
+        "INPUT",
+        "Search integrations",
+        ""
+       ],
+       [
+        "tab",
+        "Connected",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 7,
+     "action": "End",
+     "focus": "Available",
+     "diff": [
+      "controlCount",
+      "state"
+     ],
+     "count": [
+      41,
+      35
+     ],
+     "state": [
+      [
+       [
+        "tab",
+        "Available",
+        null
+       ],
+       [
+        "INPUT",
+        "Search integrations",
+        ""
+       ]
+      ],
+      [
+       [
+        "INPUT",
+        "Search integrations",
+        ""
+       ],
+       [
+        "tab",
+        "Available",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 8,
+     "action": "Filter null",
+     "focus": "Search integrations",
+     "diff": [
+      "controlCount",
+      "state"
+     ],
+     "count": [
+      22,
+      14
+     ],
+     "state": [
+      [
+       [
+        "tab",
+        "Available",
+        null
+       ],
+       [
+        "INPUT",
+        "Search integrations",
+        "xxxnosuchapp"
+       ]
+      ],
+      [
+       [
+        "INPUT",
+        "Search integrations",
+        "xxxnosuchapp"
+       ],
+       [
+        "tab",
+        "Available",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 9,
+     "action": "Escape",
+     "focus": "Search integrations",
+     "diff": [
+      "controlCount",
+      "state"
+     ],
+     "count": [
+      41,
+      14
+     ],
+     "state": [
+      [
+       [
+        "tab",
+        "Available",
+        null
+       ],
+       [
+        "INPUT",
+        "Search integrations",
+        ""
+       ]
+      ],
+      [
+       [
+        "INPUT",
+        "Search integrations",
+        "xxxnosuchapp"
+       ],
+       [
+        "tab",
+        "Available",
+        null
+       ]
+      ]
+     ]
+    }
+   ],
+   "status": "불일치",
+   "raw": [
+    "audit-s1-ref-nav37c/2.json",
+    "audit-s1-local-nav37c/2.json"
+   ]
+  },
+  {
+   "id": "P235.U097.nav.Q3 Campaign click",
+   "parent": "P235.U097.click",
+   "build": "84d08ce 이전 v37",
+   "steps": [
+    {
+     "i": 0,
+     "action": "arrive",
+     "focus": "BODY",
+     "diff": [
+      "controlCount",
+      "state"
+     ],
+     "count": [
+      25,
+      20
+     ],
+     "state": [
+      [],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    }
+   ],
+   "status": "불일치",
+   "raw": [
+    "audit-s1-ref-nav37/3.json",
+    "audit-s1-local-nav37/3.json"
+   ]
+  },
+  {
+   "id": "P235.U097.nav.Q3 Campaign Enter",
+   "parent": "P235.U097.ENTER",
+   "build": "84d08ce 이전 v37",
+   "steps": [
+    {
+     "i": 0,
+     "action": "arrive",
+     "focus": "BODY",
+     "diff": [
+      "controlCount",
+      "state"
+     ],
+     "count": [
+      25,
+      20
+     ],
+     "state": [
+      [],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 1,
+     "action": "seed resize",
+     "focus": "Resize sidebar",
+     "diff": [
+      "controlCount",
+      "state"
+     ],
+     "count": [
+      25,
+      20
+     ],
+     "state": [
+      [],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 2,
+     "action": "Tab",
+     "focus": "Files",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "BUTTON",
+     "count": [
+      25,
+      20
+     ],
+     "state": [
+      [],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 3,
+     "action": "Tab",
+     "focus": "Files",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "＋ New",
+     "count": [
+      25,
+      20
+     ],
+     "state": [
+      [],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 4,
+     "action": "Tab",
+     "focus": "More",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "Search…",
+     "count": [
+      25,
+      20
+     ],
+     "state": [
+      [],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 5,
+     "action": "Tab",
+     "focus": "Share",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "All",
+     "count": [
+      25,
+      20
+     ],
+     "state": [
+      [],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 6,
+     "action": "Tab",
+     "focus": "Upload files",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "BUTTON",
+     "count": [
+      25,
+      20
+     ],
+     "state": [
+      [],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 7,
+     "action": "Tab",
+     "focus": "DOC Campaign-Brief Document · 2 hours ago",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "공식 데모",
+     "count": [
+      25,
+      20
+     ],
+     "state": [
+      [],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 8,
+     "action": "Tab",
+     "focus": "PDF Launch-Plan PDF · Yesterday",
+     "diff": [
+      "unobserved"
+     ]
+    },
+    {
+     "i": 9,
+     "action": "Shift+Tab",
+     "focus": "DOC Campaign-Brief Document · 2 hours ago",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "BUTTON",
+     "count": [
+      25,
+      20
+     ],
+     "state": [
+      [],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 10,
+     "action": "More",
+     "focus": "Rename",
+     "diff": [
+      "absent"
+     ]
+    },
+    {
+     "i": 11,
+     "action": "ArrowDown",
+     "focus": "Copy link",
+     "diff": [
+      "unobserved"
+     ]
+    },
+    {
+     "i": 12,
+     "action": "Escape",
+     "focus": "More",
+     "diff": [
+      "unobserved"
+     ]
+    },
+    {
+     "i": 13,
+     "action": "Share",
+     "focus": "Share",
+     "diff": [
+      "absent"
+     ]
+    },
+    {
+     "i": 14,
+     "action": "Tab",
+     "focus": "Upload files",
+     "diff": [
+      "unobserved"
+     ]
+    },
+    {
+     "i": 15,
+     "action": "Escape",
+     "focus": "Upload files",
+     "diff": [
+      "unobserved"
+     ]
+    },
+    {
+     "i": 16,
+     "action": "file:Campaign-Brief",
+     "focus": "DOC Campaign-Brief Document · 2 hours ago",
+     "diff": [
+      "absent"
+     ]
+    },
+    {
+     "i": 17,
+     "action": "Tab",
+     "focus": "PDF Launch-Plan PDF · Yesterday",
+     "diff": [
+      "unobserved"
+     ]
+    },
+    {
+     "i": 18,
+     "action": "Escape",
+     "focus": "PDF Launch-Plan PDF · Yesterday",
+     "diff": [
+      "unobserved"
+     ]
+    }
+   ],
+   "status": "불일치",
+   "raw": [
+    "audit-s1-ref-nav37b/3.json",
+    "audit-s1-local-nav37b/3.json"
+   ]
+  },
+  {
+   "id": "P235.T006.nav.Q3 Campaign Space",
+   "parent": "P235.T006.SPACE",
+   "build": "84d08ce 이전 v37",
+   "steps": [
+    {
+     "i": 0,
+     "action": "arrive",
+     "focus": "BODY",
+     "diff": [
+      "controlCount",
+      "state"
+     ],
+     "count": [
+      25,
+      20
+     ],
+     "state": [
+      [],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 1,
+     "action": "file:Campaign-Brief",
+     "focus": "DOC Campaign-Brief Document · 2 hours ago",
+     "diff": [
+      "absent"
+     ]
+    },
+    {
+     "i": 2,
+     "action": "file:Launch-Plan",
+     "focus": "PDF Launch-Plan PDF · Yesterday",
+     "diff": [
+      "absent"
+     ]
+    },
+    {
+     "i": 3,
+     "action": "file:Media-Budget",
+     "focus": "XLS Media-Budget Spreadsheet · Yesterday",
+     "diff": [
+      "absent"
+     ]
+    },
+    {
+     "i": 4,
+     "action": "file:Ad-Copy",
+     "focus": "DOC Ad-Copy Document · 3 days ago",
+     "diff": [
+      "absent"
+     ]
+    },
+    {
+     "i": 5,
+     "action": "file:Results-Q2",
+     "focus": "XLS Results-Q2 Spreadsheet · Last week",
+     "diff": [
+      "absent"
+     ]
+    },
+    {
+     "i": 6,
+     "action": "More Enter",
+     "focus": "Rename",
+     "diff": [
+      "absent"
+     ]
+    },
+    {
+     "i": 7,
+     "action": "Rename Enter",
+     "focus": "More",
+     "diff": [
+      "unobserved"
+     ]
+    },
+    {
+     "i": 8,
+     "action": "Escape",
+     "focus": "More",
+     "diff": [
+      "unobserved"
+     ]
+    },
+    {
+     "i": 9,
+     "action": "Files 1",
+     "focus": null,
+     "diff": [
+      "absent"
+     ]
+    }
+   ],
+   "status": "불일치",
+   "raw": [
+    "audit-s1-ref-nav37c/3.json",
+    "audit-s1-local-nav37c/3.json"
+   ]
+  },
+  {
+   "id": "P235.U098.nav.Brand assets click",
+   "parent": "P235.U098.click",
+   "build": "84d08ce 이전 v37",
+   "steps": [
+    {
+     "i": 0,
+     "action": "arrive",
+     "focus": "BODY",
+     "diff": [
+      "controlCount",
+      "state"
+     ],
+     "count": [
+      23,
+      20
+     ],
+     "state": [
+      [],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    }
+   ],
+   "status": "불일치",
+   "raw": [
+    "audit-s1-ref-nav37/4.json",
+    "audit-s1-local-nav37/4.json"
+   ]
+  },
+  {
+   "id": "P235.U098.nav.Brand assets Enter",
+   "parent": "P235.U098.ENTER",
+   "build": "84d08ce 이전 v37",
+   "steps": [
+    {
+     "i": 0,
+     "action": "arrive",
+     "focus": "BODY",
+     "diff": [
+      "controlCount",
+      "state"
+     ],
+     "count": [
+      23,
+      20
+     ],
+     "state": [
+      [],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 1,
+     "action": "seed resize",
+     "focus": "Resize sidebar",
+     "diff": [
+      "controlCount",
+      "state"
+     ],
+     "count": [
+      23,
+      20
+     ],
+     "state": [
+      [],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 2,
+     "action": "Tab",
+     "focus": "Files",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "BUTTON",
+     "count": [
+      23,
+      20
+     ],
+     "state": [
+      [],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 3,
+     "action": "Tab",
+     "focus": "Files",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "＋ New",
+     "count": [
+      23,
+      20
+     ],
+     "state": [
+      [],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 4,
+     "action": "Tab",
+     "focus": "More",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "Search…",
+     "count": [
+      23,
+      20
+     ],
+     "state": [
+      [],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 5,
+     "action": "Tab",
+     "focus": "Share",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "All",
+     "count": [
+      23,
+      20
+     ],
+     "state": [
+      [],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 6,
+     "action": "Tab",
+     "focus": "Upload files",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "BUTTON",
+     "count": [
+      23,
+      20
+     ],
+     "state": [
+      [],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 7,
+     "action": "Tab",
+     "focus": "PDF Brand-Guidelines PDF · 4 days ago",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "공식 데모",
+     "count": [
+      23,
+      20
+     ],
+     "state": [
+      [],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 8,
+     "action": "Tab",
+     "focus": "DOC Tone-of-Voice Document · Last week",
+     "diff": [
+      "unobserved"
+     ]
+    },
+    {
+     "i": 9,
+     "action": "Shift+Tab",
+     "focus": "PDF Brand-Guidelines PDF · 4 days ago",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "BUTTON",
+     "count": [
+      23,
+      20
+     ],
+     "state": [
+      [],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 10,
+     "action": "More",
+     "focus": "Rename",
+     "diff": [
+      "absent"
+     ]
+    },
+    {
+     "i": 11,
+     "action": "ArrowDown",
+     "focus": "Copy link",
+     "diff": [
+      "unobserved"
+     ]
+    },
+    {
+     "i": 12,
+     "action": "Escape",
+     "focus": "More",
+     "diff": [
+      "unobserved"
+     ]
+    },
+    {
+     "i": 13,
+     "action": "Share",
+     "focus": "Share",
+     "diff": [
+      "absent"
+     ]
+    },
+    {
+     "i": 14,
+     "action": "Tab",
+     "focus": "Upload files",
+     "diff": [
+      "unobserved"
+     ]
+    },
+    {
+     "i": 15,
+     "action": "Escape",
+     "focus": "Upload files",
+     "diff": [
+      "unobserved"
+     ]
+    },
+    {
+     "i": 16,
+     "action": "file:Brand-Guidelines",
+     "focus": "PDF Brand-Guidelines PDF · 4 days ago",
+     "diff": [
+      "absent"
+     ]
+    },
+    {
+     "i": 17,
+     "action": "Tab",
+     "focus": "DOC Tone-of-Voice Document · Last week",
+     "diff": [
+      "unobserved"
+     ]
+    },
+    {
+     "i": 18,
+     "action": "Escape",
+     "focus": "DOC Tone-of-Voice Document · Last week",
+     "diff": [
+      "unobserved"
+     ]
+    }
+   ],
+   "status": "불일치",
+   "raw": [
+    "audit-s1-ref-nav37b/4.json",
+    "audit-s1-local-nav37b/4.json"
+   ]
+  },
+  {
+   "id": "P235.T007.nav.Brand assets Space",
+   "parent": "P235.T007.SPACE",
+   "build": "84d08ce 이전 v37",
+   "steps": [
+    {
+     "i": 0,
+     "action": "arrive",
+     "focus": "BODY",
+     "diff": [
+      "controlCount",
+      "state"
+     ],
+     "count": [
+      23,
+      20
+     ],
+     "state": [
+      [],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 1,
+     "action": "file:Brand-Guidelines",
+     "focus": "PDF Brand-Guidelines PDF · 4 days ago",
+     "diff": [
+      "absent"
+     ]
+    },
+    {
+     "i": 2,
+     "action": "file:Tone-of-Voice",
+     "focus": "DOC Tone-of-Voice Document · Last week",
+     "diff": [
+      "absent"
+     ]
+    },
+    {
+     "i": 3,
+     "action": "file:Logo-Usage",
+     "focus": "PDF Logo-Usage PDF · 2 weeks ago",
+     "diff": [
+      "absent"
+     ]
+    },
+    {
+     "i": 4,
+     "action": "More Enter",
+     "focus": "Rename",
+     "diff": [
+      "absent"
+     ]
+    },
+    {
+     "i": 5,
+     "action": "Rename Enter",
+     "focus": "More",
+     "diff": [
+      "unobserved"
+     ]
+    },
+    {
+     "i": 6,
+     "action": "Escape",
+     "focus": "More",
+     "diff": [
+      "unobserved"
+     ]
+    },
+    {
+     "i": 7,
+     "action": "Files 0",
+     "focus": null,
+     "diff": [
+      "absent"
+     ]
+    }
+   ],
+   "status": "불일치",
+   "raw": [
+    "audit-s1-ref-nav37c/4.json",
+    "audit-s1-local-nav37c/4.json"
+   ]
+  },
+  {
+   "id": "P235.U099.nav.Hiring click",
+   "parent": "P235.U099.click",
+   "build": "84d08ce 이전 v37",
+   "steps": [
+    {
+     "i": 0,
+     "action": "arrive",
+     "focus": "BODY",
+     "diff": [
+      "controlCount",
+      "state"
+     ],
+     "count": [
+      24,
+      20
+     ],
+     "state": [
+      [],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    }
+   ],
+   "status": "불일치",
+   "raw": [
+    "audit-s1-ref-nav37/5.json",
+    "audit-s1-local-nav37/5.json"
+   ]
+  },
+  {
+   "id": "P235.U099.nav.Hiring Enter",
+   "parent": "P235.U099.ENTER",
+   "build": "84d08ce 이전 v37",
+   "steps": [
+    {
+     "i": 0,
+     "action": "arrive",
+     "focus": "BODY",
+     "diff": [
+      "controlCount",
+      "state"
+     ],
+     "count": [
+      24,
+      20
+     ],
+     "state": [
+      [],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 1,
+     "action": "seed resize",
+     "focus": "Resize sidebar",
+     "diff": [
+      "controlCount",
+      "state"
+     ],
+     "count": [
+      24,
+      20
+     ],
+     "state": [
+      [],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 2,
+     "action": "Tab",
+     "focus": "Files",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "BUTTON",
+     "count": [
+      24,
+      20
+     ],
+     "state": [
+      [],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 3,
+     "action": "Tab",
+     "focus": "Files",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "＋ New",
+     "count": [
+      24,
+      20
+     ],
+     "state": [
+      [],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 4,
+     "action": "Tab",
+     "focus": "More",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "Search…",
+     "count": [
+      24,
+      20
+     ],
+     "state": [
+      [],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 5,
+     "action": "Tab",
+     "focus": "Share",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "All",
+     "count": [
+      24,
+      20
+     ],
+     "state": [
+      [],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 6,
+     "action": "Tab",
+     "focus": "Upload files",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "BUTTON",
+     "count": [
+      24,
+      20
+     ],
+     "state": [
+      [],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 7,
+     "action": "Tab",
+     "focus": "DOC Job-Description Document · Today",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "공식 데모",
+     "count": [
+      24,
+      20
+     ],
+     "state": [
+      [],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 8,
+     "action": "Tab",
+     "focus": "XLS Candidates Spreadsheet · Yesterday",
+     "diff": [
+      "unobserved"
+     ]
+    },
+    {
+     "i": 9,
+     "action": "Shift+Tab",
+     "focus": "DOC Job-Description Document · Today",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "BUTTON",
+     "count": [
+      24,
+      20
+     ],
+     "state": [
+      [],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 10,
+     "action": "More",
+     "focus": "Rename",
+     "diff": [
+      "absent"
+     ]
+    },
+    {
+     "i": 11,
+     "action": "ArrowDown",
+     "focus": "Copy link",
+     "diff": [
+      "unobserved"
+     ]
+    },
+    {
+     "i": 12,
+     "action": "Escape",
+     "focus": "More",
+     "diff": [
+      "unobserved"
+     ]
+    },
+    {
+     "i": 13,
+     "action": "Share",
+     "focus": "Share",
+     "diff": [
+      "absent"
+     ]
+    },
+    {
+     "i": 14,
+     "action": "Tab",
+     "focus": "Upload files",
+     "diff": [
+      "unobserved"
+     ]
+    },
+    {
+     "i": 15,
+     "action": "Escape",
+     "focus": "Upload files",
+     "diff": [
+      "unobserved"
+     ]
+    },
+    {
+     "i": 16,
+     "action": "file:Job-Description",
+     "focus": "DOC Job-Description Document · Today",
+     "diff": [
+      "absent"
+     ]
+    },
+    {
+     "i": 17,
+     "action": "Tab",
+     "focus": "XLS Candidates Spreadsheet · Yesterday",
+     "diff": [
+      "unobserved"
+     ]
+    },
+    {
+     "i": 18,
+     "action": "Escape",
+     "focus": "XLS Candidates Spreadsheet · Yesterday",
+     "diff": [
+      "unobserved"
+     ]
+    }
+   ],
+   "status": "불일치",
+   "raw": [
+    "audit-s1-ref-nav37b/5.json",
+    "audit-s1-local-nav37b/5.json"
+   ]
+  },
+  {
+   "id": "P235.T008.nav.Hiring Space",
+   "parent": "P235.T008.SPACE",
+   "build": "84d08ce 이전 v37",
+   "steps": [
+    {
+     "i": 0,
+     "action": "arrive",
+     "focus": "BODY",
+     "diff": [
+      "controlCount",
+      "state"
+     ],
+     "count": [
+      24,
+      20
+     ],
+     "state": [
+      [],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 1,
+     "action": "file:Job-Description",
+     "focus": "DOC Job-Description Document · Today",
+     "diff": [
+      "absent"
+     ]
+    },
+    {
+     "i": 2,
+     "action": "file:Candidates",
+     "focus": "XLS Candidates Spreadsheet · Yesterday",
+     "diff": [
+      "absent"
+     ]
+    },
+    {
+     "i": 3,
+     "action": "file:Interview-Guide",
+     "focus": "PDF Interview-Guide PDF · 5 days ago",
+     "diff": [
+      "absent"
+     ]
+    },
+    {
+     "i": 4,
+     "action": "file:Offer-Template",
+     "focus": "DOC Offer-Template Document · Last month",
+     "diff": [
+      "absent"
+     ]
+    },
+    {
+     "i": 5,
+     "action": "More Enter",
+     "focus": "Rename",
+     "diff": [
+      "absent"
+     ]
+    },
+    {
+     "i": 6,
+     "action": "Rename Enter",
+     "focus": "More",
+     "diff": [
+      "unobserved"
+     ]
+    },
+    {
+     "i": 7,
+     "action": "Escape",
+     "focus": "More",
+     "diff": [
+      "unobserved"
+     ]
+    },
+    {
+     "i": 8,
+     "action": "Files 1",
+     "focus": null,
+     "diff": [
+      "absent"
+     ]
+    }
+   ],
+   "status": "불일치",
+   "raw": [
+    "audit-s1-ref-nav37c/5.json",
+    "audit-s1-local-nav37c/5.json"
+   ]
+  },
+  {
+   "id": "P235.U100.nav.Research click",
+   "parent": "P235.U100.click",
+   "build": "84d08ce 이전 v37",
+   "steps": [
+    {
+     "i": 0,
+     "action": "arrive",
+     "focus": "BODY",
+     "diff": [
+      "controlCount",
+      "state"
+     ],
+     "count": [
+      22,
+      20
+     ],
+     "state": [
+      [],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    }
+   ],
+   "status": "불일치",
+   "raw": [
+    "audit-s1-ref-nav37/6.json",
+    "audit-s1-local-nav37/6.json"
+   ]
+  },
+  {
+   "id": "P235.U100.nav.Research Enter",
+   "parent": "P235.U100.ENTER",
+   "build": "84d08ce 이전 v37",
+   "steps": [
+    {
+     "i": 0,
+     "action": "arrive",
+     "focus": "BODY",
+     "diff": [
+      "controlCount",
+      "state"
+     ],
+     "count": [
+      22,
+      20
+     ],
+     "state": [
+      [],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 1,
+     "action": "seed resize",
+     "focus": "Resize sidebar",
+     "diff": [
+      "controlCount",
+      "state"
+     ],
+     "count": [
+      22,
+      20
+     ],
+     "state": [
+      [],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 2,
+     "action": "Tab",
+     "focus": "Files",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "BUTTON",
+     "count": [
+      22,
+      20
+     ],
+     "state": [
+      [],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 3,
+     "action": "Tab",
+     "focus": "Files",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "＋ New",
+     "count": [
+      22,
+      20
+     ],
+     "state": [
+      [],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 4,
+     "action": "Tab",
+     "focus": "More",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "Search…",
+     "count": [
+      22,
+      20
+     ],
+     "state": [
+      [],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 5,
+     "action": "Tab",
+     "focus": "Share",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "All",
+     "count": [
+      22,
+      20
+     ],
+     "state": [
+      [],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 6,
+     "action": "Tab",
+     "focus": "Upload files",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "BUTTON",
+     "count": [
+      22,
+      20
+     ],
+     "state": [
+      [],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 7,
+     "action": "Tab",
+     "focus": "PDF Market-Study PDF · 3 days ago",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "공식 데모",
+     "count": [
+      22,
+      20
+     ],
+     "state": [
+      [],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 8,
+     "action": "Tab",
+     "focus": "XLS Survey-Results Spreadsheet · Last week",
+     "diff": [
+      "unobserved"
+     ]
+    },
+    {
+     "i": 9,
+     "action": "Shift+Tab",
+     "focus": "PDF Market-Study PDF · 3 days ago",
+     "diff": [
+      "focus",
+      "controlCount",
+      "state"
+     ],
+     "localFocus": "BUTTON",
+     "count": [
+      22,
+      20
+     ],
+     "state": [
+      [],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 10,
+     "action": "More",
+     "focus": "Rename",
+     "diff": [
+      "absent"
+     ]
+    },
+    {
+     "i": 11,
+     "action": "ArrowDown",
+     "focus": "Copy link",
+     "diff": [
+      "unobserved"
+     ]
+    },
+    {
+     "i": 12,
+     "action": "Escape",
+     "focus": "More",
+     "diff": [
+      "unobserved"
+     ]
+    },
+    {
+     "i": 13,
+     "action": "Share",
+     "focus": "Share",
+     "diff": [
+      "absent"
+     ]
+    },
+    {
+     "i": 14,
+     "action": "Tab",
+     "focus": "Upload files",
+     "diff": [
+      "unobserved"
+     ]
+    },
+    {
+     "i": 15,
+     "action": "Escape",
+     "focus": "Upload files",
+     "diff": [
+      "unobserved"
+     ]
+    },
+    {
+     "i": 16,
+     "action": "file:Market-Study",
+     "focus": "PDF Market-Study PDF · 3 days ago",
+     "diff": [
+      "absent"
+     ]
+    },
+    {
+     "i": 17,
+     "action": "Tab",
+     "focus": "XLS Survey-Results Spreadsheet · Last week",
+     "diff": [
+      "unobserved"
+     ]
+    },
+    {
+     "i": 18,
+     "action": "Escape",
+     "focus": "XLS Survey-Results Spreadsheet · Last week",
+     "diff": [
+      "unobserved"
+     ]
+    }
+   ],
+   "status": "불일치",
+   "raw": [
+    "audit-s1-ref-nav37b/6.json",
+    "audit-s1-local-nav37b/6.json"
+   ]
+  },
+  {
+   "id": "P235.T009.nav.Research Space",
+   "parent": "P235.T009.SPACE",
+   "build": "84d08ce 이전 v37",
+   "steps": [
+    {
+     "i": 0,
+     "action": "arrive",
+     "focus": "BODY",
+     "diff": [
+      "controlCount",
+      "state"
+     ],
+     "count": [
+      22,
+      20
+     ],
+     "state": [
+      [],
+      [
+       [
+        "INPUT",
+        "Search…",
+        ""
+       ],
+       [
+        "radio",
+        "All",
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "i": 1,
+     "action": "file:Market-Study",
+     "focus": "PDF Market-Study PDF · 3 days ago",
+     "diff": [
+      "absent"
+     ]
+    },
+    {
+     "i": 2,
+     "action": "file:Survey-Results",
+     "focus": "XLS Survey-Results Spreadsheet · Last week",
+     "diff": [
+      "absent"
+     ]
+    },
+    {
+     "i": 3,
+     "action": "More Enter",
+     "focus": "Rename",
+     "diff": [
+      "absent"
+     ]
+    },
+    {
+     "i": 4,
+     "action": "Rename Enter",
+     "focus": "More",
+     "diff": [
+      "unobserved"
+     ]
+    },
+    {
+     "i": 5,
+     "action": "Escape",
+     "focus": "More",
+     "diff": [
+      "unobserved"
+     ]
+    },
+    {
+     "i": 6,
+     "action": "Files 0",
+     "focus": null,
+     "diff": [
+      "absent"
+     ]
+    }
+   ],
+   "status": "불일치",
+   "raw": [
+    "audit-s1-ref-nav37c/6.json",
+    "audit-s1-local-nav37c/6.json"
+   ]
   }
  ]
 }

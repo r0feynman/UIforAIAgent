@@ -27,7 +27,8 @@ small{display:block;margin:10px 0}.inner code{white-space:pre-wrap;overflow-wrap
 <h1>#235 App Shell</h1>
 <p>검증 계획의 각 검사와 원본·로컬에서 실제로 비교한 경로를 확인할 수 있습니다. 경로마다 비교한 빌드를 표시합니다.</p>
 <div class="stats" id="stats"></div>
-<p>관찰 시점은 조작 직후나 초기 상태를 기록한 횟수입니다. 차이가 검출되지 않은 시점도 반복·화면 크기·프레임 검증이 남아 있습니다.</p>
+<p>관찰 시점에는 원본에서만 도달한 단계도 포함됩니다. 각 표에서 로컬에 없는 버튼과 비교하지 못한 후속 단계를 구분합니다. 반복·화면 크기·프레임 검증이 남아 있습니다.</p>
+<div class="links"><button id="destinations">이동 후 동작 21경로</button><button id="account">계정·작업공간 9경로</button><a href="verification/app-shell/frames.json">애니메이션 좌표 기록</a></div>
 <div class="tools"><button id="routes" aria-pressed="true">비교 경로</button><button id="checks" aria-pressed="false">계획 검사표</button>
 <select id="mode" aria-label="검증 판정"><option value="">모든 판정</option><option>불일치</option><option>미검증</option></select>
 <input type="search" id="query" aria-label="검사 검색" placeholder="항목명, 키, 경로 ID 검색"></div>
@@ -40,9 +41,12 @@ small{display:block;margin:10px 0}.inner code{white-space:pre-wrap;overflow-wrap
 const {rows,cases}=JSON.parse(document.querySelector('#evidence').textContent);
 const find=s=>document.getElementById(s);
 const make=(tag,text='',cls='')=>{let el=document.createElement(tag);el.textContent=text;el.className=cls;return el};
-const kinds={grid:'표 편집',doc:'문서 편집',menu:'계정·작업공간',prose:'링크·체크리스트',advanced:'표 추가 조작',context:'우클릭 메뉴',actions:'우클릭 하위 메뉴'};
+const kinds={nav:'이동 후 동작',grid:'표 편집',doc:'문서 편집',menu:'계정·작업공간',prose:'링크·체크리스트',advanced:'표 추가 조작',context:'우클릭 메뉴',actions:'우클릭 하위 메뉴'};
 const fields={focus:'초점',focusIndex:'초점 순번',control:'컨트롤',controls:'컨트롤',values:'표시값',menu:'메뉴',motion:'모션 설정',input:'입력 이벤트',events:'이벤트',ref:'셀 참조',weight:'글자 굵기',hint:'상태 안내',selected:'선택',selection:'선택 범위',active:'활성 셀',code:'본문 태그',list:'목록',unobserved:'관찰 누락'};
+Object.assign(fields,{absent:'로컬 대상 없음',controlCount:'컨트롤 수',state:'표시 상태',unobserved:'후속 비교 미실시'});
 const records=cases.map(c=>({...c,label:(kinds[c.id.split('.')[2]]||'')+' · '+c.id.split('.').at(-1)}));
+find('destinations').onclick=()=>show(true,'이동 후 동작');
+find('account').onclick=()=>show(true,'계정·작업공간');
 for(const [n,label] of [[rows.length,'계획 검사'],[rows.filter(r=>r[4]==='일치').length,'최종 일치'],[cases.length,'비교 경로'],[cases.reduce((n,c)=>n+c.steps.length,0),'관찰 시점']]){
   const box=make('div',label);box.prepend(make('b',n.toLocaleString('ko-KR')));find('stats').append(box);
 }
@@ -77,6 +81,8 @@ function draw(){
     for(const s of item.steps){
       const tr=make('tr'),diff=make('td',s.diff.map(k=>fields[k]||k).join(' · ')||'—',s.diff.length?'diff':'');
       if(s.localFocus)diff.append(make('small','로컬 초점　'+s.localFocus));
+      if(s.count)diff.append(make('small','원본 '+(s.count[0]??'—')+'개 / 로컬 '+(s.count[1]??'—')+'개'));
+      if(s.state)for(const [i,state] of s.state.entries())diff.append(make('small',(i?'로컬　':'원본　')+(state?.map(x=>x.slice(1).filter(Boolean).join(' ')).join(' · ')||'—')));
       if(s.motion)diff.append(make('small','원본　'+(s.motion[0]?.join(', ')||'미검출')+'　/　로컬　'+(s.motion[1]?.join(', ')||'미검출')));
       if(s.excluded)diff.append(make('small',s.excluded+' 제외'));
       tr.append(make('td',s.i),make('td',s.action.replaceAll('|',' · ')),make('td',s.focus||'—'),diff);table.append(tr);
