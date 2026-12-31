@@ -1,0 +1,1055 @@
+.xu .arLayout.wlLayout {
+  & .cwMain {
+    margin-right: 7px;
+    letter-spacing: 0;
+    overflow: auto;
+    scrollbar-width: none;
+  }
+  & :is(.cwMain, .wlMailPanel) button {
+    height: 25px;
+    color: inherit;
+    font: inherit;
+    justify-content: center;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  & .cwMain button:disabled {
+    opacity: 0.45;
+  }
+  & .cwMain header,
+  & .wlChoice,
+  & .wlChips {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+  }
+  & .wlChoice {
+    gap: 6px;
+    color: #777;
+  }
+  & .wlChoice button {
+    padding: 0;
+    border-radius: 6px;
+    box-shadow: 0 0 2px #0002;
+  }
+  & .wlChoice button:is([aria-checked="true"], [aria-selected="true"]) {
+    color: #222;
+    background: #f1f1f1;
+    font-weight: 500;
+  }
+  & .cwMain .wlBlack {
+    background: #202020;
+    color: #fff;
+    padding: 0 12px;
+  }
+  & .wlSearch {
+    display: flex;
+    align-items: center;
+    box-shadow: var(--ar-shadow);
+    color: #bbb;
+    border-radius: 6px;
+    width: 156px;
+    height: 25px;
+    padding: 0 8px;
+    gap: 8px;
+  }
+  & .wlSearch input {
+    background: none;
+    color: #222;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    min-width: 0;
+    flex: 1;
+    outline: none;
+    height: 25px;
+  }
+  & .wlSearch:focus-within {
+    box-shadow: 0 0 0 1px #61afff;
+  }
+  & .wlSearch button {
+    padding: 0;
+  }
+  & .wlMenu {
+    position: relative;
+  }
+  & .wlFilter > button {
+    width: 81px;
+    background: #f5f5f5;
+    color: #666;
+  }
+  & .wlPopup {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    width: 291px;
+    padding: 5px;
+    background: white;
+    box-shadow:
+      var(--ar-shadow),
+      0 6px 20px #0002;
+    border-radius: 14px;
+    z-index: 6;
+    max-height: 590px;
+    overflow: auto;
+    scrollbar-width: none;
+  }
+  & .wlPopup[data-side="left"] {
+    left: 0;
+    right: auto;
+  }
+  & .wlPopup button {
+    width: 100%;
+    height: 47px;
+    font-size: 16px;
+    justify-content: start;
+    padding: 0 13px;
+  }
+  & .wlPopup button:focus {
+    background: #f6f6f6;
+    outline: none;
+  }
+  & .wlPopup button[aria-checked="true"]:after {
+    content: "✓";
+    margin-left: auto;
+  }
+  & .wlFilter .wlPopup {
+    width: 436px;
+  }
+  & .wlPopup [role="checkbox"]:before {
+    content: "";
+    display: block;
+    width: 17px;
+    height: 17px;
+    border-radius: 5px;
+    box-shadow: 0 0 0 1px #ddd;
+    margin-right: 6px;
+  }
+  & .wlPopup [role="checkbox"][aria-checked="true"]:before {
+    background: #0089ff;
+  }
+  & .wlPopup header {
+    height: 54px;
+    padding: 0 13px;
+    font-size: 16px;
+    justify-content: space-between;
+    border-bottom: 1px solid #eee;
+  }
+  & .wlPopup header button {
+    width: auto;
+  }
+  & .wlChips {
+    margin: 6px 0;
+  }
+  & .wlChips button {
+    background: #f5f5f5;
+  }
+  & .wlNotice {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 12;
+    padding: 10px 17px;
+    border-radius: 18px;
+    color: white;
+    background: #222;
+  }
+  & .wlFiles {
+    padding: 40px 29px;
+  }
+  & .wlFiles h1 {
+    font: 550 22px/28px Inter;
+    margin: 0;
+  }
+  & .wlFiles p {
+    margin: 5px 0 0;
+    color: #666;
+  }
+  & .wlFiles h3 {
+    font: 500 10px/15px Inter;
+    color: #888;
+    margin: 31px 0 10px;
+  }
+  & .wlFiles header {
+    height: 26px;
+  }
+  & .wlFiles header > *:first-child {
+    margin-right: auto;
+  }
+  & .wlFiles .wlSort {
+    width: 25px;
+    padding: 0;
+    box-shadow: var(--ar-shadow);
+    color: #888;
+  }
+  & .wlFolders [role="radiogroup"] {
+    padding: 2px;
+    gap: 2px;
+    box-shadow: var(--ar-shadow);
+    border-radius: 5px;
+    background: #f9f9f9;
+  }
+  & .wlFolders [role="radio"] {
+    height: 21px;
+  }
+  & .wlFolders .wlBlack,
+  & .wlCreate {
+    height: 22px;
+    padding: 0;
+    width: 96px;
+    font-size: 10.5px;
+    border-radius: 5px;
+    box-shadow: var(--ar-shadow);
+  }
+  & .wlTemplates .wlFilter > button {
+    background: white;
+    box-shadow: var(--ar-shadow);
+  }
+  & .wlTiles {
+    margin-top: 15px;
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  & .wlTiles button {
+    height: 50px;
+    justify-content: start;
+    padding: 0 12px;
+    gap: 12px;
+    text-align: left;
+    box-shadow: var(--ar-shadow);
+    font-weight: 500;
+  }
+  & .wlTiles small {
+    font-weight: 400;
+  }
+  & .wlFolders .wlTiles i {
+    display: block;
+    width: 20px;
+    height: 14px;
+    background: linear-gradient(#07afff 20%, #4cceff 20%);
+    border-radius: 4px;
+    position: relative;
+  }
+  & .wlFolders .wlTiles i:before {
+    content: "";
+    position: absolute;
+    top: -4px;
+    background: #07afff;
+    width: 10px;
+    height: 8px;
+    border-radius: 4px;
+  }
+  & .wlFolders .wlTiles[data-list="true"] {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  & .wlFolders .wlTiles[data-list="true"] button {
+    height: 43px;
+  }
+  & .wlTemplates .wlTiles {
+    grid-template-columns: repeat(auto-fill, minmax(214px, 214px));
+    gap: 13px;
+  }
+  & .wlTemplates .wlTiles button {
+    height: 177px;
+    align-items: start;
+    flex-direction: column;
+    gap: 1px;
+    padding: 0;
+    box-shadow: none;
+  }
+  & .wlTemplates .wlTiles button > div {
+    height: 133px;
+    width: 100%;
+    display: grid;
+    place-items: center;
+    margin-bottom: 7px;
+    box-shadow: var(--ar-shadow);
+    border: 2px solid #f9f9f9;
+    border-radius: 9px;
+  }
+  & .wlTemplates i {
+    background: repeating-linear-gradient(#eee 0 2px, transparent 2px 7px)
+      content-box;
+    padding: 10px;
+    position: relative;
+    width: 48px;
+    height: 59px;
+    box-shadow: var(--ar-shadow);
+    border-radius: 5px;
+  }
+  & .wlTemplates i b {
+    position: absolute;
+    left: -5px;
+    bottom: 8px;
+    background: #4bbcff;
+    color: white;
+    padding: 0 3px;
+    font: 600 8px/12px Inter;
+    border-radius: 2px;
+  }
+  & .wlTemplates [data-ext="PDF"] b {
+    background: #ff4634;
+  }
+  & .wlTemplates [data-ext="XLS"] b {
+    background: #00bfad;
+  }
+}
+.xu .arLayout.wlLayout {
+  & .wlBoard > header {
+    padding: 0 12px;
+    gap: 4px;
+    height: 43px;
+  }
+  & .wlBoard > header:first-child {
+    padding-left: 18px;
+  }
+  & .wlBoard > header + header {
+    height: 25px;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  & .wlBoard > header .wlFav {
+    width: 24px;
+    margin-right: auto;
+    font-size: 17px;
+    color: #888;
+  }
+  & .wlBoard > header .wlBlack {
+    width: 90px;
+  }
+  & .wlBoard > header .wlMenu > button {
+    width: 65px;
+    height: 28px;
+    color: #777;
+  }
+  & .wlBoard > header .wlMenu + .wlMenu > button {
+    width: 95px;
+  }
+  & .wlBoard .wlChoice {
+    gap: 3px;
+  }
+  & .wlBoard [role="radiogroup"] {
+    padding: 3px;
+    gap: 2px;
+    background: #f7f7f7;
+    border-radius: 7px;
+    margin-left: 1px;
+  }
+  & .wlBoard [role="radio"] {
+    height: 23px;
+  }
+  & .wlColumns {
+    display: flex;
+    gap: 10px;
+    padding: 0 11px 10px;
+    flex: 1;
+  }
+  & .wlColumns section {
+    width: calc((100% - 30px) / 4);
+    background: #fafafa;
+    border-radius: 13px;
+    padding: 0 3px;
+  }
+  & .wlColumns header {
+    height: 39px;
+    padding: 0 8px;
+    color: #888;
+    justify-content: space-between;
+    font: 500 10px Inter;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+  & .wlColumns header small {
+    border-radius: 5px;
+    background: #f1f1f1;
+    padding: 0 5px;
+  }
+  & .wlIssue {
+    display: block;
+    background: white;
+    box-shadow: var(--ar-shadow);
+    position: relative;
+    height: 106px;
+    margin-bottom: 6px;
+    border-radius: 9px;
+    cursor: pointer;
+    padding: 12px 14px 10px 34px;
+  }
+  & .wlIssue:hover {
+    background: #fcfcfc;
+    box-shadow: 0 1px 5px #0002;
+  }
+  & .wlIssue strong {
+    font-weight: 500;
+  }
+  & .wlIssue i {
+    position: absolute;
+    left: 13px;
+    top: 14px;
+    background: linear-gradient(90deg, #6ac2fc 25%, #ddd 25%);
+    width: 10px;
+    height: 9px;
+    clip-path: polygon(
+      0 70%,
+      40% 70%,
+      40% 35%,
+      70% 35%,
+      70% 0,
+      100% 0,
+      100% 100%,
+      0 100%
+    );
+  }
+  & .wlColumns section:nth-child(2) i {
+    background: #f5b800;
+  }
+  & .wlColumns section:nth-child(3) i {
+    background: #fe5e53;
+  }
+  & .wlIssue p {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 4px 0 10px;
+    color: #888;
+    height: 34px;
+  }
+  & .wlIssue footer {
+    display: flex;
+    gap: 10px;
+    color: #616161;
+    font-size: 11px;
+  }
+  & .wlIssue footer span {
+    margin-right: auto;
+  }
+  & .wlIssue footer span:before {
+    content: "◐";
+    color: #39acff;
+    margin-right: 6px;
+  }
+  & .wlIssue footer small:before {
+    content: "◌ ";
+    color: #bbb;
+  }
+  & .wlColumns .wlAdd {
+    width: 100%;
+    opacity: 0;
+    height: 23px;
+  }
+  & .wlAdd:focus,
+  & .wlAdd:hover {
+    opacity: 1;
+  }
+  & .wlColumns[data-list="true"] {
+    display: block;
+  }
+  & .wlColumns[data-list="true"] section {
+    background: white;
+    width: 100%;
+    padding: 0;
+  }
+  & .wlColumns[data-list="true"] header {
+    height: 39px;
+    justify-content: start;
+  }
+  & [data-list="true"] .wlIssue {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 38px;
+    margin-bottom: 2px;
+    padding: 0 10px;
+    box-shadow: none;
+    border-top: 1px solid #eee;
+  }
+  & [data-list="true"] .wlIssue p {
+    margin: 0;
+    height: auto;
+    flex: 1;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    display: block;
+  }
+  & .wlBoard:has(.wlMask) {
+    overflow: visible;
+    position: static;
+  }
+  & .wlMask {
+    position: absolute;
+    inset: 0;
+    background: #0002;
+    z-index: 15;
+    display: grid;
+    place-items: center;
+  }
+  & .wlTaskDialog {
+    padding: 16px;
+    width: 650px;
+    border-radius: 16px;
+    background: white;
+    box-shadow: var(--ar-shadow);
+  }
+  & .wlTaskDialog[data-large="true"] {
+    width: 900px;
+  }
+  & .wlTaskDialog header > div {
+    margin-right: auto;
+    font-size: 16px;
+  }
+  & .wlTaskDialog footer {
+    margin-top: 16px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  & .wlTaskDialog footer button:nth-child(2) {
+    margin-left: auto;
+  }
+  & .wlIssueBody {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    flex: 1;
+    outline: none;
+  }
+  & .wlIssueBody > section {
+    padding: 23px 43px 0;
+  }
+  & .wlIssueBody > section + div {
+    border-left: 1px solid #eee;
+    padding: 14px;
+  }
+  & .wlIssueBody aside > div {
+    display: flex;
+    justify-content: space-between;
+    height: 41px;
+    align-items: center;
+  }
+  & .wlIssueBody textarea,
+  & .wlIssueBody input:not([type]) {
+    width: 100%;
+    font: inherit;
+    resize: none;
+    display: block;
+    border: 0;
+    padding: 0;
+    min-height: 22px;
+    margin-bottom: 8px;
+  }
+  & .wlIssueBody [aria-label="Title"] {
+    font: 550 20px Inter;
+    height: 30px;
+  }
+  & .wlIssueBody [aria-label="Description"] {
+    height: 22px;
+  }
+  & .wlIssueBody label {
+    display: block;
+    margin: 10px 0;
+  }
+  & .wlTaskDialog .wlIssueBody {
+    grid-template-columns: 1fr 207px;
+    gap: 18px;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    margin: 14px 0;
+    padding: 6px 0;
+  }
+  & .wlTaskDialog .wlIssueBody textarea,
+  & .wlTaskDialog .wlIssueBody input {
+    padding: 8px 10px;
+    height: 33px;
+    margin-top: 7px;
+    box-shadow: var(--ar-shadow);
+    border-radius: 7px;
+  }
+  & .wlTaskDialog .wlIssueBody textarea {
+    height: 105px;
+  }
+}
+.xu .arLayout.wlLayout {
+  & :is(.wlPull, .wlMail) {
+    padding: 0 18px;
+  }
+  & :is(.wlPull, .wlMail) > header {
+    height: 43px;
+    gap: 8px;
+  }
+  & .wlPull > header:first-child {
+    margin-right: -7px;
+  }
+  & :is(.wlPull, .wlMail) > header:first-child button,
+  & .wlMail > header > span {
+    margin-left: auto;
+  }
+  & .wlPull > header:first-child button {
+    width: 131px;
+  }
+  & :is(.wlPull, .wlMail) > header + header {
+    height: 36px;
+    margin-bottom: 8px;
+  }
+  & :is(.wlPull, .wlMail) .wlFilter > button {
+    height: 29px;
+  }
+  & .wlPull .wlChoice {
+    gap: 2px;
+    margin-right: auto;
+  }
+  & .wlPull .wlChoice button {
+    height: 29px;
+    box-shadow: none;
+  }
+  & .wlPull .wlSearch {
+    width: 198px;
+  }
+  & .wlPull [role="row"] {
+    display: grid;
+    grid-template-columns: 52px 1fr 83px 185px 109px 70px;
+    height: 39.7px;
+    align-items: center;
+    cursor: pointer;
+  }
+  & .wlPull [role="row"]:first-child {
+    height: 32px;
+    border-bottom: 1px solid #eee;
+    font-size: 10.5px;
+    color: #888;
+  }
+  & .wlPull [role="row"]:hover {
+    background: #f9f9f9;
+  }
+  & .wlPull [role="row"] > div {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    padding: 0 6px;
+    white-space: nowrap;
+    position: relative;
+  }
+  & .wlPull [role="row"] > div:last-child {
+    justify-content: end;
+    color: #888;
+    font-size: 10.5px;
+    padding-right: 14px;
+  }
+  & .wlPull [role="cell"]:first-child {
+    height: 100%;
+  }
+  & .wlPull [role="cell"]:first-child i {
+    border-left: 1px solid currentColor;
+    color: #1795ff;
+    position: absolute;
+    top: -50%;
+    left: 12px;
+    height: 100%;
+  }
+  & .wlPull [role="cell"]:first-child i:after {
+    content: "";
+    position: absolute;
+    left: -4px;
+    bottom: -4px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  & .wlPull [role="cell"]:first-child i[data-level="1"] {
+    left: 27px;
+    top: 50%;
+    height: 75%;
+    color: #ff7b0a;
+  }
+  & .wlPull [role="cell"]:first-child i[data-level="2"] {
+    left: 27px;
+    color: #ff008f;
+  }
+  & .wlPull [role="cell"]:first-child i[data-level="3"] {
+    left: 41px;
+    color: #c979ff;
+  }
+  & .wlPull strong {
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  & .wlPull [role="cell"] > span {
+    font: 10.4px monospace;
+    color: #14a57d;
+  }
+  & .wlPull [role="cell"] > span + span {
+    color: #f64a43;
+  }
+  & .wlAvatar {
+    display: inline-grid;
+    vertical-align: middle;
+    place-items: center;
+    border-radius: 50%;
+    background: #dcf1ff;
+    color: #0074e9;
+    width: 16px;
+    height: 16px;
+    font: 600 8px Inter;
+    flex: none;
+  }
+  & .cwMain em {
+    font: 500 10px/15px Inter;
+    padding: 1px 5px;
+    background: #eee;
+    color: #676767;
+    border-radius: 4px;
+  }
+  &
+    .cwMain
+    em:is([data-name="feature"], [data-name="Customer"], [data-name="Team"]) {
+    background: #e5f3ff;
+    color: #0082fa;
+  }
+  &
+    .cwMain
+    em:is(
+      [data-name="bug"],
+      [data-name="Changes requested"],
+      [data-name="Security"]
+    ) {
+    background: #ffebeb;
+    color: #e54039;
+  }
+  & .cwMain em:is([data-name="refactor"], [data-name="Product"]) {
+    background: #f8ebff;
+    color: #994dee;
+  }
+  &
+    .cwMain
+    em:is([data-name="pass"], [data-name="Approved"], [data-name="Partner"]) {
+    background: #e0f6e8;
+    color: #139b54;
+  }
+  & .cwMain em:is([data-name="Needs you"], [data-name="Billing"]) {
+    background: #fff1e0;
+    color: #c76609;
+  }
+  & .wlMail > header:first-child button {
+    margin-right: -11px;
+    width: 25px;
+  }
+  & .wlMail > header .wlMenu:first-child > button {
+    width: 167px;
+    height: 29px;
+    box-shadow: var(--ar-shadow);
+    margin-right: 14px;
+  }
+  & .wlMail > header [role="switch"] {
+    width: 35px;
+    height: 29px;
+    padding: 0;
+  }
+  & .wlMail > header [role="switch"] i {
+    background: #bbb;
+    border-radius: 16px;
+    width: 24px;
+    height: 14px;
+    padding: 2px;
+  }
+  & .wlMail > header [role="switch"] i:before {
+    content: "";
+    display: block;
+    background: white;
+    border-radius: 50%;
+    width: 10px;
+    height: 10px;
+    transition: transform 0.16s;
+  }
+  & .wlMail > header [aria-checked="true"] i {
+    background: #ff4499;
+  }
+  & .wlMail > header [aria-checked="true"] i:before {
+    transform: translateX(10px);
+  }
+  & .wlMail > header .wlBlack {
+    width: 89px;
+    height: 29px;
+    padding: 0;
+  }
+  & .wlMail table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font: inherit;
+  }
+  & .wlMail th,
+  & .wlMail td {
+    padding: 0 10px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: left;
+    border: 0;
+  }
+  & .wlMail thead th {
+    height: 32px;
+    color: #888;
+    background: #f6f6f6;
+    font-weight: 450;
+    font-size: 11px;
+  }
+  & .wlMail thead th:first-child {
+    width: 37px;
+    border-radius: 8px 0 0 8px;
+  }
+  & .wlMail thead th:nth-child(2) {
+    width: 181px;
+  }
+  & .wlMail thead th:nth-child(4) {
+    width: 105px;
+  }
+  & .wlMail thead th:last-child {
+    width: 78px;
+    text-align: right;
+    border-radius: 0 8px 8px 0;
+  }
+  & .wlMail tbody th {
+    height: 43px;
+    padding-left: 4px;
+  }
+  & .wlMail tbody th button {
+    justify-content: start;
+    color: #888;
+    font: 500 11px Inter;
+    gap: 8px;
+    height: 27px;
+  }
+  & .wlMail tbody th button:before {
+    content: "⌄　⁙";
+    color: #829cdb;
+  }
+  & .wlMail tr[tabindex] {
+    height: 47px;
+    cursor: pointer;
+  }
+  & .wlMail tbody tr {
+    border-bottom: 1px solid #f5f5f5;
+  }
+  & .wlMail tr[tabindex]:hover,
+  & .wlMail tr[data-active="true"] {
+    background: #f7faff;
+  }
+  & .wlMail input[type="checkbox"] {
+    appearance: none;
+    border: 1px solid #eee;
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    background: white;
+    display: block;
+    margin: 0;
+  }
+  & .wlMail input[type="checkbox"]:checked {
+    background: #2192ff;
+    border: 3px solid #98d6ff;
+  }
+  & .wlMail tbody .wlAvatar {
+    width: 24px;
+    height: 24px;
+    margin-right: 6px;
+    font-size: 9px;
+  }
+  & .wlMail tbody tr:nth-child(3n) .wlAvatar {
+    background: #ddf6f1;
+    color: #26b99c;
+  }
+  & .wlMail tbody tr:nth-child(4n) .wlAvatar {
+    background: #ffe4c7;
+    color: #e48439;
+  }
+  & .wlMail td:nth-child(3) span {
+    color: #999;
+  }
+  & .wlMail tr[data-unread="true"] td:nth-child(2):after {
+    content: "●";
+    font-size: 9px;
+    margin-left: 6px;
+    color: #0097ff;
+  }
+  & .wlMail td strong {
+    font-weight: 400;
+  }
+  & .wlMail tr[data-unread="true"] td:nth-child(2),
+  & .wlMail tr[data-unread="true"] strong {
+    font-weight: 600;
+  }
+  & .wlMail td:last-child {
+    text-align: right;
+    font-size: 11px;
+  }
+  & .wlMail td small {
+    display: inline-block;
+    width: 0;
+    font-size: 0;
+  }
+  & .wlMailPanel {
+    position: relative;
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    margin: 7px 8px 7px 0;
+    padding: 9px;
+    background: white;
+    box-shadow: var(--ar-shadow);
+    border-radius: 12px;
+    font: 11.7px/18px Inter;
+  }
+  & .wlMailPanel :is(header, footer, [role="tablist"], [role="tablist"] > div) {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+  & .wlMailPanel button {
+    border: none;
+    background: white;
+    border-radius: 6px;
+    display: flex;
+    padding: 0 6px;
+  }
+  & .wlMailPanel button:hover,
+  & .wlMailPanel [role="tab"][aria-selected="true"] {
+    background: #eee;
+  }
+  & .wlMailPanel [role="tablist"] {
+    overflow: auto;
+    flex: 1;
+    scrollbar-width: none;
+  }
+  & .wlMailPanel [role="tab"] {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    width: 106px;
+    display: block;
+  }
+  & .wlMailPanel section {
+    padding: 18px 8px 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+  }
+  & .wlMailPanel section header {
+    padding: 7px 0;
+    border-bottom: 1px solid #eee;
+  }
+  & .wlMailPanel :is(input, textarea) {
+    font: inherit;
+    outline: none;
+    padding: 8px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    resize: none;
+  }
+  & .wlMailPanel textarea {
+    margin-top: auto;
+    height: 110px;
+  }
+  & .wlMailPanel footer {
+    margin-top: 12px;
+  }
+  & .wlMailPanel footer > button:last-child {
+    background: #111;
+    color: white;
+    margin-left: auto;
+  }
+}
+.xu .arLayout.wlLayout {
+  & .wlFiles .wlSearch {
+    padding-left: 12px;
+  }
+  & .wlBoard [role="radiogroup"] {
+    margin-left: 1px;
+  }
+  & .wlBoard .wlChoice button {
+    font-weight: 400;
+  }
+  & .wlColumns header i {
+    background: none !important;
+  }
+  & .wlColumns .wlIssue:nth-last-child(1) i {
+    background: #ccc;
+  }
+  & .wlColumns section:last-child .wlIssue i {
+    clip-path: none;
+    background: none;
+  }
+  & .wlColumns section:last-child .wlIssue i:after {
+    content: "✓";
+    color: #888;
+  }
+  & .wlPull [role="row"]:nth-child(2) [role="cell"]:first-child i {
+    top: 50%;
+    height: 100%;
+    border-bottom: 1px solid currentColor;
+    border-right: 1px solid currentColor;
+    border-left: 0;
+    width: 15px;
+    left: 12px;
+    border-radius: 0 0 9px 0;
+  }
+  & .wlPull [role="row"]:nth-child(2) [role="cell"]:first-child i:after {
+    bottom: auto;
+    top: -4px;
+    left: auto;
+    right: -4px;
+  }
+  & .wlPull [role="cell"]:first-child i[data-level="3"],
+  & .wlPull [role="cell"]:first-child i[data-level="2"] {
+    border: 0;
+    border-top: 1px dotted currentColor;
+    height: 1px;
+    top: 50%;
+    width: 29px;
+    left: 12px;
+  }
+  & .wlPull [role="cell"]:first-child i[data-level="2"] {
+    width: 15px;
+  }
+  &
+    .wlPull
+    [role="cell"]:first-child
+    i:is([data-level="2"], [data-level="3"]):after {
+    left: auto;
+    right: -3px;
+  }
+}
+.xu .arLayout.wlLayout {
+  & .wlTaskDialog {
+    box-shadow: 0 20px 48px #0003;
+  }
+  & .wlTaskDialog .wlIssueBody aside {
+    background: #fafafa;
+    padding: 4px 8px;
+  }
+  & .wlTaskDialog .wlIssueBody aside > div {
+    height: 35px;
+  }
+  & .wlTaskDialog .wlIssueBody input:focus-visible {
+    outline: 1px solid #aaa;
+  }
+  & .wlTaskDialog > header > div {
+    padding-left: 37px;
+  }
+  & .wlTaskDialog > header > div:before {
+    content: "＋";
+    margin-left: -37px;
+    float: left;
+    display: grid;
+    place-items: center;
+    background: #f5f5f5;
+    border-radius: 6px;
+    width: 28px;
+    height: 28px;
+  }
+}

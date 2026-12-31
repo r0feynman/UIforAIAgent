@@ -1,0 +1,42 @@
+[
+  {
+    "id": 242,
+    "paths": 6,
+    "states": 41,
+    "matched": 38,
+    "max": 2.48,
+    "referenceErrors": [],
+    "localErrors": [],
+    "differences": []
+  },
+  {
+    "id": 246,
+    "paths": 7,
+    "states": 53,
+    "matched": 40,
+    "max": 2.71,
+    "referenceErrors": [],
+    "localErrors": [],
+    "differences": []
+  },
+  {
+    "id": 247,
+    "paths": 8,
+    "states": 66,
+    "matched": 45,
+    "max": 1.33,
+    "referenceErrors": [],
+    "localErrors": [],
+    "differences": []
+  },
+  {
+    "id": 254,
+    "paths": 6,
+    "states": 46,
+    "matched": 32,
+    "max": 2.18,
+    "referenceErrors": [],
+    "localErrors": [],
+    "differences": []
+  }
+]

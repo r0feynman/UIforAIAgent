@@ -23601,6 +23601,7 @@ import { Memory } from "./memory-tasks";
 import { Workload, Executions, Activity } from "./operations";
 import { AgentRuns } from "./agent-runs";
 import { StepInspector, Investigation, ToolCalls } from "./inspectors";
+import { Worklists } from "./worklists";
 function Screen({ i }) {
   const [theme, Theme] = state(0),
     [right, U] = state(true),
@@ -23618,6 +23619,12 @@ function Screen({ i }) {
     225, 244,
   ].includes(page);
   if (i >= 248 && i <= 251) return <Welcome key={i} i={i} />;
+  if ([242,246,247,254].includes(i) && i === page)
+    return <R c={"xdesktop wtLayout sharedShell cwLayout arLayout wlLayout layout236 layout" + i +
+      (theme === 2 ? " insideDark" : theme === 1 ? " insideLight" : "")}
+      onKeyDown={e=>{if(e.key==="Escape")e.stopPropagation()}}>
+      <Worklists i={i} ResizeHandle={ResizeHandle} rail={counts=><WorkspaceRail i={i} page={page} narrow={narrow} N={N} theme={theme} Theme={Theme} P={P} counts={counts}/>}/>
+    </R>
   if (i === 243 && page === i)
     return (
       <R c="xdesktop layout243 wtLayout" onKeyDown={(e) => {
@@ -41797,7 +41804,7 @@ function usesSharedRail(i) {
     !(i >= 232 && i <= 235);
 }
 import {Coordination,Handoff,InboxBoard,Orchestration} from "./team-flows";
-function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, selectFolder }) {
+function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, selectFolder, counts }) {
   const demoShell = (i >= 232 && i <= 235) || i === 243;
   const chatList = [200, 201, 202, 226, 227, 228, 229, 230, 236, 237].includes(i);
   const settingsPage = i >= 256 && i <= 264;
@@ -41871,7 +41878,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
     companies = ["affectui", "Northwind", "Northwind Labs"],
     langs = ["English", "Deutsch", "Français", "Español"];
   const chat = [200, 201, 202, 226, 227, 228, 229, 230, 236, 237].includes(i);
-  const rail = screenRails[i];
+  const rail = counts ? {...screenRails[i],counts:{...screenRails[i].counts,...counts}} : screenRails[i];
   const nav = rail?.items ?? split(
     settingsPage ? "Profile|Preferences|Notifications|Privacy|General|Members|Models|Security|Billing"
       : i === 197 ? "Research agent|Accounts|People|Investors|Launches|Lists|Dashboards"
