@@ -30844,7 +30844,7 @@ function MemoryMap() {
       style={{ width: z, height: z }}
       aria-hidden="true"
     >
-      {n === 27 ? <i /> : <Brand n={n} z={z} />}
+      {n === 27 ? <i /> : <Brand n={n} z={z} decorative />}
     </i>
   );
   const doc = (k, z = 14) => {

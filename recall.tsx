@@ -176,7 +176,7 @@ export function Recall() {
         onKeyDown={(e) => {
           if (e.key === "Escape") {
             e.stopPropagation();
-            if (editing !== -1) close();
+            if (editing !== -1 && e.target.tagName === "TEXTAREA") close();
             else if (query !== null) find(null);
             else undo(null);
           }
@@ -208,6 +208,7 @@ export function Recall() {
               />
               <button
                 ref={search}
+                aria-expanded={false}
                 aria-label="Search memories"
                 onClick={() => find("")}
               >
@@ -305,8 +306,10 @@ export function Recall() {
           )}
         </div>
         <div className={"recCreate" + (creating ? " creating" : "")}>
-          {!creating && (
+          {
             <button
+              aria-expanded={creating}
+              style={creating ? { display: "none" } : {}}
               ref={add}
               aria-label="New memory"
               onClick={(e) => {
@@ -317,7 +320,7 @@ export function Recall() {
             >
               ＋　New memory
             </button>
-          )}
+          }
           {creating && (
             <>
               {field(true)}
