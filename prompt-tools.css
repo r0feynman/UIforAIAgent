@@ -421,7 +421,7 @@
   width: 112.41px;
   margin-left: 8px;
 }
-.ptLibrary footer button:disabled {
+.ptLibrary footer button[aria-disabled="true"] {
   background: #8882;
   color: #888;
   cursor: default;

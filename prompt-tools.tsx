@@ -287,7 +287,7 @@ function History() {
     requestAnimationFrame(() => buttons.current[j]?.focus());
   }
   function submit() {
-    if (!text.trim()) return;
+    if (!text.trim() || text.trim() === items[edit].label) return;
     save([
       ...items,
       {
@@ -307,7 +307,7 @@ function History() {
     <section
       className="ptBox ptHistory"
       onKeyDown={(e) => {
-        if (e.key === "Escape" && edit >= 0) {
+        if (e.key === "Escape" && edit >= 0 && e.target === input.current) {
           focus(edit);
           E(-1);
         }
@@ -403,7 +403,7 @@ function History() {
                 />
                 <button
                   aria-label="Send as a new version"
-                  disabled={!text.trim()}
+                  disabled={!text.trim() || text.trim() === label}
                 >
                   ↑
                 </button>
@@ -731,8 +731,8 @@ function Library() {
         </button>
         <button
           aria-label="Use prompt"
-          disabled={count !== values.length}
-          onClick={() => N("Prompt sent")}
+          aria-disabled={count !== values.length}
+          onClick={() => count === values.length && N("Prompt sent")}
         >
           Use prompt  →
         </button>
