@@ -299,10 +299,11 @@ async function run(browser) {
   assert.equal(await read("D6"), "$15,700.00");
   await selectRange("B3");
   await press("Shift+F10");
-  await expectFocus(role("menuitem", "Cut Ctrl+X"));
+  const mod = await p.evaluate(() => navigator.platform.includes("Mac") ? "⌘" : "Ctrl+");
+  await expectFocus(role("menuitem", "Cut " + mod + "X"));
   await press("End");
   await press("ArrowRight");
-  await expectFocus(role("menuitemcheckbox", "Bold Ctrl+B"));
+  await expectFocus(role("menuitemcheckbox", "Bold " + mod + "B"));
   await press("End");
   await press("Enter");
   await expectFocus(grid);

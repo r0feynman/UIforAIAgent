@@ -14682,6 +14682,11 @@ const sheetData = () =>
       fmt: j && k === 3 ? "Currency" : "General",
     })),
   );
+function workspaceShortcut(label) {
+  return navigator.platform.includes("Mac")
+    ? label.replace("Shift+Ctrl+", "⇧⌘").replace("Ctrl+", "⌘")
+    : label;
+}
 function SheetMenu({ point, col, cell, close, act, multipleRows, multipleCols }) {
   const root = useRef(null), items = useRef([]), children = useRef([]);
   const timer = useRef(null);
@@ -14762,7 +14767,7 @@ function SheetMenu({ point, col, cell, close, act, multipleRows, multipleCols })
             onClick={()=>open(i,false)}>
             <HugeiconsIcon icon={icons[i]} aria-hidden="true" size={13} strokeWidth={1.65} />
             {name.split(" ")[0]}
-            {choices[i] ? <HugeiconsIcon icon={ArrowRight01Icon} size={12} aria-hidden="true"/> : <small>{name.split(" ")[1]}</small>}
+            {choices[i] ? <HugeiconsIcon icon={ArrowRight01Icon} size={12} aria-hidden="true"/> : <small>{workspaceShortcut(name.split(" ")[1])}</small>}
           </button>
           {branch === i && (
             <div className="wtContextChild" role="menu" aria-label={name} data-flip={point.flip}>
@@ -14784,7 +14789,7 @@ function SheetMenu({ point, col, cell, close, act, multipleRows, multipleCols })
                   {i===6 && j===0 && <HugeiconsIcon icon={TextBoldIcon} aria-hidden="true" size={13} />}
                   {label.split(" Ctrl+")[0].replace(" ⌫","")}
                   {label.endsWith("⌫") && <small>⌫</small>}
-                  {label.includes(" Ctrl+") && <small>Ctrl+B</small>}
+                  {label.includes(" Ctrl+") && <small>{workspaceShortcut("Ctrl+B")}</small>}
                   {i===6 && (j===0?cell.bold:cell.fmt===label) &&
                     <HugeiconsIcon icon={Tick02Icon} aria-hidden="true" size={14} />}
                 </button>
@@ -14867,7 +14872,7 @@ function ToolEditor({ item, current, flat }) {
       "Strikethrough Shift+Ctrl+X",
       "Inline code Ctrl+E",
       "Clear formatting",
-    ],
+    ].map(workspaceShortcut),
     "Number format": ["General", "Number", "Percent", "Currency"],
     "Rows and columns": [
       "Insert row above",
@@ -23705,7 +23710,7 @@ function Screen({ i }) {
     );
   if (i === 197 && page === i) {
     return (
-      <R c={"xdesktop layout197 dbLayout" + (theme === 2 ? " insideDark" : theme === 1 ? " insideLight" : "")}>
+      <R c={"xdesktop layout197 dbLayout sharedShell" + (theme === 2 ? " insideDark" : theme === 1 ? " insideLight" : "")}>
         <WorkspaceRail i={i} page={page} narrow={narrow} N={N} theme={theme} Theme={Theme} P={P} />
         <AccountGrid />
       </R>
@@ -23722,7 +23727,7 @@ function Screen({ i }) {
     return (
       <R
         c={
-          "xdesktop layout225" +
+          "xdesktop layout225 sharedShell" +
           (theme === 2 ? " insideDark" : theme === 1 ? " insideLight" : "")
         }
         onKeyDown={(e) => {
@@ -23751,6 +23756,8 @@ function Screen({ i }) {
       c={
         "xdesktop layout" +
         i +
+        (i >= 256 && i <= 264 ? " settingsLayout" : "") +
+        (usesSharedRail(i) ? " sharedShell" : "") +
         (theme === 2 ? " insideDark" : theme === 1 ? " insideLight" : "")
       }
       onKeyDown={(e) => {
@@ -41747,15 +41754,18 @@ function ResizeHandle({
     />
   );
 }
+// The chat strip and floating workspace examples have their own rail containers.
+function usesSharedRail(i) {
+  return ![201, 243].includes(i) &&
+    !(i >= 232 && i <= 235);
+}
 function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, selectFolder }) {
   const demoShell = (i >= 232 && i <= 235) || i === 243;
+  const settingsPage = i >= 256 && i <= 264;
+  const sharedRail = usesSharedRail(i);
+  const sharedMenus = sharedRail || demoShell;
   const accountDelay = useRef(null),
-    fullAccount =
-      demoShell ||
-      [
-        202, 212, 214, 216, 218, 219, 220, 222, 223, 224, 226, 228, 229, 230,
-        232, 236, 239, 240, 242, 244, 253,
-      ].includes(i),
+    fullAccount = sharedMenus,
     teamRail = i === 225,
     fromWorkspace = useRef(false),
     accountClick = useRef(false),
@@ -41809,7 +41819,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
     ),
     [active, A] = state(projects || analytics ? 2 : -1);
   const settingsRail =
-    i === 263 ||
+    sharedRail ||
     i === 225 ||
     (demoShell && ["Workspace", "Switch workspace", "Search"].includes(menu)) ||
     (fullAccount &&
@@ -41882,18 +41892,40 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
     "New document": 232,
   };
   const choices = { ...quick, ...destinations };
+  const workspacePlan = [197, 199, 204, 205, 206, 207, 209, 213, 218, 223, 224, 238, 247, 253, 255].includes(i)
+    ? "Pro plan"
+    : [211, 221, 265].includes(i)
+      ? "Team · 12 members"
+      : i === 254 ? "Team · 8 members"
+      : demoShell || chat || [215, 231, 239, 241, 242, 245, 246, 252].includes(i)
+        ? "Pro · 8 members" : "Pro · Personal";
+  // The command palette lists shortcuts for this workspace, not every rail button.
+  function workspaceShortcuts() {
+    const folders = projectIds.map((j) => threads[j]);
+    if (i === 252) return ["Home", "Chat", "Analytics", "Integrations", ...folders];
+    if (demoShell || chat || i === 242 || i === 245) return [...nav, ...folders];
+    if (settingsPage) return nav;
+    if (i === 197) return nav.slice(1);
+    if ([198, 203, 208, 212, 214, 216, 217, 222, 225].includes(i)) return nav.slice(-5);
+    if ([210, 219, 220, 240, 244].includes(i)) return ["Settings"];
+    if ([211, 221, 265].includes(i)) return ["Knowledge", "Settings"];
+    if ([207, 255].includes(i)) return ["Product design", "Hiring", "Sales workflow"];
+    if (i === 215) return ["Board prep", "Revenue ops", "Inbox triage", "Workflows"];
+    if (i === 231) return ["Online store", "Marketplace", "Wholesale", "Subscriptions"];
+    if (i === 239) return nav.slice(-3);
+    if (i === 241) return ["Support reply", "Ticket triage", "Refund check", "Onboarding"];
+    if (i === 246) return ["Password reset emails failing", "Payments failing for some users", "Dashboard loads slowly"];
+    if (i === 247) return ["Inbox", "Starred", "Drafts", "Sent", "Archive", "Customers", "Billing", "Product"];
+    if (i === 254) return ["web", "api", "mobile", "Review requests", "Releases", "Settings"];
+    if (projects) return ["New chat", ...folders];
+    return [];
+  }
   const commands = [
     ...Object.keys(quick),
     "Invite teammates",
     "Upload files",
     "Switch to dark mode",
-    ...(demoShell
-      ? [...nav, ...projectIds.map((j) => threads[j])]
-      : settingsRail
-        ? teamRail
-          ? nav.slice(6)
-          : nav
-        : ["New chat", ...projectIds.map((j) => threads[j])]),
+    ...workspaceShortcuts(),
   ];
   const hints = [
     "Gmail",
@@ -42155,7 +42187,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
       !menu &&
       (settingsRail || fullAccount) &&
       e.key === "Escape" &&
-      e.target.getAttribute("aria-label") === "AM Alex Morgan"
+      ["AM Alex Morgan", companies[org]].includes(e.target.getAttribute("aria-label"))
     ) {
       e.stopPropagation();
       return;
@@ -42276,7 +42308,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
     const items = entries(),
       j = menu === "Search" ? command : items.indexOf(document.activeElement);
     if (!items.length) return;
-    if (demoShell && j >= 0 && ["Enter", " ", "ArrowRight"].includes(e.key)) {
+    if (sharedMenus && j >= 0 && ["Enter", " ", "ArrowRight"].includes(e.key)) {
       const parent = items[j].getAttribute("aria-haspopup") === "menu";
       const select = e.key !== "ArrowRight";
       if (parent || (select && (accountSub || teamSub))) {
@@ -42359,11 +42391,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
     return () => window.removeEventListener("keydown", handleSearchShortcut);
   }, []);
   const w = narrow
-    ? demoShell
-      ? 43.6
-      : connect
-      ? 44
-      : 46
+    ? sharedMenus ? 43.6 : 46
     : ((width + (projects ? 52 : 0)) * 1300) / 1440;
   const previous = useRef(narrow);
   useLayoutEffect(() => {
@@ -42402,7 +42430,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
       "Language|Appearance|Integrations|Settings|Download apps|Changelog|Learn more|Log out",
       (s, j) => (
         <React.Fragment key={s}>
-        {demoShell && [4,5,7].includes(j) && <span role="separator" className="wtAccountRule" />}
+        {sharedMenus && [4,5,7].includes(j) && <span role="separator" className="wtAccountRule" />}
         <B
           key={s}
           role="menuitem"
@@ -42447,7 +42475,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
                 : M(s);
           }}
         >
-          {demoShell ? (
+          {sharedMenus ? (
             <>
               <span className="wtActionGlyph" aria-hidden="true">
               <HugeiconsIcon icon={[TranslateIcon, PaintBoardIcon, Plug01Icon, Settings01Icon,
@@ -42485,7 +42513,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
       ),
     );
   const teamSub =
-    (teamRail || demoShell) &&
+    (teamRail || sharedMenus) &&
     fromWorkspace.current &&
     ["Switch workspace", "Learn more"].includes(menu);
   const teamWorkspace = [
@@ -42526,7 +42554,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
   // Sibling submenus share the position of the first trigger until the stack closes.
   const anchor = useRef(null);
   useLayoutEffect(() => {
-    if (!demoShell || (!teamSub && !accountSub)) {
+    if (!sharedMenus || (!teamSub && !accountSub)) {
       anchor.current = null;
       return;
     }
@@ -42573,7 +42601,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
       observer.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [menu, demoShell, teamSub, accountSub]);
+  }, [menu, sharedMenus, teamSub, accountSub]);
   const children =
     i === 236 ? ["Section", "Project", "Copy"] : ["Section", "Project"];
   const projectSub = connect && children.includes(menu);
@@ -42638,7 +42666,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
     } else if ((s === "Pinned") !== star.includes(active)) pin(active);
     closeMenu();
   }
-  const atWorkspace = demoShell && (menu === "Workspace" || teamSub);
+  const atWorkspace = sharedMenus && (menu === "Workspace" || teamSub);
   const MainMenu = demoShell ? "nav" : React.Fragment;
   const actionName = (s) =>
     !connect || projectIds.includes(active)
@@ -42657,7 +42685,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
       ref={root}
       className={fullAccount ? "workspaceAccount" : ""}
       role={demoShell ? "complementary" : undefined}
-      onFocusCapture={demoShell ? moveMenuHighlight : undefined}
+      onFocusCapture={sharedMenus ? moveMenuHighlight : undefined}
       style={{
         position: "relative",
         height: "100%",
@@ -42679,7 +42707,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
       onKeyDown={handle}
     >
       <V
-        c={demoShell && narrow ? "xnav wtFolded" : "xnav"}
+        c={demoShell && narrow ? "xnav wtFolded" : sharedRail && !narrow ? "xnav standardNav" : "xnav"}
         s={{
           width: "100%",
           height: "100%",
@@ -42791,30 +42819,24 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
         {!projects && (
           <>
             <R s={{ justifyContent: narrow && !demoShell ? "center" : "unset" }}>
-              {i >= 256 && i <= 264 && !narrow ? (
-                <B c="flat grow" aria-label="Back to app" act={() => go(236)}>
-                  {i === 263 ? (
-                    <>
-                      <G n={25} />
-                      Settings
-                    </>
-                  ) : (
-                    <>← Back to app</>
-                  )}
+              {settingsPage && !narrow ? (
+                <B c="flat grow" aria-label="Back to app" act={() => follow(236)}>
+                  <G n={25} />
+                  Settings
                 </B>
               ) : (
                 (!narrow || demoShell) && (
                   <B
                     c={demoShell && narrow ? "flat wtFoldedTeam" : "flat grow"}
-                    id={demoShell ? panel + "-team" : undefined}
+                    id={sharedMenus ? panel + "-team" : undefined}
                     act={() => open("Workspace")}
                     aria-haspopup="menu"
                     aria-expanded={
-                      menu === "Workspace" || (demoShell && teamSub)
+                      menu === "Workspace" || (sharedMenus && teamSub)
                     }
                     aria-label={companies[org]}
                   >
-                    {teamRail || demoShell || i === 197 ? (
+                    {teamRail || sharedMenus ? (
                       <span aria-hidden="true" className="teamLogo">
                         <G n={22} z={10} />
                       </span>
@@ -42822,9 +42844,9 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
                       <Bot z={22} />
                     )}
                     {!narrow && <b className="trunc">{companies[org]}</b>}
-                    {!demoShell && space}
+                    {!sharedMenus && space}
                     {!narrow &&
-                      (i === 225 || demoShell ? <G n={15} z={11} /> : "⌄")}
+                      (i === 225 || sharedMenus ? <G n={15} z={11} /> : "⌄")}
                   </B>
                 )
               )}
@@ -42837,7 +42859,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
                 }
                 act={() => N(!narrow)}
               >
-                {demoShell || i === 197 ? <ShellIcon name="left" /> : <G n={10} />}
+                {sharedMenus ? <ShellIcon name="left" /> : <G n={10} />}
                 {demoShell && (
                   <PanelHint
                     label={narrow ? "Expand sidebar" : "Collapse sidebar"}
@@ -42886,7 +42908,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
                 {i === 225 && !narrow && j === 6 && (
                   <span className="secGroup">Workspace</span>
                 )}
-                {i === 263 && !narrow && [0, 4].includes(j) && (
+                {settingsPage && !narrow && [0, 4].includes(j) && (
                   <span className="secGroup">
                     {j ? "Workspace" : "Personal"}
                   </span>
@@ -43123,7 +43145,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
               }
               aria-haspopup="menu"
               aria-expanded={menu === "Account" || accountSub}
-              id={demoShell ? panel + "-account" : undefined}
+              id={sharedMenus ? panel + "-account" : undefined}
               act={() => open("Account")}
             >
               {connect || fullAccount || i === 263 || i === 225 || i === 197 ? (
@@ -43134,7 +43156,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
               {!narrow && (
                 <>
                   Alex Morgan{space}
-                  {i === 263 || i === 225 || i === 197 || demoShell ? (
+                  {teamRail || sharedMenus ? (
                     <G n={15} z={11} />
                   ) : (
                     "···"
@@ -43152,21 +43174,21 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
     </div>
   );
   function menuOverlays() {
-    const searching = demoShell && menu === "Search";
+    const searching = sharedMenus && menu === "Search";
     const Layer = searching ? "div" : React.Fragment;
     return (
     <Layer {...(searching ? {className: "wtSearchLayer", role: "dialog", "aria-label": "Search"} : {})}>
-      {(teamRail || demoShell) && (menu === "Workspace" || teamSub) && (
+      {(teamRail || sharedMenus) && (menu === "Workspace" || teamSub) && (
         <Box
           role="menu"
           ref={menu === "Workspace" ? menuRef : undefined}
-          aria-labelledby={demoShell ? panel + "-team" : undefined}
+          aria-labelledby={sharedMenus ? panel + "-team" : undefined}
           c="workspaceMenu secAccount teamWorkspace"
         >
-          {demoShell && <span className="wtMenuHighlight" aria-hidden="true" />}
+          {sharedMenus && <span className="wtMenuHighlight" aria-hidden="true" />}
           {teamWorkspace.map((s, j) => (
             <React.Fragment key={s}>
-            {demoShell && [1,6,7].includes(j) && (
+            {sharedMenus && [1,6,7].includes(j) && (
               <span role="separator" className="wtTeamRule" style={{top: [0,60,0,0,0,0,314,376][j]}} />
             )}
             <B
@@ -43198,11 +43220,11 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
                 else follow([257, 257, 231, 264, 264, 257][j]);
               }}
             >
-              <span className={demoShell ? "wtActionGlyph" : undefined} aria-hidden="true">
+              <span className={sharedMenus ? "wtActionGlyph" : undefined} aria-hidden="true">
               <HugeiconsIcon aria-hidden="true"
                 icon={[UserAdd01Icon, Settings01Icon, Analytics01Icon, CreditCardIcon,
                   MoneySendSquareIcon, UserGroupIcon, InformationCircleIcon, ArrowDataTransferHorizontalIcon][j]}
-                size={demoShell ? 23.26 : 21} strokeWidth={1.4} />
+                size={sharedMenus ? 23.26 : 21} strokeWidth={1.4} />
               </span>
               {s}
               {space}
@@ -43214,7 +43236,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
       )}
       {settingsRail && (menu === "Account" || accountSub) && (
         <Box
-          role={demoShell ? undefined : "menu"}
+          role={sharedMenus ? undefined : "menu"}
           ref={menu === "Account" ? menuRef : undefined}
           c="workspaceMenu secAccount"
         >
@@ -43224,7 +43246,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
               Alex Morgan<small>alex@affectui.com</small>
             </div>
           </R>
-          {demoShell ? (
+          {sharedMenus ? (
             <div role="menu" aria-labelledby={panel + "-account"} className="wtAccountList">
               <span className="wtMenuHighlight" aria-hidden="true" />
               {accountOptions()}
@@ -43245,13 +43267,13 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
         </Box>
       )}
       {menu &&
-        !((teamRail || demoShell) && menu === "Workspace") &&
+        !((teamRail || sharedMenus) && menu === "Workspace") &&
         !(settingsRail && menu === "Account") && (
           <Box
-            key={demoShell && (teamSub || accountSub) ? "nested" : menu}
+            key={sharedMenus && (teamSub || accountSub) ? "nested" : menu}
             id={panel}
             ref={menuRef}
-            onMouseOver={demoShell && (teamSub || accountSub) ? (e) => {
+            onMouseOver={sharedMenus && (teamSub || accountSub) ? (e) => {
               const option = e.target.closest('[role^="menuitem"]');
               if (option && !option.contains(e.relatedTarget) && option !== document.activeElement)
                 option.focus({ preventScroll: true });
@@ -43293,7 +43315,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
                 : 45,
             }}
           >
-            {demoShell && (accountSub || teamSub) && (
+            {sharedMenus && (accountSub || teamSub) && (
               <span key={menu} className="wtMenuHighlight" aria-hidden="true" />
             )}
             {!connect &&
@@ -43324,14 +43346,12 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
               ))
             ) : teamSub && menu === "Switch workspace" ? (
               [
-                demoShell
-                  ? "affectui Pro · 8 members"
-                  : "affectui Pro · Personal",
+                "affectui " + workspacePlan,
                 "Personal Free",
                 "Create workspace",
               ].map((s, j) => (
                 <React.Fragment key={s}>
-                {demoShell && j===2 && <span role="separator" className="wtWorkspaceRule" />}
+                {sharedMenus && j===2 && <span role="separator" className="wtWorkspaceRule" />}
                 <B
                   key={s}
                   c="row"
@@ -43398,7 +43418,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
               )
             ) : menu === "Search" ? (
               <>
-                {demoShell && <div className="wtSearchInputIcons" aria-hidden="true">
+                {sharedMenus && <div className="wtSearchInputIcons" aria-hidden="true">
                   <HugeiconsIcon icon={Search01Icon} size={13.5}/>
                   <kbd><svg viewBox="0 0 12 12" width="10" height="10"><path d="M10 3v4H2m3-3L2 7l3 3" fill="none" stroke="currentColor" strokeLinecap="round"/></svg></kbd>
                 </div>}
@@ -43453,7 +43473,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
                                 0: "Suggestions",
                                 5: "Share",
                                 7: "General",
-                                11: "Settings",
+                                11: settingsPage ? "Settings" : "Go to",
                               }[j]
                             }
                           </small>
@@ -43468,7 +43488,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
                         c={"row " + (command === j ? "sel" : "")}
                         act={() => runCommand(s)}
                       >
-                        {demoShell ? (
+                        {sharedMenus ? (
                           <CommandGlyph index={commands.indexOf(s)} />
                         ) : settingsRail && (
                           <G
@@ -43481,7 +43501,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
                         )}
                         {s}
                         {detailedSearch && hints[commands.indexOf(s)] && (
-                          demoShell && commands.indexOf(s) >= 7
+                          sharedMenus && commands.indexOf(s) >= 7
                           ? <span className="wtSearchKeys">
                               {hints[commands.indexOf(s)].split(" ").map(key=><kbd key={key}>{key}</kbd>)}
                             </span>
@@ -43490,8 +43510,8 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
                         {(detailedSearch
                           ? commands.indexOf(s) >= 0 && commands.indexOf(s) < 5
                           : j < 5 && !q) && (
-                          demoShell ? <span className="wtSearchKeys">
-                            <kbd>Ctrl</kbd> <kbd>{suggestionNumber(s)}</kbd>
+                          sharedMenus ? <span className="wtSearchKeys">
+                            <kbd>{navigator.platform.includes("Mac") ? "⌘" : "Ctrl"}</kbd> <kbd>{suggestionNumber(s)}</kbd>
                           </span> :
                           <small>
                             Ctrl{" "}
@@ -43506,7 +43526,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
                 {settingsRail && (
                   <R c="secShortcut">
                     <kbd>Tab</kbd> to jump between sections{space}
-                    <kbd>Ctrl</kbd>
+                    <kbd>{navigator.platform.includes("Mac") ? "⌘" : "Ctrl"}</kbd>
                     <kbd>K</kbd> to open
                   </R>
                 )}
@@ -43629,7 +43649,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
                     role="menuitem"
                     tabIndex={settingsRail ? -1 : undefined}
                     act={() =>
-                      teamRail || demoShell
+                      teamRail || sharedMenus
                         ? closeMenu()
                         : j === 1
                           ? go(198)
@@ -43655,7 +43675,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
                     {settingsRail && menu === "Language" && (
                       <span aria-hidden="true" className={"secFlag flag" + j} />
                     )}
-                    {demoShell && menu === "Appearance" && (
+                    {sharedMenus && menu === "Appearance" && (
                       <span aria-hidden="true" className="wtThemeGlyph">
                         <HugeiconsIcon icon={[ComputerIcon, Sun02Icon, Moon02Icon][j]} size={23.26} strokeWidth={1.5} />
                       </span>
@@ -43663,7 +43683,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
                     {s}
                     {space}
                     {(menu === "Language" ? lang : demoShell ? appearance : theme) === j &&
-                      (demoShell ? <HugeiconsIcon icon={Tick02Icon} size={16} aria-hidden="true"/> : "✓")}
+                      (sharedMenus ? <HugeiconsIcon icon={Tick02Icon} size={16} aria-hidden="true"/> : "✓")}
                   </B>
                 ),
               )
@@ -49378,9 +49398,9 @@ const toolSuggestions = [
   ["L", "Q3 launch checklist", "linear.app"],
   ["S", "Q3 launch budget", "sheets.google.com"],
 ];
-function ToolStart({ item, change }) {
+function ToolStart({ item, change, pane }) {
   return (
-    <div className="wtPage">
+    <div className="wtPage" {...pane}>
       <label className="wtQuery">
         <G n={0} z={13} />
         <input
@@ -49432,13 +49452,14 @@ function ToolStart({ item, change }) {
 }
 function ToolPanel({ open, setOpen, width, W, i, back, toggle, tip, hover }) {
   const shell = i >= 232 && i <= 235;
+  const workspace = useId();
+  const pane = key => ({
+    role: "tabpanel",
+    id: workspace + "-pane-" + key,
+    "aria-labelledby": workspace + "-tab-" + key,
+  });
   // Match the shell's 1440-unit design space inside the 1300px preview.
   const dockWidth = shell ? (width * 1300) / 1440 - (i === 232 ? 0 : 3) : width;
-  const lastWidth = useRef(width);
-  const resizing = lastWidth.current !== width;
-  useLayoutEffect(() => {
-    lastWidth.current = width;
-  }, [width]);
   const count = useRef(1),
     refs = useRef({}),
     pending = useRef(null);
@@ -49500,7 +49521,6 @@ function ToolPanel({ open, setOpen, width, W, i, back, toggle, tip, hover }) {
       data-open={open}
       style={{
         gridTemplateColumns: (open ? dockWidth : 0) + "px",
-        transitionProperty: shell && resizing ? "none" : undefined,
       }}
     >
       <div className="wtPanel" style={{ width: dockWidth }} inert={!open}>
@@ -49525,6 +49545,9 @@ function ToolPanel({ open, setOpen, width, W, i, back, toggle, tip, hover }) {
                 >
                   <button
                     role="tab"
+                    id={workspace + "-tab-" + key}
+                    aria-controls={workspace + "-pane-" + key}
+                    aria-keyshortcuts="Delete"
                     ref={(el) => (refs.current[key] = el)}
                     tabIndex={id === key ? 0 : -1}
                     aria-selected={id === key}
@@ -49582,6 +49605,7 @@ function ToolPanel({ open, setOpen, width, W, i, back, toggle, tip, hover }) {
         {list.map((item) => (
           <div
             className="wtBody"
+            {...(item.type ? pane(item.id) : {})}
             style={{ display: item.id === id ? "block" : "none" }}
             key={item.id + "-" + item.type}
           >
@@ -49606,7 +49630,7 @@ function ToolPanel({ open, setOpen, width, W, i, back, toggle, tip, hover }) {
                 />
               </>
             ) : (
-              <ToolStart item={item} change={change} />
+              <ToolStart item={item} change={change} pane={pane(item.id)} />
             )}
           </div>
         ))}{" "}
@@ -49879,7 +49903,7 @@ function PanelDemo({ i, rail }) {
             </i>
             <b>Your page goes here</b>
             <small>
-              The shell brings both sidebars and the scroll container – put any
+              The {i === 232 ? "flat " : ""}shell brings both sidebars and the scroll container – put any
               screen inside.
             </small>
           </div>

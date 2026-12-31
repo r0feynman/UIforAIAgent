@@ -7356,7 +7356,7 @@ main.wrap > footer {
   background: var(--card);
 }
 
-.xu .layout263 {
+.xu .settingsLayout {
   --sec-low: rgb(0 0 0/0.45);
   --sec-mid: rgb(0 0 0/0.61);
   --sec-dark: rgb(0 0 0/0.88);
@@ -7366,8 +7366,8 @@ main.wrap > footer {
   background: var(--sec-bg);
   border: none;
 }
-.dark .xu .layout263:not(.insideLight),
-.xu .layout263.insideDark {
+.dark .xu .settingsLayout:not(.insideLight),
+.xu .settingsLayout.insideDark {
   --sec-low: #9b9ba1;
   --sec-mid: #bfbfc8;
   --sec-dark: #f7f7fa;
@@ -7375,19 +7375,19 @@ main.wrap > footer {
   --sec-soft: #ffffff12;
   --sec-bg: #16171a;
 }
-.xu .layout263 > .grow {
+.xu .settingsLayout > .grow {
   border-radius: 11px;
   margin: 8px 8px 8px 0;
   height: calc(100% - 16px) !important;
   box-shadow: var(--sh);
   overflow: hidden;
 }
-.xu .layout263 .xnav {
+.xu .settingsLayout .xnav {
   background: inherit !important;
   padding: 8px !important;
   gap: 1px !important;
 }
-.xu .layout263 .xnav .xbtn {
+.xu .settingsLayout .xnav .xbtn {
   height: 27px;
   min-height: 27px;
   transition:
@@ -7397,23 +7397,23 @@ main.wrap > footer {
   padding: 4px 7px;
   gap: 8px;
 }
-.xu .layout263 .xnav .xbtn:hover {
+.xu .settingsLayout .xnav .xbtn:hover {
   background-color: var(--sec-soft) !important;
   color: var(--sec-dark);
 }
-.xu .layout263 .xnav .xbtn.sel {
+.xu .settingsLayout .xnav .xbtn.sel {
   background-color: rgb(0 0 0/0.055) !important;
   color: var(--sec-dark);
 }
-.xu .layout263 .xnav [aria-label="Back to app"] {
+.xu .settingsLayout .xnav [aria-label="Back to app"] {
   color: var(--sec-text);
   transition: all 0s;
   justify-content: flex-start;
 }
-.xu .layout263 .xnav [aria-label="Collapse sidebar"] {
+.xu .settingsLayout .xnav [aria-label="Collapse sidebar"] {
   color: var(--sec-low);
 }
-.xu .layout263 .xnav [aria-label="Search… ⌘K"] {
+.xu .settingsLayout .xnav [aria-label="Search… ⌘K"] {
   margin: 10px 0 11px;
   box-shadow: var(--sh);
   background: var(--card) !important;
@@ -7422,15 +7422,15 @@ main.wrap > footer {
     color 0.14s;
   color: var(--sec-low);
 }
-.xu .layout263 .xnav [aria-label="Search… ⌘K"]:hover {
+.xu .settingsLayout .xnav [aria-label="Search… ⌘K"]:hover {
   color: var(--sec-mid);
   box-shadow: 0 0 0 1px #8885;
 }
-.xu .layout263 .xnav [aria-label="AM Alex Morgan"] {
+.xu .settingsLayout .xnav [aria-label="AM Alex Morgan"] {
   color: var(--sec-dark);
   transition: all 0s;
 }
-.xu .layout263 .xnav .secGroup {
+.xu .settingsLayout .xnav .secGroup {
   padding: 11px 6px 2px;
   color: var(--sec-low);
   font-size: 11px;
@@ -7746,13 +7746,13 @@ main.wrap > footer {
   background: var(--hover);
   transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.xu .layout263 .xnav [aria-label="Back to app"] {
+.xu .settingsLayout .xnav [aria-label="Back to app"] {
   flex: none !important;
   width: 80px;
   margin-right: auto;
   padding: 4px;
 }
-.xu .layout263 .xnav [aria-label="Collapse sidebar"] {
+.xu .settingsLayout .xnav [aria-label="Collapse sidebar"] {
   min-width: 24px;
   width: 24px;
   padding: 3px;
@@ -7816,16 +7816,16 @@ main.wrap > footer {
   }
 }
 
-.xu .layout263 .xnav .xbtn[aria-label="Back to app"]:hover {
+.xu .settingsLayout .xnav .xbtn[aria-label="Back to app"]:hover {
   color: var(--sec-text);
 }
-.xu .xdesktop.layout263 .xnav .xbtn.row[aria-label="Search… ⌘K"]:hover {
+.xu .xdesktop.settingsLayout .xnav .xbtn.row[aria-label="Search… ⌘K"]:hover {
   background: var(--card) !important;
 }
-.xu .xdesktop.layout263 .xnav .xbtn.row.sel {
+.xu .xdesktop.settingsLayout .xnav .xbtn.row.sel {
   background: rgb(0 0 0/0.055) !important;
 }
-.xu .layout263 [aria-label="Resize sidebar"] {
+.xu .settingsLayout [aria-label="Resize sidebar"] {
   color: var(--sec-mid);
   background: transparent !important;
 }
@@ -7914,7 +7914,7 @@ main.wrap > footer {
   outline-offset: 2px;
 }
 .xu
-  :is(.layout263, .layout225, .workspaceAccount)
+  :is(.settingsLayout, .layout225, .workspaceAccount)
   .workspaceMenu:is(.secAccount, .secNested) {
   left: 8px;
   bottom: 45px;
@@ -7925,8 +7925,8 @@ main.wrap > footer {
   border-radius: 20px;
   color: var(--sec-mid);
 }
-.xu :is(.layout263, .layout225, .workspaceAccount) .secAccount .xbtn.row,
-.xu :is(.layout263, .layout225, .workspaceAccount) .secNested .xbtn.row {
+.xu :is(.settingsLayout, .layout225, .workspaceAccount) .secAccount .xbtn.row,
+.xu :is(.settingsLayout, .layout225, .workspaceAccount) .secNested .xbtn.row {
   height: 46px;
   min-height: 46px;
   gap: 13px;
@@ -7940,7 +7940,7 @@ main.wrap > footer {
   color: inherit;
 }
 .xu
-  :is(.layout263, .layout225, .workspaceAccount)
+  :is(.settingsLayout, .layout225, .workspaceAccount)
   :is(.secAccount, .secNested)
   .xbtn.row:is(:hover, :focus, [aria-expanded="true"]) {
   color: var(--sec-dark);
@@ -7948,7 +7948,7 @@ main.wrap > footer {
   outline: none;
 }
 .xu
-  :is(.layout263, .layout225, .workspaceAccount)
+  :is(.settingsLayout, .layout225, .workspaceAccount)
   .secAccount
   .xbtn:is(
     [aria-label="Download apps"],
@@ -7959,7 +7959,7 @@ main.wrap > footer {
   position: relative;
 }
 .xu
-  :is(.layout263, .layout225, .workspaceAccount)
+  :is(.settingsLayout, .layout225, .workspaceAccount)
   .secAccount
   .xbtn:is(
     [aria-label="Download apps"],
@@ -7973,7 +7973,7 @@ main.wrap > footer {
   border-top: 1px solid var(--line);
   content: "";
 }
-.xu :is(.layout263, .layout225, .workspaceAccount) .secIdentity {
+.xu :is(.settingsLayout, .layout225, .workspaceAccount) .secIdentity {
   font-size: 19px;
   height: 78px;
   padding: 0 15px;
@@ -7983,11 +7983,11 @@ main.wrap > footer {
   border-bottom: 1px solid var(--line);
   margin-bottom: 6px;
 }
-.xu :is(.layout263, .layout225, .workspaceAccount) .secIdentity small {
+.xu :is(.settingsLayout, .layout225, .workspaceAccount) .secIdentity small {
   font-size: 17px;
   color: var(--sec-low);
 }
-.xu :is(.layout263, .layout225, .workspaceAccount) .secIdentity span {
+.xu :is(.settingsLayout, .layout225, .workspaceAccount) .secIdentity span {
   display: grid;
   place-items: center;
   border-radius: 50%;
@@ -7998,46 +7998,46 @@ main.wrap > footer {
   font-size: 16px;
   font-weight: 520;
 }
-.xu :is(.layout263, .layout225, .workspaceAccount) .workspaceMenu.secNested {
+.xu :is(.settingsLayout, .layout225, .workspaceAccount) .workspaceMenu.secNested {
   left: 478px !important;
   bottom: 281px !important;
   width: 245px;
 }
 .xu
-  :is(.layout263, .layout225, .workspaceAccount)
+  :is(.settingsLayout, .layout225, .workspaceAccount)
   .workspaceMenu.secNested[aria-label="Appearance"] {
   bottom: 281px !important;
 }
 .xu
-  :is(.layout263, .layout225, .workspaceAccount)
+  :is(.settingsLayout, .layout225, .workspaceAccount)
   .workspaceMenu.secNested[aria-label="Learn more"] {
   bottom: 76px !important;
 }
-.xu :is(.layout263, .layout225, .workspaceAccount) .secFlag {
+.xu :is(.settingsLayout, .layout225, .workspaceAccount) .secFlag {
   width: 23px;
   height: 16px;
   border-radius: 3px;
   background: linear-gradient(#222 33%, #e92330 33% 66%, #ffd647 66%);
 }
-.xu :is(.layout263, .layout225, .wtLayout .secNested) .flag0 {
+.xu :is(.settingsLayout, .layout225, :is(.wtLayout, .sharedShell) .secNested) .flag0 {
   background:
     linear-gradient(transparent 40%, #ee2935 40% 60%, transparent 60%),
     linear-gradient(90deg, transparent 42%, #ee2935 42% 57%, transparent 57%),
     linear-gradient(35deg, #164584 42%, white 42% 58%, #164584 58%);
 }
-.xu :is(.layout263, .layout225, .wtLayout .secNested) .flag2 {
+.xu :is(.settingsLayout, .layout225, :is(.wtLayout, .sharedShell) .secNested) .flag2 {
   background: linear-gradient(90deg, #134493 33%, white 33% 66%, #e92330 66%);
 }
-.xu :is(.layout263, .layout225, .wtLayout .secNested) .flag3 {
+.xu :is(.settingsLayout, .layout225, :is(.wtLayout, .sharedShell) .secNested) .flag3 {
   background: linear-gradient(#c60024 25%, #ffd647 25% 75%, #c60024 75%);
 }
-.xu :is(.layout263, .layout225, .wtLayout) .secBackdrop {
+.xu :is(.settingsLayout, .layout225, .wtLayout, .sharedShell) .secBackdrop {
   position: absolute;
   inset: 0 auto 0 0;
   width: 1300px;
   background: #0002;
 }
-.xu :is(.layout263, .layout225, .wtLayout) .workspaceMenu.secSearch {
+.xu :is(.settingsLayout, .layout225, .wtLayout, .sharedShell) .workspaceMenu.secSearch {
   left: 380px !important;
   top: 86px !important;
   width: 540px;
@@ -8047,7 +8047,7 @@ main.wrap > footer {
   padding: 0;
   overflow: hidden;
 }
-.xu :is(.layout263, .layout225, .wtLayout) .secSearch input:not([type]) {
+.xu :is(.settingsLayout, .layout225, .wtLayout, .sharedShell) .secSearch input:not([type]) {
   width: 100%;
   height: 44px;
   min-height: 44px;
@@ -8057,14 +8057,14 @@ main.wrap > footer {
   font-size: 12px;
   border-bottom: 1px solid var(--line);
 }
-.xu :is(.layout263, .layout225, .wtLayout) .secSearch [role="listbox"] {
+.xu :is(.settingsLayout, .layout225, .wtLayout, .sharedShell) .secSearch [role="listbox"] {
   flex: 1;
   overflow: auto;
   scrollbar-width: none;
   padding: 6px;
   gap: 0;
 }
-.xu :is(.layout263, .layout225, .wtLayout) .secSearch .xbtn.row {
+.xu :is(.settingsLayout, .layout225, .wtLayout, .sharedShell) .secSearch .xbtn.row {
   height: 32px;
   min-height: 32px;
   font-size: 12px;
@@ -8073,19 +8073,19 @@ main.wrap > footer {
   box-shadow: none;
   gap: 8px;
 }
-.xu :is(.layout263, .layout225, .wtLayout) .secSearch .xbtn.row[aria-selected="true"] {
+.xu :is(.settingsLayout, .layout225, .wtLayout, .sharedShell) .secSearch .xbtn.row[aria-selected="true"] {
   background: var(--hover);
 }
-.xu :is(.layout263, .layout225, .wtLayout) .secSearch .xbtn.row small {
+.xu :is(.settingsLayout, .layout225, .wtLayout, .sharedShell) .secSearch .xbtn.row small {
   font-size: 11px;
 }
-.xu :is(.layout263, .layout225, .wtLayout) .secCommandsTitle {
+.xu :is(.settingsLayout, .layout225, .wtLayout) .secCommandsTitle {
   font-size: 9px;
   text-transform: uppercase;
   letter-spacing: 0.07em;
   padding: 6px;
 }
-.xu :is(.layout263, .layout225, .wtLayout) .secShortcut {
+.xu :is(.settingsLayout, .layout225, .wtLayout) .secShortcut {
   height: 36px;
   padding: 0 12px;
   color: var(--sec-low);
@@ -8894,11 +8894,6 @@ main.wrap > footer {
   left: 8px;
   bottom: auto;
   width: 349px;
-}
-.xu .layout225 .teamWorkspace button:nth-child(2),
-.xu .layout225 .teamWorkspace button:nth-child(7),
-.xu .layout225 .teamWorkspace button:nth-child(8) {
-  margin-top: 14px;
 }
 .xu .layout225 .workspaceMenu.secNested.teamWorkspaceSub {
   left: 363px !important;
@@ -31224,53 +31219,53 @@ main.wrap > footer {
   width: calc(100% - 4px);
   height: 25px;
 }
-.wtLayout .workspaceMenu.teamWorkspace {
+:is(.wtLayout, .sharedShell) .workspaceMenu.teamWorkspace {
   top: 43px;
   left: 8px;
   bottom: auto;
   width: 349px;
 }
-.wtLayout
+:is(.wtLayout, .sharedShell)
   .teamWorkspace
   button:is(:nth-of-type(2), :nth-of-type(7), :nth-of-type(8)) {
   margin-top: 14.54px;
 }
-.xu .wtLayout .workspaceMenu.secNested.teamWorkspaceSub {
+.xu :is(.wtLayout, .sharedShell) .workspaceMenu.secNested.teamWorkspaceSub {
   left: 363px !important;
   top: 356px !important;
   bottom: auto !important;
   width: 244px;
 }
 .xu
-  .wtLayout
+  :is(.wtLayout, .sharedShell)
   .workspaceMenu.secNested.teamWorkspaceSub[aria-label="Switch workspace"] {
   top: 422px !important;
 }
-.xu .wtLayout .workspaceMenu:is(.teamWorkspaceSub, .teamWorkspace) .xbtn.row {
+.xu :is(.wtLayout, .sharedShell) .workspaceMenu:is(.teamWorkspaceSub, .teamWorkspace) .xbtn.row {
   height: 46px;
   min-height: 46px;
   transition: background-color 120ms ease;
 }
-.xu .wtLayout .workspaceMenu.teamWorkspaceSub .xbtn.row[role="menuitemradio"] {
+.xu :is(.wtLayout, .sharedShell) .workspaceMenu.teamWorkspaceSub .xbtn.row[role="menuitemradio"] {
   height: 72px;
 }
 .xu
-  .wtLayout
+  :is(.wtLayout, .sharedShell)
   .workspaceMenu.teamWorkspaceSub
   .xbtn.row[role="menuitemradio"]
   + .xbtn[role="menuitem"] {
   margin-top: 14px;
 }
-.xu .wtLayout .workspaceMenu.teamWorkspace {
+.xu :is(.wtLayout, .sharedShell) .workspaceMenu.teamWorkspace {
   animation-duration: 220ms;
 }
-.xu .wtLayout .workspaceMenu.teamWorkspaceSub {
+.xu :is(.wtLayout, .sharedShell) .workspaceMenu.teamWorkspaceSub {
   animation-duration: 280ms;
 }
-.xu .wtLayout .secSearch .xbtn.row > small + small {
+.xu :is(.wtLayout, .sharedShell) .secSearch .xbtn.row > small + small {
   margin-left: auto;
 }
-.xu .wtLayout .secSearch .secCommandsTitle {
+.xu :is(.wtLayout, .sharedShell) .secSearch .secCommandsTitle {
   display: block;
   height: 21px;
   padding: 5px 6px;
@@ -31324,7 +31319,7 @@ main.wrap > footer {
   opacity: 1;
   background: var(--card);
 }
-.xu .wtLayout .workspaceAccount .workspaceMenu.secAccount.teamWorkspace {
+.xu :is(.wtLayout, .sharedShell) .workspaceAccount .workspaceMenu.secAccount.teamWorkspace {
   left: 8px;
   top: 43px;
   bottom: auto;
@@ -31332,20 +31327,20 @@ main.wrap > footer {
   gap: 2px;
   padding: 6px;
 }
-.xu .wtLayout .workspaceAccount .workspaceMenu.secNested.teamWorkspaceSub {
+.xu :is(.wtLayout, .sharedShell) .workspaceAccount .workspaceMenu.secNested.teamWorkspaceSub {
   top: 361px !important;
   width: 246px;
   gap: 2px;
   padding: 6px;
 }
 .xu
-  .wtLayout
+  :is(.wtLayout, .sharedShell)
   .workspaceAccount
   .workspaceMenu.secNested.teamWorkspaceSub[aria-label="Switch workspace"] {
   top: 423px !important;
 }
 .xu
-  .wtLayout
+  :is(.wtLayout, .sharedShell)
   .workspaceAccount
   .workspaceMenu.teamWorkspaceSub
   .xbtn.row[role="menuitemradio"] {
@@ -31359,20 +31354,20 @@ main.wrap > footer {
   left: -6px;
   width: 10px;
 }
-.xu .wtLayout .secSearch .secCommandsTitle {
+.xu :is(.wtLayout, .sharedShell) .secSearch .secCommandsTitle {
   height: 24px;
 }
-.xu .wtLayout .secSearch [role="listbox"] {
+.xu :is(.wtLayout, .sharedShell) .secSearch [role="listbox"] {
   padding: 3px;
 }
-.xu .wtLayout .secSearch .xbtn.row {
+.xu :is(.wtLayout, .sharedShell) .secSearch .xbtn.row {
   height: 32.5px;
   min-height: 32.5px;
 }
-.xu .wtLayout .secSearch .xbtn.row > small {
+.xu :is(.wtLayout, .sharedShell) .secSearch .xbtn.row > small {
   opacity: 0.62;
 }
-.xu .wtLayout .secSearch .xbtn.row > small + small {
+.xu :is(.wtLayout, .sharedShell) .secSearch .xbtn.row > small + small {
   border: 1px solid var(--line);
   padding: 1px 5px;
   border-radius: 5px;
@@ -31505,20 +31500,20 @@ main.wrap > footer {
     opacity: 1;
   }
 }
-.xu .wtLayout .workspaceAccount .workspaceMenu.secAccount:not(.teamWorkspace) {
+.xu :is(.wtLayout, .sharedShell) .workspaceAccount .workspaceMenu.secAccount:not(.teamWorkspace) {
   gap: 1px;
   bottom: 46.6px;
   border: none;
   padding: 5.82px;
 }
-.xu .wtLayout .workspaceAccount .workspaceMenu.secAccount:not(.teamWorkspace)
+.xu :is(.wtLayout, .sharedShell) .workspaceAccount .workspaceMenu.secAccount:not(.teamWorkspace)
  .row:is([aria-label="Download apps"],[aria-label="Changelog"],[aria-label="Log out"]) {
   margin-top: 14.54px;
 }
-.xu .wtLayout .workspaceAccount .workspaceMenu.secAccount {
+.xu :is(.wtLayout, .sharedShell) .workspaceAccount .workspaceMenu.secAccount {
   animation: wtMenuEnter 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.xu .wtLayout .workspaceAccount .workspaceMenu.secAccount.teamWorkspace {
+.xu :is(.wtLayout, .sharedShell) .workspaceAccount .workspaceMenu.secAccount.teamWorkspace {
   animation-name: wtTeamEnter;
   border: none;
   padding: 5.82px;
@@ -31529,7 +31524,7 @@ main.wrap > footer {
   box-shadow: 0 0 0 1px #0001, 0 12px 32px -4px #0002;
   color: rgb(0 0 0 / 88%);
 }
-.xu .wtLayout .workspaceAccount .workspaceMenu:is(.teamWorkspace,.teamWorkspaceSub) .xbtn.row {
+.xu :is(.wtLayout, .sharedShell) .workspaceAccount .workspaceMenu:is(.teamWorkspace,.teamWorkspaceSub) .xbtn.row {
   color: rgb(0 0 0 / 61%);
   font-size: 18.9px !important;
   padding: 0 15px !important;
@@ -31537,11 +31532,11 @@ main.wrap > footer {
   min-height: 46.53px;
   font-weight: 400;
 }
-.xu .wtLayout .workspaceAccount .workspaceMenu:is(.teamWorkspace,.teamWorkspaceSub) .xbtn.row:is(:focus,[aria-expanded=true]) {
+.xu :is(.wtLayout, .sharedShell) .workspaceAccount .workspaceMenu:is(.teamWorkspace,.teamWorkspaceSub) .xbtn.row:is(:focus,[aria-expanded=true]) {
   color: rgb(0 0 0 / 88%);
 }
 .xu .wtLayout .wtCheck svg { width: 12.4px; height: 12.4px; margin-left: -1.4px; }
-.xu .wtLayout .wtTeamRule {
+.xu :is(.wtLayout, .sharedShell) .wtTeamRule {
   position: absolute;
   height: 1px;
   background: rgb(0 0 0 / 7%);
@@ -31552,23 +31547,23 @@ main.wrap > footer {
   from { opacity: 0; transform: scale(.96) translateY(-5.82px); }
   to { opacity: 1; transform: none; }
 }
-.xu .wtLayout .workspaceAccount .workspaceMenu.secNested {
+.xu :is(.wtLayout, .sharedShell) .workspaceAccount .workspaceMenu.secNested {
   width: 246px;
   gap: 2px;
   animation: wtMenuEnter 160ms ease-out;
 }
-.xu .wtLayout .workspaceAccount .secNested .xbtn.row[aria-checked=true] > svg:last-child {
+.xu :is(.wtLayout, .sharedShell) .workspaceAccount .secNested .xbtn.row[aria-checked=true] > svg:last-child {
   animation: wtMenuEnter 280ms 40ms both;
 }
-.xu .wtLayout .workspaceAccount .workspaceMenu.secAccount .xbtn.row {
+.xu :is(.wtLayout, .sharedShell) .workspaceAccount .workspaceMenu.secAccount .xbtn.row {
   transition: color 120ms;
   color: #555;
 }
-.xu .wtLayout .workspaceAccount .workspaceMenu.secAccount .xbtn.row:is(:focus,[aria-expanded=true]),
-.xu .wtLayout .workspaceAccount .workspaceMenu.secNested .xbtn.row[aria-checked=true] {
+.xu :is(.wtLayout, .sharedShell) .workspaceAccount .workspaceMenu.secAccount .xbtn.row:is(:focus,[aria-expanded=true]),
+.xu :is(.wtLayout, .sharedShell) .workspaceAccount .workspaceMenu.secNested .xbtn.row[aria-checked=true] {
   color: #111;
 }
-.xu .wtLayout .workspaceAccount .secAccount .row :is(.accountGlyph, .accountText) {
+.xu :is(.wtLayout, .sharedShell) .workspaceAccount .secAccount .row :is(.accountGlyph, .accountText) {
   color: inherit;
   transition: none;
 }
@@ -31583,11 +31578,11 @@ main.wrap > footer {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .xu .wtLayout .wtGuide,
-  .xu .wtLayout .wtGuideInner,
-  .xu .wtLayout .wtCheck svg,
-  .xu .wtLayout .workspaceAccount .workspaceMenu.secAccount.teamWorkspace,
-  .xu .wtLayout .wtGuide section button[aria-pressed] {
+  .xu :is(.wtLayout, .sharedShell) .wtGuide,
+  .xu :is(.wtLayout, .sharedShell) .wtGuideInner,
+  .xu :is(.wtLayout, .sharedShell) .wtCheck svg,
+  .xu :is(.wtLayout, .sharedShell) .workspaceAccount .workspaceMenu.secAccount.teamWorkspace,
+  .xu :is(.wtLayout, .sharedShell) .wtGuide section button[aria-pressed] {
     animation: none;
   }
 }
@@ -31860,7 +31855,7 @@ main.wrap > footer {
   font-size: 10.38px;
   font-weight: 500;
 }
-.xu .wtLayout .secBackdrop {
+.xu :is(.wtLayout, .sharedShell) .secBackdrop {
   background: rgba(0, 0, 0, 0.12);
 }
 .xu .wtLayout .xnav .xbtn[aria-label="affectui"],
@@ -31915,7 +31910,7 @@ main.wrap > footer {
   opacity: 1;
   transition-delay: 100ms;
 }
-.xu .wtLayout .wtMenuHighlight {
+.xu :is(.wtLayout, .sharedShell) .wtMenuHighlight {
   position: absolute;
   pointer-events: none;
   top: 0;
@@ -31925,14 +31920,14 @@ main.wrap > footer {
   background: var(--sec-soft, #0001);
   transition: transform 180ms cubic-bezier(.22,1,.36,1);
 }
-.xu .wtLayout .workspaceAccount .workspaceMenu .wtMenuHighlight ~ .xbtn.row,
-.xu .wtLayout .workspaceAccount .workspaceMenu .wtMenuHighlight ~ .xbtn.row:is(:hover, :focus, [aria-expanded=true]) {
+.xu :is(.wtLayout, .sharedShell) .workspaceAccount .workspaceMenu .wtMenuHighlight ~ .xbtn.row,
+.xu :is(.wtLayout, .sharedShell) .workspaceAccount .workspaceMenu .wtMenuHighlight ~ .xbtn.row:is(:hover, :focus, [aria-expanded=true]) {
   background-color: transparent;
   transition: color 120ms ease;
   z-index: 1;
 }
 @media (prefers-reduced-motion: reduce) {
-  .xu .wtLayout .wtMenuHighlight {transition:none}
+  .xu :is(.wtLayout, .sharedShell) .wtMenuHighlight {transition:none}
 }
 .xu .wtLayout .wtDoc { font-size: 13px; font-weight: 400; }
 .xu .wtLayout .wtDoc :is(b,strong) { font-weight: 600; }
@@ -32141,44 +32136,44 @@ main.wrap > footer {
 .xu .wtLayout .wtAddress input:first-child { width: 57.8px; }
 .xu .wtLayout .wtContext button { color: rgb(0 0 0 / 61%); }
 .xu .wtLayout .wtContext button:is(:focus,[aria-expanded=true]) { color: rgb(0 0 0 / 88%); }
-.xu .wtLayout .workspaceAccount .secAccount:not(.teamWorkspace) {
+.xu :is(.wtLayout, .sharedShell) .workspaceAccount .secAccount:not(.teamWorkspace) {
   transform-origin: bottom left;
   left: 8.7px;
   width: 465.3px;
   animation: wtAccountEnter 220ms cubic-bezier(.22,1,.36,1);
   box-shadow: 0 0 0 1px #0001, 0 12px 32px -4px #0002;
 }
-.xu .wtLayout .workspaceAccount .secAccount .secIdentity {
+.xu :is(.wtLayout, .sharedShell) .workspaceAccount .secAccount .secIdentity {
   height: 76.9px;
   margin-bottom: 5px;
   color: rgb(0 0 0 / 88%);
   padding-inline: 14.54px;
   font-weight: 500;
 }
-.xu .wtLayout .workspaceAccount .secAccount .secIdentity small {
+.xu :is(.wtLayout, .sharedShell) .workspaceAccount .secAccount .secIdentity small {
   color: rgb(0 0 0 / 42%);
   font-size: 17.45px;
   font-weight: 400;
 }
-.xu .wtLayout .wtAccountList { display: flex; flex-direction: column; gap: 1.45px; position: relative; }
-.xu .wtLayout .wtAccountList > .wtMenuHighlight { left: 0; right: 0; }
-.xu .wtLayout .workspaceAccount .secAccount .wtAccountList > .xbtn.row {
+.xu :is(.wtLayout, .sharedShell) .wtAccountList { display: flex; flex-direction: column; gap: 1.45px; position: relative; }
+.xu :is(.wtLayout, .sharedShell) .wtAccountList > .wtMenuHighlight { left: 0; right: 0; }
+.xu :is(.wtLayout, .sharedShell) .workspaceAccount .secAccount .wtAccountList > .xbtn.row {
   min-height: 46.53px;
   font-size: 18.9px;
   font-weight: 400;
   color: rgb(0 0 0 / 61%);
 }
-.xu .wtLayout .workspaceAccount .secAccount .wtAccountList > .xbtn.row:focus { color: rgb(0 0 0 / 88%); }
-.xu .wtLayout .wtAccountRule { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.xu .wtLayout .wtWorkspaceRule { height: 1px; background: #0001; margin: 5.5px 8px; }
-.xu .wtLayout .workspaceAccount .workspaceMenu.secNested {
+.xu :is(.wtLayout, .sharedShell) .workspaceAccount .secAccount .wtAccountList > .xbtn.row:focus { color: rgb(0 0 0 / 88%); }
+.xu :is(.wtLayout, .sharedShell) .wtAccountRule { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.xu :is(.wtLayout, .sharedShell) .wtWorkspaceRule { height: 1px; background: #0001; margin: 5.5px 8px; }
+.xu :is(.wtLayout, .sharedShell) .workspaceAccount .workspaceMenu.secNested {
   transform-origin: left top;
   animation: wtNestedEnter 160ms cubic-bezier(.22,1,.36,1);
 }
-.xu .wtLayout .workspaceAccount .secNested .xbtn.row[aria-checked=true] > svg:last-child {
+.xu :is(.wtLayout, .sharedShell) .workspaceAccount .secNested .xbtn.row[aria-checked=true] > svg:last-child {
   animation: none;
 }
-.xu .wtLayout .workspaceAccount .secNested .xbtn.row[aria-checked=true] > svg:last-child path {
+.xu :is(.wtLayout, .sharedShell) .workspaceAccount .secNested .xbtn.row[aria-checked=true] > svg:last-child path {
   stroke-dasharray: 28;
   animation: wtMarkDraw 280ms 40ms cubic-bezier(.22,1,.36,1) both;
 }
@@ -32192,9 +32187,9 @@ main.wrap > footer {
 }
 @keyframes wtMarkDraw { from { stroke-dashoffset: 28; } to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .xu .wtLayout .workspaceAccount .secAccount:not(.teamWorkspace),
-  .xu .wtLayout .workspaceAccount .workspaceMenu.secNested,
-  .xu .wtLayout .workspaceAccount .secNested .xbtn.row[aria-checked=true] > svg:last-child path { animation: none; }
+  .xu :is(.wtLayout, .sharedShell) .workspaceAccount .secAccount:not(.teamWorkspace),
+  .xu :is(.wtLayout, .sharedShell) .workspaceAccount .workspaceMenu.secNested,
+  .xu :is(.wtLayout, .sharedShell) .workspaceAccount .secNested .xbtn.row[aria-checked=true] > svg:last-child path { animation: none; }
 }
 .xu .wtLayout .wtFolded .wtFoldedTeam ~ .xbtn[aria-label="Expand sidebar"] {
   flex: none;
@@ -32232,12 +32227,12 @@ main.wrap > footer {
     animation-delay: 440ms;
   }
 }
-.xu .wtLayout :is(.wtThemeGlyph,.wtActionGlyph) {
+.xu :is(.wtLayout, .sharedShell) :is(.wtThemeGlyph,.wtActionGlyph) {
   display: inline-flex;
   color: rgb(0 0 0 / 45%);
   transition: color 120ms ease;
 }
-.xu .wtLayout :is(:focus,:hover,[aria-expanded=true]) > :is(.wtThemeGlyph,.wtActionGlyph) {
+.xu :is(.wtLayout, .sharedShell) :is(:focus,:hover,[aria-expanded=true]) > :is(.wtThemeGlyph,.wtActionGlyph) {
   color: rgb(0 0 0 / 88%);
 }
 .xu .wtLayout .wtFolded .xbtn.row[aria-label="Search"] {
@@ -32250,9 +32245,9 @@ main.wrap > footer {
   width: 13px;
   height: 13px;
 }
-.xu .wtLayout .workspaceAccount .workspaceMenu.secAccount .wtAccountList > .xbtn.row:is(:focus,[aria-expanded=true]),
-.xu .wtLayout .workspaceAccount .secNested .xbtn.row[aria-checked=true],
-.xu .wtLayout .workspaceAccount .secNested .xbtn.row:focus {
+.xu :is(.wtLayout, .sharedShell) .workspaceAccount .workspaceMenu.secAccount .wtAccountList > .xbtn.row:is(:focus,[aria-expanded=true]),
+.xu :is(.wtLayout, .sharedShell) .workspaceAccount .secNested .xbtn.row[aria-checked=true],
+.xu :is(.wtLayout, .sharedShell) .workspaceAccount .secNested .xbtn.row:focus {
   color: rgb(0 0 0 / 88%);
 }
 .xu .wtLayout .wtGuideInner > div:first-child {
@@ -32271,23 +32266,23 @@ main.wrap > footer {
   opacity: 1;
   background: var(--card);
 }
-.xu .wtLayout .workspaceMenu.secAccount .wtActionGlyph {
+.xu :is(.wtLayout, .sharedShell) .workspaceMenu.secAccount .wtActionGlyph {
   width: 23.26px;
   height: 23.26px;
   align-items: center;
   justify-content: center;
 }
-.xu .wtLayout .workspaceMenu.secAccount .wtActionGlyph svg {
+.xu :is(.wtLayout, .sharedShell) .workspaceMenu.secAccount .wtActionGlyph svg {
   width: 21.81px;
   height: 21.81px;
 }
-.xu .wtLayout .workspaceAccount .workspaceMenu.secAccount.teamWorkspace .xbtn.row {
+.xu :is(.wtLayout, .sharedShell) .workspaceAccount .workspaceMenu.secAccount.teamWorkspace .xbtn.row {
   color: rgb(0 0 0 / 61%);
 }
-.xu .wtLayout .workspaceAccount .workspaceMenu.secAccount.teamWorkspace .xbtn.row:is(:focus,[aria-expanded=true]) {
+.xu :is(.wtLayout, .sharedShell) .workspaceAccount .workspaceMenu.secAccount.teamWorkspace .xbtn.row:is(:focus,[aria-expanded=true]) {
   color: rgb(0 0 0 / 88%);
 }
-.xu .wtLayout .workspaceAccount .workspaceMenu.secAccount .xbtn.row > svg:last-child {
+.xu :is(.wtLayout, .sharedShell) .workspaceAccount .workspaceMenu.secAccount .xbtn.row > svg:last-child {
   height: 20.36px;
   width: 20.36px;
   color: rgb(0 0 0 / 27%);
@@ -32461,13 +32456,13 @@ main.wrap > footer {
 @media (max-width: 640px) {
   .detail:has(.xbig) { max-width: calc(100vw - 32px); }
 }
-.fitScreen .xu .wtLayout .workspaceAccount .workspaceMenu:is(.secAccount,.secNested) {
+.fitScreen .xu :is(.wtLayout, .sharedShell) .workspaceAccount .workspaceMenu:is(.secAccount,.secNested) {
   scale: calc(.6876923077 / var(--frame-zoom));
 }
-.fitScreen .xu .wtLayout .workspaceAccount .workspaceMenu.secAccount.teamWorkspace {
+.fitScreen .xu :is(.wtLayout, .sharedShell) .workspaceAccount .workspaceMenu.secAccount.teamWorkspace {
   top: calc(35px + 6px / var(--frame-zoom));
 }
-.fitScreen .xu .wtLayout .workspaceAccount .workspaceMenu.secAccount:not(.teamWorkspace) {
+.fitScreen .xu :is(.wtLayout, .sharedShell) .workspaceAccount .workspaceMenu.secAccount:not(.teamWorkspace) {
   bottom: calc(38px + 6px / var(--frame-zoom));
 }
 .detail .stage.custom:has(.fitScreen .secAccount),
@@ -32476,19 +32471,19 @@ main.wrap > footer {
   overflow: visible;
 }
 .detail .stage.custom:has(.fitScreen .secAccount) { position: relative; z-index: 10; }
-.xu .wtLayout .workspaceAccount .workspaceMenu.teamWorkspaceSub .xbtn.row {
+.xu :is(.wtLayout, .sharedShell) .workspaceAccount .workspaceMenu.teamWorkspaceSub .xbtn.row {
   white-space: nowrap;
   text-align: left;
   justify-content: flex-start;
 }
-.xu .wtLayout .workspaceAccount .workspaceMenu.teamWorkspaceSub .xbtn.row[role=menuitem] {
+.xu :is(.wtLayout, .sharedShell) .workspaceAccount .workspaceMenu.teamWorkspaceSub .xbtn.row[role=menuitem] {
   gap: 8px !important;
   padding-inline: 11px !important;
 }
-.xu .wtLayout .workspaceAccount .workspaceMenu.teamWorkspaceSub .xbtn.row[role=menuitem] > span:empty {
+.xu :is(.wtLayout, .sharedShell) .workspaceAccount .workspaceMenu.teamWorkspaceSub .xbtn.row[role=menuitem] > span:empty {
   display: none;
 }
-.xu .wtLayout .wtSearchLayer {
+.xu :is(.wtLayout, .sharedShell) .wtSearchLayer {
   position: absolute;
   inset: 0 auto 0 0;
   width: 1300px;
@@ -32502,7 +32497,7 @@ main.wrap > footer {
   color: var(--shell-active);
   letter-spacing: normal;
 }
-.xu .wtLayout .wtSearchInputIcons {
+.xu :is(.wtLayout, .sharedShell) .wtSearchInputIcons {
   position: absolute;
   pointer-events: none;
   top: 0;
@@ -32529,6 +32524,7 @@ main.wrap > footer {
 .xu .wtSearchLayer .workspaceMenu.secSearch input::placeholder { color: #0004; }
 .xu .wtSearchLayer .workspaceMenu.secSearch [role=listbox] { border-top: 1px solid #0001; padding: 2px 3px; }
 .xu .wtSearchLayer .workspaceMenu.secSearch .secCommandsTitle {
+  flex: none;
   height: 27.1px;
   padding: 7px 7.8px 4px;
   font-size: 9.03px;
@@ -32537,7 +32533,7 @@ main.wrap > footer {
   color: var(--shell-muted);
   letter-spacing: .04em;
 }
-.xu .wtSearchLayer .workspaceMenu.secSearch .secCommandsTitle:first-child { height: 22px; padding-top: 4px; }
+.xu .wtSearchLayer .workspaceMenu.secSearch .secCommandsTitle:first-child { height: 23px; padding-top: 4px; }
 .xu .wtSearchLayer .workspaceMenu.secSearch .xbtn.row {
   padding: 0 7.5px;
   gap: 7.2px;
@@ -32567,8 +32563,10 @@ main.wrap > footer {
 }
 .xu .wtSearchLayer .wtSearchKeys { margin-left: auto; display: flex; gap: 3px; }
 .xu .wtSearchLayer .secShortcut {
+  height: 32.5px;
+  padding: 0 12px;
+  border-top: 1px solid #0001;
   font-size: 10.84px;
-  border-top-color: #0001;
   color: var(--shell-muted);
   gap: 5px;
   flex: none;
@@ -33057,9 +33055,29 @@ main.wrap > footer {
     margin: 9px 0 10px;
     box-shadow: var(--sh);
   }
-  & .xnav > .xr:first-child button:first-child {flex:0 0 96px;margin-right:auto}
-  & .xnav > .xr:first-child .teamLogo {display:grid;place-items:center;width:16px;height:16px;background:var(--ink);color:var(--card);border-radius:4px}
-  & .xnav .connectAM {display:grid;place-items:center;border-radius:50%;background:#e3efff;color:#2563ae;width:18px;height:18px;font-size:9px}
+  & .xnav > .xr:first-child button:first-child {
+    flex: 0 0 96px;
+    margin-right: auto;
+  }
+  & .xnav > .xr:first-child .teamLogo {
+    display: grid;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    background: var(--ink);
+    color: var(--card);
+    border-radius: 4px;
+  }
+  & .xnav .connectAM {
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #e3efff;
+    color: #2563ae;
+    width: 18px;
+    height: 18px;
+    font-size: 9px;
+  }
   & .dbGroup {
     padding: 12px 5px 5px;
     opacity: 0.65;
@@ -33069,10 +33087,15 @@ main.wrap > footer {
   --thin: color-mix(in srgb, var(--ink) 6%, transparent);
   --wash: color-mix(in srgb, var(--ink) 4%, var(--card));
   zoom: 0.90277778;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(var(--account-width) + 6px);
+  grid-template-rows: minmax(0, 1fr);
   flex: 1;
   min-width: 0;
-  gap: 6px;
+  transition: grid-template-columns 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  &:has(.railGrip:active) {
+    transition: none;
+  }
   padding: 10px 10px 10px 2px;
   letter-spacing: normal;
   font:
@@ -33092,7 +33115,7 @@ main.wrap > footer {
     transition: background 140ms;
   }
   & button:enabled:hover,
-  & tbody tr:is(:hover, [aria-selected="true"]) {
+  & tbody tr:hover {
     background: var(--thin);
   }
   & button:disabled {
@@ -33179,56 +33202,267 @@ main.wrap > footer {
     width: 16px;
     border-radius: 4px;
   }
+  & .dbFilterTrigger {
+    position: relative;
+  }
+  & .dbFilterTrigger > button:first-child {
+    background: var(--wash);
+    height: 32px;
+    padding: 0 10px;
+    gap: 7px;
+  }
+  & .dbFilterTrigger > button:first-child:is(:hover, [aria-expanded="true"]) {
+    background: var(--thin);
+  }
+  & .dbFilterTrigger > button:first-child i {
+    width: 13px;
+  }
+  & .dbFilterTrigger > button:last-of-type[aria-label] {
+    position: absolute;
+    right: 3px;
+    top: 3px;
+    width: 24px;
+    height: 26px;
+    animation: dbReveal 220ms;
+  }
+  & .dbLogo[data-org]:not([data-org="0"]) {
+    background: teal;
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 10px;
+    font-style: normal;
+  }
+  & .dbLogo[data-org="2"] {
+    background: #44f !important;
+  }
+  & .dbLogo[data-org]:not([data-org="0"])::after {
+    content: "N";
+  }
   & .dbMenu {
     position: absolute;
-    top: 26px;
+    top: calc(100% + 3px);
     left: 0;
     background: var(--card);
-    padding: 6px;
+    padding: 4px;
     box-shadow:
       var(--sh),
-      0 12px 24px #0001;
+      0 14px 24px #0001;
     border-radius: 12px;
-    zoom: 1.61;
-    width: 174px;
+    zoom: clamp(1, calc(1.107692 / var(--frame-zoom)), 2.2);
+    width: 172px;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    animation: dbReveal 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform-origin: top;
+    z-index: 2;
   }
-  & .dbMenu button {
-    justify-content: space-between;
-    width: 100%;
+  & [role="menu"].dbMenu {
+    top: calc(100% - 4px);
+  }
+  & [role="menuitemradio"] {
     height: 32px;
+    justify-content: flex-start;
+    gap: 10px;
+  }
+  & [role="menuitemradio"] .dbLogo {
+    height: 12px;
+    width: 12px;
+  }
+  & [role="menuitemradio"] > svg {
+    margin-left: auto;
+  }
+  & .dbMenu button:focus {
+    background: var(--wash);
+    outline: none;
   }
   & .dbFilter {
-    top: 26px;
-    left: 85px;
+    top: calc(100% + 7px);
     width: 300px;
-    max-height: 350px;
-    overflow: auto;
-    scrollbar-width: none;
+    padding: 0;
+    gap: 0;
   }
-  & .dbFilter > div {
+  & .dbFilterHeading {
     display: flex;
     align-items: center;
+    height: 48px;
     justify-content: space-between;
-    padding: 4px 8px;
-    border-bottom: 1px solid var(--thin);
+    padding: 0 10px 0 14px;
+    font-weight: 500;
   }
-  & .dbFilter > div button {
-    width: auto;
+  & .dbFilterChips {
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+    padding-inline: 14px;
+    height: 0;
+    transition: height 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    overflow: hidden;
   }
-  & summary {
-    cursor: pointer;
-    padding: 7px;
+  & .dbFilterChips[data-active="true"] {
+    height: 36px;
   }
-  & .dbFilter details button {
-    padding-left: 30px;
-    justify-content: start;
-    gap: 9px;
+  & .dbFilterChips span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--thin);
+    padding: 0 6px;
+    height: 24px;
+    border-radius: 6px;
+    white-space: nowrap;
+    font-size: 12px;
+    animation: dbReveal 260ms;
   }
-  & .dbFilter i {
-    border: 1px solid var(--line);
-    height: 15px;
-    width: 15px;
+  & .dbFilterChips button {
+    padding: 0;
+    width: 14px;
+    height: 22px;
+  }
+  & .dbChoices {
+    border-top: 1px solid var(--thin);
+    padding: 4px;
+    max-height: 300px;
+    overflow: auto;
+    scrollbar-width: none;
+    overscroll-behavior: contain;
+  }
+  & .dbChoices button {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 8px;
+    height: 32px;
+    transition: background 90ms;
+  }
+  & .dbCategory {
+    font-weight: 500;
+  }
+  & .dbCategory span {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 400;
+  }
+  & .dbCategory span:nth-of-type(2) {
+    margin-left: auto;
+    animation: dbReveal 300ms;
+  }
+  & .dbChoices [role="checkbox"] {
+    padding-left: 32px;
+  }
+  & .dbChoices i {
+    width: 14px;
+    height: 14px;
+    box-shadow: inset 0 0 0 1px var(--line);
     border-radius: 3px;
+    display: grid;
+    place-items: center;
+    transition: background 160ms;
+    color: white;
+  }
+  & .dbChoices [aria-checked="true"] i {
+    background: var(--blue);
+  }
+  & .dbChoices i svg {
+    animation: dbReveal 240ms;
+  }
+  & .dbNoMatches {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 48px;
+  }
+  & .dbNoMatches button {
+    font-weight: 500;
+    color: var(--blue);
+  }
+  & .dbInspector {
+    width: var(--account-width);
+    margin-left: 6px;
+    transition:
+      translate 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 260ms;
+  }
+  & .dbReopen {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 200ms;
+  }
+  &[data-closed] {
+    grid-template-columns: minmax(0, 1fr) 0px;
+  }
+  &[data-closed] .dbInspector {
+    opacity: 0;
+    translate: 100% 0;
+    visibility: hidden;
+    transition:
+      translate 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 200ms,
+      visibility 0s 420ms;
+  }
+  &[data-closed] .dbReopen {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 260ms;
+  }
+  & .dbTab {
+    display: flex;
+    position: relative;
+    align-items: center;
+    border-radius: 7px;
+    transition: background 140ms;
+  }
+  & .dbTab:has(.dbRemove) [role="tab"] {
+    padding-right: 24px;
+  }
+  & .dbTab button[aria-selected="false"] {
+    color: var(--muted);
+  }
+  & .dbTab [role="tab"] {
+    transition: color 140ms;
+  }
+  & .dbRemove {
+    position: absolute;
+    right: 3px;
+    width: 18px;
+    height: 20px;
+    padding: 0;
+    opacity: 0;
+    transition: opacity 120ms;
+  }
+  & .dbTab:is(:hover, :focus-within, :has([aria-selected="true"])) .dbRemove {
+    opacity: 1;
+  }
+  & .dbBottom button:last-child {
+    transition: opacity 140ms;
+  }
+  & .dbBottom button:last-child:hover {
+    opacity: 0.85;
+  }
+  & .dbBottom button:first-child:hover {
+    background: var(--thin);
+  }
+  & .dbScroll {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+  }
+  & .dbScroll > table {
+    flex: none;
+  }
+  & .dbPager {
+    flex: none;
+    margin-top: auto;
+  }
+  & tbody tr {
+    scroll-margin-top: 38px;
+  }
+  & tbody tr[data-selected] {
+    background: var(--wash);
   }
   & .dbScroll {
     min-height: 0;
@@ -33264,7 +33498,7 @@ main.wrap > footer {
     border-radius: 0 8px 8px 0;
   }
   & th button {
-    height:24px;
+    height: 24px;
     margin: 0 -7px;
     padding: 0 7px;
   }
@@ -33290,7 +33524,10 @@ main.wrap > footer {
   & td:nth-child(4) {
     text-align: right;
   }
-  & th:not([aria-sort]) button::after {content:"";width:10px}
+  & th:not([aria-sort]) button::after {
+    content: "";
+    width: 10px;
+  }
   & th:nth-child(4) button {
     margin-left: auto;
   }
@@ -33301,8 +33538,12 @@ main.wrap > footer {
     font-size: 12px;
     font-weight: 400;
   }
-  & .dbAgent::before { content:"✣"; }
-  & .dbMark::before {content:attr(data-mark)}
+  & .dbAgent::before {
+    content: "✣";
+  }
+  & .dbMark::before {
+    content: attr(data-mark);
+  }
   & .dbAgent {
     color: var(--blue);
     font-size: 17px;
@@ -33459,15 +33700,46 @@ main.wrap > footer {
 }
 .xu .db197 {
   & .dbPager button {
-    width:30px;
-    height:30px;
+    width: 30px;
+    height: 30px;
   }
-  & .dbPager { margin-right:-2px; gap:6px }
-  & .dbStrip > button { margin-left:auto; width:28px; padding:0 }
-  & [role="tablist"] { flex:0 1 auto; padding:2px }
-  & [role="tab"] { padding:0 10px }
-  & [role="tabpanel"]:has(.dbEmpty) { margin:16px; box-shadow:0 0 0 16px var(--card); }
-  & .dbInspector { overflow:visible }
+  & .dbPager {
+    margin-right: -2px;
+    gap: 6px;
+  }
+  & .dbStrip > button {
+    margin-left: auto;
+    width: 28px;
+    padding: 0;
+  }
+  & [role="tablist"] {
+    flex: 0 1 auto;
+    padding: 2px;
+  }
+  & [role="tab"] {
+    padding: 0 10px;
+  }
+  & [role="tabpanel"]:has(.dbEmpty) {
+    margin: 16px;
+    box-shadow: 0 0 0 16px var(--card);
+  }
+  & .dbInspector {
+    overflow: visible;
+  }
+}
+
+@keyframes dbReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-3px) scale(0.98);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xu .db197,
+  .xu .db197 * {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 /* Live indicators in the five sidebar blocks. */
@@ -33525,3 +33797,88 @@ main.wrap > footer {
   .xu .railBlock .chartBars > div:last-child > i {transition-duration:600ms}
 }
 .xcomp.xbig .xu[data-motion="117"] > .xb { gap: 10px; }
+
+/* Shell tab pages are inset from the scroll container. */
+.xu :is(.layout232, .layout233, .layout234, .layout235) .wtPage {
+  margin: 14px 13px;
+  height: calc(100% - 28px);
+  padding: 0;
+}
+.xu :is(.layout232, .layout233, .layout234, .layout235) .wtStrip {
+  padding: 2px;
+  margin: -2px;
+}
+.xu .wtLayout.layout232 .wtPanel .railGrip {
+  top: 43px;
+  height: calc(100% - 43px);
+}
+
+/* Shared full-width workspace rail inside the 1300-unit screen canvas. */
+.xu .sharedShell {
+  --shell-active: var(--ink);
+  --shell-muted: var(--muted);
+}
+.xu .sharedShell .xnav.standardNav {
+  padding: 8px !important;
+  gap: 0 !important;
+  background: color-mix(in srgb,var(--ink) 3%,var(--card)) !important;
+}
+.xu .standardNav > .xr:first-child {height:27px; flex:none; gap:0}
+.xu .standardNav > .xr:first-child > .xbtn[aria-haspopup=menu] {
+  width:96px; min-height:27px; height:27px; flex:none; padding:0 6px; gap:5px;
+}
+.xu .standardNav .teamLogo {
+  display:grid; place-items:center; width:16px; height:16px; border-radius:4px;
+  color:var(--card); background:var(--ink);
+}
+.xu .standardNav .xbtn[aria-label="Collapse sidebar"] {
+  width:24px; min-width:24px; min-height:24px; height:24px; margin-left:auto; padding:3px;
+}
+.xu .sharedShell .standardNav > .xbtn.row {
+  height:27.1px; min-height:27.1px; padding:4px 7px; gap:8px;
+  color:var(--sec-mid); font-size:11.75px; font-weight:400;
+}
+.xu .sharedShell .standardNav > .xbtn.row.sel {color:var(--ink)}
+.xu .sharedShell .standardNav .xbtn.row[aria-label="Search… ⌘K"] {
+  margin:10px 0 10px; color:var(--muted); background:var(--card);
+  box-shadow:var(--sh); border-radius:7px;
+}
+.xu .sharedShell .standardNav .xbtn.row[aria-label="AM Alex Morgan"] {
+  height:30px; min-height:30px; color:var(--ink); margin-top:auto;
+}
+.xu .settingsLayout .standardNav .secGroup {
+  box-sizing:border-box; height:31.9px; padding:12px 7px 3px; flex:none;
+}
+.xu .wtSearchLayer .workspaceMenu.secSearch .xbtn.row {
+  height:32.5px; min-height:32.5px;
+}
+/* Pointer dragging follows the handle. Keyboard steps and reset use the dock transition. */
+.xu :is(.layout232, .layout233, .layout234, .layout235) .wtDock:has(.railGrip:active) {
+  transition: none;
+}
+.xu :is(.layout232, .layout233, .layout234, .layout235) .wtBody {
+  animation: none;
+}
+
+.xu .sharedShell .workspaceAccount > .railGrip {
+  top: 7px; bottom: 7px; height: auto;
+}
+.xu .wtLayout.layout232 .workspaceAccount > .railGrip {
+  top: 43.33px; bottom: 0; height: auto;
+}
+.xu .wtLayout:is(.layout233,.layout234) .workspaceAccount .workspaceMenu.secAccount {
+  margin-left: 7.22px;
+}
+.xu .wtLayout:is(.layout233,.layout234) .workspaceAccount .workspaceMenu.secAccount.teamWorkspace {
+  margin-top:7.22px;
+}
+.xu .wtLayout:is(.layout233,.layout234) .workspaceAccount .workspaceMenu.secAccount:not(.teamWorkspace) {
+  margin-bottom:10px;
+}
+.xu .wtLayout .wtFolded .wtFoldedTeam ~ .xbtn[aria-label="Expand sidebar"] {
+  min-width: 27px;
+}
+
+.xu .sharedShell .xnav .xbtn[aria-label="Expand sidebar"] {
+  height:25px; min-height:25px; width:27px; min-width:27px; padding:3px;
+}

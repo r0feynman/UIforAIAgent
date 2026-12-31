@@ -1,0 +1,803 @@
+{
+  "url": "https://www.affectui.com/screens/accounts-database",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "149.0.7827.55",
+  "generated": "2026-12-31T06:56:44.584Z",
+  "public": {
+    "checks": {
+      "row ArrowUp 0": 0,
+      "row End 1": 11,
+      "row ArrowDown 2": 11,
+      "row Home 3": 0,
+      "row ArrowDown 4": 1,
+      "row ArrowUp 5": 0,
+      "Enter": "Bluepeak",
+      "Add to list": [
+        true,
+        true,
+        "Bluepeak"
+      ],
+      "Open account": [
+        true,
+        true,
+        "Bluepeak"
+      ],
+      "Space 1": "Lumen Health",
+      "Space 2": "Orbit Freight",
+      "Space 3": "Fernway",
+      "tab ArrowLeft 12": [
+        "Fernway",
+        3
+      ],
+      "tab ArrowRight 13": [
+        "Bluepeak",
+        0
+      ],
+      "tab End 14": [
+        "Fernway",
+        3
+      ],
+      "tab Home 15": [
+        "Bluepeak",
+        0
+      ],
+      "tab ArrowRight 16": [
+        "Lumen Health",
+        1
+      ],
+      "tab Delete 17": [
+        "Orbit Freight",
+        1
+      ],
+      "tab Backspace 18": [
+        "Fernway",
+        1
+      ],
+      "remove tab": 1,
+      "close last": [
+        "Account"
+      ],
+      "resize ArrowLeft": "396",
+      "resize ArrowRight": "380",
+      "resize Shift+ArrowLeft": "428",
+      "resize Home": "320",
+      "resize End": "560",
+      "resize Enter": "560",
+      "reset": "380",
+      "drag": "430",
+      "closed": 0,
+      "open": 1,
+      "filter ArrowDown 31": [
+        "Hiring surge",
+        null
+      ],
+      "filter ArrowDown 32": [
+        "New funding",
+        null
+      ],
+      "filter Space 33": [
+        "New funding",
+        null
+      ],
+      "filter ArrowUp 34": [
+        "Hiring surge",
+        null
+      ],
+      "filter ArrowLeft 35": [
+        "Signal",
+        "false"
+      ],
+      "filter ArrowRight 36": [
+        "Signal",
+        "true"
+      ],
+      "filter End 37": [
+        "United States",
+        null
+      ],
+      "filter Home 38": [
+        "Signal",
+        "true"
+      ],
+      "options": [
+        "Hiring surge",
+        "New funding",
+        "Product launch",
+        "New market",
+        "Team growth",
+        "New leadership",
+        "Australia",
+        "Canada",
+        "France",
+        "Germany",
+        "Israel",
+        "Japan",
+        "Netherlands",
+        "Portugal",
+        "Singapore",
+        "Spain",
+        "United Kingdom",
+        "United States"
+      ],
+      "single Hiring surge": [
+        "Lumen Health",
+        "Mosaic Learning"
+      ],
+      "single New funding": [
+        "Bluepeak",
+        "Halcyon AI"
+      ],
+      "single Product launch": [
+        "Fernway",
+        "Tidepool"
+      ],
+      "single New market": [
+        "Orbit Freight",
+        "Ardent Robotics"
+      ],
+      "single Team growth": [
+        "Quanta Retail",
+        "Corvid Security"
+      ],
+      "single New leadership": [
+        "Kestrel Pay",
+        "Sundial Energy"
+      ],
+      "single Australia": [
+        "Mosaic Learning"
+      ],
+      "single Canada": [
+        "Bluepeak"
+      ],
+      "single France": [
+        "Halcyon AI"
+      ],
+      "single Germany": [
+        "Fernway"
+      ],
+      "single Israel": [
+        "Corvid Security"
+      ],
+      "single Japan": [
+        "Ardent Robotics"
+      ],
+      "single Netherlands": [
+        "Orbit Freight"
+      ],
+      "single Portugal": [
+        "Tidepool"
+      ],
+      "single Singapore": [
+        "Kestrel Pay"
+      ],
+      "single Spain": [
+        "Sundial Energy"
+      ],
+      "single United Kingdom": [
+        "Lumen Health"
+      ],
+      "single United States": [
+        "Quanta Retail"
+      ],
+      "multi New funding": [
+        "Bluepeak",
+        "Halcyon AI"
+      ],
+      "multi Hiring surge": [
+        "Bluepeak",
+        "Lumen Health",
+        "Halcyon AI",
+        "Mosaic Learning"
+      ],
+      "multi Australia": [
+        "Mosaic Learning"
+      ],
+      "multi Canada": [
+        "Bluepeak",
+        "Mosaic Learning"
+      ],
+      "multi France": [
+        "Bluepeak",
+        "Halcyon AI",
+        "Mosaic Learning"
+      ],
+      "chip remove": [
+        "Bluepeak",
+        "Halcyon AI"
+      ],
+      "restore": true,
+      "clear filter": 12,
+      "empty": "Nothing matches these filters. Clear filters",
+      "reset empty": 12,
+      "org ArrowDown": "Northwind",
+      "org End": "Northwind Labs",
+      "org Home": "affectui",
+      "org ArrowUp": "Northwind Labs",
+      "org Enter": "Northwind Labs",
+      "switch Northwind": 12,
+      "switch affectui": 12,
+      "Found 1": [
+        "Sundial Energy",
+        "Corvid Security",
+        "Ardent Robotics",
+        "Tidepool",
+        "Mosaic Learning",
+        "Kestrel Pay",
+        "Halcyon AI",
+        "Quanta Retail",
+        "Fernway",
+        "Orbit Freight",
+        "Lumen Health",
+        "Bluepeak"
+      ],
+      "Found 2": [
+        "Bluepeak",
+        "Lumen Health",
+        "Orbit Freight",
+        "Fernway",
+        "Quanta Retail",
+        "Halcyon AI",
+        "Kestrel Pay",
+        "Mosaic Learning",
+        "Tidepool",
+        "Ardent Robotics",
+        "Corvid Security",
+        "Sundial Energy"
+      ],
+      "Company 1": [
+        "Ardent Robotics",
+        "Bluepeak",
+        "Corvid Security",
+        "Fernway",
+        "Halcyon AI",
+        "Kestrel Pay",
+        "Lumen Health",
+        "Mosaic Learning",
+        "Orbit Freight",
+        "Quanta Retail",
+        "Sundial Energy",
+        "Tidepool"
+      ],
+      "Company 2": [
+        "Tidepool",
+        "Sundial Energy",
+        "Quanta Retail",
+        "Orbit Freight",
+        "Mosaic Learning",
+        "Lumen Health",
+        "Kestrel Pay",
+        "Halcyon AI",
+        "Fernway",
+        "Corvid Security",
+        "Bluepeak",
+        "Ardent Robotics"
+      ],
+      "Signal 1": [
+        "Lumen Health",
+        "Mosaic Learning",
+        "Bluepeak",
+        "Halcyon AI",
+        "Kestrel Pay",
+        "Sundial Energy",
+        "Orbit Freight",
+        "Ardent Robotics",
+        "Fernway",
+        "Tidepool",
+        "Quanta Retail",
+        "Corvid Security"
+      ],
+      "Signal 2": [
+        "Quanta Retail",
+        "Corvid Security",
+        "Fernway",
+        "Tidepool",
+        "Orbit Freight",
+        "Ardent Robotics",
+        "Kestrel Pay",
+        "Sundial Energy",
+        "Bluepeak",
+        "Halcyon AI",
+        "Lumen Health",
+        "Mosaic Learning"
+      ],
+      "People 1": [
+        "Quanta Retail",
+        "Ardent Robotics",
+        "Orbit Freight",
+        "Sundial Energy",
+        "Kestrel Pay",
+        "Lumen Health",
+        "Corvid Security",
+        "Mosaic Learning",
+        "Bluepeak",
+        "Fernway",
+        "Halcyon AI",
+        "Tidepool"
+      ],
+      "People 2": [
+        "Tidepool",
+        "Halcyon AI",
+        "Fernway",
+        "Bluepeak",
+        "Mosaic Learning",
+        "Corvid Security",
+        "Lumen Health",
+        "Kestrel Pay",
+        "Sundial Energy",
+        "Orbit Freight",
+        "Ardent Robotics",
+        "Quanta Retail"
+      ],
+      "Fit 1": [
+        "Halcyon AI",
+        "Bluepeak",
+        "Fernway",
+        "Lumen Health",
+        "Tidepool",
+        "Mosaic Learning",
+        "Corvid Security",
+        "Orbit Freight",
+        "Ardent Robotics",
+        "Quanta Retail",
+        "Kestrel Pay",
+        "Sundial Energy"
+      ],
+      "Fit 2": [
+        "Sundial Energy",
+        "Kestrel Pay",
+        "Quanta Retail",
+        "Ardent Robotics",
+        "Orbit Freight",
+        "Corvid Security",
+        "Mosaic Learning",
+        "Tidepool",
+        "Lumen Health",
+        "Fernway",
+        "Bluepeak",
+        "Halcyon AI"
+      ]
+    },
+    "motion": {
+      "rowHover": 140,
+      "Add to list": 140,
+      "Open account": 140,
+      "close": 420,
+      "open": 420,
+      "filter": 220,
+      "org": 220
+    },
+    "geometry": {
+      "firstTab": [
+        664.91,
+        11.8,
+        67.69,
+        17.38
+      ],
+      "Add to list": [
+        677.33,
+        521.5,
+        94.99,
+        19.87
+      ],
+      "Open account": [
+        777.28,
+        521.5,
+        94.99,
+        19.87
+      ],
+      "filter": [
+        267,
+        64,
+        300,
+        348
+      ],
+      "filters": [
+        267,
+        64,
+        300,
+        384
+      ]
+    },
+    "errors": []
+  },
+  "local": {
+    "checks": {
+      "row ArrowUp 0": 0,
+      "row End 1": 11,
+      "row ArrowDown 2": 11,
+      "row Home 3": 0,
+      "row ArrowDown 4": 1,
+      "row ArrowUp 5": 0,
+      "Enter": "Bluepeak",
+      "Add to list": [
+        true,
+        true,
+        "Bluepeak"
+      ],
+      "Open account": [
+        true,
+        true,
+        "Bluepeak"
+      ],
+      "Space 1": "Lumen Health",
+      "Space 2": "Orbit Freight",
+      "Space 3": "Fernway",
+      "tab ArrowLeft 12": [
+        "Fernway",
+        3
+      ],
+      "tab ArrowRight 13": [
+        "Bluepeak",
+        0
+      ],
+      "tab End 14": [
+        "Fernway",
+        3
+      ],
+      "tab Home 15": [
+        "Bluepeak",
+        0
+      ],
+      "tab ArrowRight 16": [
+        "Lumen Health",
+        1
+      ],
+      "tab Delete 17": [
+        "Orbit Freight",
+        1
+      ],
+      "tab Backspace 18": [
+        "Fernway",
+        1
+      ],
+      "remove tab": 1,
+      "close last": [
+        "Account"
+      ],
+      "resize ArrowLeft": "396",
+      "resize ArrowRight": "380",
+      "resize Shift+ArrowLeft": "428",
+      "resize Home": "320",
+      "resize End": "560",
+      "resize Enter": "560",
+      "reset": "380",
+      "drag": "430",
+      "closed": 0,
+      "open": 1,
+      "filter ArrowDown 31": [
+        "Hiring surge",
+        null
+      ],
+      "filter ArrowDown 32": [
+        "New funding",
+        null
+      ],
+      "filter Space 33": [
+        "New funding",
+        null
+      ],
+      "filter ArrowUp 34": [
+        "Hiring surge",
+        null
+      ],
+      "filter ArrowLeft 35": [
+        "Signal",
+        "false"
+      ],
+      "filter ArrowRight 36": [
+        "Signal",
+        "true"
+      ],
+      "filter End 37": [
+        "United States",
+        null
+      ],
+      "filter Home 38": [
+        "Signal",
+        "true"
+      ],
+      "options": [
+        "Hiring surge",
+        "New funding",
+        "Product launch",
+        "New market",
+        "Team growth",
+        "New leadership",
+        "Australia",
+        "Canada",
+        "France",
+        "Germany",
+        "Israel",
+        "Japan",
+        "Netherlands",
+        "Portugal",
+        "Singapore",
+        "Spain",
+        "United Kingdom",
+        "United States"
+      ],
+      "single Hiring surge": [
+        "Lumen Health",
+        "Mosaic Learning"
+      ],
+      "single New funding": [
+        "Bluepeak",
+        "Halcyon AI"
+      ],
+      "single Product launch": [
+        "Fernway",
+        "Tidepool"
+      ],
+      "single New market": [
+        "Orbit Freight",
+        "Ardent Robotics"
+      ],
+      "single Team growth": [
+        "Quanta Retail",
+        "Corvid Security"
+      ],
+      "single New leadership": [
+        "Kestrel Pay",
+        "Sundial Energy"
+      ],
+      "single Australia": [
+        "Mosaic Learning"
+      ],
+      "single Canada": [
+        "Bluepeak"
+      ],
+      "single France": [
+        "Halcyon AI"
+      ],
+      "single Germany": [
+        "Fernway"
+      ],
+      "single Israel": [
+        "Corvid Security"
+      ],
+      "single Japan": [
+        "Ardent Robotics"
+      ],
+      "single Netherlands": [
+        "Orbit Freight"
+      ],
+      "single Portugal": [
+        "Tidepool"
+      ],
+      "single Singapore": [
+        "Kestrel Pay"
+      ],
+      "single Spain": [
+        "Sundial Energy"
+      ],
+      "single United Kingdom": [
+        "Lumen Health"
+      ],
+      "single United States": [
+        "Quanta Retail"
+      ],
+      "multi New funding": [
+        "Bluepeak",
+        "Halcyon AI"
+      ],
+      "multi Hiring surge": [
+        "Bluepeak",
+        "Lumen Health",
+        "Halcyon AI",
+        "Mosaic Learning"
+      ],
+      "multi Australia": [
+        "Mosaic Learning"
+      ],
+      "multi Canada": [
+        "Bluepeak",
+        "Mosaic Learning"
+      ],
+      "multi France": [
+        "Bluepeak",
+        "Halcyon AI",
+        "Mosaic Learning"
+      ],
+      "chip remove": [
+        "Bluepeak",
+        "Halcyon AI"
+      ],
+      "restore": true,
+      "clear filter": 12,
+      "empty": "Nothing matches these filters. Clear filters",
+      "reset empty": 12,
+      "org ArrowDown": "Northwind",
+      "org End": "Northwind Labs",
+      "org Home": "affectui",
+      "org ArrowUp": "Northwind Labs",
+      "org Enter": "Northwind Labs",
+      "switch Northwind": 12,
+      "switch affectui": 12,
+      "Found 1": [
+        "Sundial Energy",
+        "Corvid Security",
+        "Ardent Robotics",
+        "Tidepool",
+        "Mosaic Learning",
+        "Kestrel Pay",
+        "Halcyon AI",
+        "Quanta Retail",
+        "Fernway",
+        "Orbit Freight",
+        "Lumen Health",
+        "Bluepeak"
+      ],
+      "Found 2": [
+        "Bluepeak",
+        "Lumen Health",
+        "Orbit Freight",
+        "Fernway",
+        "Quanta Retail",
+        "Halcyon AI",
+        "Kestrel Pay",
+        "Mosaic Learning",
+        "Tidepool",
+        "Ardent Robotics",
+        "Corvid Security",
+        "Sundial Energy"
+      ],
+      "Company 1": [
+        "Ardent Robotics",
+        "Bluepeak",
+        "Corvid Security",
+        "Fernway",
+        "Halcyon AI",
+        "Kestrel Pay",
+        "Lumen Health",
+        "Mosaic Learning",
+        "Orbit Freight",
+        "Quanta Retail",
+        "Sundial Energy",
+        "Tidepool"
+      ],
+      "Company 2": [
+        "Tidepool",
+        "Sundial Energy",
+        "Quanta Retail",
+        "Orbit Freight",
+        "Mosaic Learning",
+        "Lumen Health",
+        "Kestrel Pay",
+        "Halcyon AI",
+        "Fernway",
+        "Corvid Security",
+        "Bluepeak",
+        "Ardent Robotics"
+      ],
+      "Signal 1": [
+        "Lumen Health",
+        "Mosaic Learning",
+        "Bluepeak",
+        "Halcyon AI",
+        "Kestrel Pay",
+        "Sundial Energy",
+        "Orbit Freight",
+        "Ardent Robotics",
+        "Fernway",
+        "Tidepool",
+        "Quanta Retail",
+        "Corvid Security"
+      ],
+      "Signal 2": [
+        "Quanta Retail",
+        "Corvid Security",
+        "Fernway",
+        "Tidepool",
+        "Orbit Freight",
+        "Ardent Robotics",
+        "Kestrel Pay",
+        "Sundial Energy",
+        "Bluepeak",
+        "Halcyon AI",
+        "Lumen Health",
+        "Mosaic Learning"
+      ],
+      "People 1": [
+        "Quanta Retail",
+        "Ardent Robotics",
+        "Orbit Freight",
+        "Sundial Energy",
+        "Kestrel Pay",
+        "Lumen Health",
+        "Corvid Security",
+        "Mosaic Learning",
+        "Bluepeak",
+        "Fernway",
+        "Halcyon AI",
+        "Tidepool"
+      ],
+      "People 2": [
+        "Tidepool",
+        "Halcyon AI",
+        "Fernway",
+        "Bluepeak",
+        "Mosaic Learning",
+        "Corvid Security",
+        "Lumen Health",
+        "Kestrel Pay",
+        "Sundial Energy",
+        "Orbit Freight",
+        "Ardent Robotics",
+        "Quanta Retail"
+      ],
+      "Fit 1": [
+        "Halcyon AI",
+        "Bluepeak",
+        "Fernway",
+        "Lumen Health",
+        "Tidepool",
+        "Mosaic Learning",
+        "Corvid Security",
+        "Orbit Freight",
+        "Ardent Robotics",
+        "Quanta Retail",
+        "Kestrel Pay",
+        "Sundial Energy"
+      ],
+      "Fit 2": [
+        "Sundial Energy",
+        "Kestrel Pay",
+        "Quanta Retail",
+        "Ardent Robotics",
+        "Orbit Freight",
+        "Corvid Security",
+        "Mosaic Learning",
+        "Tidepool",
+        "Lumen Health",
+        "Fernway",
+        "Bluepeak",
+        "Halcyon AI"
+      ]
+    },
+    "motion": {
+      "rowHover": 140,
+      "Add to list": 140,
+      "Open account": 140,
+      "close": 420,
+      "open": 420,
+      "filter": 220,
+      "org": 220
+    },
+    "geometry": {
+      "firstTab": [
+        664.29,
+        12.1,
+        68.25,
+        17.37
+      ],
+      "Add to list": [
+        675.47,
+        521.52,
+        95.92,
+        19.86
+      ],
+      "Open account": [
+        775.74,
+        521.52,
+        95.92,
+        19.86
+      ],
+      "filter": [
+        266.36,
+        64.72,
+        300,
+        347.99
+      ],
+      "filters": [
+        266.36,
+        64.72,
+        300,
+        383.99
+      ]
+    },
+    "errors": []
+  }
+}
