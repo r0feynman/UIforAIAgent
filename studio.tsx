@@ -13243,85 +13243,6 @@ function Pages({ i }) {
         </V>
       </Grid>
     );
-  if (i === 253)
-    return (
-      <V s={{ gap: 26 }}>
-        <V
-          c="center"
-          s={{
-            padding: "80px 30px",
-            background:
-              "radial-gradient(ellipse at 25% 20%,#d3eaff,transparent 62%),linear-gradient(#cfccff99,#ffe7ff55,transparent)",
-          }}
-        >
-          <b className="big">What do people ask AI?</b>
-          <R>
-            <input
-              style={{
-                width: 510,
-                boxShadow: "0 10px 28px #6556ad19",
-                padding: 16,
-              }}
-              value={q}
-              onChange={(e) => Q(e.target.value)}
-              placeholder="Search prompts and topics"
-            />
-            <B dark act={() => T(a + 1)}>
-              Explore ↗
-            </B>
-          </R>
-        </V>
-        <Head a="Trending prompts">
-          <small>Last 30 days ⌄</small>
-        </Head>
-        <Grid>
-          {map(
-            "Best platforms for|How to choose|Alternatives to|Pricing for|Compare tools for|Getting started with|How to automate|Top solutions for|New software for|How much does it cost for",
-            (s, j) => (
-              <R c="hr click" key={s} onClick={() => S(j)}>
-                <Brand n={j} />
-                {s} {q || "customer support"}
-                {space}
-                <small>{(j + 1) * 41 + a}K</small>
-                <div style={{ width: 70 }}>
-                  <Trends n={1} h={27} seed={j} />
-                </div>
-                {v === j ? "✓" : "↗"}
-              </R>
-            ),
-          )}
-        </Grid>
-      </V>
-    );
-  if (i === 238)
-    return (
-      <V>
-        {inputs}
-        <Grid
-          s={{
-            gridTemplateColumns: "2.35fr 1fr",
-            alignItems: "center",
-            gap: 35,
-          }}
-        >
-          <World metric />
-          <V>
-            <Head a="Brand visibility" b="By country" />
-            {map(
-              "🇺🇸 United States|🇬🇧 United Kingdom|🇩🇪 Germany|🇫🇷 France|🇨🇦 Canada|🇧🇷 Brazil|🇪🇸 Spain|🇦🇺 Australia|🇨🇭 Switzerland|🇮🇳 India|🇮🇹 Italy|🇯🇵 Japan",
-              (s, j) =>
-                show(s, j) && (
-                  <R key={s} c="hr click" onClick={() => S(j)}>
-                    {s}
-                    {space}
-                    {v === j ? "Selected" : 84 - j * 5 + ".2%"}
-                  </R>
-                ),
-            )}
-          </V>
-        </Grid>
-      </V>
-    );
   const m = i === 247,
     pr = i === 254,
     crm = i === 239;
@@ -23387,6 +23308,7 @@ function Conversation({ i }) {
   );
 }
 import { Settings } from "./settings";
+import { BrandRegions, PromptExplorer } from "./insights";
 function Config({ i }) {
   if (i === 263) return <SecuritySettings />;
   return <Settings key={i} i={i} G={G} />;
@@ -23399,7 +23321,9 @@ function DeskBody({ i, v, S }) {
   if (i === 245) return <Integrations i={245} />;
   if (i === 265) return <FlowEditor />;
   if (i === 252) return <Setup />;
-  if ([238, 239, 242, 243, 245, 247, 252, 253, 254].includes(i))
+  if (i === 238) return <BrandRegions G={G}/>;
+  if (i === 253) return <PromptExplorer G={G}/>;
+  if ([239, 242, 243, 245, 247, 252, 254].includes(i))
     return <Pages i={i} />;
   if ([199, 204, 205, 207, 214, 215, 216, 222, 223, 224, 231, 241].includes(i))
     return <Dashboard i={i} />;
@@ -23854,6 +23778,7 @@ function Screen({ i }) {
         {(page !== i ||
           (!settings &&
             page !== 265 &&
+            page !== 238 && page !== 253 &&
             page !== 236 &&
             page !== 237 &&
             !(i >= 226 && i <= 230))) && (
@@ -23890,7 +23815,7 @@ function Screen({ i }) {
           c="xcontent"
           s={{
             padding:
-              chat || page === 265 || page === 253
+              chat || page === 265 || page === 253 || page === 238
                 ? 0
                 : panel
                   ? "16px 22px"

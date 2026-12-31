@@ -1,0 +1,865 @@
+{
+  "238": {
+    "url": "https://www.affectui.com/screens/brand-regions",
+    "when": "2026-12-31T07:24:15.255Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      558.75
+    ],
+    "pixelDifference": 8.18,
+    "controls": 56,
+    "maxDelta": 1.39,
+    "observations": 25,
+    "animations": 0,
+    "checks": {
+      "tooltip": true,
+      "zoom": "true",
+      "Share of Voice": [
+        "Mexico: Share of voice 51.2%, +7.9% on the period before",
+        "United States: Share of voice 44.9%, +6.2% on the period before",
+        "Argentina: Share of voice 28.4%, +4.8% on the period before",
+        "Germany: Share of voice 18.6%, +2.7% on the period before",
+        "United Kingdom: Share of voice 16.8%, −2.6% on the period before",
+        "Spain: Share of voice 15.1%, −1.4% on the period before",
+        "India: Share of voice 14.7%, +3.6% on the period before",
+        "Switzerland: Share of voice 13.2%, +1.2% on the period before",
+        "China: Share of voice 12.3%, +2.1% on the period before",
+        "France: Share of voice 11.4%, +1.7% on the period before",
+        "Brazil: Share of voice 10.6%, +3.3% on the period before",
+        "Canada: Share of voice 9.7%, +1.1% on the period before",
+        "Thailand: Share of voice 9.4%, +2.4% on the period before",
+        "Australia: Share of voice 8.8%, +0.6% on the period before",
+        "Sri Lanka: Share of voice 8.2%, +1.9% on the period before",
+        "Japan: Share of voice 7.9%, +0.8% on the period before"
+      ],
+      "Sentiment": [
+        "Canada: Positive sentiment 73.1%, +0.4% on the period before",
+        "United States: Positive sentiment 72.3%, +3.1% on the period before",
+        "Switzerland: Positive sentiment 71.6%, +0.9% on the period before",
+        "Mexico: Positive sentiment 70.4%, +2.4% on the period before",
+        "Australia: Positive sentiment 70.2%, +1.2% on the period before",
+        "India: Positive sentiment 69.2%, +4.0% on the period before",
+        "Japan: Positive sentiment 68.8%, +2.9% on the period before",
+        "Thailand: Positive sentiment 67.3%, +1.8% on the period before",
+        "Argentina: Positive sentiment 66.0%, −1.2% on the period before",
+        "United Kingdom: Positive sentiment 65.4%, +1.5% on the period before",
+        "Sri Lanka: Positive sentiment 64.9%, +2.2% on the period before",
+        "Spain: Positive sentiment 63.8%, +1.1% on the period before",
+        "Brazil: Positive sentiment 62.7%, −2.1% on the period before",
+        "Germany: Positive sentiment 61.5%, −0.6% on the period before",
+        "France: Positive sentiment 59.9%, −1.8% on the period before",
+        "China: Positive sentiment 58.1%, −3.4% on the period before"
+      ],
+      "Visibility": [
+        "Mexico: Visibility 64.1%, +11.0% on the period before",
+        "United States: Visibility 52.1%, +14.5% on the period before",
+        "Argentina: Visibility 35.5%, +15.1% on the period before",
+        "China: Visibility 19.5%, +10.0% on the period before",
+        "India: Visibility 18.3%, +10.1% on the period before",
+        "Spain: Visibility 17.2%, +10.3% on the period before",
+        "Germany: Visibility 15.5%, +11.4% on the period before",
+        "Sri Lanka: Visibility 12.1%, +10.0% on the period before",
+        "Thailand: Visibility 12.1%, +12.0% on the period before",
+        "Brazil: Visibility 11.8%, +10.2% on the period before",
+        "Switzerland: Visibility 11.7%, +11.4% on the period before",
+        "United Kingdom: Visibility 11.5%, +10.9% on the period before",
+        "France: Visibility 9.8%, +6.1% on the period before",
+        "Japan: Visibility 8.6%, +4.4% on the period before",
+        "Canada: Visibility 8.1%, +3.9% on the period before",
+        "Australia: Visibility 7.4%, −1.3% on the period before"
+      ],
+      "15d": [
+        "Mexico: Visibility 60.3%, +11.0% on the period before",
+        "United States: Visibility 49.0%, +14.5% on the period before",
+        "Argentina: Visibility 33.4%, +15.1% on the period before",
+        "China: Visibility 18.3%, +10.0% on the period before",
+        "India: Visibility 17.2%, +10.1% on the period before",
+        "Spain: Visibility 16.2%, +10.3% on the period before",
+        "Germany: Visibility 14.6%, +11.4% on the period before",
+        "Sri Lanka: Visibility 11.4%, +10.0% on the period before",
+        "Thailand: Visibility 11.4%, +12.0% on the period before",
+        "Brazil: Visibility 11.1%, +10.2% on the period before",
+        "Switzerland: Visibility 11.0%, +11.4% on the period before",
+        "United Kingdom: Visibility 10.8%, +10.9% on the period before",
+        "France: Visibility 9.2%, +6.1% on the period before",
+        "Japan: Visibility 8.1%, +4.4% on the period before",
+        "Canada: Visibility 7.6%, +3.9% on the period before",
+        "Australia: Visibility 7.0%, −1.3% on the period before"
+      ],
+      "30d": [
+        "Mexico: Visibility 56.4%, +11.0% on the period before",
+        "United States: Visibility 45.8%, +14.5% on the period before",
+        "Argentina: Visibility 31.2%, +15.1% on the period before",
+        "China: Visibility 17.2%, +10.0% on the period before",
+        "India: Visibility 16.1%, +10.1% on the period before",
+        "Spain: Visibility 15.1%, +10.3% on the period before",
+        "Germany: Visibility 13.6%, +11.4% on the period before",
+        "Sri Lanka: Visibility 10.6%, +10.0% on the period before",
+        "Thailand: Visibility 10.6%, +12.0% on the period before",
+        "Brazil: Visibility 10.4%, +10.2% on the period before",
+        "Switzerland: Visibility 10.3%, +11.4% on the period before",
+        "United Kingdom: Visibility 10.1%, +10.9% on the period before",
+        "France: Visibility 8.6%, +6.1% on the period before",
+        "Japan: Visibility 7.6%, +4.4% on the period before",
+        "Canada: Visibility 7.1%, +3.9% on the period before",
+        "Australia: Visibility 6.5%, −1.3% on the period before"
+      ],
+      "Custom": [
+        "Mexico: Visibility 57.7%, +11.0% on the period before",
+        "United States: Visibility 46.9%, +14.5% on the period before",
+        "Argentina: Visibility 31.9%, +15.1% on the period before",
+        "China: Visibility 17.6%, +10.0% on the period before",
+        "India: Visibility 16.5%, +10.1% on the period before",
+        "Spain: Visibility 15.5%, +10.3% on the period before",
+        "Germany: Visibility 14.0%, +11.4% on the period before",
+        "Sri Lanka: Visibility 10.9%, +10.0% on the period before",
+        "Thailand: Visibility 10.9%, +12.0% on the period before",
+        "Brazil: Visibility 10.6%, +10.2% on the period before",
+        "Switzerland: Visibility 10.5%, +11.4% on the period before",
+        "United Kingdom: Visibility 10.3%, +10.9% on the period before",
+        "France: Visibility 8.8%, +6.1% on the period before",
+        "Japan: Visibility 7.7%, +4.4% on the period before",
+        "Canada: Visibility 7.3%, +3.9% on the period before",
+        "Australia: Visibility 6.7%, −1.3% on the period before"
+      ],
+      "7d": [
+        "Mexico: Visibility 64.1%, +11.0% on the period before",
+        "United States: Visibility 52.1%, +14.5% on the period before",
+        "Argentina: Visibility 35.5%, +15.1% on the period before",
+        "China: Visibility 19.5%, +10.0% on the period before",
+        "India: Visibility 18.3%, +10.1% on the period before",
+        "Spain: Visibility 17.2%, +10.3% on the period before",
+        "Germany: Visibility 15.5%, +11.4% on the period before",
+        "Sri Lanka: Visibility 12.1%, +10.0% on the period before",
+        "Thailand: Visibility 12.1%, +12.0% on the period before",
+        "Brazil: Visibility 11.8%, +10.2% on the period before",
+        "Switzerland: Visibility 11.7%, +11.4% on the period before",
+        "United Kingdom: Visibility 11.5%, +10.9% on the period before",
+        "France: Visibility 9.8%, +6.1% on the period before",
+        "Japan: Visibility 8.6%, +4.4% on the period before",
+        "Canada: Visibility 8.1%, +3.9% on the period before",
+        "Australia: Visibility 7.4%, −1.3% on the period before"
+      ],
+      "menu": [
+        "Export CSV",
+        "Copy link",
+        "Report settings"
+      ],
+      "more closed": "false",
+      "Tags": [
+        "Branded",
+        "Competitors",
+        "Pricing"
+      ],
+      "Tags focus": "Branded",
+      "Tags effect": "Mexico: Visibility 61.5%, +11.0% on the period before",
+      "Topics": [
+        "AI visibility",
+        "SEO tools",
+        "Content"
+      ],
+      "Topics focus": "AI visibility",
+      "Topics effect": "Mexico: Visibility 59.0%, +11.0% on the period before",
+      "Platforms": [
+        "ChatGPT",
+        "Perplexity",
+        "Gemini",
+        "Claude"
+      ],
+      "Platforms focus": "ChatGPT",
+      "Platforms effect": "Mexico: Visibility 56.4%, +11.0% on the period before",
+      "Europe": "true",
+      "shading": false,
+      "other tab": "true",
+      "info": true,
+      "answers": true
+    },
+    "effects": {},
+    "geometry": [
+      [
+        "Brand insights",
+        0.14,
+        -0.27,
+        0.64,
+        -0.07
+      ],
+      [
+        "Visibility",
+        0.14,
+        -0.27,
+        -0.26,
+        -0.07
+      ],
+      [
+        "Sentiment",
+        -0.16,
+        -0.27,
+        0.08,
+        -0.07
+      ],
+      [
+        "Topics",
+        -0.12,
+        -0.27,
+        -0.43,
+        -0.07
+      ],
+      [
+        "Platforms",
+        -0.59,
+        -0.27,
+        0.28,
+        -0.07
+      ],
+      [
+        "Regions",
+        -0.36,
+        -0.27,
+        -0.02,
+        -0.07
+      ],
+      [
+        "Shopping",
+        -0.42,
+        -0.27,
+        -0.59,
+        -0.07
+      ],
+      [
+        "Citations",
+        -1.04,
+        -0.27,
+        0.85,
+        -0.07
+      ],
+      [
+        "More",
+        -1.16,
+        1.31,
+        -0.19,
+        -0.19
+      ],
+      [
+        "5.6k answers",
+        -0.82,
+        1.31,
+        0.15,
+        -0.19
+      ],
+      [
+        "Period",
+        0.14,
+        0.39,
+        -0.37,
+        -0.19
+      ],
+      [
+        "7d",
+        0.14,
+        0.39,
+        -0.29,
+        -0.19
+      ],
+      [
+        "15d",
+        -0.02,
+        0.39,
+        0.01,
+        -0.19
+      ],
+      [
+        "30d",
+        0.12,
+        0.39,
+        0.07,
+        -0.19
+      ],
+      [
+        "Custom",
+        0.32,
+        0.39,
+        -0.56,
+        -0.19
+      ],
+      [
+        "Tags",
+        -1.39,
+        0.39,
+        -0.22,
+        -0.19
+      ],
+      [
+        "Topics",
+        -1.09,
+        0.39,
+        -0.29,
+        -0.19
+      ],
+      [
+        "Platforms",
+        -0.84,
+        0.39,
+        0.16,
+        -0.19
+      ],
+      [
+        "Chart config",
+        -0.31,
+        -0.2,
+        -0.09,
+        -0.19
+      ],
+      [
+        "World map, visibility by country",
+        -0.04,
+        -0.73,
+        0.18,
+        0
+      ],
+      [
+        "",
+        0.37,
+        -0.19,
+        -0.36,
+        0.14
+      ],
+      [
+        "",
+        0.26,
+        -0.39,
+        0,
+        -0.11
+      ],
+      [
+        "",
+        0.33,
+        -0.15,
+        0.07,
+        -0.68
+      ],
+      [
+        "",
+        0.36,
+        0.01,
+        -0.18,
+        -0.3
+      ],
+      [
+        "",
+        0.29,
+        0.01,
+        0.16,
+        -0.1
+      ],
+      [
+        "",
+        0.28,
+        -0.1,
+        -0.32,
+        -0.19
+      ],
+      [
+        "",
+        -0.14,
+        -0.52,
+        -0.14,
+        0.43
+      ],
+      [
+        "",
+        -0.33,
+        -0.32,
+        0.1,
+        -0.11
+      ],
+      [
+        "",
+        0.03,
+        -0.32,
+        0,
+        -0.28
+      ],
+      [
+        "",
+        0,
+        -0.52,
+        0.12,
+        -0.11
+      ],
+      [
+        "",
+        -0.04,
+        0.03,
+        0.05,
+        -0.44
+      ],
+      [
+        "",
+        -0.19,
+        -0.7,
+        -0.23,
+        0.01
+      ],
+      [
+        "",
+        -0.43,
+        -0.69,
+        0.47,
+        0.25
+      ],
+      [
+        "",
+        -0.31,
+        -0.37,
+        -0.09,
+        0.32
+      ],
+      [
+        "",
+        0.15,
+        -0.14,
+        -0.26,
+        -0.2
+      ],
+      [
+        "",
+        -0.41,
+        -0.25,
+        0.44,
+        -0.03
+      ],
+      [
+        "Measure",
+        -0.46,
+        -0.2,
+        0.23,
+        -0.19
+      ],
+      [
+        "Visibility",
+        -0.46,
+        -0.2,
+        0.36,
+        -0.19
+      ],
+      [
+        "Share of Voice",
+        0.02,
+        -0.2,
+        -0.76,
+        -0.19
+      ],
+      [
+        "Sentiment",
+        -0.59,
+        -0.2,
+        0.35,
+        -0.19
+      ],
+      [
+        "Mexico: Visibility 64.1%, +11.0% on the period before",
+        -0.46,
+        -0.61,
+        0.23,
+        -0.01
+      ],
+      [
+        "United States: Visibility 52.1%, +14.5% on the period before",
+        -0.46,
+        -0.62,
+        0.23,
+        -0.01
+      ],
+      [
+        "Argentina: Visibility 35.5%, +15.1% on the period before",
+        -0.46,
+        -0.63,
+        0.23,
+        -0.01
+      ],
+      [
+        "China: Visibility 19.5%, +10.0% on the period before",
+        -0.46,
+        -0.65,
+        0.23,
+        -0.01
+      ],
+      [
+        "India: Visibility 18.3%, +10.1% on the period before",
+        -0.46,
+        -0.66,
+        0.23,
+        -0.01
+      ],
+      [
+        "Spain: Visibility 17.2%, +10.3% on the period before",
+        -0.46,
+        -0.66,
+        0.23,
+        -0.01
+      ],
+      [
+        "Germany: Visibility 15.5%, +11.4% on the period before",
+        -0.46,
+        -0.68,
+        0.23,
+        -0.01
+      ],
+      [
+        "Sri Lanka: Visibility 12.1%, +10.0% on the period before",
+        -0.46,
+        -0.69,
+        0.23,
+        -0.01
+      ],
+      [
+        "Thailand: Visibility 12.1%, +12.0% on the period before",
+        -0.46,
+        -0.7,
+        0.23,
+        -0.01
+      ],
+      [
+        "Brazil: Visibility 11.8%, +10.2% on the period before",
+        -0.46,
+        -0.72,
+        0.23,
+        -0.01
+      ],
+      [
+        "Switzerland: Visibility 11.7%, +11.4% on the period before",
+        -0.46,
+        -0.73,
+        0.23,
+        -0.01
+      ],
+      [
+        "United Kingdom: Visibility 11.5%, +10.9% on the period before",
+        -0.46,
+        -0.74,
+        0.23,
+        -0.01
+      ],
+      [
+        "France: Visibility 9.8%, +6.1% on the period before",
+        -0.46,
+        -0.75,
+        0.23,
+        -0.01
+      ],
+      [
+        "Japan: Visibility 8.6%, +4.4% on the period before",
+        -0.46,
+        -0.76,
+        0.23,
+        -0.01
+      ],
+      [
+        "Canada: Visibility 8.1%, +3.9% on the period before",
+        -0.46,
+        -0.77,
+        0.23,
+        -0.01
+      ],
+      [
+        "Australia: Visibility 7.4%, −1.3% on the period before",
+        -0.46,
+        -0.79,
+        0.23,
+        -0.01
+      ]
+    ]
+  },
+  "253": {
+    "url": "https://www.affectui.com/screens/prompt-explorer",
+    "when": "2026-12-31T07:24:15.273Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      558.75
+    ],
+    "pixelDifference": 20.37,
+    "controls": 23,
+    "maxDelta": 1.37,
+    "observations": 27,
+    "animations": 1,
+    "checks": {
+      "falling": [
+        "best seo tools 2026, 88.1k prompts a month, down 5.6k – analyse",
+        "geo, 133k prompts a month, down 2.1k – analyse",
+        "seo vs aeo, 108k prompts a month, down 2.1k – analyse",
+        "northwind ai, 35k prompts a month, down 2.7k – analyse",
+        "keyword research tool, 51.2k prompts a month, down 1.9k – analyse",
+        "backlink checker, 33.8k prompts a month, down 1.4k – analyse",
+        "rank tracker, 27.5k prompts a month, down 1.1k – analyse"
+      ],
+      "empty": true,
+      "page": "Paste a page – see which prompts it answers",
+      "disabled": true,
+      "bulk": "One prompt per line…",
+      "bulk results": [
+        true,
+        true,
+        true
+      ],
+      "clear": 0,
+      "suggest": [
+        "aeo120k+1.4k",
+        "aeotools22.7k+4.1k",
+        "seovsaeo108k−2.1k"
+      ],
+      "highlight": "false",
+      "enter": "aeo tools",
+      "analysis": 1,
+      "suggest seo": [
+        "seo42k+7.1k",
+        "seovsaeo108k−2.1k",
+        "geovsseo28.4k+3.3k",
+        "bestseotools202688.1k−5.6k"
+      ],
+      "closed": "false",
+      "keyword 0": [
+        "affectui components",
+        "26.8k4.3k0%"
+      ],
+      "keyword 1": [
+        "northwind vs semrush",
+        "195k2.1k25%"
+      ],
+      "keyword 2": [
+        "northwind ai visibility",
+        "549k76.2k0%"
+      ],
+      "keyword 3": [
+        "geo",
+        "133k2.1k19%"
+      ],
+      "keyword 4": [
+        "aeo",
+        "120k1.4k7%"
+      ],
+      "keyword 5": [
+        "seo vs aeo",
+        "108k2.1k0%"
+      ],
+      "keyword 6": [
+        "boost ai visibility",
+        "72k3.4k0%"
+      ],
+      "keyword 7": [
+        "generative ai tools",
+        "135k2.1k6%"
+      ],
+      "keyword 8": [
+        "aeo",
+        "120k1.4k7%"
+      ],
+      "keyword 9": [
+        "generative ai",
+        "97k1.8k55%"
+      ],
+      "keyword 10": [
+        "boost ai visibility",
+        "72k3.4k0%"
+      ],
+      "keyword 11": [
+        "google ai overviews",
+        "70k2.9k0%"
+      ],
+      "keyword 12": [
+        "ai content optimization",
+        "64k6.4k0%"
+      ],
+      "keyword 13": [
+        "seo",
+        "42k7.1k45%"
+      ]
+    },
+    "effects": {
+      "sky": [
+        [
+          9000,
+          11000,
+          13000
+        ],
+        [
+          9000,
+          11000,
+          13000
+        ]
+      ]
+    },
+    "geometry": [
+      [
+        "Type a prompt or keyword…",
+        -0.73,
+        -0.85,
+        0.23,
+        -0.25
+      ],
+      [
+        "Analyse",
+        -1.31,
+        -0.57,
+        -0.25,
+        -0.19
+      ],
+      [
+        "Prompts and keywords",
+        -1.31,
+        -0.57,
+        -0.19,
+        -0.19
+      ],
+      [
+        "A page's address",
+        -1.37,
+        -0.57,
+        -0.19,
+        -0.19
+      ],
+      [
+        "Bulk analysis",
+        0.55,
+        -0.57,
+        0.29,
+        -0.19
+      ],
+      [
+        "Analyse",
+        -1.11,
+        -0.57,
+        -0.07,
+        -0.19
+      ],
+      [
+        "affectui components, 205k prompts a month, up 2.1k – analyse",
+        -1.09,
+        0.03,
+        1.04,
+        0.02
+      ],
+      [
+        "northwind vs semrush, 195k prompts a month, up 2.1k – analyse",
+        -1.09,
+        0.05,
+        1.04,
+        0.02
+      ],
+      [
+        "northwind ai visibility, 147k prompts a month, up 2.1k – analyse",
+        -1.09,
+        0.07,
+        1.04,
+        0.02
+      ],
+      [
+        "geo, 133k prompts a month, down 2.1k – analyse",
+        -1.09,
+        0.08,
+        1.04,
+        0.02
+      ],
+      [
+        "aeo, 131k prompts a month, up 2.1k – analyse",
+        -1.09,
+        0.11,
+        1.04,
+        0.02
+      ],
+      [
+        "seo vs aeo, 108k prompts a month, down 2.1k – analyse",
+        -1.09,
+        0.12,
+        1.04,
+        0.02
+      ],
+      [
+        "boost ai visibility, 114k prompts a month, up 2.1k – analyse",
+        -1.09,
+        0.14,
+        1.04,
+        0.02
+      ],
+      [
+        "Trend",
+        -0.96,
+        1.06,
+        0.28,
+        -0.19
+      ],
+      [
+        "Rising",
+        -0.96,
+        1.06,
+        0.07,
+        -0.19
+      ],
+      [
+        "Falling",
+        -0.76,
+        1.06,
+        0.07,
+        -0.19
+      ],
+      [
+        "generative ai tools, 135k prompts a month, up 2.1k – analyse",
+        -0.51,
+        0.03,
+        0.36,
+        0.02
+      ],
+      [
+        "aeo, 120k prompts a month, up 1.4k – analyse",
+        -0.51,
+        0.05,
+        0.36,
+        0.02
+      ],
+      [
+        "generative ai, 97k prompts a month, up 1.8k – analyse",
+        -0.51,
+        0.07,
+        0.36,
+        0.02
+      ],
+      [
+        "boost ai visibility, 72k prompts a month, up 3.4k – analyse",
+        -0.51,
+        0.08,
+        0.36,
+        0.02
+      ],
+      [
+        "google ai overviews, 70k prompts a month, up 2.9k – analyse",
+        -0.51,
+        0.11,
+        0.36,
+        0.02
+      ],
+      [
+        "ai content optimization, 64k prompts a month, up 6.4k – analyse",
+        -0.51,
+        0.12,
+        0.36,
+        0.02
+      ],
+      [
+        "seo, 42k prompts a month, up 7.1k – analyse",
+        -0.51,
+        0.14,
+        0.36,
+        0.02
+      ]
+    ]
+  }
+}
