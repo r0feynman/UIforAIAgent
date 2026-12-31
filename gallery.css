@@ -34624,6 +34624,40 @@ main.wrap > footer {
   position:absolute;content:"";inset:-5px -3px auto;height:1px;background:var(--line);
 }
 
+/* Detailed conversation screens share a 28px toolbar at the 1440px source size. */
+.xu :is(.layout226,.layout227,.layout230) .tightcomposer .draftArea .messageBox {
+  height:97px;min-height:97px;padding:9px;gap:11px;border:0;
+  box-shadow:0 0 0 1px #0001;border-radius:16px
+}
+.xu :is(.layout226,.layout227,.layout228,.layout229,.layout230) .draftArea .messageBox textarea {
+  padding:0 4px;height:36px;min-height:36px;font:12px/18px Inter,sans-serif
+}
+.xu :is(.layout226,.layout227,.layout228,.layout229,.layout230) .messageBox textarea::placeholder {color:#aaa}
+.xu :is(.layout226,.layout227,.layout228,.layout229,.layout230) .draftArea .draftButtons {gap:3.5px}
+.xu :is(.layout226,.layout227,.layout228,.layout229,.layout230) .draftArea .draftButtons .xbtn {
+  height:25px;min-height:25px;font-size:12px;padding:0 5px!important
+}
+.xu :is(.layout226,.layout227,.layout228,.layout229,.layout230) .draftArea .draftButtons .xbtn:is([aria-label="Add"],[aria-label="Voice input"],[aria-label="Send message"]),
+.xu :is(.layout226,.layout227,.layout230) .tightcomposer .draftButtons .xbtn:nth-child(2) {
+  width:25px;min-width:25px;padding:0!important
+}
+.xu :is(.layout226,.layout227,.layout230) .tightcomposer .draftArea .flat.modelButton .trunc {display:block}
+.xu :is(.layout226,.layout227,.layout228,.layout229,.layout230) .draftButtons .modelButton {min-width:56px}
+.xu :is(.layout226,.layout227,.layout228,.layout229,.layout230) .draftButtons [aria-label="Send message"]:disabled {background:#eee;border-radius:8px}
+.xu :is(.layout228,.layout229) .revDesktop {padding-bottom:23px}
+.xu :is(.layout228,.layout229) .revDesktop .draftArea .messageBox {gap:11px}
+.xu :is(.layout228,.layout229) .revDesktop .revChips button {font-size:11.7px;gap:5px;padding:0 10.7px}
+.xu :is(.layout228,.layout229) .revDesktop .revChips {gap:5px;margin-top:14px}
+.xu .layout226 .rfSidebar {width:342px;padding:15px 9px 12px}
+.xu .layout226 .rfHead {gap:2px;padding-left:4px}
+.xu .layout226 .rfHead .rfMark {margin-right:6px}
+.xu .layout226 .rfMessages {padding-inline:5px;font-size:11.8px;line-height:17px}
+.xu .layout226 .rfSlot [data-stage="Needs you"] {border-color:#ffd08f}
+.xu .layout227 .connectChat {padding:15px 9px 12px}
+.xu .layout227 .connectThread {padding:17px 5px 20px}
+.xu .layout227 .connectChat .connectTop {padding:0 0 3px 4px;gap:2px}
+.xu .layout227 .connectChat .connectTop > :first-child {margin-right:5px}
+.xu .layout227 .connectTest {padding-inline:11px}
 .xu .settingsLayout .prefs256 .secDanger {padding-inline:13px}
 .xu .settingsLayout .prefs262 .secField.secStatic{padding-inline:28px 9px}
 .xu .settingsLayout .prefs257 {
@@ -34699,6 +34733,25 @@ main.wrap > footer {
  & >.secLine:last-child {padding-left:0;margin-top:10px}
  & >.secLine:last-child .secLabel:has(b:empty){display:none}
 }
+.xu :is(.layout226,.layout227,.layout230) .tightcomposer .draftArea .messageBox textarea {width:calc(100% - 9px);margin:0 auto}
+.xu :is(.layout226,.layout227,.layout230) .draftArea .draftButtons .modelButton {min-width:57px}
+.xu :is(.layout226,.layout227,.layout230) .tightcomposer .draftArea .draftMenu.pop-Add {bottom:calc(100% + 10px)}
+.xu .xdesktop:is(.layout226,.layout227,.layout230) .tightcomposer .draftArea .draftMenu.pop-policy,
+.xu :is(.layout226,.layout227,.layout228,.layout229,.layout230) .draftArea .draftMenu.pop-policy {
+  left:38px;width:423px;max-width:none;bottom:37px
+}
+.xu :is(.layout226,.layout227,.layout228,.layout229,.layout230) .draftArea .draftMenu.pop-policy .policyTitle {padding-block:0}
+.xu :is(.layout226,.layout227,.layout228,.layout229,.layout230) .draftArea .draftMenu.pop-policy .xbtn.row {padding-block:4px}
+.xu :is(.layout226,.layout227,.layout228,.layout229,.layout230) .draftArea .draftMenu.pop-models {right:69px;bottom:38px}
+.xu .layout226 .rfMessages .rfNote {margin-top:-5px}
+.xu .layout226 .rfNote > button:first-child {height:22px;padding-inline:0}
+.xu .layout226 .rfNote .rfChoose button {padding-inline:10px}
+.xu .layout226 .rfIssue .rfChoose button {margin-top:12px}
+.xu .layout227 .connectDecide:is(.fix,.save) {gap:9px;padding-block:15px}
+.xu .layout227 .connectDecide .primary {padding-inline:20px}
+.xu .layout229 .revDesktop .revColumns {transform:translateY(3px)}
+.xu :is(.layout226,.layout227,.layout230) .tightcomposer .draftArea .draftMenu:is(.pop-policy,.pop-models) {bottom:41px}
+.xu .layout227 .tightcomposer {z-index:8}
 .xu .settingsLayout .prefsPage {
   & .pfAvatar + button {gap:3px;padding-inline:6px}
   & .pfMembers [role="row"]:not(:first-child),
@@ -34706,6 +34759,544 @@ main.wrap > footer {
   & .pfPair .secBox {animation:secSectionIn .32s linear both}
   & .pfStats {animation:secSectionIn .38s linear both}
 }
+.xu .layout230 .xcontent {
+  overflow: hidden;
+}
+.xu .layout230 .weeklyFlow {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  min-height: 0;
+  padding-block: 7px 8px;
+  font:
+    12px/1.47 Inter,
+    sans-serif;
+  color: #202020;
+  & :is(button, [role="listitem"]) {
+    cursor: pointer;
+  }
+  & button:not(.xbtn) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    height: 28px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 6px;
+    white-space: nowrap;
+    transition:
+      background-color 140ms,
+      color 140ms;
+  }
+  & button:not(.xbtn):enabled:hover {
+    background: #eee;
+    color: #111;
+  }
+  & button:disabled {
+    cursor: default;
+    opacity: 0.4;
+  }
+  & :focus-visible {
+    outline: 2px solid #238dff;
+    outline-offset: 1px;
+  }
+  & b {
+    font-weight: 550;
+  }
+  & .weeklyChat {
+    display: flex;
+    flex: none;
+    position: relative;
+    flex-direction: column;
+    border-right: 1px solid #eee;
+    padding: 8px 9px 4px;
+    z-index: 4;
+  }
+  & .weeklyHeading {
+    display: flex;
+    align-items: center;
+    padding-left: 4px;
+    font-weight: 550;
+    gap: 2px;
+  }
+  & .weeklyHeading > :first-child {
+    margin-right: 5px;
+  }
+  & .weeklyHeading button {
+    width: 25px;
+    padding: 0;
+    height: 25px;
+    color: #888;
+  }
+  & .weeklyPast {
+    background: white;
+    box-shadow: 0 2px 10px #0002;
+  }
+  & .weeklyFeed {
+    flex: 1;
+    overflow: auto;
+    min-height: 0;
+    scrollbar-width: none;
+    padding: 26px 5px 9px;
+    overscroll-behavior: contain;
+  }
+  & .weeklyQuestion {
+    margin-left: auto;
+    width: 85%;
+    padding: 8px 11px;
+    background: #f5f5f5;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+  }
+  & .weeklyFeed p {
+    margin: 15px 0 7px;
+  }
+  & .weeklyFeed ol {
+    padding-left: 20px;
+    margin: 8px 0;
+  }
+  & .weeklyFeed li {
+    margin-block: 6px;
+  }
+  & .weeklyExplain {
+    animation: weeklyType 1700ms steps(6) both;
+  }
+  & .weeklyPrompt {
+    background: #f5f5f5;
+    padding: 10px 11px;
+    border-radius: 10px;
+  }
+  & .weeklyPrompt small {
+    display: block;
+    color: #888;
+    font-size: 11px;
+    margin: 4px 0 8px;
+  }
+  & .weeklyPrompt button {
+    background: white;
+    height: 25px;
+    margin-right: 5px;
+  }
+  & .weeklyPrompt button:first-of-type {
+    background: #222;
+    color: white;
+  }
+  & .weeklyDesk {
+    zoom: 0.902778;
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    font:
+      13px/1.35 Inter,
+      sans-serif;
+    margin-right: 9px;
+  }
+  & .weeklyResize {
+    position: absolute;
+    z-index: 8;
+    top: 0;
+    bottom: 0;
+    width: 12px;
+    right: -6px;
+    cursor: col-resize;
+    touch-action: none;
+  }
+  & .weeklyRows {
+    cursor: row-resize;
+    left: 0;
+    right: 0;
+    top: -6px;
+    bottom: auto;
+    width: auto;
+    height: 12px;
+  }
+  & .weeklyResize:hover {
+    background: #0080ff15;
+  }
+  & .weeklyCanvas {
+    background:
+      radial-gradient(#0002 0.8px, transparent 1.3px) center,
+      #fafafa;
+    position: relative;
+    min-height: 0;
+    flex: 1;
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+  }
+  & .weeklyCanvas > header,
+  & .weeklyCanvas > footer {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    top: 10px;
+    gap: 8px;
+    z-index: 2;
+    pointer-events: none;
+  }
+  & .weeklyCanvas > :is(header, footer) > * {
+    pointer-events: auto;
+  }
+  & .weeklyCanvas > header span:first-child,
+  & .weeklyCanvas > footer > * {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    background: white;
+    padding: 0 10px;
+    color: #888;
+    border-radius: 6px;
+    box-shadow: 0 0 0 1px #0001;
+  }
+  & .weeklyCanvas > header b {
+    color: #222;
+  }
+  & .weeklyCanvas > header button {
+    background: #222;
+    color: white;
+    min-width: 66px;
+  }
+  & .weeklyCanvas > header button[aria-pressed="true"] {
+    color: #167a39;
+    background: white;
+  }
+  & .weeklyCanvas > header small {
+    color: #be6408;
+    background: #ffedcf;
+    padding: 5px 10px;
+    border-radius: 6px;
+  }
+  & .weeklyCanvas > footer {
+    top: auto;
+    bottom: 11px;
+    justify-content: center;
+  }
+  & .weeklyCanvas > footer > button {
+    min-width: 125px;
+    color: #222;
+  }
+  & .weeklyCanvas > footer > div {
+    position: absolute;
+    left: 2px;
+    gap: 2px;
+    padding-inline: 3px;
+  }
+  & .weeklyCanvas > footer > div button {
+    height: 24px;
+    width: 24px;
+    font-size: 16px;
+    padding: 0;
+  }
+  & .weeklyCanvas > footer > div button[aria-pressed="true"] {
+    background: #e6f3ff;
+    color: #148cf8;
+  }
+  & .weeklySkeleton {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 46px;
+  }
+  & .weeklySkeleton i {
+    width: 200px;
+    height: 88px;
+    border-radius: 8px;
+    border: 1px solid #eee;
+    background:
+      linear-gradient(#eee, #eee) 10px 10px/22px 22px,
+      linear-gradient(#eee, #eee) 40px 13px/90px 10px,
+      linear-gradient(#eee, #eee) 10px 44px/145px 7px,
+      linear-gradient(#eee, #eee) 10px 66px/75px 7px,
+      white;
+    background-repeat: no-repeat;
+    animation: weeklyPulse 900ms ease-in-out infinite alternate;
+  }
+  & .weeklyGraph {
+    position: absolute;
+    left: calc(50% - 728px);
+    top: calc(50% - 112px);
+    width: 1456px;
+    height: 242px;
+    transition: transform 0.35s ease;
+  }
+  & .weeklyStep {
+    position: absolute;
+    padding: 7px 9px;
+    width: 224px;
+    height: 88px;
+    color: #888;
+    font-size: 11px;
+    line-height: 14px;
+    border-radius: 9px;
+    box-shadow:
+      0 0 0 1px #0001,
+      0 2px 4px #00000008;
+    background: white;
+    animation: weeklyEnter 0.35s ease;
+    transition: box-shadow 0.16s ease;
+  }
+  & .weeklyStep[data-state="skipped"] {
+    opacity: 0.55;
+  }
+  & .weeklyStep[data-state="running"] {
+    box-shadow: 0 0 0 1px #3c9bfa;
+  }
+  & .weeklyStep:hover,
+  & .weeklyStep[data-current] {
+    box-shadow:
+      0 0 0 1px #0001,
+      0 3px 12px #0002;
+  }
+  & .weeklyStep > div {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  & .weeklyStep b {
+    color: #222;
+  }
+  & .weeklyStep div b {
+    font-size: 12px;
+  }
+  & .weeklyStep p {
+    margin: 4px 0 8px;
+    color: #555;
+  }
+  & .weeklyStep i {
+    color: #138040;
+    background: #edf9ee;
+    border-radius: 3px;
+    padding: 2px 5px;
+  }
+  & .weeklyStep small {
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 6px);
+    font-size: 11px;
+    padding: 3px 7px;
+    border-radius: 4px;
+    background: color-mix(in srgb, currentColor 13%, white);
+  }
+  & .weeklyStep em {
+    position: absolute;
+    width: 86px;
+    right: 100%;
+    top: 26px;
+    font-style: normal;
+    text-align: center;
+  }
+  & .weeklyLogs {
+    position: relative;
+    display: flex;
+    flex: none;
+    background: white;
+    transition: height 0.28s ease;
+  }
+  & .weeklyLogs aside {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: none;
+    border-right: 1px solid #eee;
+  }
+  & .weeklyLogs header {
+    display: flex;
+    align-items: center;
+    flex: none;
+    padding: 0 10px;
+    height: 40px;
+    border-bottom: 1px solid #f6f6f6;
+    gap: 7px;
+  }
+  & .weeklyLogs aside header button {
+    flex: 1;
+    justify-content: flex-start;
+    padding-left: 3px;
+  }
+  & .weeklyLogs small {
+    padding: 3px 6px;
+    color: #888;
+    background: #f6f6f6;
+    border-radius: 4px;
+    font-size: 11px;
+  }
+  & .weeklyLogList {
+    min-height: 0;
+    flex: 1;
+    overflow: auto;
+    scrollbar-width: none;
+    padding: 6px;
+    overscroll-behavior: contain;
+  }
+  & .weeklyLogs p {
+    margin: 10px;
+    color: #888;
+    font-size: 12px;
+  }
+  & .weeklyLogList small {
+    display: block;
+    height: 34px;
+    padding: 9px 7px;
+    background: none;
+    color: #7055cc;
+  }
+  & .weeklyLogList button {
+    width: 100%;
+    padding: 0 6px;
+    height: 34px;
+    font-size: 12px;
+    text-align: left;
+    color: #888;
+  }
+  & .weeklyLogList button[aria-pressed="true"],
+  & .weeklySheet button[aria-selected="true"] {
+    background: #f5f5f5;
+    color: #111;
+  }
+  & .weeklyLogList span {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #222;
+  }
+  & .weeklySheet {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  & .weeklySheet header {
+    padding-inline: 14px;
+  }
+  & .weeklySheet header b {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+  & .weeklySheet header button {
+    font-size: 12px;
+    padding: 0 9px;
+    height: 26px;
+  }
+  & .weeklySheet header > span:last-child {
+    min-width: 46px;
+    font-size: 11px;
+    color: #888;
+  }
+  & .weeklySheet [role="tabpanel"] {
+    overflow: auto;
+  }
+  & .weeklySheet table {
+    border-collapse: collapse;
+    width: 100%;
+    table-layout: fixed;
+  }
+  & .weeklySheet :is(th, td) {
+    padding: 11px 15px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  & .weeklySheet th {
+    padding-block: 8px;
+    font: 11px monospace;
+    color: #888;
+  }
+  & .weeklySheet th:first-child {
+    width: 100px;
+  }
+  & .weeklySheet th:nth-child(3) {
+    width: 105px;
+  }
+  & .weeklySheet th:nth-child(4) {
+    width: 150px;
+  }
+  & .weeklySheet mark {
+    color: #169844;
+    background: #e9faec;
+    border-radius: 4px;
+    padding: 3px 5px;
+  }
+  & .weeklyPreview {
+    position: absolute;
+    inset: 0;
+    background: white;
+    padding: 16px;
+    box-shadow: 0 -1px 6px #0001;
+    z-index: 7;
+  }
+  & .weeklyPreview button {
+    float: right;
+  }
+}
+@keyframes weeklyType {
+  from {
+    clip-path: inset(0 0 90% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes weeklyEnter {
+  from {
+    opacity: 0;
+    translate: 0 5px;
+  }
+  to {
+    opacity: 1;
+    translate: 0;
+  }
+}
+@keyframes weeklyPulse {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.xu .layout226 .rfMessages .rfDocument {height:50px;width:217px}
+.xu .layout226 .rfMessages .rfPrompt {height:27px;width:calc(100% + 10px);margin:0 -5px;border:0;justify-content:flex-start}
+.xu .layout226 .rfMessages .rfDocument + .rfPrompt {margin-top:9px}
+.xu .layout226 .rfMessages:has(.rfDocument) {padding-bottom:1px}
+.xu .layout227 .connectChat .weeklyResize {position:absolute;top:6px;bottom:6px;right:-6px;width:12px;touch-action:none;cursor:col-resize}
+.xu .layout227 .connectChat .weeklyResize:focus-visible {outline:2px solid #238dff}
+.xu :is(.layout226,.layout227,.layout230) .tightcomposer .draftArea .draftMenu.pop-policy {
+  height:161px;bottom:44px;line-height:16px
+}
+.xu :is(.layout226,.layout227,.layout230) .tightcomposer .draftArea .draftMenu.pop-policy .xbtn.row {
+  min-height:40px;line-height:16px;padding:3px 8px
+}
+.xu :is(.layout228,.layout229) .revAsk {
+  width:253px;padding:10.9px 12.7px;top:-51px;
+  left:max(92px,calc(var(--selection-x) * .621 - 17px))!important;
+}
+.xu :is(.layout228,.layout229) .revColumns .revAsk {
+  top:calc(34px - 112px * var(--selection-ratio));
+  left:max(77px,calc(var(--selection-x) * .621 - 20px))!important;
+}
+.xu :is(.layout228,.layout229) .revAsk input {display:block;height:18.6px;padding:0 2px;font-size:12px}
+.xu .layout230 .weeklyFlow .weeklySheet header button[role=tab] {padding-inline:10.5px}
+.xu .layout230 .weeklyFlow .weeklyNext button {width:100%;text-align:left;justify-content:space-between;border-bottom:1px solid #eee}
+.xu .layout230 .weeklyFlow .weeklyNext button:after {content:"↗";color:#888}
 
 .xu .sharedShell .standardNav .railHeading {
   display:block;
@@ -34752,3 +35343,6 @@ main.wrap > footer {
   0%,100% {box-shadow:0 0 0 1.8px rgb(30 138 79 / 22%)}
   50% {box-shadow:0 0 0 3.6px rgb(30 138 79 / 8%)}
 }
+
+.xu :is(.layout227,.layout230) .tightcomposer[data-wide] .draftButtons .xbtn:nth-child(2) {width:auto;min-width:132px;padding-inline:5px!important}
+.xu :is(.layout227,.layout230) .tightcomposer[data-wide] .draftButtons .xbtn:nth-child(2) .trunc {display:block}

@@ -5122,7 +5122,7 @@ const reportModels = [
 ];
 const reportTones = ["#007bff", "#0098ff", "#9149eb", "#04bc8a", "#fa5696"];
 const reportRequest = "Prepare the Q4 board report and send it to the board";
-function ReportFlow() {
+function ReportFlow({ restartChat }) {
   const [tick, Tick] = state(0),
     [question, Question] = state(reportRequest),
     [shown, Show] = state(-1),
@@ -5340,6 +5340,7 @@ function ReportFlow() {
     <div className="rfChoose">
       {[0, 1].map((k) => (
         <button key={k} onClick={() => respond(j, !!k, small)}>
+          {j === 1 && !k && <G n={31} z={small ? 8 : 12} />}
           {issues[j][(small ? 2 : 4) + k]}
         </button>
       ))}
@@ -5405,16 +5406,7 @@ function ReportFlow() {
           <button aria-label="History">
             <G n={23} />
           </button>
-          <button
-            aria-label="New chat"
-            onClick={(e) => {
-              if (e.currentTarget.closest(".detail"))
-                window.dispatchEvent(
-                  new CustomEvent("gallery:navigate", { detail: 236 }),
-                );
-              else reset(reportRequest);
-            }}
-          >
+          <button aria-label="New chat" onClick={restartChat}>
             <G n={16} />
           </button>
         </div>
@@ -5558,8 +5550,9 @@ function ReportFlow() {
                 }
                 fill="none"
                 stroke={
-                  data(j).ok ? "#57bf95" : data(j).active ? "#7abfff" : "#ddd"
+                  data(j).ok ? "#57bf95" : j === paused ? (j === 2 ? "#f69688" : "#ffc578") : data(j).active ? "#7abfff" : "#ddd"
                 }
+                strokeDasharray={j === paused ? "3 2" : undefined}
                 strokeWidth="1.3"
               />
             ))}
@@ -11162,8 +11155,8 @@ function ModelPick() {
   );
 }
 
-function ConnectionDemo() {
-  const [width, resize] = state(342),
+function ConnectionDemo({ restartChat }) {
+  const [width, resize] = state(380),
     [run, test] = state(0),
     [stage, setStage] = state(-1),
     [attempt, restart] = state(0),
@@ -11356,14 +11349,14 @@ function ConnectionDemo() {
   };
   return (
     <div className="connectCanvas">
-      <div className="connectChat" style={{ width }}>
+      <div className="connectChat" style={{ width: width * .9 }}>
         <div className="connectTop">
           <Bot z={22} /> Assistant
           <span style={{ flex: 1 }} />
           <button aria-label="History">
             <G n={16} z={13} />
           </button>
-          <button aria-label="New chat">
+          <button aria-label="New chat" onClick={restartChat}>
             <G n={3} z={13} />
           </button>
         </div>
@@ -11423,7 +11416,7 @@ function ConnectionDemo() {
             </div>
           )}
         </div>
-        <div className="tightcomposer">
+        <div className="tightcomposer" data-wide={width >= 475 || undefined}>
           <Composer
             text={message}
             T={write}
@@ -11432,13 +11425,12 @@ function ConnectionDemo() {
             replied={sent}
           />
         </div>
-        <ResizeHandle
-          label="the chat"
+        <WeeklySplitter
+          name="chat"
           size={width}
-          set={resize}
-          lo={269}
-          hi={503}
-          home={342}
+          change={resize}
+          limits={[300,560]}
+          base={380}
         />
       </div>
       <div className="connectWork">
@@ -22387,10 +22379,742 @@ function KpiBoard() {
   );
 }
 
+const weeklySteps = [
+  [
+    "Every Monday 9:00",
+    "Schedule",
+    "Starts the run each week",
+    "8ms",
+    "Ingest",
+    0,
+    0,
+    23,
+  ],
+  [
+    "Read content ideas",
+    "Google Sheets",
+    "Reads the rows marked Idea",
+    "412ms",
+    "",
+    296,
+    0,
+    31,
+  ],
+  [
+    "Write post",
+    "Sonnet 5.5",
+    "An Instagram post per idea",
+    "2.1s",
+    "Generate",
+    616,
+    0,
+    22,
+  ],
+  [
+    "Check post",
+    "Code",
+    "Length, hashtags, no placeholder",
+    "6ms",
+    "",
+    912,
+    0,
+    24,
+  ],
+  [
+    "Write back + schedule",
+    "Google Sheets",
+    "Sets the post, date and status",
+    "384ms",
+    "Schedule",
+    1232,
+    0,
+    31,
+  ],
+  [
+    "Flag for review",
+    "Slack",
+    "Sends failed posts to #content",
+    "236ms",
+    "Review",
+    1232,
+    154,
+    5,
+  ],
+  [
+    "Ask for a brief",
+    "Gmail",
+    "Emails the idea's owner",
+    "190ms",
+    "Follow-up",
+    616,
+    154,
+    9,
+  ],
+];
+function WeeklySplitter({
+  name,
+  size,
+  change,
+  vertical = false,
+  limits,
+  base,
+}) {
+  const origin = useRef(null);
+  function apply(n) {
+    change(Math.max(limits[0], Math.min(limits[1], Math.round(n))));
+  }
+  return (
+    <div
+      className={"weeklyResize " + (vertical ? "weeklyRows" : "")}
+      role="separator"
+      aria-label={"Resize the " + name}
+      tabIndex={0}
+      aria-valuenow={size}
+      aria-valuemin={limits[0]}
+      aria-valuemax={limits[1]}
+      aria-orientation={vertical ? "horizontal" : "vertical"}
+      onDoubleClick={() => apply(base)}
+      onKeyDown={(e) => {
+        const amount = e.shiftKey ? 48 : 16;
+        const n = {
+          Home: limits[0],
+          End: limits[1],
+          [vertical ? "ArrowUp" : "ArrowRight"]: size + amount,
+          [vertical ? "ArrowDown" : "ArrowLeft"]: size - amount,
+        }[e.key];
+        if (n != null) {
+          e.preventDefault();
+          apply(n);
+        }
+      }}
+      onPointerDown={(e) => {
+        if (e.button !== 0) return;
+        e.preventDefault();
+        e.currentTarget.focus({ preventScroll: true });
+        e.currentTarget.setPointerCapture(e.pointerId);
+        const box = e.currentTarget.getBoundingClientRect();
+        origin.current = [
+          vertical ? e.clientY : e.clientX,
+          size,
+          12 / (vertical ? box.height : box.width),
+        ];
+      }}
+      onPointerMove={(e) => {
+        if (origin.current) {
+          const [a, n, k] = origin.current;
+          apply(n + (vertical ? a - e.clientY : e.clientX - a) * k);
+        }
+      }}
+      onLostPointerCapture={() => (origin.current = null)}
+    />
+  );
+}
+function WeeklyConversation({ restartChat }) {
+  const [chat, Chat] = state(380),
+    [height, Height] = state(252),
+    [list, List] = state(232),
+    [open, Open] = state(true),
+    [follow, Follow] = state(true),
+    [offset, Offset] = state([0, 0]),
+    [zoom, Zoom] = state(1),
+    [text, T] = state(""),
+    [messages, Messages] = state([]),
+    [published, Publish] = state(false),
+    [mode, Mode] = state(0),
+    [drawn, Drawn] = state(0),
+    [tick, Tick] = state(0),
+    [step, Step] = state(-1),
+    [tab, Tab] = state(1),
+    [choice, Choice] = state(""),
+    [view, View] = state(false);
+  const drag = useRef(null),
+    canvas = useRef(null),
+    log = useRef(null),
+    feed = useRef(null),
+    nodes = useRef([]);
+  const built = tick >= 2,
+    run = (tick >= 4 && tick <= 9) || (tick >= 12 && tick <= 17),
+    first = tick < 12,
+    issue = tick === 10 || tick === 11,
+    order = [0, 1, 6, 2, 3, first ? 5 : 4],
+    count = Math.min(6, Math.max(0, tick - (first ? 3 : 11))),
+    recent = order.slice(0, count),
+    active = run ? recent.at(-1) : -1,
+    passed = tick >= 18,
+    request = passed && !choice && tick >= 19;
+  useEffect(() => {
+    const delay = [
+      320, 1850, 3250, 860, 640, 1120, 840, 1080, 610, 890, 2340, 2060, 630,
+      960, 820, 1170, 650, 910, 2150,
+    ][tick];
+    if (delay == null) return;
+    const t = setTimeout(() => Tick(tick + 1), delay);
+    return () => clearTimeout(t);
+  }, [tick, mode]);
+  useEffect(() => {
+    if (tick !== 2) return;
+    const timers = weeklySteps.map((_, i) =>
+      setTimeout(() => Drawn(i + 1), i * 340),
+    );
+    return () => timers.forEach(clearTimeout);
+  }, [tick]);
+  useLayoutEffect(() => {
+    if (feed.current) feed.current.scrollTop = feed.current.scrollHeight;
+  }, [tick, messages, choice]);
+  useLayoutEffect(() => {
+    if (!count) return;
+    Step(run && count > 1 ? recent.at(-2) : recent.at(-1));
+    if (log.current) log.current.scrollTop = log.current.scrollHeight;
+    if (follow) {
+      const width = canvas.current?.clientWidth || 1002;
+      const x =
+        active < 0 || active === 5 || active === 4 || active === 3
+          ? width / 2 - 728 - 24
+          : active === 0 || active === 1
+            ? 728 - width / 2 + 24
+            : 0;
+      Offset([x, 0]);
+    }
+  }, [tick, follow, chat]);
+  const start = (live = false) => {
+    Mode((n) => n + 1);
+    Tick(tick >= 11 ? 12 : 4);
+    Open(true);
+    Step(0);
+    if (live) Choice("live");
+  };
+  const status = (j) =>
+    j === active
+      ? "running"
+      : j === 3 && issue
+        ? "posts failed the check"
+        : recent.includes(j)
+          ? "done in " + weeklySteps[j][3]
+          : (passed && j === 5) || (issue && j === 4)
+            ? "skipped"
+            : "not run yet";
+  const pick = (j) => {
+    Step(j);
+    Open(true);
+  };
+  const fit = () => {
+    const e = canvas.current;
+    Zoom(Math.min((e.clientWidth - 48) / 1456, (e.clientHeight - 94) / 242));
+    Offset([0, 0]);
+  };
+  const magnify = (delta) =>
+    Zoom((z) => Math.max(0.32, Math.min(2.4, z * delta)));
+  const prompt =
+    "Every Monday, turn the ideas in my Content calendar sheet into Instagram posts and schedule them across the week";
+  const explain =
+    "On it – Ingest reads the ideas from your sheet every Monday. Follow-up asks for missing briefs. Generate writes the Instagram posts and checks them. Schedule adds dates in the sheet for posts that pass, and Review sends the rest to Slack.";
+  const answer = (s) => {
+    if (!s.trim()) return;
+    T("");
+    Messages((a) => [...a, s.trim()]);
+    if (!run && built && /test|run again/i.test(s)) start();
+  };
+  const sample = [
+    [
+      "2",
+      "Brewing at home: 3 mistakes",
+      "Instagram",
+      "Three tips for a smoother French press",
+      "Idea",
+    ],
+    [
+      "3",
+      "Meet the roaster",
+      "Instagram",
+      "Meet Mara and her favourite coffee",
+      "Idea",
+    ],
+    ["6", "Holiday gift guide", "Instagram", "", "Idea"],
+  ];
+  const output = [
+    [
+      "2",
+      "Want a better French press? Check the grind, water temperature and steep time. #HomeBrewing #CoffeeTips",
+      "Scheduled",
+      "2026-12-07 09:00",
+    ],
+    [
+      "3",
+      "Mara has roasted coffee for 12 years. Her tip for Ethiopian beans is to wait five days before brewing. #MeetTheRoaster #SpecialtyCoffee",
+      "Scheduled",
+      "2026-12-09 09:00",
+    ],
+  ];
+  const [headers, rows] =
+    step === 0 || (step === 1 && !tab)
+      ? [["trigger", "time"], [["Monday", "09:00"]]]
+      : step === 1 || (step === 2 && !tab) || step === 6
+        ? [
+            ["row_number", "topic", "platform", "content", "status"],
+            step === 6
+              ? sample.slice(-1)
+              : step === 2
+                ? sample.slice(0, 2)
+                : sample,
+          ]
+        : step === 5 || (step === 3 && issue)
+          ? [
+              ["row_number", "check", "reason"],
+              [
+                ["2", "Failed", "Placeholder"],
+                ["3", "Failed", "Placeholder"],
+              ],
+            ]
+          : step === 4 && tab
+            ? [["row_number", "content", "status", "scheduled_date"], output]
+            : [
+                ["row_number", "content"],
+                output.map(([n, s]) => [n, first ? "Placeholder" : s]),
+              ];
+  return (
+    <div className="weeklyFlow">
+      <section className="weeklyChat" style={{ width: chat * 0.90278 }}>
+        <div className="weeklyHeading">
+          <Bot z={21} /> Assistant {space}
+          <button aria-label="History">
+            <G n={23} z={14} />
+          </button>
+          <button aria-label="New chat" onClick={restartChat}>
+            <G n={33} z={14} />
+          </button>
+        </div>
+        <div className="weeklyFeed" ref={feed}>
+          <div className="weeklyQuestion">{prompt}</div>
+          {tick > 0 && <p className="weeklyExplain">{explain}</p>}
+          {tick >= 3 && (
+            <p>
+              Built – 7 steps. I’ll test with <b>sample rows</b> before making
+              any changes to your sheet.
+            </p>
+          )}
+          {tick >= 10 && (
+            <>
+              <p>
+                Check post sent both posts to Slack for review. I found two
+                issues.
+              </p>
+              <ol>
+                <li>
+                  <b>Write post received empty fields.</b> I changed the prompt
+                  to use the Content column in your sheet for its brief.
+                </li>
+                <li>
+                  <b>Write back</b> now sets the scheduled date and status on
+                  the matching row.
+                </li>
+              </ol>
+              {tick >= 11 && <p>Testing again.</p>}
+            </>
+          )}
+          {passed && (
+            <p>
+              <b>Test passed.</b> Both posts fit Instagram and include two
+              hashtags. The test used sample data, so the sheet has not changed.
+            </p>
+          )}
+          {request && (
+            <div className="weeklyPrompt">
+              <b>Run a live test on Content calendar?</b>
+              <small>
+                Overwrites Content on 2 rows and sets their date and status
+              </small>
+              <button onClick={() => start(true)}>
+                <G n={27} z={12} /> Run live test
+              </button>
+              <button onClick={() => Choice("hold")}>Not yet</button>
+            </div>
+          )}
+          {choice === "hold" && (
+            <div className="weeklyNext">
+              <p>Not yet. Your sheet is unchanged.</p>
+              <button onClick={() => start(true)}>Run the live test</button>
+              <button onClick={() => {
+                Choice("later");
+                answer("Add LinkedIn as a second platform");
+              }}>Add LinkedIn as a second platform</button>
+            </div>
+          )}
+          {choice === "live" && (
+            <p>
+              {run
+                ? "Testing the workflow…"
+                : "Two posts scheduled in the demo calendar."}
+            </p>
+          )}
+          {messages.map((s, j) => (
+            <div key={j}>
+              <div className="weeklyQuestion">{s}</div>
+              <p>
+                {run
+                  ? "Testing with sample data."
+                  : "The workflow runs each Monday at 9:00. Test workflow previews the results."}
+              </p>
+            </div>
+          ))}
+        </div>
+        <div className="tightcomposer" data-wide={chat >= 475 || undefined}>
+          <Composer screen={230} text={text} T={T} send={() => answer(text)} />
+        </div>
+        <WeeklySplitter
+          name="chat"
+          size={chat}
+          change={Chat}
+          limits={[300, 560]}
+          base={380}
+        />
+      </section>
+      <div className="weeklyDesk">
+        <section
+          ref={canvas}
+          className="weeklyCanvas"
+          style={{ backgroundSize: 20 * zoom + "px " + 20 * zoom + "px" }}
+          onPointerDown={(e) => {
+            if (e.button !== 0 || e.target.closest("button,[role=listitem]"))
+              return;
+            drag.current = [
+              e.clientX,
+              e.clientY,
+              ...offset,
+              e.currentTarget.clientWidth /
+                e.currentTarget.getBoundingClientRect().width,
+            ];
+            e.currentTarget.setPointerCapture(e.pointerId);
+          }}
+          onPointerMove={(e) => {
+            if (drag.current) {
+              const [x, y, a, b, k] = drag.current;
+              Offset([a + (e.clientX - x) * k, b + (e.clientY - y) * k]);
+            }
+          }}
+          onLostPointerCapture={() => (drag.current = null)}
+        >
+          <header>
+            <span>
+              <G n={22} z={14} />
+              Personal /{" "}
+              <b>{built ? "Weekly content posts" : "New workflow"}</b>
+            </span>
+            {space}
+            {request && <small>⚠ Needs you</small>}
+            <button
+              disabled={!built}
+              aria-pressed={published}
+              onClick={() => Publish(!published)}
+            >
+              {published ? "Published" : "Publish"}
+            </button>
+          </header>
+          {!built ? (
+            <div className="weeklySkeleton">
+              {[1, 2, 3].map((j) => (
+                <i key={j} />
+              ))}
+            </div>
+          ) : (
+            <div
+              role="list"
+              aria-label="Workflow steps"
+              className="weeklyGraph"
+              style={{
+                transform:
+                  "translate(" +
+                  offset[0] +
+                  "px," +
+                  offset[1] +
+                  "px) scale(" +
+                  zoom +
+                  ")",
+              }}
+            >
+              <svg width="1456" height="242" aria-hidden="true">
+                {[
+                  [0, 1],
+                  [1, 2],
+                  [1, 6],
+                  [2, 3],
+                  [3, 4],
+                  [3, 5],
+                ].map(([a, b]) => {
+                  if (tick === 2 && b >= drawn) return null;
+                  const x = weeklySteps[a][5] + 224,
+                    y = weeklySteps[b][6] + 44,
+                    x2 = weeklySteps[b][5];
+                  return (
+                    <path
+                      key={b}
+                      d={"M" + x + " 44 H" + (x + 22) + " V" + y + " H" + x2}
+                      fill="none"
+                      stroke={recent.includes(b) ? "#8ac2ff" : "#ddd"}
+                      strokeDasharray={
+                        status(b) === "skipped" ? "4 4" : undefined
+                      }
+                    />
+                  );
+                })}
+              </svg>
+              {weeklySteps.map(
+                ([name, source, caption, duration, tag, x, y, glyph], j) => {
+                  if (tick === 2 && j >= drawn) return null;
+                  const state = status(j),
+                    done = state.startsWith("done"),
+                    n = [1, 3, 2, 2, 2, 2, 1][j],
+                    label = [
+                      "",
+                      "1 item",
+                      "2 with brief",
+                      "2 items",
+                      "2 passed",
+                      "failed",
+                      "1 without",
+                    ][j];
+                  return (
+                    <div
+                      role="listitem"
+                      key={name}
+                      ref={(el) => (nodes.current[j] = el)}
+                      tabIndex={j === (step < 0 ? 0 : step) ? 0 : -1}
+                      aria-label={name + ", " + state}
+                      className="weeklyStep"
+                      style={{ left: x, top: y }}
+                      data-state={state}
+                      data-current={j === step || undefined}
+                      onClick={() => pick(j)}
+                      onKeyDown={(e) => {
+                        const k = {
+                          Home: 0,
+                          End: 6,
+                          ArrowRight: Math.min(6, j + 1),
+                          ArrowLeft: Math.max(0, j - 1),
+                          ArrowDown: j === 2 ? 6 : 5,
+                          ArrowUp: j === 6 ? 2 : 4,
+                        }[e.key];
+                        if (k != null) {
+                          e.preventDefault();
+                          nodes.current[k]?.focus({ preventScroll: true });
+                          Offset([616 - weeklySteps[k][5], 0]);
+                        }
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          pick(j);
+                        }
+                      }}
+                    >
+                      {tag && (
+                        <small style={{ color: col[[0, 0, 1, 1, 3, 4, 2][j]] }}>
+                          {tag}
+                        </small>
+                      )}
+                      {label && (
+                        <em>{count ? label : label.replace(/^\d /, "")}</em>
+                      )}
+                      <div>
+                        <G n={glyph} z={16} />
+                        <div>
+                          <b>{name}</b>
+                          <br />
+                          {source}
+                        </div>
+                        {space}
+                        {done && <i>✓</i>}
+                      </div>
+                      <p>{caption}</p>
+                      {done ? (
+                        <>
+                          <b>
+                            {n} item{n > 1 ? "s" : ""}
+                          </b>{" "}
+                          · {duration}
+                        </>
+                      ) : state === "running" ? (
+                        "Running…"
+                      ) : state === "skipped" ? (
+                        "Skipped – no items on this branch"
+                      ) : state === "posts failed the check" ? (
+                        "Posts failed the check"
+                      ) : (
+                        "Not run yet"
+                      )}
+                    </div>
+                  );
+                },
+              )}
+            </div>
+          )}
+          <footer>
+            <div>
+              {["Zoom out", "Zoom in", "Fit to view", "Follow the run"].map(
+                (n, j) => (
+                  <button
+                    key={n}
+                    aria-label={n}
+                    aria-pressed={j === 3 ? follow : undefined}
+                    onClick={() =>
+                      [
+                        () => magnify(1 / 1.2),
+                        () => magnify(1.2),
+                        fit,
+                        () => Follow(!follow),
+                      ][j]()
+                    }
+                  >
+                    {["−", "+", "↔", "➤"][j]}
+                  </button>
+                ),
+              )}
+            </div>
+            <button disabled={!built || run} onClick={() => start()}>
+              <G n={27} z={12} />
+              {run ? "Running…" : "Test workflow"}
+            </button>
+          </footer>
+        </section>
+        <section className="weeklyLogs" style={{ height: open ? height : 40 }}>
+          {open && (
+            <WeeklySplitter
+              name="logs"
+              size={height}
+              change={Height}
+              vertical
+              limits={[130, 530]}
+              base={252}
+            />
+          )}
+          <aside style={{ width: list }}>
+            <header>
+              <button aria-expanded={open} onClick={() => Open(!open)}>
+                <G n={open ? 15 : 7} z={13} />
+                Logs
+              </button>
+              {count > 0 && (
+                <small>{choice === "live" ? "Live data" : "Sample data"}</small>
+              )}
+            </header>
+            {open && (
+              <>
+                <div className="weeklyLogList" ref={log}>
+                  <p>
+                    {!count
+                      ? "No runs yet. Test workflow runs it with sample rows."
+                      : run
+                        ? "Running…"
+                        : issue
+                          ? "Posts failed the check"
+                          : "Success in 3.0s"}
+                  </p>
+                  {recent.map((j) => (
+                    <React.Fragment key={j}>
+                      {weeklySteps[j][4] && <small>{weeklySteps[j][4]}</small>}
+                      <button aria-pressed={step === j} onClick={() => pick(j)}>
+                        <G n={weeklySteps[j][7]} z={15} />
+                        <span>{weeklySteps[j][0]}</span>
+                        {active !== j &&
+                          !(j === 3 && issue) &&
+                          weeklySteps[j][3]}
+                      </button>
+                    </React.Fragment>
+                  ))}
+                </div>
+                <WeeklySplitter
+                  name="steps list"
+                  size={list}
+                  change={List}
+                  limits={[180, 420]}
+                  base={232}
+                />
+              </>
+            )}
+          </aside>
+          <div className="weeklySheet">
+            <header>
+              <b>{weeklySteps[step]?.[0] || "Output"}</b>
+              {[1, 4].includes(step) && (
+                <button onClick={() => View(!view)}>
+                  <G n={31} z={12} />
+                  Content calendar
+                </button>
+              )}
+              {space}
+              <div role="tablist" aria-label="Step data">
+                {["Input", "Output"].map((s, j) => (
+                  <button
+                    role="tab"
+                    key={s}
+                    aria-selected={tab === j}
+                    onClick={() => Tab(j)}
+                  >
+                    {s}
+                  </button>
+                ))}
+              </div>
+              <span>
+                {count > 0 &&
+                  rows.length + " item" + (rows.length > 1 ? "s" : "")}
+              </span>
+            </header>
+            {open &&
+              (count > 0 && step >= 0 ? (
+                <div role="tabpanel">
+                  <table>
+                    <thead>
+                      <tr>
+                        {headers.map((s) => (
+                          <th key={s}>{s}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {rows.map((row, j) => (
+                        <tr key={j}>
+                          {row.map((v, k) => (
+                            <td key={k} title={v}>
+                              {v === "Scheduled" ? <mark>{v}</mark> : v}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
+                <p>Run the workflow to see what each step gets and gives.</p>
+              ))}
+          </div>
+          {view && (
+            <div
+              className="weeklyPreview"
+              role="dialog"
+              aria-label="Content calendar"
+            >
+              <button aria-label="Close" onClick={() => View(false)}>
+                ×
+              </button>
+              <b>Content calendar</b>
+              {sample.map((r) => (
+                <p key={r[0]}>{r.join(" · ")}</p>
+              ))}
+            </div>
+          )}
+        </section>
+      </div>
+    </div>
+  );
+}
+
+function ChatSession({ Screen }) {
+  const [session, reset] = state(0);
+  return <Screen key={session} restartChat={() => reset((n) => n + 1)} />;
+}
+
 function Conversation({ i }) {
   if (i === 228 || i === 229) return <RevenueConversation screen={i} />;
-  if (i === 226) return <ReportFlow />;
-  if (i === 227) return <ConnectionDemo />;
+  if (i === 226) return <ChatSession Screen={ReportFlow} />;
+  if (i === 227) return <ChatSession Screen={ConnectionDemo} />;
+  if (i === 230) return <ChatSession Screen={WeeklyConversation} />;
   const [helpful, Vt] = state(false),
     [seed, Re] = state(0),
     [prompt, L] = state(""),
@@ -35764,7 +36488,11 @@ function RevenueAsk({ ask, back, send }) {
       role="dialog"
       className="revAsk"
       aria-label={"Ask about " + ask.title}
-      style={{ left: Math.min(79, Math.max(21, ask.x)) + "%" }}
+      style={{
+        left: Math.min(79, Math.max(21, ask.x)) + "%",
+        "--selection-x": ask.x + "%",
+        "--selection-ratio": ask.ratio ?? 0,
+      }}
       onSubmit={(e) => {
         e.preventDefault();
         const text = field.current.value.trim();
@@ -37157,6 +37885,7 @@ function RevenueBars({ rows, label, send, spend, desktop }) {
                 Ask({
                   kind: "bar",
                   x: x(j),
+                  ratio: n / max,
                   title: name,
                   n,
                   parts,
