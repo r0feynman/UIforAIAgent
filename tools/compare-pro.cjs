@@ -113,6 +113,10 @@ async function capture(p, t, official) {
         await root.elementHandle(),
         { timeout: 22000 },
       );
+    } else if (t.id === 109 && process.env.MATCH_FEEDBACK === "1") {
+      // The public preview can briefly show the preceding loop before learning starts.
+      await p.waitForTimeout(750);
+      await root.getByRole("status").filter({hasText:/^2 rules kept$/}).first().waitFor({state:"attached", timeout:22000});
     } else await p.waitForTimeout(750);
     // The documentation may move the preview as fonts and content settle.
     // Recenter the page without moving any scrollable area inside the demo.

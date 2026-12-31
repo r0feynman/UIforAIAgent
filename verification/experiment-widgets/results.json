@@ -1,0 +1,2524 @@
+{
+  "105": {
+    "url": "https://www.affectui.com/components/experiment-card",
+    "when": "2026-12-31T09:43:56.456Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      500
+    ],
+    "pixelDifference": 4.35,
+    "controls": 12,
+    "maxDelta": 0.01,
+    "observations": 10,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "expanded": "true",
+      "revenue": "true",
+      "revenue winner": true,
+      "metric right": "Bounce",
+      "bounce": true,
+      "confidence": true,
+      "picked": true,
+      "closed": "false",
+      "title focus": "Signup button copy, Running, Try it free is ahead by 11.9 percent",
+      "open": "true"
+    },
+    "geometry": [
+      [
+        "Signup button copy, Running, Try it free is ahead by 11.9 percent",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0.01,
+        0,
+        -0.01
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0.01,
+        0,
+        -0.01
+      ],
+      [
+        "Metric",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Conversion",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Revenue",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Bounce",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Winner",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Start free trial: 4.2%, baseline",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Try it free: 4.7%, up 11.9 percent",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Get started – $0: 4.0%, down 4.8 percent",
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "106": {
+    "url": "https://www.affectui.com/components/extraction-review",
+    "when": "2026-12-31T09:43:56.485Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      520
+    ],
+    "pixelDifference": 12.75,
+    "controls": 13,
+    "maxDelta": 1.09,
+    "observations": 11,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "read": true,
+      "lookup": true,
+      "checked": true,
+      "saved": true,
+      "label": "order_id: 48213, from the input, marked wrong",
+      "invoice": true,
+      "invoice id": true,
+      "missing": true,
+      "contract": true,
+      "account": true,
+      "failed case retained": true
+    },
+    "geometry": [
+      [
+        "Broken lamp",
+        0,
+        -0.32,
+        -0.23,
+        0
+      ],
+      [
+        "Invoice INV-20418",
+        -0.23,
+        -0.32,
+        0.04,
+        0
+      ],
+      [
+        "Acme MSA v3",
+        -0.19,
+        -0.32,
+        0.19,
+        0
+      ],
+      [
+        "order_id: 48213, from the input",
+        0.19,
+        -0.32,
+        0.14,
+        0
+      ],
+      [
+        "product: reading",
+        0.19,
+        -0.32,
+        0.14,
+        0
+      ],
+      [
+        "issue: reading",
+        0.19,
+        -0.32,
+        0.14,
+        0
+      ],
+      [
+        "wants_refund: reading",
+        0.19,
+        -0.32,
+        0.14,
+        0
+      ],
+      [
+        "email: reading",
+        0.19,
+        -0.32,
+        0.14,
+        0
+      ],
+      [
+        "order_total: reading",
+        0.19,
+        -0.32,
+        0.14,
+        0
+      ],
+      [
+        "customer_tier: reading",
+        0.19,
+        -0.32,
+        0.14,
+        0
+      ],
+      [
+        "Looks right",
+        0,
+        0.25,
+        0,
+        0
+      ],
+      [
+        "Mark as wrong",
+        0,
+        0.25,
+        0,
+        0
+      ],
+      [
+        "Failure cases",
+        0,
+        -1.09,
+        0,
+        0
+      ]
+    ]
+  },
+  "107": {
+    "url": "https://www.affectui.com/components/fallback-chain",
+    "when": "2026-12-31T09:43:56.486Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      680
+    ],
+    "pixelDifference": 5.62,
+    "controls": 7,
+    "maxDelta": 0.33,
+    "observations": 8,
+    "offstageHits": [],
+    "changedLabels": [
+      [
+        "Attempt 1 of 4 180ms $0",
+        "Attempt 1 of 4 400ms $0"
+      ],
+      [
+        "1 Claude Opus 5.5 AWS Bedrock Trying… 180ms $0",
+        "1 Claude Opus 5.5 AWS Bedrock Trying… 400ms $0"
+      ]
+    ],
+    "checks": {
+      "Attempt 1": true,
+      "Rate limited · 429": true,
+      "Timed out": true,
+      "Answered · 412 tokens": true,
+      "Not needed": true,
+      "$0.0027": true,
+      "final status": "Answered8.5s$0.0027",
+      "restart": true
+    },
+    "geometry": [
+      [
+        "Attempt 1 of 4 400ms $0",
+        -0.33,
+        0,
+        0.33,
+        0
+      ],
+      [
+        "Request openrouter/auto",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "1 Claude Opus 5.5 AWS Bedrock Trying… 400ms $0",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "2 GPT-6 Azure OpenAI Up next –",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "3 Gemini 3.8 Pro Google Vertex Waiting –",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "4 Grok 4 xAI Waiting –",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Response Waiting…",
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "108": {
+    "url": "https://www.affectui.com/components/fan-out-grid",
+    "when": "2026-12-31T09:43:58.144Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      380
+    ],
+    "pixelDifference": 8.3,
+    "controls": 245,
+    "maxDelta": 1.95,
+    "observations": 14,
+    "offstageHits": [],
+    "changedLabels": [
+      [
+        "5 done",
+        "9 done"
+      ],
+      [
+        "15 running",
+        "14 running"
+      ]
+    ],
+    "checks": {
+      "ArrowRight": "northwind.io",
+      "ArrowDown": "quartzlabs.com",
+      "End": "summitware.co",
+      "Home": "northwind.io",
+      "Enter": "northwind.io",
+      "Escape": "closed",
+      "filter": "true",
+      "all": "false",
+      "failed": true,
+      "237 done": true,
+      "partial cost": true,
+      "retry": true,
+      "retry cost": true,
+      "duration": true
+    },
+    "geometry": [
+      [
+        "240 tasks – arrow keys move, Enter keeps the details",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0.09,
+        0.09,
+        -0.18,
+        -0.18
+      ],
+      [
+        "",
+        -0.98,
+        -0.98,
+        1.95,
+        1.95
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0.09,
+        0.09,
+        -0.18,
+        -0.18
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Show only",
+        0,
+        0,
+        -0.02,
+        0
+      ],
+      [
+        "9 done",
+        0,
+        0,
+        -0.01,
+        0
+      ],
+      [
+        "14 running",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "1 retrying",
+        -0.01,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "109": {
+    "url": "https://www.affectui.com/components/feedback-memory",
+    "when": "2026-12-31T09:46:57.348Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      520
+    ],
+    "pixelDifference": 5.59,
+    "controls": 1,
+    "maxDelta": 0,
+    "observations": 5,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "keep visible": true,
+      "retained": true,
+      "used": true,
+      "correction": true,
+      "forget visible": false
+    },
+    "geometry": [
+      [
+        "2 rules kept",
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "110": {
+    "url": "https://www.affectui.com/components/flow-builder",
+    "when": "2026-12-31T09:44:23.017Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      640
+    ],
+    "pixelDifference": 4.93,
+    "controls": 20,
+    "maxDelta": 0.18,
+    "observations": 11,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "stop": true,
+      "stopped": true,
+      "menu": "Ask an agent Reads, sorts, w",
+      "next": "Send email Gmail",
+      "home": "Ask an agent Reads, sorts, w",
+      "added": true,
+      "remove": true,
+      "removed": true,
+      "undo": true,
+      "passed": true,
+      "finished": true
+    },
+    "geometry": [
+      [
+        "Run test",
+        -0.06,
+        0,
+        0.06,
+        0
+      ],
+      [
+        "Workflow steps",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "New signup Signup form Trigger Someone signs up on the website –",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Add a step after New signup",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Research the company Claude · web search Agent Reads their site, finds size and industry –",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Add a step after Research the company",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Company size employees > 200 If / else Goes on as Enterprise or Self-serve –",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Add a step at the start of Enterprise",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Tell sales Slack · #new-accounts Action Posts the company brief for sales –",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Add a step after Tell sales",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Create deal CRM · Inbound pipeline Action Adds a deal with the research attached –",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Add a step after Create deal",
+        -0.09,
+        -0.09,
+        0.18,
+        0.18
+      ],
+      [
+        "Add a step at the start of Self-serve",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Send welcome email Gmail · from Flo Action A personal welcome, written from the research –",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Add a step after Send welcome email",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Wait 2 days Wait Gives them time to look around –",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Add a step after Wait",
+        -0.02,
+        -0.02,
+        0.03,
+        0.03
+      ],
+      [
+        "Send tips email Gmail · 3 quick wins Action Three things worth trying first –",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Add a step after Send tips email",
+        -0.09,
+        -0.09,
+        0.18,
+        0.18
+      ],
+      [
+        "Add steps with the + on each line",
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "111": {
+    "url": "https://www.affectui.com/components/guardrail-funnel",
+    "when": "2026-12-31T09:44:24.266Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      640
+    ],
+    "pixelDifference": 10.09,
+    "controls": 14,
+    "maxDelta": 0.5,
+    "observations": 12,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "long": "true",
+      "weekly": true,
+      "short": "1h",
+      "hourly": true,
+      "option 0": "Caught at Requests",
+      "option 1": "Caught at Input check",
+      "option 2": "Caught at PII redacted",
+      "option 4": "Caught at Output check",
+      "option 5": "Caught at Delivered",
+      "option 3": "Caught at Tool call allowed",
+      "allowed": true,
+      "remaining": 1
+    },
+    "geometry": [
+      [
+        "Time range",
+        0.03,
+        -0.5,
+        -0.03,
+        0
+      ],
+      [
+        "1h",
+        0.03,
+        -0.5,
+        0,
+        0
+      ],
+      [
+        "24h",
+        0.03,
+        -0.5,
+        -0.01,
+        0
+      ],
+      [
+        "7d",
+        0.01,
+        -0.5,
+        -0.01,
+        0
+      ],
+      [
+        "Guardrail stages",
+        0,
+        -0.5,
+        0.02,
+        0
+      ],
+      [
+        "Requests, By channel: 18,240 through, 100% of all requests",
+        0,
+        -0.5,
+        0.02,
+        0
+      ],
+      [
+        "Input check, Prompt injection, jailbreak: 16,636 through, 1,604 blocked (8.8%), 91.2% of all request",
+        0,
+        -0.5,
+        0.02,
+        0
+      ],
+      [
+        "PII redacted, Cards, emails, phone numbers: 16,636 through, 2,931 redacted, 91.2% of all requests",
+        0,
+        -0.5,
+        0.02,
+        0
+      ],
+      [
+        "Tool call allowed, Allowlist, limits, scopes: 15,724 through, 912 denied (5.5%), 86.2% of all reques",
+        0,
+        -0.5,
+        0.02,
+        0
+      ],
+      [
+        "Output check, Leaks, policy, links: 15,236 through, 488 rejected (3.1%), 83.5% of all requests",
+        0,
+        -0.5,
+        0.02,
+        0
+      ],
+      [
+        "Delivered, How it got through: 15,236 through, 83.5% of all requests",
+        0,
+        -0.5,
+        0.02,
+        0
+      ],
+      [
+        "Caught at Tool call allowed",
+        0,
+        -0.5,
+        0,
+        0
+      ],
+      [
+        "Allow once",
+        0.19,
+        -0.5,
+        -0.19,
+        0
+      ],
+      [
+        "Allow once",
+        0.19,
+        -0.5,
+        -0.19,
+        0
+      ]
+    ]
+  },
+  "112": {
+    "url": "https://www.affectui.com/components/handoff-relay",
+    "when": "2026-12-31T09:44:00.414Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      520
+    ],
+    "pixelDifference": 4.48,
+    "controls": 8,
+    "maxDelta": 0.5,
+    "observations": 9,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "paused": true,
+      "writer": true,
+      "arrow": "Reviewer",
+      "return": "Writer",
+      "jump": true,
+      "approve": true,
+      "cost": true,
+      "replay": true,
+      "restart": true
+    },
+    "geometry": [
+      [
+        "Agents – Enter opens an agent's card",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Triage, Router, Haiku 5.5 – working",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Researcher, Analyst, Opus 5.5 – waiting",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Writer, Author, GPT-5 – waiting",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Reviewer, Approver, Gemini Pro – waiting",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Handoff log",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Restart",
+        0.14,
+        0.5,
+        0,
+        0
+      ],
+      [
+        "Pause",
+        0.14,
+        0.5,
+        -0.14,
+        0
+      ]
+    ]
+  }
+}

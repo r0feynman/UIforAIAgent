@@ -1,0 +1,238 @@
+[
+  {
+    "id": 58,
+    "paths": 4,
+    "states": 22,
+    "controls": 6,
+    "max": 0.22,
+    "changedNames": 0,
+    "timing": [],
+    "differences": [],
+    "errors": []
+  },
+  {
+    "id": 59,
+    "paths": 3,
+    "states": 16,
+    "controls": 1,
+    "max": 0.03,
+    "changedNames": 0,
+    "timing": [],
+    "differences": [],
+    "errors": []
+  },
+  {
+    "id": 60,
+    "paths": 3,
+    "states": 16,
+    "controls": 5,
+    "max": 0.08,
+    "changedNames": 0,
+    "timing": [
+      [
+        0,
+        1,
+        "Open",
+        [
+          "Working: 24h 28m, 54%",
+          "Tool calls: 6h 12m, 14%",
+          "Waiting on you: 10h 41m, 24%",
+          "Idle: 3h 39m, 8%"
+        ],
+        [
+          "Working: 24h 35m, 54%",
+          "Tool calls: 6h 15m, 14%",
+          "Waiting on you: 10h 41m, 24%",
+          "Idle: 3h 39m, 8%"
+        ]
+      ],
+      [
+        2,
+        2,
+        "#4580",
+        [
+          "Working: 25h 03m, 55%",
+          "Tool calls: 6h 27m, 14%",
+          "Waiting on you: 10h 41m, 23%",
+          "Idle: 3h 39m, 8%"
+        ],
+        [
+          "Working: 25h 10m, 55%",
+          "Tool calls: 6h 30m, 14%",
+          "Waiting on you: 10h 41m, 23%",
+          "Idle: 3h 39m, 8%"
+        ]
+      ]
+    ],
+    "differences": [],
+    "errors": []
+  },
+  {
+    "id": 61,
+    "paths": 2,
+    "states": 13,
+    "controls": 2,
+    "max": 0.47,
+    "changedNames": 0,
+    "timing": [
+      [
+        1,
+        0,
+        "init",
+        3,
+        2
+      ],
+      [
+        1,
+        1,
+        "#3750",
+        8,
+        7
+      ],
+      [
+        1,
+        3,
+        "#4350",
+        26,
+        24
+      ]
+    ],
+    "differences": [],
+    "errors": [],
+    "movingWidth": 0.47
+  },
+  {
+    "id": 62,
+    "paths": 4,
+    "states": 18,
+    "controls": 6,
+    "max": 0,
+    "changedNames": 0,
+    "timing": [],
+    "differences": [],
+    "errors": []
+  },
+  {
+    "id": 63,
+    "paths": 4,
+    "states": 19,
+    "controls": 5,
+    "max": 1,
+    "changedNames": 1,
+    "timing": [
+      [
+        0,
+        1,
+        "Fold the sub",
+        "Show 3 sub-agents of Orchestrator",
+        "Show 2 sub-agents of Orchestrator"
+      ],
+      [
+        0,
+        3,
+        "Show",
+        [
+          "Orchestrator: Running",
+          "Researcher: Running",
+          "Scraper: Running",
+          "Analyst: Running",
+          "Writer: Running",
+          "Coder: Running"
+        ],
+        [
+          "Orchestrator: Running",
+          "Researcher: Running",
+          "Scraper: Running",
+          "Writer: Running",
+          "Coder: Running"
+        ]
+      ],
+      [
+        1,
+        1,
+        "#6500",
+        [
+          "Orchestrator: Running",
+          "Researcher: Done",
+          "Scraper: Done",
+          "Analyst: Done",
+          "Writer: Running",
+          "Coder: Running",
+          "Tester: Failed",
+          "Tester: Running"
+        ],
+        [
+          "Orchestrator: Running",
+          "Researcher: Done",
+          "Scraper: Done",
+          "Analyst: Done",
+          "Writer: Running",
+          "Coder: Running",
+          "Tester: Failed"
+        ]
+      ],
+      [
+        3,
+        2,
+        "#2750",
+        [
+          "Orchestrator: Running",
+          "Researcher: Running",
+          "Scraper: Done",
+          "Analyst: Done",
+          "Writer: Needs you",
+          "Coder: Running",
+          "Tester: Running"
+        ],
+        [
+          "Orchestrator: Running",
+          "Researcher: Running",
+          "Scraper: Done",
+          "Analyst: Running",
+          "Writer: Needs you",
+          "Coder: Running",
+          "Tester: Running"
+        ]
+      ],
+      [
+        3,
+        5,
+        "#4250",
+        [
+          "Orchestrator: Running",
+          "Researcher: Done",
+          "Scraper: Done",
+          "Analyst: Done",
+          "Writer: Done",
+          "Coder: Done",
+          "Tester: Failed",
+          "Tester: Done"
+        ],
+        [
+          "Orchestrator: Running"
+        ]
+      ]
+    ],
+    "differences": [],
+    "errors": []
+  },
+  {
+    "id": 64,
+    "paths": 4,
+    "states": 27,
+    "controls": 7,
+    "max": 0.19,
+    "changedNames": 0,
+    "timing": [
+      [
+        3,
+        3,
+        "#4100",
+        "Done",
+        "Working"
+      ]
+    ],
+    "differences": [],
+    "errors": []
+  }
+]

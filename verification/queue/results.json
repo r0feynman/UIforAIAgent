@@ -1,0 +1,2994 @@
+{
+  "url": "https://www.affectui.com/components/review-center",
+  "time": "2026-12-31T09:48:22.453Z",
+  "browser": "149.0.7827.55",
+  "controls": [
+    [
+      "Review center 24 of 32 reviewed oldest 28m All 8 High risk 2 Unsure 4 Merge #511 – retries for webho",
+      [
+        69,
+        45,
+        756,
+        600
+      ],
+      [
+        69,
+        45,
+        756,
+        600
+      ],
+      0
+    ],
+    [
+      "Filter the queue",
+      [
+        77,
+        101,
+        251,
+        24
+      ],
+      [
+        77,
+        101,
+        251,
+        24
+      ],
+      0
+    ],
+    [
+      "All 8",
+      [
+        77,
+        101,
+        47.02,
+        24
+      ],
+      [
+        77,
+        101,
+        47,
+        24
+      ],
+      0.02
+    ],
+    [
+      "High risk 2",
+      [
+        128.02,
+        101,
+        83.2,
+        24
+      ],
+      [
+        128,
+        101,
+        83.19,
+        24
+      ],
+      0.02
+    ],
+    [
+      "Unsure 4",
+      [
+        215.22,
+        101,
+        73.7,
+        24
+      ],
+      [
+        215.19,
+        101,
+        73.69,
+        24
+      ],
+      0.03
+    ],
+    [
+      "Merge #511 – retries for webhook delivery. Code change, high risk, 41% confidence, waiting 28m",
+      [
+        77,
+        143,
+        251,
+        56
+      ],
+      [
+        77,
+        143,
+        251,
+        56
+      ],
+      0
+    ],
+    [
+      "Redline §7.2 Limitation of liability. Contract clause, high risk, 58% confidence, waiting 18m",
+      [
+        77,
+        201,
+        251,
+        56
+      ],
+      [
+        77,
+        201,
+        251,
+        56
+      ],
+      0
+    ],
+    [
+      "Split customers.name into first and last name. Migration, medium risk, 64% confidence, waiting 14m",
+      [
+        77,
+        259,
+        251,
+        56
+      ],
+      [
+        77,
+        259,
+        251,
+        56
+      ],
+      0
+    ],
+    [
+      "Rotate the Stripe API keys. Plan, medium risk, 72% confidence, waiting 11m",
+      [
+        77,
+        317,
+        251,
+        56
+      ],
+      [
+        77,
+        317,
+        251,
+        56
+      ],
+      0
+    ],
+    [
+      "Refund order #4821 for Maya Chen. Refund, medium risk, 62% confidence, waiting 9m",
+      [
+        77,
+        375,
+        251,
+        56
+      ],
+      [
+        77,
+        375,
+        251,
+        56
+      ],
+      0
+    ],
+    [
+      "Tag 14 tickets as Billing. Triage, low risk, 97% confidence, waiting 6m",
+      [
+        77,
+        433,
+        251,
+        56
+      ],
+      [
+        77,
+        433,
+        251,
+        56
+      ],
+      0
+    ],
+    [
+      "Bump @stripe/stripe-js to 4.2.1. Code change, low risk, 95% confidence, waiting 4m",
+      [
+        77,
+        491.02,
+        251,
+        56
+      ],
+      [
+        77,
+        491,
+        251,
+        56
+      ],
+      0.02
+    ],
+    [
+      "Post release notes to #announcements. Slack message, low risk, 91% confidence, waiting 2m",
+      [
+        77,
+        549.06,
+        251,
+        56
+      ],
+      [
+        77,
+        549,
+        251,
+        56
+      ],
+      0.06
+    ],
+    [
+      "if (!endpoint) return; – the agent is unsure",
+      [
+        419.5,
+        321,
+        174.19,
+        17
+      ],
+      [
+        420,
+        321,
+        172.19,
+        15
+      ],
+      2
+    ],
+    [
+      "i < 10 – the agent is unsure",
+      [
+        544.75,
+        401,
+        48.97,
+        17
+      ],
+      [
+        545.23,
+        401,
+        46.97,
+        15
+      ],
+      2
+    ],
+    [
+      "Approve A",
+      [
+        353,
+        605,
+        110.55,
+        28
+      ],
+      [
+        353,
+        605,
+        110.55,
+        28
+      ],
+      0
+    ],
+    [
+      "Edit E",
+      [
+        471.55,
+        605,
+        81.58,
+        28
+      ],
+      [
+        471.55,
+        605,
+        81.58,
+        28
+      ],
+      0
+    ],
+    [
+      "Reject R",
+      [
+        561.13,
+        605,
+        96.72,
+        28
+      ],
+      [
+        561.13,
+        605,
+        96.72,
+        28
+      ],
+      0
+    ],
+    [
+      "Skip S",
+      [
+        665.84,
+        605,
+        84.98,
+        28
+      ],
+      [
+        665.84,
+        605,
+        84.97,
+        28
+      ],
+      0.01
+    ]
+  ],
+  "paths": [
+    {
+      "dir": "review-probe",
+      "dates": [
+        "2026-12-31T09:42:23.080Z",
+        "2026-12-31T09:48:24.123Z"
+      ],
+      "steps": [
+        {
+          "label": "initial",
+          "focus": [
+            "",
+            ""
+          ],
+          "state": [
+            "",
+            [
+              [
+                "Unsure 4",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "Approve A",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Edit E",
+                "BUTTON",
+                null,
+                true
+              ],
+              [
+                "Reject R",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Skip S",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "24 of 32",
+            null
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "risk",
+          "focus": [
+            "High risk 2",
+            "High risk 2"
+          ],
+          "state": [
+            "High risk 2",
+            [
+              [
+                "Unsure 4",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "Approve A",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Edit E",
+                "BUTTON",
+                null,
+                true
+              ],
+              [
+                "Reject R",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Skip S",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "24 of 32",
+            null
+          ],
+          "tooltip": [
+            true,
+            true
+          ]
+        },
+        {
+          "label": "ArrowDown",
+          "focus": [
+            "High risk 2",
+            "High risk 2"
+          ],
+          "state": [
+            "High risk 2",
+            [
+              [
+                "Unsure 4",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "Approve A",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Edit E",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Reject R",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Skip S",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "24 of 32",
+            null
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "risk2",
+          "focus": [
+            "High risk 2",
+            "High risk 2"
+          ],
+          "state": [
+            "High risk 2",
+            [
+              [
+                "Unsure 4",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "Approve A",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Edit E",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Reject R",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Skip S",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "24 of 32",
+            null
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "all",
+          "focus": [
+            "All 8",
+            "All 8"
+          ],
+          "state": [
+            "All 8",
+            [
+              [
+                "Unsure 4",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "Approve A",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Edit E",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Reject R",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Skip S",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "24 of 32",
+            null
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "merge",
+          "focus": [
+            "Merge #511 – retries for webhook delivery. Code change, high risk, 41% confidence, waiting 28m",
+            "Merge #511 – retries for webhook delivery. Code change, high risk, 41% confidence, waiting 28m"
+          ],
+          "state": [
+            "Merge #511 –",
+            [
+              [
+                "Unsure 4",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "Approve A",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Edit E",
+                "BUTTON",
+                null,
+                true
+              ],
+              [
+                "Reject R",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Skip S",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "24 of 32",
+            null
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "post",
+          "focus": [
+            "Post release notes to #announcements. Slack message, low risk, 91% confidence, waiting 2m",
+            "Post release notes to #announcements. Slack message, low risk, 91% confidence, waiting 2m"
+          ],
+          "state": [
+            "Post release",
+            [
+              [
+                "Unsure 4",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "Approve A",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Edit E",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Reject R",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Skip S",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "24 of 32",
+            null
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "edit",
+          "focus": [
+            "Proposal",
+            "Proposal"
+          ],
+          "state": [
+            "Proposal",
+            [
+              [
+                "Unsure 4",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "Proposal",
+                "TEXTAREA",
+                null,
+                false
+              ],
+              [
+                "Approve with edits ⌘↵",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Cancel Esc",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "24 of 32",
+            null
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "editing",
+          "focus": [
+            "Proposal",
+            "Proposal"
+          ],
+          "state": [
+            "Proposal",
+            [
+              [
+                "Unsure 4",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "Proposal",
+                "TEXTAREA",
+                null,
+                false
+              ],
+              [
+                "Approve with edits ⌘↵",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Cancel Esc",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "24 of 32",
+            null
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "Escape",
+          "focus": [
+            "Review center 24 of 32 reviewed oldest 28m All 8 High risk 2 Unsure 4 Merge #511 – retries for webhook delivery 28m Code",
+            "Review center 24 of 32 reviewed · oldest 28m All 8 High risk 2 Unsure 4 ❀ Merge #511 – retries for webhook delivery Code"
+          ],
+          "state": [
+            "Review cente",
+            [
+              [
+                "Unsure 4",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "Approve A",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Edit E",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Reject R",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Skip S",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "24 of 32",
+            null
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "s",
+          "focus": [
+            "Review center 24 of 32 reviewed oldest 28m All 8 High risk 2 Unsure 4 Merge #511 – retries for webhook delivery 28m Code",
+            "Review center 24 of 32 reviewed · oldest 28m All 8 High risk 2 Unsure 4 ❀ Merge #511 – retries for webhook delivery Code"
+          ],
+          "state": [
+            "Review cente",
+            [
+              [
+                "Unsure 4",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "Approve A",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Edit E",
+                "BUTTON",
+                null,
+                true
+              ],
+              [
+                "Reject R",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Skip S",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "24 of 32",
+            null
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "a",
+          "focus": [
+            "Review center 25 of 32 reviewed oldest 18m Approved Undo Z All 7 High risk 1 Unsure 3 Merge #511 – retries for webhook d",
+            "Review center 25 of 32 reviewed · oldest 18m Approved ↶ Undo Z All 7 High risk 1 Unsure 3 Redline §7.2 Limitation of lia"
+          ],
+          "state": [
+            "Review cente",
+            [
+              [
+                "Undo Z",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Unsure 3",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "Approve A",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Edit E",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Reject R",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Skip S",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "25 of 32",
+            [
+              "Approved"
+            ]
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "approved",
+          "focus": [
+            "Review center 25 of 32 reviewed oldest 18m Approved Undo Z All 7 High risk 1 Unsure 3 Redline §7.2 Limitation of liabili",
+            "Review center 25 of 32 reviewed · oldest 18m Approved ↶ Undo Z All 7 High risk 1 Unsure 3 Redline §7.2 Limitation of lia"
+          ],
+          "state": [
+            "Review cente",
+            [
+              [
+                "Undo Z",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Unsure 3",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "Approve A",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Edit E",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Reject R",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Skip S",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "25 of 32",
+            [
+              "Approved"
+            ]
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "r",
+          "focus": [
+            "Review center 25 of 32 reviewed oldest 18m Approved Undo Z All 7 High risk 1 Unsure 3 Redline §7.2 Limitation of liabili",
+            "Review center 25 of 32 reviewed · oldest 18m Approved ↶ Undo Z All 7 High risk 1 Unsure 3 Redline §7.2 Limitation of lia"
+          ],
+          "state": [
+            "Review cente",
+            [
+              [
+                "Undo Z",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Unsure 3",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "1 Incorrect",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "2 Too risky",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "3 Not allowed",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "4 Other",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Cancel",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "25 of 32",
+            [
+              "Approved"
+            ]
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "rejected",
+          "focus": [
+            "Review center 25 of 32 reviewed oldest 18m Approved Undo Z All 7 High risk 1 Unsure 3 Redline §7.2 Limitation of liabili",
+            "Review center 25 of 32 reviewed · oldest 18m Approved ↶ Undo Z All 7 High risk 1 Unsure 3 Redline §7.2 Limitation of lia"
+          ],
+          "state": [
+            "Review cente",
+            [
+              [
+                "Undo Z",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Unsure 3",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "1 Incorrect",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "2 Too risky",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "3 Not allowed",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "4 Other",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Cancel",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "25 of 32",
+            [
+              "Approved"
+            ]
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        }
+      ]
+    },
+    {
+      "dir": "review-extra",
+      "dates": [
+        "2026-12-31T09:42:23.081Z",
+        "2026-12-31T09:48:24.123Z"
+      ],
+      "steps": [
+        {
+          "label": "initial",
+          "focus": [
+            "",
+            ""
+          ],
+          "state": [
+            "",
+            [
+              [
+                "Unsure 4",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "Approve A",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Edit E",
+                "BUTTON",
+                null,
+                true
+              ],
+              [
+                "Reject R",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Skip S",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "24 of 32",
+            null
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "Merge",
+          "focus": [
+            "Merge #511 – retries for webhook delivery. Code change, high risk, 41% confidence, waiting 28m",
+            "Merge #511 – retries for webhook delivery. Code change, high risk, 41% confidence, waiting 28m"
+          ],
+          "state": [
+            "Merge #511 –",
+            [
+              [
+                "Unsure 4",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "Approve A",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Edit E",
+                "BUTTON",
+                null,
+                true
+              ],
+              [
+                "Reject R",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Skip S",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "24 of 32",
+            null
+          ],
+          "tooltip": [
+            true,
+            true
+          ]
+        },
+        {
+          "label": "Redline",
+          "focus": [
+            "Redline §7.2 Limitation of liability. Contract clause, high risk, 58% confidence, waiting 18m",
+            "Redline §7.2 Limitation of liability. Contract clause, high risk, 58% confidence, waiting 18m"
+          ],
+          "state": [
+            "Redline §7.2",
+            [
+              [
+                "Unsure 4",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "Approve A",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Edit E",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Reject R",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Skip S",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "24 of 32",
+            null
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "editRedline",
+          "focus": [
+            "Proposal",
+            "Proposal"
+          ],
+          "state": [
+            "Proposal",
+            [
+              [
+                "Unsure 4",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "Proposal",
+                "TEXTAREA",
+                null,
+                false
+              ],
+              [
+                "Approve with edits ⌘↵",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Cancel Esc",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "24 of 32",
+            null
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "Escape",
+          "focus": [
+            "Review center 24 of 32 reviewed oldest 28m All 8 High risk 2 Unsure 4 Merge #511 – retries for webhook delivery 28m Code",
+            "Review center 24 of 32 reviewed · oldest 28m All 8 High risk 2 Unsure 4 ❀ Merge #511 – retries for webhook delivery Code"
+          ],
+          "state": [
+            "Review cente",
+            [
+              [
+                "Unsure 4",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "Approve A",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Edit E",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Reject R",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Skip S",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "24 of 32",
+            null
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "Split",
+          "focus": [
+            "Split customers.name into first and last name. Migration, medium risk, 64% confidence, waiting 14m",
+            "Split customers.name into first and last name. Migration, medium risk, 64% confidence, waiting 14m"
+          ],
+          "state": [
+            "Split custom",
+            [
+              [
+                "Unsure 4",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "Approve A",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Edit E",
+                "BUTTON",
+                null,
+                true
+              ],
+              [
+                "Reject R",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Skip S",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "24 of 32",
+            null
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "Rotate",
+          "focus": [
+            "Rotate the Stripe API keys. Plan, medium risk, 72% confidence, waiting 11m",
+            "Rotate the Stripe API keys. Plan, medium risk, 72% confidence, waiting 11m"
+          ],
+          "state": [
+            "Rotate the S",
+            [
+              [
+                "Unsure 4",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "Approve A",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Edit E",
+                "BUTTON",
+                null,
+                true
+              ],
+              [
+                "Reject R",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Skip S",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "24 of 32",
+            null
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "Refund",
+          "focus": [
+            "Refund order #4821 for Maya Chen. Refund, medium risk, 62% confidence, waiting 9m",
+            "Refund order #4821 for Maya Chen. Refund, medium risk, 62% confidence, waiting 9m"
+          ],
+          "state": [
+            "Refund order",
+            [
+              [
+                "Unsure 4",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "Approve A",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Edit E",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Reject R",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Skip S",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "24 of 32",
+            null
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "editRefund",
+          "focus": [
+            "Proposal",
+            "Proposal"
+          ],
+          "state": [
+            "Proposal",
+            [
+              [
+                "Unsure 4",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "Amount",
+                "INPUT",
+                null,
+                false
+              ],
+              [
+                "Order",
+                "INPUT",
+                null,
+                false
+              ],
+              [
+                "Card",
+                "INPUT",
+                null,
+                false
+              ],
+              [
+                "Proposal",
+                "TEXTAREA",
+                null,
+                false
+              ],
+              [
+                "Approve with edits ⌘↵",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Cancel Esc",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "24 of 32",
+            null
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "Escape",
+          "focus": [
+            "Review center 24 of 32 reviewed oldest 28m All 8 High risk 2 Unsure 4 Merge #511 – retries for webhook delivery 28m Code",
+            "Review center 24 of 32 reviewed · oldest 28m All 8 High risk 2 Unsure 4 ❀ Merge #511 – retries for webhook delivery Code"
+          ],
+          "state": [
+            "Review cente",
+            [
+              [
+                "Unsure 4",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "Approve A",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Edit E",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Reject R",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Skip S",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "24 of 32",
+            null
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "Tag",
+          "focus": [
+            "Tag 14 tickets as Billing. Triage, low risk, 97% confidence, waiting 6m",
+            "Tag 14 tickets as Billing. Triage, low risk, 97% confidence, waiting 6m"
+          ],
+          "state": [
+            "Tag 14 ticke",
+            [
+              [
+                "Unsure 4",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "Approve A",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Edit E",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Reject R",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Skip S",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "24 of 32",
+            null
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "editTag",
+          "focus": [
+            "Tickets",
+            "Tickets"
+          ],
+          "state": [
+            "Tickets",
+            [
+              [
+                "Unsure 4",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "Tickets",
+                "INPUT",
+                null,
+                false
+              ],
+              [
+                "Tag",
+                "INPUT",
+                null,
+                false
+              ],
+              [
+                "Approve with edits ⌘↵",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Cancel Esc",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "24 of 32",
+            null
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "Escape",
+          "focus": [
+            "Review center 24 of 32 reviewed oldest 28m All 8 High risk 2 Unsure 4 Merge #511 – retries for webhook delivery 28m Code",
+            "Review center 24 of 32 reviewed · oldest 28m All 8 High risk 2 Unsure 4 ❀ Merge #511 – retries for webhook delivery Code"
+          ],
+          "state": [
+            "Review cente",
+            [
+              [
+                "Unsure 4",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "Approve A",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Edit E",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Reject R",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Skip S",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "24 of 32",
+            null
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "Bump",
+          "focus": [
+            "Bump @stripe/stripe-js to 4.2.1. Code change, low risk, 95% confidence, waiting 4m",
+            "Bump @stripe/stripe-js to 4.2.1. Code change, low risk, 95% confidence, waiting 4m"
+          ],
+          "state": [
+            "Bump @stripe",
+            [
+              [
+                "Unsure 4",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "Approve A",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Edit E",
+                "BUTTON",
+                null,
+                true
+              ],
+              [
+                "Reject R",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Skip S",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "24 of 32",
+            null
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "Post",
+          "focus": [
+            "Post release notes to #announcements. Slack message, low risk, 91% confidence, waiting 2m",
+            "Post release notes to #announcements. Slack message, low risk, 91% confidence, waiting 2m"
+          ],
+          "state": [
+            "Post release",
+            [
+              [
+                "Unsure 4",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "Approve A",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Edit E",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Reject R",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Skip S",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "24 of 32",
+            null
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "editPost",
+          "focus": [
+            "Proposal",
+            "Proposal"
+          ],
+          "state": [
+            "Proposal",
+            [
+              [
+                "Unsure 4",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "Proposal",
+                "TEXTAREA",
+                null,
+                false
+              ],
+              [
+                "Approve with edits ⌘↵",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Cancel Esc",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "24 of 32",
+            null
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "Escape",
+          "focus": [
+            "Review center 24 of 32 reviewed oldest 28m All 8 High risk 2 Unsure 4 Merge #511 – retries for webhook delivery 28m Code",
+            "Review center 24 of 32 reviewed · oldest 28m All 8 High risk 2 Unsure 4 ❀ Merge #511 – retries for webhook delivery Code"
+          ],
+          "state": [
+            "Review cente",
+            [
+              [
+                "Unsure 4",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "Approve A",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Edit E",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Reject R",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Skip S",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "24 of 32",
+            null
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "unsure",
+          "focus": [
+            "Unsure 4",
+            "Unsure 4"
+          ],
+          "state": [
+            "Unsure 4",
+            [
+              [
+                "Unsure 4",
+                "BUTTON",
+                "true",
+                false
+              ],
+              [
+                "Approve A",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Edit E",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Reject R",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Skip S",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "24 of 32",
+            null
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "ArrowDown",
+          "focus": [
+            "Unsure 4",
+            "Unsure 4"
+          ],
+          "state": [
+            "Unsure 4",
+            [
+              [
+                "Unsure 4",
+                "BUTTON",
+                "true",
+                false
+              ],
+              [
+                "Approve A",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Edit E",
+                "BUTTON",
+                null,
+                true
+              ],
+              [
+                "Reject R",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Skip S",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "24 of 32",
+            null
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "s",
+          "focus": [
+            "Unsure 4",
+            "Unsure 4"
+          ],
+          "state": [
+            "Unsure 4",
+            [
+              [
+                "Unsure 4",
+                "BUTTON",
+                "true",
+                false
+              ],
+              [
+                "Approve A",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Edit E",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Reject R",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Skip S",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "24 of 32",
+            null
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "r",
+          "focus": [
+            "Unsure 4",
+            "Unsure 4"
+          ],
+          "state": [
+            "Unsure 4",
+            [
+              [
+                "Unsure 4",
+                "BUTTON",
+                "true",
+                false
+              ],
+              [
+                "1 Incorrect",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "2 Too risky",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "3 Not allowed",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "4 Other",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Cancel",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "24 of 32",
+            null
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "reject",
+          "focus": [
+            "Unsure 4",
+            "Unsure 4"
+          ],
+          "state": [
+            "Unsure 4",
+            [
+              [
+                "Unsure 4",
+                "BUTTON",
+                "true",
+                false
+              ],
+              [
+                "1 Incorrect",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "2 Too risky",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "3 Not allowed",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "4 Other",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Cancel",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "24 of 32",
+            null
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        }
+      ]
+    },
+    {
+      "dir": "queue",
+      "dates": [
+        "2026-12-31T09:43:41.032Z",
+        "2026-12-31T09:48:24.123Z"
+      ],
+      "steps": [
+        {
+          "label": "initial",
+          "focus": [
+            "",
+            ""
+          ],
+          "state": [
+            "",
+            [
+              [
+                "Unsure 4",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "Approve A",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Edit E",
+                "BUTTON",
+                null,
+                true
+              ],
+              [
+                "Reject R",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Skip S",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "24 of 32",
+            null
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "merge",
+          "focus": [
+            "Merge #511 – retries for webhook delivery. Code change, high risk, 41% confidence, waiting 28m",
+            "Merge #511 – retries for webhook delivery. Code change, high risk, 41% confidence, waiting 28m"
+          ],
+          "state": [
+            "Merge #511 –",
+            [
+              [
+                "Unsure 4",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "Approve A",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Edit E",
+                "BUTTON",
+                null,
+                true
+              ],
+              [
+                "Reject R",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Skip S",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "24 of 32",
+            null
+          ],
+          "tooltip": [
+            true,
+            true
+          ]
+        },
+        {
+          "label": "r",
+          "focus": [
+            "Merge #511 – retries for webhook delivery. Code change, high risk, 41% confidence, waiting 28m",
+            "Merge #511 – retries for webhook delivery. Code change, high risk, 41% confidence, waiting 28m"
+          ],
+          "state": [
+            "Merge #511 –",
+            [
+              [
+                "Unsure 4",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "1 Incorrect",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "2 Too risky",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "3 Not allowed",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "4 Other",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Cancel",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "24 of 32",
+            null
+          ],
+          "tooltip": [
+            true,
+            true
+          ]
+        },
+        {
+          "label": "2",
+          "focus": [
+            "Redline §7.2 Limitation of liability. Contract clause, high risk, 58% confidence, waiting 18m",
+            "Redline §7.2 Limitation of liability. Contract clause, high risk, 58% confidence, waiting 18m"
+          ],
+          "state": [
+            "Redline §7.2",
+            [
+              [
+                "Undo Z",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Unsure 3",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "Approve A",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Edit E",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Reject R",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Skip S",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "25 of 32",
+            [
+              "Rejected · Too risky"
+            ]
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "reason",
+          "focus": [
+            "Redline §7.2 Limitation of liability. Contract clause, high risk, 58% confidence, waiting 18m",
+            "Redline §7.2 Limitation of liability. Contract clause, high risk, 58% confidence, waiting 18m"
+          ],
+          "state": [
+            "Redline §7.2",
+            [
+              [
+                "Undo Z",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Unsure 3",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "Approve A",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Edit E",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Reject R",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Skip S",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "25 of 32",
+            [
+              "Rejected · Too risky"
+            ]
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "z",
+          "focus": [
+            "Merge #511 – retries for webhook delivery. Code change, high risk, 41% confidence, waiting 28m",
+            "Merge #511 – retries for webhook delivery. Code change, high risk, 41% confidence, waiting 28m"
+          ],
+          "state": [
+            "Merge #511 –",
+            [
+              [
+                "Unsure 4",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "Approve A",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Edit E",
+                "BUTTON",
+                null,
+                true
+              ],
+              [
+                "Reject R",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Skip S",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "24 of 32",
+            null
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "undo",
+          "focus": [
+            "Merge #511 – retries for webhook delivery. Code change, high risk, 41% confidence, waiting 28m",
+            "Merge #511 – retries for webhook delivery. Code change, high risk, 41% confidence, waiting 28m"
+          ],
+          "state": [
+            "Merge #511 –",
+            [
+              [
+                "Unsure 4",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "Approve A",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Edit E",
+                "BUTTON",
+                null,
+                true
+              ],
+              [
+                "Reject R",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Skip S",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "24 of 32",
+            null
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "refund",
+          "focus": [
+            "Refund order #4821 for Maya Chen. Refund, medium risk, 62% confidence, waiting 9m",
+            "Refund order #4821 for Maya Chen. Refund, medium risk, 62% confidence, waiting 9m"
+          ],
+          "state": [
+            "Refund order",
+            [
+              [
+                "Unsure 4",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "Approve A",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Edit E",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Reject R",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Skip S",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "24 of 32",
+            null
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "e",
+          "focus": [
+            "Proposal",
+            "Proposal"
+          ],
+          "state": [
+            "Proposal",
+            [
+              [
+                "Unsure 4",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "Amount",
+                "INPUT",
+                null,
+                false
+              ],
+              [
+                "Order",
+                "INPUT",
+                null,
+                false
+              ],
+              [
+                "Card",
+                "INPUT",
+                null,
+                false
+              ],
+              [
+                "Proposal",
+                "TEXTAREA",
+                null,
+                false
+              ],
+              [
+                "Approve with edits ⌘↵",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Cancel Esc",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "24 of 32",
+            null
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "approveEdit",
+          "focus": [
+            "Review center 25 of 32 reviewed oldest 28m Approved with edits Undo Z All 7 High risk 2 Unsure 3 Merge #511 – retries fo",
+            "Review center 25 of 32 reviewed · oldest 28m Approved with edits ↶ Undo Z All 7 High risk 2 Unsure 3 ❀ Merge #511 – retr"
+          ],
+          "state": [
+            "Review cente",
+            [
+              [
+                "Undo Z",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Unsure 3",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "Approve A",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Edit E",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Reject R",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Skip S",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "25 of 32",
+            [
+              "Approved with edits"
+            ]
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "edited",
+          "focus": [
+            "Review center 25 of 32 reviewed oldest 28m Approved with edits Undo Z All 7 High risk 2 Unsure 3 Merge #511 – retries fo",
+            "Review center 25 of 32 reviewed · oldest 28m Approved with edits ↶ Undo Z All 7 High risk 2 Unsure 3 ❀ Merge #511 – retr"
+          ],
+          "state": [
+            "Review cente",
+            [
+              [
+                "Undo Z",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Unsure 3",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "Approve A",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Edit E",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Reject R",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Skip S",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "25 of 32",
+            [
+              "Approved with edits"
+            ]
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "undoClick",
+          "focus": [
+            "Review center 24 of 32 reviewed oldest 28m All 8 High risk 2 Unsure 4 Merge #511 – retries for webhook delivery 28m Code",
+            "Review center 24 of 32 reviewed · oldest 28m All 8 High risk 2 Unsure 4 ❀ Merge #511 – retries for webhook delivery Code"
+          ],
+          "state": [
+            "Review cente",
+            [
+              [
+                "Unsure 4",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "Approve A",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Edit E",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Reject R",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Skip S",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "24 of 32",
+            null
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "skip",
+          "focus": [
+            "Skip S",
+            "Skip S"
+          ],
+          "state": [
+            "Skip S",
+            [
+              [
+                "Unsure 4",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "Approve A",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Edit E",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Reject R",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Skip S",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "24 of 32",
+            null
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "ArrowUp",
+          "focus": [
+            "Skip S",
+            "Skip S"
+          ],
+          "state": [
+            "Skip S",
+            [
+              [
+                "Unsure 4",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "Approve A",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Edit E",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Reject R",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Skip S",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "24 of 32",
+            null
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "a",
+          "focus": [
+            "Skip S",
+            "Skip S"
+          ],
+          "state": [
+            "Skip S",
+            [
+              [
+                "Undo Z",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Unsure 3",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "Approve A",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Edit E",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Reject R",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Skip S",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "25 of 32",
+            [
+              "Approved"
+            ]
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        },
+        {
+          "label": "approve",
+          "focus": [
+            "Skip S",
+            "Skip S"
+          ],
+          "state": [
+            "Skip S",
+            [
+              [
+                "Undo Z",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Unsure 3",
+                "BUTTON",
+                "false",
+                false
+              ],
+              [
+                "Approve A",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Edit E",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Reject R",
+                "BUTTON",
+                null,
+                false
+              ],
+              [
+                "Skip S",
+                "BUTTON",
+                null,
+                false
+              ]
+            ],
+            "25 of 32",
+            [
+              "Approved"
+            ]
+          ],
+          "tooltip": [
+            false,
+            false
+          ]
+        }
+      ]
+    }
+  ]
+}
