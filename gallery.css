@@ -35443,3 +35443,94 @@ main.wrap > footer {
 @keyframes insDrift {from{transform:translate3d(0,0,0)}to{transform:translate3d(40%,-24%,0)}}
 
 .xu :is(.layout226,.layout227,.layout228,.layout229,.layout230) [aria-label="Pinned"] .costMember .xbtn:first-child {padding-left:6px}
+
+/* Revenue dashboard #231 */
+.xu .xdesktop .insRevenue{
+ display:grid;grid-template-rows:25px 96px 326px 300px;gap:11px;min-height:100%;padding:16px 23px 16px 13px;color:var(--sec-mid,var(--muted));font-size:11.7px;
+ & .insBar{gap:6px;margin-inline:3px -3px}
+ & .insBar button.insOutline:not([aria-haspopup]){width:62px;color:var(--ink);height:22px;font-size:11px}
+ & .insBar>button:last-child{width:89px;color:var(--card);background:var(--ink);height:22px;font-size:11px}
+ & [role=menu] button {width:100%;color:var(--ink)}
+ & .revMetrics,& .revCenter,& .revBottom{display:grid;gap:11px;min-height:0}
+ & .revMetrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+ & .revCenter{grid-template-columns:2.28fr 1fr}
+ & .revBottom{grid-template-columns:repeat(3,minmax(0,1fr))}
+ & :is(.revMetrics,.revCenter,.revBottom)>div {box-shadow:var(--sh);border-radius:11px;position:relative;padding:13px 14px}
+ & .revCard{animation:secSectionIn .42s linear both}
+ & strong{color:var(--ink);display:block;font-size:21px;letter-spacing:-.025em;line-height:32px;font-weight:500;margin-bottom:3px}
+ & .revChange{background:#00a64b11;color:#079951;display:inline-block;border-radius:4px;padding:2px 5px;font-size:10px;font-weight:500}
+ & .revenueBars{position:absolute;right:14px;bottom:14px;display:flex;width:96px;height:21px;justify-content:space-around;align-items:flex-end}
+ & .revenueBars>div{background:#bbb;border-radius:3px 3px 0 0;width:5px;animation:revenueGrow .7s cubic-bezier(.2,1,.4,1) both;transform-origin:bottom}
+ & .revPlot {position:absolute;inset:94px 14px 69px 41px;font-size:10px;color:var(--muted);background:linear-gradient(#8881 1px,transparent 1px) 0 0/100% 50%;border-bottom:1px solid #8881}
+ & .revChart1 .revPlot,& .revChart2 .revPlot {bottom:68px;top:94px;margin-left:4px}
+ & .revChart2 .revPlot {margin-left:8px}
+ & .revPlot [role=group]{height:100%}
+ & .revPlot svg{display:block}
+ & .revPlot svg {animation:revenueDraw 1.1s cubic-bezier(.22,1,.36,1) both}
+ & .revLabels{position:absolute;right:calc(100% + 9px);top:-7px;bottom:-7px;display:flex;flex-direction:column;justify-content:space-between;text-align:right}
+ & .revDates {display:flex;justify-content:space-between;padding-top:8px}
+ & .revFooter {position:absolute;bottom:0;left:0;right:0;height:33px;padding:7px 14px;border-top:1px solid #8882;font-size:11px;color:var(--muted)}
+ & .revPlot [role=status]{position:absolute;top:-7px;background:var(--card);padding:10px 11px;border-radius:8px;width:134px;box-shadow:0 2px 17px #0002;pointer-events:none;z-index:2;font-size:11px}
+ & .revPlot [role=status] div {display:flex;align-items:center;gap:5px;margin-top:4px}
+ & .revPlot [role=status] div span {width:6px;height:6px;border-radius:50%}
+ & b {font-weight:500;color:var(--ink)}
+ & .revPlot [role=status] b:last-child {margin-left:auto}
+ & .revMarker{position:absolute;inset-block:0;width:1px;background:#8884;pointer-events:none}
+ & .revMarker span {position:absolute;left:-3px;width:7px;height:7px;border-radius:50%;box-shadow:0 0 0 2px var(--card)}
+ & .revBreakdown>div {display:flex;height:34px;align-items:center;gap:10px;margin:0 -6px;padding-inline:7px;border-radius:6px}
+ & .revBreakdown>div:first-child {margin-top:10px}
+ & .revBreakdown>div:nth-child(even){background:#8881}
+ & .revBreakdown b {margin-left:auto}
+ & .revProducts>div{margin-top:12px}
+ & .revProducts b {float:right}
+ & .revProducts span{display:block;margin-top:6px;background:#42a9ff;height:5px;border-radius:4px}
+}
+@keyframes revenueGrow{from{transform:scaleY(0)}}
+@keyframes revenueDraw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+/* Sales CRM #239 */
+.xu .xdesktop .insCRM {
+ padding:16px 19px 18px 10px;display:flex;flex-direction:column;font-size:11.7px;
+ & .insBar {gap:4px}
+ & .insBar>:first-child{margin-right:0}
+ & .crmTitle {height:25px;gap:2px;padding-left:7px}
+ & .crmTitle>span{display:flex;align-items:center;color:var(--muted);gap:7px}
+ & .crmTitle .insOutline {box-shadow:none;font-weight:500}
+ & .crmTitle>button {font-size:17px;color:var(--muted);width:24px;height:23px}
+ & .crmTitle [role=menu]{left:0;right:auto}
+ & .crmTabs{height:51px}
+ & .crmTabs>button{width:25px;color:var(--muted)}
+ & .crmTabs [role=tablist]{gap:4px;margin-left:16px}
+ & .crmTabs [role=tab] {height:29px;gap:8px;border-radius:6px}
+ & .crmTabs [role=tab][aria-selected=true]{color:var(--ink);font-weight:500;background:var(--hover)}
+ & .crmBadge {width:16px;height:16px;border-radius:4px;display:grid;place-items:center;color:white;font-size:10px;font-weight:600}
+ & .crmTable {flex:1;box-shadow:var(--sh);border-radius:11px;color:var(--sec-mid,var(--muted));animation:secSectionIn .38s linear both}
+ & [role=grid]{outline:none;user-select:none}
+ & [role=row]{display:grid;grid-template-columns:var(--crmTracks);height:36.1px;border-bottom:1px solid #8882}
+ & [role=row]:first-child{height:32.5px}
+ & [role=row]:hover:not(:first-child){background:#8881}
+ & [role=row][data-selected=true]{background:#2e80ff10}
+ & [role=gridcell],& [role=columnheader]{display:flex;position:relative;align-items:center;gap:8px;min-width:0;white-space:nowrap;padding:0 10px}
+ & [role=gridcell]:nth-child(2){color:var(--ink);font-weight:500}
+ & [role=columnheader]{padding:0 5.5px}
+ & [role=columnheader]>button:not([role]){justify-content:start;padding:0 5px;width:100%;font-size:11px;font-weight:500}
+ & [role=gridcell]:first-child,& [role=columnheader]:first-child{justify-content:center;padding:0}
+ & [role=checkbox]{width:13px;height:13px;box-shadow:inset 0 0 0 1px #8884;border-radius:3px}
+ & [role=checkbox]:not([aria-checked=false]){color:white;background:var(--blue)}
+ & [role=gridcell][aria-selected=true]{box-shadow:inset 0 0 0 1.5px var(--blue);background:#2e80ff05}
+ & [role=gridcell] a{text-decoration:underline;text-decoration-color:#8885;text-underline-offset:3px;color:inherit}
+ & [role=gridcell] input:not([type]){padding:0;background:transparent;border:none;border-radius:0;box-shadow:none;color:inherit;font:inherit;width:100%;outline:none}
+ & .crmTag {font-size:11px;font-weight:500;padding:1px 6px;border-radius:4px;background:#8882;line-height:15px}
+ & .crmTag:is([data-value=Planning],[data-value=CRM],[data-value=Qualified]){color:#1883e9;background:#1883e915}
+ & .crmTag:is([data-value=Design],[data-value=Lost],[data-value="At risk"]){color:#ed258e;background:#ed258e15}
+ & .crmTag:is([data-value=Payments],[data-value=Proposal]){color:#9940fa;background:#9940fa15}
+ & .crmTag:is([data-value=E-commerce],[data-value=Negotiation],[data-value=Watch]){color:#a57900;background:#faa40020}
+ & .crmTag:is([data-value=Won],[data-value=Healthy]){color:#02a051;background:#02a05115}
+ & [role=listbox] {position:absolute;top:100%;left:0;z-index:8;background:var(--card);min-width:150px;border-radius:9px;box-shadow:var(--sh),0 12px 25px #0002;padding:5px}
+ & [role=option]{padding:5px;border-radius:5px;cursor:pointer}
+ & [role=option][data-active=true]{background:var(--hover)}
+ & .crmContact {height:21px;width:21px;border-radius:50%;background:#7b69ff26;color:#6143be;display:grid;place-items:center;font-size:9px}
+ & .crmEnd {display:flex;align-items:center;gap:10px;height:40px;padding:0 15px}
+ & .crmEnd .crmAdd {width:83px;margin-left:-7px}
+ & .crmEnd span{margin-left:auto;font-size:11px;color:var(--muted)}
+ & .crmNone{text-align:center;padding:16px}
+}

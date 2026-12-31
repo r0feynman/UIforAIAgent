@@ -23318,6 +23318,7 @@ function Conversation({ i }) {
 }
 import { Settings } from "./settings";
 import { BrandRegions, PromptExplorer } from "./insights";
+import { Revenue, SalesCRM } from "./revenue-crm";
 function Config({ i }) {
   if (i === 263) return <SecuritySettings />;
   return <Settings key={i} i={i} G={G} />;
@@ -23332,9 +23333,11 @@ function DeskBody({ i, v, S }) {
   if (i === 252) return <Setup />;
   if (i === 238) return <BrandRegions G={G}/>;
   if (i === 253) return <PromptExplorer G={G}/>;
-  if ([239, 242, 243, 245, 247, 252, 254].includes(i))
+  if (i === 231) return <Revenue G={G}/>;
+  if (i === 239) return <SalesCRM G={G}/>;
+  if ([242, 243, 245, 247, 252, 254].includes(i))
     return <Pages i={i} />;
-  if ([199, 204, 205, 207, 214, 215, 216, 222, 223, 224, 231, 241].includes(i))
+  if ([199, 204, 205, 207, 214, 215, 216, 222, 223, 224, 241].includes(i))
     return <Dashboard i={i} />;
   if ([203, 208, 246].includes(i)) return <BoardPlus i={i} />;
   if (i === 211 || i === 221)
@@ -23787,7 +23790,7 @@ function Screen({ i }) {
         {(page !== i ||
           (!settings &&
             page !== 265 &&
-            page !== 238 && page !== 253 &&
+            ![231,238,239,253].includes(page) &&
             page !== 236 &&
             page !== 237 &&
             !(i >= 226 && i <= 230))) && (
@@ -23824,7 +23827,7 @@ function Screen({ i }) {
           c="xcontent"
           s={{
             padding:
-              chat || page === 265 || page === 253 || page === 238
+              chat || [231,238,239,253,265].includes(page)
                 ? 0
                 : panel
                   ? "16px 22px"

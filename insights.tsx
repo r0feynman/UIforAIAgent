@@ -293,7 +293,16 @@ export function Popup({
               }}
             >
               {label}
-              {selected?.[j] && <span aria-hidden="true">✓</span>}
+              {selected?.[j] && (
+                <svg
+                  aria-hidden="true"
+                  width="12"
+                  height="12"
+                  viewBox="0 0 12 12"
+                >
+                  <path d="M1 6l3 3 7-7" stroke="currentColor" fill="none" />
+                </svg>
+              )}
             </button>
           ))}
         </div>

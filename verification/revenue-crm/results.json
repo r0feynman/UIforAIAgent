@@ -1,0 +1,1622 @@
+{
+  "231": {
+    "url": "https://www.affectui.com/screens/analytics",
+    "when": "2026-12-31T07:31:58.218Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      558.75
+    ],
+    "pixelDifference": 9.74,
+    "controls": 13,
+    "maxDelta": 2.84,
+    "observations": 36,
+    "animations": 0,
+    "checks": {
+      "save": true,
+      "export": true,
+      "Last 7 days totals": [
+        "$96,412",
+        "12.5%",
+        "2,847",
+        "8.2%",
+        "3.24%",
+        "0.4%",
+        "1.8%",
+        "0.3%"
+      ],
+      "Last 7 days first 4": "Mon,Mar3Organic$4.2kPaidads$3.6kReferral$1.8kEmail$1.2k",
+      "Last 7 days chart 4": [
+        "Mon,Mar3Organic$4.2kPaidads$3.6kReferral$1.8kEmail$1.2k",
+        "Tue,Mar4Organic$4.7kPaidads$3.3kReferral$2.3kEmail$1.1k",
+        "Wed,Mar5Paidads$4.4kOrganic$3.9kReferral$2kEmail$1.7k",
+        "Thu,Mar6Paidads$4.8kOrganic$4.6kEmail$2.1kReferral$1.5k",
+        "Fri,Mar7Organic$5.4kPaidads$4kReferral$2.4kEmail$1.6k",
+        "Sat,Mar8Organic$5.1kPaidads$4.5kReferral$2.2kEmail$1.3k",
+        "Sun,Mar9Organic$5.9kPaidads$4.2kReferral$2.7kEmail$1.5k"
+      ],
+      "Last 7 days hover 4": "Thu,Mar6Paidads$4.8kOrganic$4.6kEmail$2.1kReferral$1.5k",
+      "Last 7 days first 5": "Mon,Mar3Thisweek1.8kLastweek1.6k",
+      "Last 7 days chart 5": [
+        "Mon,Mar3Thisweek1.8kLastweek1.6k",
+        "Tue,Mar4Thisweek2.1kLastweek1.7k",
+        "Wed,Mar5Thisweek2kLastweek1.9k",
+        "Thu,Mar6Thisweek2.5kLastweek1.8k",
+        "Fri,Mar7Thisweek2.7kLastweek2k",
+        "Sat,Mar8Thisweek2.4kLastweek1.9k",
+        "Sun,Mar9Thisweek3kLastweek2.1k"
+      ],
+      "Last 7 days hover 5": "Thu,Mar6Thisweek2.5kLastweek1.8k",
+      "Last 7 days first 6": "Mon,Mar3Thisweek$118Lastweek$112",
+      "Last 7 days chart 6": [
+        "Mon,Mar3Thisweek$118Lastweek$112",
+        "Tue,Mar4Thisweek$124Lastweek$115",
+        "Wed,Mar5Thisweek$121Lastweek$119",
+        "Thu,Mar6Thisweek$132Lastweek$117",
+        "Fri,Mar7Thisweek$129Lastweek$121",
+        "Sat,Mar8Thisweek$137Lastweek$120",
+        "Sun,Mar9Thisweek$141Lastweek$124"
+      ],
+      "Last 7 days hover 6": "Thu,Mar6Thisweek$132Lastweek$117",
+      "Last 30 days menu": [
+        "Last 7 days",
+        "Last 30 days",
+        "Last 90 days"
+      ],
+      "Last 30 days focus": "Last 30 days",
+      "Last 30 days totals": [
+        "$414,572",
+        "12.5%",
+        "5,904",
+        "8.2%",
+        "3.28%",
+        "0.4%",
+        "1.8%",
+        "0.3%"
+      ],
+      "Last 30 days first 4": "Feb9Organic$18.1kPaidads$16.7kReferral$8.4kEmail$5.2k",
+      "Last 30 days chart 4": [
+        "Feb9Organic$18.1kPaidads$16.7kReferral$8.4kEmail$5.2k",
+        "Feb14Organic$22kPaidads$14.7kReferral$9.4kEmail$4.3k",
+        "Feb19Paidads$17.3kOrganic$16.4kReferral$8kEmail$7.4k",
+        "Feb24Paidads$20.3kOrganic$18.1kEmail$9.8kReferral$6.9k",
+        "Mar1Organic$24.3kPaidads$18.7kReferral$10.9kEmail$6.7k",
+        "Mar5Organic$23.5kPaidads$19.2kReferral$8.7kEmail$5.2k",
+        "Mar9Organic$23.8kPaidads$16.5kReferral$11.2kEmail$6.8k"
+      ],
+      "Last 30 days hover 4": "Feb24Paidads$20.3kOrganic$18.1kEmail$9.8kReferral$6.9k",
+      "Last 30 days first 5": "Feb9Thisweek7.8kLastweek7.6k",
+      "Last 30 days chart 5": [
+        "Feb9Thisweek7.8kLastweek7.6k",
+        "Feb14Thisweek10kLastweek7.7k",
+        "Feb19Thisweek8.2kLastweek7.4k",
+        "Feb24Thisweek9.8kLastweek7.6k",
+        "Mar1Thisweek12.2kLastweek9.4k",
+        "Mar5Thisweek11kLastweek8.3k",
+        "Mar9Thisweek11.9kLastweek8.2k"
+      ],
+      "Last 30 days hover 5": "Feb24Thisweek9.8kLastweek7.6k",
+      "Last 30 days first 6": "Feb9Thisweek$118Lastweek$112",
+      "Last 30 days chart 6": [
+        "Feb9Thisweek$118Lastweek$112",
+        "Feb14Thisweek$124Lastweek$115",
+        "Feb19Thisweek$121Lastweek$119",
+        "Feb24Thisweek$132Lastweek$117",
+        "Mar1Thisweek$129Lastweek$121",
+        "Mar5Thisweek$137Lastweek$120",
+        "Mar9Thisweek$141Lastweek$124"
+      ],
+      "Last 30 days hover 6": "Feb24Thisweek$132Lastweek$117",
+      "Last 90 days menu": [
+        "Last 7 days",
+        "Last 30 days",
+        "Last 90 days"
+      ],
+      "Last 90 days focus": "Last 90 days",
+      "Last 90 days totals": [
+        "$1,243,715",
+        "12.5%",
+        "10,225",
+        "8.2%",
+        "3.38%",
+        "0.4%",
+        "1.9%",
+        "0.3%"
+      ],
+      "Last 90 days first 4": "Dec10Organic$54.2kPaidads$50kReferral$25.1kEmail$15.7k",
+      "Last 90 days chart 4": [
+        "Dec10Organic$54.2kPaidads$50kReferral$25.1kEmail$15.7k",
+        "Dec25Organic$66kPaidads$44.2kReferral$28.3kEmail$12.9k",
+        "Jan9Paidads$51.9kOrganic$49.2kReferral$24kEmail$22.2k",
+        "Jan24Paidads$60.9kOrganic$54.4kEmail$29.5kReferral$20.6k",
+        "Feb8Organic$72.8kPaidads$56.2kReferral$32.6kEmail$20k",
+        "Feb23Organic$70.5kPaidads$57.7kReferral$26.1kEmail$15.4k",
+        "Mar9Organic$71.3kPaidads$49.4kReferral$33.7kEmail$20.4k"
+      ],
+      "Last 90 days hover 4": "Jan24Paidads$60.9kOrganic$54.4kEmail$29.5kReferral$20.6k",
+      "Last 90 days first 5": "Dec10Thisweek23.5kLastweek22.9k",
+      "Last 90 days chart 5": [
+        "Dec10Thisweek23.5kLastweek22.9k",
+        "Dec25Thisweek30.1kLastweek23k",
+        "Jan9Thisweek24.7kLastweek22.2k",
+        "Jan24Thisweek29.3kLastweek22.7k",
+        "Feb8Thisweek36.5kLastweek28.3k",
+        "Feb23Thisweek33kLastweek24.9k",
+        "Mar9Thisweek35.7kLastweek24.7k"
+      ],
+      "Last 90 days hover 5": "Jan24Thisweek29.3kLastweek22.7k",
+      "Last 90 days first 6": "Dec10Thisweek$118Lastweek$112",
+      "Last 90 days chart 6": [
+        "Dec10Thisweek$118Lastweek$112",
+        "Dec25Thisweek$124Lastweek$115",
+        "Jan9Thisweek$121Lastweek$119",
+        "Jan24Thisweek$132Lastweek$117",
+        "Feb8Thisweek$129Lastweek$121",
+        "Feb23Thisweek$137Lastweek$120",
+        "Mar9Thisweek$141Lastweek$124"
+      ],
+      "Last 90 days hover 6": "Jan24Thisweek$132Lastweek$117"
+    },
+    "effects": {},
+    "geometry": [
+      [
+        "Last 7 days",
+        -1.48,
+        -0.11,
+        -0.04,
+        -0.19
+      ],
+      [
+        "Export",
+        -1.12,
+        -0.32,
+        -0.53,
+        0.23
+      ],
+      [
+        "Save as report",
+        -1.26,
+        -0.32,
+        -0.16,
+        0.23
+      ],
+      [
+        "Gross revenue by day – use the arrow keys to read the values",
+        -1.05,
+        -0.45,
+        0.33,
+        0.78
+      ],
+      [
+        "Active customers by day – use the arrow keys to read the values",
+        -1.04,
+        -0.45,
+        0.33,
+        0.78
+      ],
+      [
+        "Conversion by day – use the arrow keys to read the values",
+        -1.03,
+        -0.45,
+        0.33,
+        0.78
+      ],
+      [
+        "Refund rate by day – use the arrow keys to read the values",
+        -1,
+        -0.45,
+        0.33,
+        0.78
+      ],
+      [
+        "Revenue by channel – use the arrow keys to read the values",
+        -1.44,
+        0.22,
+        0.92,
+        -0.34
+      ],
+      [
+        "Mon, Mar 3 Organic $4.2k Paid ads $3.6k Referral $1.8k Email $1.2k",
+        -1.88,
+        0.37,
+        -0.33,
+        2.84
+      ],
+      [
+        "Sessions over time – use the arrow keys to read the values",
+        -0.55,
+        0.4,
+        -0.14,
+        -0.16
+      ],
+      [
+        "Mon, Mar 3 This week 1.8k Last week 1.6k",
+        -0.99,
+        0.55,
+        -0.33,
+        0.51
+      ],
+      [
+        "Average order value – use the arrow keys to read the values",
+        -1.01,
+        0.4,
+        0.32,
+        -0.16
+      ],
+      [
+        "Mon, Mar 3 This week $118 Last week $112",
+        -1.44,
+        0.55,
+        -0.33,
+        0.51
+      ]
+    ]
+  },
+  "239": {
+    "url": "https://www.affectui.com/screens/crm",
+    "when": "2026-12-31T07:31:58.223Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      558.75
+    ],
+    "pixelDifference": 8.95,
+    "controls": 140,
+    "maxDelta": 2.23,
+    "observations": 26,
+    "animations": 0,
+    "checks": {
+      "roles": [
+        "Head of Sales",
+        "Account executive",
+        "Partner manager"
+      ],
+      "chosen": 1,
+      "star": 1,
+      "New view": true,
+      "All views": true,
+      "Deals": [
+        "",
+        "Notion – Team plan",
+        "Negotiation",
+        "$48,000",
+        "70%",
+        "Apr 12",
+        "Mara Klein",
+        "",
+        "Linear – Team plan",
+        "Proposal",
+        "$12,500",
+        "50%",
+        "Apr 30",
+        "Jonas Weber",
+        "",
+        "Figma – Enterprise plan",
+        "Won",
+        "$86,000",
+        "100%",
+        "Mar 2",
+        "Mara Klein",
+        "",
+        "Stripe – Enterprise plan",
+        "Qualified",
+        "$124,000",
+        "30%",
+        "May 15",
+        "Lea Braun",
+        "",
+        "Shopify – Team plan",
+        "New",
+        "$9,800",
+        "10%",
+        "Jun 1",
+        "Jonas Weber",
+        "",
+        "Vercel – Enterprise plan",
+        "Proposal",
+        "$62,000",
+        "50%",
+        "Apr 18",
+        "Lea Braun",
+        "",
+        "Airtable – Team plan",
+        "Qualified",
+        "$37,500",
+        "30%",
+        "May 3",
+        "Mara Klein",
+        "",
+        "HubSpot – Team plan",
+        "New",
+        "$21,000",
+        "10%",
+        "Jun 20",
+        "Tom Fischer",
+        "",
+        "ClickUp – Team plan",
+        "Lost",
+        "$6,400",
+        "0%",
+        "Feb 28",
+        "Tom Fischer",
+        "",
+        "Webflow – Team plan",
+        "Negotiation",
+        "$18,900",
+        "70%",
+        "Apr 25",
+        "Lea Braun"
+      ],
+      "Contacts": [
+        "",
+        "NH Nina Hartmann",
+        "Notion",
+        "Founder",
+        "nina@notion.so",
+        "Mara Klein",
+        "Today",
+        "",
+        "OH Omar Haddad",
+        "Linear",
+        "Head of Ops",
+        "omar@linear.app",
+        "Jonas Weber",
+        "Yesterday",
+        "",
+        "SL Sofia Lind",
+        "Figma",
+        "VP Sales",
+        "sofia@figma.com",
+        "Mara Klein",
+        "Mar 6",
+        "",
+        "DO Daniel Okafor",
+        "Stripe",
+        "Procurement",
+        "daniel@stripe.com",
+        "Lea Braun",
+        "Mar 5",
+        "",
+        "CW Clara Wenzel",
+        "Shopify",
+        "Head of Design",
+        "clara@shopify.com",
+        "Jonas Weber",
+        "Mar 4",
+        "",
+        "RM Ravi Mehta",
+        "Vercel",
+        "Founder",
+        "ravi@vercel.com",
+        "Lea Braun",
+        "Mar 3",
+        "",
+        "ER Elena Rossi",
+        "Airtable",
+        "Head of Ops",
+        "elena@airtable.com",
+        "Mara Klein",
+        "Mar 1",
+        "",
+        "JB Jakob Berg",
+        "HubSpot",
+        "VP Sales",
+        "jakob@hubspot.com",
+        "Tom Fischer",
+        "Feb 27",
+        "",
+        "MT Mei Tanaka",
+        "ClickUp",
+        "Procurement",
+        "mei@clickup.com",
+        "Tom Fischer",
+        "Feb 25",
+        "",
+        "LM Lucas Moreau",
+        "Webflow",
+        "Head of Design",
+        "lucas@webflow.com",
+        "Lea Braun",
+        "Feb 24"
+      ],
+      "Renewals": [
+        "",
+        "Notion",
+        "Business",
+        "53",
+        "$48,000",
+        "May 1",
+        "Healthy",
+        "Mara Klein",
+        "",
+        "Linear",
+        "Team",
+        "14",
+        "$12,500",
+        "Jun 14",
+        "Healthy",
+        "Jonas Weber",
+        "",
+        "Figma",
+        "Enterprise",
+        "96",
+        "$86,000",
+        "Jul 3",
+        "At risk",
+        "Mara Klein",
+        "",
+        "Stripe",
+        "Enterprise",
+        "138",
+        "$124,000",
+        "Aug 22",
+        "Healthy",
+        "Lea Braun",
+        "",
+        "Shopify",
+        "Team",
+        "11",
+        "$9,800",
+        "Sep 9",
+        "Watch",
+        "Jonas Weber",
+        "",
+        "Vercel",
+        "Enterprise",
+        "69",
+        "$62,000",
+        "Oct 1",
+        "Healthy",
+        "Lea Braun",
+        "",
+        "Airtable",
+        "Business",
+        "42",
+        "$37,500",
+        "Nov 18",
+        "Healthy",
+        "Mara Klein",
+        "",
+        "HubSpot",
+        "Business",
+        "23",
+        "$21,000",
+        "Dec 5",
+        "At risk",
+        "Tom Fischer",
+        "",
+        "ClickUp",
+        "Team",
+        "7",
+        "$6,400",
+        "Jan 12",
+        "Healthy",
+        "Tom Fischer",
+        "",
+        "Webflow",
+        "Business",
+        "21",
+        "$18,900",
+        "Feb 2",
+        "Watch",
+        "Lea Braun"
+      ],
+      "Company CRM": [
+        "",
+        "Notion",
+        "Productivity",
+        "notion.so",
+        "Mara Klein",
+        "48,000",
+        "Negotiation",
+        "Today",
+        "",
+        "Linear",
+        "Planning",
+        "linear.app",
+        "Jonas Weber",
+        "12,500",
+        "Proposal",
+        "Yesterday",
+        "",
+        "Figma",
+        "Design",
+        "figma.com",
+        "Mara Klein",
+        "86,000",
+        "Won",
+        "Mar 6",
+        "",
+        "Stripe",
+        "Payments",
+        "stripe.com",
+        "Lea Braun",
+        "124,000",
+        "Qualified",
+        "Mar 5",
+        "",
+        "Shopify",
+        "E-commerce",
+        "shopify.com",
+        "Jonas Weber",
+        "9,800",
+        "New",
+        "Mar 4",
+        "",
+        "Vercel",
+        "Developer Tools",
+        "vercel.com",
+        "Lea Braun",
+        "62,000",
+        "Proposal",
+        "Mar 3",
+        "",
+        "Airtable",
+        "Productivity",
+        "airtable.com",
+        "Mara Klein",
+        "37,500",
+        "Qualified",
+        "Mar 1",
+        "",
+        "HubSpot",
+        "CRM",
+        "hubspot.com",
+        "Tom Fischer",
+        "21,000",
+        "New",
+        "Feb 27",
+        "",
+        "ClickUp",
+        "Planning",
+        "clickup.com",
+        "Tom Fischer",
+        "6,400",
+        "Lost",
+        "Feb 25",
+        "",
+        "Webflow",
+        "Design",
+        "webflow.com",
+        "Lea Braun",
+        "18,900",
+        "Negotiation",
+        "Feb 24"
+      ],
+      "ArrowRight": [
+        "Company CRM",
+        "Notion"
+      ],
+      "ArrowDown": [
+        "Company CRM",
+        "Linear"
+      ],
+      "Enter": [
+        "Company",
+        ""
+      ],
+      "Escape": [
+        "Company CRM",
+        "Linear"
+      ],
+      "End": [
+        "Company CRM",
+        "Yesterday"
+      ],
+      "Home": [
+        "Company CRM",
+        "Linear"
+      ],
+      "edit": "Notion",
+      "reverted": "Notion",
+      "commit": 1,
+      "options": [
+        "Productivity",
+        "Planning",
+        "Design",
+        "Payments",
+        "E-commerce",
+        "Developer Tools",
+        "CRM"
+      ],
+      "changed": "Design",
+      "sorted": "6,400",
+      "selected": 1,
+      "add": "Company",
+      "added": 1,
+      "removed": 0,
+      "all": 11
+    },
+    "effects": {},
+    "geometry": [
+      [
+        "Head of Sales",
+        -0.5,
+        -0.73,
+        0.65,
+        1.05
+      ],
+      [
+        "Add to favorites",
+        -2.2,
+        -0.04,
+        0.36,
+        -0.32
+      ],
+      [
+        "New view",
+        -1.75,
+        1.19,
+        -0.19,
+        -0.19
+      ],
+      [
+        "All views",
+        -1.68,
+        1.19,
+        -0.19,
+        -0.19
+      ],
+      [
+        "Views",
+        -1.16,
+        1.06,
+        0.16,
+        0.07
+      ],
+      [
+        "Company CRM",
+        -1.16,
+        1.06,
+        -0.12,
+        0.07
+      ],
+      [
+        "Deals",
+        -1.01,
+        1.06,
+        -0.27,
+        0.07
+      ],
+      [
+        "Contacts",
+        -1.01,
+        1.06,
+        0,
+        0.07
+      ],
+      [
+        "Renewals",
+        -0.74,
+        1.06,
+        -0.24,
+        0.07
+      ],
+      [
+        "Company Category Domain Owner Value Stage Last contact Notion Productivity notion.so Mara Klein 48,0",
+        -0.51,
+        1.26,
+        -0.21,
+        -1.28
+      ],
+      [
+        "Company CRM",
+        -0.51,
+        1.26,
+        -0.21,
+        -0.43
+      ],
+      [
+        "Company Category Domain Owner Value Stage Last contact Notion Productivity notion.so Mara Klein 48,0",
+        -0.51,
+        1.26,
+        -0.21,
+        -0.43
+      ],
+      [
+        "Company Category Domain Owner Value Stage Last contact",
+        -0.51,
+        0.95,
+        -0.21,
+        0
+      ],
+      [
+        "",
+        -0.51,
+        0.95,
+        -0.07,
+        -0.69
+      ],
+      [
+        "Select all rows",
+        -0.68,
+        0.48,
+        0.25,
+        0.25
+      ],
+      [
+        "Company",
+        -0.59,
+        0.95,
+        -0.03,
+        -0.69
+      ],
+      [
+        "Company",
+        -0.54,
+        0.69,
+        -0.15,
+        -0.19
+      ],
+      [
+        "Category",
+        -0.62,
+        0.95,
+        -0.03,
+        -0.69
+      ],
+      [
+        "Category",
+        -0.57,
+        0.69,
+        -0.14,
+        -0.19
+      ],
+      [
+        "Domain",
+        -0.64,
+        0.95,
+        -0.03,
+        -0.69
+      ],
+      [
+        "Domain",
+        -0.59,
+        0.69,
+        -0.14,
+        -0.19
+      ],
+      [
+        "Owner",
+        -0.67,
+        0.95,
+        -0.02,
+        -0.69
+      ],
+      [
+        "Owner",
+        -0.61,
+        0.69,
+        -0.14,
+        -0.19
+      ],
+      [
+        "Value",
+        -0.69,
+        0.95,
+        -0.02,
+        -0.69
+      ],
+      [
+        "Value",
+        -0.63,
+        0.69,
+        -0.14,
+        -0.19
+      ],
+      [
+        "Stage",
+        -0.72,
+        0.95,
+        -0.02,
+        -0.69
+      ],
+      [
+        "Stage",
+        -0.66,
+        0.69,
+        -0.14,
+        -0.19
+      ],
+      [
+        "Last contact",
+        -0.74,
+        0.95,
+        0.03,
+        -0.69
+      ],
+      [
+        "Last contact",
+        -0.69,
+        0.69,
+        -0.09,
+        -0.19
+      ],
+      [
+        "Notion Productivity notion.so Mara Klein 48,000 Negotiation Today",
+        -0.51,
+        0.95,
+        -0.21,
+        -0.01
+      ],
+      [
+        "",
+        -0.51,
+        0.95,
+        -0.07,
+        -0.7
+      ],
+      [
+        "Select Notion",
+        -0.68,
+        0.46,
+        0.25,
+        0.25
+      ],
+      [
+        "Notion",
+        -0.59,
+        0.95,
+        -0.03,
+        -0.7
+      ],
+      [
+        "Productivity",
+        -0.62,
+        0.95,
+        -0.03,
+        -0.7
+      ],
+      [
+        "notion.so",
+        -0.64,
+        0.95,
+        -0.03,
+        -0.7
+      ],
+      [
+        "notion.so",
+        -1.22,
+        -0.07,
+        -1.67,
+        1.33
+      ],
+      [
+        "Mara Klein",
+        -0.67,
+        0.95,
+        -0.02,
+        -0.7
+      ],
+      [
+        "48,000",
+        -0.69,
+        0.95,
+        -0.02,
+        -0.7
+      ],
+      [
+        "Negotiation",
+        -0.72,
+        0.95,
+        -0.02,
+        -0.7
+      ],
+      [
+        "Today",
+        -0.74,
+        0.95,
+        0.03,
+        -0.7
+      ],
+      [
+        "Linear Planning linear.app Jonas Weber 12,500 Proposal Yesterday",
+        -0.51,
+        0.93,
+        -0.21,
+        -0.01
+      ],
+      [
+        "",
+        -0.51,
+        0.93,
+        -0.07,
+        -0.7
+      ],
+      [
+        "Select Linear",
+        -0.68,
+        0.45,
+        0.25,
+        0.25
+      ],
+      [
+        "Linear",
+        -0.59,
+        0.93,
+        -0.03,
+        -0.7
+      ],
+      [
+        "Planning",
+        -0.62,
+        0.93,
+        -0.03,
+        -0.7
+      ],
+      [
+        "linear.app",
+        -0.64,
+        0.93,
+        -0.03,
+        -0.7
+      ],
+      [
+        "linear.app",
+        -1.22,
+        -0.09,
+        -1.84,
+        1.33
+      ],
+      [
+        "Jonas Weber",
+        -0.67,
+        0.93,
+        -0.02,
+        -0.7
+      ],
+      [
+        "12,500",
+        -0.69,
+        0.93,
+        -0.02,
+        -0.7
+      ],
+      [
+        "Proposal",
+        -0.72,
+        0.93,
+        -0.02,
+        -0.7
+      ],
+      [
+        "Yesterday",
+        -0.74,
+        0.93,
+        0.03,
+        -0.7
+      ],
+      [
+        "Figma Design figma.com Mara Klein 86,000 Won Mar 6",
+        -0.51,
+        0.92,
+        -0.21,
+        -0.01
+      ],
+      [
+        "",
+        -0.51,
+        0.92,
+        -0.07,
+        -0.7
+      ],
+      [
+        "Select Figma",
+        -0.68,
+        0.45,
+        0.25,
+        0.25
+      ],
+      [
+        "Figma",
+        -0.59,
+        0.92,
+        -0.03,
+        -0.7
+      ],
+      [
+        "Design",
+        -0.62,
+        0.92,
+        -0.03,
+        -0.7
+      ],
+      [
+        "figma.com",
+        -0.64,
+        0.92,
+        -0.03,
+        -0.7
+      ],
+      [
+        "figma.com",
+        -1.22,
+        -0.1,
+        -1.68,
+        1.33
+      ],
+      [
+        "Mara Klein",
+        -0.67,
+        0.92,
+        -0.02,
+        -0.7
+      ],
+      [
+        "86,000",
+        -0.69,
+        0.92,
+        -0.02,
+        -0.7
+      ],
+      [
+        "Won",
+        -0.72,
+        0.92,
+        -0.02,
+        -0.7
+      ],
+      [
+        "Mar 6",
+        -0.74,
+        0.92,
+        0.03,
+        -0.7
+      ],
+      [
+        "Stripe Payments stripe.com Lea Braun 124,000 Qualified Mar 5",
+        -0.51,
+        0.91,
+        -0.21,
+        -0.01
+      ],
+      [
+        "",
+        -0.51,
+        0.91,
+        -0.07,
+        -0.7
+      ],
+      [
+        "Select Stripe",
+        -0.68,
+        0.43,
+        0.25,
+        0.25
+      ],
+      [
+        "Stripe",
+        -0.59,
+        0.91,
+        -0.03,
+        -0.7
+      ],
+      [
+        "Payments",
+        -0.62,
+        0.91,
+        -0.03,
+        -0.7
+      ],
+      [
+        "stripe.com",
+        -0.64,
+        0.91,
+        -0.03,
+        -0.7
+      ],
+      [
+        "stripe.com",
+        -1.22,
+        -0.1,
+        -1.86,
+        1.33
+      ],
+      [
+        "Lea Braun",
+        -0.67,
+        0.91,
+        -0.02,
+        -0.7
+      ],
+      [
+        "124,000",
+        -0.69,
+        0.91,
+        -0.02,
+        -0.7
+      ],
+      [
+        "Qualified",
+        -0.72,
+        0.91,
+        -0.02,
+        -0.7
+      ],
+      [
+        "Mar 5",
+        -0.74,
+        0.91,
+        0.03,
+        -0.7
+      ],
+      [
+        "Shopify E-commerce shopify.com Jonas Weber 9,800 New Mar 4",
+        -0.51,
+        0.89,
+        -0.21,
+        -0.01
+      ],
+      [
+        "",
+        -0.51,
+        0.89,
+        -0.07,
+        -0.7
+      ],
+      [
+        "Select Shopify",
+        -0.68,
+        0.42,
+        0.25,
+        0.25
+      ],
+      [
+        "Shopify",
+        -0.59,
+        0.89,
+        -0.03,
+        -0.7
+      ],
+      [
+        "E-commerce",
+        -0.62,
+        0.89,
+        -0.03,
+        -0.7
+      ],
+      [
+        "shopify.com",
+        -0.64,
+        0.89,
+        -0.03,
+        -0.7
+      ],
+      [
+        "shopify.com",
+        -1.22,
+        -0.12,
+        -2.06,
+        1.33
+      ],
+      [
+        "Jonas Weber",
+        -0.67,
+        0.89,
+        -0.02,
+        -0.7
+      ],
+      [
+        "9,800",
+        -0.69,
+        0.89,
+        -0.02,
+        -0.7
+      ],
+      [
+        "New",
+        -0.72,
+        0.89,
+        -0.02,
+        -0.7
+      ],
+      [
+        "Mar 4",
+        -0.74,
+        0.89,
+        0.03,
+        -0.7
+      ],
+      [
+        "Vercel Developer Tools vercel.com Lea Braun 62,000 Proposal Mar 3",
+        -0.51,
+        0.88,
+        -0.21,
+        -0.01
+      ],
+      [
+        "",
+        -0.51,
+        0.88,
+        -0.07,
+        -0.7
+      ],
+      [
+        "Select Vercel",
+        -0.68,
+        0.41,
+        0.25,
+        0.25
+      ],
+      [
+        "Vercel",
+        -0.59,
+        0.88,
+        -0.03,
+        -0.7
+      ],
+      [
+        "Developer Tools",
+        -0.62,
+        0.88,
+        -0.03,
+        -0.7
+      ],
+      [
+        "vercel.com",
+        -0.64,
+        0.88,
+        -0.03,
+        -0.7
+      ],
+      [
+        "vercel.com",
+        -1.22,
+        -0.13,
+        -1.86,
+        1.33
+      ],
+      [
+        "Lea Braun",
+        -0.67,
+        0.88,
+        -0.02,
+        -0.7
+      ],
+      [
+        "62,000",
+        -0.69,
+        0.88,
+        -0.02,
+        -0.7
+      ],
+      [
+        "Proposal",
+        -0.72,
+        0.88,
+        -0.02,
+        -0.7
+      ],
+      [
+        "Mar 3",
+        -0.74,
+        0.88,
+        0.03,
+        -0.7
+      ],
+      [
+        "Airtable Productivity airtable.com Mara Klein 37,500 Qualified Mar 1",
+        -0.51,
+        0.87,
+        -0.21,
+        -0.01
+      ],
+      [
+        "",
+        -0.51,
+        0.87,
+        -0.07,
+        -0.7
+      ],
+      [
+        "Select Airtable",
+        -0.68,
+        0.39,
+        0.25,
+        0.25
+      ],
+      [
+        "Airtable",
+        -0.59,
+        0.87,
+        -0.03,
+        -0.7
+      ],
+      [
+        "Productivity",
+        -0.62,
+        0.87,
+        -0.03,
+        -0.7
+      ],
+      [
+        "airtable.com",
+        -0.64,
+        0.87,
+        -0.03,
+        -0.7
+      ],
+      [
+        "airtable.com",
+        -1.22,
+        -0.14,
+        -2.23,
+        1.33
+      ],
+      [
+        "Mara Klein",
+        -0.67,
+        0.87,
+        -0.02,
+        -0.7
+      ],
+      [
+        "37,500",
+        -0.69,
+        0.87,
+        -0.02,
+        -0.7
+      ],
+      [
+        "Qualified",
+        -0.72,
+        0.87,
+        -0.02,
+        -0.7
+      ],
+      [
+        "Mar 1",
+        -0.74,
+        0.87,
+        0.03,
+        -0.7
+      ],
+      [
+        "HubSpot CRM hubspot.com Tom Fischer 21,000 New Feb 27",
+        -0.51,
+        0.86,
+        -0.21,
+        -0.01
+      ],
+      [
+        "",
+        -0.51,
+        0.86,
+        -0.07,
+        -0.7
+      ],
+      [
+        "Select HubSpot",
+        -0.68,
+        0.38,
+        0.25,
+        0.25
+      ],
+      [
+        "HubSpot",
+        -0.59,
+        0.86,
+        -0.03,
+        -0.7
+      ],
+      [
+        "CRM",
+        -0.62,
+        0.86,
+        -0.03,
+        -0.7
+      ],
+      [
+        "hubspot.com",
+        -0.64,
+        0.86,
+        -0.03,
+        -0.7
+      ],
+      [
+        "hubspot.com",
+        -1.22,
+        -0.16,
+        -2.06,
+        1.33
+      ],
+      [
+        "Tom Fischer",
+        -0.67,
+        0.86,
+        -0.02,
+        -0.7
+      ],
+      [
+        "21,000",
+        -0.69,
+        0.86,
+        -0.02,
+        -0.7
+      ],
+      [
+        "New",
+        -0.72,
+        0.86,
+        -0.02,
+        -0.7
+      ],
+      [
+        "Feb 27",
+        -0.74,
+        0.86,
+        0.03,
+        -0.7
+      ],
+      [
+        "ClickUp Planning clickup.com Tom Fischer 6,400 Lost Feb 25",
+        -0.51,
+        0.85,
+        -0.21,
+        -0.01
+      ],
+      [
+        "",
+        -0.51,
+        0.85,
+        -0.07,
+        -0.7
+      ],
+      [
+        "Select ClickUp",
+        -0.68,
+        0.37,
+        0.25,
+        0.25
+      ],
+      [
+        "ClickUp",
+        -0.59,
+        0.85,
+        -0.03,
+        -0.7
+      ],
+      [
+        "Planning",
+        -0.62,
+        0.85,
+        -0.03,
+        -0.7
+      ],
+      [
+        "clickup.com",
+        -0.64,
+        0.85,
+        -0.03,
+        -0.7
+      ],
+      [
+        "clickup.com",
+        -1.22,
+        -0.17,
+        -2.05,
+        1.33
+      ],
+      [
+        "Tom Fischer",
+        -0.67,
+        0.85,
+        -0.02,
+        -0.7
+      ],
+      [
+        "6,400",
+        -0.69,
+        0.85,
+        -0.02,
+        -0.7
+      ],
+      [
+        "Lost",
+        -0.72,
+        0.85,
+        -0.02,
+        -0.7
+      ],
+      [
+        "Feb 25",
+        -0.74,
+        0.85,
+        0.03,
+        -0.7
+      ],
+      [
+        "Webflow Design webflow.com Lea Braun 18,900 Negotiation Feb 24",
+        -0.51,
+        0.84,
+        -0.21,
+        -0.01
+      ],
+      [
+        "",
+        -0.51,
+        0.84,
+        -0.07,
+        -0.7
+      ],
+      [
+        "Select Webflow",
+        -0.68,
+        0.2,
+        0.25,
+        0.25
+      ],
+      [
+        "Webflow",
+        -0.59,
+        0.84,
+        -0.03,
+        -0.7
+      ],
+      [
+        "Design",
+        -0.62,
+        0.84,
+        -0.03,
+        -0.7
+      ],
+      [
+        "webflow.com",
+        -0.64,
+        0.84,
+        -0.03,
+        -0.7
+      ],
+      [
+        "webflow.com",
+        -1.22,
+        -0.34,
+        -2.06,
+        1.33
+      ],
+      [
+        "Lea Braun",
+        -0.67,
+        0.84,
+        -0.02,
+        -0.7
+      ],
+      [
+        "18,900",
+        -0.69,
+        0.84,
+        -0.02,
+        -0.7
+      ],
+      [
+        "Negotiation",
+        -0.72,
+        0.84,
+        -0.02,
+        -0.7
+      ],
+      [
+        "Feb 24",
+        -0.74,
+        0.84,
+        0.03,
+        -0.7
+      ],
+      [
+        "Add row",
+        0.03,
+        0.08,
+        0.05,
+        -0.19
+      ]
+    ]
+  }
+}
