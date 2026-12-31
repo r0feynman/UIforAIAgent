@@ -1,0 +1,1035 @@
+.xu .arLayout.ixLayout {
+  & .cwMain {
+    margin-right: 7px;
+    letter-spacing: 0;
+  }
+  & .cwMain:has(+ .wtDock[data-open="true"]) {
+    margin-right: 4px;
+  }
+  & .cwMain header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  & .cwMain button {
+    cursor: pointer;
+    font-size: 11.7px;
+    justify-content: center;
+    height: 25px;
+  }
+  & .cwMain button:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  & .cwMain strong,
+  & .cwMain h3 {
+    font-weight: 550;
+  }
+  & .ixNotice {
+    position: absolute;
+    z-index: 50;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    background: #222;
+    color: #fff;
+    border-radius: 18px;
+    padding: 9px 14px;
+    box-shadow: 0 3px 15px #0002;
+  }
+  & .ixStep > header {
+    height: 47px;
+    flex: none;
+    padding: 0 11px 0 18px;
+    font-size: 13px;
+  }
+  & .ixStep > header button,
+  .ixWarn button,
+  .ixAnswer button,
+  .ixIncident > header button:not([aria-label="Open step"]),
+  .ixResult button {
+    box-shadow: var(--ar-shadow);
+    background: white;
+    color: #222;
+    padding: 0 10px;
+    white-space: nowrap;
+  }
+  & .ixStep > header button {
+    margin-left: auto;
+    width: 102px;
+  }
+  & .ixTabs {
+    display: flex;
+    align-items: start;
+    gap: 12px;
+    padding-left: 13px;
+    height: 34px;
+    flex: none;
+  }
+  & .ixTabs button {
+    height: 27px;
+    border-radius: 5px;
+    color: #888;
+  }
+  & .ixTabs button:nth-child(1) {
+    width: 118px;
+  }
+  & .ixTabs button:nth-child(2) {
+    width: 99px;
+  }
+  & .ixTabs button:nth-child(3) {
+    width: 106px;
+  }
+  & .ixTabs button:nth-child(4) {
+    width: 112px;
+  }
+  & .ixTabs button:nth-child(5) {
+    width: 113px;
+  }
+  & .ixTabs i {
+    color: #18ad5e;
+  }
+  & .ixTabs button:nth-child(3) i {
+    color: #258fff;
+  }
+  & .ixTabs button[aria-selected="true"] {
+    background: #f6f6f6;
+    color: #222;
+    font-weight: 500;
+  }
+  & .ixTabs b {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #e57312;
+  }
+  & .ixStepBody {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+  }
+  & .ixStepBody aside {
+    position: relative;
+    flex: none;
+    border-right: 1px solid #eee;
+  }
+  & .ixStepBody aside header {
+    justify-content: space-between;
+    padding: 0 20px;
+    height: 36px;
+    font-size: 10.9px;
+    color: #888;
+  }
+  & .ixStepBody aside button {
+    width: 100%;
+    height: 57.8px;
+    text-align: left;
+    justify-content: start;
+    align-items: flex-start;
+    gap: 11px;
+    border-top: 1px solid #f6f6f6;
+    border-radius: 0;
+    padding: 12px 20px;
+    font-weight: 500;
+  }
+  & .ixStepBody aside button[aria-selected="true"] {
+    background: #f5f5f5;
+  }
+  & .ixStepBody aside button div {
+    min-width: 0;
+  }
+  & .ixStepBody aside button small {
+    font-weight: 400;
+  }
+  & .ixStepBody aside button i {
+    margin-left: auto;
+    color: #e5871e;
+  }
+  & .ixStepBody b {
+    display: inline-grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    flex: none;
+    border-radius: 4px;
+    font-weight: 500;
+    font-size: 10px;
+    color: #888;
+    background: #f6f6f6;
+  }
+  & .ixStepBody aside button[aria-selected="true"] b {
+    background: #fff;
+  }
+  & .ixStepBody aside .railGrip {
+    height: 100%;
+    top: 0;
+  }
+  & .ixStepBody article {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+  }
+  & .ixPaper {
+    overflow: auto;
+    scrollbar-width: none;
+    flex: 1;
+    width: 100%;
+    padding: 19px 20px 4px;
+    overscroll-behavior: contain;
+  }
+  & .ixPaper > div {
+    max-width: 564px;
+    margin: auto;
+  }
+  & .ixPaper h3 {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.6px;
+    line-height: 22px;
+  }
+  & .ixPaper header {
+    justify-content: space-between;
+    height: 20px;
+    margin: 19px 0 9px;
+    color: #888;
+    font-size: 11px;
+  }
+  & .ixPaper header button {
+    font-size: 10.8px;
+    height: 18px;
+    padding: 0 3px;
+    min-width: 124px;
+    color: #888;
+  }
+  & .ixFields {
+    box-shadow: var(--ar-shadow);
+    padding: 11px 13px;
+    border-radius: 10px;
+  }
+  & .ixFields > div {
+    display: flex;
+    line-height: 18px;
+    font-size: 11.7px;
+  }
+  & .ixFields > div + div {
+    margin-top: 6px;
+  }
+  & .ixFields small {
+    width: 80px;
+    flex: none;
+  }
+  & .ixFields del {
+    color: #aaa;
+  }
+  & .ixLine {
+    display: grid;
+    grid-template-columns: 26px 1fr 162px 44px;
+    align-items: start;
+    line-height: 18px;
+    min-height: 30px;
+    padding-bottom: 11px;
+  }
+  & .ixLine > i {
+    color: #16ad61;
+  }
+  & .ixLine small {
+    margin-top: 2px;
+  }
+  & .ixLine > small {
+    text-align: right;
+    margin: 0;
+  }
+  & .ixLine button {
+    display: inline-flex;
+    font-size: 10.5px;
+    color: #888;
+    height: 18px;
+    padding: 0 4px;
+    margin-left: 5px;
+  }
+  & .ixLine[data-bad="true"],
+  & .ixLine[data-bad="true"] > i {
+    color: #cd6900;
+  }
+  & .ixTrack {
+    position: relative;
+    height: 1px;
+    background: #eee;
+    margin-top: 10px;
+  }
+  & .ixTrack i {
+    display: block;
+    border-radius: 3px;
+    height: 9px;
+    transform: translateY(-4px);
+    background: #e8f7ff;
+    border: 1px solid #c8e9ff;
+  }
+  & .ixLine:nth-last-of-type(4) .ixTrack i {
+    background: #f4eaff;
+    border-color: #ebd8ff;
+  }
+  & .ixLine[data-bad="true"] .ixTrack i {
+    background: #fff1df;
+    border-color: #ffd8ae;
+  }
+  & .ixWarn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 9px 0;
+    border-radius: 8px;
+    height: 37px;
+    background: #f8f8f8;
+    padding: 0 7px 0 12px;
+    font-size: 11px;
+  }
+  & .ixWarn button {
+    height: 22px;
+    font-size: 10.8px;
+    padding: 0 9px;
+  }
+  & .ixWarn button:first-child {
+    margin-left: auto;
+  }
+  & .ixAnswer {
+    padding: 15px 0;
+  }
+  & .ixStep form {
+    width: min(564px, calc(100% - 40px));
+    display: flex;
+    align-items: center;
+    height: 37px;
+    box-shadow: var(--ar-shadow);
+    border-radius: 10px;
+    margin: 12px 0 17px;
+    padding: 0 6px 0 10px;
+  }
+  & .ixStep input {
+    width: 100%;
+    height: 100%;
+    font: 11.8px Inter;
+    border: 0;
+    outline: 0;
+  }
+  & .ixStep form button {
+    background: #222;
+    color: white;
+    border-radius: 50%;
+    width: 25px;
+    flex: none;
+  }
+  & .ixIncident > header {
+    height: 44px;
+    flex: none;
+    padding: 0 11px 0 18px;
+    gap: 9px;
+  }
+  & .ixIncident > header button:first-child {
+    margin-left: auto;
+    width: 74px;
+  }
+  & .ixIncident > header button:nth-child(2) {
+    width: 68px;
+  }
+  & .ixIncident > header button[aria-label="Open step"] {
+    width: 25px;
+    padding: 0;
+    color: #888;
+  }
+  & .ixPage {
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    flex: 1;
+  }
+  & .ixPage > div {
+    width: min(896px, calc(100% - 42px));
+    margin: auto;
+    padding-bottom: 25px;
+  }
+  & .ixMeta {
+    height: 39px;
+    padding-top: 6px;
+    color: #888;
+    font-size: 11px;
+  }
+  & .ixMeta b,
+  .ixCalls b {
+    background: #fff0d7;
+    color: #dc6e00;
+    font-size: 10.5px;
+    font-weight: 500;
+    padding: 3px 7px;
+    border-radius: 6px;
+  }
+  & .ixReplay {
+    box-shadow: var(--ar-shadow);
+    border-radius: 11px;
+    position: relative;
+    z-index: 1;
+    background: white;
+    overflow: hidden;
+    height: 275px;
+  }
+  & .ixReplay header {
+    height: 45px;
+    border-bottom: 1px solid #eee;
+    padding: 0 12px 0 16px;
+  }
+  & .ixReplay code {
+    margin-left: auto;
+    font: 10px Inter;
+    background: #f5f5f5;
+    padding: 2px 5px;
+    border-radius: 6px;
+  }
+  & .ixReplay header button {
+    width: 23px;
+    height: 23px;
+  }
+  & .ixTime {
+    position: relative;
+    margin: 9px 18px;
+    height: 205px;
+    background: repeating-linear-gradient(
+      to right,
+      transparent 0 calc(25% - 1px),
+      #eee 25%
+    );
+  }
+  & .ixTime:after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 12px;
+    bottom: 0;
+    border-right: 1px solid #76c6ff;
+    pointer-events: none;
+  }
+  & .ixTime > small {
+    position: absolute;
+    transform: translateX(-50%);
+    font-size: 10px;
+    background: #fff;
+  }
+  & .ixTime > small:last-of-type {
+    color: #138dff;
+  }
+  & .ixTime > div {
+    position: absolute;
+    width: 100%;
+    height: 38px;
+  }
+  & .ixTime button {
+    position: absolute;
+    font-size: 10.8px;
+    line-height: 16px;
+    height: 16px;
+    white-space: nowrap;
+    padding: 0 2px;
+    min-width: 73px;
+    color: #222;
+  }
+  & .ixTime span {
+    position: absolute;
+    top: 18px;
+    white-space: nowrap;
+    overflow: hidden;
+    padding-left: 5px;
+    height: 20px;
+    line-height: 18px;
+    border: 1px solid;
+    border-radius: 5px;
+    font-size: 10.8px;
+  }
+  & .ixTime span:before {
+    content: "";
+    position: absolute;
+    top: 9px;
+    left: -25px;
+    width: 22px;
+    border-top: 1px dashed;
+  }
+  & .ixContext {
+    background: #fafafa;
+    border-radius: 0 0 12px 12px;
+    padding: 10px 15px 9px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px 20px;
+    height: 100px;
+  }
+  & .ixContext small {
+    grid-column: 1 / -1;
+  }
+  & .ixContext small span {
+    float: right;
+  }
+  & .ixContext > div,
+  & .ixSpend > div:not([role]) {
+    display: flex;
+    align-items: center;
+    font-size: 10.8px;
+    gap: 6px;
+    color: #666;
+  }
+  & .ixContext > div > i:last-of-type,
+  & .ixSpend > div > i:last-of-type {
+    margin-left: auto;
+    width: 63%;
+    height: 5px;
+    border-radius: 4px;
+    background: #eee;
+  }
+  & .ixContext b,
+  & .ixSpend b {
+    height: 100%;
+    border-radius: 3px;
+    display: block;
+    opacity: 0.78;
+  }
+  & .ixSplit {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 24px 0;
+  }
+  & .ixSplit > section > small {
+    margin-bottom: 8px;
+  }
+  & .ixSplit > section > div,
+  & .ixResult {
+    border-radius: 10px;
+    box-shadow: 0 0 0 1px #eee;
+    padding: 4px;
+  }
+  & .ixSplit button {
+    width: 100%;
+    display: flex;
+    justify-content: start;
+    padding: 0 10px;
+    gap: 8px;
+    height: 38px;
+    margin-bottom: 2px;
+    white-space: nowrap;
+  }
+  & .ixSplit button[aria-expanded="true"] {
+    background: #f5f5f5;
+  }
+  & .ixSplit button small:last-child {
+    margin-left: auto;
+  }
+  & .ixSplit > section > .ixSpend {
+    padding: 12px;
+  }
+  & .ixSpend h3 {
+    font: 500 16px Inter;
+    margin: 15px 0;
+  }
+  & .ixSpend h3 small {
+    display: inline;
+    font-weight: 400;
+  }
+  & .ixSpend [role="img"] {
+    height: 6px;
+    background: linear-gradient(
+      90deg,
+      #2194ff 30%,
+      #b246ff 30% 84%,
+      #f5439f 84%
+    );
+    border-radius: 6px;
+    margin-bottom: 8px;
+  }
+  & .ixSpend > small:nth-last-of-type(1) {
+    margin: 12px 0 4px;
+  }
+  & .ixSpend > div:not([role]) {
+    height: 27px;
+  }
+  & .ixResult {
+    padding: 15px;
+  }
+  & .ixResult small {
+    margin-bottom: 12px;
+  }
+  & .ixResult footer {
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    gap: 10px;
+  }
+  & .ixResult footer button:last-child {
+    background: #222;
+    color: #fff;
+  }
+  & .ixDetail {
+    padding: 18px;
+    line-height: 18px;
+  }
+  & .ixDetail dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    row-gap: 5px;
+  }
+  & .ixDetail :is(dt, small) {
+    color: #888;
+  }
+  & .ixDetail [role="img"] {
+    padding: 12px;
+    background: #fafafa;
+    border-radius: 10px;
+    margin-bottom: 21px;
+  }
+  & .ixDetail p {
+    margin: 6px 0 20px;
+  }
+}
+.xu .arLayout.ixLayout .ixCalls {
+  flex-direction: row;
+  & .ixWorkspace {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+  }
+  & .ixDots {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: 1;
+    background: radial-gradient(#dadada 0.8px, transparent 1px) 0 0/18px 18px;
+  }
+  & .ixDots:after {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100px;
+    content: "";
+    background: linear-gradient(transparent, #fff);
+    pointer-events: none;
+  }
+  & .ixDots > header {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    gap: 2px;
+    color: #aaa;
+    z-index: 4;
+  }
+  & .ixDots > header > div[role="group"] {
+    margin-left: auto;
+    display: flex;
+    gap: 6px;
+  }
+  & .ixDots > header button {
+    background: #f6f6f6;
+    color: #222;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  & .ixDots > header > div[role="group"] button:first-child {
+    width: 105px;
+  }
+  & .ixDots > header > div[role="group"] button:last-child {
+    width: 102px;
+  }
+  & .ixSelect > button {
+    min-width: 66px;
+    gap: 5px;
+  }
+  & .ixSelect:first-child > button {
+    width: 124px;
+  }
+  & .ixSelect button small {
+    font-size: 9px;
+  }
+  & .ixSelect {
+    position: relative;
+  }
+  & .ixSelect > div {
+    position: absolute;
+    left: 0;
+    top: 32px;
+    padding: 6px;
+    border-radius: 12px;
+    width: 349px;
+    background: #fff;
+    box-shadow: 0 1px 15px #0002;
+  }
+  & .ixSelect > div button {
+    padding: 0 10px;
+    font-size: 15px;
+    text-align: left;
+    justify-content: start;
+    width: 100%;
+    height: 47px;
+    background: white;
+  }
+  & .ixSelect:first-child > div button:not(:last-child) {
+    height: 72px;
+  }
+  & .ixSelect > div button:focus {
+    background: #f5f5f5;
+    outline: none;
+  }
+  & .ixNetwork {
+    position: relative;
+    width: min(664px, 95%);
+    margin-top: 25px;
+    z-index: 2;
+  }
+  & .ixNetwork svg {
+    position: absolute;
+    width: 100%;
+    left: 0;
+    top: 57px;
+    height: 170px;
+    pointer-events: none;
+  }
+  & .ixNetwork > div {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 21px 9px;
+  }
+  & .ixNetwork button {
+    background: white;
+    box-shadow:
+      0 0 0 1px #eee,
+      0 2px 4px #00000005;
+    display: flex;
+    height: 51px;
+    gap: 9px;
+    border-radius: 10px;
+    text-align: left;
+    justify-content: start;
+    padding: 0 9px;
+    font-weight: 500;
+  }
+  & .ixNetwork .ixCore {
+    position: relative;
+    margin: 0 auto 36px;
+    width: 271px;
+    height: 58px;
+    font-size: 12.7px;
+  }
+  & .ixCore b {
+    margin-left: auto;
+  }
+  & .ixNetwork button small {
+    font-weight: 400;
+  }
+  & .ixNetwork button > i,
+  & .ixSide header > i,
+  & .ixModal button > i {
+    display: grid;
+    place-items: center;
+    border-radius: 7px;
+    box-shadow: var(--ar-shadow);
+    width: 27px;
+    height: 27px;
+    font: 600 15px Inter;
+  }
+  & .ixTable {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  & .ixTable header {
+    height: 40px;
+    flex: none;
+    padding: 0 8px;
+  }
+  & .ixTable header > div {
+    display: flex;
+    gap: 2px;
+  }
+  & .ixTable header > div button {
+    width: 85px;
+    color: #888;
+  }
+  & .ixTable header > div button[aria-selected="true"] {
+    background: #f6f6f6;
+    color: #222;
+  }
+  & .ixTable header > div b {
+    background: #fff0eb;
+    color: #fa4530;
+    padding: 0 4px;
+  }
+  & .ixTable header small {
+    margin-left: auto;
+  }
+  & .ixTable header > button:last-child {
+    width: 25px;
+  }
+  & .ixGrip {
+    position: absolute;
+    top: -1px;
+    width: 100%;
+    height: 6px;
+    cursor: row-resize;
+    touch-action: none;
+  }
+  & .ixGrip:hover,
+  & .ixGrip:active {
+    background: #cde6fb;
+  }
+  & [role="tabpanel"] {
+    overflow: auto;
+    scrollbar-width: none;
+    overscroll-behavior: contain;
+  }
+  & table {
+    width: 100%;
+    table-layout: fixed;
+    font: 10.8px/16px Inter;
+    color: #888;
+    border-collapse: collapse;
+  }
+  & th {
+    text-transform: uppercase;
+    color: #666;
+    font: 500 9px Inter;
+    text-align: left;
+    position: sticky;
+    top: 0;
+    background: #fff;
+    height: 25px;
+  }
+  & th,
+  & td {
+    padding: 0 8px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  & th:first-child {
+    width: 11%;
+  }
+  & th:nth-child(2) {
+    width: 15%;
+  }
+  & th:nth-child(3) {
+    width: 39%;
+  }
+  & th:nth-child(4) {
+    width: 11%;
+  }
+  & th:nth-child(5) {
+    width: 8%;
+  }
+  & th:nth-child(6) {
+    width: 7%;
+  }
+  & td {
+    height: 30.7px;
+  }
+  & td:nth-child(2) {
+    color: #222;
+  }
+  & td:nth-child(2) i {
+    margin-right: 7px;
+  }
+  & td:nth-child(3),
+  & td:nth-child(7) {
+    font: 10.6px monospace;
+  }
+  & td b {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+  & td b[data-s="Done"] {
+    background: #e7f6ec;
+    color: #128346;
+  }
+  & td b[data-s="Failed"] {
+    background: #fff1ed;
+    color: #ea2c11;
+  }
+  & td b[data-s="Running"] {
+    background: #e5f2ff;
+    color: #118aff;
+  }
+  & tbody tr {
+    cursor: pointer;
+  }
+  & tbody tr:hover {
+    background: #f9f9f9;
+  }
+  & .ixSide {
+    width: 350px;
+    flex: none;
+    margin: 9px;
+    overflow: auto;
+    padding: 14px;
+    box-shadow: var(--ar-shadow);
+    border-radius: 12px;
+  }
+  & .ixSide header button {
+    margin-left: auto;
+  }
+  & .ixSide > button {
+    width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    justify-content: start;
+    text-overflow: ellipsis;
+  }
+  & .ixSide pre {
+    white-space: pre-wrap;
+    background: #fafafa;
+    padding: 10px;
+  }
+  & .ixSide > small {
+    margin: 12px 0;
+  }
+  & .ixSide [role="radiogroup"] {
+    display: flex;
+    background: #f5f5f5;
+    border-radius: 6px;
+  }
+  & .ixSide [role="radio"] {
+    flex: 1;
+  }
+  & .ixSide [role="radio"][aria-checked="true"] {
+    background: #fff;
+    box-shadow: var(--ar-shadow);
+  }
+  & .ixPermit {
+    background: #fafafa;
+    border-radius: 9px;
+    padding: 11px;
+  }
+  & .ixPermit button {
+    display: inline-flex;
+    margin-right: 7px;
+    box-shadow: var(--ar-shadow);
+  }
+  & .ixPermit button:last-child {
+    background: #222;
+    color: white;
+  }
+  & .ixMask {
+    position: absolute;
+    inset: -8px -8px -8px -248px;
+    background: #0003;
+    display: grid;
+    place-items: center;
+    z-index: 90;
+  }
+  & .ixModal {
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 8px 24px #0002;
+    width: 596px;
+    height: 402px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 249px 1fr;
+    grid-template-rows: 43px 1fr 38px;
+  }
+  & .ixModal header,
+  & .ixModal footer {
+    grid-column: 1/-1;
+    background: #fafafa;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+  }
+  & .ixModal input {
+    flex: 1;
+    font: 12px Inter;
+    border: 0;
+    background: transparent;
+    padding: 0 6px;
+    outline: none;
+  }
+  & .ixModal aside {
+    overflow: auto;
+    scrollbar-width: none;
+    overscroll-behavior: contain;
+  }
+  & .ixModal aside button {
+    width: 100%;
+    height: 40px;
+    justify-content: start;
+  }
+  & .ixModal aside button small {
+    margin-left: auto;
+  }
+  & .ixModal [role="option"][aria-selected="true"] {
+    background: #eee;
+  }
+  & .ixModal [role="group"] > small {
+    padding: 6px 10px;
+    text-transform: uppercase;
+  }
+  & .ixModal article {
+    padding: 20px;
+  }
+  & .ixModal article button {
+    background: #222;
+    color: white;
+    padding: 0 14px;
+  }
+}
+.xu .arLayout.ixLayout {
+  & .ixAppIcon:before {
+    content: attr(data-icon);
+  }
+  & .ixDismiss:before {
+    content: "×";
+  }
+  & .ixTime .ixPaths {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  & .ixIncident > header {
+    gap: 7px;
+    padding-right: 10px;
+  }
+  & .ixStepBody aside .ixAlert {
+    font-size: 0;
+  }
+  & .ixAlert:after {
+    content: "⚠";
+    font-size: 11px;
+  }
+  & .ixStep form input {
+    min-width: 0;
+    margin-right: 6px;
+    padding: 0;
+  }
+  & .ixStep form button {
+    flex: none;
+  }
+  & .ixNetwork button small {
+    word-spacing: 2px;
+  }
+  & .xnav:has([aria-label="Expand sidebar"]):not(.standardNav) {
+    margin: 7px !important;
+    border: 0 !important;
+    background: transparent !important;
+  }
+  & .xnav:has([aria-label="Expand sidebar"]) [aria-label="Search"] {
+    margin: 12px 0 12px;
+    box-shadow: var(--ar-shadow);
+    background: white;
+  }
+}

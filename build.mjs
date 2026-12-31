@@ -48,6 +48,7 @@ write(
     read("agent-dashboards.css", "utf8") +
     read("chat-workspace.css", "utf8") +
     read("agent-runs.css", "utf8") +
+    read("inspectors.css", "utf8") +
     read("operations.css", "utf8") +
     read("onboarding.css", "utf8") +
     read("review.css", "utf8") +
