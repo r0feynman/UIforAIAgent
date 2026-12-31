@@ -12040,11 +12040,11 @@ function Frame({ index, clean, big }) {
       className={
         "xouter " +
         (screen ? "xscreen" : art ? "xart" : block ? "xblock" : "xcomp") +
-        (big && (index === 235 || index === 243) ? " fitScreen" : "") +
+        (big && screen ? " fitScreen" : "") +
         (big ? " xbig" : "")
       }
       ref={el}
-      style={{ height: height || Math.round((zoom || 0.5) * base * 0.62) }}
+      style={big && screen ? { aspectRatio: "8 / 5" } : { height: height || Math.round((zoom || 0.5) * base * 0.62) }}
     >
       <div
         className={"xu " + (clean || !rec.dual ? "" : "xclassic")}

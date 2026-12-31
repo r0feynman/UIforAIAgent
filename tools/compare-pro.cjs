@@ -1,0 +1,205 @@
+// Measure public previews, without navigating links or sending form data.
+// Each run records a single starting state. It never assigns grades.
+const { chromium } = require("playwright");
+const { PNG } = require("pngjs");
+const fs = require("node:fs");
+const { resolve } = require("node:path");
+const { pathToFileURL } = require("node:url");
+const { execFileSync } = require("node:child_process");
+const catalog = require("../catalog.json");
+const local = pathToFileURL(resolve(process.env.GALLERY || "index.html")).href;
+const commit = execFileSync("git", ["rev-parse", "HEAD"], {
+  encoding: "utf8",
+}).trim();
+const ids = process.argv.slice(2).map(Number);
+const order = ["screens", "components", "blocks", "illustrations", "motion"];
+const queue = catalog
+  .map((item, id) => ({ ...item, id }))
+  .filter((t) => !ids.length || ids.includes(t.id))
+  .sort((a, b) => order.indexOf(a.cat) - order.indexOf(b.cat));
+const viewport = {
+  width: Number(process.env.WIDTH || 1440),
+  height: Number(process.env.HEIGHT || 900),
+};
+const dir = resolve("artifacts", process.env.RUN || "comparison");
+fs.mkdirSync(dir, { recursive: true });
+function inspect(root) {
+  const rect = root.getBoundingClientRect(),
+    round = (n) => Math.round(n * 100) / 100;
+  const name = (e) =>
+    (
+      e.getAttribute("aria-label") ||
+      e.getAttribute("placeholder") ||
+      e.innerText ||
+      e.title ||
+      ""
+    )
+      .trim()
+      .replace(/\s+/g, " ")
+      .slice(0, 100);
+  const controls = [];
+  for (const e of root.querySelectorAll("*")) {
+    if (
+      !e.matches(
+        "button,a[href],input,textarea,select,[role],[tabindex],[contenteditable=true]",
+      ) &&
+      !(
+        getComputedStyle(e).cursor === "pointer" &&
+        getComputedStyle(e.parentElement).cursor !== "pointer"
+      )
+    )
+      continue;
+    const b = e.getBoundingClientRect(),
+      x = b.left + b.width / 2,
+      y = b.top + b.height / 2;
+    if (!b.width || !b.height || getComputedStyle(e).visibility === "hidden")
+      continue;
+    const hit = document.elementFromPoint(x, y);
+    controls.push({
+      name: name(e),
+      role: e.getAttribute("role") || e.tagName,
+      box: [b.left - rect.left, b.top - rect.top, b.width, b.height].map(round),
+      hit: hit ? e.contains(hit) : null,
+      disabled: !!e.disabled,
+    });
+  }
+  return {
+    size: [round(rect.width), round(rect.height)],
+    text: root.innerText.replace(/\s+/g, " ").trim().slice(0, 4000),
+    controls,
+    animations: root
+      .getAnimations({ subtree: true })
+      .map((a) => [
+        a.animationName || a.transitionProperty || "web",
+        a.effect?.getTiming().duration,
+        a.effect?.getTiming().delay,
+      ]),
+    error: !!root.querySelector("[data-error]"),
+  };
+}
+async function capture(p, t, official) {
+  const errors = [],
+    listener = (e) => errors.push(e.message);
+  p.on("pageerror", listener);
+  try {
+    await p.goto("about:blank");
+    const res = await p.goto(official ? t.doc : local + "#" + t.key, {
+      waitUntil: "domcontentloaded",
+      timeout: 30000,
+    });
+    if (
+      official &&
+      (!res.ok() || new URL(p.url()).pathname !== new URL(t.doc).pathname)
+    )
+      throw Error("Unexpected URL/status " + p.url() + " " + res.status());
+    const root = p.locator(
+      official
+        ? ".doc__section--preview .stage"
+        : '.detail .stage[data-demo="' + t.key + '"]',
+    );
+    await root
+      .locator(official ? ":scope > *" : ".xu > *")
+      .first()
+      .waitFor({ state: "visible", timeout: 12000 });
+    await root.evaluate(async (e) => {
+      e.scrollIntoView({ block: "center", behavior: "instant" });
+      await document.fonts.ready;
+    });
+    await p.waitForTimeout(750);
+    const data = await root.evaluate(inspect);
+    const image = await root.screenshot({ timeout: 8000 });
+    fs.writeFileSync(
+      resolve(dir, t.id + (official ? "-public" : "-local") + ".png"),
+      image,
+    );
+    return { data: { ...data, errors }, image };
+  } finally {
+    p.off("pageerror", listener);
+  }
+}
+function difference(a, b) {
+  const x = PNG.sync.read(a),
+    y = PNG.sync.read(b);
+  // No scaling. Compare top-left aligned crops and count uncovered area as different.
+  const w = Math.min(x.width, y.width),
+    h = Math.min(x.height, y.height);
+  const area = x.width * x.height + y.width * y.height - w * h;
+  let n = area - w * h;
+  for (let j = 0; j < h; j++)
+    for (let i = 0; i < w; i++) {
+      const p = (j * x.width + i) * 4,
+        q = (j * y.width + i) * 4;
+      if ([0, 1, 2].some((k) => Math.abs(x.data[p + k] - y.data[q + k]) > 8))
+        n++;
+    }
+  return Math.round((10000 * n) / area) / 100;
+}
+(async () => {
+  const b = await chromium.launch({
+    executablePath: process.env.CHROME_BIN || undefined,
+  });
+  const ctx = await b.newContext({
+    viewport,
+    locale: "en-US",
+    timezoneId: "Asia/Seoul",
+    deviceScaleFactor: 1,
+    reducedMotion: "no-preference",
+    colorScheme: "light",
+    serviceWorkers: "block",
+    acceptDownloads: false,
+  });
+  let failed = 0,
+    done = 0;
+  try {
+    await Promise.all(
+      Array.from(
+        { length: Math.min(queue.length, Number(process.env.WORKERS || 3)) },
+        async () => {
+          const pub = await ctx.newPage(),
+            demo = await ctx.newPage();
+          await demo.route(/^https?:/, (r) => r.abort());
+          while (queue.length) {
+            const t = queue.shift();
+            const row = {
+              id: t.id,
+              key: t.key,
+              url: t.doc,
+              commit,
+              viewport,
+              browser: b.version(),
+              time: new Date().toISOString(),
+            };
+            try {
+              const [a, l] = await Promise.allSettled([
+                capture(pub, t, true),
+                capture(demo, t, false),
+              ]);
+              if (a.status === "rejected") throw a.reason;
+              if (l.status === "rejected") throw l.reason;
+              row.public = a.value.data;
+              row.local = l.value.data;
+              row.pixelDifference = difference(a.value.image, l.value.image);
+            } catch (e) {
+              row.failure = e.message.slice(0, 300);
+              failed++;
+              console.error(t.id, row.failure);
+            }
+            fs.writeFileSync(
+              resolve(dir, t.id + ".json"),
+              JSON.stringify(row) + "\n",
+            );
+            if (++done % 10 === 0)
+              console.log(done, "checked", failed, "failed");
+          }
+        },
+      ),
+    );
+  } finally {
+    await b.close();
+  }
+  console.log(done, "total", failed, "failed");
+  if (failed) process.exitCode = 1;
+})().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});
