@@ -41092,6 +41092,7 @@ function ResizeHandle({
   );
 }
 // The chat strip and floating workspace examples have their own rail containers.
+import { screenRails } from "./screen-rails";
 function usesSharedRail(i) {
   return ![201, 243].includes(i) &&
     !(i >= 232 && i <= 235);
@@ -41165,44 +41166,11 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
     companies = ["affectui", "Northwind", "Northwind Labs"],
     langs = ["English", "Deutsch", "Français", "Español"];
   const chat = [200, 201, 202, 226, 227, 228, 229, 230, 236, 237].includes(i);
-  const fixedLinks = {
-    218: ["Overview", "Executions", "Workflows", "Tools"],
-    223: ["Overview", "Executions", "Guardrails"],
-    224: ["Overview", "Executions", "Workflows"],
-    253: ["Overview"],
-  };
-  const threadMenu = {
-    223: "Overview|Agents|Executions|Workload|Guardrails",
-    224: "Overview|Agents|Roadmap|Executions|Workflows",
-    253: "Overview|Answer Engine Insights|My Website|Conversations|Actions",
-    239: "Home|Companies 284|Contacts|Deals|Reports|New business|Renewals|Partnerships",
-    214: "Thread|Inbox|Agents|Tasks|Memory|Skills|Schedules|Activity|Usage|Permissions|Settings",
-    220: "Thread|Inbox|Tasks|Memory|Settings",
-    222: "Thread|Inbox|Tasks|Memory|Schedules|Activity|Usage|Permissions|Settings",
-    244: "Thread|Inbox|Tasks|Memory|Settings",
-    218: "Overview|Agents|Executions|Workflows|Tools",
-  };
-  let nav = split(
-    threadMenu[i] ??
-      (i === 225
-        ? "Thread|Inbox|Agents|Tasks|Memory|Skills|Schedules|Activity|Usage|Permissions|Settings"
-        : i === 265
-          ? "Workflows|Runs|Templates|Integrations|Variables|Data tables|Knowledge|Settings"
-          : i >= 256 && i <= 264
-            ? "Profile|Preferences|Notifications|Privacy|General|Members|Models|Security|Billing"
-            : chat || i === 242 || i === 245
-              ? "New chat|Folders|Integrations"
-              : i === 197
-                ? "Research agent|Accounts|People|Investors|Launches|Lists|Dashboards"
-                : [198, 203, 208, 210, 212, 216, 217, 219].includes(i)
-                  ? "Thread|Inbox|Coordination|Tasks|Memory|Skills|Schedules|Activity|Usage|Permissions|Settings"
-                  : i === 199
-                    ? "Overview|Agents|Model usage|Runs|Tools"
-                    : i >= 204 && i <= 225
-                      ? "Overview|Agents|Executions|Runs|Workload|Guardrails|Workflows|Tools"
-                      : demoShell
-                        ? "New chat|Folders|Integrations"
-                        : "Overview|Inbox|Files|Mail|Calendar|Decisions|Analytics|Settings"),
+  const rail = screenRails[i];
+  const nav = rail?.items ?? split(
+    settingsPage ? "Profile|Preferences|Notifications|Privacy|General|Members|Models|Security|Billing"
+      : i === 197 ? "Research agent|Accounts|People|Investors|Launches|Lists|Dashboards"
+      : "New chat|Folders|Integrations",
   );
   const [archived, Archive] = state([]),
     [sections, Sections] = state({}),
@@ -41240,7 +41208,8 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
   function workspaceShortcuts() {
     const folders = projectIds.map((j) => threads[j]);
     if (i === 252) return ["Home", "Chat", "Analytics", "Integrations", ...folders];
-    if (demoShell || chat || i === 242 || i === 245) return [...nav, ...folders];
+    if (demoShell || chat) return [...nav, ...folders];
+    if (i === 242 || i === 245) return nav;
     if (settingsPage) return nav;
     if (i === 197) return nav.slice(1);
     if ([198, 203, 208, 212, 214, 216, 217, 222, 225].includes(i)) return nav.slice(-5);
@@ -41341,7 +41310,13 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
       if (demoShell) setAppearance(next);
       return closeMenu();
     }
+    if (rail && nav.includes(s)) {
+      const target = rail.routes[s];
+      if (target === 243) return visitShellFolder(s);
+      return target && target !== i ? follow(target) : closeMenu();
+    }
     if (projectIds.some((j) => threads[j] === s)) return pickProject(s);
+    if (choices[s] == null) return closeMenu();
     follow(choices[s]);
   }
   function pin(j) {
@@ -41474,7 +41449,8 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
       window.dispatchEvent(new CustomEvent("gallery:navigate", { detail: x }));
     } else go(x);
   }
-  const pages = { ...destinations, Inbox: 244, Settings: 262, Runs: 215 };
+  const pages = rail?.routes ?? { ...destinations, Inbox: 244, Settings: 262, Runs: 215 };
+  const isCurrent = (s) => i === 237 && s === "New chat" ? true : rail ? rail.selected === s : pages[s] === page;
   const entries = () =>
     [
       ...((projectSub
@@ -42273,8 +42249,8 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
                 {i === 197 && !narrow && (j === 1 || j === 4) && (
                   <small className="dbGroup">{j === 1 ? "Database" : "Signals"}</small>
                 )}
-                {i === 225 && !narrow && j === 6 && (
-                  <span className="secGroup">Workspace</span>
+                {rail?.headings[s] && !narrow && (
+                  <span className="secGroup railHeading">{rail.headings[s]}</span>
                 )}
                 {settingsPage && !narrow && [0, 4].includes(j) && (
                   <span className="secGroup">
@@ -42283,36 +42259,14 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
                 )}
                 <B
                   key={s}
-                  aria-current={
-                    ((i === 263 || i === 225 || fullAccount) &&
-                      pages[s] === page) ||
-                    (i === 218 && s === "Executions") ||
-                    (i === 214 && s === "Agents") ||
-                    (i === 224 && s === "Roadmap")
-                      ? "page"
-                      : undefined
-                  }
-                  aria-label={
-                    i === 218 && narrow
-                      ? undefined
-                      : s === "Inbox" && !narrow && (i === 225 || threadMenu[i])
-                        ? i === 225 || i === 214
-                          ? "Inbox 2"
-                          : "Inbox 5"
-                        : s
-                  }
+                  aria-current={isCurrent(s) ? "page" : undefined}
+                  aria-label={i === 218 && narrow ? undefined : !narrow && rail?.counts[s] ? s+" "+rail.counts[s] : s}
                   title={demoShell ? undefined : s}
-                  c={
-                    "row " +
-                    (pages[s] === page ? "sel" : "") +
-                    (fixedLinks[i]?.includes(s) ? " stayOnPage" : "")
-                  }
+                  c={"row " + (isCurrent(s) ? "sel" : "") + (rail && !pages[s] ? " stayOnPage" : "")}
                   act={() => {
-                    if (
-                      !fixedLinks[i]?.includes(s) &&
-                      !(i === 232 && s === "New chat")
-                    )
-                      follow(pages[s] ?? i);
+                    if (rail && pages[s] === 243) return visitShellFolder(s);
+                    if (pages[s] != null && pages[s] !== i && !(i === 232 && s === "New chat"))
+                      follow(pages[s]);
                   }}
                 >
                   <G
@@ -42335,12 +42289,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
                   ) : (
                     !narrow && <span className="trunc">{s}</span>
                   )}
-                  {(i === 225 || threadMenu[i]) && s === "Inbox" && !narrow && (
-                    <>
-                      {space}
-                      {i === 225 || i === 214 ? 2 : 5}
-                    </>
-                  )}
+                  {!narrow && rail?.counts[s] && <>{space}{rail.counts[s]}</>}
                 </B>
               </React.Fragment>
             ))}
@@ -42488,7 +42437,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
             {demoShell ? (
               <ShellGuide collapsed={narrow} />
             ) : (
-              i === 236 && !narrow && <ShellGuide />
+              (i === 236 || i === 202 || i === 237 || rail?.guide) && !narrow && <ShellGuide />
             )}
             {archived.length > 0 && !narrow && (
               <B c="row" act={() => Archive([])}>

@@ -34706,3 +34706,19 @@ main.wrap > footer {
   & .pfPair .secBox {animation:secSectionIn .32s linear both}
   & .pfStats {animation:secSectionIn .38s linear both}
 }
+
+.xu .sharedShell .standardNav .railHeading {
+  display:block;
+  height:32.5px;
+  padding:13px 7px 4px;
+  color:var(--muted);
+  font-weight:400;
+  font-size:11px;
+  line-height:15px;
+  flex:none;
+}
+.xu .sharedShell .standardNav .railCaption {
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
