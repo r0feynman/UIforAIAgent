@@ -1,0 +1,1111 @@
+[
+  {
+    "id": 226,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "date": "2026-12-31T07:30:52.525Z",
+    "browser": "149.0.7827.55",
+    "rail": {
+      "count": 37,
+      "max": 1.02,
+      "items": [
+        "affectui",
+        "Collapse sidebar",
+        "Search… ⌘K",
+        "New chat",
+        "Folders",
+        "Integrations",
+        "Q3 launch messaging",
+        "Options for Q3 launch messaging",
+        "Unpin Q3 launch messaging",
+        "Q3 Campaign",
+        "Options for Q3 Campaign",
+        "Pin Q3 Campaign",
+        "Board report",
+        "Options for Board report",
+        "Pin Board report",
+        "Ad hooks for the linen overshirt",
+        "Options for Ad hooks for the linen overshirt",
+        "Pin Ad hooks for the linen overshirt",
+        "Q3 budget split by channel",
+        "Options for Q3 budget split by channel",
+        "Pin Q3 budget split by channel",
+        "Brand assets",
+        "Options for Brand assets",
+        "Pin Brand assets",
+        "Hiring",
+        "Options for Hiring",
+        "Pin Hiring",
+        "Research",
+        "Options for Research",
+        "Pin Research",
+        "Onboarding email draft",
+        "Options for Onboarding email draft",
+        "Pin Onboarding email draft",
+        "August content calendar",
+        "Options for August content calendar",
+        "Pin August content calendar",
+        "AM Alex Morgan"
+      ]
+    },
+    "events": [
+      [
+        "Q3 Campaign",
+        {
+          "focus": "Q3 Campaign",
+          "opts": [],
+          "project": "false",
+          "tabs": []
+        }
+      ],
+      [
+        "Q3 Campaign",
+        {
+          "focus": "Q3 Campaign",
+          "opts": [],
+          "project": "true",
+          "tabs": []
+        }
+      ],
+      [
+        "Options for Q3 Campaign",
+        {
+          "focus": "Pin",
+          "opts": [
+            "Pin",
+            "Rename",
+            "Section",
+            "Open project page",
+            "Archive chats",
+            "Remove project"
+          ],
+          "project": "true",
+          "tabs": []
+        }
+      ],
+      [
+        "Escape",
+        {
+          "focus": "Options for Q3 Campaign",
+          "opts": [],
+          "project": "true",
+          "tabs": []
+        }
+      ],
+      [
+        "Options for Q3 launch messaging",
+        {
+          "focus": "Rename ⌥⌘R",
+          "opts": [
+            "Rename ⌥⌘R",
+            "Unpin ⌥⌘P",
+            "Mark as unread ⇧⌘U",
+            "Project",
+            "Section",
+            "Share",
+            "Copy",
+            "Open in new window",
+            "Archive ⇧⌘A"
+          ],
+          "project": "true",
+          "tabs": []
+        }
+      ],
+      [
+        "Escape",
+        {
+          "focus": "Options for Q3 launch messaging",
+          "opts": [],
+          "project": "true",
+          "tabs": []
+        }
+      ]
+    ],
+    "menus": [
+      {
+        "button": "Q3 Campaign",
+        "submenu": "Section",
+        "count": 8,
+        "max": 1.65,
+        "items": [
+          "Pin",
+          "Rename",
+          "Section",
+          "Pinned",
+          "Projects",
+          "Open project page",
+          "Archive chats",
+          "Remove project"
+        ]
+      },
+      {
+        "button": "Q3 launch messaging",
+        "submenu": "Section",
+        "count": 11,
+        "max": 1.65,
+        "items": [
+          "Rename ⌥⌘R",
+          "Unpin ⌥⌘P",
+          "Mark as unread ⇧⌘U",
+          "Project",
+          "Section",
+          "Pinned",
+          "Chats",
+          "Share",
+          "Copy",
+          "Open in new window",
+          "Archive ⇧⌘A"
+        ]
+      },
+      {
+        "button": "Q3 launch messaging",
+        "submenu": "Project",
+        "count": 14,
+        "max": 1.65,
+        "items": [
+          "Rename ⌥⌘R",
+          "Unpin ⌥⌘P",
+          "Mark as unread ⇧⌘U",
+          "Project",
+          "Q3 Campaign",
+          "Brand assets",
+          "Hiring",
+          "Research",
+          "No project",
+          "Section",
+          "Share",
+          "Copy",
+          "Open in new window",
+          "Archive ⇧⌘A"
+        ]
+      },
+      {
+        "button": "Q3 launch messaging",
+        "submenu": "Copy",
+        "count": 12,
+        "max": 1.65,
+        "items": [
+          "Rename ⌥⌘R",
+          "Unpin ⌥⌘P",
+          "Mark as unread ⇧⌘U",
+          "Project",
+          "Section",
+          "Share",
+          "Copy",
+          "Copy link",
+          "Copy as Markdown",
+          "Copy chat ID",
+          "Open in new window",
+          "Archive ⇧⌘A"
+        ]
+      }
+    ],
+    "graph": {
+      "reference": [
+        [
+          598.11,
+          177.71,
+          97.59,
+          59.81
+        ],
+        [
+          435.2,
+          272.15,
+          97.59,
+          59.81
+        ],
+        [
+          543.81,
+          272.15,
+          97.59,
+          59.81
+        ],
+        [
+          652.42,
+          272.15,
+          97.59,
+          59.81
+        ],
+        [
+          761.02,
+          272.15,
+          97.59,
+          59.81
+        ]
+      ],
+      "local": [
+        [
+          598.68,
+          179.91,
+          97.41,
+          59.27
+        ],
+        [
+          436.34,
+          273.71,
+          97.41,
+          59.27
+        ],
+        [
+          544.57,
+          273.71,
+          97.41,
+          59.27
+        ],
+        [
+          652.8,
+          273.71,
+          97.41,
+          59.27
+        ],
+        [
+          761.03,
+          273.71,
+          97.41,
+          59.27
+        ]
+      ],
+      "max": 2.2
+    }
+  },
+  {
+    "id": 227,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "date": "2026-12-31T07:30:52.184Z",
+    "browser": "149.0.7827.55",
+    "rail": {
+      "count": 37,
+      "max": 1.02,
+      "items": [
+        "affectui",
+        "Collapse sidebar",
+        "Search… ⌘K",
+        "New chat",
+        "Folders",
+        "Integrations",
+        "Q3 launch messaging",
+        "Options for Q3 launch messaging",
+        "Unpin Q3 launch messaging",
+        "Q3 Campaign",
+        "Options for Q3 Campaign",
+        "Pin Q3 Campaign",
+        "Fix the OpenAI connection",
+        "Options for Fix the OpenAI connection",
+        "Pin Fix the OpenAI connection",
+        "Ad hooks for the linen overshirt",
+        "Options for Ad hooks for the linen overshirt",
+        "Pin Ad hooks for the linen overshirt",
+        "Q3 budget split by channel",
+        "Options for Q3 budget split by channel",
+        "Pin Q3 budget split by channel",
+        "Brand assets",
+        "Options for Brand assets",
+        "Pin Brand assets",
+        "Hiring",
+        "Options for Hiring",
+        "Pin Hiring",
+        "Research",
+        "Options for Research",
+        "Pin Research",
+        "Onboarding email draft",
+        "Options for Onboarding email draft",
+        "Pin Onboarding email draft",
+        "August content calendar",
+        "Options for August content calendar",
+        "Pin August content calendar",
+        "AM Alex Morgan"
+      ]
+    },
+    "events": [
+      [
+        "Q3 Campaign",
+        {
+          "focus": "Q3 Campaign",
+          "opts": [],
+          "project": "false",
+          "tabs": []
+        }
+      ],
+      [
+        "Q3 Campaign",
+        {
+          "focus": "Q3 Campaign",
+          "opts": [],
+          "project": "true",
+          "tabs": []
+        }
+      ],
+      [
+        "Options for Q3 Campaign",
+        {
+          "focus": "Pin",
+          "opts": [
+            "Pin",
+            "Rename",
+            "Section",
+            "Open project page",
+            "Archive chats",
+            "Remove project"
+          ],
+          "project": "true",
+          "tabs": []
+        }
+      ],
+      [
+        "Escape",
+        {
+          "focus": "Options for Q3 Campaign",
+          "opts": [],
+          "project": "true",
+          "tabs": []
+        }
+      ],
+      [
+        "Options for Q3 launch messaging",
+        {
+          "focus": "Rename ⌥⌘R",
+          "opts": [
+            "Rename ⌥⌘R",
+            "Unpin ⌥⌘P",
+            "Mark as unread ⇧⌘U",
+            "Project",
+            "Section",
+            "Share",
+            "Copy",
+            "Open in new window",
+            "Archive ⇧⌘A"
+          ],
+          "project": "true",
+          "tabs": []
+        }
+      ],
+      [
+        "Escape",
+        {
+          "focus": "Options for Q3 launch messaging",
+          "opts": [],
+          "project": "true",
+          "tabs": []
+        }
+      ]
+    ],
+    "menus": [
+      {
+        "button": "Q3 Campaign",
+        "submenu": "Section",
+        "count": 8,
+        "max": 1.65,
+        "items": [
+          "Pin",
+          "Rename",
+          "Section",
+          "Pinned",
+          "Projects",
+          "Open project page",
+          "Archive chats",
+          "Remove project"
+        ]
+      },
+      {
+        "button": "Q3 launch messaging",
+        "submenu": "Section",
+        "count": 11,
+        "max": 1.65,
+        "items": [
+          "Rename ⌥⌘R",
+          "Unpin ⌥⌘P",
+          "Mark as unread ⇧⌘U",
+          "Project",
+          "Section",
+          "Pinned",
+          "Chats",
+          "Share",
+          "Copy",
+          "Open in new window",
+          "Archive ⇧⌘A"
+        ]
+      },
+      {
+        "button": "Q3 launch messaging",
+        "submenu": "Project",
+        "count": 14,
+        "max": 1.65,
+        "items": [
+          "Rename ⌥⌘R",
+          "Unpin ⌥⌘P",
+          "Mark as unread ⇧⌘U",
+          "Project",
+          "Q3 Campaign",
+          "Brand assets",
+          "Hiring",
+          "Research",
+          "No project",
+          "Section",
+          "Share",
+          "Copy",
+          "Open in new window",
+          "Archive ⇧⌘A"
+        ]
+      },
+      {
+        "button": "Q3 launch messaging",
+        "submenu": "Copy",
+        "count": 12,
+        "max": 1.65,
+        "items": [
+          "Rename ⌥⌘R",
+          "Unpin ⌥⌘P",
+          "Mark as unread ⇧⌘U",
+          "Project",
+          "Section",
+          "Share",
+          "Copy",
+          "Copy link",
+          "Copy as Markdown",
+          "Copy chat ID",
+          "Open in new window",
+          "Archive ⇧⌘A"
+        ]
+      }
+    ],
+    "graph": {}
+  },
+  {
+    "id": 228,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "date": "2026-12-31T07:30:52.066Z",
+    "browser": "149.0.7827.55",
+    "rail": {
+      "count": 37,
+      "max": 1.02,
+      "items": [
+        "affectui",
+        "Collapse sidebar",
+        "Search… ⌘K",
+        "New chat",
+        "Folders",
+        "Integrations",
+        "Q3 launch messaging",
+        "Options for Q3 launch messaging",
+        "Unpin Q3 launch messaging",
+        "Q3 Campaign",
+        "Options for Q3 Campaign",
+        "Pin Q3 Campaign",
+        "Q3 revenue review",
+        "Options for Q3 revenue review",
+        "Pin Q3 revenue review",
+        "Ad hooks for the linen overshirt",
+        "Options for Ad hooks for the linen overshirt",
+        "Pin Ad hooks for the linen overshirt",
+        "Q3 budget split by channel",
+        "Options for Q3 budget split by channel",
+        "Pin Q3 budget split by channel",
+        "Brand assets",
+        "Options for Brand assets",
+        "Pin Brand assets",
+        "Hiring",
+        "Options for Hiring",
+        "Pin Hiring",
+        "Research",
+        "Options for Research",
+        "Pin Research",
+        "Onboarding email draft",
+        "Options for Onboarding email draft",
+        "Pin Onboarding email draft",
+        "August content calendar",
+        "Options for August content calendar",
+        "Pin August content calendar",
+        "AM Alex Morgan"
+      ]
+    },
+    "events": [
+      [
+        "Q3 Campaign",
+        {
+          "focus": "Q3 Campaign",
+          "opts": [],
+          "project": "false",
+          "tabs": []
+        }
+      ],
+      [
+        "Q3 Campaign",
+        {
+          "focus": "Q3 Campaign",
+          "opts": [],
+          "project": "true",
+          "tabs": []
+        }
+      ],
+      [
+        "Options for Q3 Campaign",
+        {
+          "focus": "Pin",
+          "opts": [
+            "Pin",
+            "Rename",
+            "Section",
+            "Open project page",
+            "Archive chats",
+            "Remove project"
+          ],
+          "project": "true",
+          "tabs": []
+        }
+      ],
+      [
+        "Escape",
+        {
+          "focus": "Options for Q3 Campaign",
+          "opts": [],
+          "project": "true",
+          "tabs": []
+        }
+      ],
+      [
+        "Options for Q3 launch messaging",
+        {
+          "focus": "Rename ⌥⌘R",
+          "opts": [
+            "Rename ⌥⌘R",
+            "Unpin ⌥⌘P",
+            "Mark as unread ⇧⌘U",
+            "Project",
+            "Section",
+            "Share",
+            "Copy",
+            "Open in new window",
+            "Archive ⇧⌘A"
+          ],
+          "project": "true",
+          "tabs": []
+        }
+      ],
+      [
+        "Escape",
+        {
+          "focus": "Options for Q3 launch messaging",
+          "opts": [],
+          "project": "true",
+          "tabs": []
+        }
+      ]
+    ],
+    "menus": [
+      {
+        "button": "Q3 Campaign",
+        "submenu": "Section",
+        "count": 8,
+        "max": 1.65,
+        "items": [
+          "Pin",
+          "Rename",
+          "Section",
+          "Pinned",
+          "Projects",
+          "Open project page",
+          "Archive chats",
+          "Remove project"
+        ]
+      },
+      {
+        "button": "Q3 launch messaging",
+        "submenu": "Section",
+        "count": 11,
+        "max": 1.65,
+        "items": [
+          "Rename ⌥⌘R",
+          "Unpin ⌥⌘P",
+          "Mark as unread ⇧⌘U",
+          "Project",
+          "Section",
+          "Pinned",
+          "Chats",
+          "Share",
+          "Copy",
+          "Open in new window",
+          "Archive ⇧⌘A"
+        ]
+      },
+      {
+        "button": "Q3 launch messaging",
+        "submenu": "Project",
+        "count": 14,
+        "max": 1.65,
+        "items": [
+          "Rename ⌥⌘R",
+          "Unpin ⌥⌘P",
+          "Mark as unread ⇧⌘U",
+          "Project",
+          "Q3 Campaign",
+          "Brand assets",
+          "Hiring",
+          "Research",
+          "No project",
+          "Section",
+          "Share",
+          "Copy",
+          "Open in new window",
+          "Archive ⇧⌘A"
+        ]
+      },
+      {
+        "button": "Q3 launch messaging",
+        "submenu": "Copy",
+        "count": 12,
+        "max": 1.65,
+        "items": [
+          "Rename ⌥⌘R",
+          "Unpin ⌥⌘P",
+          "Mark as unread ⇧⌘U",
+          "Project",
+          "Section",
+          "Share",
+          "Copy",
+          "Copy link",
+          "Copy as Markdown",
+          "Copy chat ID",
+          "Open in new window",
+          "Archive ⇧⌘A"
+        ]
+      }
+    ],
+    "graph": {}
+  },
+  {
+    "id": 229,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "date": "2026-12-31T07:31:05.446Z",
+    "browser": "149.0.7827.55",
+    "rail": {
+      "count": 37,
+      "max": 1.02,
+      "items": [
+        "affectui",
+        "Collapse sidebar",
+        "Search… ⌘K",
+        "New chat",
+        "Folders",
+        "Integrations",
+        "Q3 launch messaging",
+        "Options for Q3 launch messaging",
+        "Unpin Q3 launch messaging",
+        "Q3 Campaign",
+        "Options for Q3 Campaign",
+        "Pin Q3 Campaign",
+        "Ad hooks for the linen overshirt",
+        "Options for Ad hooks for the linen overshirt",
+        "Pin Ad hooks for the linen overshirt",
+        "Q3 budget split by channel",
+        "Options for Q3 budget split by channel",
+        "Pin Q3 budget split by channel",
+        "Brand assets",
+        "Options for Brand assets",
+        "Pin Brand assets",
+        "Hiring",
+        "Options for Hiring",
+        "Pin Hiring",
+        "Research",
+        "Options for Research",
+        "Pin Research",
+        "AI spend in November",
+        "Options for AI spend in November",
+        "Pin AI spend in November",
+        "Onboarding email draft",
+        "Options for Onboarding email draft",
+        "Pin Onboarding email draft",
+        "August content calendar",
+        "Options for August content calendar",
+        "Pin August content calendar",
+        "AM Alex Morgan"
+      ]
+    },
+    "events": [
+      [
+        "Q3 Campaign",
+        {
+          "focus": "Q3 Campaign",
+          "opts": [],
+          "project": "false",
+          "tabs": []
+        }
+      ],
+      [
+        "Q3 Campaign",
+        {
+          "focus": "Q3 Campaign",
+          "opts": [],
+          "project": "true",
+          "tabs": []
+        }
+      ],
+      [
+        "Options for Q3 Campaign",
+        {
+          "focus": "Pin",
+          "opts": [
+            "Pin",
+            "Rename",
+            "Section",
+            "Open project page",
+            "Archive chats",
+            "Remove project"
+          ],
+          "project": "true",
+          "tabs": []
+        }
+      ],
+      [
+        "Escape",
+        {
+          "focus": "Options for Q3 Campaign",
+          "opts": [],
+          "project": "true",
+          "tabs": []
+        }
+      ],
+      [
+        "Options for Q3 launch messaging",
+        {
+          "focus": "Rename ⌥⌘R",
+          "opts": [
+            "Rename ⌥⌘R",
+            "Unpin ⌥⌘P",
+            "Mark as unread ⇧⌘U",
+            "Project",
+            "Section",
+            "Share",
+            "Copy",
+            "Open in new window",
+            "Archive ⇧⌘A"
+          ],
+          "project": "true",
+          "tabs": []
+        }
+      ],
+      [
+        "Escape",
+        {
+          "focus": "Options for Q3 launch messaging",
+          "opts": [],
+          "project": "true",
+          "tabs": []
+        }
+      ]
+    ],
+    "menus": [
+      {
+        "button": "Q3 Campaign",
+        "submenu": "Section",
+        "count": 8,
+        "max": 1.65,
+        "items": [
+          "Pin",
+          "Rename",
+          "Section",
+          "Pinned",
+          "Projects",
+          "Open project page",
+          "Archive chats",
+          "Remove project"
+        ]
+      },
+      {
+        "button": "Q3 launch messaging",
+        "submenu": "Section",
+        "count": 11,
+        "max": 1.65,
+        "items": [
+          "Rename ⌥⌘R",
+          "Unpin ⌥⌘P",
+          "Mark as unread ⇧⌘U",
+          "Project",
+          "Section",
+          "Pinned",
+          "Chats",
+          "Share",
+          "Copy",
+          "Open in new window",
+          "Archive ⇧⌘A"
+        ]
+      },
+      {
+        "button": "Q3 launch messaging",
+        "submenu": "Project",
+        "count": 14,
+        "max": 1.65,
+        "items": [
+          "Rename ⌥⌘R",
+          "Unpin ⌥⌘P",
+          "Mark as unread ⇧⌘U",
+          "Project",
+          "Q3 Campaign",
+          "Brand assets",
+          "Hiring",
+          "Research",
+          "No project",
+          "Section",
+          "Share",
+          "Copy",
+          "Open in new window",
+          "Archive ⇧⌘A"
+        ]
+      },
+      {
+        "button": "Q3 launch messaging",
+        "submenu": "Copy",
+        "count": 12,
+        "max": 1.65,
+        "items": [
+          "Rename ⌥⌘R",
+          "Unpin ⌥⌘P",
+          "Mark as unread ⇧⌘U",
+          "Project",
+          "Section",
+          "Share",
+          "Copy",
+          "Copy link",
+          "Copy as Markdown",
+          "Copy chat ID",
+          "Open in new window",
+          "Archive ⇧⌘A"
+        ]
+      }
+    ],
+    "graph": {}
+  },
+  {
+    "id": 230,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "date": "2026-12-31T07:31:05.499Z",
+    "browser": "149.0.7827.55",
+    "rail": {
+      "count": 37,
+      "max": 1.02,
+      "items": [
+        "affectui",
+        "Collapse sidebar",
+        "Search… ⌘K",
+        "New chat",
+        "Folders",
+        "Integrations",
+        "Q3 launch messaging",
+        "Options for Q3 launch messaging",
+        "Unpin Q3 launch messaging",
+        "Q3 Campaign",
+        "Options for Q3 Campaign",
+        "Pin Q3 Campaign",
+        "Weekly content posts",
+        "Options for Weekly content posts",
+        "Pin Weekly content posts",
+        "Ad hooks for the linen overshirt",
+        "Options for Ad hooks for the linen overshirt",
+        "Pin Ad hooks for the linen overshirt",
+        "Q3 budget split by channel",
+        "Options for Q3 budget split by channel",
+        "Pin Q3 budget split by channel",
+        "Brand assets",
+        "Options for Brand assets",
+        "Pin Brand assets",
+        "Hiring",
+        "Options for Hiring",
+        "Pin Hiring",
+        "Research",
+        "Options for Research",
+        "Pin Research",
+        "Onboarding email draft",
+        "Options for Onboarding email draft",
+        "Pin Onboarding email draft",
+        "August content calendar",
+        "Options for August content calendar",
+        "Pin August content calendar",
+        "AM Alex Morgan"
+      ]
+    },
+    "events": [
+      [
+        "Q3 Campaign",
+        {
+          "focus": "Q3 Campaign",
+          "opts": [],
+          "project": "false",
+          "tabs": [
+            "Input",
+            "Output"
+          ]
+        }
+      ],
+      [
+        "Q3 Campaign",
+        {
+          "focus": "Q3 Campaign",
+          "opts": [],
+          "project": "true",
+          "tabs": [
+            "Input",
+            "Output"
+          ]
+        }
+      ],
+      [
+        "Options for Q3 Campaign",
+        {
+          "focus": "Pin",
+          "opts": [
+            "Pin",
+            "Rename",
+            "Section",
+            "Open project page",
+            "Archive chats",
+            "Remove project"
+          ],
+          "project": "true",
+          "tabs": [
+            "Input",
+            "Output"
+          ]
+        }
+      ],
+      [
+        "Escape",
+        {
+          "focus": "Options for Q3 Campaign",
+          "opts": [],
+          "project": "true",
+          "tabs": [
+            "Input",
+            "Output"
+          ]
+        }
+      ],
+      [
+        "Options for Q3 launch messaging",
+        {
+          "focus": "Rename ⌥⌘R",
+          "opts": [
+            "Rename ⌥⌘R",
+            "Unpin ⌥⌘P",
+            "Mark as unread ⇧⌘U",
+            "Project",
+            "Section",
+            "Share",
+            "Copy",
+            "Open in new window",
+            "Archive ⇧⌘A"
+          ],
+          "project": "true",
+          "tabs": [
+            "Input",
+            "Output"
+          ]
+        }
+      ],
+      [
+        "Escape",
+        {
+          "focus": "Options for Q3 launch messaging",
+          "opts": [],
+          "project": "true",
+          "tabs": [
+            "Input",
+            "Output"
+          ]
+        }
+      ]
+    ],
+    "menus": [
+      {
+        "button": "Q3 Campaign",
+        "submenu": "Section",
+        "count": 8,
+        "max": 1.65,
+        "items": [
+          "Pin",
+          "Rename",
+          "Section",
+          "Pinned",
+          "Projects",
+          "Open project page",
+          "Archive chats",
+          "Remove project"
+        ]
+      },
+      {
+        "button": "Q3 launch messaging",
+        "submenu": "Section",
+        "count": 11,
+        "max": 1.65,
+        "items": [
+          "Rename ⌥⌘R",
+          "Unpin ⌥⌘P",
+          "Mark as unread ⇧⌘U",
+          "Project",
+          "Section",
+          "Pinned",
+          "Chats",
+          "Share",
+          "Copy",
+          "Open in new window",
+          "Archive ⇧⌘A"
+        ]
+      },
+      {
+        "button": "Q3 launch messaging",
+        "submenu": "Project",
+        "count": 14,
+        "max": 1.65,
+        "items": [
+          "Rename ⌥⌘R",
+          "Unpin ⌥⌘P",
+          "Mark as unread ⇧⌘U",
+          "Project",
+          "Q3 Campaign",
+          "Brand assets",
+          "Hiring",
+          "Research",
+          "No project",
+          "Section",
+          "Share",
+          "Copy",
+          "Open in new window",
+          "Archive ⇧⌘A"
+        ]
+      },
+      {
+        "button": "Q3 launch messaging",
+        "submenu": "Copy",
+        "count": 12,
+        "max": 1.65,
+        "items": [
+          "Rename ⌥⌘R",
+          "Unpin ⌥⌘P",
+          "Mark as unread ⇧⌘U",
+          "Project",
+          "Section",
+          "Share",
+          "Copy",
+          "Copy link",
+          "Copy as Markdown",
+          "Copy chat ID",
+          "Open in new window",
+          "Archive ⇧⌘A"
+        ]
+      }
+    ],
+    "graph": {}
+  }
+]

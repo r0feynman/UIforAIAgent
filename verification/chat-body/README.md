@@ -31,3 +31,9 @@ node composer-test.cjs ai-chat-agents ai-chat-connection ai-chat-revenue ai-chat
 ```
 
 수집 파일은 `artifacts/chat-<번호>-<분기>.json`에 남는다. 인수 없이 `node tools/chat-report.cjs`를 실행하면 여기 저장된 기록을 집계한다. 0은 주 경로, 1은 다른 결정 또는 첫 추천, 2와 3은 나머지 추천이다. 시각별 controls는 이름, 역할, x, y, 폭, 높이, 중심 적중, 비활성, 선택 또는 입력값 순서다. 메뉴 문구는 menus 분기의 값만 비교한다.
+
+## 펼친 사이드바
+
+`node tools/chat-links.cjs`와 `node tools/check-chat-links.cjs`로 [5개 화면의 비교 결과](links.json)를 만든다. 처음에 접힌 사이드바를 열고 각각 중앙점에 적중하는 버튼 37개를 이름으로 연결했다. 위치와 크기 차이는 최대 1.02 CSS px였다. Q3 Campaign을 접었다가 펼치고 프로젝트와 고정 대화의 Options 메뉴를 열고 Escape로 닫았다. 화면당 6개 시점의 포커스·탭·확장 상태·메뉴 문구를 대조했다. 너비 0인 숨은 탭은 제외했다. Section, Project, Copy 하위 메뉴까지 4회 열어 중복 포함 화면당 45개 항목의 순서와 위치를 비교했다. 최대 차이는 1.65px였다. 메뉴의 모든 최종 명령은 실행하지 않았다.
+
+#226은 왼쪽 패널을 열면 양끝 노드가 가려져 66116dd에서 흐름도를 가용 너비에 맞게 축소했다. 펼친 상태의 5개 노드 위치와 크기가 최대 2.20px 이내로 일치했다. 4629365에서 채팅 5개의 접힌 상태를 다시 검사했다.
