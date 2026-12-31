@@ -1,0 +1,712 @@
+.xu .anStage :is(.afLog, .afTiming, .afTrail, .afTree, .afBench) {
+  position: relative;
+  & header,
+  & footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+  }
+  & b,
+  & strong {
+    font-weight: 500;
+  }
+  & small,
+  & time {
+    font-size: 12px;
+    color: #999;
+    font-weight: 400;
+  }
+  & aside,
+  & [role="menu"] {
+    position: absolute;
+    background: white;
+    box-shadow:
+      0 0 0 1px #0001,
+      0 8px 24px #0002;
+    border-radius: 12px;
+    z-index: 9;
+    padding: 12px;
+  }
+  & aside footer {
+    justify-content: end;
+  }
+  & aside button {
+    padding: 0 10px;
+    height: 28px;
+    box-shadow: 0 0 0 1px #0001;
+  }
+  & aside footer button:last-child {
+    background: #242424;
+    color: white;
+  }
+}
+.xu .anStage {
+  position: relative;
+}
+.xu .anStage .afLog {
+  position: absolute;
+  top: 77px;
+  left: 287px;
+  width: 320px;
+  background: #f4f4f6;
+  border-radius: 14px;
+  padding: 4px;
+  color: #5b5b66;
+
+  overflow: auto;
+  & header {
+    height: 34px;
+    gap: 2px;
+  }
+  & header button:first-child {
+    width: 280px;
+    height: 28px;
+    padding-left: 11px;
+    justify-content: start;
+    gap: 9px;
+    font-weight: 500;
+  }
+  & header i {
+    border-radius: 50%;
+    width: 12px;
+    height: 12px;
+    border: 1px solid #b2d7ff;
+    border-top-color: blue;
+  }
+  & header button:nth-child(2) {
+    width: 26px;
+    height: 26px;
+  }
+  & > button,
+  & .afEdit {
+    height: 40px;
+    width: 100%;
+    justify-content: start;
+    background: #ffffff88;
+    padding-left: 12px;
+    border-radius: 10px;
+  }
+  & .afEdit {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-left: 34px;
+  }
+  & .afEdit input {
+    width: 237px;
+    cursor: text;
+    height: 40px;
+  }
+  & .afEdit button {
+    width: 26px;
+    height: 26px;
+  }
+  & [role="menu"] {
+    left: 136px;
+    top: 40px;
+    width: 176px;
+    padding: 4px;
+  }
+  & [role="menu"] button {
+    width: 168px;
+    height: 30px;
+    justify-content: start;
+    padding-left: 9px;
+  }
+  & [role="menu"] button:focus {
+    background: #eee;
+  }
+  & article {
+    background: white;
+    height: 137px;
+    box-shadow: 0 0 0 1px #0001;
+    border-radius: 10px;
+    margin-bottom: 6px;
+    padding: 12px;
+  }
+  & article > div:first-child {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  & article small {
+    background: #f4f4f6;
+    padding: 2px 8px;
+    border-radius: 5px;
+    color: #62626b;
+  }
+  & article small + small {
+    background: #e8f5ff;
+    color: #157af0;
+  }
+  & article:first-of-type small + small,
+  & footer small {
+    background: #ffece9;
+    color: #e43919;
+  }
+  & article b {
+    font-size: 14px;
+    color: #222;
+  }
+  & article p {
+    margin: 3px 0 15px;
+    color: #999;
+  }
+  & footer {
+    height: 26px;
+    gap: 12px;
+  }
+  & footer > div {
+    width: 150px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  & footer span {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  & footer span i {
+    color: #297fff;
+  }
+  & footer time {
+    margin-left: auto;
+    font-size: 11px;
+    color: #666;
+  }
+  & footer button {
+    height: 26px;
+    gap: 4px;
+    box-shadow: 0 0 0 1px #0001;
+    font-size: 12px;
+  }
+  & footer small {
+    padding: 0 3px;
+  }
+}
+.xu .afTiming {
+  width: 720px;
+  height: 462px;
+  & header {
+    height: 48px;
+    padding: 0 16px;
+    gap: 16px;
+    font-weight: 500;
+  }
+  & header span {
+    margin-left: auto;
+    color: #888;
+    font-size: 12px;
+  }
+  & .afPerson {
+    position: absolute;
+    left: 16px;
+    display: flex;
+    gap: 10px;
+    height: 28px;
+    align-items: center;
+  }
+  & .afPerson small {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 85px;
+    font-size: 11px;
+  }
+  & .afPerson:after {
+    content: "";
+    position: absolute;
+    left: 120px;
+    width: 566px;
+    height: 1px;
+    bottom: -14px;
+    background: #e8e8e8;
+  }
+  & label {
+    position: absolute;
+    top: 430px;
+    color: #aaa;
+    font-size: 11px;
+  }
+  & label:before {
+    content: "";
+    position: absolute;
+    width: 1px;
+    bottom: 23px;
+    height: 360px;
+    background: #00000008;
+  }
+  & ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  & li {
+    position: absolute;
+    overflow: hidden;
+    font-size: 10px;
+    white-space: nowrap;
+    color: var(--tone);
+    border-radius: 6px 0 0 0;
+    border-top: 2px solid var(--tone);
+    background: linear-gradient(
+      color-mix(in srgb, var(--tone) 18%, transparent),
+      transparent
+    );
+    cursor: pointer;
+  }
+  & .afTransfer {
+    border: none;
+    background: none;
+    overflow: visible;
+  }
+  & .afTransfer:before {
+    content: "";
+    display: block;
+    height: calc(100% - 8px);
+    margin: 4px;
+    width: 1px;
+    border-left: 2px dotted #999;
+  }
+  & .afTransfer:after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 2px;
+    border: 1px solid #444;
+    border-radius: 50%;
+    width: 5px;
+    height: 5px;
+    background: white;
+  }
+  & .afNow {
+    position: absolute;
+    top: 42px;
+    height: 390px;
+    width: 1px;
+    background: #add1ff;
+    pointer-events: none;
+  }
+  & .afNow span {
+    position: absolute;
+    bottom: -16px;
+    left: -16px;
+    padding: 0 5px;
+    color: #287bdb;
+    background: #e8f4ff;
+    border-radius: 5px;
+    font-size: 11px;
+  }
+  & aside {
+    font-size: 11px;
+    line-height: 16px;
+    pointer-events: none;
+    min-width: 170px;
+  }
+  & aside b {
+    display: block;
+    font-size: 13px;
+  }
+}
+.xu .afTrail {
+  position: absolute !important;
+  top: 125px;
+  left: 267px;
+  width: 360px;
+  padding: 0 8px 10px;
+  & header {
+    height: 40px;
+    gap: 12px;
+    padding: 0 8px;
+    font-weight: 500;
+  }
+  & header small {
+    margin-left: auto;
+    display: flex;
+    gap: 6px;
+    background: #f6f6f6;
+    padding: 2px 7px;
+    border-radius: 4px;
+  }
+  & .afStep {
+    width: 344px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    gap: 9px;
+    color: #666;
+    padding: 0 8px;
+  }
+  & .afStep i {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    border: 2px solid #eee;
+    margin-right: 8px;
+  }
+  & .afStep i[data-done="true"] {
+    background: #e0f2ff;
+    border: none;
+  }
+  & .afStep i[data-done="true"]:before {
+    content: "✓";
+    display: block;
+    color: #3a84ff;
+    font-size: 10px;
+    text-align: center;
+  }
+  & .afStep i[data-on="true"] {
+    border: 1px solid #def;
+    border-left-color: #2388ff;
+    animation: apSpin 1.2s linear infinite;
+  }
+  & .afStep small,
+  & .afStep button {
+    margin-left: auto;
+    color: #1683ff;
+  }
+  & .afStep button {
+    width: 89px;
+    height: 20px;
+    background: #fff1e5;
+    color: #b95f00;
+  }
+  & .afEvents {
+    padding: 2px 8px 2px 45px;
+  }
+  & .afEvents div {
+    line-height: 24px;
+    color: #777;
+    font-size: 12px;
+  }
+  & .afEvents span {
+    float: right;
+    font-size: 11px;
+    color: #bbb;
+  }
+  & .afNotice {
+    width: 1px;
+    height: 1px;
+    position: absolute;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+  & aside {
+    width: 321px;
+    left: 24px;
+    top: 198px;
+  }
+  & aside footer {
+    margin-top: 6px;
+  }
+}
+.xu .afTree {
+  position: absolute !important;
+  left: 67px;
+  top: 80px;
+  width: 760px;
+  & > header {
+    height: 30px;
+    font-weight: 500;
+    gap: 10px;
+    margin-bottom: 11px;
+  }
+  & > header span {
+    margin-left: auto;
+    color: #999;
+    font-size: 12px;
+  }
+  & > header b {
+    color: #267aff;
+    font-size: 12px;
+  }
+  & > header button {
+    background: #fff3df;
+    color: #a86000;
+    padding: 2px 9px;
+    font-size: 12px;
+  }
+  & aside {
+    top: 33px;
+    right: 0;
+    width: 300px;
+    height: 120px;
+  }
+  & aside p {
+    margin: 4px 0 7px;
+  }
+  & .afNode {
+    width: 216px;
+    position: relative;
+  }
+  & .afRoot {
+    margin-left: 256px;
+  }
+  & .afChildren {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 40px;
+    position: relative;
+  }
+  & .afChildren:before {
+    content: "";
+    position: absolute;
+    top: -20px;
+    width: 512px;
+    border-top: 1px solid #9bccff;
+  }
+  & .afMain {
+    width: 248px;
+  }
+  & .afMain:before {
+    content: "";
+    position: absolute;
+    top: -20px;
+    left: 108px;
+    height: 20px;
+    border-left: 1px solid #9bccff;
+  }
+  & .afSub {
+    display: grid;
+    justify-items: end;
+    gap: 12px;
+    margin-top: 12px;
+    position: relative;
+  }
+  & .afSub:before {
+    content: "";
+    position: absolute;
+    width: 16px;
+    top: -10px;
+    left: 14px;
+    height: calc(100% - 42px);
+    border-left: 1px solid #bfdcff;
+    border-bottom: 1px solid #bfdcff;
+  }
+  & article {
+    width: 216px;
+    height: 112px;
+    background: white;
+    box-shadow:
+      0 0 0 1px #0001,
+      0 2px 4px #0001;
+    border-radius: 10px;
+    padding: 10px;
+  }
+  & article header {
+    height: 30px;
+  }
+  & article small {
+    display: block;
+    font-size: 11px;
+    line-height: 14px;
+  }
+  & article p {
+    margin: 6px 0 5px;
+    font-size: 12px;
+    line-height: 16px;
+    color: #666;
+    height: 32px;
+  }
+  & article em {
+    background: #e7f4ff;
+    color: #1675f9;
+    font: 11px/18px Inter;
+    padding: 0 5px;
+    border-radius: 5px;
+    margin-left: auto;
+  }
+  & article em[data-status="Done"] {
+    background: #e8fcf0;
+    color: #168946;
+  }
+  & article em[data-status="Failed"] {
+    background: #ffeaea;
+    color: #ed4133;
+  }
+  & article footer {
+    font-size: 11px;
+    height: 20px;
+  }
+  & article button {
+    width: 31px;
+    height: 20px;
+    color: #888;
+    margin-left: auto;
+  }
+}
+.xu .afBench {
+  width: 804px;
+  height: 548px;
+  & article,
+  & button,
+  & .afFolder {
+    position: absolute;
+    display: block;
+    background: white;
+    padding: 14px;
+    border-radius: 13px;
+    box-shadow:
+      0 0 0 1px #0001,
+      0 2px 2px #0001;
+    text-align: left;
+  }
+  & article {
+    top: 0;
+    left: 0;
+    width: 206px;
+    height: 158px;
+    padding: 12px 14px;
+  }
+  & header {
+    height: 26px;
+    gap: 8px;
+    font-weight: 500;
+  }
+  & header img {
+    border-radius: 50%;
+  }
+  & header small,
+  & .afFolder small,
+  & aside small {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 145px;
+  }
+  & header i {
+    color: #91baff;
+  }
+  & header em {
+    margin-left: auto;
+    font: 11px/18px Inter;
+    color: #666;
+    background: #f4f4f4;
+    padding: 0 6px;
+    border-radius: 5px;
+  }
+  & article p,
+  & .afAssistant div {
+    padding: 9px;
+    background: #f7f7f7;
+    line-height: 20px;
+    box-shadow: inset 0 0 0 1px #eee;
+    border-radius: 7px;
+    margin: 10px 0 0;
+  }
+  & .afAssistant {
+    width: 299px;
+    height: 152px;
+  }
+  & .afAssistant header em {
+    color: #2778ee;
+    background: #edf4ff;
+  }
+  & .afAssistant div {
+    height: 84px;
+    margin-top: 14px;
+  }
+  & .afAssistant p {
+    margin: 0 0 3px;
+  }
+  & .afFolder {
+    left: 577px;
+    top: 6px;
+    width: 227px;
+    height: 146px;
+  }
+  & .afFolder small {
+    margin-left: 23px;
+  }
+  & .afFile {
+    display: flex;
+    gap: 8px;
+    justify-content: start;
+    border-radius: 5px;
+    width: 207px;
+    height: 28px;
+    box-shadow: none;
+    padding: 0 5px;
+  }
+  & .afFile b {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 114px;
+    font-weight: 400;
+  }
+  & .afFile small {
+    margin-left: auto;
+  }
+  & .afApp {
+    width: 257.33px;
+    height: 86px;
+  }
+  & .afApp footer {
+    font-size: 12px;
+    color: #666;
+    justify-content: space-between;
+    margin-top: 13px;
+    white-space: nowrap;
+  }
+  & aside div {
+    display: flex;
+    gap: 12px;
+    justify-content: space-between;
+    color: #888;
+    margin-top: 6px;
+    font-size: 12px;
+  }
+  & aside div span {
+    color: #222;
+  }
+}
+.xu .afTrail .afStep > i {
+  position: relative;
+}
+.xu .afTrail .afStep:not(:last-of-type) > i:after {
+  content: "";
+  height: 15px;
+  width: 1px;
+  background: #dfdfdf;
+  position: absolute;
+  left: 6px;
+  top: 15px;
+}
+.xu .afTrail .afStep > i[data-done="true"]:after {
+  background: #63abff;
+}
+.xu .afTrail .afEvents {
+  position: relative;
+}
+.xu .afTrail .afEvents:before {
+  content: "";
+  position: absolute;
+  left: 28px;
+  height: 100%;
+  border-left: 1px solid #ddd;
+}
+.xu .afTrail .afEvents div:before {
+  content: "";
+  position: absolute;
+  left: 26px;
+  margin-top: 10px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #bbb;
+}
+.xu .afTrail .afEvents div:last-child:before {
+  background: #379aff;
+}
+.xu .afTrail .afStep:nth-last-of-type(2) small {
+  background: #fff4dc;
+  color: #b46100;
+}
