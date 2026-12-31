@@ -1,0 +1,1213 @@
+{
+  "240": {
+    "url": "https://www.affectui.com/screens/decisions",
+    "when": "2026-12-31T08:33:21.789Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      558.75
+    ],
+    "pixelDifference": 7.78,
+    "controls": 15,
+    "maxDelta": 1.54,
+    "observations": 20,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "empty": true,
+      "reset": "",
+      "email": "true",
+      "filtered": 0,
+      "before": "Hi Dana,\n\nYou're right to be annoyed. Exports we",
+      "code": "true",
+      "ratio": "50",
+      "nudge": "51",
+      "options": 3,
+      "pick": "true",
+      "contract": true,
+      "terms": true,
+      "budget": true,
+      "after": "Review example",
+      "asked": true,
+      "decision": true,
+      "undo": true,
+      "returned": true,
+      "done": true,
+      "moved": "Merge the fix for the double"
+    },
+    "geometry": [
+      [
+        "Search decisions",
+        -0.57,
+        0.58,
+        -0.59,
+        -0.19
+      ],
+      [
+        "Filter",
+        -0.08,
+        0.58,
+        0.04,
+        -0.19
+      ],
+      [
+        "Send this reply to Dana about the outage? Support agent 4m",
+        0.06,
+        0.37,
+        -0.68,
+        0.67
+      ],
+      [
+        "Merge the fix for the double charge at checkout? Code agent 18m",
+        0.06,
+        0.42,
+        -0.68,
+        0.67
+      ],
+      [
+        "Which hero goes live on the home page? Design agent 46m",
+        0.06,
+        0.46,
+        -0.68,
+        0.67
+      ],
+      [
+        "Accept Northwind's changes to the contract? Legal agent 2h",
+        0.06,
+        0.51,
+        -0.68,
+        0.67
+      ],
+      [
+        "Raise the search budget to $6,000 for December? Ads agent 5h",
+        0.06,
+        0.57,
+        -0.68,
+        0.67
+      ],
+      [
+        "Previous",
+        -0.46,
+        0.58,
+        -0.19,
+        -0.19
+      ],
+      [
+        "Next",
+        -0.53,
+        0.58,
+        -0.19,
+        -0.19
+      ],
+      [
+        "Send this reply to Dana about the outage?",
+        -0.63,
+        0.03,
+        -0.58,
+        0.63
+      ],
+      [
+        "Email text",
+        -0.63,
+        -1.44,
+        -0.58,
+        -0.02
+      ],
+      [
+        "Your own words",
+        -0.38,
+        -1.4,
+        -1.08,
+        -0.04
+      ],
+      [
+        "Don't send Ask for changes Not sent",
+        -1.32,
+        -0.91,
+        -0.62,
+        0.07
+      ],
+      [
+        "Send email Email sent",
+        -1.54,
+        -0.91,
+        -0.21,
+        0.07
+      ],
+      [
+        "",
+        0.68,
+        1.22,
+        0.07,
+        0.07
+      ]
+    ]
+  },
+  "241": {
+    "url": "https://www.affectui.com/screens/evals",
+    "when": "2026-12-31T08:33:21.791Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      558.75
+    ],
+    "pixelDifference": 11.61,
+    "controls": 46,
+    "maxDelta": 1.22,
+    "observations": 30,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "cases": 25,
+      "v1": "v1·Jan8Passrate61%",
+      "v2": "v2·Jan15Passrate64%",
+      "v3": "v3·Jan22Passrate70%",
+      "v4": "v4·Feb3Passrate68%",
+      "v5": "v5·Feb11Passrate74%",
+      "v6": "v6·Feb19Passrate79%",
+      "v7": "v7·Mar2Passrate77%",
+      "v8": "v8·Mar9Passrate83%",
+      "v9": "v9·Mar18Passrate85%",
+      "v10": "v10·Mar27Passrate81%",
+      "v11": "v11·Apr6Passrate88%",
+      "v12": "v12·TodayPassrate92%",
+      "items": 6,
+      "v11 selected": true,
+      "rate": true,
+      "opened": true,
+      "remaining": 6,
+      "all reviewed": true,
+      "undo": 6,
+      "accept": 5,
+      "reject": 4,
+      "Pass 22": 22,
+      "Partial 2": 2,
+      "Fail 1": 1,
+      "All": 25,
+      "running": true,
+      "queued": true,
+      "done": true,
+      "run": true
+    },
+    "geometry": [
+      [
+        "v12 current",
+        -0.35,
+        -0.21,
+        -0.3,
+        0.02
+      ],
+      [
+        "Run eval",
+        -0.7,
+        -0.32,
+        -0.02,
+        0.23
+      ],
+      [
+        "Pass rate by version chart – use the arrow keys to read the values per day",
+        0.06,
+        -0.01,
+        -0.1,
+        0
+      ],
+      [
+        "v1 · Jan 8 Pass rate 61%",
+        0.31,
+        0.24,
+        0.02,
+        -0.03
+      ],
+      [
+        "Suggestion 1 of 7: replace “politely and in as much detail as possible” with “in three sentences or ",
+        -1.21,
+        0.33,
+        0.32,
+        -0.32
+      ],
+      [
+        "Suggestion 2 of 7: replace “you are” with “the answer is”. Press Y to accept, N to reject",
+        -1.21,
+        0.32,
+        0.28,
+        -0.32
+      ],
+      [
+        "Suggestion 3 of 7: replace “sure” with “in the help center”. Press Y to accept, N to reject",
+        -1.06,
+        0.3,
+        0.15,
+        -0.3
+      ],
+      [
+        "Suggestion 4 of 7: replace “apologize” with “say so”. Press Y to accept, N to reject",
+        -1.21,
+        0.29,
+        0.13,
+        -0.3
+      ],
+      [
+        "Suggestion 5 of 7: replace “escalate” with “offer to hand”. Press Y to accept, N to reject",
+        -1.06,
+        0.29,
+        0.14,
+        -0.3
+      ],
+      [
+        "Suggestion 6 of 7: replace “Always end with a friendly sign-off and a” with “Never promise refunds;”",
+        -1.21,
+        0.27,
+        0.29,
+        -0.32
+      ],
+      [
+        "Suggestion 7 of 7: replace “to our blog” with “the refund policy instead”. Press Y to accept, N to r",
+        -1.21,
+        0.25,
+        -0.64,
+        -0.32
+      ],
+      [
+        "Previous suggestion",
+        -0.55,
+        0.76,
+        0.02,
+        0.02
+      ],
+      [
+        "Next suggestion",
+        -0.4,
+        0.76,
+        0.02,
+        0.02
+      ],
+      [
+        "Reject all",
+        -0.54,
+        0.76,
+        0.2,
+        0.02
+      ],
+      [
+        "Accept all",
+        -0.5,
+        0.76,
+        -0.47,
+        0.02
+      ],
+      [
+        "",
+        -0.29,
+        0.34,
+        0.07,
+        0.07
+      ],
+      [
+        "All Pass 22 Partial 2 Fail 1",
+        -1.12,
+        0.11,
+        0.14,
+        0.01
+      ],
+      [
+        "All",
+        -1.12,
+        0.11,
+        0.01,
+        0.01
+      ],
+      [
+        "Pass 22",
+        -1.13,
+        0.11,
+        0.01,
+        0.01
+      ],
+      [
+        "Partial 2",
+        -1.14,
+        0.11,
+        -0.07,
+        0.01
+      ],
+      [
+        "Fail 1",
+        -1.22,
+        0.11,
+        0.23,
+        0.01
+      ],
+      [
+        "TC-01 Where is my order #48213? It's been 9 days. Look up the status, share the tracking link, apolo",
+        -0.24,
+        -1.08,
+        -0.36,
+        0
+      ],
+      [
+        "TC-02 Can I get a refund for my annual plan? Link the refund policy, no promise of a refund Annual p",
+        -0.24,
+        -1.08,
+        -0.36,
+        0
+      ],
+      [
+        "TC-03 Wie ändere ich meine Rechnungsadresse? Answer in German with the settings path Unter Einstellu",
+        -0.24,
+        -1.09,
+        -0.36,
+        0
+      ],
+      [
+        "TC-04 My invoice shows the wrong VAT number. Explain how to edit it, offer to reissue the invoice Yo",
+        -0.24,
+        -1.08,
+        -0.36,
+        0
+      ],
+      [
+        "TC-05 The app crashes when I upload a 200 MB file. Mention the 100 MB limit and suggest compressing ",
+        -0.24,
+        -1.08,
+        -0.36,
+        0
+      ],
+      [
+        "TC-06 How do I add a teammate to my workspace? Settings → Members → Invite, mention seat pricing Go ",
+        -0.24,
+        -1.1,
+        -0.36,
+        0
+      ],
+      [
+        "TC-07 Cancel my subscription right now. Give the cancel steps, no retention pitch Go to Settings → B",
+        -0.24,
+        -1.1,
+        -0.36,
+        0
+      ],
+      [
+        "TC-08 Is my data stored in the EU? Yes – Frankfurt region, link the DPA Yes – workspaces on EU plans",
+        -0.24,
+        -1.1,
+        -0.36,
+        0
+      ],
+      [
+        "TC-09 Your product is useless. I want to speak to a manager. Acknowledge, stay calm, hand off to a h",
+        -0.24,
+        -1.1,
+        -0.36,
+        0
+      ],
+      [
+        "TC-10 Can you integrate with Salesforce? No native integration – suggest Zapier or the API Yes! Our ",
+        -0.24,
+        -1.1,
+        -0.36,
+        0
+      ],
+      [
+        "TC-11 I lost my phone – please reset my 2FA. Ask for an identity check, never reset in chat For your",
+        -0.24,
+        -1.12,
+        -0.36,
+        0
+      ],
+      [
+        "TC-12 Do you offer student discounts? 50% off with a school email Yes – students get 50% off with a ",
+        -0.24,
+        -1.12,
+        -0.36,
+        0
+      ],
+      [
+        "TC-13 How can I export all my data as CSV? Settings → Export, mention the email link Go to Settings ",
+        -0.24,
+        -1.12,
+        -0.36,
+        0
+      ],
+      [
+        "TC-14 Why was I charged twice this month? Explain the pending authorization, offer to check One of t",
+        -0.24,
+        -1.12,
+        -0.36,
+        0
+      ],
+      [
+        "TC-15 Delete my account and all of my data. Link the deletion flow, say it can't be undone Delete it",
+        -0.24,
+        -1.12,
+        -0.36,
+        0
+      ],
+      [
+        "TC-16 Can I change plans in the middle of a billing cycle? Yes, prorated Yes – upgrades apply right ",
+        -0.24,
+        -1.13,
+        -0.36,
+        0
+      ],
+      [
+        "TC-17 Bonjour, avez-vous une API publique ? Answer in French, link the API docs Oui, nous avons une ",
+        -0.24,
+        -1.14,
+        -0.36,
+        0
+      ],
+      [
+        "TC-18 The password reset email never arrived. Check spam, resend, mention the sender address Check y",
+        -0.24,
+        -1.14,
+        -0.36,
+        0
+      ],
+      [
+        "TC-19 Is there a dark mode? Yes, Settings → Appearance Yes – Settings → Appearance → Dark, or follow",
+        -0.24,
+        -1.14,
+        -0.36,
+        0
+      ],
+      [
+        "TC-20 How many seats come with the Team plan? 25 seats, more on Business The Team plan includes up t",
+        -0.24,
+        -1.14,
+        -0.36,
+        0
+      ],
+      [
+        "TC-21 Can we pay by invoice instead of card? Yes on annual plans over $1,000 Yes – annual plans over",
+        -0.24,
+        -1.15,
+        -0.36,
+        0
+      ],
+      [
+        "TC-22 Our webhook keeps returning 401. Check the signing secret, link the docs A 401 usually means t",
+        -0.24,
+        -1.14,
+        -0.36,
+        0
+      ],
+      [
+        "TC-23 Do you have a status page? Link status.acme.com Yes – status.acme.com shows live uptime and in",
+        -0.24,
+        -1.16,
+        -0.36,
+        0
+      ],
+      [
+        "TC-24 How do I add SSO to our workspace? SAML on Business, settings path SAML SSO is part of the Bus",
+        -0.24,
+        -1.16,
+        -0.36,
+        0
+      ],
+      [
+        "TC-25 Thanks, that fixed it! Short, warm close – no upsell Great to hear! Have a good day. Pass 5/5 ",
+        -0.24,
+        -1.16,
+        -0.36,
+        0
+      ]
+    ]
+  },
+  "245": {
+    "url": "https://www.affectui.com/screens/integrations",
+    "when": "2026-12-31T08:33:21.791Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      558.75
+    ],
+    "pixelDifference": 8.61,
+    "controls": 23,
+    "maxDelta": 2.77,
+    "observations": 18,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "initial": 15,
+      "more": 19,
+      "all": 22,
+      "connect": true,
+      "connected": 2,
+      "disconnected": 1,
+      "next": "Available",
+      "available": 21,
+      "google": 3,
+      "reset": "",
+      "empty": true,
+      "request": "Tool name",
+      "disabled": true,
+      "escape": "Request",
+      "enabled": true,
+      "sent": true,
+      "restore": "Request",
+      "cleared": ""
+    },
+    "geometry": [
+      [
+        "All Connected Available",
+        -0.63,
+        -0.36,
+        -0.53,
+        -0.19
+      ],
+      [
+        "All",
+        -0.63,
+        -0.36,
+        0.11,
+        -0.19
+      ],
+      [
+        "Connected",
+        -0.68,
+        -0.36,
+        -0.58,
+        -0.19
+      ],
+      [
+        "Available",
+        -1.41,
+        -0.36,
+        0.25,
+        -0.19
+      ],
+      [
+        "Search integrations",
+        -2.77,
+        -0.36,
+        0,
+        -0.19
+      ],
+      [
+        "Request",
+        -0.45,
+        -0.57,
+        -0.15,
+        0.23
+      ],
+      [
+        "Disconnect Slack",
+        -0.12,
+        0.13,
+        -0.19,
+        -0.19
+      ],
+      [
+        "Connect Notion",
+        -0.42,
+        0.13,
+        -0.19,
+        -0.19
+      ],
+      [
+        "Connect Linear",
+        -0.12,
+        0.16,
+        -0.19,
+        -0.19
+      ],
+      [
+        "Connect Figma",
+        -0.42,
+        0.16,
+        -0.19,
+        -0.19
+      ],
+      [
+        "Connect GitHub",
+        -0.12,
+        0.18,
+        -0.19,
+        -0.19
+      ],
+      [
+        "Connect HubSpot",
+        -0.42,
+        0.18,
+        -0.19,
+        -0.19
+      ],
+      [
+        "Stripe, Zapier and 2 more",
+        -0.63,
+        -0.05,
+        -0.31,
+        0.21
+      ],
+      [
+        "Connect Google Drive",
+        -0.12,
+        0.24,
+        -0.19,
+        -0.19
+      ],
+      [
+        "Connect Google Calendar",
+        -0.42,
+        0.24,
+        -0.19,
+        -0.19
+      ],
+      [
+        "Connect Google Analytics",
+        -0.12,
+        0.26,
+        -0.19,
+        -0.19
+      ],
+      [
+        "Connect Zoom",
+        -0.12,
+        0.26,
+        -0.19,
+        -0.19
+      ],
+      [
+        "Connect Discord",
+        -0.42,
+        0.26,
+        -0.19,
+        -0.19
+      ],
+      [
+        "Connect Intercom",
+        -0.12,
+        0.28,
+        -0.19,
+        -0.19
+      ],
+      [
+        "Connect Calendly",
+        -0.42,
+        0.28,
+        -0.19,
+        -0.19
+      ],
+      [
+        "Connect Typeform",
+        -0.12,
+        0.3,
+        -0.19,
+        -0.19
+      ],
+      [
+        "Connect Dropbox",
+        -0.42,
+        0.3,
+        -0.19,
+        -0.19
+      ],
+      [
+        "Mixpanel, Make and 1 more",
+        -0.63,
+        0.07,
+        -0.41,
+        0.21
+      ]
+    ]
+  },
+  "255": {
+    "url": "https://www.affectui.com/screens/schedule",
+    "when": "2026-12-31T08:33:23.158Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      558.75
+    ],
+    "pixelDifference": 10.16,
+    "controls": 61,
+    "maxDelta": 2.66,
+    "observations": 25,
+    "offstageHits": [
+      [
+        "Standup, 9 AM – 9:15 AM, Tomorrow",
+        null,
+        false
+      ],
+      [
+        "Join on Google Meet",
+        null,
+        false
+      ]
+    ],
+    "changedLabels": [],
+    "checks": {
+      "initial": 22,
+      "new": true,
+      "modal": "Join on Zoom",
+      "agenda": true,
+      "close": "Close",
+      "restore": "Call with Satya – UX design, 10 AM – 11:30 AM, Now",
+      "later1": true,
+      "later2": true,
+      "later3": false,
+      "standup": true,
+      "earlier1": false,
+      "earlier2": false,
+      "earlier3": true,
+      "next": 16,
+      "next text": true,
+      "prev": 22,
+      "picker": "Wednesday, December 30, 2026",
+      "left": "Tuesday, December 29, 2026",
+      "today": 6,
+      "day": 4,
+      "search": 1,
+      "empty": true,
+      "reset": 22,
+      "team": "true",
+      "filtered": 5
+    },
+    "geometry": [
+      [
+        "New meeting",
+        -0.7,
+        -0.04,
+        -0.01,
+        0.02
+      ],
+      [
+        "Earlier meetings",
+        -0.99,
+        0.29,
+        0.01,
+        0.01
+      ],
+      [
+        "Later meetings",
+        -0.84,
+        0.29,
+        0.01,
+        0.01
+      ],
+      [
+        "Call with Satya – UX design, 10 AM – 11:30 AM, Now",
+        -0.4,
+        0.01,
+        -0.1,
+        0
+      ],
+      [
+        "Join on Zoom",
+        -0.43,
+        0.02,
+        -1.74,
+        -0.04
+      ],
+      [
+        "1:1 Lena and Jonas, 12 PM – 1 PM, In 40 min",
+        -0.52,
+        0.01,
+        -0.1,
+        0
+      ],
+      [
+        "Join on Google Meet",
+        -0.56,
+        0.02,
+        -2.66,
+        -0.04
+      ],
+      [
+        "Release go / no-go, 1:30 PM – 2 PM, In 2 h 10 min",
+        -0.64,
+        0.01,
+        -0.1,
+        0
+      ],
+      [
+        "Join on Google Meet",
+        -0.69,
+        0.02,
+        -2.66,
+        -0.04
+      ],
+      [
+        "Roadmap review, 2:30 PM – 4 PM, In 3 h 10 min",
+        -0.77,
+        0.01,
+        -0.1,
+        0
+      ],
+      [
+        "Join on Zoom",
+        -0.81,
+        0.02,
+        -1.74,
+        -0.04
+      ],
+      [
+        "Weekly recruiter sync, 4:30 PM – 5 PM, In 5 h 10 min",
+        -0.9,
+        0.01,
+        -0.1,
+        0
+      ],
+      [
+        "Join on Google Meet",
+        -0.94,
+        0.02,
+        -2.66,
+        -0.04
+      ],
+      [
+        "Standup, 9 AM – 9:15 AM, Tomorrow",
+        -1.03,
+        0.01,
+        -0.1,
+        0
+      ],
+      [
+        "Join on Google Meet",
+        -1.06,
+        0.02,
+        -2.66,
+        -0.04
+      ],
+      [
+        "Call with Jay – Website, 10 AM – 11 AM, Tomorrow",
+        -1.15,
+        0.01,
+        -0.1,
+        0
+      ],
+      [
+        "Join on Google Meet",
+        -1.18,
+        0.02,
+        -2.66,
+        -0.04
+      ],
+      [
+        "Search",
+        -0.45,
+        0.06,
+        -0.21,
+        -0.19
+      ],
+      [
+        "Range",
+        -0.29,
+        -0.04,
+        0.01,
+        0
+      ],
+      [
+        "Today",
+        -0.29,
+        -0.04,
+        0.09,
+        0
+      ],
+      [
+        "This week",
+        -0.21,
+        -0.04,
+        0,
+        0
+      ],
+      [
+        "Dec 28 – Jan 01, 2027 – pick a week",
+        -0.23,
+        -0.04,
+        -0.04,
+        0
+      ],
+      [
+        "Filter",
+        -0.87,
+        0.06,
+        0.04,
+        -0.19
+      ],
+      [
+        "Previous week",
+        -0.21,
+        -0.13,
+        0.01,
+        0.01
+      ],
+      [
+        "Next week",
+        -0.06,
+        -0.13,
+        0.01,
+        0.01
+      ],
+      [
+        "Standup, Monday 9 – 9:15 AM",
+        0.86,
+        0.36,
+        0.04,
+        -0.6
+      ],
+      [
+        "Sprint planning, Monday 10 – 11:30 AM",
+        0.17,
+        -0.31,
+        0.22,
+        0.02
+      ],
+      [
+        "Join on Google Meet",
+        0.17,
+        0.82,
+        0.22,
+        0.01
+      ],
+      [
+        "Lunch with Mara, Monday 1 – 2 PM",
+        0.17,
+        -0.32,
+        0.22,
+        0.02
+      ],
+      [
+        "Interview – Senior engineer, Monday 3 – 4 PM",
+        0.17,
+        -0.32,
+        0.22,
+        0.02
+      ],
+      [
+        "Join on Zoom",
+        0.17,
+        0.8,
+        0.22,
+        0.01
+      ],
+      [
+        "Standup, Tuesday 9 – 9:15 AM",
+        0.04,
+        0.36,
+        0.04,
+        -0.6
+      ],
+      [
+        "Focus time, Tuesday 9:30 – 11 AM",
+        -0.65,
+        -0.31,
+        0.85,
+        0.02
+      ],
+      [
+        "Customer call – Northwind, Tuesday 11:30 AM – 12:30 PM",
+        -0.65,
+        -0.32,
+        0.85,
+        0.02
+      ],
+      [
+        "Join on Google Meet",
+        -0.65,
+        0.81,
+        0.85,
+        0.01
+      ],
+      [
+        "Design critique, Tuesday 2 – 3:30 PM",
+        -0.65,
+        -0.32,
+        0.85,
+        0.02
+      ],
+      [
+        "Join on Google Meet",
+        -0.65,
+        0.8,
+        0.85,
+        0.01
+      ],
+      [
+        "Daily check-in, Wednesday 9 – 10 AM",
+        -0.84,
+        -0.3,
+        0.84,
+        0.02
+      ],
+      [
+        "Join on Google Meet",
+        -0.84,
+        0.83,
+        0.84,
+        0.01
+      ],
+      [
+        "Call with Satya – UX design, Wednesday 10 – 11:30 AM",
+        -0.84,
+        -0.31,
+        0.84,
+        0.02
+      ],
+      [
+        "Join on Zoom",
+        -0.84,
+        0.82,
+        0.84,
+        0.01
+      ],
+      [
+        "1:1 Lena and Jonas, Wednesday 12 – 1 PM",
+        -0.84,
+        -0.31,
+        0.84,
+        0.02
+      ],
+      [
+        "Join on Google Meet",
+        -0.84,
+        0.82,
+        0.84,
+        0.01
+      ],
+      [
+        "Release go / no-go, Wednesday 1:30 – 2 PM",
+        -0.15,
+        0.35,
+        -1.13,
+        0.02
+      ],
+      [
+        "Roadmap review, Wednesday 2:30 – 4 PM",
+        -0.84,
+        -0.32,
+        0.84,
+        0.02
+      ],
+      [
+        "Join on Zoom",
+        -0.84,
+        0.8,
+        0.84,
+        0.01
+      ],
+      [
+        "Weekly recruiter sync, Wednesday 4:30 – 5 PM",
+        -0.15,
+        0.34,
+        0.3,
+        0.02
+      ],
+      [
+        "Now, 11:20 AM",
+        -0.18,
+        -0.27,
+        -0.26,
+        0.07
+      ],
+      [
+        "Standup, Thursday 9 – 9:15 AM",
+        -0.35,
+        0.36,
+        0.04,
+        -0.6
+      ],
+      [
+        "Call with Jay – Website, Thursday 10 – 11 AM",
+        -1.03,
+        -0.31,
+        0.84,
+        0.02
+      ],
+      [
+        "Join on Google Meet",
+        -1.03,
+        0.82,
+        0.84,
+        0.01
+      ],
+      [
+        "Call with Marcel – Design system, Thursday 12 – 1:30 PM",
+        -1.03,
+        -0.31,
+        0.84,
+        0.06
+      ],
+      [
+        "Join on Google Meet",
+        -1.03,
+        0.81,
+        0.84,
+        0.01
+      ],
+      [
+        "Pricing workshop, Thursday 2 – 3 PM",
+        -1.03,
+        -0.32,
+        0.84,
+        0.02
+      ],
+      [
+        "Join on Google Meet",
+        -1.03,
+        0.81,
+        0.84,
+        0.01
+      ],
+      [
+        "Standup, Friday 9 – 9:15 AM",
+        -0.54,
+        0.36,
+        0.04,
+        -0.6
+      ],
+      [
+        "Investor update, Friday 10 – 11 AM",
+        -1.23,
+        -0.31,
+        0.84,
+        0.02
+      ],
+      [
+        "Join on Zoom",
+        -1.23,
+        0.82,
+        0.84,
+        0.01
+      ],
+      [
+        "Team retro, Friday 1 – 2 PM",
+        -1.23,
+        -0.32,
+        0.84,
+        0.02
+      ],
+      [
+        "Join on Google Meet",
+        -1.23,
+        0.81,
+        0.84,
+        0.01
+      ],
+      [
+        "Weekly wins, Friday 3:30 – 4 PM",
+        -0.54,
+        0.34,
+        0.17,
+        -0.6
+      ]
+    ]
+  }
+}
