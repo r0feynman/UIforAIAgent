@@ -1,0 +1,1110 @@
+.xu .arLayout.tfLayout {
+  & .cwMain {
+    margin-right: 7px;
+    letter-spacing: 0;
+  }
+  & .cwMain[data-panel="true"] {
+    margin-right: 4px;
+  }
+  & .cwMain > header {
+    display: flex;
+    align-items: center;
+    height: 44px;
+    flex: none;
+    gap: 7px;
+    padding: 0 11px;
+  }
+  & .cwMain button {
+    height: 25px;
+    font-size: 11.7px;
+    justify-content: center;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  & .cwMain button:disabled {
+    opacity: 0.48;
+    cursor: default;
+  }
+  & .cwMain strong {
+    font-weight: 500;
+  }
+  & .cwMain .tfIcon,
+  & .tfInfo .tfIcon {
+    display: inline-block;
+    flex: none;
+    width: 13px;
+    height: 13px;
+    vertical-align: middle;
+    background: radial-gradient(circle, currentColor 1.35px, transparent 1.7px)
+      center/4.5px 4.5px;
+  }
+  & .tfToast {
+    position: absolute;
+    bottom: 17px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 25px;
+    background: #222;
+    color: white;
+    padding: 8px 14px;
+    z-index: 20;
+    white-space: nowrap;
+  }
+  & .tfSelect {
+    position: relative;
+  }
+  & .tfSelect > div {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: -4px;
+    background: #fff;
+    z-index: 30;
+    box-shadow:
+      0 4px 18px #0002,
+      0 0 0 1px #eee;
+    border-radius: 12px;
+    width: 262px;
+    padding: 6px;
+  }
+  & .tfSelect > div > small {
+    display: block;
+    color: #888;
+    font: 13px/35px Inter;
+    padding: 0 9px;
+  }
+  & .tfSelect [role="menu"] > button {
+    width: 100%;
+    height: 46px;
+    font-size: 16px;
+    padding: 0 12px;
+    justify-content: start;
+    border-radius: 7px;
+  }
+  & .tfSelect [role="menu"] > button:focus {
+    outline: none;
+    background: #f6f6f6;
+  }
+  & .tfSelect [role="menu"] > button[aria-checked="true"]:after {
+    content: "✓";
+    margin-left: auto;
+  }
+  & .tfRadios,
+  & .tfTabs {
+    display: flex;
+    gap: 2px;
+  }
+  & .tfTabs button,
+  & .tfRadios button {
+    color: #888;
+    border-radius: 6px;
+  }
+  & .tfTabs button[aria-selected="true"],
+  & .tfRadios button[aria-checked="true"] {
+    background: #f5f5f5;
+    color: #222;
+    font-weight: 500;
+  }
+  & .tfRadios button {
+    width: 25px;
+    padding: 0;
+  }
+  & .tfPrimary {
+    background: #222 !important;
+    color: white !important;
+    width: 90px;
+    box-shadow: var(--ar-shadow);
+  }
+  & .tfPrimary:hover {
+    opacity: 0.8;
+  }
+  & .tfInbox > header {
+    gap: 5px;
+    padding: 0 11px;
+  }
+  & .tfInbox > header .tfTabs {
+    margin-right: auto;
+    gap: 3px;
+  }
+  & .tfInbox > header .tfTabs button {
+    padding: 0 3px;
+    gap: 5px;
+  }
+  & .tfInbox > header .tfTabs button:nth-child(1) {
+    width: 78px;
+  }
+  & .tfInbox > header .tfTabs button:nth-child(2) {
+    width: 91px;
+  }
+  & .tfInbox > header .tfTabs button:nth-child(3) {
+    width: 75px;
+  }
+  & .tfInbox > header .tfTabs button:nth-child(4) {
+    width: 60px;
+  }
+  & .tfInbox > header .tfSelect > button {
+    width: 75px;
+    color: #888;
+  }
+  & .tfInbox .tfSelect > div {
+    width: 290px;
+  }
+  & .tfInbox > header .tfRadios {
+    gap: 1px;
+    margin-right: 5px;
+  }
+  & .tfInboxGrid {
+    display: flex;
+    gap: 10px;
+    padding: 0 11px;
+    flex: 1;
+    overflow: auto;
+    scrollbar-width: none;
+    align-items: start;
+  }
+  & .tfInboxGrid > section {
+    background: linear-gradient(#fafafa, white);
+    padding: 0 3px 10px;
+    flex: 1;
+    min-width: 0;
+    border-radius: 13px;
+  }
+  & .tfInboxGrid > section > header {
+    height: 36px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 9px;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font: 500 10px Inter;
+  }
+  & :is(.tfInboxGrid, .tfLanes) header b {
+    background: #f1f1f1;
+    padding: 2px 5px;
+    font-weight: 450;
+    font-size: 10px;
+    border-radius: 5px;
+    color: #999;
+  }
+  & .tfInboxGrid .tfInboxCard {
+    display: grid;
+    grid-template-columns: 16px minmax(0, 1fr);
+    grid-template-rows: 18px 36px 18px;
+    column-gap: 6px;
+    row-gap: 6px;
+    align-content: center;
+    text-align: left;
+    width: 100%;
+    height: 106px;
+    margin-bottom: 6px;
+    background: white;
+    box-shadow: var(--ar-shadow);
+    border-radius: 10px;
+    padding: 12px;
+  }
+  & .tfInboxGrid .tfInboxCard:hover,
+  & .tfLanes .tfCard:hover {
+    background: #fafafa;
+  }
+  & .tfInboxCard strong {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  & .tfInboxCard > span {
+    grid-column: 2;
+    font: 11.5px/18px Inter;
+    color: #888;
+    white-space: normal;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  & .tfInboxCard footer {
+    grid-column: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #555;
+    font-size: 11px;
+  }
+  & .tfInboxCard footer small {
+    color: #bbb;
+  }
+  & .tfAsList {
+    display: block;
+  }
+  & .tfAsList section {
+    padding: 0 0 5px;
+  }
+  & .tfAsList section > header {
+    height: 34px;
+  }
+  & .tfAsList .tfInboxCard {
+    height: 38px;
+    margin-bottom: 2px;
+    display: flex;
+    gap: 9px;
+    box-shadow: none;
+  }
+  & .tfAsList .tfInboxCard > span {
+    white-space: nowrap;
+    display: block;
+    text-overflow: ellipsis;
+    flex: 1;
+    grid-column: unset;
+  }
+  & .tfAsList .tfInboxCard footer {
+    gap: 12px;
+  }
+  & .tfInfo {
+    padding: 20px;
+    font: 11.6px/18px Inter;
+  }
+  & .tfInfo h3 {
+    font: 500 13.5px/20px Inter;
+    margin: 0;
+  }
+  & .tfInfo p {
+    font: 11.6px/17px Inter;
+    color: #666;
+    margin: 7px 0 14px;
+  }
+  & .tfInfo footer,
+  & .tfMask footer,
+  & .tfGate {
+    display: flex;
+    gap: 8px;
+  }
+  & :is(.tfInfo, .tfMask, .tfGate) footer button,
+  & .tfGate button {
+    box-shadow: var(--ar-shadow);
+    padding: 0 10px;
+    height: 25px;
+    font-size: 11.5px;
+  }
+  & .tfInfo footer button:first-child,
+  & .tfMask footer button:last-child,
+  & .tfGate button:last-child {
+    background: #222;
+    color: white;
+  }
+  & .tfInfo dl {
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    row-gap: 9px;
+    margin: 20px 0;
+  }
+  & .tfInfo :is(dt, small, h4) {
+    color: #888;
+    font-weight: 400;
+  }
+  & .tfClose::after {
+    content: "×";
+  }
+  & .tfInfo dd small {
+    display: inline !important;
+  }
+  & .tfInfo footer button {
+    border-radius: 7px;
+  }
+  & .tfInfo dd {
+    margin: 0;
+  }
+  & .tfInfo .tfSelect > div {
+    width: 207px;
+  }
+  & .tfInfo .tfSelect > div button {
+    height: 30px;
+    font-size: 12px;
+  }
+  & .tfInfo .tfSelect > button {
+    height: 25px;
+    min-width: 98px;
+  }
+  & .tfHistory {
+    border-radius: 10px;
+    background: #f8f8f8;
+    padding: 8px 12px;
+  }
+  & .tfHistory div {
+    display: flex;
+    justify-content: space-between;
+    gap: 9px;
+    padding: 6px 0;
+    color: #666;
+  }
+  & .tfHistory div:before {
+    content: "•";
+    color: #aaa;
+  }
+  & .tfHistory small {
+    margin-left: auto;
+    white-space: nowrap;
+    font-size: 11px;
+  }
+  & .tfMask {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    z-index: 80;
+    background: #0002;
+  }
+  & .tfMask > div {
+    padding: 20px;
+    width: 438px;
+    border-radius: 18px;
+    background: white;
+    box-shadow: 0 5px 25px #0002;
+  }
+  & .tfMask header {
+    display: flex;
+    align-items: center;
+    font: 500 16px Inter;
+    justify-content: space-between;
+  }
+  & .tfMask header button {
+    border: none;
+    background: transparent;
+  }
+  & .tfMask textarea {
+    width: 100%;
+    height: 70px;
+    resize: none;
+    font: 12px/18px Inter;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    padding: 8px;
+  }
+  & .tfMask button {
+    font: 12px Inter;
+    cursor: pointer;
+    border: none;
+    border-radius: 7px;
+    background: white;
+    height: 26px;
+  }
+  & .tfMask .tfRadios button {
+    flex: 1;
+    width: auto;
+  }
+  & .tfMask footer {
+    margin-top: 20px;
+    justify-content: end;
+  }
+  & .tfCoord > header {
+    padding: 0 46px 0 16px;
+    font-weight: 500;
+    font-size: 12.7px;
+  }
+  & .tfCoord[data-panel="true"] > header {
+    padding-right: 11px;
+  }
+  & .tfCoord > header small {
+    font-weight: 400;
+  }
+  & .tfCoord > header .tfPrimary {
+    margin-left: auto;
+    font-weight: 400;
+  }
+  & .tfLanes {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    padding: 1px 10px 12px;
+    gap: 8px;
+  }
+  & .tfLanes > section {
+    min-width: 0;
+    flex: 1;
+    padding: 0 3px;
+    background: linear-gradient(#fafafa 60%, white);
+    overflow: auto;
+    scrollbar-width: none;
+    border-radius: 12px;
+  }
+  & .tfLanes header {
+    height: 38px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 8px;
+    font-size: 11.8px;
+    font-weight: 500;
+  }
+  & .tfLanes header b {
+    margin-left: auto;
+  }
+  & .tfLanes header small {
+    font-weight: 400;
+    color: #bbb;
+  }
+  & .tfLanes .tfTicket {
+    position: relative;
+  }
+  & .tfLanes .tfCard {
+    height: 84px;
+    margin-bottom: 6px;
+    background: white;
+    box-shadow: var(--ar-shadow);
+    border-radius: 9px;
+    display: block;
+    text-align: left;
+    padding: 8px 12px;
+    width: 100%;
+  }
+  & .tfCard :is(strong, small) {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 19px;
+  }
+  & .tfCard footer {
+    display: flex;
+    justify-content: space-between;
+    color: #666;
+    font: 11px/17px Inter;
+    padding-top: 10px;
+  }
+  & .tfCard[data-wait="true"] {
+    opacity: 0.5;
+    box-shadow: 0 0 0 1px #eee;
+    background: #fafafa;
+  }
+  & .tfLanes .tfDone {
+    width: 100%;
+    height: 27px;
+    justify-content: start;
+    color: #888;
+  }
+  & .tfLanes .tfQuick {
+    position: absolute;
+    right: 6px;
+    bottom: 5px;
+    box-shadow: var(--ar-shadow);
+    background: #fff;
+  }
+  & .tfLanes .tfFold {
+    writing-mode: vertical-lr;
+    height: 100%;
+    background: #fafafa;
+    justify-content: start;
+    width: 45px;
+    flex: none;
+    padding-top: 10px;
+  }
+  & .tfGoal > header {
+    padding: 0 45px 0 16px;
+    justify-content: space-between;
+  }
+  & .tfGoal section {
+    width: 510px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+  & .tfGoal section > div {
+    position: relative;
+  }
+  & .tfGoal section > div button {
+    position: absolute;
+    right: 9px;
+    bottom: 12px;
+    color: white;
+    background: #222;
+    width: 27px;
+    border-radius: 50%;
+  }
+  & .tfGoal textarea {
+    width: 100%;
+    height: 77px;
+    padding: 10px;
+    resize: none;
+    outline: none;
+    box-shadow: var(--ar-shadow);
+    border: none;
+    border-radius: 14px;
+    font: 12px Inter;
+  }
+  & .tfGoal footer {
+    display: flex;
+    gap: 7px;
+    justify-content: center;
+    margin-top: 12px;
+  }
+  & .tfGoal footer button {
+    font-size: 10.5px;
+    box-shadow: var(--ar-shadow);
+  }
+  & .tfHandoff > header {
+    padding: 0 25px;
+    height: 60px;
+    font: 500 13px Inter;
+  }
+  & .tfHandoff > header > button {
+    margin-left: auto;
+    width: 85px;
+    box-shadow: var(--ar-shadow);
+  }
+  & .tfHandoff > header .tfSelect > button {
+    width: 25px;
+    box-shadow: var(--ar-shadow);
+  }
+  & .tfMap {
+    flex: 1;
+    display: flex;
+    padding: 0 24px;
+    align-items: start;
+    overflow: auto;
+    scrollbar-width: none;
+  }
+  & .tfMap > div {
+    width: 100%;
+    position: relative;
+    aspect-ratio: 997/301;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0 calc(100% / 7 - 1px),
+      #eee calc(100% / 7)
+    );
+  }
+  & .tfMap svg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+  }
+  & .tfMap .tfLaneHead {
+    position: absolute;
+    left: 0;
+    width: 9.7%;
+    height: 14.2%;
+    justify-content: start;
+    text-align: left;
+    padding: 0 2px;
+    font-size: 11px;
+  }
+  & .tfMap .tfLaneHead div {
+    min-width: 0;
+    overflow: hidden;
+  }
+  & .tfLaneHead div small {
+    font-size: 10px;
+    line-height: 13px;
+  }
+  & .tfMap .tfNode {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    white-space: normal;
+    background: white;
+    border: 1px solid #eee;
+    box-shadow: 0 1px 2px #0001;
+    text-align: left;
+    justify-content: start;
+    font: 10.4px/12.5px Inter;
+    padding: 1px 8px;
+    height: 11.65%;
+  }
+  & .tfNode[data-status="Queued"] {
+    opacity: 0.5;
+  }
+  & .tfMap .tfNode[data-type="end"] {
+    padding: 0;
+    height: 5.2%;
+    border-radius: 50%;
+    border: 1px solid #aaa;
+  }
+  & .tfMap .tfNode[data-type="gate"] {
+    height: 7.2%;
+    padding: 0;
+    transform: translate(-50%, -50%) scale(0.7071) rotate(45deg);
+  }
+  & .tfNode[data-type="gate"]:after {
+    content: "Approve deploy";
+    position: absolute;
+    transform: rotate(-45deg);
+    left: -7px;
+    top: 8px;
+    white-space: nowrap;
+    font: 9px Inter;
+    background: white;
+  }
+  & .tfMap .tfNode[data-status="Running"] {
+    border-color: #7baaff;
+    background: #f4f8ff;
+    box-shadow: 0 0 0 4px #e9f2ff;
+  }
+  & .tfMap .tfNode[data-status="Failed"] {
+    border-color: #ffb4a2;
+    background: #fff7f4;
+  }
+  & .tfMap .tfNode[data-status="Waiting"] {
+    border-color: #ffce8a;
+    background: #fff7ed;
+  }
+  & .tfTransfers {
+    height: 53.4%;
+    display: flex;
+    flex-direction: column;
+    flex: none;
+    position: relative;
+  }
+  & .tfGrip {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -4px;
+    height: 8px;
+    cursor: row-resize;
+    touch-action: none;
+    z-index: 5;
+  }
+  & .tfGrip:hover,
+  & .tfGrip:active {
+    background: #bcdcff;
+  }
+  & .tfTransfers > [role="rowgroup"] {
+    overflow: auto;
+    scrollbar-width: none;
+  }
+  & .tfTransfer {
+    display: grid;
+    grid-template-columns: 22% 23.5% 34% 11.5% 9%;
+    align-items: center;
+    padding: 0 7px;
+    margin: 0 17px;
+    height: 40px;
+    border-bottom: 1px solid #f5f5f5;
+    font-size: 11.5px;
+    cursor: pointer;
+  }
+  & .tfTransfer:hover {
+    background: #fafafa;
+  }
+  & .tfTransfers > .tfTransfer {
+    height: 29px;
+    flex: none;
+  }
+  & .tfTransfer small {
+    font: 11px Inter;
+    color: #888;
+  }
+  & .tfTransfer small:last-child {
+    text-align: right;
+    white-space: nowrap;
+  }
+  & .tfTransfer b,
+  & .tfTree b {
+    background: #e7f5eb;
+    color: #13854b;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 10.4px;
+    padding: 2px 6px;
+  }
+  &
+    :is(.tfTransfer, .tfTree)
+    b:is([data-status="In progress"], [data-status="Running"]) {
+    background: #e7f2ff;
+    color: #3087fa;
+  }
+  & :is(.tfTransfer, .tfTree) b[data-status="Needs you"] {
+    background: #fff1d9;
+    color: #ed7800;
+  }
+  & :is(.tfTransfer, .tfTree) b[data-status="Failed"] {
+    background: #ffede8;
+    color: #e53;
+  }
+  & .tfTransferInfo {
+    padding: 14px 24px;
+    background: #fafafa;
+    display: flex;
+    gap: 12px;
+    align-items: start;
+  }
+  & .tfDecision {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 24px;
+  }
+  & .tfPopover {
+    position: absolute;
+    top: 145px;
+    left: 125px;
+    width: 360px;
+    box-shadow: 0 3px 20px #0002;
+    border: 1px solid #eee;
+    background: white;
+    border-radius: 12px;
+    padding: 16px;
+    z-index: 7;
+  }
+  & .tfPopover > button:first-child {
+    float: right;
+  }
+  & .tfOrch {
+    flex-direction: row;
+    overflow: hidden;
+  }
+  & .tfStudio {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+  }
+  & .tfCanvas {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(#e0e0e0 0.9px, transparent 1px) 8px 8px/26px
+      26px;
+    touch-action: none;
+  }
+  & .tfCanvas > header {
+    position: absolute;
+    z-index: 4;
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    color: #aaa;
+  }
+  & .tfCanvas > header > div[role="group"] {
+    display: flex;
+    margin-left: auto;
+    gap: 7px;
+  }
+  & .tfCanvas > header button {
+    color: #222;
+    background: #f6f6f6;
+  }
+  & .tfCanvas > header > div[role="group"] button {
+    width: 88px;
+  }
+  & .tfCanvas > header > div[role="group"] button + button {
+    width: 58px;
+  }
+  & .tfCanvas .tfSelect > button {
+    min-width: 122px;
+  }
+  & .tfCanvas .tfSelect + .tfSelect > button {
+    width: 132px;
+  }
+  & .tfCanvas .tfSelect button small {
+    font-size: 9px;
+  }
+  & .tfCanvas .tfSelect > div {
+    left: 0;
+    right: auto;
+    width: 330px;
+  }
+  & .tfCanvas .tfSelect > div button {
+    background: white;
+  }
+  & .tfCanvas .tfSelect > div button:focus {
+    background: #eee;
+  }
+  & .tfTree {
+    position: absolute;
+    top: 74px;
+    left: calc(50% - 449px);
+    height: 580px;
+    width: 898px;
+    transform-origin: center top;
+    transition: transform 0.14s;
+  }
+  & .tfTree > svg {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    pointer-events: none;
+  }
+  & .tfTree [role="treeitem"] {
+    position: absolute;
+    cursor: pointer;
+    width: 152px;
+    height: 69px;
+    padding: 7px;
+    border-radius: 7px;
+    box-shadow:
+      0 0 0 1px #eee,
+      0 1px 3px #0001;
+    background: white;
+    color: #222;
+    font: 8px/13px Inter;
+  }
+  & .tfTree [role="treeitem"]:hover,
+  & .tfTree [aria-selected="true"] {
+    box-shadow: 0 0 0 2px #9fc2ff;
+  }
+  & .tfTree [data-status="Queued"] {
+    opacity: 0.55;
+  }
+  & .tfTree label {
+    position: absolute;
+    top: -16px;
+    font: 6.5px/11px Inter;
+    letter-spacing: 0.25px;
+    color: #888;
+    background: #fafafa;
+  }
+  & .tfTree header,
+  & .tfTree footer {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  & .tfTree header strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  & .tfTree header b {
+    margin-left: auto;
+    font-size: 6.5px;
+    line-height: 9px;
+    white-space: nowrap;
+    border-radius: 3px;
+  }
+  & .tfTree header .tfIcon {
+    width: 12px;
+    height: 12px;
+  }
+  & .tfTree p {
+    margin: 4px 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #666;
+  }
+  & .tfTree footer {
+    font-size: 7px;
+    color: #888;
+    background: #f8f8f8;
+    padding: 2px 4px;
+    border-radius: 4px;
+  }
+  & .tfTree footer span {
+    margin-left: auto;
+  }
+  & .tfZoom {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 2px;
+    padding: 4px;
+    background: white;
+    box-shadow: var(--ar-shadow);
+    border-radius: 10px;
+  }
+  & .tfZoom button {
+    min-width: 25px;
+    padding: 0;
+    color: #888;
+  }
+  & .tfZoom button:first-child {
+    margin-right: 8px;
+  }
+  & .tfZoom button:nth-child(4) {
+    width: 39px;
+  }
+  & .tfTrace {
+    flex: none;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid #eee;
+  }
+  & .tfTrace > header {
+    display: flex;
+    align-items: center;
+    flex: none;
+    height: 38px;
+    padding: 0 8px;
+  }
+  & .tfTrace > header > small {
+    margin-left: auto;
+  }
+  & .tfTrace > header > button {
+    width: 25px;
+    color: #888;
+  }
+  & .tfTrace .tfTabs button {
+    width: 64px;
+  }
+  & .tfTrace .tfTabs button:nth-child(2) {
+    width: 111px;
+  }
+  & .tfTrace .tfTabs button:nth-child(3) {
+    width: 90px;
+  }
+  & .tfTrace > [role="tabpanel"] {
+    overflow: auto;
+    scrollbar-width: none;
+    overscroll-behavior: contain;
+  }
+  & .tfTicks,
+  & .tfSpan {
+    display: grid;
+    grid-template-columns: 246px 1fr 110px;
+    align-items: center;
+    padding: 0 14px;
+  }
+  & .tfTicks {
+    height: 30px;
+    color: #888;
+    font-size: 9.6px;
+  }
+  & .tfTicks span {
+    display: flex;
+    justify-content: space-between;
+  }
+  & .tfTicks span small {
+    font-size: 9.6px;
+  }
+  & .tfSpan {
+    height: 25.3px;
+    cursor: pointer;
+  }
+  & .tfSpan:hover {
+    background: #fafafa;
+  }
+  & .tfSpan strong {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  & .tfSpan .tfExpand {
+    padding: 0;
+    width: 15px;
+    height: 15px;
+    color: #bbb;
+  }
+  & .tfSpan .tfExpand:before {
+    content: "›";
+  }
+  & .tfSpan small {
+    text-align: right;
+  }
+  & .tfSpan span {
+    display: flex;
+    align-items: center;
+    background: repeating-linear-gradient(
+      to right,
+      #eee,
+      transparent 1px,
+      transparent calc(100% / 7)
+    );
+    height: 100%;
+  }
+  & .tfSpan span i {
+    display: block;
+    border-radius: 6px;
+    background: repeating-linear-gradient(
+      to right,
+      #dfbfff 0 35px,
+      #b4e6fa 35px 45px
+    );
+  }
+  & .tfCallLine {
+    padding: 7px 40px;
+    background: #fafafa;
+  }
+  & .tfTrace table {
+    width: 100%;
+    font: 11px/23px Inter;
+    text-align: left;
+  }
+  & .tfTrace tr {
+    cursor: pointer;
+  }
+  & .tfTrace tr:hover {
+    background: #fafafa;
+  }
+  & .tfTrace .tfEvent {
+    justify-content: start;
+    padding: 0 14px;
+    width: 100%;
+    gap: 15px;
+  }
+  & .tfEvent small {
+    margin-left: auto;
+  }
+  & .tfMetrics {
+    margin-top: 20px;
+  }
+  & .tfMetrics > div {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 5px;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+  }
+  & .tfMetrics > div small:nth-child(even) {
+    text-align: right;
+  }
+  & .tfMetrics progress {
+    width: 100%;
+    accent-color: #4294f0;
+  }
+  & .tfBranch {
+    width: 350px;
+    flex: none;
+    overflow: auto;
+    scrollbar-width: none;
+    padding: 14px;
+    box-shadow: var(--ar-shadow);
+    margin: 9px;
+    border-radius: 12px;
+  }
+  & .tfBranch header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  & .tfBranch header button {
+    margin-left: auto;
+  }
+  & .tfBranch > button {
+    justify-content: start;
+    width: 100%;
+    height: 32px;
+  }
+  & .tfBranch > button small {
+    margin-left: auto;
+  }
+  & .tfQuote {
+    padding: 10px 12px;
+    background: #fff8f0;
+    border-radius: 8px;
+    margin-bottom: 20px;
+  }
+  & .tfQuote footer {
+    display: flex;
+    gap: 7px;
+    margin-top: 10px;
+    justify-content: end;
+  }
+  & .tfQuote button {
+    background: white;
+    box-shadow: var(--ar-shadow);
+  }
+  & .tfQuote button:last-child {
+    background: #222;
+    color: white;
+  }
+}

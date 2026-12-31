@@ -23724,6 +23724,15 @@ function Screen({ i }) {
       </R>
     );
   }
+  if ([203,206,208,211].includes(i) && i===page) {
+    const Body = {203:Coordination,206:Handoff,208:InboxBoard,211:Orchestration}[i];
+    return <R c={"xdesktop wtLayout sharedShell cwLayout arLayout tfLayout layout236 layout" + i +
+        (theme === 2 ? " insideDark" : theme === 1 ? " insideLight" : "")}
+        onKeyDown={e => { if (e.key === "Escape") e.stopPropagation(); }}>
+      <WorkspaceRail i={i} page={page} narrow={narrow} N={N} theme={theme} Theme={Theme} P={P} />
+      <Body ResizeHandle={ResizeHandle} G={G} />
+    </R>
+  }
   if ((shell || i === 236) && i === page)
     return (
       <R
@@ -41843,6 +41852,7 @@ function usesSharedRail(i) {
   return ![201, 243].includes(i) &&
     !(i >= 232 && i <= 235);
 }
+import {Coordination,Handoff,InboxBoard,Orchestration} from "./team-flows";
 function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, selectFolder }) {
   const demoShell = (i >= 232 && i <= 235) || i === 243;
   const chatList = [200, 201, 202, 226, 227, 228, 229, 230, 236, 237].includes(i);

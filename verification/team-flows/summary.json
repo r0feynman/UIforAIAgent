@@ -1,0 +1,65 @@
+[
+  {
+    "id": 203,
+    "paths": 5,
+    "states": 33,
+    "matched": 38,
+    "max": 1.07,
+    "referenceErrors": [],
+    "localErrors": [],
+    "differences": [],
+    "timedLabels": [
+      [
+        2,
+        "Billing FAQ",
+        "Reading 200 tickets, Writer",
+        "Answering the first ten, Writer"
+      ],
+      [
+        3,
+        "Changelog entry",
+        "Up next, Writer",
+        "Writing three sentences, Writer"
+      ],
+      [
+        4,
+        "Usage page",
+        "In line for review, Reviewer",
+        "Comparing with the design, Reviewer"
+      ]
+    ]
+  },
+  {
+    "id": 206,
+    "paths": 5,
+    "states": 33,
+    "matched": 36,
+    "max": 2.48,
+    "referenceErrors": [],
+    "localErrors": [],
+    "differences": [],
+    "timedLabels": []
+  },
+  {
+    "id": 208,
+    "paths": 6,
+    "states": 41,
+    "matched": 36,
+    "max": 2.62,
+    "referenceErrors": [],
+    "localErrors": [],
+    "differences": [],
+    "timedLabels": []
+  },
+  {
+    "id": 211,
+    "paths": 7,
+    "states": 65,
+    "matched": 48,
+    "max": 2.66,
+    "referenceErrors": [],
+    "localErrors": [],
+    "differences": [],
+    "timedLabels": []
+  }
+]
