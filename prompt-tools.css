@@ -464,3 +464,6 @@
 .xu .ptDemo .ptEntry input {
   height: 26px;
 }
+.ptEntry form {
+  gap: 4px;
+}
