@@ -91,7 +91,7 @@ function Rewind() {
           ⟲ <b>Migrate billing to Stripe v2</b>
           <span>
             {passed
-              ? "🟢 Passed after 2 rewinds"
+              ? "● Passed after 2 rewinds"
               : back
                 ? "↶ Rewinding to " + cp
                 : "◌ Attempt " + (index + 1) + " at work"}
@@ -104,7 +104,7 @@ function Rewind() {
             {paused ? "▶" : "⏸"}
           </button>
         </header>
-        <div className="rdTrack">
+        <div className="rdRewindTrack">
           {[0, 10, 20, 30].map((t) => (
             <small key={t} style={{ left: 20 + 18.78 * t }}>
               0:{t || "00"}
@@ -155,10 +155,12 @@ function Rewind() {
                               : ""
                           }
                           style={{
-                            left: 21 + a * 18.78,
+                            left: 21 + a * 18.78 + (a === start && j ? 26 : 0),
                             width: Math.max(
                               2,
-                              (Math.min(b, done ? end : sec) - a) * 18.78 - 2,
+                              (Math.min(b, done ? end : sec) - a) * 18.78 -
+                                2 -
+                                (a === start && j ? 26 : 0),
                             ),
                           }}
                         >
@@ -687,6 +689,7 @@ function Trip() {
             >
               <button
                 className="rdPermit"
+                disabled={mode === 0}
                 ref={trigger}
                 aria-label={"Permissions: " + permissionName}
                 aria-expanded={open}

@@ -11,7 +11,7 @@
 .rdRewind header {
   display: flex;
   height: 51px;
-  padding: 0 12px 1px 18px;
+  padding: 0 12px 0 18px;
   align-items: center;
   gap: 10px;
   border-bottom: 1px solid var(--rvLine);
@@ -33,7 +33,7 @@
   width: 26px;
   height: 26px;
 }
-.rdTrack {
+.rdRewindTrack {
   height: 202px;
   position: relative;
   background: linear-gradient(
@@ -44,17 +44,17 @@
     transparent 134px
   );
 }
-.rdTrack small {
+.rdRewindTrack small {
   position: absolute;
   top: 6px;
   color: #aaa;
   font-size: 11px;
   transform: translateX(-50%);
 }
-.rdTrack small:first-child {
+.rdRewindTrack small:first-child {
   transform: none;
 }
-.rdTrack small:after {
+.rdRewindTrack small:after {
   content: "";
   position: absolute;
   left: 50%;
@@ -62,7 +62,7 @@
   border-left: 1px dashed var(--rvLine);
   height: 156px;
 }
-.rdTrack small:first-child:after {
+.rdRewindTrack small:first-child:after {
   left: 0;
 }
 .rdLane {
@@ -119,7 +119,7 @@
   width: 27px;
   border-radius: 0 0 0 9px;
 }
-.rdTrack label {
+.rdRewindTrack label {
   position: absolute;
   top: 25px;
   border-left: 1px solid #72bbff;
