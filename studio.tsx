@@ -12064,7 +12064,7 @@ function Frame({ index, clean, big }) {
     el = useRef(null),
     inner = useRef(null);
   const base = index>=89&&index<=94?894:[81,83,85,86,87].includes(index)?894:[73,74,76,80].includes(index)?894:index===69 ? 636 : index===70 ? 656 : index===72 ? 796 : index===66 ? 456 : rail ? 760 : index>=20&&index<=30 ? 894 : [
-    32, 33, 34, 35, 36, 39, 40,
+    32, 33, 34, 35, 36, 39, 40, 43, 45, 46,
     0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 15, 18, 19, 31, 37, 38, 41, 42, 44, 48,
     52, 53, 54, 59, 60, 65, 67, 68, 71, 75, 77, 78, 79, 82, 84, 88, 96, 116,
     121, 123, 128, 132, 133, 134, 135, 136, 137, 144, 145, 150, 151, 155, 162, 163, 166, 167, 168,
@@ -12188,6 +12188,7 @@ const compactIds = [
 import { AgentsFirst } from "./agents-first";
 import { Breakdown,CacheFlow,CaseModel,Reviewers } from "./examples/card-flows";
 import { AgentFinder } from "./agents-finder";
+import { AgentMap, Observation } from "./agents-map";
 import { AgentsLanes } from "./agents-lanes";
 import { AgentHandoff } from "./agents-handoff";
 import { AgentStatus } from "./agents-status";
@@ -12205,6 +12206,8 @@ export function Preview({ i, clean = true }) {
   if(i===85)return <WebAssistant/>;
   if(i===83)return <CommitTrail/>;
   if(i===81)return <CommandPalette Brand={Brand}/>;
+  if(i===45)return <Observation/>;
+  if(i===43||i===46)return <AgentMap i={i}/>;
   if(i===39||i===40)return <AgentsLanes i={i}/>;
   if(i===33||i===35)return <AgentHandoff i={i}/>;
   if([32,34,36].includes(i))return <AgentStatus i={i}/>;
@@ -29394,18 +29397,37 @@ function Mailroom() {
     dismiss = useRef(null);
   useEffect(() => {
     let timer;
-    let anchor = performance.now() + 1050;
+    let anchor = performance.now() + 1300;
     function tick() {
       const time = performance.now() - anchor;
       const step = Math.floor(time / 1300) % 19;
       setPhase(Math.min(step + 1, 17));
       timer = setTimeout(tick, 1301 - (time % 1300));
     }
-    timer = setTimeout(tick, 1052);
+    timer = setTimeout(tick, 1302);
     return () => clearTimeout(timer);
   }, []);
   useLayoutEffect(() => {
     if (opened >= 0) dialog.current?.focus({ preventScroll: true });
+  }, [opened]);
+  useLayoutEffect(() => {
+    // A card can leave its lane while the dialog is open.
+    if (opened >= 0 && !origin.current?.isConnected) open(-1);
+  }, [phase, opened]);
+  useEffect(() => {
+    if (opened >= 0 || !origin.current || origin.current.isConnected || !frame.current?.closest(".detail")) return;
+    function retain(e) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        origin.current = null;
+      }
+    }
+    document.addEventListener("keydown", retain, true);
+    const timer = setTimeout(() => document.removeEventListener("keydown", retain, true), 1600);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener("keydown", retain, true);
+    };
   }, [opened]);
   const n = phase ? Math.floor((phase - 1) / 2) : 1,
     reading = phase % 2 === 1,
@@ -29539,7 +29561,7 @@ function Mailroom() {
   );
   return (
     <div className="mlDesk">
-      <div className="mlFrame" ref={frame}>
+      <div className="mlFrame" role="group" aria-label="Agent mailroom" ref={frame}>
         <div role="status" className="mlStatus">
           {description}
         </div>
@@ -32355,7 +32377,7 @@ const releaseFlow = [
 function ReleaseIcon({ n, steps: releaseSteps }) {
   const icon = releaseSteps[n]?.[3];
   return (
-    <span className="rmIcon">
+    <span className="rmIcon" aria-hidden="true">
       {icon >= 0 ? (
         <Brand n={icon} z={12} />
       ) : icon === -2 ? (
@@ -32525,6 +32547,14 @@ function Monitor() {
     document.addEventListener("pointerdown", outside);
     return () => document.removeEventListener("pointerdown", outside);
   }, []);
+  useEffect(() => {
+    if (!cancel || !base.current?.closest(".detail")) return;
+    function retain(e) {
+      if (e.target === document.body && e.key === "Escape") e.preventDefault();
+    }
+    document.addEventListener("keydown", retain, true);
+    return () => document.removeEventListener("keydown", retain, true);
+  }, [cancel]);
   const progress =
     failed || cancel || gate || done ? count : Math.min(6, n + 1);
   return (
@@ -32552,7 +32582,7 @@ function Monitor() {
             if (e.key === "Escape") e.stopPropagation();
           }}
         >
-          <span className="rmBrand">
+          <span className="rmBrand" aria-hidden="true">
             {support ? <i className="rmModel" /> : <Brand z={14} />}
           </span>
           <b>{model}</b>
@@ -32584,7 +32614,7 @@ function Monitor() {
           onKeyDown={keys}
         >
           <header>
-            <span className="rmBrand">
+            <span className="rmBrand" aria-hidden="true">
               {support ? <i className="rmModel" /> : <Brand z={14} />}
             </span>
             <div>
@@ -32639,7 +32669,7 @@ function Monitor() {
             )}
             {active && <time>{stamp(time)}</time>}
           </div>
-          <div className="rmProgress">
+          <div className="rmProgress" role={idle?undefined:"img"} aria-label={idle?undefined:title(0)+", "+seconds(took(0))}>
             {!idle &&
               Array.from({ length: Math.min(6, n + 1) }, (_, j) => (
                 <i

@@ -1,0 +1,476 @@
+.xu .amMap,
+.xu .amOrg {
+  width: 894px;
+  height: 100%;
+  position: relative;
+  & svg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  & [role="dialog"] {
+    position: absolute;
+    z-index: 5;
+    padding: 12px;
+    box-shadow:
+      0 3px 18px #0002,
+      0 0 0 1px #0001;
+    border-radius: 13px;
+    background: white;
+    animation: asPop 0.22s ease-out;
+  }
+}
+.xu .amMap {
+  & > section:first-child {
+    position: absolute;
+    inset: 77px 45px;
+  }
+  & > b {
+    position: absolute;
+    top: 99px;
+    left: 67px;
+  }
+  & header {
+    position: absolute;
+    left: 67px;
+    top: 125px;
+    gap: 6px;
+    border: none;
+  }
+  & header button {
+    height: 28px;
+    font: 500 12px Inter;
+    background: #fff;
+    box-shadow: 0 0 0 1px #0001;
+    color: #222;
+    gap: 7px;
+  }
+  & header button:before {
+    content: "";
+    width: 12px;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--route);
+  }
+  & header button i {
+    width: 18px;
+    height: 18px;
+    font: 12px Inter;
+    border-radius: 5px;
+    box-shadow: 0 0 0 1px #0001;
+  }
+  & header button i:before {
+    content: attr(data-mark);
+  }
+  & header button[aria-expanded="true"] {
+    outline: 1px solid var(--route);
+  }
+  & svg g {
+    transition: opacity 0.25s;
+  }
+  & .amTrail {
+    transition: d 0.4s;
+  }
+  & button.amStop {
+    position: absolute;
+    width: 0;
+    height: 0;
+    color: #888;
+    white-space: nowrap;
+    font: 500 12px Inter;
+  }
+  & button.amStop:before {
+    content: "";
+    position: absolute;
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: white;
+    border: 2px solid color-mix(in srgb, var(--route), white 64%);
+  }
+  & button.amStop span {
+    position: absolute;
+    bottom: 12px;
+  }
+  & button.amStop[data-placement="bottom"] span {
+    bottom: auto;
+    top: 12px;
+  }
+  & button.amStop[data-placement="side"] span {
+    bottom: auto;
+    left: 15px;
+  }
+  & button.amStop[data-here="true"],
+  & button.amStop[data-passed="true"],
+  & button.amStop:hover {
+    color: #111;
+  }
+  & button.amStop[data-passed="true"]:before {
+    border-color: var(--route);
+    background: var(--route);
+  }
+  & button.amStop[data-here="true"]:before {
+    content: "⠿";
+    width: 20px;
+    line-height: 20px;
+    height: 20px;
+    border-radius: 7px;
+    color: var(--route);
+    background: color-mix(in srgb, var(--route), white 89%);
+    border-width: 1px;
+  }
+  & button.amStop:focus-visible span {
+    outline: 2px solid #84baff;
+  }
+  & .amPopup {
+    width: 256px;
+  }
+  & .amPopup button {
+    position: absolute;
+    right: 6px;
+    top: 9px;
+    width: 22px;
+    height: 22px;
+  }
+  & .amPopup small {
+    margin-bottom: 10px;
+  }
+  & .amPopup div {
+    line-height: 22px;
+    padding-left: 12px;
+    border-left: 2px solid currentColor;
+  }
+  & .amPopup div span {
+    float: right;
+  }
+  & .amPopup p {
+    font: 12px/18px Inter;
+    color: #666;
+    white-space: pre-line;
+  }
+}
+.xu .amOrg {
+  & > header {
+    position: absolute;
+    top: 166px;
+    height: 20px;
+    left: 61px;
+    width: 772px;
+    border: none;
+    gap: 10px;
+  }
+  & > header small {
+    margin-left: auto;
+  }
+  & > header span,
+  & strong {
+    font-weight: 500;
+    color: #c67a00;
+  }
+  & [role="tree"] {
+    position: absolute;
+    left: 61px;
+    top: 204px;
+    width: 772px;
+  }
+  & [role="tree"] > div {
+    width: 772px;
+  }
+  & [role="none"] {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    width: max-content;
+    flex-shrink: 0;
+  }
+  & [role="group"] {
+    display: flex;
+    align-items: stretch;
+    gap: 14px;
+    margin-top: 36px;
+  }
+  & [role="treeitem"] {
+    background: #f5f5f5;
+    border-radius: 11px;
+    width: 182px;
+    height: 80px;
+    box-shadow: 0 0 0 1px #0001;
+    cursor: pointer;
+  }
+  & [role="treeitem"]:hover,
+  & [role="treeitem"][data-selected="true"] {
+    box-shadow: 0 0 0 2px #84baff;
+  }
+  & [role="treeitem"] header {
+    height: 52px;
+    gap: 9px;
+    padding: 0 10px;
+    background: white;
+    border-radius: 11px;
+    border: none;
+    box-shadow: 0 0 0 1px #0001;
+  }
+  & [role="treeitem"] header:has(i) {
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--agent), white 91%),
+      white
+    );
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--agent), white 68%);
+  }
+  & [role="treeitem"] img {
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  & [role="treeitem"] header i {
+    display: grid;
+    place-items: center;
+    color: var(--agent);
+    width: 30px;
+    height: 30px;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--agent), white 68%);
+    border-radius: 7px;
+  }
+  & [role="treeitem"] header i:before {
+    content: "⠿";
+    font: 17px Inter;
+  }
+  & [role="treeitem"] footer {
+    gap: 6px;
+    height: 28px;
+    color: #555;
+    padding: 0 10px;
+    font: 11px Inter;
+  }
+  & [role="treeitem"] footer span {
+    margin-left: auto;
+  }
+  & [role="treeitem"] footer i {
+    width: 28px;
+    height: 14px;
+    background:
+      radial-gradient(circle at 24% 50%, #6588ff 0 5px, transparent 6px),
+      radial-gradient(circle at 75% 50%, #11c0a0 0 5px, transparent 6px);
+  }
+  & [role="status"] {
+    position: absolute;
+    left: 45px;
+    top: 152px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  & [role="dialog"] {
+    width: 284px;
+  }
+  & [role="dialog"] > footer {
+    justify-content: space-between;
+    margin: 7px 0;
+  }
+  & [role="dialog"] p {
+    padding-top: 8px;
+    border-top: 1px solid #eee;
+    color: #666;
+    font-size: 12px;
+  }
+  & .amQuestion {
+    margin-top: 12px;
+    padding: 10px;
+    background: #fff7e9;
+    border-radius: 10px;
+  }
+  & .amQuestion footer {
+    margin-top: 10px;
+    gap: 6px;
+    justify-content: end;
+  }
+  & .amQuestion button {
+    font-size: 12px;
+    height: 24px;
+    background: #fff;
+    padding: 0 8px;
+  }
+  & .amQuestion button:last-child {
+    background: #222;
+    color: white;
+  }
+}
+.xu .rmPanel footer button.rmRun {
+  padding: 0 7px;
+}
+.xu .rmPanel footer button.rmLog {
+  width: 54px;
+}
+.xu .rmPanel footer {
+  margin-top: 13px;
+}
+.xu .amObserve {
+  width: 360px;
+  height: 288px;
+  position: relative;
+  border-radius: 16px;
+  outline-offset: 3px;
+  touch-action: none;
+  user-select: none;
+  & article {
+    position: absolute;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.43s cubic-bezier(0.3, 0.9, 0.3, 1);
+    padding: 0 9px;
+  }
+  & article[data-active="true"] {
+    padding: 0 16px;
+    box-shadow:
+      0 6px 18px #0001,
+      0 0 0 1px #0001;
+  }
+  & header {
+    height: 44px;
+    gap: 8px;
+    border: none;
+  }
+  & header i {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: #fafafa;
+    color: #777;
+    display: grid;
+    place-items: center;
+    font: 15px Inter;
+  }
+  & header i:before {
+    content: attr(data-icon);
+  }
+  & header span,
+  & footer span,
+  & small {
+    margin-left: auto;
+  }
+  & article[data-active="true"] header {
+    height: 54px;
+  }
+  & article[data-active="true"] header i {
+    background: color-mix(in srgb, white 88%, var(--accent));
+    color: var(--accent);
+  }
+  & article > div {
+    height: 76px;
+    margin-top: 6px;
+    position: relative;
+    width: 328px;
+  }
+  & footer {
+    height: 52px;
+    font-size: 12px;
+  }
+  & .amFlow span {
+    position: absolute;
+    top: 2px;
+    left: 26px;
+    font: 11px/20px Inter;
+    width: 59px;
+    color: #0081e5;
+    background: #d9eeff;
+    border-radius: 4px;
+    padding-left: 7px;
+  }
+  & .amFlow span:nth-of-type(2) {
+    top: 28px;
+    left: 95px;
+    color: #8b3ad9;
+    background: #f3e6ff;
+    width: 93px;
+  }
+  & .amFlow span:nth-of-type(3) {
+    top: 54px;
+    left: 165px;
+    color: #079e84;
+    background: #e1f8f2;
+    width: 114px;
+  }
+  & .amFlow span:last-child {
+    left: 274px;
+    background: #f5f5f5;
+    color: #888;
+    width: 53px;
+  }
+  & .amErrors small {
+    position: absolute;
+    left: 116px;
+  }
+  & .amLimits {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    font: 11px/15px Inter;
+    gap: 6px 16px;
+  }
+  & .amLimits span {
+    float: right;
+    color: #888;
+  }
+  & .amLimits i {
+    display: block;
+    height: 5px;
+    background: linear-gradient(
+      90deg,
+      var(--bar) 0 var(--width),
+      #eee var(--width)
+    );
+    border-radius: 4px;
+  }
+  & .amResearch {
+    display: grid;
+    font-size: 12px;
+  }
+  & .amResearch svg {
+    position: absolute;
+  }
+  & .amResearch > div {
+    margin-left: 85px;
+    display: flex;
+    align-items: center;
+  }
+  & .amContext {
+    display: grid;
+    grid-template-rows: repeat(9, 6px);
+    grid-auto-flow: column;
+    gap: 2px;
+  }
+  & .amContext i {
+    border-radius: 1px;
+  }
+  & .amHealth > div {
+    height: 26px;
+    display: flex;
+    gap: 2px;
+    align-items: center;
+  }
+  & .amHealth i {
+    height: 20px;
+    width: 5px;
+    border-radius: 1px;
+  }
+  & .amSpend {
+    display: flex;
+    gap: 4px;
+    align-items: end;
+  }
+  & .amSpend i {
+    flex: 1;
+    background: linear-gradient(
+      0deg,
+      #0b88ff 52%,
+      white 52% 55%,
+      #ee4b9c 55% 82%,
+      white 82% 85%,
+      #e9b711 85%
+    );
+    border-radius: 3px;
+  }
+}
+
+.xu .mlScroll .mlCard:not(:last-child) { margin-bottom: 4px; }
