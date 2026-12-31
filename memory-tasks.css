@@ -421,7 +421,7 @@
 }
 .xu .opShell:is(.layout210, .layout219) .opToggle {
   position: relative;
-  &:hover::after {
+  &:is(:hover,:focus-visible)::after {
     content: attr(aria-label);
     position: absolute;
     z-index: 4;
