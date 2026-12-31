@@ -40,7 +40,7 @@ function useTimer(limit, initial = 0) {
   }, [limit, t >= limit]);
   return [t, T];
 }
-const files = {
+export const files = {
   "load-test-results.csv": [
     ["Events / min", "p50", "p95", "p99", "Errors", "CPU"],
     ["5,000", "21 ms", "38 ms", "61 ms", "0", "18%"],
@@ -121,7 +121,7 @@ const jobs = [
     ],
   ],
 ];
-function FileChips({ items, go }) {
+export function FileChips({ items, go }) {
   return (
     <div className="arFiles">
       {items.map((s) => (

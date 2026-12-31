@@ -52,6 +52,7 @@ write(
     read("inspectors.css", "utf8") +
     read("operations.css", "utf8") +
     read("memory-tasks.css", "utf8") +
+    read("tasks.css", "utf8") +
     read("onboarding.css", "utf8") +
     read("review.css", "utf8") +
     '</style><body><div id="root"></div><script type="text/plain" id="licenses">' +

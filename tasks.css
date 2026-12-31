@@ -1,0 +1,429 @@
+.xu .opShell.taskShell {
+  & .opMain.treeMain {
+    & header [role="tablist"] {
+      margin-left: 3px;
+    }
+    & .memNew {
+      margin-left: auto;
+      width: 86px;
+    }
+    & .memCompose > button {
+      width: 55.5px;
+    }
+    & [role="treeitem"] {
+      margin-top: 0;
+      gap: 10px;
+    }
+    & [role="treeitem"][aria-expanded] {
+      margin: 0;
+      height: 28.9px;
+      font-size: 11.74px;
+      padding: 0 10px;
+      gap: 6px;
+      background: transparent;
+    }
+    & [role="treeitem"][aria-expanded]:hover {
+      background: var(--opSoft);
+    }
+    & [role="treeitem"][aria-expanded] b {
+      background: transparent;
+      margin: 0;
+      padding: 0;
+    }
+    & [role="treeitem"][aria-expanded] span {
+      color: var(--opMute);
+    }
+    & .treeBlock + .treeBlock {
+      margin-top: 10.85px;
+    }
+    & [role="treeitem"] span i {
+      font-style: normal;
+      color: var(--opMute);
+      margin-left: 9px;
+    }
+    & [role="treeitem"] em:nth-last-child(3) {
+      width: 25px;
+    }
+    & [role="treeitem"] em:nth-last-child(2) {
+      width: 32px;
+    }
+    & [role="treeitem"] em:last-child {
+      width: 27px;
+    }
+  }
+  & .taskProgress {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    flex: none;
+    border-radius: 50%;
+    border: 1.3px solid var(--state);
+    box-shadow: inset 0 0 0 1px var(--card);
+    background: conic-gradient(var(--state) var(--pct), transparent 0);
+  }
+  & .cwDock .wtSlot {
+    width: max-content;
+    max-width: 141px;
+    min-width: 83px;
+  }
+  & .cwDock .wtSlot [role="tab"] {
+    padding: 0 32px 0 9px;
+    gap: 6px;
+    font: 400 11.74px Inter;
+  }
+  & .taskCard {
+    padding: 14px 16px;
+    font: 400 11.74px/18px Inter;
+    color: var(--ink);
+  }
+  & .taskCard p {
+    margin: 0;
+  }
+  & .taskCard > p {
+    color: color-mix(in srgb, var(--ink) 70%, transparent);
+  }
+  & .taskCard small {
+    display: inline-block;
+    font: 500 10px/16px Inter;
+    background: #fa950024;
+    color: #b45a00;
+    border-radius: 4px;
+    padding: 0 5px;
+  }
+  & .taskDecide {
+    display: flex;
+    align-items: center;
+    margin: 18px -9px 13px;
+    gap: 9px;
+    padding: 7px;
+    font: 400 10.83px/16px Inter;
+    color: var(--opMute);
+  }
+  & .taskDecide p {
+    color: var(--ink);
+    font: 400 11.74px/18px Inter;
+    margin-top: 2px;
+  }
+  & .taskDecide button {
+    flex: none;
+    background: var(--ink);
+    color: var(--card);
+    height: 25px;
+    width: 57px;
+    font-size: 11.74px;
+    border-radius: 5px;
+  }
+  & .taskDecide button:hover {
+    opacity: 0.85;
+  }
+  & .taskCard dl {
+    display: grid;
+    grid-template-columns: 69px 1fr;
+    grid-auto-rows: 27px;
+    align-items: center;
+    margin: 16px 0 0;
+  }
+  & .taskCard dd {
+    margin: 0;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  & .taskCard dt,
+  .taskCard h4 {
+    color: var(--opMute);
+    font: 400 10.83px/16px Inter;
+  }
+  & .taskCard em {
+    font: inherit;
+    opacity: 0.35;
+  }
+  & .taskCard h4 {
+    font-weight: 500;
+    margin: 17px 0 6px;
+  }
+  & .taskSteps {
+    background: color-mix(in srgb, var(--ink) 2%, transparent);
+    border-radius: 9px;
+    padding: 5px 9px;
+    margin: 0 -9px;
+  }
+  & .taskSteps > div {
+    height: 25.3px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--opMute);
+  }
+  & .taskSteps i {
+    font: 9px/12px Inter;
+    width: 13px;
+    height: 13px;
+    text-align: center;
+    border: 1px solid var(--opLine);
+    border-radius: 50%;
+  }
+  & .taskSteps [data-state="done"] i {
+    background: #0090ff;
+    color: white;
+  }
+  & .taskSteps [data-state="here"] {
+    color: var(--ink);
+  }
+  & .taskSteps [data-state="here"] i {
+    border-color: #ff8900;
+    background: #ff89001a;
+  }
+  & .taskSteps small {
+    margin-left: auto;
+  }
+  & .taskLog {
+    height: 21.67px;
+    line-height: 21.67px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    opacity: 0.72;
+  }
+  & .taskLog:before {
+    content: "•";
+    opacity: 0.3;
+    padding: 0 7px 0 3px;
+  }
+  & .taskCard .arFiles {
+    gap: 5.4px;
+  }
+  & .taskCard .arFiles button {
+    height: 23.45px;
+    font: 400 10.83px Inter;
+    letter-spacing: -0.01em;
+  }
+  & .taskDecided {
+    margin: 0 -9px;
+    padding: 9px 9px 9px 30px;
+    position: relative;
+    height: 50.6px;
+  }
+  & .taskDecided:before {
+    content: "✓";
+    position: absolute;
+    left: 10px;
+    color: #22b47d;
+  }
+  & .taskDecided p {
+    font: 400 10.83px Inter;
+    color: var(--opMute);
+  }
+  & .taskAgents {
+    margin: 18px -4px 0 auto;
+    height: 25px;
+    width: 95px;
+    font: 400 10.83px Inter;
+    color: var(--opMute);
+  }
+  & .taskFolder {
+    padding: 10px 16px;
+    font: 400 11px Inter;
+  }
+  & .taskFolder > div {
+    display: flex;
+    align-items: center;
+  }
+  & .taskFolder [role="menu"] {
+    position: absolute;
+    right: 15px;
+    background: var(--card);
+    box-shadow: 0 1px 8px #0002;
+  }
+  & .taskFolder input {
+    width: 100%;
+    height: 25px;
+    margin: 8px 0;
+    border: 0;
+    background: var(--opSoft);
+    border-radius: 6px;
+    padding-left: 10px;
+  }
+  & .taskFolder [role="option"] {
+    width: 100%;
+    height: 27px;
+    display: grid;
+    grid-template-columns: 1fr 49px 51px;
+    justify-items: start;
+  }
+  & .taskFolder button:first-child:not([aria-label="Back"]),
+  .taskFolder button:nth-child(3):not([aria-label^="Modified"]) {
+    margin-right: auto;
+  }
+  & .taskFolder .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  & .taskFolder .grid button {
+    height: 55px;
+  }
+  & .taskChart {
+    height: 180px;
+    display: flex;
+    gap: 6px;
+    padding: 25px;
+    align-items: flex-end;
+  }
+  & .taskChart i {
+    flex: 1;
+    background: #09f;
+    border-radius: 5px;
+  }
+}
+.xu .taskShell {
+  & .taskDecide {
+    justify-content: space-between;
+  }
+  & .taskCard .taskLog {
+    height: auto;
+    min-height: 21.67px;
+    white-space: normal;
+  }
+  & .taskCard .arFiles button {
+    padding: 0 9.4px;
+  }
+  & .taskCard[data-planning="true"] .taskAgents {
+    margin-top: 36px;
+  }
+  & .wtHead {
+    gap: 0;
+  }
+  & .wtStrip {
+    gap: 1.8px;
+    padding-right: 3.6px;
+  }
+  & .wtHead > button:last-child {
+    margin-left: 0;
+  }
+
+  & .wtHead:has([data-count="3"]) > button:last-child {
+    width: 19px;
+  }
+  & .wtHead:has(.wtSlot:nth-child(4)) > button:last-child {
+    width: 15px;
+  }
+  & .wtBar button[aria-label^="Block style"] {
+    min-width: 67px;
+  }
+  & .wtBody [aria-label$=", document"] {
+    padding-bottom: 0;
+  }
+  & .taskFolder {
+    padding-top: 5px;
+  }
+  & .taskFolder [role="toolbar"] {
+    height: 32px;
+    margin: 0 -16px;
+    padding: 0 11px;
+    gap: 2px;
+    align-items: flex-start;
+  }
+  & .taskFolder [role="toolbar"] button {
+    height: 25px;
+    width: 25px;
+    border-radius: 6px;
+  }
+  & .taskFolder [role="toolbar"] button:nth-child(3) {
+    width: 52px;
+    margin-left: 6px;
+  }
+  & .taskFolder [role="toolbar"] button:last-child {
+    width: 36px;
+  }
+  & .taskFolder input {
+    display: block;
+    width: calc(100% - 33px);
+    margin: 9px 0 7px 25px;
+  }
+  & .taskFolder input + div {
+    height: 22px;
+  }
+  & .taskFolder input + div button {
+    height: 20px;
+    width: 52px;
+  }
+  & .taskFolder input + div button:nth-child(2) {
+    width: 29px;
+    margin-right: 21px;
+  }
+  & .taskFolder [aria-selected="true"] {
+    background: var(--opSoft);
+  }
+}
+.xu .taskShell .cwDock {
+  & .wtStrip {
+    overflow: auto;
+    scrollbar-width: none;
+  }
+  &
+    .wtStrip:has(.wtSlot:nth-child(2))
+    .wtSlot:not(:has([aria-label="New tab"])) {
+    max-width: 141px;
+  }
+  &
+    .wtStrip[data-count="2"]
+    .wtSlot:not(:has([aria-label="New tab"])):has([aria-label$=".md"]) {
+    flex-basis: 135px;
+  }
+
+  & .taskFolder {
+    padding-top: 0;
+  }
+  & .taskFolder [role="toolbar"] button {
+    translate: 0 -3px;
+  }
+  & .wtBody .taskFolder input[placeholder] {
+    width: calc(100% - 33px) !important;
+    margin-left: 25px;
+  }
+  & .taskFolder input + div {
+    padding-right: 4px;
+  }
+  & .taskCard .taskLog {
+    padding-left: 15px;
+    text-indent: -15px;
+    line-height: 18px;
+    padding-block: 1.83px;
+  }
+  & .taskCard[data-planning="true"] .taskAgents {
+    margin-top: 18px;
+  }
+}
+.xu .taskShell .cwDock {
+  & .wtStrip[data-count="3"] .wtSlot:has([aria-label$=".md"]) {
+    flex-basis: 148px;
+  }
+  & .taskFolder {
+    padding-block-start: 4px;
+  }
+  & .wtBody pre {
+    padding: 16px;
+    font: 11px/17px monospace;
+    white-space: pre-wrap;
+  }
+  & .taskCard .taskLog {
+    padding-left: 21px;
+    text-indent: -20px;
+  }
+}
+.xu .taskShell .arReopen:hover::after {
+  content: attr(aria-label);
+  position: absolute;
+  top: 34px;
+  right: 0;
+  background: var(--ink);
+  color: var(--card);
+  white-space: nowrap;
+  font: 16px Inter;
+  padding: 7px;
+  border-radius: 8px;
+}
+.xu .taskShell .taskCard > p {
+  font-size: 12px;
+  letter-spacing: 0;
+}

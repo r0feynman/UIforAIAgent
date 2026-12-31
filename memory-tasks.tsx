@@ -201,7 +201,7 @@ function last(s) {
   return n + " " + unit + (n === 1 ? "" : "s") + " ago";
 }
 const times = (r) => (r.count === 2 ? "twice" : r.count + " times");
-function treeKey(e) {
+export function treeKey(e) {
   const item = e.currentTarget,
     tree = item.closest("[role=tree]"),
     nodes = [...tree.querySelectorAll("[role=treeitem]")],
@@ -227,7 +227,9 @@ function treeKey(e) {
     if (group) nodes[i + 1]?.focus();
   } else item.click();
 }
-function Scope({ scope, set }) {
+export function Scope({ scope, set, task = false }) {
+  const options = task ? projects.slice(1) : projects;
+  const n = options.length;
   const [pos, focus] = useState(-1),
     trigger = useRef(null),
     menu = useRef(null);
@@ -257,7 +259,7 @@ function Scope({ scope, set }) {
     <div className="memScope">
       <button
         ref={trigger}
-        aria-label={"Applies to: " + projects[scope]}
+        aria-label={(task ? "Project: " : "Applies to: ") + options[scope]}
         aria-haspopup="menu"
         aria-expanded={pos >= 0}
         onClick={() => focus(pos < 0 ? scope : -1)}
@@ -269,7 +271,7 @@ function Scope({ scope, set }) {
         }}
       >
         <span aria-hidden>◎</span>
-        {projects[scope]}
+        {options[scope]}
         <span aria-hidden>⌄</span>
       </button>
       {pos >= 0 && (
@@ -284,10 +286,10 @@ function Scope({ scope, set }) {
               return;
             }
             const next = {
-              ArrowDown: (pos + 1) % 4,
-              ArrowUp: (pos + 3) % 4,
+              ArrowDown: (pos + 1) % n,
+              ArrowUp: (pos + n - 1) % n,
               Home: 0,
-              End: 3,
+              End: n - 1,
             }[e.key];
             if (next != null) {
               e.preventDefault();
@@ -295,9 +297,9 @@ function Scope({ scope, set }) {
             }
           }}
         >
-          {projects.map((p, j) => (
+          {options.map((p, j) => (
             <React.Fragment key={p}>
-              {j === 1 && <div role="separator" />}
+              {!task && j === 1 && <div role="separator" />}
               <button
                 tabIndex={-1}
                 role="menuitemradio"
@@ -426,7 +428,7 @@ function MemoryDetail({ item: r, change, decide, visit }) {
     </div>
   );
 }
-function TreeTabs({ names, idx, set, counts = [] }) {
+export function TreeTabs({ names, idx, set, counts = [] }) {
   return (
     <div role="tablist">
       {names.map((name, i) => (

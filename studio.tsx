@@ -15280,7 +15280,7 @@ function ToolEditor({ item, current, flat }) {
   }
   return (
     <>
-      <div className="wtBar" role="toolbar">
+      <div className="wtBar" role="toolbar" aria-label={item.toolbarLabel}>
         {controls.map((name, j) => (
           <div key={name} onKeyDown={(e) => keys(e, j)}>
             <button
@@ -23658,6 +23658,7 @@ function DeskBody({ i, v, S }) {
     </V>
   );
 }
+import { Tasks } from "./tasks";
 import { Memory } from "./memory-tasks";
 import { Workload, Executions, Activity } from "./operations";
 import { AgentRuns } from "./agent-runs";
@@ -23755,6 +23756,13 @@ function Screen({ i }) {
     return <R c={"xdesktop acShell sharedShell layout"+i+(theme===2?" insideDark":theme===1?" insideLight":"")} onKeyDown={e=>{if(e.key==="Escape")e.stopPropagation()}}>
       <WorkspaceRail i={i} page={page} narrow={narrow} N={N} theme={theme} Theme={Theme} P={P}/>
       <AgentControls id={i} G={G} Resize={ResizeHandle} visit={n=>document.querySelector(".detail .acShell")?window.dispatchEvent(new CustomEvent("gallery:navigate",{detail:n})):P(n)}/>
+    </R>
+  }
+  if (i===219 && page===i) {
+    return <R c={"xdesktop wtLayout sharedShell cwLayout arLayout layout236 opShell taskShell layout" + i + (theme===2?" insideDark":theme===1?" insideLight":"")}
+      onKeyDown={e=>{if(e.key==="Escape")e.stopPropagation()}}>
+      <WorkspaceRail i={i} page={page} narrow={narrow} N={N} theme={theme} Theme={Theme} P={P}/>
+      <Tasks G={G} ToolStart={ToolStart} ToolEditor={ToolEditor} ResizeHandle={ResizeHandle}/>
     </R>
   }
   if ([198, 204, 210, 223].includes(i) && page === i) {
