@@ -128,3 +128,8 @@ PNG 및 상세 기록은 artifacts/followup/에 생긴다. 검토한 결과는 `
 - [실행 시연과 권한](run-demos/README.md) e1b02f9의 자동 195시점과 조작 44시점, [독립 검수](run-demos/audit.md)를 확인했다.
 
 #133–137을 B로 변경했다. Components 64/156개, 전체 139/266개가 B 이상이다. 127개가 미달 또는 미검증이다.
+
+- [컨텍스트와 결정](context-widgets/README.md) 1fe0ccf의 95상태와 초기 컨트롤 315개, [독립 검수](context-widgets/audit.md)를 대조했다. #92의 시각 일치 옵션과 별도로 첫 표본의 시차도 남겼다.
+- [메일과 노선·모니터·조직도](agents-map/README.md) f231580의 99시점과 초기 요소 54개, [독립 검수](agents-map/audit.md)를 확인했다. #42와 #44의 로컬 로고 등 부가 노드는 초기 동작 요소 집계에서 제외했다.
+
+#42–46·89–96을 B로 변경했다. Components 77/156개, 전체 152/266개가 B 이상이다. 114개가 미달 또는 미검증이다.

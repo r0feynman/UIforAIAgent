@@ -106,7 +106,14 @@ async function capture(p, t, official) {
       e.scrollIntoView({ block: "center", behavior: "instant" });
       await document.fonts.ready;
     });
-    await p.waitForTimeout(750);
+    if (t.id === 92 && process.env.MATCH_RUN_COST === "1") {
+      // Only compare geometry when both previews show the same elapsed time.
+      await p.waitForFunction(
+        (stage) => stage.querySelector('[role="treeitem"]')?.getAttribute("aria-label")?.endsWith(", 1.4s"),
+        await root.elementHandle(),
+        { timeout: 22000 },
+      );
+    } else await p.waitForTimeout(750);
     // The documentation may move the preview as fonts and content settle.
     // Recenter the page without moving any scrollable area inside the demo.
     await root.evaluate((e) => {
