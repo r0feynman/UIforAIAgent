@@ -1,0 +1,2320 @@
+{
+  "133": {
+    "time": "2026-12-31T09:19:12.873Z",
+    "browser": "149.0.7827.55",
+    "url": "https://www.affectui.com/components/multi-agent-run",
+    "pixel": 3.15,
+    "geometry": [
+      [
+        "region",
+        [
+          257,
+          116,
+          380,
+          336
+        ],
+        [
+          257,
+          116,
+          380,
+          336
+        ],
+        0
+      ],
+      [
+        "BUTTON",
+        [
+          539.56,
+          466,
+          85.44,
+          28
+        ],
+        [
+          539.56,
+          466,
+          85.44,
+          28
+        ],
+        0
+      ]
+    ],
+    "auto": [
+      {
+        "time": "2026-12-31T09:12:30.705Z",
+        "readings": [
+          "0/0",
+          "0/4",
+          "0/7",
+          "0/7",
+          "0/7",
+          "1/10",
+          "1/10",
+          "2/14",
+          "3/14",
+          "4/14",
+          "6/17",
+          "7/17",
+          "9/17",
+          "10/17",
+          "10/17",
+          "14/17",
+          "14/17",
+          "15/17",
+          "16/17",
+          "16/17",
+          "17/17",
+          "17/17",
+          "17/17",
+          "17/17",
+          "17/17",
+          "17/17",
+          "17/17",
+          "17/17",
+          "0/0",
+          "0/0",
+          "0/4",
+          "0/4",
+          "0/7",
+          "0/7",
+          "0/10",
+          "1/10",
+          "2/10",
+          "2/14",
+          "3/14"
+        ]
+      },
+      {
+        "time": "2026-12-31T09:19:16.125Z",
+        "readings": [
+          "0/0",
+          "0/4",
+          "0/4",
+          "0/7",
+          "0/7",
+          "0/10",
+          "1/10",
+          "1/10",
+          "2/14",
+          "3/14",
+          "5/14",
+          "6/17",
+          "7/17",
+          "9/17",
+          "10/17",
+          "12/17",
+          "14/17",
+          "14/17",
+          "16/17",
+          "16/17",
+          "17/17",
+          "17/17",
+          "17/17",
+          "17/17",
+          "17/17",
+          "17/17",
+          "17/17",
+          "0/0",
+          "0/0",
+          "0/4",
+          "0/4",
+          "0/7",
+          "0/7",
+          "1/10",
+          "1/10",
+          "2/14",
+          "3/14",
+          "4/14",
+          "6/17"
+        ]
+      }
+    ],
+    "paths": [
+      {
+        "dates": [
+          "2026-12-31T09:12:30.710Z",
+          "2026-12-31T09:19:16.077Z"
+        ],
+        "steps": [
+          {
+            "label": "initial",
+            "focus": [
+              "",
+              ""
+            ],
+            "state": [
+              "Stop the run",
+              "waiting"
+            ],
+            "local": [
+              "Stop the run",
+              "true"
+            ],
+            "progress": [
+              "0/0",
+              "0/0"
+            ]
+          },
+          {
+            "label": "lead",
+            "focus": [
+              "Pricing page Claude leads 4 subagents 2 at work",
+              "Pricing page Claude leads 4 subagents 1 at work 〉"
+            ],
+            "state": [
+              "Stop the run",
+              "false"
+            ],
+            "local": [
+              "Stop the run",
+              "false"
+            ],
+            "progress": [
+              "0/4",
+              "0/4"
+            ]
+          },
+          {
+            "label": "opened",
+            "focus": [
+              "Pricing page Claude leads 4 subagents 2 at work",
+              "Pricing page Claude leads 4 subagents 2 at work 〉"
+            ],
+            "state": [
+              "Stop the run",
+              "false"
+            ],
+            "local": [
+              "Stop the run",
+              "false"
+            ],
+            "progress": [
+              "0/4",
+              "0/4"
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": [
+              "Pricing page Claude leads 4 subagents 4 at work",
+              "Pricing page Claude leads 4 subagents 4 at work 〉"
+            ],
+            "state": [
+              "Stop the run",
+              "false"
+            ],
+            "local": [
+              "Stop the run",
+              "false"
+            ],
+            "progress": [
+              "0/7",
+              "0/7"
+            ]
+          },
+          {
+            "label": "Stop the run",
+            "focus": [
+              "Run again",
+              "Run again"
+            ],
+            "state": [
+              "Run again",
+              "false"
+            ],
+            "local": [
+              "Run again",
+              "false"
+            ],
+            "progress": [
+              "0/7",
+              "0/7"
+            ]
+          },
+          {
+            "label": "stopped",
+            "focus": [
+              "Run again",
+              "Run again"
+            ],
+            "state": [
+              "Run again",
+              "false"
+            ],
+            "local": [
+              "Run again",
+              "false"
+            ],
+            "progress": [
+              "0/7",
+              "0/7"
+            ]
+          },
+          {
+            "label": "Run again",
+            "focus": [
+              "",
+              ""
+            ],
+            "state": [
+              "Stop the run",
+              "waiting"
+            ],
+            "local": [
+              "Stop the run",
+              "waiting"
+            ],
+            "progress": [
+              "0/0",
+              "0/0"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "134": {
+    "time": "2026-12-31T09:19:12.873Z",
+    "browser": "149.0.7827.55",
+    "url": "https://www.affectui.com/components/parallel-attempts",
+    "pixel": 6.27,
+    "geometry": [
+      [
+        "radiogroup",
+        [
+          87,
+          127,
+          720,
+          202
+        ],
+        [
+          87,
+          127,
+          720,
+          202
+        ],
+        0
+      ]
+    ],
+    "auto": [
+      {
+        "time": "2026-12-31T09:13:13.803Z",
+        "readings": [
+          "0 of 3 done $0.14",
+          "0 of 3 done $0.21",
+          "0 of 3 done $0.28",
+          "0 of 3 done $0.34",
+          "0 of 3 done $0.40",
+          "0 of 3 done $0.46",
+          "0 of 3 done $0.52",
+          "0 of 3 done $0.58",
+          "1 of 3 done $0.64",
+          "1 of 3 done $0.68",
+          "2 of 3 done $0.71",
+          "2 of 3 done $0.73",
+          "2 of 3 done $0.75",
+          "3 of 3 done $0.76",
+          "3 of 3 done $0.76",
+          "3 of 3 done $0.76",
+          "3 of 3 done $0.76",
+          "3 of 3 done $0.76",
+          "3 of 3 done $0.76",
+          "3 of 3 done $0.76",
+          "3 of 3 done $0.76",
+          "3 of 3 done $0.76",
+          "0 of 3 done $0.02",
+          "0 of 3 done $0.08",
+          "0 of 3 done $0.14",
+          "0 of 3 done $0.20",
+          "0 of 3 done $0.26",
+          "0 of 3 done $0.33",
+          "0 of 3 done $0.39",
+          "0 of 3 done $0.45",
+          "0 of 3 done $0.51",
+          "0 of 3 done $0.57",
+          "1 of 3 done $0.63",
+          "1 of 3 done $0.67",
+          "2 of 3 done $0.71",
+          "2 of 3 done $0.73",
+          "2 of 3 done $0.75",
+          "3 of 3 done $0.76",
+          "3 of 3 done $0.76"
+        ]
+      },
+      {
+        "time": "2026-12-31T09:19:16.076Z",
+        "readings": [
+          "0 of 3 done $0.10",
+          "0 of 3 done $0.17",
+          "0 of 3 done $0.23",
+          "0 of 3 done $0.29",
+          "0 of 3 done $0.35",
+          "0 of 3 done $0.41",
+          "0 of 3 done $0.47",
+          "0 of 3 done $0.54",
+          "0 of 3 done $0.60",
+          "1 of 3 done $0.65",
+          "1 of 3 done $0.69",
+          "2 of 3 done $0.72",
+          "2 of 3 done $0.74",
+          "2 of 3 done $0.76",
+          "3 of 3 done $0.76",
+          "3 of 3 done $0.76",
+          "3 of 3 done $0.76",
+          "3 of 3 done $0.76",
+          "3 of 3 done $0.76",
+          "3 of 3 done $0.76",
+          "3 of 3 done $0.76",
+          "3 of 3 done $0.76",
+          "3 of 3 done $0.76",
+          "0 of 3 done $0.03",
+          "0 of 3 done $0.09",
+          "0 of 3 done $0.15",
+          "0 of 3 done $0.23",
+          "0 of 3 done $0.29",
+          "0 of 3 done $0.35",
+          "0 of 3 done $0.41",
+          "0 of 3 done $0.47",
+          "0 of 3 done $0.53",
+          "0 of 3 done $0.60",
+          "1 of 3 done $0.65",
+          "1 of 3 done $0.69",
+          "2 of 3 done $0.72",
+          "2 of 3 done $0.74",
+          "2 of 3 done $0.76",
+          "3 of 3 done $0.76"
+        ]
+      }
+    ],
+    "paths": [
+      {
+        "dates": [
+          "2026-12-31T09:13:13.804Z",
+          "2026-12-31T09:19:16.110Z"
+        ],
+        "steps": [
+          {
+            "label": "initial",
+            "focus": [
+              "",
+              ""
+            ],
+            "state": [],
+            "local": [],
+            "progress": [
+              "0 of 3 done $0.09",
+              "0 of 3 done $0.10"
+            ]
+          },
+          {
+            "label": "scores",
+            "focus": [
+              "",
+              ""
+            ],
+            "state": [
+              [
+                "Use Opus 5.5, score 78",
+                "radio",
+                "false"
+              ],
+              [
+                "Using GPT-6 Sol, score 94",
+                "radio",
+                "true"
+              ]
+            ],
+            "local": [
+              [
+                "Use Opus 5.5, score 78",
+                "radio",
+                "false"
+              ],
+              [
+                "Using GPT-6 Sol, score 94",
+                "radio",
+                "true"
+              ]
+            ],
+            "progress": [
+              "3 of 3 done $0.76",
+              "3 of 3 done $0.76"
+            ]
+          },
+          {
+            "label": "use",
+            "focus": [
+              "Using Opus 5.5, score 78",
+              "Using Opus 5.5, score 78"
+            ],
+            "state": [
+              [
+                "Using Opus 5.5, score 78",
+                "radio",
+                "true"
+              ],
+              [
+                "Use GPT-6 Sol, score 94",
+                "radio",
+                "false"
+              ]
+            ],
+            "local": [
+              [
+                "Using Opus 5.5, score 78",
+                "radio",
+                "true"
+              ],
+              [
+                "Use GPT-6 Sol, score 94",
+                "radio",
+                "false"
+              ]
+            ],
+            "progress": [
+              "3 of 3 done $0.76",
+              "3 of 3 done $0.76"
+            ]
+          },
+          {
+            "label": "used",
+            "focus": [
+              "Using Opus 5.5, score 78",
+              "Using Opus 5.5, score 78"
+            ],
+            "state": [
+              [
+                "Using Opus 5.5, score 78",
+                "radio",
+                "true"
+              ],
+              [
+                "Use GPT-6 Sol, score 94",
+                "radio",
+                "false"
+              ]
+            ],
+            "local": [
+              [
+                "Using Opus 5.5, score 78",
+                "radio",
+                "true"
+              ],
+              [
+                "Use GPT-6 Sol, score 94",
+                "radio",
+                "false"
+              ]
+            ],
+            "progress": [
+              "3 of 3 done $0.76",
+              "3 of 3 done $0.76"
+            ]
+          },
+          {
+            "label": "switch",
+            "focus": [
+              "Using GPT-6 Sol, score 94",
+              "Using GPT-6 Sol, score 94"
+            ],
+            "state": [
+              [
+                "Use Opus 5.5, score 78",
+                "radio",
+                "false"
+              ],
+              [
+                "Using GPT-6 Sol, score 94",
+                "radio",
+                "true"
+              ]
+            ],
+            "local": [
+              [
+                "Use Opus 5.5, score 78",
+                "radio",
+                "false"
+              ],
+              [
+                "Using GPT-6 Sol, score 94",
+                "radio",
+                "true"
+              ]
+            ],
+            "progress": [
+              "3 of 3 done $0.76",
+              "3 of 3 done $0.76"
+            ]
+          },
+          {
+            "label": "ArrowLeft",
+            "focus": [
+              "Using GPT-6 Sol, score 94",
+              "Using GPT-6 Sol, score 94"
+            ],
+            "state": [
+              [
+                "Use Opus 5.5, score 78",
+                "radio",
+                "false"
+              ],
+              [
+                "Using GPT-6 Sol, score 94",
+                "radio",
+                "true"
+              ]
+            ],
+            "local": [
+              [
+                "Use Opus 5.5, score 78",
+                "radio",
+                "false"
+              ],
+              [
+                "Using GPT-6 Sol, score 94",
+                "radio",
+                "true"
+              ]
+            ],
+            "progress": [
+              "3 of 3 done $0.76",
+              "3 of 3 done $0.76"
+            ]
+          },
+          {
+            "label": "End",
+            "focus": [
+              "Using GPT-6 Sol, score 94",
+              "Using GPT-6 Sol, score 94"
+            ],
+            "state": [
+              [
+                "Use Opus 5.5, score 78",
+                "radio",
+                "false"
+              ],
+              [
+                "Using GPT-6 Sol, score 94",
+                "radio",
+                "true"
+              ]
+            ],
+            "local": [
+              [
+                "Use Opus 5.5, score 78",
+                "radio",
+                "false"
+              ],
+              [
+                "Using GPT-6 Sol, score 94",
+                "radio",
+                "true"
+              ]
+            ],
+            "progress": [
+              "3 of 3 done $0.76",
+              "3 of 3 done $0.76"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "135": {
+    "time": "2026-12-31T09:19:12.900Z",
+    "browser": "149.0.7827.55",
+    "url": "https://www.affectui.com/components/permission-request",
+    "pixel": 4.24,
+    "geometry": [
+      [
+        "dialog",
+        [
+          237,
+          109,
+          420,
+          358.27
+        ],
+        [
+          237,
+          109,
+          420,
+          357.5
+        ],
+        0.77
+      ],
+      [
+        "radiogroup",
+        [
+          254.27,
+          380.91,
+          385.47,
+          25.91
+        ],
+        [
+          254,
+          380.5,
+          386,
+          26
+        ],
+        0.53
+      ],
+      [
+        "radio",
+        [
+          254.27,
+          380.91,
+          122.73,
+          25.91
+        ],
+        [
+          254,
+          380.5,
+          122.66,
+          26
+        ],
+        0.41
+      ],
+      [
+        "radio",
+        [
+          385.63,
+          380.91,
+          122.75,
+          25.91
+        ],
+        [
+          385.66,
+          380.5,
+          122.67,
+          26
+        ],
+        0.41
+      ],
+      [
+        "radio",
+        [
+          517,
+          380.91,
+          122.73,
+          25.91
+        ],
+        [
+          517.33,
+          380.5,
+          122.67,
+          26
+        ],
+        0.41
+      ],
+      [
+        "BUTTON",
+        [
+          415.44,
+          419.77,
+          92.09,
+          30.23
+        ],
+        [
+          415,
+          419.5,
+          92,
+          30
+        ],
+        0.44
+      ],
+      [
+        "BUTTON",
+        [
+          516.16,
+          419.77,
+          123.58,
+          30.23
+        ],
+        [
+          516,
+          419.5,
+          124,
+          30
+        ],
+        0.42
+      ]
+    ],
+    "auto": [
+      {
+        "time": "2026-12-31T09:12:30.711Z",
+        "readings": [
+          "Coder wants",
+          "Coder wants",
+          "Coder wants",
+          "Allowed for 1 hour",
+          "Allowed for 1 hour",
+          "Allowed for 1 hour",
+          "Allowed for 1 hour",
+          "Allowed for 1 hour",
+          "Allowed for 1 hour",
+          "Allowed for 1 hour",
+          "Allowed for 1 hour",
+          "Allowed for 1 hour",
+          "Allowed for 1 hour",
+          "Access expired",
+          "Denied · send",
+          "Denied · send",
+          "Denied · send",
+          "Denied · send",
+          "Denied · send",
+          "Denied · send",
+          "Denied · send",
+          "Denied · send",
+          "Coder wants",
+          "Coder wants",
+          "Coder wants",
+          "Coder wants",
+          "Allowed for 1 hour",
+          "Allowed for 1 hour",
+          "Allowed for 1 hour",
+          "Allowed for 1 hour",
+          "Allowed for 1 hour",
+          "Allowed for 1 hour",
+          "Allowed for 1 hour",
+          "Allowed for 1 hour",
+          "Allowed for 1 hour",
+          "Allowed for 1 hour",
+          "Access expired",
+          "Denied · send",
+          "Denied · send"
+        ]
+      },
+      {
+        "time": "2026-12-31T09:19:16.107Z",
+        "readings": [
+          "Coder wants",
+          "Coder wants",
+          "Coder wants",
+          "Coder wants",
+          "Allowed for 1 hour",
+          "Allowed for 1 hour",
+          "Allowed for 1 hour",
+          "Allowed for 1 hour",
+          "Allowed for 1 hour",
+          "Allowed for 1 hour",
+          "Allowed for 1 hour",
+          "Allowed for 1 hour",
+          "Allowed for 1 hour",
+          "Access expired",
+          "Denied · send",
+          "Denied · send",
+          "Denied · send",
+          "Denied · send",
+          "Denied · send",
+          "Denied · send",
+          "Denied · send",
+          "Denied · send",
+          "Coder wants",
+          "Coder wants",
+          "Coder wants",
+          "Coder wants",
+          "Allowed for 1 hour",
+          "Allowed for 1 hour",
+          "Allowed for 1 hour",
+          "Allowed for 1 hour",
+          "Allowed for 1 hour",
+          "Allowed for 1 hour",
+          "Allowed for 1 hour",
+          "Allowed for 1 hour",
+          "Allowed for 1 hour",
+          "Allowed for 1 hour",
+          "Access expired",
+          "Denied · send",
+          "Denied · send"
+        ]
+      }
+    ],
+    "paths": [
+      {
+        "dates": [
+          "2026-12-31T09:12:30.720Z",
+          "2026-12-31T09:19:16.085Z"
+        ],
+        "steps": [
+          {
+            "label": "initial",
+            "focus": [
+              "",
+              ""
+            ],
+            "state": [
+              [
+                "Just once",
+                "radio",
+                "true"
+              ],
+              [
+                "1 hour",
+                "radio",
+                "false"
+              ],
+              [
+                "Always",
+                "radio",
+                "false"
+              ],
+              [
+                "Deny Esc",
+                "BUTTON",
+                null
+              ],
+              [
+                "Allow once ↵",
+                "BUTTON",
+                null
+              ]
+            ],
+            "local": [
+              [
+                "Just once",
+                "radio",
+                "true"
+              ],
+              [
+                "1 hour",
+                "radio",
+                "false"
+              ],
+              [
+                "Always",
+                "radio",
+                "false"
+              ],
+              [
+                "Deny Esc",
+                "BUTTON",
+                null
+              ],
+              [
+                "Allow once ↵",
+                "BUTTON",
+                null
+              ]
+            ],
+            "progress": [
+              "Coder wants",
+              "Coder wants"
+            ]
+          },
+          {
+            "label": "hour",
+            "focus": [
+              "1 hour",
+              "1 hour"
+            ],
+            "state": [
+              [
+                "Just once",
+                "radio",
+                "false"
+              ],
+              [
+                "1 hour",
+                "radio",
+                "true"
+              ],
+              [
+                "Always",
+                "radio",
+                "false"
+              ],
+              [
+                "Deny Esc",
+                "BUTTON",
+                null
+              ],
+              [
+                "Allow for 1 hour ↵",
+                "BUTTON",
+                null
+              ]
+            ],
+            "local": [
+              [
+                "Just once",
+                "radio",
+                "false"
+              ],
+              [
+                "1 hour",
+                "radio",
+                "true"
+              ],
+              [
+                "Always",
+                "radio",
+                "false"
+              ],
+              [
+                "Deny Esc",
+                "BUTTON",
+                null
+              ],
+              [
+                "Allow for 1 hour ↵",
+                "BUTTON",
+                null
+              ]
+            ],
+            "progress": [
+              "Coder wants",
+              "Coder wants"
+            ]
+          },
+          {
+            "label": "ArrowRight",
+            "focus": [
+              "Always",
+              "Always"
+            ],
+            "state": [
+              [
+                "Just once",
+                "radio",
+                "false"
+              ],
+              [
+                "1 hour",
+                "radio",
+                "false"
+              ],
+              [
+                "Always",
+                "radio",
+                "true"
+              ],
+              [
+                "Deny Esc",
+                "BUTTON",
+                null
+              ],
+              [
+                "Always allow ↵",
+                "BUTTON",
+                null
+              ]
+            ],
+            "local": [
+              [
+                "Just once",
+                "radio",
+                "false"
+              ],
+              [
+                "1 hour",
+                "radio",
+                "false"
+              ],
+              [
+                "Always",
+                "radio",
+                "true"
+              ],
+              [
+                "Deny Esc",
+                "BUTTON",
+                null
+              ],
+              [
+                "Always allow ↵",
+                "BUTTON",
+                null
+              ]
+            ],
+            "progress": [
+              "Coder wants",
+              "Coder wants"
+            ]
+          },
+          {
+            "label": "always",
+            "focus": [
+              "Always",
+              "Always"
+            ],
+            "state": [
+              [
+                "Just once",
+                "radio",
+                "false"
+              ],
+              [
+                "1 hour",
+                "radio",
+                "false"
+              ],
+              [
+                "Always",
+                "radio",
+                "true"
+              ],
+              [
+                "Deny Esc",
+                "BUTTON",
+                null
+              ],
+              [
+                "Always allow ↵",
+                "BUTTON",
+                null
+              ]
+            ],
+            "local": [
+              [
+                "Just once",
+                "radio",
+                "false"
+              ],
+              [
+                "1 hour",
+                "radio",
+                "false"
+              ],
+              [
+                "Always",
+                "radio",
+                "true"
+              ],
+              [
+                "Deny Esc",
+                "BUTTON",
+                null
+              ],
+              [
+                "Always allow ↵",
+                "BUTTON",
+                null
+              ]
+            ],
+            "progress": [
+              "Coder wants",
+              "Coder wants"
+            ]
+          },
+          {
+            "label": "ArrowLeft",
+            "focus": [
+              "1 hour",
+              "1 hour"
+            ],
+            "state": [
+              [
+                "Just once",
+                "radio",
+                "false"
+              ],
+              [
+                "1 hour",
+                "radio",
+                "true"
+              ],
+              [
+                "Always",
+                "radio",
+                "false"
+              ],
+              [
+                "Deny Esc",
+                "BUTTON",
+                null
+              ],
+              [
+                "Allow for 1 hour ↵",
+                "BUTTON",
+                null
+              ]
+            ],
+            "local": [
+              [
+                "Just once",
+                "radio",
+                "false"
+              ],
+              [
+                "1 hour",
+                "radio",
+                "true"
+              ],
+              [
+                "Always",
+                "radio",
+                "false"
+              ],
+              [
+                "Deny Esc",
+                "BUTTON",
+                null
+              ],
+              [
+                "Allow for 1 hour ↵",
+                "BUTTON",
+                null
+              ]
+            ],
+            "progress": [
+              "Coder wants",
+              "Coder wants"
+            ]
+          },
+          {
+            "label": "allow",
+            "focus": [
+              "",
+              ""
+            ],
+            "state": [
+              [
+                "Revoke",
+                "BUTTON",
+                null
+              ]
+            ],
+            "local": [
+              [
+                "Revoke",
+                "BUTTON",
+                null
+              ]
+            ],
+            "progress": [
+              "Allowed for 1 hour",
+              "Allowed for 1 hour"
+            ]
+          },
+          {
+            "label": "allowed",
+            "focus": [
+              "",
+              ""
+            ],
+            "state": [
+              [
+                "Revoke",
+                "BUTTON",
+                null
+              ]
+            ],
+            "local": [
+              [
+                "Revoke",
+                "BUTTON",
+                null
+              ]
+            ],
+            "progress": [
+              "Allowed for 1 hour",
+              "Allowed for 1 hour"
+            ]
+          },
+          {
+            "label": "Revoke",
+            "focus": [
+              "",
+              ""
+            ],
+            "state": [
+              [
+                "Just once",
+                "radio",
+                "false"
+              ],
+              [
+                "1 hour",
+                "radio",
+                "true"
+              ],
+              [
+                "Always",
+                "radio",
+                "false"
+              ],
+              [
+                "Deny Esc",
+                "BUTTON",
+                null
+              ],
+              [
+                "Allow for 1 hour ↵",
+                "BUTTON",
+                null
+              ]
+            ],
+            "local": [
+              [
+                "Just once",
+                "radio",
+                "false"
+              ],
+              [
+                "1 hour",
+                "radio",
+                "true"
+              ],
+              [
+                "Always",
+                "radio",
+                "false"
+              ],
+              [
+                "Deny Esc",
+                "BUTTON",
+                null
+              ],
+              [
+                "Allow for 1 hour ↵",
+                "BUTTON",
+                null
+              ]
+            ],
+            "progress": [
+              "Coder wants",
+              "Coder wants"
+            ]
+          }
+        ]
+      },
+      {
+        "dates": [
+          "2026-12-31T09:12:30.706Z",
+          "2026-12-31T09:19:16.062Z"
+        ],
+        "steps": [
+          {
+            "label": "initial",
+            "focus": [
+              "",
+              ""
+            ],
+            "state": [
+              [
+                "Just once",
+                "radio",
+                "true"
+              ],
+              [
+                "1 hour",
+                "radio",
+                "false"
+              ],
+              [
+                "Always",
+                "radio",
+                "false"
+              ],
+              [
+                "Deny Esc",
+                "BUTTON",
+                null
+              ],
+              [
+                "Allow once ↵",
+                "BUTTON",
+                null
+              ]
+            ],
+            "local": [
+              [
+                "Just once",
+                "radio",
+                "true"
+              ],
+              [
+                "1 hour",
+                "radio",
+                "false"
+              ],
+              [
+                "Always",
+                "radio",
+                "false"
+              ],
+              [
+                "Deny Esc",
+                "BUTTON",
+                null
+              ],
+              [
+                "Allow once ↵",
+                "BUTTON",
+                null
+              ]
+            ],
+            "progress": [
+              "Coder wants",
+              "Coder wants"
+            ]
+          },
+          {
+            "label": "deny",
+            "focus": [
+              "",
+              ""
+            ],
+            "state": [
+              [
+                "Change",
+                "BUTTON",
+                null
+              ]
+            ],
+            "local": [
+              [
+                "Change",
+                "BUTTON",
+                null
+              ]
+            ],
+            "progress": [
+              null,
+              null
+            ]
+          },
+          {
+            "label": "denied",
+            "focus": [
+              "",
+              ""
+            ],
+            "state": [
+              [
+                "Change",
+                "BUTTON",
+                null
+              ]
+            ],
+            "local": [
+              [
+                "Change",
+                "BUTTON",
+                null
+              ]
+            ],
+            "progress": [
+              null,
+              null
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "136": {
+    "time": "2026-12-31T09:19:14.333Z",
+    "browser": "149.0.7827.55",
+    "url": "https://www.affectui.com/components/petri-net",
+    "pixel": 4.49,
+    "geometry": [
+      [
+        "BUTTON",
+        [
+          753,
+          152.47,
+          28,
+          28
+        ],
+        [
+          753,
+          153,
+          28,
+          28
+        ],
+        0.53
+      ],
+      [
+        "BUTTON",
+        [
+          783,
+          152.47,
+          28,
+          28
+        ],
+        [
+          783,
+          153,
+          28,
+          28
+        ],
+        0.53
+      ],
+      [
+        "group",
+        [
+          70,
+          188.47,
+          754,
+          309.06
+        ],
+        [
+          70,
+          188.5,
+          754,
+          309
+        ],
+        0.06
+      ],
+      [
+        "BUTTON",
+        [
+          149.81,
+          202.89,
+          146.03,
+          79.81
+        ],
+        [
+          150,
+          202.89,
+          146,
+          79.8
+        ],
+        0.19
+      ],
+      [
+        "BUTTON",
+        [
+          149.81,
+          303.09,
+          146.03,
+          79.81
+        ],
+        [
+          150,
+          303.09,
+          146,
+          79.8
+        ],
+        0.19
+      ],
+      [
+        "BUTTON",
+        [
+          149.81,
+          403.28,
+          146.03,
+          79.81
+        ],
+        [
+          150,
+          403.3,
+          146,
+          79.8
+        ],
+        0.19
+      ],
+      [
+        "BUTTON",
+        [
+          373.98,
+          253,
+          146.03,
+          79.81
+        ],
+        [
+          374,
+          253,
+          146,
+          79.8
+        ],
+        0.03
+      ],
+      [
+        "BUTTON",
+        [
+          373.98,
+          403.28,
+          146.03,
+          79.81
+        ],
+        [
+          374,
+          403.3,
+          146,
+          79.8
+        ],
+        0.03
+      ],
+      [
+        "BUTTON",
+        [
+          598.14,
+          328.14,
+          146.03,
+          79.81
+        ],
+        [
+          598,
+          328.09,
+          146,
+          79.8
+        ],
+        0.14
+      ]
+    ],
+    "auto": [
+      {
+        "time": "2026-12-31T09:16:26.854Z",
+        "readings": [
+          "0/6 fired",
+          "0/6 fired",
+          "0/6 fired",
+          "0/6 fired",
+          "2/6 fired",
+          "3/6 fired",
+          "3/6 fired",
+          "3/6 fired",
+          "3/6 fired",
+          "3/6 fired",
+          "4/6 fired",
+          "5/6 fired",
+          "5/6 fired",
+          "5/6 fired",
+          "5/6 fired",
+          "5/6 fired",
+          "6/6 fired",
+          "6/6 fired",
+          "6/6 fired",
+          "6/6 fired",
+          "0/6 fired",
+          "0/6 fired",
+          "0/6 fired",
+          "0/6 fired",
+          "0/6 fired",
+          "2/6 fired",
+          "3/6 fired",
+          "3/6 fired",
+          "3/6 fired",
+          "3/6 fired",
+          "3/6 fired",
+          "4/6 fired",
+          "5/6 fired",
+          "5/6 fired",
+          "5/6 fired",
+          "5/6 fired",
+          "5/6 fired",
+          "5/6 fired",
+          "6/6 fired"
+        ]
+      },
+      {
+        "time": "2026-12-31T09:19:16.106Z",
+        "readings": [
+          "0/6 fired",
+          "0/6 fired",
+          "0/6 fired",
+          "0/6 fired",
+          "2/6 fired",
+          "3/6 fired",
+          "3/6 fired",
+          "3/6 fired",
+          "3/6 fired",
+          "3/6 fired",
+          "4/6 fired",
+          "4/6 fired",
+          "5/6 fired",
+          "5/6 fired",
+          "5/6 fired",
+          "5/6 fired",
+          "6/6 fired",
+          "6/6 fired",
+          "6/6 fired",
+          "6/6 fired",
+          "6/6 fired",
+          "0/6 fired",
+          "0/6 fired",
+          "0/6 fired",
+          "0/6 fired",
+          "0/6 fired",
+          "2/6 fired",
+          "3/6 fired",
+          "3/6 fired",
+          "3/6 fired",
+          "3/6 fired",
+          "3/6 fired",
+          "4/6 fired",
+          "5/6 fired",
+          "5/6 fired",
+          "5/6 fired",
+          "5/6 fired",
+          "5/6 fired",
+          "6/6 fired"
+        ]
+      }
+    ],
+    "paths": [
+      {
+        "dates": [
+          "2026-12-31T09:16:26.431Z",
+          "2026-12-31T09:19:16.090Z"
+        ],
+        "steps": [
+          {
+            "label": "initial",
+            "focus": [
+              "",
+              ""
+            ],
+            "state": [
+              "Pause",
+              false,
+              false,
+              false
+            ],
+            "local": [
+              "Pause",
+              false,
+              false,
+              false
+            ],
+            "progress": [
+              "0/6 fired",
+              "0/6 fired"
+            ]
+          },
+          {
+            "label": "Pause",
+            "focus": [
+              "Play",
+              "Play"
+            ],
+            "state": [
+              "Play",
+              false,
+              false,
+              false
+            ],
+            "local": [
+              "Play",
+              false,
+              false,
+              false
+            ],
+            "progress": [
+              "0/6 fired",
+              "0/6 fired"
+            ]
+          },
+          {
+            "label": "Build",
+            "focus": [
+              "Build API, Backend agent – working",
+              "Build API, Backend agent – working"
+            ],
+            "state": [
+              "Play",
+              true,
+              true,
+              false
+            ],
+            "local": [
+              "Play",
+              true,
+              true,
+              false
+            ],
+            "progress": [
+              "0/6 fired",
+              "0/6 fired"
+            ]
+          },
+          {
+            "label": "open",
+            "focus": [
+              "Build API, Backend agent – firing",
+              "Build API, Backend agent – working"
+            ],
+            "state": [
+              "Play",
+              true,
+              true,
+              false
+            ],
+            "local": [
+              "Play",
+              true,
+              true,
+              false
+            ],
+            "progress": [
+              "0/6 fired",
+              "0/6 fired"
+            ]
+          },
+          {
+            "label": "ArrowRight",
+            "focus": [
+              "Build API, Backend agent – fired",
+              "Build API, Backend agent – firing"
+            ],
+            "state": [
+              "Play",
+              true,
+              true,
+              false
+            ],
+            "local": [
+              "Play",
+              true,
+              true,
+              false
+            ],
+            "progress": [
+              "3/6 fired",
+              "2/6 fired"
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": [
+              "Build API, Backend agent – fired",
+              "Build API, Backend agent – fired"
+            ],
+            "state": [
+              "Play",
+              false,
+              false,
+              false
+            ],
+            "local": [
+              "Play",
+              false,
+              false,
+              false
+            ],
+            "progress": [
+              "3/6 fired",
+              "3/6 fired"
+            ]
+          },
+          {
+            "label": "Reset",
+            "focus": [
+              "Reset",
+              "Reset"
+            ],
+            "state": [
+              "Play",
+              false,
+              false,
+              false
+            ],
+            "local": [
+              "Play",
+              false,
+              false,
+              false
+            ],
+            "progress": [
+              "0/6 fired",
+              "0/6 fired"
+            ]
+          },
+          {
+            "label": "reset",
+            "focus": [
+              "Reset",
+              "Reset"
+            ],
+            "state": [
+              "Play",
+              false,
+              false,
+              false
+            ],
+            "local": [
+              "Play",
+              false,
+              false,
+              false
+            ],
+            "progress": [
+              "0/6 fired",
+              "0/6 fired"
+            ]
+          },
+          {
+            "label": "manual",
+            "focus": [
+              "Build API, Backend agent – can fire",
+              "Build API, Backend agent – can fire"
+            ],
+            "state": [
+              "Play",
+              true,
+              true,
+              true
+            ],
+            "local": [
+              "Play",
+              true,
+              true,
+              true
+            ],
+            "progress": [
+              "0/6 fired",
+              "0/6 fired"
+            ]
+          },
+          {
+            "label": "Fire",
+            "focus": [
+              "",
+              ""
+            ],
+            "state": [
+              "Play",
+              false,
+              false,
+              false
+            ],
+            "local": [
+              "Play",
+              false,
+              false,
+              false
+            ],
+            "progress": [
+              "0/6 fired",
+              "0/6 fired"
+            ]
+          },
+          {
+            "label": "fired",
+            "focus": [
+              "",
+              ""
+            ],
+            "state": [
+              "Play",
+              false,
+              false,
+              false
+            ],
+            "local": [
+              "Play",
+              false,
+              false,
+              false
+            ],
+            "progress": [
+              "0/6 fired",
+              "0/6 fired"
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": [
+              "",
+              ""
+            ],
+            "state": [
+              "Play",
+              false,
+              false,
+              false
+            ],
+            "local": [
+              "Play",
+              false,
+              false,
+              false
+            ],
+            "progress": [
+              "1/6 fired",
+              "1/6 fired"
+            ]
+          },
+          {
+            "label": "Play",
+            "focus": [
+              "Pause",
+              "Pause"
+            ],
+            "state": [
+              "Pause",
+              false,
+              false,
+              false
+            ],
+            "local": [
+              "Pause",
+              false,
+              false,
+              false
+            ],
+            "progress": [
+              "1/6 fired",
+              "1/6 fired"
+            ]
+          },
+          {
+            "label": "playing",
+            "focus": [
+              "Pause",
+              "Pause"
+            ],
+            "state": [
+              "Pause",
+              false,
+              false,
+              false
+            ],
+            "local": [
+              "Pause",
+              false,
+              false,
+              false
+            ],
+            "progress": [
+              "3/6 fired",
+              "3/6 fired"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "137": {
+    "time": "2026-12-31T09:19:14.352Z",
+    "browser": "149.0.7827.55",
+    "url": "https://www.affectui.com/components/plan-vs-actual",
+    "pixel": 5.34,
+    "geometry": [
+      [
+        "list",
+        [
+          69,
+          134.5,
+          756,
+          298
+        ],
+        [
+          69,
+          133.5,
+          756,
+          298
+        ],
+        1
+      ],
+      [
+        "listitem",
+        [
+          69,
+          164.5,
+          756,
+          32
+        ],
+        [
+          69,
+          164.5,
+          756,
+          32
+        ],
+        0
+      ],
+      [
+        "listitem",
+        [
+          69,
+          196.5,
+          756,
+          32
+        ],
+        [
+          69,
+          196.5,
+          756,
+          32
+        ],
+        0
+      ],
+      [
+        "listitem",
+        [
+          69,
+          228.5,
+          756,
+          32
+        ],
+        [
+          69,
+          228.5,
+          756,
+          32
+        ],
+        0
+      ],
+      [
+        "listitem",
+        [
+          69,
+          260.5,
+          756,
+          32
+        ],
+        [
+          69,
+          260.5,
+          756,
+          32
+        ],
+        0
+      ],
+      [
+        "listitem",
+        [
+          69,
+          292.5,
+          756,
+          32
+        ],
+        [
+          69,
+          292.5,
+          756,
+          32
+        ],
+        0
+      ],
+      [
+        "listitem",
+        [
+          69,
+          324.5,
+          756,
+          32
+        ],
+        [
+          69,
+          324.5,
+          756,
+          32
+        ],
+        0
+      ],
+      [
+        "listitem",
+        [
+          69,
+          356.5,
+          756,
+          32
+        ],
+        [
+          69,
+          356.5,
+          756,
+          32
+        ],
+        0
+      ]
+    ],
+    "auto": [
+      {
+        "time": "2026-12-31T09:08:38.361Z",
+        "readings": [
+          "0:12 / 2:55 Cost $0.02 / $1.03 On plan",
+          "0:19 / 2:55 Cost $0.05 / $1.03 3s ahead",
+          "0:26 / 2:55 Cost $0.12 / $1.03 3s ahead",
+          "0:32 / 2:55 Cost $0.18 / $1.03 3s ahead",
+          "0:38 / 2:55 Cost $0.24 / $1.03 3s ahead",
+          "0:44 / 2:55 Cost $0.30 / $1.03 3s ahead",
+          "0:50 / 2:55 Cost $0.36 / $1.03 3s ahead",
+          "0:56 / 2:55 Cost $0.42 / $1.03 3s ahead",
+          "1:03 / 2:55 Cost $0.49 / $1.03 3s ahead",
+          "1:09 / 2:55 Cost $0.55 / $1.03 3s ahead",
+          "1:15 / 2:55 Cost $0.60 / $1.03 3s ahead",
+          "1:21 / 2:55 Cost $0.65 / $1.03 On plan",
+          "1:27 / 2:55 Cost $0.70 / $1.03 +7s behind",
+          "1:33 / 2:55 Cost $0.76 / $1.03 +13s behind",
+          "1:40 / 2:55 Cost $0.81 / $1.03 +20s behind",
+          "1:46 / 2:55 Cost $0.83 / $1.03 +23s behind",
+          "1:52 / 2:55 Cost $0.85 / $1.03 +23s behind",
+          "1:58 / 2:55 Cost $0.88 / $1.03 +23s behind",
+          "2:04 / 2:55 Cost $0.90 / $1.03 +23s behind",
+          "2:10 / 2:55 Cost $0.92 / $1.03 +23s behind",
+          "2:17 / 2:55 Cost $0.94 / $1.03 +23s behind",
+          "2:23 / 2:55 Cost $0.97 / $1.03 +17s behind",
+          "2:29 / 2:55 Cost $1.00 / $1.03 +17s behind",
+          "2:35 / 2:55 Cost $1.03 / $1.03 +17s behind",
+          "2:41 / 2:55 Cost $1.07 / $1.03 +17s behind",
+          "2:47 / 2:55 Cost $1.10 / $1.03 +17s behind",
+          "2:54 / 2:55 Cost $1.14 / $1.03 +17s behind",
+          "3:00 / 2:55 Cost $1.17 / $1.03 +20s behind",
+          "3:06 / 2:55 Cost $1.21 / $1.03 +26s behind",
+          "3:12 / 2:55 Cost $1.24 / $1.03 +32s behind",
+          "3:18 / 2:55 Cost $1.27 / $1.03 +38s behind",
+          "3:24 / 2:55 Cost $1.28 / $1.03 +38s behind",
+          "3:31 / 2:55 Cost $1.30 / $1.03 +38s behind",
+          "3:32 / 2:55 Cost $1.30 / $1.03 +37s late",
+          "3:32 / 2:55 Cost $1.30 / $1.03 +37s late",
+          "3:32 / 2:55 Cost $1.30 / $1.03 +37s late",
+          "3:32 / 2:55 Cost $1.30 / $1.03 +37s late",
+          "3:32 / 2:55 Cost $1.30 / $1.03 +37s late",
+          "3:32 / 2:55 Cost $1.30 / $1.03 +37s late"
+        ]
+      },
+      {
+        "time": "2026-12-31T09:19:16.106Z",
+        "readings": [
+          "0:13 / 2:55 Cost $0.02 / $1.03 On plan",
+          "0:20 / 2:55 Cost $0.06 / $1.03 3s ahead",
+          "0:27 / 2:55 Cost $0.13 / $1.03 3s ahead",
+          "0:33 / 2:55 Cost $0.19 / $1.03 3s ahead",
+          "0:39 / 2:55 Cost $0.25 / $1.03 3s ahead",
+          "0:45 / 2:55 Cost $0.31 / $1.03 3s ahead",
+          "0:51 / 2:55 Cost $0.36 / $1.03 3s ahead",
+          "0:57 / 2:55 Cost $0.42 / $1.03 3s ahead",
+          "1:04 / 2:55 Cost $0.49 / $1.03 3s ahead",
+          "1:09 / 2:55 Cost $0.54 / $1.03 3s ahead",
+          "1:16 / 2:55 Cost $0.60 / $1.03 3s ahead",
+          "1:22 / 2:55 Cost $0.65 / $1.03 +2s behind",
+          "1:28 / 2:55 Cost $0.71 / $1.03 +8s behind",
+          "1:34 / 2:55 Cost $0.76 / $1.03 +14s behind",
+          "1:41 / 2:55 Cost $0.81 / $1.03 +21s behind",
+          "1:47 / 2:55 Cost $0.83 / $1.03 +23s behind",
+          "1:53 / 2:55 Cost $0.86 / $1.03 +23s behind",
+          "1:59 / 2:55 Cost $0.88 / $1.03 +23s behind",
+          "2:05 / 2:55 Cost $0.90 / $1.03 +23s behind",
+          "2:11 / 2:55 Cost $0.92 / $1.03 +23s behind",
+          "2:18 / 2:55 Cost $0.95 / $1.03 +23s behind",
+          "2:24 / 2:55 Cost $0.97 / $1.03 +17s behind",
+          "2:30 / 2:55 Cost $1.01 / $1.03 +17s behind",
+          "2:36 / 2:55 Cost $1.04 / $1.03 +17s behind",
+          "2:42 / 2:55 Cost $1.07 / $1.03 +17s behind",
+          "2:49 / 2:55 Cost $1.11 / $1.03 +17s behind",
+          "2:56 / 2:55 Cost $1.15 / $1.03 +17s behind",
+          "3:02 / 2:55 Cost $1.19 / $1.03 +22s behind",
+          "3:08 / 2:55 Cost $1.22 / $1.03 +28s behind",
+          "3:14 / 2:55 Cost $1.25 / $1.03 +34s behind",
+          "3:20 / 2:55 Cost $1.27 / $1.03 +38s behind",
+          "3:27 / 2:55 Cost $1.29 / $1.03 +38s behind",
+          "3:32 / 2:55 Cost $1.30 / $1.03 +37s late",
+          "3:32 / 2:55 Cost $1.30 / $1.03 +37s late",
+          "3:32 / 2:55 Cost $1.30 / $1.03 +37s late",
+          "3:32 / 2:55 Cost $1.30 / $1.03 +37s late",
+          "3:32 / 2:55 Cost $1.30 / $1.03 +37s late",
+          "3:32 / 2:55 Cost $1.30 / $1.03 +37s late",
+          "3:32 / 2:55 Cost $1.30 / $1.03 +37s late"
+        ]
+      }
+    ],
+    "paths": [
+      {
+        "dates": [
+          "2026-12-31T09:08:38.366Z",
+          "2026-12-31T09:19:16.106Z"
+        ],
+        "steps": [
+          {
+            "label": "initial",
+            "focus": [
+              "",
+              ""
+            ],
+            "state": [
+              "",
+              true,
+              true
+            ],
+            "local": [
+              "",
+              true,
+              true
+            ],
+            "progress": [
+              "0:09 / 2:55 Cost $0.02 / $1.03 On plan",
+              "0:13 / 2:55 Cost $0.02 / $1.03 On plan"
+            ]
+          },
+          {
+            "label": "build",
+            "focus": [
+              "Build the layout: running for 0:02 of 1:00 planned, $0.01",
+              "Build the layout: running for 0:07 of 1:00 planned, $0.04"
+            ],
+            "state": [
+              "Build the layout",
+              true,
+              true
+            ],
+            "local": [
+              "Build the layout",
+              true,
+              true
+            ],
+            "progress": [
+              "0:19 / 2:55 Cost $0.05 / $1.03 3s ahead",
+              "0:24 / 2:55 Cost $0.10 / $1.03 3s ahead"
+            ]
+          },
+          {
+            "label": "show",
+            "focus": [
+              "Build the layout: running for 0:05 of 1:00 planned, $0.03",
+              "Build the layout: running for 0:09 of 1:00 planned, $0.05"
+            ],
+            "state": [
+              "Build the layout",
+              true,
+              true
+            ],
+            "local": [
+              "Build the layout",
+              true,
+              true
+            ],
+            "progress": [
+              "0:22 / 2:55 Cost $0.08 / $1.03 3s ahead",
+              "0:26 / 2:55 Cost $0.12 / $1.03 3s ahead"
+            ]
+          },
+          {
+            "label": "ArrowRight",
+            "focus": [
+              "Build the layout: running for 0:11 of 1:00 planned, $0.06",
+              "Build the layout: running for 0:16 of 1:00 planned, $0.09"
+            ],
+            "state": [
+              "Build the layout",
+              true,
+              true
+            ],
+            "local": [
+              "Build the layout",
+              true,
+              true
+            ],
+            "progress": [
+              "0:28 / 2:55 Cost $0.14 / $1.03 3s ahead",
+              "0:33 / 2:55 Cost $0.19 / $1.03 3s ahead"
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": [
+              "Build the layout: running for 0:17 of 1:00 planned, $0.09",
+              "Build the layout: running for 0:21 of 1:00 planned, $0.11"
+            ],
+            "state": [
+              "Build the layout",
+              true,
+              true
+            ],
+            "local": [
+              "Build the layout",
+              true,
+              true
+            ],
+            "progress": [
+              "0:34 / 2:55 Cost $0.20 / $1.03 3s ahead",
+              "0:38 / 2:55 Cost $0.24 / $1.03 3s ahead"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

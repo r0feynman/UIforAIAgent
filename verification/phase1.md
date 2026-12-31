@@ -124,3 +124,7 @@ PNG 및 상세 기록은 artifacts/followup/에 생긴다. 검토한 결과는 `
 - [실행과 이력](agents-lanes/README.md) d9d3c17의 17경로 85시점과 [독립 검수](agents-lanes/audit.md)를 확인했다. #39 움직이는 막대 오차와 #41 자동 단계 전환 시차를 남겼다.
 
 #37–41을 B로 변경했다. Components 59/156개, 전체 134/266개가 B 이상이다. 132개가 미달 또는 미검증이다.
+
+- [실행 시연과 권한](run-demos/README.md) e1b02f9의 자동 195시점과 조작 44시점, [독립 검수](run-demos/audit.md)를 확인했다.
+
+#133–137을 B로 변경했다. Components 64/156개, 전체 139/266개가 B 이상이다. 127개가 미달 또는 미검증이다.
