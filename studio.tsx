@@ -6515,7 +6515,7 @@ function RangeSelect() {
     const first = startMonth(m),
       offset = (date(first).getUTCDay() + 6) % 7;
     const title = fmt(first, { month: "long", year: "numeric" });
-    const count = Math.ceil((startMonth(m + 1) - first + offset) / 7) * 7;
+    const count = compact ? Math.ceil((startMonth(m + 1) - first + offset) / 7) * 7 : 42;
     return (
       <div className="rangeMonth" key={m}>
         <div className="rangeTitle" aria-live="polite">
@@ -6643,7 +6643,7 @@ function RangeSelect() {
           id={dialog}
           ref={area}
           role="dialog"
-          aria-label="Select date range"
+          aria-label="Choose a date range"
         >
           <div className="rangeBody">
             <div role="listbox" aria-label="Presets">
@@ -6654,22 +6654,6 @@ function RangeSelect() {
                   role="option"
                   aria-selected={v.p === j}
                   onClick={() => preset(j)}
-                  onKeyDown={(e) => {
-                    if (
-                      !["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)
-                    )
-                      return;
-                    e.preventDefault();
-                    e.stopPropagation();
-                    const k =
-                      e.key === "Home"
-                        ? 0
-                        : e.key === "End"
-                          ? 8
-                          : (j + (e.key === "ArrowDown" ? 1 : 8)) % 9;
-                    e.currentTarget.parentElement.children[k].focus();
-                    preset(k);
-                  }}
                 >
                   {s}
                 </button>
@@ -6706,8 +6690,8 @@ function RangeSelect() {
                 {days} {days === 1 ? "day" : "days"}
               </small>
             </div>
-            <div role="radiogroup" aria-label="Compare">
-              <small>Compare</small>
+            <div className="rangeCompare"><small>Compare</small>
+            <div role="radiogroup" aria-label="Compare to">
               {["Off", "Previous period", "Previous year"].map((s, j) => (
                 <button
                   type="button"
@@ -6729,6 +6713,7 @@ function RangeSelect() {
                   {s}
                 </button>
               ))}
+            </div>
             </div>
             {v.c > 0 && (
               <small className="rangeComparison">
@@ -10450,14 +10435,14 @@ function Composer({
     );
     Vc(false);
   }
-  const recordControls=(rec || [15, 77, 201, 226, 227, 230].includes(screen)) && (
+  const recordControls=(rec || [15, 77, 96, 201, 226, 227, 230].includes(screen)) && (
             <R
               c="recordControls"
               inert={!rec}
               s={
                 !rec
                   ? {
-                      visibility: screen===77?"visible":"hidden",opacity:screen===77?0:undefined,
+                      visibility: [77,96].includes(screen)?"visible":"hidden",opacity:[77,96].includes(screen)?0:undefined,
                       position: "absolute",
                       pointerEvents: "none",
                     }
@@ -10566,7 +10551,7 @@ function Composer({
             <span className="trunc">{policy}</span>
           </B>
           {space}
-          {screen!==77&&recordControls}
+          {![77,96].includes(screen)&&recordControls}
           {screen !== 220 && (
             <B
               hidden={rec}
@@ -10615,7 +10600,7 @@ function Composer({
           >
             <G n={7} z={17} />
           </B>
-          {screen===77&&recordControls}
+          {[77,96].includes(screen)&&recordControls}
           </R>
       </Box>
       {full && (
@@ -12078,7 +12063,7 @@ function Frame({ index, clean, big }) {
     rail = big && [1, 4, 12, 14, 17].includes(index),
     el = useRef(null),
     inner = useRef(null);
-  const base = [81,83,85,86,87].includes(index)?894:[73,74,76,80].includes(index)?894:index===69 ? 636 : index===70 ? 656 : index===72 ? 796 : index===66 ? 456 : rail ? 760 : index>=20&&index<=30 ? 894 : [
+  const base = index>=89&&index<=94?894:[81,83,85,86,87].includes(index)?894:[73,74,76,80].includes(index)?894:index===69 ? 636 : index===70 ? 656 : index===72 ? 796 : index===66 ? 456 : rail ? 760 : index>=20&&index<=30 ? 894 : [
     32, 33, 34, 35, 36, 39, 40,
     0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 15, 18, 19, 31, 37, 38, 41, 42, 44, 48,
     52, 53, 54, 59, 60, 65, 67, 68, 71, 75, 77, 78, 79, 82, 84, 88, 96, 116,
@@ -12208,7 +12193,14 @@ import { AgentHandoff } from "./agents-handoff";
 import { AgentStatus } from "./agents-status";
 import { AgentsTrace } from "./agents-trace";
 import {ConflictRadar,Confidence,WebAssistant,CommitTrail,CommandPalette} from "./examples/agent-widgets";
+import {DataGrid,RunCost,CriticalPath,ContextMap,ContextWindow,ContextRelay} from "./examples/context-widgets";
 export function Preview({ i, clean = true }) {
+  if(i===94)return <DataGrid/>;
+  if(i===92)return <RunCost/>;
+  if(i===93)return <CriticalPath/>;
+  if(i===89)return <ContextMap/>;
+  if(i===90)return <ContextRelay/>;
+  if(i===91)return <ContextWindow/>;
   if(i===87)return <ConflictRadar/>;
   if(i===85)return <WebAssistant/>;
   if(i===83)return <CommitTrail/>;
@@ -12714,7 +12706,7 @@ function Decisions() {
       );
     last.current = items[pos];
     if (
-      (!auto || card.current?.contains(document.activeElement)) &&
+      (!auto || card.current?.querySelector(".decisionBody")?.contains(document.activeElement)) &&
       remaining.length
     )
       focus.current = j;
@@ -12817,7 +12809,7 @@ function Decisions() {
           inert={!items.length}
         >
           <div>
-            <section ref={card} className="decisionPanel" onKeyDown={navigate}>
+            <section ref={card} role="group" className="decisionPanel" onKeyDown={navigate}>
               <header>
                 <b>Needs you</b>
                 {later ? waiting(items.length) : data.project}
@@ -12860,7 +12852,7 @@ function Decisions() {
               </header>
               {!later && (
                 <div className="decisionBody" key={id}>
-                  <b>{data.question}</b>
+                  <b id={"dq-"+id}>{data.question}</b>
                   {id === 2 && (
                     <div className="decisionMail">
                       <div>To</div>Dana Reyes, Northwind<div>Subject</div>Week
@@ -12872,7 +12864,7 @@ function Decisions() {
                   <div
                     role="listbox"
                     className={"decisionOptions variant" + id}
-                    aria-label={data.question}
+                    aria-labelledby={"dq-"+id}
                   >
                     {data.options.map((name, j) => (
                       <div
@@ -12914,9 +12906,9 @@ function Decisions() {
                     <button
                       title="Send"
                       aria-label="Send"
-                      disabled={!custom.trim()}
+                      aria-disabled={!custom.trim()}
                       tabIndex={custom.trim() ? 0 : -1}
-                      onClick={() => answer(id, custom.trim())}
+                      onClick={() => custom.trim() && answer(id, custom.trim())}
                     >
                       <G n={7} z={13} />
                     </button>
