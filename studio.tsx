@@ -1294,18 +1294,18 @@ function TeamCreate({ dismiss, save, next }) {
     </div>
   );
 }
-function TeamSeparator({ width, setWidth }) {
+function TeamSeparator({ width, setWidth, initial = 360, max = 520, label = "Resize agent" }) {
   const start = useRef(null);
-  const set = (n) => setWidth(Math.round(Math.max(300, Math.min(520, n))));
+  const set = (n) => setWidth(Math.round(Math.max(300, Math.min(max, n))));
   return (
     <div
       className="railGrip teamResize"
       tabIndex={0}
       role="separator"
       aria-orientation="vertical"
-      aria-label="Resize agent"
+      aria-label={label}
       aria-valuemin={300}
-      aria-valuemax={520}
+      aria-valuemax={max}
       aria-valuenow={width}
       onPointerDown={(e) => {
         if (e.button !== 0) return;
@@ -1325,12 +1325,12 @@ function TeamSeparator({ width, setWidth }) {
         }
       }}
       onLostPointerCapture={() => (start.current = null)}
-      onDoubleClick={() => set(360)}
+      onDoubleClick={() => set(initial)}
       onKeyDown={(e) => {
         const step = e.shiftKey ? 48 : 16;
         const n = {
           Home: 300,
-          End: 520,
+          End: max,
           ArrowLeft: width + step,
           ArrowRight: width - step,
         }[e.key];
@@ -23653,6 +23653,7 @@ function DeskBody({ i, v, S }) {
     </V>
   );
 }
+import { Workload } from "./operations";
 function Screen({ i }) {
   const [theme, Theme] = state(0),
     [right, U] = state(true),
@@ -23722,6 +23723,15 @@ function Screen({ i }) {
         />
       </R>
     );
+  if (i === 223 && page === i) {
+    return (
+      <R c={"xdesktop opShell sharedShell layout" + i + (theme === 2 ? " insideDark" : theme === 1 ? " insideLight" : "")}
+        onKeyDown={e => { if (e.key === "Escape") e.stopPropagation(); }}>
+        <WorkspaceRail i={i} page={page} narrow={narrow} N={N} theme={theme} Theme={Theme} P={P} />
+        <Workload G={G} Separator={TeamSeparator} />
+      </R>
+    );
+  }
   if (i === 197 && page === i) {
     return (
       <R c={"xdesktop layout197 dbLayout sharedShell" + (theme === 2 ? " insideDark" : theme === 1 ? " insideLight" : "")}>

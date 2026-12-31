@@ -1,0 +1,490 @@
+.xu .opShell {
+  --opSoft: color-mix(in srgb, var(--ink) 4%, transparent);
+  --opLine: color-mix(in srgb, var(--ink) 8%, transparent);
+  --opMute: color-mix(in srgb, var(--ink) 52%, transparent);
+  --opBlue: #0090ff;
+  background: color-mix(in srgb, var(--card) 97%, var(--ink));
+  border: none;
+  font:
+    11.74px/1.45 Inter,
+    sans-serif;
+  letter-spacing: -0.01em;
+  & :is(.opMain, .opDock) {
+    min-width: 0;
+    & button {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: inherit;
+      background: none;
+      border: 0;
+      border-radius: 8px;
+      padding: 0 8px;
+      font: inherit;
+      letter-spacing: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 120ms;
+    }
+    & button:hover,
+    & button[aria-pressed="true"]:not(.opLive) {
+      background: var(--opSoft);
+    }
+    & :focus-visible {
+      outline: 2px solid #0090ff;
+      outline-offset: -2px;
+    }
+    & header {
+      display: flex;
+      align-items: center;
+      height: 44px;
+      flex: none;
+      padding: 0 11px 0 18px;
+      font-weight: 500;
+      gap: 7px;
+    }
+    & header button {
+      height: 25px;
+    }
+    & header .opToggle {
+      margin-left: auto;
+      justify-content: center;
+      width: 25px;
+      flex: none;
+      padding: 0;
+      color: var(--opMute);
+    }
+    & h4 {
+      font:
+        500 10.83px/16px Inter,
+        sans-serif;
+      color: var(--opMute);
+      margin: 24px 0 7.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    & h4:first-child {
+      margin-top: 13px;
+    }
+    & p {
+      margin: 0;
+    }
+    & strong {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--ink);
+      font-weight: 500;
+    }
+    & small {
+      padding: 1px 6px;
+      color: #b85c00;
+      background: #ff950024;
+      border-radius: 5px;
+      font-size: 10px;
+      font-weight: 500;
+    }
+  }
+  & .opMain,
+  & .opDock aside {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    margin: 8px 0;
+    background: var(--card);
+    border-radius: 11px;
+    box-shadow: 0 0 0 1px var(--opSoft);
+  }
+  & .opMain {
+    flex: 1;
+    margin-right: 5px;
+  }
+  & .opDock {
+    display: grid;
+    flex: none;
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr);
+    transition: grid-template-columns 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  & .opClip {
+    min-width: 0;
+    display: flex;
+    transition:
+      opacity 240ms,
+      translate 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  & .opDock.folded {
+    grid-template-columns: 0fr;
+  }
+  & .opDock.folded .opClip {
+    visibility: hidden;
+    opacity: 0;
+    translate: 30px;
+    transition:
+      opacity 200ms,
+      translate 420ms,
+      visibility 0s 420ms;
+  }
+  & .opDock aside {
+    flex: none;
+    background: color-mix(in srgb, var(--card) 98%, var(--ink));
+    margin-right: 8px;
+  }
+  & .opDock aside > header {
+    padding: 0 6px;
+    font-weight: 400;
+  }
+  & .opDock [role="tablist"] {
+    position: relative;
+    background: var(--card);
+    box-shadow:
+      0 0 0 1px var(--opLine),
+      0 2px 2px #0001;
+    border-radius: 6px;
+  }
+  & .opDock [role="tab"] {
+    min-width: 90px;
+    padding-inline: 9px 29px;
+    max-width: 140px;
+  }
+  & .opDock [role="tab"] span {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+  & .opDock [role="tab"] svg {
+    color: var(--opMute);
+  }
+  & .opDock [role="tab"] + button {
+    position: absolute;
+    right: 4px;
+    top: 5px;
+    height: 14.45px;
+    width: 14.45px;
+    padding: 0;
+    justify-content: center;
+    color: var(--opMute);
+  }
+  & .opDock .opPaper {
+    display: flex;
+    flex-direction: column;
+    padding: 13px;
+    flex: 1;
+    background: var(--card);
+    border-radius: 9px;
+    box-shadow: 0 -1px 2px #0001;
+    min-height: 0;
+    overflow: auto;
+    scrollbar-width: none;
+  }
+  & .opDock [role="tabpanel"] {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    scrollbar-width: none;
+  }
+  & .opDock .railGrip {
+    left: -8px;
+    width: 11px;
+  }
+  & .opBorder {
+    border-radius: 11px;
+    box-shadow: 0 0 0 1px var(--opLine);
+  }
+  & .opScroll {
+    overflow: auto;
+    scrollbar-width: none;
+    flex: 1;
+    padding: 0 22px 30px;
+  }
+  & .opMark {
+    display: inline-grid;
+    grid-template-columns: repeat(3, 3px);
+    gap: 1px;
+    flex: none;
+  }
+  & .opMark i {
+    height: 3px;
+    background: currentColor;
+    border-radius: 1px;
+  }
+  & .opLoad {
+    margin: auto;
+    max-width: 786px;
+  }
+  & .opKpis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+  }
+  & .opKpis > div {
+    padding: 11px 13px;
+    height: 68px;
+  }
+  & .opKpis strong {
+    font-size: 11px;
+  }
+  & .opKpis svg {
+    color: var(--opMute);
+  }
+  & .opKpis b {
+    font-size: 16px;
+    font-weight: 500;
+    margin-right: 8px;
+  }
+  & .opKpis div div {
+    margin-top: 6px;
+    font-size: 10px;
+    color: var(--opMute);
+    white-space: nowrap;
+  }
+  & .opKpis b {
+    color: var(--ink);
+  }
+  & .opKpis div:first-child span {
+    color: #009949;
+  }
+  & h4 span {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 10px;
+    font-weight: 400;
+  }
+  & h4 span i {
+    height: 9px;
+    width: 9px;
+    background: var(--opBlue);
+    border-radius: 2px;
+  }
+  & .opHeatBox {
+    padding: 13px;
+  }
+  & .opHeat {
+    position: relative;
+  }
+  & .heatRow {
+    display: grid;
+    grid-template-columns: 21px repeat(48, 1fr);
+    gap: 2px;
+    align-items: center;
+    margin-bottom: 3.85px;
+  }
+  & .heatRow > i {
+    display: block;
+    aspect-ratio: 1;
+    min-height: 10px;
+    border-radius: 2px;
+    transition: background-color 500ms;
+  }
+  & .heatRow > i.lit {
+    outline: 1px solid var(--opBlue);
+    opacity: 1 !important;
+  }
+  & .heatClock {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    line-height: 16px;
+    position: relative;
+    font-size: 10px;
+    color: var(--opMute);
+    margin-top: 7px;
+  }
+  & .opHeat .heatClock {
+    margin-left: 23px;
+  }
+  & .heatClock b {
+    position: absolute;
+    transform: translateX(-50%);
+    border-radius: 10px;
+    background: var(--opBlue);
+    color: white;
+    padding: 0 6px;
+    font-weight: 500;
+    animation: opBreathe 2400ms infinite;
+  }
+  & .heatClock b:before {
+    position: absolute;
+    content: "";
+    width: 1px;
+    height: 104px;
+    bottom: 21px;
+    left: 50%;
+    background: #0090ff70;
+  }
+  & .heatBubble {
+    position: absolute;
+    transform: translate(-50%, -100%);
+    pointer-events: none;
+    padding: 0 7px;
+    z-index: 4;
+    border-radius: 5px;
+    color: white;
+    background: #222;
+    font:
+      10px/20px Inter,
+      sans-serif;
+    white-space: nowrap;
+  }
+  & .opHeat:focus-visible {
+    outline-offset: 3px;
+    border-radius: 5px;
+    outline-width: 1.5px;
+  }
+  & .opScroll {
+    container-type: inline-size;
+  }
+  @container (max-width:520px) {
+    .opKpis {
+      height: 120px;
+    }
+    .opKpis > div {
+      height: 120px;
+    }
+    .opKpis div div {
+      white-space: normal;
+    }
+    .opKpis div div span {
+      display: block;
+    }
+    .opRows em {
+      max-width: 55px;
+    }
+  }
+  & .opHeatBox p {
+    display: flex;
+    justify-content: space-between;
+    color: var(--opMute);
+    font-size: 10.5px;
+    line-height: 14px;
+    margin-top: 9px;
+  }
+  & .opRows {
+    padding: 0 8px 12px;
+  }
+  & .opRows > button,
+  & .opRows > div {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 35px 45px 50px;
+    gap: 5px;
+    padding: 0 6px;
+    height: 36.1px;
+    align-items: center;
+    margin-bottom: 1.8px;
+    text-align: right;
+    color: var(--opMute);
+    font-size: 11px;
+  }
+  & .opRows > div {
+    height: 33px;
+    font-size: 10px;
+    margin-bottom: 1px;
+  }
+  & .opRows > button > span:first-child {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink);
+    font-size: 11.74px;
+  }
+  & .opRows em {
+    margin-left: auto;
+    height: 4px;
+    width: 126px;
+    background: var(--opSoft);
+    border-radius: 4px;
+  }
+  & .opRows em i {
+    display: block;
+    height: 100%;
+    background: var(--opBlue);
+    border-radius: inherit;
+    transition: width 600ms;
+  }
+  & .opEmpty {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    align-items: center;
+    justify-content: center;
+    color: var(--opMute);
+    height: 100%;
+  }
+  & .opEmpty span {
+    padding: 7px 10px;
+    border-radius: 10px;
+    background: var(--opSoft);
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+  & .opEmpty b {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  & .opPerson {
+    padding: 7px;
+    font-size: 10.8px;
+    color: var(--opMute);
+  }
+  & .opPerson strong {
+    font-size: 12px;
+    margin: 0 0 9px 2px;
+  }
+  & .opStats,
+  & .opLimit {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    background: var(--opSoft);
+    padding: 12px;
+    border-radius: 10px;
+  }
+  & .opLimit {
+    display: block;
+  }
+  & .opStats b {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-right: 4px;
+  }
+  & .opBars {
+    padding: 12px 11px 6px;
+  }
+  & .opBars > div:first-child {
+    display: flex;
+    gap: 2px;
+    align-items: flex-end;
+    height: 64px;
+  }
+  & .opBars i {
+    flex: 1;
+    background: #46adff;
+    border-radius: 2px;
+    animation: opGrow 520ms both;
+    transform-origin: bottom;
+  }
+  & .opBars .now {
+    outline: 1px solid var(--opBlue);
+    background: #b4dfff;
+  }
+  & .opSr {
+    position: absolute;
+    clip-path: inset(50%);
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+  }
+}
+@keyframes opGrow {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes opBreathe {
+  50% {
+    box-shadow: 0 0 0 3px #0090ff15;
+  }
+}
