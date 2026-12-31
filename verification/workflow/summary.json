@@ -1,0 +1,2187 @@
+{
+  "runs": [
+    {
+      "pub": {
+        "time": "2026-12-31T08:28:05.010Z",
+        "browser": "149.0.7827.55",
+        "doc": "https://www.affectui.com/screens/workflow-builder",
+        "steps": [
+          {
+            "label": "initial",
+            "focus": ""
+          },
+          {
+            "label": "New signup",
+            "focus": "New signup, Trigger, Ready"
+          },
+          {
+            "label": "Newsignup",
+            "focus": "New signup, Trigger, Ready"
+          },
+          {
+            "label": "Escape",
+            "focus": "New signup, Trigger, Ready"
+          },
+          {
+            "label": "Document upload",
+            "focus": "Document upload, Trigger, Not configured"
+          },
+          {
+            "label": "Documentupload",
+            "focus": "Document upload, Trigger, Not configured"
+          },
+          {
+            "label": "Escape",
+            "focus": "Document upload, Trigger, Not configured"
+          },
+          {
+            "label": "Classify customer",
+            "focus": "Classify customer, Agent, 2 tools"
+          },
+          {
+            "label": "Classifycustomer",
+            "focus": "Classify customer, Agent, 2 tools"
+          },
+          {
+            "label": "Escape",
+            "focus": "Classify customer, Agent, 2 tools"
+          },
+          {
+            "label": "Enrich company",
+            "focus": "Enrich company, Tool, GET"
+          },
+          {
+            "label": "Enrichcompany",
+            "focus": "Enrich company, Tool, GET"
+          },
+          {
+            "label": "Escape",
+            "focus": "Enrich company, Tool, GET"
+          },
+          {
+            "label": "Branch",
+            "focus": "Branch, Logic, 2 paths"
+          },
+          {
+            "label": "Branch",
+            "focus": "Branch, Logic, 2 paths"
+          },
+          {
+            "label": "Escape",
+            "focus": "Branch, Logic, 2 paths"
+          },
+          {
+            "label": "Notify team",
+            "focus": "Notify team, Action, Ready"
+          },
+          {
+            "label": "Notifyteam",
+            "focus": "Notify team, Action, Ready"
+          },
+          {
+            "label": "Escape",
+            "focus": "Notify team, Action, Ready"
+          },
+          {
+            "label": "Create record",
+            "focus": "Create record, Action, Ready"
+          },
+          {
+            "label": "Createrecord",
+            "focus": "Create record, Action, Ready"
+          },
+          {
+            "label": "Escape",
+            "focus": "Create record, Action, Ready"
+          }
+        ]
+      },
+      "local": {
+        "time": "2026-12-31T08:37:17.957Z",
+        "browser": "149.0.7827.55",
+        "doc": "https://www.affectui.com/screens/workflow-builder"
+      }
+    },
+    {
+      "pub": {
+        "time": "2026-12-31T08:28:44.321Z",
+        "browser": "149.0.7827.55",
+        "doc": "https://www.affectui.com/screens/workflow-builder",
+        "steps": [
+          {
+            "label": "initial",
+            "focus": ""
+          },
+          {
+            "label": "A aff",
+            "focus": "A affectui Team · 12 members"
+          },
+          {
+            "label": "Escape",
+            "focus": "A affectui TEAM"
+          },
+          {
+            "label": "Custo",
+            "focus": "Customer onboarding"
+          },
+          {
+            "label": "Escape",
+            "focus": "Customer onboarding"
+          },
+          {
+            "label": "Main",
+            "focus": "Main Production"
+          },
+          {
+            "label": "Escape",
+            "focus": "Main PRODUCTION"
+          },
+          {
+            "label": "Publish",
+            "focus": "Publish"
+          },
+          {
+            "label": "published",
+            "focus": "Publish"
+          },
+          {
+            "label": "Comment",
+            "focus": "Comment"
+          },
+          {
+            "label": "comment",
+            "focus": "Comment"
+          },
+          {
+            "label": "Escape",
+            "focus": "Comment"
+          },
+          {
+            "label": "Zoom in",
+            "focus": "Zoom in"
+          },
+          {
+            "label": "Fit to view",
+            "focus": "Fit to view"
+          }
+        ]
+      },
+      "local": {
+        "time": "2026-12-31T08:37:17.978Z",
+        "browser": "149.0.7827.55",
+        "doc": "https://www.affectui.com/screens/workflow-builder"
+      }
+    },
+    {
+      "pub": {
+        "time": "2026-12-31T08:28:05.011Z",
+        "browser": "149.0.7827.55",
+        "doc": "https://www.affectui.com/screens/workflow-builder",
+        "steps": [
+          {
+            "label": "initial",
+            "focus": ""
+          },
+          {
+            "label": "Run workflow",
+            "focus": "Running…",
+            "tab": [
+              "Runs"
+            ]
+          },
+          {
+            "label": "running",
+            "focus": "Running…",
+            "tab": [
+              "Runs"
+            ]
+          },
+          {
+            "label": "Payload",
+            "focus": "Payload",
+            "tab": [
+              "Payload"
+            ]
+          },
+          {
+            "label": "Triggers",
+            "focus": "Triggers",
+            "tab": [
+              "Triggers"
+            ]
+          },
+          {
+            "label": "Errors",
+            "focus": "Errors 1",
+            "tab": [
+              "Errors 1"
+            ]
+          },
+          {
+            "label": "Timeline",
+            "focus": "Timeline",
+            "tab": [
+              "Timeline"
+            ]
+          },
+          {
+            "label": "Runs",
+            "focus": "Runs",
+            "tab": [
+              "Runs"
+            ]
+          },
+          {
+            "label": "ended",
+            "focus": "Runs",
+            "tab": [
+              "Runs"
+            ]
+          },
+          {
+            "label": "ArrowUp",
+            "focus": "Resize run panel",
+            "tab": [
+              "Runs"
+            ]
+          },
+          {
+            "label": "Shift+ArrowDown",
+            "focus": "Resize run panel",
+            "tab": [
+              "Runs"
+            ]
+          },
+          {
+            "label": "Home",
+            "focus": "Resize run panel",
+            "tab": [
+              "Runs"
+            ]
+          },
+          {
+            "label": "End",
+            "focus": "Resize run panel",
+            "tab": [
+              "Runs"
+            ]
+          },
+          {
+            "label": "reset",
+            "focus": "Resize run panel",
+            "tab": [
+              "Runs"
+            ]
+          }
+        ]
+      },
+      "local": {
+        "time": "2026-12-31T08:37:17.960Z",
+        "browser": "149.0.7827.55",
+        "doc": "https://www.affectui.com/screens/workflow-builder"
+      }
+    },
+    {
+      "pub": {
+        "time": "2026-12-31T08:28:05.008Z",
+        "browser": "149.0.7827.55",
+        "doc": "https://www.affectui.com/screens/workflow-builder",
+        "steps": [
+          {
+            "label": "initial",
+            "focus": "",
+            "nodes": [
+              "Connection from Branch (Yes) to Notify team",
+              "Connection from Branch (No) to Create record",
+              "New signup, Trigger, Ready",
+              "Document upload, Trigger, Not configured",
+              "Add node after Document upload",
+              "Classify customer, Agent, 2 tools",
+              "Enrich company, Tool, GET",
+              "Branch, Logic, 2 paths",
+              "Notify team, Action, Ready",
+              "Add node after Notify team",
+              "Create record, Action, Ready",
+              "Add node after Create record"
+            ]
+          },
+          {
+            "label": "insert",
+            "focus": "Search nodes",
+            "nodes": [
+              "Connection from Branch (Yes) to Notify team",
+              "Connection from Branch (No) to Create record",
+              "New signup, Trigger, Ready",
+              "Document upload, Trigger, Not configured",
+              "Add node after Document upload",
+              "Classify customer, Agent, 2 tools",
+              "Enrich company, Tool, GET",
+              "Branch, Logic, 2 paths",
+              "Notify team, Action, Ready",
+              "Add node after Notify team",
+              "Create record, Action, Ready",
+              "Add node after Create record"
+            ]
+          },
+          {
+            "label": "inserted",
+            "focus": "Search nodes",
+            "nodes": [
+              "Connection from Branch (Yes) to Notify team",
+              "Connection from Branch (No) to Create record",
+              "New signup, Trigger, Ready",
+              "Document upload, Trigger, Not configured",
+              "Add node after Document upload",
+              "Classify customer, Agent, 2 tools",
+              "Enrich company, Tool, GET",
+              "Branch, Logic, 2 paths",
+              "Notify team, Action, Ready",
+              "Add node after Notify team",
+              "Create record, Action, Ready",
+              "Add node after Create record"
+            ]
+          },
+          {
+            "label": "ArrowDown",
+            "focus": "AI Agent",
+            "nodes": [
+              "Connection from Branch (Yes) to Notify team",
+              "Connection from Branch (No) to Create record",
+              "New signup, Trigger, Ready",
+              "Document upload, Trigger, Not configured",
+              "Add node after Document upload",
+              "Classify customer, Agent, 2 tools",
+              "Enrich company, Tool, GET",
+              "Branch, Logic, 2 paths",
+              "Notify team, Action, Ready",
+              "Add node after Notify team",
+              "Create record, Action, Ready",
+              "Add node after Create record"
+            ]
+          },
+          {
+            "label": "Enter",
+            "focus": "AI Agent, Agent, 0 tools",
+            "nodes": [
+              "Connection from Branch (Yes) to Notify team",
+              "Connection from Branch (No) to Create record",
+              "New signup, Trigger, Ready",
+              "Document upload, Trigger, Not configured",
+              "Classify customer, Agent, 2 tools",
+              "Enrich company, Tool, GET",
+              "Branch, Logic, 2 paths",
+              "Notify team, Action, Ready",
+              "Add node after Notify team",
+              "Create record, Action, Ready",
+              "Add node after Create record",
+              "AI Agent, Agent, 0 tools",
+              "Add node after AI Agent"
+            ]
+          },
+          {
+            "label": "added",
+            "focus": "AI Agent, Agent, 0 tools",
+            "nodes": [
+              "Connection from Branch (Yes) to Notify team",
+              "Connection from Branch (No) to Create record",
+              "New signup, Trigger, Ready",
+              "Document upload, Trigger, Not configured",
+              "Classify customer, Agent, 2 tools",
+              "Enrich company, Tool, GET",
+              "Branch, Logic, 2 paths",
+              "Notify team, Action, Ready",
+              "Add node after Notify team",
+              "Create record, Action, Ready",
+              "Add node after Create record",
+              "AI Agent, Agent, 0 tools",
+              "Add node after AI Agent"
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": "AI Agent, Agent, 0 tools",
+            "nodes": [
+              "Connection from Branch (Yes) to Notify team",
+              "Connection from Branch (No) to Create record",
+              "New signup, Trigger, Ready",
+              "Document upload, Trigger, Not configured",
+              "Classify customer, Agent, 2 tools",
+              "Enrich company, Tool, GET",
+              "Branch, Logic, 2 paths",
+              "Notify team, Action, Ready",
+              "Add node after Notify team",
+              "Create record, Action, Ready",
+              "Add node after Create record",
+              "AI Agent, Agent, 0 tools",
+              "Add node after AI Agent"
+            ]
+          },
+          {
+            "label": "Control+z",
+            "focus": "AI Agent, Agent, 0 tools",
+            "nodes": [
+              "Connection from Branch (Yes) to Notify team",
+              "Connection from Branch (No) to Create record",
+              "New signup, Trigger, Ready",
+              "Document upload, Trigger, Not configured",
+              "Classify customer, Agent, 2 tools",
+              "Enrich company, Tool, GET",
+              "Branch, Logic, 2 paths",
+              "Notify team, Action, Ready",
+              "Add node after Notify team",
+              "Create record, Action, Ready",
+              "Add node after Create record",
+              "AI Agent, Agent, 0 tools",
+              "Add node after AI Agent"
+            ]
+          },
+          {
+            "label": "Control+Shift+z",
+            "focus": "AI Agent, Agent, 0 tools",
+            "nodes": [
+              "Connection from Branch (Yes) to Notify team",
+              "Connection from Branch (No) to Create record",
+              "New signup, Trigger, Ready",
+              "Document upload, Trigger, Not configured",
+              "Classify customer, Agent, 2 tools",
+              "Enrich company, Tool, GET",
+              "Branch, Logic, 2 paths",
+              "Notify team, Action, Ready",
+              "Add node after Notify team",
+              "Create record, Action, Ready",
+              "Add node after Create record",
+              "AI Agent, Agent, 0 tools",
+              "Add node after AI Agent"
+            ]
+          }
+        ]
+      },
+      "local": {
+        "time": "2026-12-31T08:37:17.978Z",
+        "browser": "149.0.7827.55",
+        "doc": "https://www.affectui.com/screens/workflow-builder"
+      }
+    },
+    {
+      "pub": {
+        "time": "2026-12-31T08:28:05.010Z",
+        "browser": "149.0.7827.55",
+        "doc": "https://www.affectui.com/screens/workflow-builder",
+        "steps": [
+          {
+            "label": "initial",
+            "focus": "",
+            "nodes": [
+              "Connection from Branch (Yes) to Notify team",
+              "Connection from Branch (No) to Create record",
+              "New signup, Trigger, Ready",
+              "Document upload, Trigger, Not configured",
+              "Add node after Document upload",
+              "Classify customer, Agent, 2 tools",
+              "Enrich company, Tool, GET",
+              "Branch, Logic, 2 paths",
+              "Notify team, Action, Ready",
+              "Add node after Notify team",
+              "Create record, Action, Ready",
+              "Add node after Create record"
+            ]
+          },
+          {
+            "label": "add",
+            "focus": "Wait, Logic, Ready",
+            "nodes": [
+              "Connection from Branch (Yes) to Notify team",
+              "Connection from Branch (No) to Create record",
+              "New signup, Trigger, Ready",
+              "Document upload, Trigger, Not configured",
+              "Add node after Document upload",
+              "Classify customer, Agent, 2 tools",
+              "Enrich company, Tool, GET",
+              "Branch, Logic, 2 paths",
+              "Notify team, Action, Ready",
+              "Add node after Notify team",
+              "Create record, Action, Ready",
+              "Add node after Create record",
+              "Wait, Logic, Ready",
+              "Add node after Wait"
+            ]
+          },
+          {
+            "label": "added",
+            "focus": "Wait, Logic, Ready",
+            "nodes": [
+              "Connection from Branch (Yes) to Notify team",
+              "Connection from Branch (No) to Create record",
+              "New signup, Trigger, Ready",
+              "Document upload, Trigger, Not configured",
+              "Add node after Document upload",
+              "Classify customer, Agent, 2 tools",
+              "Enrich company, Tool, GET",
+              "Branch, Logic, 2 paths",
+              "Notify team, Action, Ready",
+              "Add node after Notify team",
+              "Create record, Action, Ready",
+              "Add node after Create record",
+              "Wait, Logic, Ready",
+              "Add node after Wait"
+            ]
+          },
+          {
+            "label": "Delete",
+            "focus": "Create record, Action, Ready",
+            "nodes": [
+              "Connection from Branch (Yes) to Notify team",
+              "Connection from Branch (No) to Create record",
+              "New signup, Trigger, Ready",
+              "Document upload, Trigger, Not configured",
+              "Add node after Document upload",
+              "Classify customer, Agent, 2 tools",
+              "Enrich company, Tool, GET",
+              "Branch, Logic, 2 paths",
+              "Notify team, Action, Ready",
+              "Add node after Notify team",
+              "Create record, Action, Ready",
+              "Add node after Create record"
+            ]
+          },
+          {
+            "label": "remove",
+            "focus": "Create record, Action, Ready",
+            "nodes": [
+              "Connection from Branch (Yes) to Notify team",
+              "Connection from Branch (No) to Create record",
+              "New signup, Trigger, Ready",
+              "Document upload, Trigger, Not configured",
+              "Add node after Document upload",
+              "Classify customer, Agent, 2 tools",
+              "Enrich company, Tool, GET",
+              "Branch, Logic, 2 paths",
+              "Notify team, Action, Ready",
+              "Add node after Notify team",
+              "Create record, Action, Ready",
+              "Add node after Create record"
+            ]
+          },
+          {
+            "label": "select",
+            "focus": "Connection from Branch (Yes) to Notify team",
+            "nodes": [
+              "Connection from Branch (Yes) to Notify team",
+              "Connection from Branch (No) to Create record",
+              "New signup, Trigger, Ready",
+              "Document upload, Trigger, Not configured",
+              "Add node after Document upload",
+              "Classify customer, Agent, 2 tools",
+              "Enrich company, Tool, GET",
+              "Branch, Logic, 2 paths",
+              "Notify team, Action, Ready",
+              "Add node after Notify team",
+              "Create record, Action, Ready",
+              "Add node after Create record"
+            ]
+          },
+          {
+            "label": "Delete",
+            "focus": "Branch, Logic, 2 paths",
+            "nodes": [
+              "Connection from Branch (No) to Create record",
+              "New signup, Trigger, Ready",
+              "Document upload, Trigger, Not configured",
+              "Add node after Document upload",
+              "Classify customer, Agent, 2 tools",
+              "Enrich company, Tool, GET",
+              "Branch, Logic, 2 paths",
+              "Add node after Branch (Yes)",
+              "Notify team, Action, Ready",
+              "Add node after Notify team",
+              "Create record, Action, Ready",
+              "Add node after Create record"
+            ]
+          },
+          {
+            "label": "unlinked",
+            "focus": "Branch, Logic, 2 paths",
+            "nodes": [
+              "Connection from Branch (No) to Create record",
+              "New signup, Trigger, Ready",
+              "Document upload, Trigger, Not configured",
+              "Add node after Document upload",
+              "Classify customer, Agent, 2 tools",
+              "Enrich company, Tool, GET",
+              "Branch, Logic, 2 paths",
+              "Add node after Branch (Yes)",
+              "Notify team, Action, Ready",
+              "Add node after Notify team",
+              "Create record, Action, Ready",
+              "Add node after Create record"
+            ]
+          }
+        ]
+      },
+      "local": {
+        "time": "2026-12-31T08:37:17.960Z",
+        "browser": "149.0.7827.55",
+        "doc": "https://www.affectui.com/screens/workflow-builder"
+      }
+    },
+    {
+      "pub": {
+        "time": "2026-12-31T08:28:44.329Z",
+        "browser": "149.0.7827.55",
+        "doc": "https://www.affectui.com/screens/workflow-builder",
+        "steps": [
+          {
+            "label": "initial",
+            "focus": "",
+            "options": []
+          },
+          {
+            "label": "open",
+            "focus": "New signup, Trigger, Ready",
+            "values": [
+              [
+                "",
+                "on"
+              ],
+              [
+                "New signup",
+                "New signup"
+              ]
+            ],
+            "options": []
+          },
+          {
+            "label": "options",
+            "focus": "Trigger source",
+            "options": [
+              "Sign-up form",
+              "Upload form",
+              "Shared folder",
+              "Email inbox"
+            ]
+          },
+          {
+            "label": "ArrowDown",
+            "focus": "Trigger source",
+            "options": [
+              "Sign-up form",
+              "Upload form",
+              "Shared folder",
+              "Email inbox"
+            ]
+          },
+          {
+            "label": "Enter",
+            "focus": "Trigger source",
+            "options": []
+          },
+          {
+            "label": "connect",
+            "focus": "Enrich company Tool",
+            "options": [
+              "Enrich company Tool",
+              "Branch Logic",
+              "Notify team Action",
+              "Create record Action"
+            ]
+          },
+          {
+            "label": "menu",
+            "focus": "Enrich company Tool",
+            "options": [
+              "Enrich company Tool",
+              "Branch Logic",
+              "Notify team Action",
+              "Create record Action"
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": "Connect to…",
+            "options": []
+          },
+          {
+            "label": "Escape",
+            "focus": "New signup, Trigger, Ready",
+            "options": []
+          }
+        ]
+      },
+      "local": {
+        "time": "2026-12-31T08:37:17.963Z",
+        "browser": "149.0.7827.55",
+        "doc": "https://www.affectui.com/screens/workflow-builder"
+      }
+    },
+    {
+      "pub": {
+        "time": "2026-12-31T08:28:44.346Z",
+        "browser": "149.0.7827.55",
+        "doc": "https://www.affectui.com/screens/workflow-builder",
+        "steps": [
+          {
+            "label": "initial",
+            "focus": "",
+            "options": []
+          },
+          {
+            "label": "open",
+            "focus": "Document upload, Trigger, Not configured",
+            "values": [
+              [
+                "",
+                "on"
+              ],
+              [
+                "Document upload",
+                "Document upload"
+              ]
+            ],
+            "options": []
+          },
+          {
+            "label": "options",
+            "focus": "Trigger source",
+            "options": [
+              "Sign-up form",
+              "Upload form",
+              "Shared folder",
+              "Email inbox"
+            ]
+          },
+          {
+            "label": "ArrowDown",
+            "focus": "Trigger source",
+            "options": [
+              "Sign-up form",
+              "Upload form",
+              "Shared folder",
+              "Email inbox"
+            ]
+          },
+          {
+            "label": "Enter",
+            "focus": "Trigger source",
+            "options": []
+          },
+          {
+            "label": ".csv",
+            "focus": ".csv, picked",
+            "options": []
+          },
+          {
+            "label": "connect",
+            "focus": "Classify customer Agent",
+            "options": [
+              "Classify customer Agent",
+              "Enrich company Tool",
+              "Branch Logic",
+              "Notify team Action",
+              "Create record Action"
+            ]
+          },
+          {
+            "label": "menu",
+            "focus": "Classify customer Agent",
+            "options": [
+              "Classify customer Agent",
+              "Enrich company Tool",
+              "Branch Logic",
+              "Notify team Action",
+              "Create record Action"
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": "Connect to…",
+            "options": []
+          },
+          {
+            "label": "Escape",
+            "focus": "Document upload, Trigger, Ready",
+            "options": []
+          }
+        ]
+      },
+      "local": {
+        "time": "2026-12-31T08:37:34.127Z",
+        "browser": "149.0.7827.55",
+        "doc": "https://www.affectui.com/screens/workflow-builder"
+      }
+    },
+    {
+      "pub": {
+        "time": "2026-12-31T08:28:44.343Z",
+        "browser": "149.0.7827.55",
+        "doc": "https://www.affectui.com/screens/workflow-builder",
+        "steps": [
+          {
+            "label": "initial",
+            "focus": "",
+            "options": []
+          },
+          {
+            "label": "open",
+            "focus": "Classify customer, Agent, 2 tools",
+            "values": [
+              [
+                "What should the agent do with the run's data?",
+                "Read the signup and the company domain. Decide the segment – Startup, Mid-market or Enterprise – and say why in one line."
+              ],
+              [
+                "AI Agent",
+                "Classify customer"
+              ]
+            ],
+            "options": []
+          },
+          {
+            "label": "options",
+            "focus": "Model",
+            "options": [
+              "Auto Picks the best model for each step",
+              "Fast Short answers, lowest cost",
+              "Reasoning Thinks longer on hard calls"
+            ]
+          },
+          {
+            "label": "ArrowDown",
+            "focus": "Model",
+            "options": [
+              "Auto Picks the best model for each step",
+              "Fast Short answers, lowest cost",
+              "Reasoning Thinks longer on hard calls"
+            ]
+          },
+          {
+            "label": "Enter",
+            "focus": "Model",
+            "options": []
+          },
+          {
+            "label": "Calculator",
+            "focus": "Calculator",
+            "options": []
+          },
+          {
+            "label": "connect",
+            "focus": "Branch Logic",
+            "options": [
+              "Branch Logic",
+              "Notify team Action",
+              "Create record Action"
+            ]
+          },
+          {
+            "label": "menu",
+            "focus": "Branch Logic",
+            "options": [
+              "Branch Logic",
+              "Notify team Action",
+              "Create record Action"
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": "Connect to…",
+            "options": []
+          },
+          {
+            "label": "Escape",
+            "focus": "Classify customer, Agent, 3 tools",
+            "options": []
+          }
+        ]
+      },
+      "local": {
+        "time": "2026-12-31T08:37:34.146Z",
+        "browser": "149.0.7827.55",
+        "doc": "https://www.affectui.com/screens/workflow-builder"
+      }
+    },
+    {
+      "pub": {
+        "time": "2026-12-31T08:28:44.330Z",
+        "browser": "149.0.7827.55",
+        "doc": "https://www.affectui.com/screens/workflow-builder",
+        "steps": [
+          {
+            "label": "initial",
+            "focus": "",
+            "options": []
+          },
+          {
+            "label": "open",
+            "focus": "Enrich company, Tool, GET",
+            "values": [
+              [
+                "https://…",
+                "https://api.clearbit.com/v2/companies/find?domain={{user.domain}}"
+              ],
+              [
+                "HTTP request",
+                "Enrich company"
+              ]
+            ],
+            "options": []
+          },
+          {
+            "label": "options",
+            "focus": "Method",
+            "options": [
+              "GET",
+              "POST",
+              "PUT",
+              "DELETE"
+            ]
+          },
+          {
+            "label": "ArrowDown",
+            "focus": "Method",
+            "options": [
+              "GET",
+              "POST",
+              "PUT",
+              "DELETE"
+            ]
+          },
+          {
+            "label": "Enter",
+            "focus": "Method",
+            "options": []
+          },
+          {
+            "label": "connect",
+            "focus": "Classify customer Agent",
+            "options": [
+              "Classify customer Agent",
+              "Notify team Action",
+              "Create record Action"
+            ]
+          },
+          {
+            "label": "menu",
+            "focus": "Classify customer Agent",
+            "options": [
+              "Classify customer Agent",
+              "Notify team Action",
+              "Create record Action"
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": "Connect to…",
+            "options": []
+          },
+          {
+            "label": "Escape",
+            "focus": "Enrich company, Tool, POST",
+            "options": []
+          }
+        ]
+      },
+      "local": {
+        "time": "2026-12-31T08:37:34.142Z",
+        "browser": "149.0.7827.55",
+        "doc": "https://www.affectui.com/screens/workflow-builder"
+      }
+    },
+    {
+      "pub": {
+        "time": "2026-12-31T08:28:44.346Z",
+        "browser": "149.0.7827.55",
+        "doc": "https://www.affectui.com/screens/workflow-builder",
+        "steps": [
+          {
+            "label": "initial",
+            "focus": "",
+            "options": []
+          },
+          {
+            "label": "open",
+            "focus": "Branch, Logic, 2 paths",
+            "values": [
+              [
+                "",
+                "customer.plan"
+              ],
+              [
+                "Value",
+                "Pro"
+              ],
+              [
+                "Branch",
+                "Branch"
+              ]
+            ],
+            "options": []
+          },
+          {
+            "label": "Add condition",
+            "focus": "Add condition",
+            "options": []
+          },
+          {
+            "label": "options",
+            "focus": "Condition 1 operator",
+            "options": [
+              "equals",
+              "is not",
+              "contains"
+            ]
+          },
+          {
+            "label": "ArrowDown",
+            "focus": "Condition 1 operator",
+            "options": [
+              "equals",
+              "is not",
+              "contains"
+            ]
+          },
+          {
+            "label": "Enter",
+            "focus": "Condition 1 operator",
+            "options": []
+          },
+          {
+            "label": "connect",
+            "focus": "Classify customer Agent",
+            "options": [
+              "Classify customer Agent",
+              "Enrich company Tool",
+              "Create record Action"
+            ]
+          },
+          {
+            "label": "menu",
+            "focus": "Classify customer Agent",
+            "options": [
+              "Classify customer Agent",
+              "Enrich company Tool",
+              "Create record Action"
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": "Connect to…",
+            "options": []
+          },
+          {
+            "label": "Escape",
+            "focus": "Branch, Logic, 2 paths",
+            "options": []
+          }
+        ]
+      },
+      "local": {
+        "time": "2026-12-31T08:37:34.154Z",
+        "browser": "149.0.7827.55",
+        "doc": "https://www.affectui.com/screens/workflow-builder"
+      }
+    },
+    {
+      "pub": {
+        "time": "2026-12-31T08:28:44.329Z",
+        "browser": "149.0.7827.55",
+        "doc": "https://www.affectui.com/screens/workflow-builder",
+        "steps": [
+          {
+            "label": "initial",
+            "focus": "",
+            "options": []
+          },
+          {
+            "label": "open",
+            "focus": "Notify team, Action, Ready",
+            "values": [
+              [
+                "#channel",
+                "#sales"
+              ],
+              [
+                "Use {{fields}} from the run",
+                "New Pro signup: {{user.name}} from {{company.name}}"
+              ],
+              [
+                "Notification",
+                "Notify team"
+              ]
+            ],
+            "options": []
+          },
+          {
+            "label": "channel",
+            "focus": "#channel",
+            "options": []
+          },
+          {
+            "label": "connect",
+            "focus": "Classify customer Agent",
+            "options": [
+              "Classify customer Agent",
+              "Enrich company Tool",
+              "Branch Logic",
+              "Create record Action"
+            ]
+          },
+          {
+            "label": "menu",
+            "focus": "Classify customer Agent",
+            "options": [
+              "Classify customer Agent",
+              "Enrich company Tool",
+              "Branch Logic",
+              "Create record Action"
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": "Connect to…",
+            "options": []
+          },
+          {
+            "label": "Escape",
+            "focus": "Notify team, Action, Ready",
+            "options": []
+          }
+        ]
+      },
+      "local": {
+        "time": "2026-12-31T08:37:34.146Z",
+        "browser": "149.0.7827.55",
+        "doc": "https://www.affectui.com/screens/workflow-builder"
+      }
+    },
+    {
+      "pub": {
+        "time": "2026-12-31T08:28:44.346Z",
+        "browser": "149.0.7827.55",
+        "doc": "https://www.affectui.com/screens/workflow-builder",
+        "steps": [
+          {
+            "label": "initial",
+            "focus": "",
+            "options": []
+          },
+          {
+            "label": "open",
+            "focus": "Create record, Action, Ready",
+            "values": [
+              [
+                "Database",
+                "Create record"
+              ]
+            ],
+            "options": []
+          },
+          {
+            "label": "options",
+            "focus": "Table",
+            "options": [
+              "Customers",
+              "Companies",
+              "Signups"
+            ]
+          },
+          {
+            "label": "ArrowDown",
+            "focus": "Table",
+            "options": [
+              "Customers",
+              "Companies",
+              "Signups"
+            ]
+          },
+          {
+            "label": "Enter",
+            "focus": "Table",
+            "options": []
+          },
+          {
+            "label": "connect",
+            "focus": "Classify customer Agent",
+            "options": [
+              "Classify customer Agent",
+              "Enrich company Tool",
+              "Branch Logic",
+              "Notify team Action"
+            ]
+          },
+          {
+            "label": "menu",
+            "focus": "Classify customer Agent",
+            "options": [
+              "Classify customer Agent",
+              "Enrich company Tool",
+              "Branch Logic",
+              "Notify team Action"
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": "Connect to…",
+            "options": []
+          },
+          {
+            "label": "Escape",
+            "focus": "Create record, Action, Ready",
+            "options": []
+          }
+        ]
+      },
+      "local": {
+        "time": "2026-12-31T08:37:34.125Z",
+        "browser": "149.0.7827.55",
+        "doc": "https://www.affectui.com/screens/workflow-builder"
+      }
+    }
+  ],
+  "observations": 131,
+  "initial": 44,
+  "maxDelta": 2.64,
+  "controls": [
+    {
+      "state": [
+        "A affectui TEAM",
+        "button",
+        "false",
+        false,
+        true
+      ],
+      "pub": [
+        178.18,
+        11.8,
+        93.02,
+        17.38
+      ],
+      "local": [
+        179.18,
+        11.69,
+        93.53,
+        17.19
+      ]
+    },
+    {
+      "state": [
+        "Customer onboarding",
+        "button",
+        "false",
+        false,
+        true
+      ],
+      "pub": [
+        279.07,
+        11.8,
+        103.82,
+        17.38
+      ],
+      "local": [
+        280.27,
+        11.69,
+        103.84,
+        17.19
+      ]
+    },
+    {
+      "state": [
+        "Main PRODUCTION",
+        "button",
+        "false",
+        false,
+        true
+      ],
+      "pub": [
+        390.77,
+        11.8,
+        93.35,
+        17.38
+      ],
+      "local": [
+        391.67,
+        11.69,
+        93.53,
+        17.19
+      ]
+    },
+    {
+      "state": [
+        "Publish",
+        "button",
+        null,
+        false,
+        true
+      ],
+      "pub": [
+        491.56,
+        11.8,
+        53.13,
+        17.38
+      ],
+      "local": [
+        492.76,
+        11.69,
+        53.64,
+        17.19
+      ]
+    },
+    {
+      "state": [
+        "Close nodes",
+        "button",
+        null,
+        false,
+        true
+      ],
+      "pub": [
+        288.69,
+        44.08,
+        17.38,
+        17.38
+      ],
+      "local": [
+        288.51,
+        41.95,
+        17.89,
+        17.19
+      ]
+    },
+    {
+      "state": [
+        "New signup",
+        "button",
+        null,
+        false,
+        true
+      ],
+      "pub": [
+        179.42,
+        82.57,
+        126.65,
+        18.63
+      ],
+      "local": [
+        179.18,
+        83.32,
+        129.29,
+        17.88
+      ]
+    },
+    {
+      "state": [
+        "Document upload",
+        "button",
+        null,
+        false,
+        true
+      ],
+      "pub": [
+        179.42,
+        101.2,
+        126.65,
+        18.63
+      ],
+      "local": [
+        179.18,
+        101.89,
+        129.29,
+        17.88
+      ]
+    },
+    {
+      "state": [
+        "Schedule",
+        "button",
+        null,
+        false,
+        true
+      ],
+      "pub": [
+        179.42,
+        119.82,
+        126.65,
+        18.63
+      ],
+      "local": [
+        179.18,
+        120.45,
+        129.29,
+        17.88
+      ]
+    },
+    {
+      "state": [
+        "Webhook",
+        "button",
+        null,
+        false,
+        true
+      ],
+      "pub": [
+        179.42,
+        138.45,
+        126.65,
+        18.63
+      ],
+      "local": [
+        179.18,
+        139.02,
+        129.29,
+        17.88
+      ]
+    },
+    {
+      "state": [
+        "AI Agent",
+        "button",
+        null,
+        false,
+        true
+      ],
+      "pub": [
+        179.42,
+        181.9,
+        126.65,
+        18.63
+      ],
+      "local": [
+        179.18,
+        182.35,
+        129.29,
+        17.88
+      ]
+    },
+    {
+      "state": [
+        "HTTP request",
+        "button",
+        null,
+        false,
+        true
+      ],
+      "pub": [
+        179.42,
+        200.53,
+        126.65,
+        18.63
+      ],
+      "local": [
+        179.18,
+        200.91,
+        129.29,
+        17.88
+      ]
+    },
+    {
+      "state": [
+        "Calculation",
+        "button",
+        null,
+        false,
+        true
+      ],
+      "pub": [
+        179.42,
+        219.15,
+        126.65,
+        18.63
+      ],
+      "local": [
+        179.18,
+        219.48,
+        129.29,
+        17.88
+      ]
+    },
+    {
+      "state": [
+        "File parser",
+        "button",
+        null,
+        false,
+        true
+      ],
+      "pub": [
+        179.42,
+        237.78,
+        126.65,
+        18.63
+      ],
+      "local": [
+        179.18,
+        238.05,
+        129.29,
+        17.88
+      ]
+    },
+    {
+      "state": [
+        "Validation",
+        "button",
+        null,
+        false,
+        true
+      ],
+      "pub": [
+        179.42,
+        256.4,
+        126.65,
+        18.63
+      ],
+      "local": [
+        179.18,
+        256.62,
+        129.29,
+        17.88
+      ]
+    },
+    {
+      "state": [
+        "Branch",
+        "button",
+        null,
+        false,
+        true
+      ],
+      "pub": [
+        179.42,
+        299.86,
+        126.65,
+        18.63
+      ],
+      "local": [
+        179.18,
+        299.94,
+        129.29,
+        17.88
+      ]
+    },
+    {
+      "state": [
+        "Merge",
+        "button",
+        null,
+        false,
+        true
+      ],
+      "pub": [
+        179.42,
+        318.49,
+        126.65,
+        18.63
+      ],
+      "local": [
+        179.18,
+        318.51,
+        129.29,
+        17.88
+      ]
+    },
+    {
+      "state": [
+        "Wait",
+        "button",
+        null,
+        false,
+        true
+      ],
+      "pub": [
+        179.42,
+        337.11,
+        126.65,
+        18.63
+      ],
+      "local": [
+        179.18,
+        337.08,
+        129.29,
+        17.88
+      ]
+    },
+    {
+      "state": [
+        "Loop",
+        "button",
+        null,
+        false,
+        true
+      ],
+      "pub": [
+        179.42,
+        355.74,
+        126.65,
+        18.63
+      ],
+      "local": [
+        179.18,
+        355.64,
+        129.29,
+        17.88
+      ]
+    },
+    {
+      "state": [
+        "Database",
+        "button",
+        null,
+        false,
+        true
+      ],
+      "pub": [
+        179.42,
+        399.2,
+        126.65,
+        18.63
+      ],
+      "local": [
+        179.18,
+        398.97,
+        129.29,
+        17.88
+      ]
+    },
+    {
+      "state": [
+        "Notification",
+        "button",
+        null,
+        false,
+        true
+      ],
+      "pub": [
+        179.42,
+        417.82,
+        126.65,
+        18.63
+      ],
+      "local": [
+        179.18,
+        417.54,
+        129.29,
+        17.88
+      ]
+    },
+    {
+      "state": [
+        "Send email",
+        "button",
+        null,
+        false,
+        true
+      ],
+      "pub": [
+        179.42,
+        436.45,
+        126.65,
+        18.63
+      ],
+      "local": [
+        179.18,
+        436.1,
+        129.29,
+        17.88
+      ]
+    },
+    {
+      "state": [
+        "Webhook call",
+        "button",
+        null,
+        false,
+        true
+      ],
+      "pub": [
+        179.42,
+        455.07,
+        126.65,
+        18.63
+      ],
+      "local": [
+        179.18,
+        454.67,
+        129.29,
+        17.88
+      ]
+    },
+    {
+      "state": [
+        "End",
+        "button",
+        null,
+        false,
+        true
+      ],
+      "pub": [
+        179.42,
+        473.7,
+        126.65,
+        18.63
+      ],
+      "local": [
+        179.18,
+        473.24,
+        129.29,
+        17.88
+      ]
+    },
+    {
+      "state": [
+        "Connection from Branch (Yes) to Notify team",
+        "button",
+        null,
+        false,
+        true
+      ],
+      "pub": [
+        454.62,
+        393.9,
+        60.54,
+        23.29
+      ],
+      "local": [
+        454.76,
+        393.83,
+        60.76,
+        23.26
+      ]
+    },
+    {
+      "state": [
+        "Connection from Branch (No) to Create record",
+        "button",
+        null,
+        false,
+        true
+      ],
+      "pub": [
+        580.36,
+        393.9,
+        60.54,
+        23.29
+      ],
+      "local": [
+        580.17,
+        393.83,
+        60.76,
+        23.26
+      ]
+    },
+    {
+      "state": [
+        "New signup, Trigger, Ready",
+        "button",
+        "false",
+        false,
+        true
+      ],
+      "pub": [
+        468.59,
+        67.91,
+        158.34,
+        64.03
+      ],
+      "local": [
+        468.97,
+        68.03,
+        157.73,
+        64.64
+      ]
+    },
+    {
+      "state": [
+        "Document upload, Trigger, Not configured",
+        "button",
+        "false",
+        false,
+        true
+      ],
+      "pub": [
+        660.69,
+        67.91,
+        158.34,
+        64.03
+      ],
+      "local": [
+        660.97,
+        68.03,
+        157.73,
+        64.64
+      ]
+    },
+    {
+      "state": [
+        "Add node after Document upload",
+        "button",
+        "false",
+        false,
+        true
+      ],
+      "pub": [
+        731.71,
+        136.6,
+        16.3,
+        16.3
+      ],
+      "local": [
+        732.08,
+        137.85,
+        15.51,
+        15.51
+      ]
+    },
+    {
+      "state": [
+        "Classify customer, Agent, 2 tools",
+        "button",
+        "false",
+        false,
+        true
+      ],
+      "pub": [
+        468.59,
+        155.23,
+        158.34,
+        64.03
+      ],
+      "local": [
+        468.97,
+        155.29,
+        157.73,
+        64.64
+      ]
+    },
+    {
+      "state": [
+        "Enrich company, Tool, GET",
+        "button",
+        "false",
+        false,
+        true
+      ],
+      "pub": [
+        468.59,
+        242.55,
+        158.34,
+        64.03
+      ],
+      "local": [
+        468.97,
+        242.56,
+        157.73,
+        64.64
+      ]
+    },
+    {
+      "state": [
+        "Branch, Logic, 2 paths",
+        "button",
+        "false",
+        false,
+        true
+      ],
+      "pub": [
+        468.59,
+        329.87,
+        158.34,
+        64.03
+      ],
+      "local": [
+        468.97,
+        329.83,
+        157.73,
+        64.64
+      ]
+    },
+    {
+      "state": [
+        "Notify team, Action, Ready",
+        "button",
+        "false",
+        false,
+        true
+      ],
+      "pub": [
+        375.45,
+        417.19,
+        158.34,
+        64.03
+      ],
+      "local": [
+        375.24,
+        417.1,
+        157.73,
+        64.64
+      ]
+    },
+    {
+      "state": [
+        "Add node after Notify team",
+        "button",
+        "false",
+        false,
+        true
+      ],
+      "pub": [
+        446.47,
+        485.88,
+        16.3,
+        16.3
+      ],
+      "local": [
+        446.35,
+        486.92,
+        15.51,
+        15.51
+      ]
+    },
+    {
+      "state": [
+        "Create record, Action, Ready",
+        "button",
+        "false",
+        false,
+        true
+      ],
+      "pub": [
+        561.73,
+        417.19,
+        158.34,
+        64.03
+      ],
+      "local": [
+        562.06,
+        417.1,
+        157.73,
+        64.64
+      ]
+    },
+    {
+      "state": [
+        "Add node after Create record",
+        "button",
+        "false",
+        false,
+        true
+      ],
+      "pub": [
+        632.75,
+        485.88,
+        16.3,
+        16.3
+      ],
+      "local": [
+        633.17,
+        486.92,
+        15.51,
+        15.51
+      ]
+    },
+    {
+      "state": [
+        "Canvas",
+        "toolbar",
+        null,
+        false,
+        true
+      ],
+      "pub": [
+        508,
+        522.12,
+        182.21,
+        22.35
+      ],
+      "local": [
+        508.94,
+        522.99,
+        182.49,
+        22.69
+      ]
+    },
+    {
+      "state": [
+        "Add node",
+        "button",
+        "true",
+        false,
+        true
+      ],
+      "pub": [
+        510.48,
+        524.6,
+        17.38,
+        17.38
+      ],
+      "local": [
+        511.69,
+        525.74,
+        17.19,
+        17.19
+      ]
+    },
+    {
+      "state": [
+        "Select",
+        "button",
+        "true",
+        false,
+        true
+      ],
+      "pub": [
+        535.62,
+        524.6,
+        17.38,
+        17.38
+      ],
+      "local": [
+        535.76,
+        525.74,
+        17.19,
+        17.19
+      ]
+    },
+    {
+      "state": [
+        "Comment",
+        "button",
+        "false",
+        false,
+        true
+      ],
+      "pub": [
+        554.25,
+        524.6,
+        17.38,
+        17.38
+      ],
+      "local": [
+        555.02,
+        525.74,
+        17.19,
+        17.19
+      ]
+    },
+    {
+      "state": [
+        "Fit to view",
+        "button",
+        null,
+        false,
+        true
+      ],
+      "pub": [
+        579.39,
+        524.6,
+        17.38,
+        17.38
+      ],
+      "local": [
+        579.77,
+        525.74,
+        17.19,
+        17.19
+      ]
+    },
+    {
+      "state": [
+        "Zoom out",
+        "button",
+        null,
+        false,
+        true
+      ],
+      "pub": [
+        598.02,
+        524.6,
+        17.38,
+        17.38
+      ],
+      "local": [
+        599.03,
+        525.74,
+        17.19,
+        17.19
+      ]
+    },
+    {
+      "state": [
+        "Zoom 94%, reset to 100%",
+        "button",
+        null,
+        false,
+        true
+      ],
+      "pub": [
+        616.64,
+        524.6,
+        27.32,
+        17.38
+      ],
+      "local": [
+        618.28,
+        525.74,
+        27.07,
+        17.19
+      ]
+    },
+    {
+      "state": [
+        "Zoom in",
+        "button",
+        null,
+        false,
+        true
+      ],
+      "pub": [
+        645.2,
+        524.6,
+        17.38,
+        17.38
+      ],
+      "local": [
+        647.41,
+        525.74,
+        17.19,
+        17.19
+      ]
+    },
+    {
+      "state": [
+        "Run workflow",
+        "button",
+        null,
+        false,
+        true
+      ],
+      "pub": [
+        670.34,
+        524.6,
+        17.38,
+        17.38
+      ],
+      "local": [
+        671.48,
+        525.74,
+        17.19,
+        17.19
+      ]
+    }
+  ],
+  "payloadY": [
+    [
+      384.3,
+      374.36,
+      414.1,
+      458.8,
+      134.72,
+      384.3
+    ],
+    [
+      385.45,
+      375.82,
+      415.71,
+      459.72,
+      135.82,
+      385.45
+    ]
+  ]
+}
