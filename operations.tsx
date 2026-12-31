@@ -1,3 +1,5 @@
+import { GoogleDriveIcon, SlackIcon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 import React, { useRef, useState, useEffect, useLayoutEffect } from "react";
 
 // Half-hour samples read with the public heatmap's keyboard navigation.
@@ -92,6 +94,7 @@ function Panel({
   Separator,
   children,
   initial = 380,
+  min = 300,
   max = 560,
 }) {
   const [width, resize] = useState(initial);
@@ -107,6 +110,7 @@ function Panel({
             width={width}
             setWidth={resize}
             initial={initial}
+            min={min}
             max={max}
             label={"Resize " + kind}
           />
@@ -1021,6 +1025,463 @@ export function Executions({ G, Separator }) {
               ))}
             </>
           )}
+        </div>
+      </Panel>
+    </>
+  );
+}
+
+const activity = [
+  [
+    "Sent the weekly update to Priya Shah",
+    "Gmail",
+    "Weekly update",
+    12,
+    4,
+    "Send email to clients",
+    "Recalls the email – it's still unread",
+    "18 more minutes",
+  ],
+  [
+    "Refunded 38 € to Hannah Kim",
+    "Stripe",
+    "Billing webhooks",
+    38,
+    2,
+    "Issue refunds · up to 50 €",
+    "Refunds can't be taken back – the money is on its way",
+    "",
+  ],
+  [
+    "Posted the staging link in #platform",
+    "Slack",
+    "Billing webhooks",
+    64,
+    1,
+    "Post in project channels",
+    "Deletes the message from #platform",
+    "23 more hours",
+  ],
+  [
+    "Opened pull request #482 – Retry failed billing webhooks",
+    "GitHub",
+    "Billing webhooks",
+    95,
+    31,
+    "Open pull requests",
+    "Closes the pull request",
+    "7 more days",
+  ],
+  [
+    "Booked a review call with Tom Becker for Thursday 10:30",
+    "Google Calendar",
+    "Onboarding emails",
+    180,
+    1,
+    "Book meetings with clients",
+    "Cancels the meeting and tells Tom",
+    "45 more hours",
+  ],
+  [
+    "Created “Northwind – ingest design” in Clients",
+    "Google Drive",
+    "Ingest pipeline",
+    240,
+    12,
+    "Create documents",
+    "Moves the document to the trash",
+    "30 more days",
+  ],
+  [
+    "Merged #479 – Move our apps to API v2",
+    "GitHub",
+    "API migration",
+    1560,
+    8,
+    "Merge to main",
+    "Merged code can't be unmerged here – revert it in GitHub",
+    "",
+  ],
+  [
+    "Sent an invoice reminder to Lumen Studio",
+    "Gmail",
+    "Billing webhooks",
+    1740,
+    3,
+    "Send email to clients",
+    "Recalled – Lumen Studio paid an hour later",
+    "",
+  ],
+  [
+    "Asked Tom Becker for the staging keys",
+    "Slack",
+    "Billing webhooks",
+    1860,
+    1,
+    "Send direct messages",
+    "Too long ago to take back",
+    "",
+  ],
+] as const;
+const appOrigin = {
+  Gmail: "alex@fieldwork.co",
+  Stripe: "Fieldwork GmbH",
+  Slack: "affectui workspace",
+  GitHub: "fieldwork-labs",
+  "Google Calendar": "alex@fieldwork.co",
+  "Google Drive": "Shared drive · Clients",
+};
+const details = [
+  [
+    ["To", "priya.shah@northwind.com"],
+    ["Subject", "Northwind – week 46"],
+    [
+      "",
+      "Hi Priya – three things shipped this week, and one needs your answer: the v1 end date. Details below.",
+    ],
+  ],
+  [
+    ["Customer", "Hannah Kim"],
+    ["Amount", "38,00 €"],
+    ["Reason", "Charged twice on Nov 18"],
+  ],
+  [
+    [
+      "",
+      "Staging is up with the retry fix – 48 of 48 tests pass. https://staging.fieldwork.co/billing",
+    ],
+  ],
+  [
+    ["Repository", "fieldwork-labs/platform"],
+    ["Changes", "6 files · +214 −38"],
+  ],
+];
+const own = (i: number) => [1, 2, 3, 5].includes(i);
+const permission = (i: number) => (own(i) ? "On its own" : "You approved");
+function ViewTabs({ options, current, set }) {
+  return (
+    <div className="opTabs" role="tablist" aria-label="Show">
+      {options.map(([s, count], i) => (
+        <button
+          key={s}
+          role="tab"
+          aria-selected={current === i}
+          tabIndex={current === i ? 0 : -1}
+          onClick={() => set(i)}
+          onKeyDown={(e) => {
+            const total = options.length;
+            const next = {
+              Home: 0,
+              End: total - 1,
+              ArrowLeft: (i - 1 + total) % total,
+              ArrowRight: (i + 1) % total,
+            }[e.key];
+            if (next != null) {
+              e.preventDefault();
+              set(next);
+              e.currentTarget.parentElement.children[next].focus();
+            }
+          }}
+        >
+          {s}
+          {count != null && (
+            <>
+              {" "}
+              <span>{count}</span>
+            </>
+          )}
+        </button>
+      ))}
+    </div>
+  );
+}
+export function Activity({ G, Separator, Brand, appNames, visit }) {
+  const [filter, choose] = useState(0),
+    [query, search] = useState(""),
+    [selected, select] = useState(0),
+    [undone, mark] = useState([7]),
+    [status, notify] = useState("");
+  const panel = usePanel(true);
+  const rows = useRef([]),
+    [time] = useState(Date.now);
+  const clock = (j) => labelClock(time - activity[j][3] * 60000).slice(0, 5);
+  const visible = activity
+    .map((_, j) => j)
+    .filter(
+      (j) =>
+        [true, own(j), !own(j), undone.includes(j)][filter] &&
+        [...activity[j].slice(0, 3), permission(j)]
+          .join(" ")
+          .toLowerCase()
+          .includes(query.toLowerCase().trim()),
+    );
+  function logo(app: string, large = false) {
+    const k = appNames.findIndex((n) => n.toLowerCase() === app.toLowerCase());
+    return (
+      <span className="actApp" aria-hidden="true" data-app={app}>
+        {app === "Google Drive" || app === "Slack" ? (
+          <HugeiconsIcon
+            icon={app === "Slack" ? SlackIcon : GoogleDriveIcon}
+            size={large ? 20 : 15}
+          />
+        ) : k >= 0 ? (
+          <Brand n={k} z={large ? 19 : 14} />
+        ) : app === "Google Calendar" ? (
+          "31"
+        ) : (
+          app.slice(0, 1)
+        )}
+      </span>
+    );
+  }
+  function undo(j) {
+    if (undone.includes(j)) return;
+    mark((v) => v.concat(j));
+    notify("Undone: " + activity[j][0]);
+  }
+  function selectStep(j) {
+    panel.show(true);
+    select(j);
+  }
+  const [title, app, task, minutes, price, rule, reason, remaining] =
+    activity[selected];
+  const isTaken = undone.includes(selected);
+  const age =
+    minutes >= 1440
+      ? "yesterday"
+      : minutes < 60
+        ? minutes + " minutes ago"
+        : Math.round(minutes / 60) +
+          " hour" +
+          (minutes < 90 ? "" : "s") +
+          " ago";
+  const detailsRef = useRef(null);
+  useLayoutEffect(() => {
+    if (detailsRef.current)
+      detailsRef.current.closest("[role=tabpanel]").scrollTop = 0;
+  }, [selected]);
+  return (
+    <>
+      <div className="opMain actMain">
+        <header>
+          {!panel.open && (
+            <button
+              ref={panel.toggle}
+              className="opToggle"
+              aria-label="Open step"
+              onClick={() => panel.show(true)}
+            >
+              <G n={22} z={15} />
+            </button>
+          )}
+          Activity
+          <ViewTabs
+            options={[
+              ["All", 9],
+              ["On its own", 4],
+              ["You approved", 5],
+              ["Undone", undone.length],
+            ]}
+            current={filter}
+            set={choose}
+          />
+          <label>
+            <G n={2} z={12} />
+            <input
+              placeholder="Search activity"
+              aria-label="Search activity"
+              value={query}
+              onChange={(e) => search(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Escape") {
+                  e.preventDefault();
+                  if (query) search("");
+                  else e.currentTarget.blur();
+                }
+              }}
+            />
+          </label>
+        </header>
+        <div className="actBody">
+          {["Today", "Yesterday"].map((day, d) => {
+            const group = visible.filter((j) => Number(j >= 6) === d);
+            return (
+              group.length > 0 && (
+                <section key={day}>
+                  <h3>
+                    {day}
+                    <span>{group.length}</span>
+                  </h3>
+                  {group.map((j) => {
+                    const [label, service, taskName] = activity[j],
+                      gone = undone.includes(j),
+                      can = !!activity[j][7] && !gone;
+                    return (
+                      <div
+                        key={label}
+                        className="actRow"
+                        data-current={selected === j}
+                        data-gone={gone}
+                      >
+                        <button
+                          ref={(n) => (rows.current[j] = n)}
+                          aria-current={selected === j ? "true" : undefined}
+                          aria-label={
+                            clock(j) +
+                            ", " +
+                            label +
+                            ", in " +
+                            service +
+                            ", for " +
+                            taskName +
+                            ", " +
+                            permission(j) +
+                            (gone ? ", Undone" : "")
+                          }
+                          onClick={() => selectStep(j)}
+                          onKeyDown={(e) => {
+                            const n = visible.indexOf(j),
+                              delta = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+                            if (delta) {
+                              e.preventDefault();
+                              rows.current[visible[n + delta]]?.focus();
+                            }
+                          }}
+                        >
+                          <time>{clock(j)}</time>
+                          {logo(service)}
+                          <span>
+                            <b>{label}</b>
+                            <span className="actRule" data-own={own(j)}>
+                              {permission(j)} <span>· {taskName}</span>
+                            </span>
+                          </span>
+                        </button>
+                        {can ? (
+                          <button
+                            className="actUndo"
+                            aria-label={"Undo: " + label}
+                            onClick={() => {
+                              rows.current[j]?.focus();
+                              undo(j);
+                            }}
+                          >
+                            <span aria-hidden>↩</span>Undo
+                          </button>
+                        ) : (
+                          <span>{gone ? "Undone" : "ⓘ Final"}</span>
+                        )}
+                      </div>
+                    );
+                  })}
+                </section>
+              )
+            );
+          })}
+          {!visible.length && (
+            <div className="opEmpty">
+              <b>Nothing matches</b>Try other words – or show everything.
+              <button
+                onClick={() => {
+                  choose(0);
+                  search("");
+                }}
+              >
+                Show all
+              </button>
+            </div>
+          )}
+          <span role="status" className="opSr">
+            {status}
+          </span>
+        </div>
+      </div>
+      <Panel
+        G={G}
+        Separator={Separator}
+        initial={400}
+        min={320}
+        max={540}
+        kind="step"
+        panel={panel}
+        tab={title}
+      >
+        <div className="actDetail" ref={detailsRef}>
+          <div className="actTitle">
+            {logo(app, true)}
+            <div>
+              <b>{title}</b>
+              <p>
+                {app} · {appOrigin[app]}
+              </p>
+            </div>
+          </div>
+          <dl>
+            <dt>When</dt>
+            <dd>
+              {selected >= 6 ? "Yesterday" : "Today"} {clock(selected)}{" "}
+              <span>· {age}</span>
+            </dd>
+            <dt>Task</dt>
+            <dd>
+              {task}
+              <button
+                aria-label={"Open task: " + task}
+                onClick={() => visit(219)}
+              >
+                ↗
+              </button>
+            </dd>
+            <dt>Cost</dt>
+            <dd>€{(price / 100).toFixed(2)}</dd>
+          </dl>
+          {details[selected] && (
+            <>
+              <h4>What happened</h4>
+              <div className="opBorder actWhat">
+                {details[selected].map(([k, v]) =>
+                  k ? (
+                    <div key={k}>
+                      <span>{k}</span>
+                      {v}
+                    </div>
+                  ) : (
+                    <p key={v}>{v}</p>
+                  ),
+                )}
+              </div>
+            </>
+          )}
+          <h4>Why it could</h4>
+          <div className="opBorder actWhy">
+            <b className="actRule" data-own={own(selected)}>
+              {permission(selected)}
+            </b>
+            <p>
+              {own(selected)
+                ? "It did this on its own – the rule allows it"
+                : "You approved it " +
+                  (selected === 0 ? "14 minutes ago" : age)}
+            </p>
+            <div>
+              {rule}
+              <button onClick={() => visit(212)} aria-label="Permissions">
+                Permissions ›
+              </button>
+            </div>
+          </div>
+          <h4>Taking it back</h4>
+          <div className="opBorder actBack">
+            <div>
+              {isTaken && selected !== 7 ? "Taken back just now" : reason}
+              {!isTaken && remaining && <p>Possible for {remaining}</p>}
+            </div>
+            {!isTaken && remaining && (
+              <button aria-label="Undo" onClick={() => undo(selected)}>
+                ↩  Undo
+              </button>
+            )}
+          </div>
         </div>
       </Panel>
     </>

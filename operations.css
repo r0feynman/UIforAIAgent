@@ -835,4 +835,348 @@
 .xu .opShell.layout204 .runTrack [data-status="Needs you"] i {
   color: #ff9a00;
 }
-.xu .opShell.layout204 .runDecision[data-fail="true"] button:last-child {width:63px}
+.xu .opShell.layout204 .runDecision[data-fail="true"] button:last-child {
+  width: 63px;
+}
+.xu .opShell {
+  & .opTabs {
+    display: flex;
+    gap: 1.8px;
+    align-items: center;
+    font-weight: 400;
+  }
+  & .opTabs button {
+    padding: 0 8px;
+    gap: 5px;
+    color: var(--opMute);
+  }
+  & .opTabs button[aria-selected="true"] {
+    background: var(--opSoft);
+    color: var(--ink);
+  }
+  & .opTabs span {
+    font-size: 10.8px;
+    color: var(--opMute);
+  }
+  & .actMain header {
+    gap: 11px;
+  }
+  & .actMain header label {
+    background: var(--opSoft);
+    border-radius: 6px;
+    width: 198px;
+    display: flex;
+    height: 25px;
+    align-items: center;
+    color: var(--opMute);
+    margin-left: auto;
+    padding: 0 8px;
+    gap: 4px;
+  }
+  & .actMain input {
+    border: none;
+    background: none;
+    padding: 0;
+    min-width: 0;
+    color: var(--ink);
+    outline: none;
+    height: 100%;
+    font:
+      11px Inter,
+      sans-serif;
+    width: 166px;
+  }
+  & .actMain label:focus-within {
+    outline: 1px solid var(--opBlue);
+  }
+  & .actMain header .opToggle {
+    margin-left: 0;
+  }
+  & .actBody {
+    overflow: auto;
+    scrollbar-width: none;
+    padding: 8px 7px;
+    flex: 1;
+  }
+  & .actBody section + section {
+    margin-top: 13px;
+  }
+  & .actBody h3 {
+    margin: 0 0 3px;
+    font-size: 11.74px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    padding: 0 10px;
+    height: 28.89px;
+    background: var(--opSoft);
+    border-radius: 9px;
+  }
+  & .actBody h3 span {
+    background: var(--card);
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 4px;
+    color: var(--opMute);
+  }
+  & .actRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 50.56px;
+    margin-bottom: 1.8px;
+    border-radius: 8px;
+  }
+  & .actRow:is(:hover, [data-current="true"]) {
+    background: var(--opSoft);
+  }
+  & .actRow > button:first-child {
+    display: grid;
+    grid-template-columns: 34px 24px 1fr;
+    gap: 10px;
+    height: 100%;
+    width: calc(100% - 92px);
+    padding: 0 10px;
+    background: none;
+  }
+  & .actRow time,
+  & .actRow > span {
+    font-size: 10.8px;
+    color: var(--opMute);
+  }
+  & .actRow > span {
+    padding-right: 10px;
+  }
+  & .actRow b {
+    font-weight: 400;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  & .actRow button > span:last-child {
+    min-width: 0;
+  }
+  & .actRow[data-gone="true"] b {
+    text-decoration: line-through;
+    color: var(--opMute);
+  }
+  & .actRule {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    font-weight: 400;
+    font-size: 10.8px;
+  }
+  & .actRule:before {
+    content: "";
+    background: #ed9c00;
+    border-radius: 50%;
+    height: 5px;
+    width: 5px;
+  }
+  & .actRule[data-own="true"]:before {
+    background: var(--opBlue);
+  }
+  & .actRow .actRule {
+    color: var(--opMute);
+  }
+  & .actRow .actUndo,
+  & .actMain .opEmpty button {
+    box-shadow:
+      0 0 0 1px var(--opLine),
+      0 2px 3px #0001;
+    background: var(--card);
+    margin-right: 9px;
+    width: 62.3px;
+    height: 23.47px;
+    border-radius: 5px;
+    font-size: 11px;
+    justify-content: center;
+  }
+  & .actRow .actUndo span {
+    color: var(--opMute);
+  }
+  & .actMain .opEmpty button {
+    margin: 10px 0 0;
+    width: 65px;
+    height: 25px;
+  }
+  & .actApp {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    box-shadow: 0 1px 3px #0002;
+    background: var(--card);
+    border-radius: 6px;
+    color: #0090ff;
+    font-size: 10px;
+  }
+  & .actApp[data-app="GitHub"] {
+    background: #171717;
+    color: white;
+  }
+  & .actApp[data-app="GitHub"] svg {
+    fill: white;
+  }
+  & .actTitle {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 36px;
+  }
+  & .actTitle .actApp {
+    height: 32px;
+    width: 32px;
+    flex: none;
+  }
+  & .actTitle b {
+    font-size: 13px;
+    line-height: 19.85px;
+    display: block;
+    font-weight: 500;
+  }
+  & .actTitle p {
+    font-size: 10.8px;
+    color: var(--opMute);
+    margin-top: 2px;
+  }
+  & .actDetail {
+    padding: 3px;
+  }
+  & .actDetail dl {
+    display: grid;
+    grid-template-columns: 62px auto;
+    margin: 18px 0 0;
+    grid-auto-rows: 27px;
+    align-items: center;
+  }
+  & .actDetail dd {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  & .actDetail dd button {
+    height: 21.67px;
+    width: 21.67px;
+    color: var(--opMute);
+    padding: 0;
+    justify-content: center;
+    opacity: 0;
+  }
+  & .actDetail dd:is(:hover, :focus-within) button {
+    opacity: 1;
+  }
+  & .actDetail dd span,
+  & .actDetail dt,
+  & .actDetail p {
+    color: var(--opMute);
+  }
+  & .actDetail h4 {
+    margin: 17px 0 7px;
+    font-size: 10.8px;
+    line-height: 16px;
+  }
+  & .actDetail .opBorder {
+    padding: 9px 10px;
+    margin-inline: -6px;
+  }
+  & .actWhat > div {
+    line-height: 21px;
+  }
+  & .actWhat > div > span {
+    display: inline-block;
+    min-width: 80px;
+    color: var(--opMute);
+  }
+  & .actWhat p {
+    line-height: 19px;
+    border-left: 2px solid var(--opSoft);
+    padding-left: 8px;
+  }
+  & .actWhy {
+    font-size: 10.9px;
+  }
+  & .actWhy p {
+    margin: 9px 0 12px;
+    font-size: 11.5px;
+  }
+  & .actWhy > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  & .actWhy button {
+    width: 84px;
+    height: 21.67px;
+    justify-content: center;
+    font-size: 10.85px;
+    color: var(--opMute);
+    padding: 0;
+  }
+  & .actBack {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  & .actBack p {
+    font-size: 10.8px;
+  }
+  & .actBack button {
+    width: 64.3px;
+    height: 25px;
+    font-size: 11px;
+    background: var(--ink);
+    color: var(--card);
+    border-radius: 5px;
+    justify-content: center;
+  }
+  & .actBack button:hover,
+  & .actUndo:hover {
+    opacity: 0.8;
+  }
+}
+.xu .opShell {
+  & .actMain {
+    container-type: inline-size;
+  }
+  & .actDetail .actWhat:has(p):has(div) {
+    padding-bottom: 15.5px;
+  }
+  & .actMain .opEmpty button {
+    translate: 0 8px;
+  }
+  & .actMain .actApp[data-app="Slack"] {
+    color: #753885;
+  }
+  & .actMain .actApp[data-app="Google Drive"] {
+    color: #06a04b;
+  }
+  & .actApp[data-app="Google Calendar"] {
+    box-shadow: 0 0 0 3px #4285f4 inset;
+    font-weight: 600;
+  }
+  & .actApp[data-app="Stripe"] {
+    background: #635bff;
+  }
+  & .actApp[data-app="Stripe"] svg {
+    fill: white;
+  }
+  & .actRow > button:first-child {
+    width: calc(100% - 94px);
+  }
+  @container (max-width:640px) {
+    .opTabs button span {
+      display: none;
+    }
+    header label {
+      flex: none;
+    }
+  }
+}
+.xu .opShell .actMain header .opToggle {
+  order: 1;
+}

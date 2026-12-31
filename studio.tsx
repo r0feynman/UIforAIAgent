@@ -1294,9 +1294,9 @@ function TeamCreate({ dismiss, save, next }) {
     </div>
   );
 }
-function TeamSeparator({ width, setWidth, initial = 360, max = 520, label = "Resize agent" }) {
+function TeamSeparator({ width, setWidth, initial = 360, min = 300, max = 520, label = "Resize agent" }) {
   const start = useRef(null);
-  const set = (n) => setWidth(Math.round(Math.max(300, Math.min(max, n))));
+  const set = (n) => setWidth(Math.round(Math.max(min, Math.min(max, n))));
   return (
     <div
       className="railGrip teamResize"
@@ -1304,7 +1304,7 @@ function TeamSeparator({ width, setWidth, initial = 360, max = 520, label = "Res
       role="separator"
       aria-orientation="vertical"
       aria-label={label}
-      aria-valuemin={300}
+      aria-valuemin={min}
       aria-valuemax={max}
       aria-valuenow={width}
       onPointerDown={(e) => {
@@ -1329,7 +1329,7 @@ function TeamSeparator({ width, setWidth, initial = 360, max = 520, label = "Res
       onKeyDown={(e) => {
         const step = e.shiftKey ? 48 : 16;
         const n = {
-          Home: 300,
+          Home: min,
           End: max,
           ArrowLeft: width + step,
           ArrowRight: width - step,
@@ -23657,7 +23657,7 @@ function DeskBody({ i, v, S }) {
     </V>
   );
 }
-import { Workload, Executions } from "./operations";
+import { Workload, Executions, Activity } from "./operations";
 import { AgentRuns } from "./agent-runs";
 function Screen({ i }) {
   const [theme, Theme] = state(0),
@@ -23738,13 +23738,16 @@ function Screen({ i }) {
         />
       </R>
     );
-  if ([204, 223].includes(i) && page === i) {
-    const Body = i === 204 ? Executions : Workload;
+  if ([198, 204, 223].includes(i) && page === i) {
+    const Body = i === 198 ? Activity : i === 204 ? Executions : Workload;
     return (
       <R c={"xdesktop opShell sharedShell layout" + i + (theme === 2 ? " insideDark" : theme === 1 ? " insideLight" : "")}
         onKeyDown={e => { if (e.key === "Escape") e.stopPropagation(); }}>
         <WorkspaceRail i={i} page={page} narrow={narrow} N={N} theme={theme} Theme={Theme} P={P} />
-        <Body G={G} Separator={TeamSeparator} />
+        <Body G={G} Separator={TeamSeparator} Brand={Brand} appNames={appNames} visit={(target) => {
+          if (document.querySelector(".detail .opShell")) window.dispatchEvent(new CustomEvent("gallery:navigate", {detail:target}));
+          else P(target);
+        }} />
       </R>
     );
   }
