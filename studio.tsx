@@ -12068,7 +12068,7 @@ function Frame({ index, clean, big }) {
     rail = big && [1, 4, 12, 14, 17].includes(index),
     el = useRef(null),
     inner = useRef(null);
-  const base = index>=97&&index<=119?894:index>=89&&index<=94?894:[81,83,85,86,87].includes(index)?894:[73,74,76,80].includes(index)?894:index===69 ? 636 : index===70 ? 656 : index===72 ? 796 : index===66 ? 456 : rail ? 760 : index>=20&&index<=30 ? 894 : [
+  const base = index>=176&&index<=185?894:index>=97&&index<=119?894:index>=89&&index<=94?894:[81,83,85,86,87].includes(index)?894:[73,74,76,80].includes(index)?894:index===69 ? 636 : index===70 ? 656 : index===72 ? 796 : index===66 ? 456 : rail ? 760 : index>=20&&index<=30 ? 894 : [
     32, 33, 34, 35, 36, 39, 40, 43, 45, 46, 47, 49, 50, 51,
     0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 15, 18, 19, 31, 37, 38, 41, 42, 44, 48,
     52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 67, 68, 71, 75, 77, 78, 79, 82, 84, 88, 96, 116,
@@ -12206,7 +12206,9 @@ import {DataGrid,RunCost,CriticalPath,ContextMap,ContextWindow,ContextRelay} fro
 import {Delegate,DiffChart,Upload,Research,DecisionTree,RefundRules,Triage} from "./examples/decision-demos";
 import {ExperimentPreview} from "./examples/experiment-widgets";
 import {Request as TicketRequest,Swimlanes,Trace as InferenceTrace,Picker as IntegrationPicker,Shopify as ShopSettings,Bracket as JudgeBracket} from "./examples/integration-widgets";
+import {Scenes} from "./examples/scenes";
 export function Preview({ i, clean = true }) {
+  if(i>=176&&i<=185)return <Scenes id={i}/>;
   if (i===113) return <TicketRequest/>;
   if (i===114) return <Swimlanes/>;
   if (i===115) return <InferenceTrace/>;

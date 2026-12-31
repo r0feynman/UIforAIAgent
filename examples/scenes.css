@@ -1,0 +1,971 @@
+.xu .sc {
+  width: 894px;
+  height: 520px;
+  position: relative;
+  overflow: hidden;
+  background: #fafafa;
+  display: grid;
+  place-items: center;
+  font: 400 14px/1.4 Inter;
+  letter-spacing: 0;
+  color: #222;
+  border-radius: 16px;
+}
+.xu .sc179,
+.xu .sc180,
+.xu .sc182,
+.xu .sc188 {
+  height: 480px;
+}
+.xu .sc176 {
+  background:
+    radial-gradient(ellipse at 0% 0%, #e6f2ff, transparent 65%),
+    linear-gradient(#f6f9ff, #c9d8fe 72%, #e1e4ff);
+}
+.sc176:before,
+.sc176:after {
+  position: absolute;
+  inset: -20%;
+  content: "";
+  background:
+    radial-gradient(ellipse at 12% 76%, #87c2ff66, transparent 30%),
+    radial-gradient(ellipse at 75% 80%, #c6b6ff66, transparent 40%);
+  animation: scDrift 9s infinite alternate ease-in-out;
+  pointer-events: none;
+}
+.sc176:after {
+  background: radial-gradient(ellipse at 30% 80%, #fff8, transparent 16%);
+  animation-duration: 13s;
+}
+@keyframes scDrift {
+  from {
+    transform: translate(-2%, 3%);
+  }
+  to {
+    transform: translate(7%, -6%);
+  }
+}
+.xu .scMode {
+  position: absolute;
+  left: 257px;
+  top: 157px;
+  width: 800px;
+  height: 206px;
+  background: #f6f7fbfa;
+  border-radius: 40px;
+  box-shadow:
+    0 3px 7px #467af62a,
+    0 37px 56px -10px #3855aa55;
+  z-index: 2;
+  color: #a2a2a2;
+}
+.scMode span {
+  position: absolute;
+  top: 34px;
+  left: 42px;
+  font-size: 30px;
+  transition: opacity 0.22s;
+}
+.scMode span:nth-child(2),
+.sc176:hover .scMode span:first-child {
+  opacity: 0;
+}
+.sc176:hover .scMode span:nth-child(2) {
+  opacity: 1;
+}
+.scMode span:nth-child(2):before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 2px;
+  height: 38px;
+  border-left: 3px solid #222;
+  animation: scBlink 1060ms infinite;
+}
+@keyframes scBlink {
+  50% {
+    opacity: 0.1;
+  }
+}
+.scMode footer {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  top: 122px;
+  left: 40px;
+  gap: 22px;
+}
+.scMode footer i {
+  width: 29px;
+  text-align: center;
+  font: 26px Inter;
+}
+.scMode i:first-child:before {
+  content: "＋";
+}
+.scMode i:nth-child(2):before {
+  content: "⚯";
+}
+.scMode i:last-child:before {
+  content: "♩";
+}
+.xu .scMode b {
+  font: 550 22px/52px Inter;
+  box-shadow: inset 0 0 0 1.5px #8883;
+  border-radius: 30px;
+  padding: 1px 22px;
+  color: #777;
+  transition: 0.22s 0.24s;
+}
+.scMode b:before {
+  content: "⠿";
+  margin-right: 16px;
+}
+.sc176:hover .scMode b {
+  background: #d4e7ff;
+  box-shadow: none;
+  color: #007bff;
+}
+.scCursor {
+  position: absolute;
+  left: 593px;
+  top: 418px;
+  z-index: 3;
+  transition: transform 0.5s cubic-bezier(0.2, 0.78, 0.2, 1);
+  filter: drop-shadow(0 4px 6px #1114);
+}
+.sc176:hover .scCursor {
+  transform: translate(-96px, -109px);
+}
+.scFolder {
+  width: 560px;
+  height: 373.33px;
+  display: grid;
+  place-items: center;
+  perspective: 620px;
+}
+.scFolder > div {
+  position: relative;
+  top: 4px;
+  width: 224px;
+  height: 187px;
+  filter: drop-shadow(0 8px 10px #2677a754);
+  transition: transform 0.44s cubic-bezier(0.17, 0.7, 0.18, 1.2);
+}
+.scFolder > div:hover {
+  transform: scale(1.03);
+}
+.scFolder i {
+  position: absolute;
+  width: 104px;
+  height: 126px;
+  background: #fff;
+  border-radius: 8px;
+  top: 30px;
+  left: 15px;
+  transform: rotate(6deg);
+  box-shadow: 0 1px 3px #1112;
+  transition: transform 0.5s;
+}
+.scFolder i:nth-of-type(2) {
+  left: 105px;
+}
+.scFolder i:nth-of-type(3) {
+  transform: rotate(-4deg);
+  left: 60px;
+  top: 24px;
+}
+.scFolder > div:hover i {
+  transform: translateY(-6px) rotate(8deg);
+}
+.scFolder > div:hover i:last-of-type {
+  transform: translateY(-8px) rotate(-7deg);
+}
+.scFolder span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 147px;
+  border-radius: 13px;
+  background: linear-gradient(#75d1f966, #289cd675 73%, #2f88bfea);
+  box-shadow: inset 0 1px 4px #fffa;
+  backdrop-filter: blur(8px);
+  transform-origin: bottom;
+  transition: transform 0.44s;
+}
+.scFolder > div:hover span {
+  transform: perspective(580px) rotateX(-16deg);
+}
+.scKeyboard {
+  position: absolute;
+  width: 953.33px;
+  height: 520px;
+  left: 50%;
+  translate: -50% 0;
+  display: grid;
+  place-items: center;
+}
+.scKeyboard:before,
+.scKeyboard:after {
+  content: "";
+  inset: 0 -24%;
+  position: absolute;
+  background:
+    radial-gradient(ellipse 18% 20% at 24% 102%, #41e7ff88, transparent),
+    radial-gradient(ellipse 22% 20% at 76% 102%, #7f8dff88, transparent),
+    radial-gradient(
+      ellipse 70% 27% at 40% 77%,
+      #ff7d7099,
+      #f87ee298,
+      transparent
+    );
+  filter: blur(20px);
+  animation: scColors 6s infinite alternate;
+}
+.scKeyboard:after {
+  background: radial-gradient(ellipse 19% 14% at 45% 99%, white, transparent);
+  animation-direction: alternate-reverse;
+}
+@keyframes scColors {
+  to {
+    transform: translateX(13%) scale(1.16);
+  }
+}
+.scKeyboard article {
+  display: flex;
+  align-items: center;
+  width: 452px;
+  height: 66px;
+  position: absolute;
+  top: 100px;
+  left: 250.33px;
+  border-radius: 36px;
+  background: linear-gradient(115deg, #fff1eb, #ffe7ec);
+  box-shadow:
+    0 0 7px 1px #ff7849,
+    0 0 28px #fe6c58aa,
+    inset 0 0 16px 6px white;
+  animation: scSwap 6s infinite alternate;
+  z-index: 2;
+}
+@keyframes scSwap {
+  to {
+    box-shadow:
+      0 0 6px 1px #ff2257,
+      0 0 33px #f48662bd,
+      inset 0 0 15px 4px white;
+  }
+}
+.scKeyboard article i {
+  margin: 0 14px 0 13px;
+  width: 41px;
+  height: 41px;
+  background: radial-gradient(ellipse at top, #ffc13e, #ff617c 65%, #f991ff);
+  border-radius: 50%;
+  box-shadow: inset 0 0 12px #fff9;
+}
+.xu .scKeyboard input {
+  border: none;
+  outline: none;
+  box-shadow: none;
+  background: none;
+  font: 400 20px/24px Inter;
+  color: #666;
+  width: 372.58px;
+  height: 24px;
+  padding: 0;
+  min-height: 0;
+}
+.scKeyboard input::placeholder {
+  color: #aaa;
+}
+.scKeyboard section {
+  position: absolute;
+  top: 191px;
+  width: 683px;
+  height: 274px;
+  box-shadow: 0 8px 24px #2221;
+  border-radius: 22px;
+  padding: 10px 12px;
+  background: #ffffff5e;
+  animation: scRise 0.9s ease-out 0.15s both;
+  z-index: 1;
+}
+@keyframes scRise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+.scKeyboard section div {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 5px;
+  height: 41px;
+}
+.scKeyboard section div:first-child {
+  height: 25px;
+  font-size: 10px;
+}
+.scKeyboard section span {
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  background: #fffc;
+  flex: 1;
+  border-radius: 8px;
+  color: #888;
+  box-shadow:
+    inset 0 0 0 1px #fff4,
+    0 1px 3px #0001;
+  transition: background 0.1s;
+}
+.scKeyboard section div:first-child span {
+  font-size: 10px;
+}
+.scKeyboard section div:last-child span {
+  font-size: 12px;
+}
+.scKeyboard
+  section
+  span:is(
+    [data-key="esc"],
+    [data-key="⌫"],
+    [data-key="⇥"],
+    [data-key="⇪"],
+    [data-key="⇧"]
+  ) {
+  flex: 1.55;
+}
+.scKeyboard section span[data-key="_"] {
+  flex: 5.5;
+}
+.scKeyboard section span[data-key="↩"] {
+  height: 87px;
+}
+.scKeyboard section div:nth-child(4) {
+  padding-right: 46px;
+}
+.scKeyboard section span[data-key="◯"]:before {
+  content: "◯";
+}
+.scKeyboard section .pressed {
+  background: #c7c9d3aa;
+}
+.xu .scInspect {
+  position: absolute;
+  inset: 0;
+  mask-image: radial-gradient(
+    ellipse 280px 205px at 51% 48%,
+    black 25%,
+    transparent 88%
+  );
+  font: 15px/19px Inter;
+}
+.scInspect article {
+  position: absolute;
+  top: 36px;
+  left: 318px;
+  transform: perspective(900px) rotateX(11deg) skewX(-6deg);
+  background: white;
+  width: 428px;
+  box-shadow:
+    0 1px 4px #1113,
+    0 16px 38px #1112;
+  border-radius: 12px;
+  padding: 12px;
+  color: #888;
+}
+.scInspect article:nth-child(2) {
+  top: 183px;
+  height: 174px;
+}
+.scInspect header,
+.scInspect footer,
+.scInspect article > div {
+  display: flex;
+  align-items: center;
+  color: #777;
+  gap: 10px;
+}
+.scInspect header {
+  height: 36px;
+}
+.scInspect header i:before {
+  content: "◎";
+  font-size: 19px;
+}
+.scInspect header b {
+  color: #222;
+}
+.scInspect header small {
+  display: block;
+  color: #888;
+  font-weight: 400;
+}
+.scInspect header em {
+  font: 500 14px Inter;
+  border-radius: 6px;
+  color: #2292ec;
+  background: #e8f5ff;
+  padding: 4px 8px;
+  margin-left: 80px;
+}
+.scInspect header em:before {
+  content: "";
+  display: inline-block;
+  border-radius: 50%;
+  width: 10px;
+  height: 10px;
+  border: 2px solid #acd4fa;
+  border-top-color: #328aff;
+  margin-right: 6px;
+  animation: scSpin 0.9s linear infinite;
+}
+@keyframes scSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.scInspect section {
+  font-size: 15px;
+  width: 300px;
+  padding: 14px 0;
+  min-height: 60px;
+}
+.scInspect:not(.composer) section:before {
+  content: "◈ ▣　";
+}
+.scInspect aside {
+  position: absolute;
+  left: 317px;
+  width: 420px;
+  border: 1px solid #398aff;
+  transform: skewX(-6deg);
+  animation: scMeasure 2.6s both;
+  background:
+    repeating-linear-gradient(135deg, #398aff33 0 1px, transparent 1px 5px)
+      top/100% 10px no-repeat,
+    repeating-linear-gradient(135deg, #398aff33 0 1px, transparent 1px 5px)
+      bottom/100% 10px no-repeat;
+}
+@keyframes scMeasure {
+  0%,
+  90% {
+    opacity: 0;
+  }
+  16%,
+  80% {
+    opacity: 1;
+  }
+}
+.scInspect aside > * {
+  position: absolute;
+  font: 11px/16px Inter !important;
+  color: white;
+  background: #4e8fff;
+  padding: 0 5px;
+  border-radius: 3px;
+  top: -20px;
+  left: 0;
+}
+.scInspect aside i:nth-child(2) {
+  top: -4px;
+  left: 62%;
+}
+.scInspect aside i:nth-child(3) {
+  top: 19px;
+  left: -4px;
+}
+.scInspect aside i:nth-child(4) {
+  top: auto;
+  bottom: -20px;
+  background: #ff595a;
+}
+.scInspect aside em {
+  top: auto;
+  bottom: -24px;
+  left: 63%;
+}
+.scInspect svg {
+  position: absolute;
+  left: 592px;
+  transition: top 0.4s;
+}
+.scInspect.composer {
+  mask-image: radial-gradient(
+    ellipse 255px 172px at 43% 42%,
+    #000b 24%,
+    transparent 98%
+  );
+}
+.scInspect.composer article {
+  left: 142px;
+  top: 3px;
+  transform: skewX(6deg);
+  width: 436px;
+}
+.scInspect.composer article:nth-child(2) {
+  top: 182px;
+}
+.scInspect.composer section {
+  width: 410px;
+}
+.scInspect.composer footer,
+.scInspect.composer article > div {
+  height: 46px;
+}
+.scInspect.composer footer small {
+  margin-left: auto;
+}
+.scInspect.composer b:before {
+  content: "＋　☜　";
+}
+.scInspect.composer article i:before {
+  content: "♩　↑";
+  margin-left: 178px;
+}
+.scInspect.composer aside {
+  left: 132px;
+  width: 447px;
+  transform: skewX(6deg);
+}
+.scInspect.composer aside > * {
+  left: auto;
+  right: 0;
+}
+.scInspect.composer aside i:nth-child(3) {
+  left: auto;
+}
+.scInspect.composer svg {
+  left: 467px;
+}
+
+.xu .sc181 {
+  background:
+    linear-gradient(0deg, #fff 0%, #fff5 25%, transparent 50%),
+    radial-gradient(
+      ellipse at 25% 60%,
+      #ff773a,
+      #fe928966 42%,
+      transparent 61%
+    ),
+    linear-gradient(160deg, #ffb29f, #f6746b 41%, #ffd6c8 75%, #f6a680);
+}
+.sc181:before {
+  position: absolute;
+  inset: -15%;
+  content: "";
+  background:
+    radial-gradient(ellipse at 40% 30%, #ff8f65bb, transparent 45%),
+    radial-gradient(ellipse at 75% 76%, #fee1e6aa, transparent 35%);
+  animation: scDrift 16s infinite alternate;
+}
+.scFlow {
+  position: absolute;
+  width: 894px;
+  height: 555px;
+  top: -17.5px;
+  mask: linear-gradient(black 73%, transparent 95%);
+}
+.scFlow article,
+.scFlow section {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 79px;
+  border-radius: 44px;
+  background: linear-gradient(#ff9b93bb, #fd705ea8);
+  border: 1px solid #ffffff30;
+  padding: 17px 12px 16px 78px;
+  width: 245px;
+  font: 18px/23px Inter;
+  letter-spacing: -0.02em;
+  color: white;
+  backdrop-filter: blur(18px);
+  transition:
+    background 0.4s,
+    color 0.4s;
+}
+.scFlow article,
+.scFlow section.hot {
+  background: linear-gradient(#fffc, #ffffff7d);
+  color: #313131;
+  box-shadow: 0 24px 29px #ad4c2d38;
+}
+.scFlow small {
+  display: block;
+  font-size: 16px;
+  opacity: 0.55;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.scFlow i {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  font: 34px Inter;
+  border-radius: 50%;
+  background: #ffffff4d;
+  box-shadow: inset 0 0 0 1px #fff3;
+}
+.scFlow i:before,
+.scModels i:before {
+  content: attr(data-symbol);
+}
+.scFlow article {
+  left: 68px;
+  top: 238px;
+  width: 320px;
+  text-align: right;
+  padding: 16px 78px 16px 29px;
+  animation: scHub 16s infinite;
+}
+.scFlow article i {
+  left: auto;
+  right: 10px;
+  background: #fff9;
+}
+.scFlow section.hot i {
+  background: #fff9;
+  color: #258fd5;
+}
+@keyframes scHub {
+  50% {
+    transform: translateY(4px) scale(1.015);
+  }
+}
+.scModels {
+  position: absolute;
+  left: 317px;
+  top: 95px;
+  width: 380px;
+  height: 389px;
+  background: white;
+  box-shadow:
+    0 0 0 1px #8882,
+    0 10px 40px #4442;
+  border-radius: 16px;
+  padding-top: 10px;
+  mask:
+    linear-gradient(black 53%, transparent 92%),
+    linear-gradient(to right, black 84%, transparent 99%);
+  mask-composite: intersect;
+}
+.scModels header {
+  font: 500 14px/30px Inter;
+  color: #888;
+  padding-left: 17px;
+}
+.scModels div {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  font: 450 16px Inter;
+  padding: 0 18px;
+  gap: 12px;
+  transition: background 0.2s;
+}
+.scModels i {
+  width: 19px;
+  font: 21px Inter;
+}
+.scModels .selected {
+  background: linear-gradient(90deg, #f9cbe97a, transparent);
+  box-shadow:
+    inset 0 1px #ff658e55,
+    inset 0 -1px #ff658e55;
+}
+.scModels .selected:after {
+  content: "✓";
+  margin-left: auto;
+  margin-right: 50px;
+}
+.scBranches {
+  position: relative;
+  width: 560px;
+  height: 373.33px;
+}
+.scBranches path:nth-child(2) {
+  animation: scWire 4.2s linear infinite;
+}
+@keyframes scWire {
+  0% {
+    stroke-dashoffset: 20;
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.5;
+  }
+  42%,
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+.scBranches i {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 86px;
+  height: 82px;
+  left: 100px;
+  top: 202px;
+  background: white;
+  border-radius: 18px;
+  border: 1px solid #e7edf3;
+  box-shadow:
+    0 5px #ecedf0,
+    0 9px 14px #0001;
+  animation: scBob 4.2s infinite;
+}
+.scBranches i:nth-of-type(2) {
+  width: 100px;
+  height: 96px;
+  left: 230px;
+  top: 186px;
+  animation-delay: 1.4s;
+  border-radius: 22px;
+  box-shadow:
+    0 5px #ecedf0,
+    -13px 23px 30px #f4493824,
+    11px 22px 28px #472eff21;
+}
+.scBranches i:last-child {
+  left: 374px;
+  animation-delay: 2.8s;
+}
+.scBranches u {
+  position: absolute;
+  top: 37px;
+  left: 27px;
+  height: 9px;
+  width: 21px;
+  border-radius: 7px;
+  transform-origin: 22px 11px;
+}
+.scBranches u:nth-child(even) {
+  width: 9px;
+  left: 39px;
+  top: 26px;
+  transform-origin: 10px 22px;
+}
+.scBranches em {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 43px;
+  border-radius: 4px;
+  border: 4px solid #191919;
+  transform: rotate(-4deg);
+  box-shadow: -3px 2px #151515;
+}
+.scBranches em:after {
+  content: "N";
+  font: bold 32px/34px Georgia;
+}
+@keyframes scBob {
+  0%,
+  32%,
+  100% {
+    transform: translateY(0);
+  }
+  22% {
+    transform: translateY(-6px);
+  }
+}
+.scProgress {
+  position: absolute;
+  top: 200px;
+  left: 272px;
+  width: 515px;
+  height: 82px;
+  padding: 11px 179px 11px 84px;
+  border-radius: 46px;
+  background: white;
+  box-shadow: 0 0 0 1px #8882;
+  mask: linear-gradient(to right, black 64%, transparent 90%);
+}
+.sc184:before {
+  content: "";
+  position: absolute;
+  width: 450px;
+  top: 257px;
+  height: 43px;
+  left: 284px;
+  filter: blur(27px);
+  background: linear-gradient(90deg, #79c2f177, #de9fde66);
+  animation: scDrift 9s infinite alternate;
+}
+.scProgress i {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  width: 57px;
+  height: 57px;
+  border-radius: 50%;
+  background: #f6f6f6;
+  display: grid;
+  grid-template-columns: repeat(3, 5px);
+  grid-auto-rows: 5px;
+  gap: 2px;
+  justify-content: center;
+  align-content: center;
+}
+.scProgress u {
+  background: #418aff;
+  border-radius: 1px;
+  animation: scBlink 1.2s infinite;
+}
+.xu .scProgress b {
+  font: 500 16px/23px Inter;
+}
+.scProgress small {
+  float: right;
+  color: #666;
+  font: 14px/23px Inter;
+}
+.scProgress section {
+  font-size: 14px;
+  color: #888;
+}
+.scProgress aside {
+  height: 5px;
+  margin-top: 7px;
+  background: #eee;
+  border-radius: 4px;
+}
+.scProgress span {
+  background: #333;
+  display: block;
+  height: 5px;
+  border-radius: 5px;
+  transition: width 0.6s;
+}
+.scProject {
+  width: 600px;
+  height: 426.64px;
+  position: relative;
+  mask: radial-gradient(
+    ellipse 300px 210px at center,
+    black 52%,
+    transparent 90%
+  );
+}
+.scProject article {
+  position: absolute;
+  font: 9px/13px Inter;
+  height: 72px;
+  width: 150px;
+  box-shadow:
+    0 0 0 1px #8881,
+    0 4px 6px #0001;
+  background: white;
+  border-radius: 9px;
+  padding: 11px;
+  white-space: nowrap;
+  animation: scFadeUp 0.45s both;
+}
+.scProject small {
+  display: block;
+  color: #888;
+  font-size: 6.5px;
+}
+.scProject footer {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 6px;
+}
+.scProject em {
+  padding: 0 3px;
+  color: #9e700b;
+  background: #ffc42a22;
+  border-radius: 8px;
+  font: 5px/11px Inter;
+}
+.scProject i {
+  display: block;
+  width: 14px;
+  height: 14px;
+  text-align: center;
+  box-shadow: 0 1px 4px #0002;
+  border-radius: 3px;
+  font: 11px Inter;
+}
+.scProject i:before {
+  content: "✣";
+}
+.scProject section {
+  position: absolute;
+  left: 69px;
+  top: 212px;
+  animation: scDrop 0.75s 3.4s both;
+}
+.scProject .scClient:before {
+  content: "";
+  display: block;
+  float: left;
+  width: 28px;
+  height: 28px;
+  background: radial-gradient(circle, #c78a62 25%, #fff4df 28%);
+  border-radius: 50%;
+  margin-right: 5px;
+}
+.scProject path {
+  animation: scDraw 0.6s both;
+}
+@keyframes scFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes scDraw {
+  from {
+    stroke-dashoffset: 100;
+  }
+}
+@keyframes scDrop {
+  from {
+    opacity: 0;
+    transform: translate(-90px, 96px) rotate(-6deg);
+  }
+}
+
+.scKeyboard:after,
+.scKeyboard:before,
+.sc181:before {
+  translate: var(--mx, 0) var(--my, 0);
+  transition: translate 0.35s;
+}
+.scKeyboard:after {
+  background:
+    radial-gradient(ellipse 18% 18% at 48% 100%, #fff 8%, transparent 92%),
+    radial-gradient(ellipse 20% 16% at 72% 101%, #7cfdfbcd, transparent);
+}
+.sc181:before {
+  background:
+    radial-gradient(ellipse at 48% 40%, #ff7026c7, transparent 45%),
+    radial-gradient(ellipse at 76% 68%, #ffbebece, transparent 41%);
+}
+.sc181:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(transparent 77%, white 99%);
+}
+.xu .scKeyboard section span {
+  font-weight: 400;
+  color: #92929c;
+}
+.scModels div {
+  transition: background 0.52s;
+}

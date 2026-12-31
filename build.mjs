@@ -61,6 +61,7 @@ write(
     read("examples/decision-demos.css", "utf8") +
     read("examples/experiment-widgets.css", "utf8") +
     read("examples/integration-widgets.css", "utf8") +
+    read("examples/scenes.css", "utf8") +
     read("examples/context-widgets.css", "utf8") +
     read("examples/agent-widgets.css", "utf8") +
     read("examples/card-flows.css", "utf8") +
