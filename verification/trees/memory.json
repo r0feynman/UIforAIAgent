@@ -1,0 +1,927 @@
+{
+  "rows": {
+    "url": "https://www.affectui.com/screens/agent-memory",
+    "browser": "149.0.7827.55",
+    "publicTime": "2026-12-31T08:04:55.284Z",
+    "localTime": "2026-12-31T08:07:33.948Z",
+    "tickDifferences": 9,
+    "elements": 481,
+    "steps": [
+      {
+        "event": "initial",
+        "focus": "",
+        "selected": [
+          "Saved",
+          "About you, 5 memories",
+          "Nothing goes out to clients on a Friday afternoon, From a decision, used",
+          "Northwind, 3 memories",
+          "Platform, 2 memories",
+          "Evalkit, 1 memory",
+          "Nothing goes out to clients on a Friday afternoon"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 1.99
+      },
+      {
+        "event": "row1",
+        "focus": "Lead with the decision, then the reasons – three lines or fewer, From the Thread, used",
+        "selected": [
+          "Saved",
+          "About you, 5 memories",
+          "Lead with the decision, then the reasons – three lines or fewer, From the Thread, used",
+          "Northwind, 3 memories",
+          "Platform, 2 memories",
+          "Evalkit, 1 memory",
+          "Lead with the decision, then the reasons – three lines or fewer"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 1.99
+      },
+      {
+        "event": "row2",
+        "focus": "Works from Vienna – times in CET, nothing booked before 9:00, You told it, used",
+        "selected": [
+          "Saved",
+          "About you, 5 memories",
+          "Works from Vienna – times in CET, nothing booked before 9:00, You told it, used",
+          "Northwind, 3 memories",
+          "Platform, 2 memories",
+          "Evalkit, 1 memory",
+          "Works from Vienna – times in CET, nothing booked before 9:00"
+        ],
+        "width": "380",
+        "elements": 26,
+        "max": 1.99
+      },
+      {
+        "event": "row4",
+        "focus": "Prices in euros with the sign after the number: 1 240 €, From writing-style.md, used",
+        "selected": [
+          "Saved",
+          "About you, 5 memories",
+          "Prices in euros with the sign after the number: 1 240 €, From writing-style.md, used",
+          "Northwind, 3 memories",
+          "Platform, 2 memories",
+          "Evalkit, 1 memory",
+          "Prices in euros with the sign after the number: 1 240 €"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 1.99
+      },
+      {
+        "event": "row5",
+        "focus": "Writes in British English – colour, organise, analyse, You told it, used",
+        "selected": [
+          "Saved",
+          "About you, 5 memories",
+          "Writes in British English – colour, organise, analyse, You told it, used",
+          "Northwind, 3 memories",
+          "Platform, 2 memories",
+          "Evalkit, 1 memory",
+          "Writes in British English – colour, organise, analyse"
+        ],
+        "width": "380",
+        "elements": 26,
+        "max": 1.99
+      },
+      {
+        "event": "row7",
+        "focus": "Priya Shah signs off on anything that reaches Northwind's customers, From the Thread, used",
+        "selected": [
+          "Saved",
+          "About you, 5 memories",
+          "Northwind, 3 memories",
+          "Priya Shah signs off on anything that reaches Northwind's customers, From the Thread, used",
+          "Platform, 2 memories",
+          "Evalkit, 1 memory",
+          "Priya Shah signs off on anything that reaches Northwind's customers"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 1.99
+      },
+      {
+        "event": "row8",
+        "focus": "Order events are JSON with a version field, From a decision, used",
+        "selected": [
+          "Saved",
+          "About you, 5 memories",
+          "Northwind, 3 memories",
+          "Order events are JSON with a version field, From a decision, used",
+          "Platform, 2 memories",
+          "Evalkit, 1 memory",
+          "Order events are JSON with a version field"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 1.99
+      },
+      {
+        "event": "row9",
+        "focus": "Their team opens the dashboard at 8:30 – the numbers are ready by 8:00, From the Thread, used",
+        "selected": [
+          "Saved",
+          "About you, 5 memories",
+          "Northwind, 3 memories",
+          "Their team opens the dashboard at 8:30 – the numbers are ready by 8:00, From the Thread, used",
+          "Platform, 2 memories",
+          "Evalkit, 1 memory",
+          "Their team opens the dashboard at 8:30 – the numbers are ready by 8:00"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 1.99
+      },
+      {
+        "event": "row11",
+        "focus": "Staging gets a deploy only once every test passes – no skipping, not even for a hotfix, You told it, used 15 times, last",
+        "selected": [
+          "Saved",
+          "About you, 5 memories",
+          "Northwind, 3 memories",
+          "Platform, 2 memories",
+          "Staging gets a deploy only once every test passes – no skipping, not even for a hotfix, You told it, used",
+          "Evalkit, 1 memory",
+          "Staging gets a deploy only once every test passes – no skipping, not even for a hotfix"
+        ],
+        "width": "380",
+        "elements": 26,
+        "max": 1.99
+      },
+      {
+        "event": "row12",
+        "focus": "Two clients still call API v1 – write to them before anything changes, From v1-traffic.csv, used twice, last 3 hours ago",
+        "selected": [
+          "Saved",
+          "About you, 5 memories",
+          "Northwind, 3 memories",
+          "Platform, 2 memories",
+          "Two clients still call API v1 – write to them before anything changes, From v1-traffic.csv, used twice, last 3 hours ago",
+          "Evalkit, 1 memory",
+          "Two clients still call API v1 – write to them before anything changes"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 1.99
+      },
+      {
+        "event": "row14",
+        "focus": "Scores show one decimal – 87.4, never 87.38, From a decision, used",
+        "selected": [
+          "Saved",
+          "About you, 5 memories",
+          "Northwind, 3 memories",
+          "Platform, 2 memories",
+          "Evalkit, 1 memory",
+          "Scores show one decimal – 87.4, never 87.38, From a decision, used",
+          "Scores show one decimal – 87.4, never 87.38"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 1.99
+      },
+      {
+        "event": "ArrowUp",
+        "focus": "Evalkit, 1 memory",
+        "selected": [
+          "Saved",
+          "About you, 5 memories",
+          "Northwind, 3 memories",
+          "Platform, 2 memories",
+          "Evalkit, 1 memory",
+          "Scores show one decimal – 87.4, never 87.38, From a decision, used",
+          "Scores show one decimal – 87.4, never 87.38"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 1.99
+      },
+      {
+        "event": "Home",
+        "focus": "About you, 5 memories",
+        "selected": [
+          "Saved",
+          "About you, 5 memories",
+          "Northwind, 3 memories",
+          "Platform, 2 memories",
+          "Evalkit, 1 memory",
+          "Scores show one decimal – 87.4, never 87.38, From a decision, used",
+          "Scores show one decimal – 87.4, never 87.38"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 1.99
+      },
+      {
+        "event": "End",
+        "focus": "Scores show one decimal – 87.4, never 87.38, From a decision, used",
+        "selected": [
+          "Saved",
+          "About you, 5 memories",
+          "Northwind, 3 memories",
+          "Platform, 2 memories",
+          "Evalkit, 1 memory",
+          "Scores show one decimal – 87.4, never 87.38, From a decision, used",
+          "Scores show one decimal – 87.4, never 87.38"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 1.99
+      },
+      {
+        "event": "ArrowLeft",
+        "focus": "Evalkit, 1 memory",
+        "selected": [
+          "Saved",
+          "About you, 5 memories",
+          "Northwind, 3 memories",
+          "Platform, 2 memories",
+          "Evalkit, 1 memory",
+          "Scores show one decimal – 87.4, never 87.38, From a decision, used",
+          "Scores show one decimal – 87.4, never 87.38"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 1.99
+      },
+      {
+        "event": "ArrowLeft",
+        "focus": "Evalkit, 1 memory",
+        "selected": [
+          "Saved",
+          "About you, 5 memories",
+          "Northwind, 3 memories",
+          "Platform, 2 memories",
+          "Scores show one decimal – 87.4, never 87.38"
+        ],
+        "width": "380",
+        "elements": 26,
+        "max": 1.99
+      },
+      {
+        "event": "ArrowRight",
+        "focus": "Evalkit, 1 memory",
+        "selected": [
+          "Saved",
+          "About you, 5 memories",
+          "Northwind, 3 memories",
+          "Platform, 2 memories",
+          "Evalkit, 1 memory",
+          "Scores show one decimal – 87.4, never 87.38, From a decision, used",
+          "Scores show one decimal – 87.4, never 87.38"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 1.99
+      },
+      {
+        "event": "Enter",
+        "focus": "Evalkit, 1 memory",
+        "selected": [
+          "Saved",
+          "About you, 5 memories",
+          "Northwind, 3 memories",
+          "Platform, 2 memories",
+          "Scores show one decimal – 87.4, never 87.38"
+        ],
+        "width": "380",
+        "elements": 26,
+        "max": 1.99
+      }
+    ]
+  },
+  "create": {
+    "url": "https://www.affectui.com/screens/agent-memory",
+    "browser": "149.0.7827.55",
+    "publicTime": "2026-12-31T08:04:55.332Z",
+    "localTime": "2026-12-31T08:07:33.963Z",
+    "tickDifferences": 2,
+    "elements": 245,
+    "steps": [
+      {
+        "event": "initial",
+        "focus": "",
+        "selected": [
+          "Saved",
+          "About you, 5 memories",
+          "Nothing goes out to clients on a Friday afternoon, From a decision, used",
+          "Northwind, 3 memories",
+          "Platform, 2 memories",
+          "Evalkit, 1 memory",
+          "Nothing goes out to clients on a Friday afternoon"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 1.99
+      },
+      {
+        "event": "Remember",
+        "focus": "Tell it something to remember…",
+        "selected": [
+          "Saved",
+          "Remember",
+          "About you, 5 memories",
+          "Nothing goes out to clients on a Friday afternoon, From a decision, used",
+          "Northwind, 3 memories",
+          "Platform, 2 memories",
+          "Evalkit, 1 memory",
+          "Nothing goes out to clients on a Friday afternoon"
+        ],
+        "width": "380",
+        "elements": 30,
+        "max": 2.02
+      },
+      {
+        "event": "filled",
+        "focus": "Tell it something to remember…",
+        "selected": [
+          "Saved",
+          "Remember",
+          "About you, 5 memories",
+          "Nothing goes out to clients on a Friday afternoon, From a decision, used",
+          "Northwind, 3 memories",
+          "Platform, 2 memories",
+          "Evalkit, 1 memory",
+          "Nothing goes out to clients on a Friday afternoon"
+        ],
+        "width": "380",
+        "elements": 30,
+        "max": 2.02
+      },
+      {
+        "event": "Enter",
+        "focus": "Tell it something to remember…",
+        "selected": [
+          "Saved",
+          "Remember",
+          "About you, 6 memories",
+          "Use short summaries, You told it, not used yet",
+          "Northwind, 3 memories",
+          "Platform, 2 memories",
+          "Evalkit, 1 memory",
+          "Use short summaries"
+        ],
+        "width": "380",
+        "elements": 30,
+        "max": 2.02
+      },
+      {
+        "event": "new",
+        "focus": "Tell it something to remember…",
+        "selected": [
+          "Saved",
+          "Remember",
+          "About you, 6 memories",
+          "Use short summaries, You told it, not used yet",
+          "Northwind, 3 memories",
+          "Platform, 2 memories",
+          "Evalkit, 1 memory",
+          "Use short summaries"
+        ],
+        "width": "380",
+        "elements": 30,
+        "max": 2.02
+      },
+      {
+        "event": "review",
+        "focus": "To review 2 , 2 waiting",
+        "selected": [
+          "To review 2 , 2 waiting",
+          "Remember",
+          "Northwind, 1 memory",
+          "Platform, 1 memory",
+          "Use short summaries"
+        ],
+        "width": "380",
+        "elements": 18,
+        "max": 2.39
+      },
+      {
+        "event": "choices",
+        "focus": "To review 2 , 2 waiting",
+        "selected": [
+          "To review 2 , 2 waiting",
+          "Remember",
+          "Northwind, 1 memory",
+          "Platform, 1 memory",
+          "Use short summaries"
+        ],
+        "width": "380",
+        "elements": 18,
+        "max": 2.39
+      },
+      {
+        "event": "keep",
+        "focus": "",
+        "selected": [
+          "To review 1 , 1 waiting",
+          "Remember",
+          "Platform, 1 memory",
+          "Wants a line in the Thread whenever staging is up, To review, From the Thread",
+          "Wants a line in the Thread whenever staging is up"
+        ],
+        "width": "380",
+        "elements": 19,
+        "max": 2.02
+      },
+      {
+        "event": "kept",
+        "focus": "",
+        "selected": [
+          "To review 1 , 1 waiting",
+          "Remember",
+          "Platform, 1 memory",
+          "Wants a line in the Thread whenever staging is up, To review, From the Thread",
+          "Wants a line in the Thread whenever staging is up"
+        ],
+        "width": "380",
+        "elements": 19,
+        "max": 2.02
+      },
+      {
+        "event": "skip",
+        "focus": "",
+        "selected": [
+          "To review",
+          "Remember",
+          "Memory"
+        ],
+        "width": "380",
+        "elements": 12,
+        "max": 2.02
+      },
+      {
+        "event": "finished",
+        "focus": "",
+        "selected": [
+          "To review",
+          "Remember",
+          "Memory"
+        ],
+        "width": "380",
+        "elements": 12,
+        "max": 2.02
+      }
+    ]
+  },
+  "edit": {
+    "url": "https://www.affectui.com/screens/agent-memory",
+    "browser": "149.0.7827.55",
+    "publicTime": "2026-12-31T08:04:55.284Z",
+    "localTime": "2026-12-31T08:07:33.953Z",
+    "tickDifferences": 6,
+    "elements": 361,
+    "steps": [
+      {
+        "event": "initial",
+        "focus": "",
+        "selected": [
+          "Saved",
+          "About you, 5 memories",
+          "Nothing goes out to clients on a Friday afternoon, From a decision, used",
+          "Northwind, 3 memories",
+          "Platform, 2 memories",
+          "Evalkit, 1 memory",
+          "Nothing goes out to clients on a Friday afternoon"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 1.99
+      },
+      {
+        "event": "scope",
+        "focus": "Everywhere",
+        "selected": [
+          "Saved",
+          "About you, 5 memories",
+          "Nothing goes out to clients on a Friday afternoon, From a decision, used",
+          "Northwind, 3 memories",
+          "Platform, 2 memories",
+          "Evalkit, 1 memory",
+          "Nothing goes out to clients on a Friday afternoon",
+          "Applies to: Everywhere",
+          "Everywhere"
+        ],
+        "width": "380",
+        "elements": 32,
+        "max": 2.6
+      },
+      {
+        "event": "ArrowDown",
+        "focus": "Northwind",
+        "selected": [
+          "Saved",
+          "About you, 5 memories",
+          "Nothing goes out to clients on a Friday afternoon, From a decision, used",
+          "Northwind, 3 memories",
+          "Platform, 2 memories",
+          "Evalkit, 1 memory",
+          "Nothing goes out to clients on a Friday afternoon",
+          "Applies to: Everywhere",
+          "Everywhere"
+        ],
+        "width": "380",
+        "elements": 32,
+        "max": 2.6
+      },
+      {
+        "event": "Enter",
+        "focus": "Applies to: Northwind",
+        "selected": [
+          "Saved",
+          "About you, 4 memories",
+          "Northwind, 4 memories",
+          "Nothing goes out to clients on a Friday afternoon, From a decision, used",
+          "Platform, 2 memories",
+          "Evalkit, 1 memory",
+          "Nothing goes out to clients on a Friday afternoon"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 1.99
+      },
+      {
+        "event": "moved",
+        "focus": "Applies to: Northwind",
+        "selected": [
+          "Saved",
+          "About you, 4 memories",
+          "Northwind, 4 memories",
+          "Nothing goes out to clients on a Friday afternoon, From a decision, used",
+          "Platform, 2 memories",
+          "Evalkit, 1 memory",
+          "Nothing goes out to clients on a Friday afternoon"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 1.99
+      },
+      {
+        "event": "Enter",
+        "focus": "",
+        "selected": [
+          "Saved",
+          "About you, 4 memories",
+          "Northwind, 4 memories",
+          "Don't email on Friday, From a decision, used",
+          "Platform, 2 memories",
+          "Evalkit, 1 memory",
+          "Don't email on Friday"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 1.99
+      },
+      {
+        "event": "edited",
+        "focus": "",
+        "selected": [
+          "Saved",
+          "About you, 4 memories",
+          "Northwind, 4 memories",
+          "Don't email on Friday, From a decision, used",
+          "Platform, 2 memories",
+          "Evalkit, 1 memory",
+          "Don't email on Friday"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 1.99
+      },
+      {
+        "event": "Forget",
+        "focus": "",
+        "selected": [
+          "Saved",
+          "About you, 4 memories",
+          "Northwind, 3 memories",
+          "Priya Shah signs off on anything that reaches Northwind's customers, From the Thread, used",
+          "Platform, 2 memories",
+          "Evalkit, 1 memory",
+          "Priya Shah signs off on anything that reaches Northwind's customers"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 1.99
+      },
+      {
+        "event": "Undo",
+        "focus": "",
+        "selected": [
+          "Saved",
+          "About you, 4 memories",
+          "Northwind, 4 memories",
+          "Don't email on Friday, From a decision, used",
+          "Platform, 2 memories",
+          "Evalkit, 1 memory",
+          "Don't email on Friday"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 1.99
+      },
+      {
+        "event": "restored",
+        "focus": "",
+        "selected": [
+          "Saved",
+          "About you, 4 memories",
+          "Northwind, 4 memories",
+          "Don't email on Friday, From a decision, used",
+          "Platform, 2 memories",
+          "Evalkit, 1 memory",
+          "Don't email on Friday"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 1.99
+      },
+      {
+        "event": "Home",
+        "focus": "Resize memory",
+        "selected": [
+          "Saved",
+          "About you, 4 memories",
+          "Northwind, 4 memories",
+          "Don't email on Friday, From a decision, used",
+          "Platform, 2 memories",
+          "Evalkit, 1 memory",
+          "Don't email on Friday"
+        ],
+        "width": "300",
+        "elements": 27,
+        "max": 1.99
+      },
+      {
+        "event": "End",
+        "focus": "Resize memory",
+        "selected": [
+          "Saved",
+          "About you, 4 memories",
+          "Northwind, 4 memories",
+          "Don't email on Friday, From a decision, used",
+          "Platform, 2 memories",
+          "Evalkit, 1 memory",
+          "Don't email on Friday"
+        ],
+        "width": "520",
+        "elements": 27,
+        "max": 1.99
+      },
+      {
+        "event": "reset",
+        "focus": "Resize memory",
+        "selected": [
+          "Saved",
+          "About you, 4 memories",
+          "Northwind, 4 memories",
+          "Don't email on Friday, From a decision, used",
+          "Platform, 2 memories",
+          "Evalkit, 1 memory",
+          "Don't email on Friday"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 1.99
+      }
+    ]
+  },
+  "review": {
+    "url": "https://www.affectui.com/screens/agent-memory",
+    "browser": "149.0.7827.55",
+    "publicTime": "2026-12-31T08:04:55.376Z",
+    "localTime": "2026-12-31T08:07:33.952Z",
+    "tickDifferences": 0,
+    "elements": 132,
+    "steps": [
+      {
+        "event": "initial",
+        "focus": "",
+        "selected": [
+          "Saved",
+          "About you, 5 memories",
+          "Nothing goes out to clients on a Friday afternoon, From a decision, used",
+          "Northwind, 3 memories",
+          "Platform, 2 memories",
+          "Evalkit, 1 memory",
+          "Nothing goes out to clients on a Friday afternoon"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 1.99
+      },
+      {
+        "event": "review",
+        "focus": "To review 2 , 2 waiting",
+        "selected": [
+          "To review 2 , 2 waiting",
+          "Northwind, 1 memory",
+          "Platform, 1 memory",
+          "Nothing goes out to clients on a Friday afternoon"
+        ],
+        "width": "380",
+        "elements": 16,
+        "max": 2.39
+      },
+      {
+        "event": "choice",
+        "focus": "Priya is away until Nov 17 – her questions go to Tom Becker meanwhile, To review, From the Thread",
+        "selected": [
+          "To review 2 , 2 waiting",
+          "Northwind, 1 memory",
+          "Priya is away until Nov 17 – her questions go to Tom Becker meanwhile, To review, From the Thread",
+          "Platform, 1 memory",
+          "Priya is away until Nov 17 – her questions go to Tom Becker meanwhile"
+        ],
+        "width": "380",
+        "elements": 17,
+        "max": 2.39
+      },
+      {
+        "event": "pending",
+        "focus": "Priya is away until Nov 17 – her questions go to Tom Becker meanwhile, To review, From the Thread",
+        "selected": [
+          "To review 2 , 2 waiting",
+          "Northwind, 1 memory",
+          "Priya is away until Nov 17 – her questions go to Tom Becker meanwhile, To review, From the Thread",
+          "Platform, 1 memory",
+          "Priya is away until Nov 17 – her questions go to Tom Becker meanwhile"
+        ],
+        "width": "380",
+        "elements": 17,
+        "max": 2.39
+      },
+      {
+        "event": "first",
+        "focus": "",
+        "selected": [
+          "To review 1 , 1 waiting",
+          "Platform, 1 memory",
+          "Wants a line in the Thread whenever staging is up, To review, From the Thread",
+          "Wants a line in the Thread whenever staging is up"
+        ],
+        "width": "380",
+        "elements": 16,
+        "max": 1.93
+      },
+      {
+        "event": "second",
+        "focus": "",
+        "selected": [
+          "To review",
+          "Memory"
+        ],
+        "width": "380",
+        "elements": 9,
+        "max": 1.87
+      },
+      {
+        "event": "Undo",
+        "focus": "",
+        "selected": [
+          "To review 1 , 1 waiting",
+          "Platform, 1 memory",
+          "Wants a line in the Thread whenever staging is up, To review, From the Thread",
+          "Wants a line in the Thread whenever staging is up"
+        ],
+        "width": "380",
+        "elements": 15,
+        "max": 1.93
+      },
+      {
+        "event": "Escape",
+        "focus": "",
+        "selected": [
+          "To review 1 , 1 waiting",
+          "Platform, 1 memory",
+          "Wants a line in the Thread whenever staging is up, To review, From the Thread",
+          "Wants a line in the Thread whenever staging is up"
+        ],
+        "width": "380",
+        "elements": 15,
+        "max": 1.93
+      }
+    ]
+  },
+  "search": {
+    "url": "https://www.affectui.com/screens/agent-memory",
+    "browser": "149.0.7827.55",
+    "publicTime": "2026-12-31T08:04:54.899Z",
+    "localTime": "2026-12-31T08:07:33.951Z",
+    "tickDifferences": 2,
+    "elements": 164,
+    "steps": [
+      {
+        "event": "initial",
+        "focus": "",
+        "selected": [
+          "Saved",
+          "About you, 5 memories",
+          "Nothing goes out to clients on a Friday afternoon, From a decision, used",
+          "Northwind, 3 memories",
+          "Platform, 2 memories",
+          "Evalkit, 1 memory",
+          "Nothing goes out to clients on a Friday afternoon"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 1.99
+      },
+      {
+        "event": "north",
+        "focus": "Search memory",
+        "selected": [
+          "Saved",
+          "Northwind, 3 memories",
+          "Nothing goes out to clients on a Friday afternoon"
+        ],
+        "width": "380",
+        "elements": 16,
+        "max": 1.99
+      },
+      {
+        "event": "none",
+        "focus": "Search memory",
+        "selected": [
+          "Saved",
+          "Nothing goes out to clients on a Friday afternoon"
+        ],
+        "width": "380",
+        "elements": 13,
+        "max": 2.89
+      },
+      {
+        "event": "Escape",
+        "focus": "Search memory",
+        "selected": [
+          "Saved",
+          "About you, 5 memories",
+          "Nothing goes out to clients on a Friday afternoon, From a decision, used",
+          "Northwind, 3 memories",
+          "Platform, 2 memories",
+          "Evalkit, 1 memory",
+          "Nothing goes out to clients on a Friday afternoon"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 1.99
+      },
+      {
+        "event": "Escape",
+        "focus": "",
+        "selected": [
+          "Saved",
+          "About you, 5 memories",
+          "Nothing goes out to clients on a Friday afternoon, From a decision, used",
+          "Northwind, 3 memories",
+          "Platform, 2 memories",
+          "Evalkit, 1 memory",
+          "Nothing goes out to clients on a Friday afternoon"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 1.99
+      },
+      {
+        "event": "focus",
+        "focus": "Nothing goes out to clients on a Friday afternoon, From a decision, used",
+        "selected": [
+          "Saved",
+          "About you, 5 memories",
+          "Nothing goes out to clients on a Friday afternoon, From a decision, used",
+          "Northwind, 3 memories",
+          "Platform, 2 memories",
+          "Evalkit, 1 memory",
+          "Nothing goes out to clients on a Friday afternoon"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 1.99
+      },
+      {
+        "event": "focusagain",
+        "focus": "Nothing goes out to clients on a Friday afternoon, From a decision, used",
+        "selected": [
+          "Saved",
+          "About you, 5 memories",
+          "Nothing goes out to clients on a Friday afternoon, From a decision, used",
+          "Northwind, 3 memories",
+          "Platform, 2 memories",
+          "Evalkit, 1 memory",
+          "Nothing goes out to clients on a Friday afternoon"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 1.99
+      },
+      {
+        "event": "open",
+        "route": "inbox",
+        "max": 0
+      }
+    ]
+  }
+}
