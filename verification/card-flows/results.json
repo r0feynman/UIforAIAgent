@@ -1,7 +1,7 @@
 {
   "73": {
     "url": "https://www.affectui.com/components/breakdown-chart",
-    "when": "2026-12-31T08:53:20.881Z",
+    "when": "2026-12-31T08:56:19.583Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,
@@ -141,7 +141,7 @@
   },
   "74": {
     "url": "https://www.affectui.com/components/cache-flow",
-    "when": "2026-12-31T08:53:20.882Z",
+    "when": "2026-12-31T08:56:19.584Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,
@@ -151,7 +151,7 @@
       894,
       588
     ],
-    "pixelDifference": 10.2,
+    "pixelDifference": 9.98,
     "controls": 9,
     "maxDelta": 0.5,
     "observations": 17,
@@ -304,7 +304,7 @@
   },
   "75": {
     "url": "https://www.affectui.com/components/calendar",
-    "when": "2026-12-31T08:53:37.620Z",
+    "when": "2026-12-31T08:56:19.584Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,
@@ -318,7 +318,13 @@
     "controls": 20,
     "maxDelta": 1,
     "observations": 12,
-    "offstageHits": [],
+    "offstageHits": [
+      [
+        "Join",
+        null,
+        false
+      ]
+    ],
     "changedLabels": [],
     "checks": {
       "today": true,
@@ -479,7 +485,7 @@
   },
   "76": {
     "url": "https://www.affectui.com/components/case-model",
-    "when": "2026-12-31T08:53:37.621Z",
+    "when": "2026-12-31T08:56:22.317Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,
@@ -489,7 +495,7 @@
       894,
       640
     ],
-    "pixelDifference": 8.3,
+    "pixelDifference": 8.92,
     "controls": 19,
     "maxDelta": 2.34,
     "observations": 15,
@@ -650,7 +656,7 @@
   },
   "77": {
     "url": "https://www.affectui.com/components/chat-composer",
-    "when": "2026-12-31T08:53:23.268Z",
+    "when": "2026-12-31T08:56:22.433Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,
@@ -758,7 +764,7 @@
   },
   "78": {
     "url": "https://www.affectui.com/components/cited-answer",
-    "when": "2026-12-31T08:53:24.849Z",
+    "when": "2026-12-31T08:56:23.554Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,
@@ -768,7 +774,7 @@
       894,
       740
     ],
-    "pixelDifference": 6.89,
+    "pixelDifference": 6.9,
     "controls": 15,
     "maxDelta": 0.48,
     "observations": 15,
@@ -901,7 +907,7 @@
   },
   "79": {
     "url": "https://www.affectui.com/components/collaboration-stream",
-    "when": "2026-12-31T08:53:37.622Z",
+    "when": "2026-12-31T08:56:23.647Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,
@@ -1058,7 +1064,7 @@
   },
   "80": {
     "url": "https://www.affectui.com/components/combobox",
-    "when": "2026-12-31T08:53:25.692Z",
+    "when": "2026-12-31T08:56:24.178Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,

@@ -1,0 +1,2074 @@
+{
+  "browser": "149.0.7827.55",
+  "url": "https://www.affectui.com/components/mail-compose",
+  "controls": [
+    {
+      "name": "Lena Hoffmann",
+      "public": [
+        241,
+        110,
+        133.09,
+        28
+      ],
+      "local": [
+        241,
+        110,
+        133.08,
+        28
+      ],
+      "diff": 0.01
+    },
+    {
+      "name": "Noah Bennett Mara Lindqvist Add",
+      "public": [
+        241,
+        144,
+        472,
+        28
+      ],
+      "local": [
+        241,
+        144,
+        472,
+        28
+      ],
+      "diff": 0
+    },
+    {
+      "name": "Noah Bennett",
+      "public": [
+        241,
+        144,
+        122.73,
+        28
+      ],
+      "local": [
+        241,
+        144,
+        122.72,
+        28
+      ],
+      "diff": 0.01
+    },
+    {
+      "name": "Remove Noah Bennett",
+      "public": [
+        339.73,
+        148,
+        20,
+        20
+      ],
+      "local": [
+        339.72,
+        148,
+        20,
+        20
+      ],
+      "diff": 0.01
+    },
+    {
+      "name": "Mara Lindqvist",
+      "public": [
+        369.73,
+        144,
+        129.75,
+        28
+      ],
+      "local": [
+        369.72,
+        144,
+        129.75,
+        28
+      ],
+      "diff": 0.01
+    },
+    {
+      "name": "Remove Mara Lindqvist",
+      "public": [
+        475.48,
+        148,
+        20,
+        20
+      ],
+      "local": [
+        475.47,
+        148,
+        20,
+        20
+      ],
+      "diff": 0.01
+    },
+    {
+      "name": "Add",
+      "public": [
+        505.48,
+        144,
+        58.89,
+        28
+      ],
+      "local": [
+        505.47,
+        144,
+        59,
+        28
+      ],
+      "diff": 0.11
+    },
+    {
+      "name": "Message",
+      "public": [
+        183,
+        236,
+        528,
+        168
+      ],
+      "local": [
+        183,
+        236,
+        528,
+        168
+      ],
+      "diff": 0
+    },
+    {
+      "name": "Attach a file",
+      "public": [
+        179,
+        422,
+        28,
+        28
+      ],
+      "local": [
+        179,
+        422,
+        28,
+        28
+      ],
+      "diff": 0
+    },
+    {
+      "name": "AI",
+      "public": [
+        213,
+        422,
+        191.38,
+        28
+      ],
+      "local": [
+        213,
+        422,
+        191.38,
+        28
+      ],
+      "diff": 0
+    },
+    {
+      "name": "Writing the intro… – Outreach writer",
+      "public": [
+        215,
+        424,
+        146.38,
+        24
+      ],
+      "local": [
+        215,
+        424,
+        146.38,
+        24
+      ],
+      "diff": 0
+    },
+    {
+      "name": "Model: Opus 5.5",
+      "public": [
+        362.38,
+        424,
+        40,
+        24
+      ],
+      "local": [
+        362.38,
+        424,
+        40,
+        24
+      ],
+      "diff": 0
+    },
+    {
+      "name": "Discard",
+      "public": [
+        569.61,
+        422,
+        67.5,
+        28
+      ],
+      "local": [
+        569.63,
+        422,
+        67.5,
+        28
+      ],
+      "diff": 0.02
+    },
+    {
+      "name": "Send",
+      "public": [
+        643.11,
+        422,
+        71.89,
+        28
+      ],
+      "local": [
+        643.13,
+        422,
+        71.88,
+        28
+      ],
+      "diff": 0.02
+    }
+  ],
+  "paths": [
+    {
+      "time": [
+        "2026-12-31T08:51:03.701Z",
+        "2026-12-31T08:55:07.089Z"
+      ],
+      "steps": [
+        {
+          "action": "initial",
+          "focus": "",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              true
+            ],
+            [
+              "Send",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "ready",
+          "focus": "",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Draft with AI",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              false
+            ],
+            [
+              "Send",
+              false
+            ]
+          ]
+        },
+        {
+          "action": "Send",
+          "focus": "",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Draft with AI",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              false
+            ],
+            [
+              "Sent",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "after",
+          "focus": "",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Draft with AI",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              false
+            ],
+            [
+              "Sent",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "later",
+          "focus": "",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Draft with AI",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              false
+            ],
+            [
+              "Sent",
+              true
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "time": [
+        "2026-12-31T08:51:03.681Z",
+        "2026-12-31T08:55:07.105Z"
+      ],
+      "steps": [
+        {
+          "action": "initial",
+          "focus": "",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              true
+            ],
+            [
+              "Send",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "ready",
+          "focus": "",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Draft with AI",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              false
+            ],
+            [
+              "Send",
+              false
+            ]
+          ]
+        },
+        {
+          "action": "Discard",
+          "focus": "Discard",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Draft with AI",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              false
+            ],
+            [
+              "Send",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "after",
+          "focus": "Discard",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Draft with AI",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              false
+            ],
+            [
+              "Send",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "later",
+          "focus": "Discard",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Draft with AI",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              false
+            ],
+            [
+              "Send",
+              true
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "time": [
+        "2026-12-31T08:51:03.695Z",
+        "2026-12-31T08:55:07.086Z"
+      ],
+      "steps": [
+        {
+          "action": "initial",
+          "focus": "",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              true
+            ],
+            [
+              "Send",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "ready",
+          "focus": "",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Draft with AI",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              false
+            ],
+            [
+              "Send",
+              false
+            ]
+          ]
+        },
+        {
+          "action": "Draft with AI",
+          "focus": "",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              true
+            ],
+            [
+              "Send",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "after",
+          "focus": "",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              true
+            ],
+            [
+              "Send",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "later",
+          "focus": "",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              true
+            ],
+            [
+              "Send",
+              true
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "time": [
+        "2026-12-31T08:52:06.600Z",
+        "2026-12-31T08:55:07.090Z"
+      ],
+      "steps": [
+        {
+          "action": "initial",
+          "focus": "",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              true
+            ],
+            [
+              "Send",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "ready",
+          "focus": "",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Draft with AI",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              false
+            ],
+            [
+              "Send",
+              false
+            ]
+          ]
+        },
+        {
+          "action": "remove",
+          "focus": "Add",
+          "result": [
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Draft with AI",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              false
+            ],
+            [
+              "Send",
+              false
+            ]
+          ]
+        },
+        {
+          "action": "changed",
+          "focus": "Add",
+          "result": [
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Draft with AI",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              false
+            ],
+            [
+              "Send",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "time": [
+        "2026-12-31T08:51:03.708Z",
+        "2026-12-31T08:55:07.115Z"
+      ],
+      "steps": [
+        {
+          "action": "initial",
+          "focus": "",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              true
+            ],
+            [
+              "Send",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "Add",
+          "focus": "Email or name",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              true
+            ],
+            [
+              "Send",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "filtered",
+          "focus": "Email or name",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              true
+            ],
+            [
+              "Send",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "ArrowDown",
+          "focus": "Email or name",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              true
+            ],
+            [
+              "Send",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "Enter",
+          "focus": "Email or name",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Remove Jonas Weber",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              true
+            ],
+            [
+              "Send",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "selected",
+          "focus": "Email or name",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Remove Jonas Weber",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              true
+            ],
+            [
+              "Send",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "Done",
+          "focus": "Add",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Remove Jonas Weber",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              true
+            ],
+            [
+              "Send",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "done",
+          "focus": "Add",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Remove Jonas Weber",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              true
+            ],
+            [
+              "Send",
+              true
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "time": [
+        "2026-12-31T08:51:03.682Z",
+        "2026-12-31T08:55:07.102Z"
+      ],
+      "steps": [
+        {
+          "action": "initial",
+          "focus": "",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              true
+            ],
+            [
+              "Send",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "model",
+          "focus": "Opus 5.5",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              true
+            ],
+            [
+              "Send",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "ArrowDown",
+          "focus": "Sonnet 5.5",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              true
+            ],
+            [
+              "Send",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "End",
+          "focus": "Sonnet 5.5",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              true
+            ],
+            [
+              "Send",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "Home",
+          "focus": "Sonnet 5.5",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              true
+            ],
+            [
+              "Send",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "Enter",
+          "focus": "Model: Sonnet 5.5",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Model: Sonnet 5.5",
+              false
+            ],
+            [
+              "Discard",
+              true
+            ],
+            [
+              "Send",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "selected",
+          "focus": "Model: Sonnet 5.5",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Model: Sonnet 5.5",
+              false
+            ],
+            [
+              "Discard",
+              true
+            ],
+            [
+              "Send",
+              true
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "time": [
+        "2026-12-31T08:43:28.275Z",
+        "2026-12-31T08:55:07.109Z"
+      ],
+      "steps": [
+        {
+          "action": "initial",
+          "focus": "",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              true
+            ],
+            [
+              "Send",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "auto1",
+          "focus": "",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              true
+            ],
+            [
+              "Send",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "auto2",
+          "focus": "",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              true
+            ],
+            [
+              "Send",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "auto3",
+          "focus": "",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              true
+            ],
+            [
+              "Send",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "auto4",
+          "focus": "",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              true
+            ],
+            [
+              "Send",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "auto5",
+          "focus": "",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              true
+            ],
+            [
+              "Send",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "auto6",
+          "focus": "",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Draft with AI",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              false
+            ],
+            [
+              "Send",
+              false
+            ]
+          ]
+        },
+        {
+          "action": "auto7",
+          "focus": "",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Draft with AI",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              false
+            ],
+            [
+              "Send",
+              false
+            ]
+          ]
+        },
+        {
+          "action": "auto8",
+          "focus": "",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Draft with AI",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              false
+            ],
+            [
+              "Send",
+              false
+            ]
+          ]
+        },
+        {
+          "action": "auto9",
+          "focus": "",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Draft with AI",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              false
+            ],
+            [
+              "Send",
+              false
+            ]
+          ]
+        },
+        {
+          "action": "auto10",
+          "focus": "",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Draft with AI",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              false
+            ],
+            [
+              "Send",
+              false
+            ]
+          ]
+        },
+        {
+          "action": "auto11",
+          "focus": "",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              true
+            ],
+            [
+              "Send",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "auto12",
+          "focus": "",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              true
+            ],
+            [
+              "Send",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "auto13",
+          "focus": "",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              true
+            ],
+            [
+              "Send",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "auto14",
+          "focus": "",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              true
+            ],
+            [
+              "Send",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "auto15",
+          "focus": "",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              true
+            ],
+            [
+              "Send",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "auto16",
+          "focus": "",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              true
+            ],
+            [
+              "Send",
+              true
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "time": [
+        "2026-12-31T08:43:28.276Z",
+        "2026-12-31T08:55:07.123Z"
+      ],
+      "steps": [
+        {
+          "action": "initial",
+          "focus": "",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              true
+            ],
+            [
+              "Send",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "Lena",
+          "focus": "Lena Hoffmann",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              true
+            ],
+            [
+              "Send",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "showLena",
+          "focus": "Lena Hoffmann",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              true
+            ],
+            [
+              "Send",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "Escape",
+          "focus": "Lena Hoffmann",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              true
+            ],
+            [
+              "Send",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "Noah",
+          "focus": "Noah Bennett",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              true
+            ],
+            [
+              "Send",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "showNoah",
+          "focus": "Noah Bennett",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              true
+            ],
+            [
+              "Send",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "Escape",
+          "focus": "Noah Bennett",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              true
+            ],
+            [
+              "Send",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "Add",
+          "focus": "Email or name",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              true
+            ],
+            [
+              "Send",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "showAdd",
+          "focus": "Email or name",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              true
+            ],
+            [
+              "Send",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "Escape",
+          "focus": "Add",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              true
+            ],
+            [
+              "Send",
+              true
+            ]
+          ],
+          "local": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Draft with AI",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              false
+            ],
+            [
+              "Send",
+              false
+            ]
+          ]
+        },
+        {
+          "action": "Model",
+          "focus": "Opus 5.5",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Draft with AI",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              false
+            ],
+            [
+              "Send",
+              false
+            ]
+          ]
+        },
+        {
+          "action": "showModel",
+          "focus": "Opus 5.5",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Draft with AI",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              false
+            ],
+            [
+              "Send",
+              false
+            ]
+          ]
+        },
+        {
+          "action": "Escape",
+          "focus": "Model: Opus 5.5",
+          "result": [
+            [
+              "Remove Noah Bennett",
+              false
+            ],
+            [
+              "Remove Mara Lindqvist",
+              false
+            ],
+            [
+              "Draft with AI",
+              false
+            ],
+            [
+              "Model: Opus 5.5",
+              false
+            ],
+            [
+              "Discard",
+              false
+            ],
+            [
+              "Send",
+              false
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
