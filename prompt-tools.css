@@ -458,3 +458,9 @@
 .ptEntry > button {
   padding-right: 26px;
 }
+.ptEntry:has(form) {
+  padding-right: 10px;
+}
+.xu .ptDemo .ptEntry input {
+  height: 26px;
+}

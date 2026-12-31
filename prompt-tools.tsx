@@ -335,7 +335,7 @@ function History() {
             className="ptEntry"
             style={{
               paddingLeft:
-                48.5 + (versions === 1 ? 0 : versions === 2 ? 7.5 : 21.5),
+                42.1 + (versions === 1 ? 0 : versions === 2 ? 13.9 : 27.9),
               opacity: active || edit === j ? 1 : 0.5,
             }}
           >
