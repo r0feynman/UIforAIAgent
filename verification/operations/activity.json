@@ -1,0 +1,455 @@
+{
+  "rows": {
+    "url": "https://www.affectui.com/screens/agent-activity",
+    "browser": "149.0.7827.55",
+    "publicTime": "2026-12-31T07:55:33.203Z",
+    "localTime": "2026-12-31T07:55:33.204Z",
+    "elements": 305,
+    "steps": [
+      {
+        "event": "initial",
+        "focus": "",
+        "selected": [
+          "All 9",
+          "Sent the weekly update to Priya Shah, in Gmail, for Weekly update, You approved",
+          "Sent the weekly update to Priya Shah"
+        ],
+        "width": "400",
+        "elements": 26,
+        "max": 2.27
+      },
+      {
+        "event": "Refunded 38",
+        "focus": "Refunded 38 € to Hannah Kim, in Stripe, for Billing webhooks, On its own",
+        "selected": [
+          "All 9",
+          "Refunded 38 € to Hannah Kim, in Stripe, for Billing webhooks, On its own",
+          "Refunded 38 € to Hannah Kim"
+        ],
+        "width": "400",
+        "elements": 25,
+        "max": 2.27
+      },
+      {
+        "event": "Posted the staging",
+        "focus": "Posted the staging link in #platform, in Slack, for Billing webhooks, On its own",
+        "selected": [
+          "All 9",
+          "Posted the staging link in #platform, in Slack, for Billing webhooks, On its own",
+          "Posted the staging link in #platform"
+        ],
+        "width": "400",
+        "elements": 26,
+        "max": 2.27
+      },
+      {
+        "event": "Opened pull request",
+        "focus": "Opened pull request #482 – Retry failed billing webhooks, in GitHub, for Billing webhooks, On its own",
+        "selected": [
+          "All 9",
+          "Opened pull request #482 – Retry failed billing webhooks, in GitHub, for Billing webhooks, On its own",
+          "Opened pull request #482 – Retry failed billing webhooks"
+        ],
+        "width": "400",
+        "elements": 26,
+        "max": 2.27
+      },
+      {
+        "event": "Booked a review",
+        "focus": "Booked a review call with Tom Becker for Thursday 10:30, in Google Calendar, for Onboarding emails, You approved",
+        "selected": [
+          "All 9",
+          "Booked a review call with Tom Becker for Thursday 10:30, in Google Calendar, for Onboarding emails, You approved",
+          "Booked a review call with Tom Becker for Thursday 10:30"
+        ],
+        "width": "400",
+        "elements": 26,
+        "max": 2.27
+      },
+      {
+        "event": "Created “Northwind",
+        "focus": "Created “Northwind – ingest design” in Clients, in Google Drive, for Ingest pipeline, On its own",
+        "selected": [
+          "All 9",
+          "Created “Northwind – ingest design” in Clients, in Google Drive, for Ingest pipeline, On its own",
+          "Created “Northwind – ingest design” in Clients"
+        ],
+        "width": "400",
+        "elements": 26,
+        "max": 2.27
+      },
+      {
+        "event": "Merged #479",
+        "focus": "Merged #479 – Move our apps to API v2, in GitHub, for API migration, You approved",
+        "selected": [
+          "All 9",
+          "Merged #479 – Move our apps to API v2, in GitHub, for API migration, You approved",
+          "Merged #479 – Move our apps to API v2"
+        ],
+        "width": "400",
+        "elements": 25,
+        "max": 2.27
+      },
+      {
+        "event": "Sent an invoice",
+        "focus": "Sent an invoice reminder to Lumen Studio, in Gmail, for Billing webhooks, You approved, Undone",
+        "selected": [
+          "All 9",
+          "Sent an invoice reminder to Lumen Studio, in Gmail, for Billing webhooks, You approved, Undone",
+          "Sent an invoice reminder to Lumen Studio"
+        ],
+        "width": "400",
+        "elements": 25,
+        "max": 2.27
+      },
+      {
+        "event": "Asked Tom",
+        "focus": "Asked Tom Becker for the staging keys, in Slack, for Billing webhooks, You approved",
+        "selected": [
+          "All 9",
+          "Asked Tom Becker for the staging keys, in Slack, for Billing webhooks, You approved",
+          "Asked Tom Becker for the staging keys"
+        ],
+        "width": "400",
+        "elements": 25,
+        "max": 2.27
+      },
+      {
+        "event": "ArrowUp",
+        "focus": "Sent an invoice reminder to Lumen Studio, in Gmail, for Billing webhooks, You approved, Undone",
+        "selected": [
+          "All 9",
+          "Asked Tom Becker for the staging keys, in Slack, for Billing webhooks, You approved",
+          "Asked Tom Becker for the staging keys"
+        ],
+        "width": "400",
+        "elements": 25,
+        "max": 2.27
+      },
+      {
+        "event": "Home",
+        "focus": "Sent an invoice reminder to Lumen Studio, in Gmail, for Billing webhooks, You approved, Undone",
+        "selected": [
+          "All 9",
+          "Asked Tom Becker for the staging keys, in Slack, for Billing webhooks, You approved",
+          "Asked Tom Becker for the staging keys"
+        ],
+        "width": "400",
+        "elements": 25,
+        "max": 2.27
+      },
+      {
+        "event": "Enter",
+        "focus": "Sent an invoice reminder to Lumen Studio, in Gmail, for Billing webhooks, You approved, Undone",
+        "selected": [
+          "All 9",
+          "Sent an invoice reminder to Lumen Studio, in Gmail, for Billing webhooks, You approved, Undone",
+          "Sent an invoice reminder to Lumen Studio"
+        ],
+        "width": "400",
+        "elements": 25,
+        "max": 2.27
+      }
+    ]
+  },
+  "panel": {
+    "url": "https://www.affectui.com/screens/agent-activity",
+    "browser": "149.0.7827.55",
+    "publicTime": "2026-12-31T07:55:43.161Z",
+    "localTime": "2026-12-31T07:55:43.160Z",
+    "elements": 263,
+    "steps": [
+      {
+        "event": "initial",
+        "focus": "",
+        "selected": [
+          "All 9",
+          "Sent the weekly update to Priya Shah, in Gmail, for Weekly update, You approved",
+          "Sent the weekly update to Priya Shah"
+        ],
+        "width": "400",
+        "elements": 26,
+        "max": 2.27
+      },
+      {
+        "event": "Undo",
+        "focus": "",
+        "selected": [
+          "All 9",
+          "Sent the weekly update to Priya Shah, in Gmail, for Weekly update, You approved, Undone",
+          "Sent the weekly update to Priya Shah"
+        ],
+        "width": "400",
+        "elements": 24,
+        "max": 2.27
+      },
+      {
+        "event": "undone",
+        "focus": "",
+        "selected": [
+          "All 9",
+          "Sent the weekly update to Priya Shah, in Gmail, for Weekly update, You approved, Undone",
+          "Sent the weekly update to Priya Shah"
+        ],
+        "width": "400",
+        "elements": 24,
+        "max": 2.27
+      },
+      {
+        "event": "ArrowRight",
+        "focus": "Resize step",
+        "selected": [
+          "All 9",
+          "Sent the weekly update to Priya Shah, in Gmail, for Weekly update, You approved, Undone",
+          "Sent the weekly update to Priya Shah"
+        ],
+        "width": "384",
+        "elements": 24,
+        "max": 2.27
+      },
+      {
+        "event": "Home",
+        "focus": "Resize step",
+        "selected": [
+          "All 9",
+          "Sent the weekly update to Priya Shah, in Gmail, for Weekly update, You approved, Undone",
+          "Sent the weekly update to Priya Shah"
+        ],
+        "width": "320",
+        "elements": 24,
+        "max": 2.27
+      },
+      {
+        "event": "End",
+        "focus": "Resize step",
+        "selected": [
+          "All",
+          "Sent the weekly update to Priya Shah, in Gmail, for Weekly update, You approved, Undone",
+          "Sent the weekly update to Priya Shah"
+        ],
+        "width": "540",
+        "elements": 24,
+        "max": 2.27
+      },
+      {
+        "event": "reset",
+        "focus": "Resize step",
+        "selected": [
+          "All 9",
+          "Sent the weekly update to Priya Shah, in Gmail, for Weekly update, You approved, Undone",
+          "Sent the weekly update to Priya Shah"
+        ],
+        "width": "400",
+        "elements": 24,
+        "max": 2.27
+      },
+      {
+        "event": "close",
+        "focus": "",
+        "selected": [
+          "All 9",
+          "Sent the weekly update to Priya Shah, in Gmail, for Weekly update, You approved, Undone"
+        ],
+        "width": null,
+        "elements": 19,
+        "max": 2.36
+      },
+      {
+        "event": "Open step",
+        "focus": "",
+        "selected": [
+          "All 9",
+          "Sent the weekly update to Priya Shah, in Gmail, for Weekly update, You approved, Undone",
+          "Sent the weekly update to Priya Shah"
+        ],
+        "width": "400",
+        "elements": 24,
+        "max": 2.27
+      },
+      {
+        "event": "select",
+        "focus": "Posted the staging link in #platform, in Slack, for Billing webhooks, On its own",
+        "selected": [
+          "All 9",
+          "Posted the staging link in #platform, in Slack, for Billing webhooks, On its own",
+          "Posted the staging link in #platform"
+        ],
+        "width": "400",
+        "elements": 25,
+        "max": 2.27
+      },
+      {
+        "event": "deselect",
+        "focus": "Posted the staging link in #platform, in Slack, for Billing webhooks, On its own",
+        "selected": [
+          "All 9",
+          "Posted the staging link in #platform, in Slack, for Billing webhooks, On its own",
+          "Posted the staging link in #platform"
+        ],
+        "width": "400",
+        "elements": 25,
+        "max": 2.27
+      }
+    ]
+  },
+  "filters": {
+    "url": "https://www.affectui.com/screens/agent-activity",
+    "browser": "149.0.7827.55",
+    "publicTime": "2026-12-31T07:55:33.220Z",
+    "localTime": "2026-12-31T07:55:33.219Z",
+    "elements": 273,
+    "steps": [
+      {
+        "event": "initial",
+        "focus": "",
+        "selected": [
+          "All 9",
+          "Sent the weekly update to Priya Shah, in Gmail, for Weekly update, You approved",
+          "Sent the weekly update to Priya Shah"
+        ],
+        "width": "400",
+        "elements": 26,
+        "max": 2.27
+      },
+      {
+        "event": "undo-inline",
+        "focus": "Posted the staging link in #platform, in Slack, for Billing webhooks, On its own, Undone",
+        "selected": [
+          "All 9",
+          "Sent the weekly update to Priya Shah, in Gmail, for Weekly update, You approved",
+          "Sent the weekly update to Priya Shah"
+        ],
+        "width": "400",
+        "elements": 25,
+        "max": 2.27
+      },
+      {
+        "event": "Escape",
+        "focus": "Posted the staging link in #platform, in Slack, for Billing webhooks, On its own, Undone",
+        "selected": [
+          "All 9",
+          "Sent the weekly update to Priya Shah, in Gmail, for Weekly update, You approved",
+          "Sent the weekly update to Priya Shah"
+        ],
+        "width": "400",
+        "elements": 25,
+        "max": 2.27
+      },
+      {
+        "event": "own",
+        "focus": "On its own 4",
+        "selected": [
+          "On its own 4",
+          "Sent the weekly update to Priya Shah"
+        ],
+        "width": "400",
+        "elements": 18,
+        "max": 1.75
+      },
+      {
+        "event": "ArrowRight",
+        "focus": "You approved 5",
+        "selected": [
+          "You approved 5",
+          "Sent the weekly update to Priya Shah, in Gmail, for Weekly update, You approved",
+          "Sent the weekly update to Priya Shah"
+        ],
+        "width": "400",
+        "elements": 19,
+        "max": 2.23
+      },
+      {
+        "event": "End",
+        "focus": "Undone 2",
+        "selected": [
+          "Undone 2",
+          "Sent the weekly update to Priya Shah"
+        ],
+        "width": "400",
+        "elements": 14,
+        "max": 2.2
+      },
+      {
+        "event": "Home",
+        "focus": "All 9",
+        "selected": [
+          "All 9",
+          "Sent the weekly update to Priya Shah, in Gmail, for Weekly update, You approved",
+          "Sent the weekly update to Priya Shah"
+        ],
+        "width": "400",
+        "elements": 25,
+        "max": 2.27
+      },
+      {
+        "event": "billing",
+        "focus": "Search activity",
+        "selected": [
+          "All 9",
+          "Sent the weekly update to Priya Shah"
+        ],
+        "width": "400",
+        "elements": 18,
+        "max": 2.23
+      },
+      {
+        "event": "empty",
+        "focus": "Search activity",
+        "selected": [
+          "All 9",
+          "Sent the weekly update to Priya Shah"
+        ],
+        "width": "400",
+        "elements": 13,
+        "max": 1.75
+      },
+      {
+        "event": "Show all",
+        "focus": "",
+        "selected": [
+          "All 9",
+          "Sent the weekly update to Priya Shah, in Gmail, for Weekly update, You approved",
+          "Sent the weekly update to Priya Shah"
+        ],
+        "width": "400",
+        "elements": 25,
+        "max": 2.27
+      },
+      {
+        "event": "github",
+        "focus": "Search activity",
+        "selected": [
+          "All 9",
+          "Sent the weekly update to Priya Shah"
+        ],
+        "width": "400",
+        "elements": 15,
+        "max": 2.2
+      },
+      {
+        "event": "Escape",
+        "focus": "Search activity",
+        "selected": [
+          "All 9",
+          "Sent the weekly update to Priya Shah, in Gmail, for Weekly update, You approved",
+          "Sent the weekly update to Priya Shah"
+        ],
+        "width": "400",
+        "elements": 25,
+        "max": 2.27
+      },
+      {
+        "event": "Escape",
+        "focus": "",
+        "selected": [
+          "All 9",
+          "Sent the weekly update to Priya Shah, in Gmail, for Weekly update, You approved",
+          "Sent the weekly update to Priya Shah"
+        ],
+        "width": "400",
+        "elements": 25,
+        "max": 2.27
+      }
+    ]
+  }
+}
