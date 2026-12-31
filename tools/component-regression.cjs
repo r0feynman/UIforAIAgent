@@ -45,6 +45,10 @@ async function check(browser, remote) {
   assert.equal(await grids.count(), 2);
   const calendarDays = grids.getByRole("button");
   assert.equal(await calendarDays.count(), 61);
+  await btn("Previous month").click();
+  await panel.getByRole("grid", {name:"October 2026"}).waitFor();
+  await btn("Next month").click();
+  await panel.getByRole("grid", {name:"December 2026"}).waitFor();
   const today = btn("Tuesday, December 29, 2026");
   await today.focus();
   for (const [key, label] of [
@@ -100,6 +104,10 @@ async function check(browser, remote) {
   assert(await btn("Apply").isDisabled());
   await start.click();
   await summary("Nov 21 – Dec 10, 2026");
+  await role("radio", "Previous year").click();
+  await summary("vs. Nov 21 – Dec 10, 2025");
+  await role("radio", "Off").click();
+  assert.equal(await role("radio","Off").getAttribute("aria-checked"),"true");
   await role("radio", "Previous period").click();
   await summary("vs. Nov 1 – Nov 20, 2026");
   await btn("Apply").click();

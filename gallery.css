@@ -33524,3 +33524,4 @@ main.wrap > footer {
   .xu[data-motion="12"] .railBlock [role=tablist] .xbtn[role=tab] {transition:color 200ms}
   .xu .railBlock .chartBars > div:last-child > i {transition-duration:600ms}
 }
+.xcomp.xbig .xu[data-motion="117"] > .xb { gap: 10px; }
