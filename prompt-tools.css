@@ -1,0 +1,460 @@
+.detail .stage:has(.ptDemo) {
+  background: color-mix(in srgb, var(--card), var(--ink) 2%);
+}
+.xu .ptDemo {
+  font: 400 13px/18px Inter;
+  color: var(--ink);
+  letter-spacing: 0;
+}
+.ptBox {
+  margin: auto;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow:
+    0 0 0 1px #8882,
+    0 1px 3px #0001;
+  overflow: hidden;
+}
+.ptDemo b {
+  font-weight: 500;
+  color: var(--ink);
+}
+.ptDemo small {
+  font-size: 12px;
+  color: #929292;
+}
+.ptDemo :is(button, input) {
+  font: inherit;
+  background: none;
+  border: none;
+  color: inherit;
+  padding: 0;
+}
+.ptDemo button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 6px;
+}
+.ptDemo button:hover {
+  background: #8881;
+}
+.ptProject {
+  width: 320px;
+}
+.ptDemo:has(.ptProject) {
+  height: 300px;
+}
+.ptProject header {
+  height: 62px;
+  position: relative;
+}
+.ptProject header > button:first-child {
+  position: absolute;
+  inset: 0;
+  width: 320px;
+  height: 64px;
+  align-items: start;
+  justify-content: start;
+  padding: 13px 0 0 54px;
+}
+.ptRing {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  left: 13px;
+  top: 17px;
+  width: 30px;
+  height: 30px;
+  font-size: 12px;
+}
+.ptRing svg {
+  position: absolute;
+}
+.ptProject .ptState {
+  position: absolute;
+  top: 32px;
+  left: 54px;
+  height: 20px;
+  padding: 0 6px;
+  font-size: 12px;
+}
+.ptProject header small {
+  position: absolute;
+  left: 54px;
+  top: 33px;
+  pointer-events: none;
+}
+.ptProject header > div {
+  position: absolute;
+  display: flex;
+  right: 12px;
+  top: 22px;
+}
+.ptProject header > div button {
+  margin-left: -5px;
+  border-radius: 50%;
+}
+.ptAvatar {
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 0 1px var(--card);
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  font-size: 9px;
+}
+.ptProject [aria-pressed="true"] {
+  outline: 2px solid #478dff;
+}
+.ptProject header > div button:hover {
+  z-index: 2;
+  transform: translateY(-2px);
+}
+.ptRadios {
+  display: flex;
+  gap: 4px;
+  padding: 0 12px;
+  transition:
+    height 0.24s,
+    opacity 0.15s;
+}
+.ptRadios button {
+  height: 24px;
+  box-shadow: inset 0 0 0 1px #8882;
+  margin-top: 3px;
+  font-size: 12px;
+  gap: 5px;
+}
+.ptRadios [aria-checked="true"] {
+  background: #8882;
+}
+.ptRadios i {
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+}
+.ptProject article {
+  padding: 7px 6px 6px;
+}
+.ptProject article button {
+  justify-content: start;
+  width: 308px;
+  height: 32px;
+  padding: 0 7px;
+  gap: 11px;
+}
+.ptProject article i {
+  display: grid;
+  place-items: center;
+  border: 1px solid #bbb;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  font: 500 10px Inter;
+}
+.ptProject article [aria-checked="true"] {
+  color: #919191;
+}
+.ptProject [aria-checked="true"] i {
+  background: #388aff;
+  color: white;
+  border-color: transparent;
+}
+.ptProject article span {
+  opacity: 0;
+  margin-left: auto;
+}
+.ptProject article button:hover span {
+  opacity: 1;
+}
+.ptBox footer {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  border-top: 1px solid #8882;
+  color: #929292;
+  font-size: 12px;
+  padding: 0 8px 0 12px;
+}
+.ptBox footer button {
+  margin-left: auto;
+  height: 28px;
+  background: var(--ink);
+  color: var(--card);
+  width: 66.47px;
+  font-size: 13px;
+}
+.ptBox footer button:hover {
+  opacity: 0.8;
+}
+.ptDemo:has(.ptHistory) {
+  height: 342px;
+}
+.ptHistory {
+  width: 580px;
+  padding: 4px 0 10px;
+  max-height: 340px;
+  overflow: auto;
+}
+.ptHistory header,
+.ptLibrary header {
+  height: 34px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  color: #939393;
+}
+.ptHistory header small {
+  margin-left: auto;
+}
+.ptEntry {
+  height: 30px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding-right: 14px;
+  position: relative;
+  animation: ptIn 0.18s;
+}
+@keyframes ptIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+}
+.ptEntry > button {
+  height: 26px;
+  text-align: left;
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  padding: 0 24px 0 6px;
+  position: relative;
+}
+.ptEntry > button:hover:after,
+.ptEntry > button:focus-visible:after {
+  content: "✎";
+  position: absolute;
+  right: 5px;
+  color: #888;
+}
+.ptEntry aside {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  white-space: nowrap;
+  color: #aaa;
+  font-size: 12px;
+}
+.ptEntry small {
+  padding: 2px 6px;
+  background: #8881;
+  border-radius: 5px;
+  color: #777;
+}
+.ptEntry form {
+  flex: auto;
+  height: 26px;
+  border-radius: 6px;
+  background: #8881;
+  display: flex;
+  align-items: center;
+  padding: 0 3px 0 6px;
+}
+.ptEntry input {
+  flex: 1;
+  outline: none;
+}
+.ptEntry form button {
+  width: 20px;
+  height: 20px;
+  background: var(--ink);
+  color: var(--card);
+}
+.ptDemo:has(.ptLibrary) {
+  height: 340px;
+}
+.ptLibrary {
+  display: grid;
+  grid-template-columns: 220px 400px;
+  width: 620px;
+  position: relative;
+}
+.ptLibrary aside {
+  padding: 12px 8px;
+  border-right: 1px solid #8882;
+}
+.ptLibrary header {
+  height: 20px;
+  padding: 0 8px;
+  font-size: 12px;
+}
+.ptLibrary header b {
+  font-size: 13px;
+}
+.ptLibrary label {
+  display: flex;
+  height: 28px;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px #8882;
+  margin: 10px 0 8px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px;
+  color: #999;
+}
+.ptLibrary label:focus-within {
+  outline: 2px solid #4388ff;
+}
+.ptLibrary label input {
+  width: 167px;
+  flex-shrink: 0;
+  height: 28px;
+  outline: 0;
+  color: var(--ink);
+}
+.ptLibrary label input::placeholder {
+  color: #bbb;
+}
+.ptLibrary aside button {
+  width: 100%;
+  height: 32px;
+  justify-content: space-between;
+  margin-bottom: 2px;
+  padding: 0 8px;
+  color: #737373;
+}
+.ptLibrary aside button[aria-selected="true"] {
+  background: #8882;
+  color: var(--ink);
+}
+.ptLibrary em {
+  font: 400 11px/18px Inter;
+  padding: 0 6px;
+  border-radius: 4px;
+}
+.ptLibrary article {
+  padding: 12px 16px 16px;
+  min-height: 250px;
+}
+.ptLibrary article header {
+  padding: 0;
+  gap: 8px;
+}
+.ptLibrary article header i {
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  display: block;
+}
+.ptLibrary article header div {
+  display: flex;
+  gap: 2px;
+}
+.ptLibrary article header em {
+  margin-left: auto;
+}
+.ptSentence {
+  line-height: 28px;
+  margin-top: 10px;
+}
+.ptSentence > span {
+  display: inline-block;
+  position: relative;
+  vertical-align: middle;
+  max-width: 100%;
+  line-height: 22px;
+  height: 22px;
+  background: #8881;
+  box-shadow: inset 0 0 0 1px #8882;
+  border-radius: 4px;
+  padding: 0 6px;
+}
+.ptSentence > span[data-fill="true"] {
+  background: #4e8bff10;
+  box-shadow: none;
+  font-weight: 500;
+}
+.ptSentence > span:focus-within {
+  outline: 2px solid #4388ff;
+}
+.ptSentence > span span {
+  visibility: hidden;
+  white-space: pre;
+}
+.ptSentence input {
+  position: absolute;
+  inset: 0 6px;
+  width: calc(100% - 12px);
+  height: 22px;
+  outline: 0;
+}
+.ptLibrary article small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.4px;
+  margin: 11px 0 3px;
+}
+.ptPreview {
+  padding: 8px 12px;
+  line-height: 20px;
+  border-radius: 7px;
+  background: #8881;
+  color: #707070;
+  box-shadow: inset 0 0 0 1px #8881;
+}
+.ptLibrary footer {
+  grid-column: 1/-1;
+  padding-left: 16px;
+}
+.ptLibrary footer button:first-child {
+  width: 72.67px;
+  color: var(--ink);
+  background: none;
+  box-shadow: 0 0 0 1px #8882;
+}
+.ptLibrary footer button:last-child {
+  width: 112.41px;
+  margin-left: 8px;
+}
+.ptLibrary footer button:disabled {
+  background: #8882;
+  color: #888;
+  cursor: default;
+}
+.ptLive {
+  position: absolute;
+  top: 100%;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.xu .ptDemo input:not([type="checkbox"]) {
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.xu .ptDemo .ptEntry input {
+  height: 22px;
+}
+.ptLibrary label {
+  gap: 0;
+  justify-content: space-between;
+}
+.ptSentence > span {
+  vertical-align: middle;
+  top: -1.45px;
+  padding-right: 7.7px;
+}
+.ptSentence input {
+  color: var(--ink);
+}
+.ptEntry > button {
+  padding-right: 26px;
+}

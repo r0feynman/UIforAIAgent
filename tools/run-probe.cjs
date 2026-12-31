@@ -57,6 +57,7 @@ const paths = [
       await snap("expanded", 200, true);
     },
     139: async ({ click, btn, press, snap }) => {
+      await btn(/^Add a P\.S\./).waitFor({ timeout: 9000 });
       for (let n of [
         "Draft",
         "Make it shorter",
