@@ -12,3 +12,14 @@ RUN=workload node tools/compare-pro.cjs 223
 ```
 
 시각에 따라 현재 시각대와 실시간 값은 바뀐다. 사용자 입력 후 중간 프레임과 히트맵 양끝의 툴팁 경계, 대체 아이콘과 모든 반응형 크기는 추가 검증 대상이다. 같은 구분선을 쓰는 #225의 35개 시점도 재실행했다.
+
+## #204 Executions
+
+```sh
+npm run build
+RUN=executions node tools/executions.cjs
+RUN=executions node verification/operations/executions.cjs
+RUN=executions node tools/compare-pro.cjs 204
+```
+
+[4개 경로](executions.json)에서 별도 세션으로 일시정지, 수동 실행 2건, 패널과 키보드, 승인, 거절, 재시도를 검사했다. 006f888에서 33개 시점을 기록했다. 시작 시 11개 요소의 최대 오차는 1.51 CSS px였다. 상세 탭의 선택·포커스·패널 폭, 승인과 거절, 재시도의 대기·처리·종료 상태를 비교했다. 시계를 멈춘 첫 순간의 선택은 타이밍에 따라 달라질 수 있어 별도 기록했다. 목록 행과 상세 링크가 같은 이름을 쓰면 실행 설명의 존재 여부로 구분했다. 시간·진행률을 제외하고 이름과 역할이 일치하는 요소의 위치를 비교했다. 자동 추가로 총 요소 수가 달라진 표본이 4개다. 거절과 재시도 후 각각 한 시점에서 공통 행의 순서가 달라 최대 20.19px와 20.26px 차이가 남았다. 시뮬레이션은 실제 주문·메일·배송·청구를 변경하지 않는다.

@@ -1,0 +1,712 @@
+{
+  "manual": {
+    "url": "https://www.affectui.com/screens/agent-executions",
+    "browser": "149.0.7827.55",
+    "publicTime": "2026-12-31T07:48:28.265Z",
+    "localTime": "2026-12-31T07:48:28.265Z",
+    "steps": [
+      {
+        "event": "initial",
+        "tab": [
+          "Look up order #1043",
+          "Look up order #1043"
+        ],
+        "state": [
+          "Running",
+          "Running"
+        ],
+        "width": "360",
+        "focus": "",
+        "count": [
+          11,
+          11
+        ],
+        "common": 11,
+        "max": 1.51,
+        "gaps": []
+      },
+      {
+        "event": "pause",
+        "tab": [
+          "Look up order #1043",
+          "Look up order #1043"
+        ],
+        "state": [
+          "Running",
+          "Running"
+        ],
+        "width": "360",
+        "focus": "Paused",
+        "count": [
+          11,
+          11
+        ],
+        "common": 11,
+        "max": 1.51,
+        "gaps": []
+      },
+      {
+        "event": "Weekly support",
+        "tab": [
+          "Weekly support digest",
+          "Weekly support digest"
+        ],
+        "state": [
+          "Running",
+          "Running"
+        ],
+        "width": "360",
+        "focus": "Weekly support digest",
+        "count": [
+          11,
+          11
+        ],
+        "common": 11,
+        "max": 1.51,
+        "gaps": []
+      },
+      {
+        "event": "Ticket #4821",
+        "tab": [
+          "Ticket #4821 · Refund request",
+          "Ticket #4821 · Refund request"
+        ],
+        "state": [
+          "Done",
+          "Done"
+        ],
+        "width": "360",
+        "focus": "Ticket #4821 · Refund request",
+        "count": [
+          11,
+          11
+        ],
+        "common": 11,
+        "max": 1.51,
+        "gaps": []
+      },
+      {
+        "event": "Look up order",
+        "tab": [
+          "Look up order #1043",
+          "Look up order #1043"
+        ],
+        "state": [
+          "Running",
+          "Running"
+        ],
+        "width": "360",
+        "focus": "Look up order #1043",
+        "count": [
+          11,
+          11
+        ],
+        "common": 11,
+        "max": 1.51,
+        "gaps": []
+      },
+      {
+        "event": "Review digest",
+        "tab": [
+          "Review digest",
+          "Review digest"
+        ],
+        "state": [
+          "Queued",
+          "Queued"
+        ],
+        "width": "360",
+        "focus": "Review digest",
+        "count": [
+          11,
+          11
+        ],
+        "common": 11,
+        "max": 1.51,
+        "gaps": []
+      },
+      {
+        "event": "Run now",
+        "tab": [
+          "Ticket #4826 · Invoice copy",
+          "Ticket #4826 · Invoice copy"
+        ],
+        "state": [
+          "Running",
+          "Running"
+        ],
+        "width": "360",
+        "focus": "Run now",
+        "count": [
+          11,
+          11
+        ],
+        "common": 11,
+        "max": 1.51,
+        "gaps": []
+      },
+      {
+        "event": "Run now",
+        "tab": [
+          "Ticket #4827 · Change address",
+          "Ticket #4827 · Change address"
+        ],
+        "state": [
+          "Running",
+          "Running"
+        ],
+        "width": "360",
+        "focus": "Run now",
+        "count": [
+          12,
+          12
+        ],
+        "common": 12,
+        "max": 1.51,
+        "gaps": []
+      },
+      {
+        "event": "ArrowRight",
+        "tab": [
+          "Ticket #4827 · Change address",
+          "Ticket #4827 · Change address"
+        ],
+        "state": [
+          "Running",
+          "Running"
+        ],
+        "width": "344",
+        "focus": "Resize run",
+        "count": [
+          12,
+          12
+        ],
+        "common": 12,
+        "max": 1.5,
+        "gaps": []
+      },
+      {
+        "event": "Home",
+        "tab": [
+          "Ticket #4827 · Change address",
+          "Ticket #4827 · Change address"
+        ],
+        "state": [
+          "Running",
+          "Running"
+        ],
+        "width": "300",
+        "focus": "Resize run",
+        "count": [
+          12,
+          12
+        ],
+        "common": 12,
+        "max": 1.51,
+        "gaps": []
+      },
+      {
+        "event": "End",
+        "tab": [
+          "Ticket #4827 · Change address",
+          "Ticket #4827 · Change address"
+        ],
+        "state": [
+          "Running",
+          "Running"
+        ],
+        "width": "520",
+        "focus": "Resize run",
+        "count": [
+          12,
+          12
+        ],
+        "common": 12,
+        "max": 1.5,
+        "gaps": []
+      },
+      {
+        "event": "reset",
+        "tab": [
+          "Ticket #4827 · Change address",
+          "Ticket #4827 · Change address"
+        ],
+        "state": [
+          "Running",
+          "Running"
+        ],
+        "width": "360",
+        "focus": "Resize run",
+        "count": [
+          12,
+          12
+        ],
+        "common": 12,
+        "max": 1.51,
+        "gaps": []
+      },
+      {
+        "event": "tab close",
+        "tab": [
+          null,
+          null
+        ],
+        "state": [
+          "Running",
+          "Running"
+        ],
+        "width": null,
+        "focus": "Open run",
+        "count": [
+          9,
+          9
+        ],
+        "common": 9,
+        "max": 2.85,
+        "gaps": []
+      },
+      {
+        "event": "Open run",
+        "tab": [
+          "Ticket #4827 · Change address",
+          "Ticket #4827 · Change address"
+        ],
+        "state": [
+          "Running",
+          "Running"
+        ],
+        "width": "360",
+        "focus": "",
+        "count": [
+          12,
+          12
+        ],
+        "common": 12,
+        "max": 1.51,
+        "gaps": []
+      },
+      {
+        "event": "Paused",
+        "tab": [
+          "Ticket #4827 · Change address",
+          "Ticket #4827 · Change address"
+        ],
+        "state": [
+          "Running",
+          "Running"
+        ],
+        "width": "360",
+        "focus": "Live",
+        "count": [
+          12,
+          13
+        ],
+        "common": 12,
+        "max": 1.51,
+        "gaps": []
+      }
+    ]
+  },
+  "Approve": {
+    "url": "https://www.affectui.com/screens/agent-executions",
+    "browser": "149.0.7827.55",
+    "publicTime": "2026-12-31T07:48:28.264Z",
+    "localTime": "2026-12-31T07:48:28.265Z",
+    "steps": [
+      {
+        "event": "initial",
+        "tab": [
+          "Look up order #1043",
+          "Look up order #1043"
+        ],
+        "state": [
+          "Running",
+          "Running"
+        ],
+        "width": "360",
+        "focus": "",
+        "count": [
+          11,
+          11
+        ],
+        "common": 11,
+        "max": 1.51,
+        "gaps": []
+      },
+      {
+        "event": "pending",
+        "tab": [
+          "Refund $240 · order #1043",
+          "Refund $240 · order #1043"
+        ],
+        "state": [
+          "Needs you",
+          "Needs you"
+        ],
+        "width": "360",
+        "focus": "Paused",
+        "count": [
+          16,
+          16
+        ],
+        "common": 16,
+        "max": 1.51,
+        "gaps": []
+      },
+      {
+        "event": "Approve",
+        "tab": [
+          "Refund $240 · order #1043",
+          "Refund $240 · order #1043"
+        ],
+        "state": [
+          "Running",
+          "Running"
+        ],
+        "width": "360",
+        "focus": "",
+        "count": [
+          14,
+          14
+        ],
+        "common": 14,
+        "max": 1.51,
+        "gaps": []
+      },
+      {
+        "event": "result",
+        "tab": [
+          "Refund $240 · order #1043",
+          "Refund $240 · order #1043"
+        ],
+        "state": [
+          "Running",
+          "Running"
+        ],
+        "width": "360",
+        "focus": "",
+        "count": [
+          14,
+          14
+        ],
+        "common": 14,
+        "max": 1.51,
+        "gaps": []
+      },
+      {
+        "event": "Paused",
+        "tab": [
+          "Refund $240 · order #1043",
+          "Refund $240 · order #1043"
+        ],
+        "state": [
+          "Running",
+          "Running"
+        ],
+        "width": "360",
+        "focus": "Live",
+        "count": [
+          14,
+          14
+        ],
+        "common": 14,
+        "max": 1.51,
+        "gaps": []
+      },
+      {
+        "event": "progress",
+        "tab": [
+          "Refund $240 · order #1043",
+          "Refund $240 · order #1043"
+        ],
+        "state": [
+          "Done",
+          "Done"
+        ],
+        "width": "360",
+        "focus": "Live",
+        "count": [
+          20,
+          18
+        ],
+        "common": 18,
+        "max": 1.51,
+        "gaps": []
+      }
+    ]
+  },
+  "Reject": {
+    "url": "https://www.affectui.com/screens/agent-executions",
+    "browser": "149.0.7827.55",
+    "publicTime": "2026-12-31T07:48:39.134Z",
+    "localTime": "2026-12-31T07:48:39.134Z",
+    "steps": [
+      {
+        "event": "initial",
+        "tab": [
+          "Look up order #1043",
+          "Look up order #1043"
+        ],
+        "state": [
+          "Running",
+          "Running"
+        ],
+        "width": "360",
+        "focus": "",
+        "count": [
+          11,
+          11
+        ],
+        "common": 11,
+        "max": 1.51,
+        "gaps": []
+      },
+      {
+        "event": "pending",
+        "tab": [
+          "Refund $240 · order #1043",
+          "Refund $240 · order #1043"
+        ],
+        "state": [
+          "Needs you",
+          "Needs you"
+        ],
+        "width": "360",
+        "focus": "Paused",
+        "count": [
+          16,
+          16
+        ],
+        "common": 16,
+        "max": 1.51,
+        "gaps": []
+      },
+      {
+        "event": "Reject",
+        "tab": [
+          "Refund $240 · order #1043",
+          "Refund $240 · order #1043"
+        ],
+        "state": [
+          "Canceled",
+          "Canceled"
+        ],
+        "width": "360",
+        "focus": "",
+        "count": [
+          14,
+          14
+        ],
+        "common": 14,
+        "max": 1.51,
+        "gaps": []
+      },
+      {
+        "event": "result",
+        "tab": [
+          "Refund $240 · order #1043",
+          "Refund $240 · order #1043"
+        ],
+        "state": [
+          "Canceled",
+          "Canceled"
+        ],
+        "width": "360",
+        "focus": "",
+        "count": [
+          14,
+          14
+        ],
+        "common": 14,
+        "max": 1.51,
+        "gaps": []
+      },
+      {
+        "event": "Paused",
+        "tab": [
+          "Refund $240 · order #1043",
+          "Refund $240 · order #1043"
+        ],
+        "state": [
+          "Canceled",
+          "Canceled"
+        ],
+        "width": "360",
+        "focus": "Live",
+        "count": [
+          14,
+          14
+        ],
+        "common": 14,
+        "max": 1.51,
+        "gaps": []
+      },
+      {
+        "event": "progress",
+        "tab": [
+          "Refund $240 · order #1043",
+          "Refund $240 · order #1043"
+        ],
+        "state": [
+          "Canceled",
+          "Canceled"
+        ],
+        "width": "360",
+        "focus": "Live",
+        "count": [
+          20,
+          18
+        ],
+        "common": 18,
+        "max": 20.19,
+        "gaps": [
+          [
+            "Reply · refund #4821",
+            20.19
+          ]
+        ]
+      }
+    ]
+  },
+  "Retry": {
+    "url": "https://www.affectui.com/screens/agent-executions",
+    "browser": "149.0.7827.55",
+    "publicTime": "2026-12-31T07:48:39.720Z",
+    "localTime": "2026-12-31T07:48:39.720Z",
+    "steps": [
+      {
+        "event": "initial",
+        "tab": [
+          "Look up order #1043",
+          "Look up order #1043"
+        ],
+        "state": [
+          "Running",
+          "Running"
+        ],
+        "width": "360",
+        "focus": "",
+        "count": [
+          11,
+          11
+        ],
+        "common": 11,
+        "max": 1.51,
+        "gaps": []
+      },
+      {
+        "event": "pending",
+        "tab": [
+          "Carrier tracking #4822",
+          "Carrier tracking #4822"
+        ],
+        "state": [
+          "Failed",
+          "Failed"
+        ],
+        "width": "360",
+        "focus": "Carrier tracking #4822",
+        "count": [
+          17,
+          17
+        ],
+        "common": 17,
+        "max": 1.51,
+        "gaps": []
+      },
+      {
+        "event": "Retry",
+        "tab": [
+          "Retry · Carrier tracking #4822",
+          "Retry · Carrier tracking #4822"
+        ],
+        "state": [
+          "Running",
+          "Running"
+        ],
+        "width": "360",
+        "focus": "",
+        "count": [
+          16,
+          16
+        ],
+        "common": 16,
+        "max": 1.51,
+        "gaps": []
+      },
+      {
+        "event": "result",
+        "tab": [
+          "Retry · Carrier tracking #4822",
+          "Retry · Carrier tracking #4822"
+        ],
+        "state": [
+          "Running",
+          "Running"
+        ],
+        "width": "360",
+        "focus": "",
+        "count": [
+          16,
+          16
+        ],
+        "common": 16,
+        "max": 1.51,
+        "gaps": []
+      },
+      {
+        "event": "Paused",
+        "tab": [
+          "Retry · Carrier tracking #4822",
+          "Retry · Carrier tracking #4822"
+        ],
+        "state": [
+          "Running",
+          "Running"
+        ],
+        "width": "360",
+        "focus": "Live",
+        "count": [
+          16,
+          16
+        ],
+        "common": 16,
+        "max": 1.51,
+        "gaps": []
+      },
+      {
+        "event": "progress",
+        "tab": [
+          "Retry · Carrier tracking #4822",
+          "Retry · Carrier tracking #4822"
+        ],
+        "state": [
+          "Done",
+          "Done"
+        ],
+        "width": "360",
+        "focus": "Live",
+        "count": [
+          26,
+          25
+        ],
+        "common": 25,
+        "max": 20.26,
+        "gaps": [
+          [
+            "Review reply #4826",
+            19.49
+          ],
+          [
+            "Reply · damaged item #4828",
+            20.23
+          ],
+          [
+            "Review reply #4821",
+            20.26
+          ]
+        ]
+      }
+    ]
+  }
+}
