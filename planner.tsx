@@ -322,7 +322,14 @@ function Reasoning({ Brand }) {
     const last = stage ? totals.filter((t) => t > 0.01).length - 1 : 2;
     const target = (
       stage
-        ? { ArrowUp: 0, ArrowDown: last, ArrowLeft: j - 1, ArrowRight: j + 1 }
+        ? {
+            ArrowUp: j - 2,
+            ArrowDown: j + 2,
+            ArrowLeft: j - 1,
+            ArrowRight: j + 1,
+            Home: 0,
+            End: last,
+          }
         : { ArrowUp: j - 1, ArrowDown: j + 1 }
     )[e.key];
     if (target === undefined) return;
