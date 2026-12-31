@@ -23658,6 +23658,7 @@ function DeskBody({ i, v, S }) {
     </V>
   );
 }
+import { Memory } from "./memory-tasks";
 import { Workload, Executions, Activity } from "./operations";
 import { AgentRuns } from "./agent-runs";
 import { StepInspector, Investigation, ToolCalls } from "./inspectors";
@@ -23756,8 +23757,8 @@ function Screen({ i }) {
       <AgentControls id={i} G={G} Resize={ResizeHandle} visit={n=>document.querySelector(".detail .acShell")?window.dispatchEvent(new CustomEvent("gallery:navigate",{detail:n})):P(n)}/>
     </R>
   }
-  if ([198, 204, 223].includes(i) && page === i) {
-    const Body = i === 198 ? Activity : i === 204 ? Executions : Workload;
+  if ([198, 204, 210, 223].includes(i) && page === i) {
+    const Body = i === 198 ? Activity : i === 204 ? Executions : i === 210 ? Memory : Workload;
     return (
       <R c={"xdesktop opShell sharedShell layout" + i + (theme === 2 ? " insideDark" : theme === 1 ? " insideLight" : "")}
         onKeyDown={e => { if (e.key === "Escape") e.stopPropagation(); }}>

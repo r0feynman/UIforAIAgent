@@ -76,7 +76,7 @@ function Mark({ id }) {
     </span>
   );
 }
-function usePanel(shown = false) {
+export function usePanel(shown = false) {
   const [open, show] = useState(shown),
     toggle = useRef<HTMLButtonElement>(null),
     restore = useRef(false);
@@ -86,7 +86,7 @@ function usePanel(shown = false) {
   }, [open]);
   return { open, show, toggle, restore };
 }
-function Panel({
+export function Panel({
   kind,
   tab,
   panel,

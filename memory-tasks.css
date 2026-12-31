@@ -1,0 +1,438 @@
+.xu .opShell:is(.layout210, .layout219) {
+  & .treeMain {
+    & header {
+      gap: 10px;
+    }
+    & header > span {
+      color: var(--opMute);
+      font-weight: 400;
+      margin-left: -3px;
+    }
+    & [role="tablist"] {
+      display: flex;
+      gap: 2px;
+      color: var(--opMute);
+      font-weight: 400;
+    }
+    & [role="tab"] {
+      border-radius: 5px;
+    }
+    & [role="tab"][aria-selected="true"] {
+      color: var(--ink);
+      background: var(--opSoft);
+      font-weight: 500;
+    }
+    & .treeSearch {
+      margin-left: auto;
+      position: relative;
+      display: flex;
+      align-items: center;
+      color: var(--opMute);
+    }
+    & .treeSearch svg {
+      position: absolute;
+      left: 7px;
+    }
+    & input {
+      width: 166px;
+      margin-right: 8px;
+      background: var(--opSoft);
+      color: var(--ink);
+      border: 0;
+      height: 25.3px;
+      border-radius: 5px;
+      padding-left: 25px;
+      font: 400 11.74px Inter;
+    }
+    & input::placeholder,
+    textarea::placeholder {
+      color: var(--opMute);
+      opacity: 0.7;
+    }
+    & .memNew {
+      width: 95px;
+      border-radius: 6px;
+      box-shadow:
+        0 0 0 1px var(--opLine),
+        0 2px 2px #0001;
+      gap: 4px;
+    }
+    & .opScroll {
+      padding: 6.5px 7.5px 20px;
+    }
+    & .treeBlock + .treeBlock {
+      margin-top: 12.64px;
+    }
+    & [role="treeitem"] {
+      display: flex;
+      align-items: center;
+      height: 36.12px;
+      margin-top: 1.8px;
+      gap: 10px;
+      padding: 0 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 120ms;
+    }
+    & [role="treeitem"]:is(:hover, [aria-selected="true"]) {
+      background: var(--opSoft);
+    }
+    & [role="treeitem"][aria-expanded] {
+      height: 30.7px;
+      font-size: 10.83px;
+      font-weight: 500;
+      gap: 7px;
+      background: var(--opSoft);
+      margin: 0 0 5.4px;
+    }
+    & [role="treeitem"][aria-expanded]:hover {
+      background: var(--opLine);
+    }
+    & [role="treeitem"] b {
+      font: 400 10px Inter;
+      background: var(--card);
+      border-radius: 4px;
+      color: var(--opMute);
+      padding: 1px 6px;
+      margin-left: 3px;
+    }
+    & [role="treeitem"] > svg {
+      flex: none;
+      color: var(--opMute);
+    }
+    & [role="treeitem"][aria-selected] > span:first-of-type {
+      margin-right: auto;
+      min-width: 0;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    & [role="treeitem"] em {
+      font: 400 10.83px Inter;
+      color: var(--opMute);
+      opacity: 0.72;
+      text-align: right;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      flex: none;
+    }
+    & [aria-expanded] em {
+      margin-left: auto;
+    }
+    & [aria-selected] em:nth-last-child(3) {
+      width: 86px;
+    }
+    & [aria-selected] em:nth-last-child(2) {
+      width: 43px;
+    }
+    & [aria-selected] em:last-child {
+      width: 27px;
+      opacity: 1;
+    }
+    & .memChoice {
+      font-size: 10.83px;
+      white-space: nowrap;
+      padding: 3px 7px;
+      border-radius: 5px;
+    }
+    & .memChoice:hover {
+      background: var(--opLine);
+    }
+    & .memChoice:last-child {
+      background: var(--card);
+      box-shadow:
+        0 0 0 1px var(--opLine),
+        0 1px 2px #0002;
+    }
+    & .memCompose {
+      height: 43.35px;
+      margin: 6.5px 7.5px 0;
+      padding: 0 5px 0 11px;
+      display: flex;
+      align-items: center;
+      gap: 7.2px;
+    }
+    & .memCompose textarea {
+      flex: 1;
+      border: none;
+      background: none;
+      font: inherit;
+      resize: none;
+      color: inherit;
+      padding: 6px 1px;
+      height: 29px;
+      outline: 0;
+    }
+    & .memCompose > button {
+      width: 79px;
+      background: var(--ink);
+      color: var(--card);
+      height: 25.3px;
+      font-weight: 500;
+      justify-content: center;
+      border-radius: 5px;
+    }
+    & button[aria-disabled="true"] {
+      opacity: 0.4;
+      cursor: default;
+    }
+    & .treeUndo {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 4px 6px 4px 13px;
+      position: absolute;
+      bottom: 15px;
+      left: calc(50% + 9px);
+      translate: -50% 0;
+      background: var(--ink);
+      color: var(--card);
+      border-radius: 10px;
+    }
+    & .treeUndo button {
+      color: inherit;
+      height: 25px;
+    }
+  }
+  & .treeEmpty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+    color: var(--opMute);
+    height: 100%;
+    padding: 20px;
+  }
+  & .treeEmpty button {
+    height: 25px;
+    box-shadow: 0 0 0 1px var(--opLine);
+    color: var(--ink);
+  }
+  & .memScope {
+    position: relative;
+    font-size: 10.83px;
+  }
+  & .memScope > button {
+    height: 25.3px;
+    padding: 0 2px;
+    gap: 6px;
+    justify-content: flex-start;
+    min-width: 88px;
+  }
+  & .memScope > button[aria-label$="Everywhere"] {
+    width: 119.2px;
+  }
+  & .memScope > button[aria-label$="Northwind"] {
+    width: 112px;
+  }
+  & .memScope > button[aria-label$="Platform"] {
+    width: 99.5px;
+  }
+  & .memScope [role="menu"] {
+    position: absolute;
+    z-index: 5;
+    top: 71px;
+    right: -3px;
+    padding: 8px;
+    background: var(--card);
+    box-shadow:
+      0 0 0 1px var(--opLine),
+      0 10px 26px #0002;
+    border-radius: 14px;
+    width: 249px;
+  }
+  & .memScope [role="menu"] button {
+    width: 100%;
+    justify-content: space-between;
+    height: 46.53px;
+    margin-bottom: 1.45px;
+    font-size: 18px;
+    padding-inline: 12px;
+  }
+  & .memScope [role="menu"] button:focus {
+    background: var(--opSoft);
+    outline: none;
+  }
+  & .memScope [role="separator"] {
+    margin: 7px;
+    height: 1px;
+    background: var(--opLine);
+  }
+}
+.xu .opShell.layout210 {
+  & .opDock .opPaper {
+    padding: 8px;
+  }
+  & .opDock [role="tab"] {
+    max-width: 141px;
+  }
+  & .memDetail {
+    font: 400 10.83px/16.25px Inter;
+  }
+  & .memDetail textarea {
+    field-sizing: content;
+    display: block;
+    resize: none;
+    overflow: hidden;
+    width: 100%;
+    font: 500 13.55px/18.06px Inter;
+    letter-spacing: -0.01em;
+    padding: 9px;
+    color: inherit;
+    border: none;
+    background: transparent;
+    border-radius: 8px;
+  }
+  & .memDetail textarea:hover {
+    background: var(--opSoft);
+  }
+  & .memNotice {
+    height: 47px;
+    padding: 6px 9px;
+    color: var(--opMute);
+  }
+  & .memDetail dl {
+    margin: 10.8px 9px 0;
+    display: grid;
+    grid-template-columns: 76px auto;
+    grid-auto-rows: 27px;
+    align-items: center;
+  }
+  & .memDetail dd {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+  }
+  & .memDetail dt,
+  .memDetail dd span,
+  .memUsed p,
+  .memOrigin > div {
+    color: var(--opMute);
+  }
+  & .memDetail h4 {
+    margin: 15px 9px 7px;
+    justify-content: flex-start;
+  }
+  & .memOrigin {
+    background: color-mix(in srgb, var(--ink) 2.5%, transparent);
+    border-radius: 9px;
+    padding: 9px;
+  }
+  & .memOrigin p:last-of-type {
+    padding: 1px 7px;
+    border-left: 2px solid var(--opLine);
+    font: 400 11.74px/18px Inter;
+  }
+  & .memOrigin p:first-child:not(:last-of-type) {
+    color: var(--opMute);
+    margin-bottom: 4px;
+  }
+  & .memOrigin > div {
+    display: flex;
+    align-items: center;
+    height: 21.67px;
+    gap: 3px;
+  }
+  & .memOrigin p + div {
+    margin-top: 7px;
+  }
+  & .memOrigin button {
+    margin-left: auto;
+    height: 100%;
+    width: 53px;
+    padding: 0 4px;
+  }
+  & .memUsed > div {
+    padding: 8px 10px 6px 32px;
+    height: 46.93px;
+    position: relative;
+  }
+  & .memUsed > div:before {
+    content: "☷";
+    position: absolute;
+    left: 10px;
+    opacity: 0.3;
+  }
+  & .memUsed p {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  & .memDetail .memForget {
+    margin: 19px 2px;
+    height: 25.3px;
+    width: 70px;
+    font-size: 11.74px;
+  }
+  & .memPair {
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+    margin: 18px 5px;
+  }
+  & .memPair button {
+    width: 79px;
+    height: 25.3px;
+    justify-content: center;
+    white-space: nowrap;
+  }
+  & .memPair button:last-child {
+    background: var(--ink);
+    color: var(--card);
+    width: 63px;
+  }
+}
+
+.xu .opShell.layout210 {
+  & .treeMain [role="tablist"] {
+    margin-left: 7px;
+  }
+  & .treeMain [role="tab"] {
+    padding-inline: 7.5px;
+  }
+  & .opDock .memScope {
+    margin-left: -7.6px;
+  }
+  & .opDock :is(.opPaper, [role="tabpanel"]):has(.memScope [role="menu"]) {
+    overflow: visible;
+  }
+  & .memDetail .memUnused {
+    margin-left: 9px;
+    color: var(--opMute);
+    height: 16px;
+  }
+  & .memOrigin button {
+    margin-right: -3px;
+  }
+  & .memOrigin:not(:has(p)) {
+    padding-top: 14px;
+  }
+  & .treeMain:focus {
+    outline: 0;
+  }
+}
+.xu .opShell.layout210 .treeEmpty button {
+  translate: 0 8px;
+}
+.xu .opShell:is(.layout210, .layout219) .opToggle {
+  position: relative;
+  &:hover::after {
+    content: attr(aria-label);
+    position: absolute;
+    z-index: 4;
+    right: -10px;
+    top: 34px;
+    background: var(--ink);
+    color: var(--card);
+    white-space: nowrap;
+    padding: 6px 11px;
+    border-radius: 8px;
+    font: 400 17px Inter;
+    pointer-events: none;
+  }
+}
