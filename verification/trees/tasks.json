@@ -1,0 +1,1007 @@
+{
+  "done": {
+    "url": "https://www.affectui.com/screens/agent-tasks",
+    "browser": "149.0.7827.55",
+    "publicTime": "2026-12-31T08:09:13.944Z",
+    "localTime": "2026-12-31T08:14:46.717Z",
+    "tooltipCount": 0,
+    "elements": 115,
+    "steps": [
+      {
+        "event": "initial",
+        "focus": "",
+        "selected": [
+          "Active",
+          "Northwind, 4 tasks",
+          "Ingest pipeline, Picking a queue, Needs you, 2 of 4 steps, 4 artifacts, updated 4 minutes ago",
+          "Platform, 3 tasks",
+          "Evalkit, 2 tasks",
+          "Ingest pipeline"
+        ],
+        "width": "380",
+        "elements": 26,
+        "max": 1.58
+      },
+      {
+        "event": "done",
+        "focus": "Done",
+        "selected": [
+          "Done",
+          "Northwind, 1 task",
+          "Platform, 2 tasks",
+          "Evalkit, 1 task",
+          "Ingest pipeline"
+        ],
+        "width": "380",
+        "elements": 21,
+        "max": 1.58
+      },
+      {
+        "event": "done1",
+        "focus": "Usage page, Done · Tue, 3 of 3 steps, 1 artifact",
+        "selected": [
+          "Done",
+          "Northwind, 1 task",
+          "Usage page, Done · Tue, 3 of 3 steps, 1 artifact",
+          "Platform, 2 tasks",
+          "Evalkit, 1 task",
+          "Usage page"
+        ],
+        "width": "380",
+        "elements": 17,
+        "max": 1.57
+      },
+      {
+        "event": "done3",
+        "focus": "Auth refactor, Done · Yesterday, 2 of 2 steps, 1 artifact",
+        "selected": [
+          "Done",
+          "Northwind, 1 task",
+          "Platform, 2 tasks",
+          "Auth refactor, Done · Yesterday, 2 of 2 steps, 1 artifact",
+          "Evalkit, 1 task",
+          "Auth refactor"
+        ],
+        "width": "380",
+        "elements": 17,
+        "max": 1.57
+      },
+      {
+        "event": "done4",
+        "focus": "Rate limits, Done · Sun, 2 of 2 steps, 1 artifact",
+        "selected": [
+          "Done",
+          "Northwind, 1 task",
+          "Platform, 2 tasks",
+          "Rate limits, Done · Sun, 2 of 2 steps, 1 artifact",
+          "Evalkit, 1 task",
+          "Rate limits"
+        ],
+        "width": "380",
+        "elements": 17,
+        "max": 1.57
+      },
+      {
+        "event": "done6",
+        "focus": "Docs site, Done · Mon, 3 of 3 steps, 1 artifact",
+        "selected": [
+          "Done",
+          "Northwind, 1 task",
+          "Platform, 2 tasks",
+          "Evalkit, 1 task",
+          "Docs site, Done · Mon, 3 of 3 steps, 1 artifact",
+          "Docs site"
+        ],
+        "width": "380",
+        "elements": 17,
+        "max": 1.56
+      }
+    ]
+  },
+  "create": {
+    "url": "https://www.affectui.com/screens/agent-tasks",
+    "browser": "149.0.7827.55",
+    "publicTime": "2026-12-31T08:09:13.929Z",
+    "localTime": "2026-12-31T08:14:46.685Z",
+    "tooltipCount": 0,
+    "elements": 252,
+    "steps": [
+      {
+        "event": "initial",
+        "focus": "",
+        "selected": [
+          "Active",
+          "Northwind, 4 tasks",
+          "Ingest pipeline, Picking a queue, Needs you, 2 of 4 steps, 4 artifacts, updated 4 minutes ago",
+          "Platform, 3 tasks",
+          "Evalkit, 2 tasks",
+          "Ingest pipeline"
+        ],
+        "width": "380",
+        "elements": 26,
+        "max": 1.58
+      },
+      {
+        "event": "New task",
+        "focus": "Describe what you want done…",
+        "selected": [
+          "Active",
+          "New task",
+          "Northwind, 4 tasks",
+          "Ingest pipeline, Picking a queue, Needs you, 2 of 4 steps, 4 artifacts, updated 4 minutes ago",
+          "Platform, 3 tasks",
+          "Evalkit, 2 tasks",
+          "Ingest pipeline"
+        ],
+        "width": "380",
+        "elements": 29,
+        "max": 1.83
+      },
+      {
+        "event": "project",
+        "focus": "Northwind",
+        "selected": [
+          "Active",
+          "New task",
+          "Project: Northwind",
+          "Northwind",
+          "Northwind, 4 tasks",
+          "Ingest pipeline, Picking a queue, Needs you, 2 of 4 steps, 4 artifacts, updated 4 minutes ago",
+          "Platform, 3 tasks",
+          "Evalkit, 2 tasks",
+          "Ingest pipeline"
+        ],
+        "width": "380",
+        "elements": 32,
+        "max": 1.83
+      },
+      {
+        "event": "ArrowDown",
+        "focus": "Platform",
+        "selected": [
+          "Active",
+          "New task",
+          "Project: Northwind",
+          "Northwind",
+          "Northwind, 4 tasks",
+          "Ingest pipeline, Picking a queue, Needs you, 2 of 4 steps, 4 artifacts, updated 4 minutes ago",
+          "Platform, 3 tasks",
+          "Evalkit, 2 tasks",
+          "Ingest pipeline"
+        ],
+        "width": "380",
+        "elements": 32,
+        "max": 1.83
+      },
+      {
+        "event": "Enter",
+        "focus": "Describe what you want done…",
+        "selected": [
+          "Active",
+          "New task",
+          "Northwind, 4 tasks",
+          "Ingest pipeline, Picking a queue, Needs you, 2 of 4 steps, 4 artifacts, updated 4 minutes ago",
+          "Platform, 3 tasks",
+          "Evalkit, 2 tasks",
+          "Ingest pipeline"
+        ],
+        "width": "380",
+        "elements": 29,
+        "max": 1.58
+      },
+      {
+        "event": "filled",
+        "focus": "Describe what you want done…",
+        "selected": [
+          "Active",
+          "New task",
+          "Northwind, 4 tasks",
+          "Ingest pipeline, Picking a queue, Needs you, 2 of 4 steps, 4 artifacts, updated 4 minutes ago",
+          "Platform, 3 tasks",
+          "Evalkit, 2 tasks",
+          "Ingest pipeline"
+        ],
+        "width": "380",
+        "elements": 29,
+        "max": 1.58
+      },
+      {
+        "event": "Enter",
+        "focus": "Describe what you want done…",
+        "selected": [
+          "Active",
+          "New task",
+          "Northwind, 4 tasks",
+          "Platform, 4 tasks",
+          "Review design tokens, Planning, updated just now",
+          "Evalkit, 2 tasks",
+          "Review design tokens"
+        ],
+        "width": "380",
+        "elements": 25,
+        "max": 1.97
+      },
+      {
+        "event": "result",
+        "focus": "Describe what you want done…",
+        "selected": [
+          "Active",
+          "New task",
+          "Northwind, 4 tasks",
+          "Platform, 4 tasks",
+          "Review design tokens, Planning, updated just now",
+          "Evalkit, 2 tasks",
+          "Review design tokens"
+        ],
+        "width": "380",
+        "elements": 25,
+        "max": 1.97
+      },
+      {
+        "event": "later",
+        "focus": "Describe what you want done…",
+        "selected": [
+          "Active",
+          "New task",
+          "Northwind, 4 tasks",
+          "Platform, 4 tasks",
+          "Review design tokens, Planning, updated just now",
+          "Evalkit, 2 tasks",
+          "Review design tokens"
+        ],
+        "width": "380",
+        "elements": 25,
+        "max": 1.97
+      }
+    ]
+  },
+  "artifacts": {
+    "url": "https://www.affectui.com/screens/agent-tasks",
+    "browser": "149.0.7827.55",
+    "publicTime": "2026-12-31T08:09:13.946Z",
+    "localTime": "2026-12-31T08:14:46.647Z",
+    "tooltipCount": 0,
+    "elements": 335,
+    "steps": [
+      {
+        "event": "initial",
+        "focus": "",
+        "selected": [
+          "Active",
+          "Northwind, 4 tasks",
+          "Ingest pipeline, Picking a queue, Needs you, 2 of 4 steps, 4 artifacts, updated 4 minutes ago",
+          "Platform, 3 tasks",
+          "Evalkit, 2 tasks",
+          "Ingest pipeline"
+        ],
+        "width": "380",
+        "elements": 26,
+        "max": 1.58
+      },
+      {
+        "event": "ingest-design.md",
+        "focus": "",
+        "selected": [
+          "Active",
+          "Northwind, 4 tasks",
+          "Ingest pipeline, Picking a queue, Needs you, 2 of 4 steps, 4 artifacts, updated 4 minutes ago",
+          "Platform, 3 tasks",
+          "Evalkit, 2 tasks",
+          "ingest-design.md"
+        ],
+        "width": "380",
+        "elements": 32,
+        "max": 2.99
+      },
+      {
+        "event": "file",
+        "focus": "",
+        "selected": [
+          "Active",
+          "Northwind, 4 tasks",
+          "Ingest pipeline, Picking a queue, Needs you, 2 of 4 steps, 4 artifacts, updated 4 minutes ago",
+          "Platform, 3 tasks",
+          "Evalkit, 2 tasks",
+          "ingest-design.md"
+        ],
+        "width": "380",
+        "elements": 32,
+        "max": 2.99
+      },
+      {
+        "event": "Ingest",
+        "focus": "Ingest pipeline",
+        "selected": [
+          "Active",
+          "Northwind, 4 tasks",
+          "Ingest pipeline, Picking a queue, Needs you, 2 of 4 steps, 4 artifacts, updated 4 minutes ago",
+          "Platform, 3 tasks",
+          "Evalkit, 2 tasks",
+          "Ingest pipeline"
+        ],
+        "width": "380",
+        "elements": 28,
+        "max": 2.99
+      },
+      {
+        "event": "staging",
+        "focus": "",
+        "selected": [
+          "Active",
+          "Northwind, 4 tasks",
+          "Ingest pipeline, Picking a queue, Needs you, 2 of 4 steps, 4 artifacts, updated 4 minutes ago",
+          "Platform, 3 tasks",
+          "Evalkit, 2 tasks",
+          "staging",
+          "As list"
+        ],
+        "width": "380",
+        "elements": 40,
+        "max": 2.32
+      },
+      {
+        "event": "staging-open",
+        "focus": "",
+        "selected": [
+          "Active",
+          "Northwind, 4 tasks",
+          "Ingest pipeline, Picking a queue, Needs you, 2 of 4 steps, 4 artifacts, updated 4 minutes ago",
+          "Platform, 3 tasks",
+          "Evalkit, 2 tasks",
+          "staging",
+          "As list"
+        ],
+        "width": "380",
+        "elements": 40,
+        "max": 2.32
+      },
+      {
+        "event": "client",
+        "focus": "Client dashboard, Choosing an empty state, Needs you, 1 of 3 steps, 3 artifacts, updated 18 minutes ago",
+        "selected": [
+          "Active",
+          "Northwind, 4 tasks",
+          "Client dashboard, Choosing an empty state, Needs you, 1 of 3 steps, 3 artifacts, updated 18 minutes ago",
+          "Platform, 3 tasks",
+          "Evalkit, 2 tasks",
+          "Client dashboard"
+        ],
+        "width": "380",
+        "elements": 29,
+        "max": 1.96
+      },
+      {
+        "event": "New tab",
+        "focus": "New tab",
+        "selected": [
+          "Active",
+          "Northwind, 4 tasks",
+          "Client dashboard, Choosing an empty state, Needs you, 1 of 3 steps, 3 artifacts, updated 18 minutes ago",
+          "Platform, 3 tasks",
+          "Evalkit, 2 tasks",
+          "New tab"
+        ],
+        "width": "380",
+        "elements": 36,
+        "max": 1.71
+      },
+      {
+        "event": "Terminal",
+        "focus": "Terminal ⌃`",
+        "selected": [
+          "Active",
+          "Northwind, 4 tasks",
+          "Client dashboard, Choosing an empty state, Needs you, 1 of 3 steps, 3 artifacts, updated 18 minutes ago",
+          "Platform, 3 tasks",
+          "Evalkit, 2 tasks",
+          "New tab"
+        ],
+        "width": "380",
+        "elements": 36,
+        "max": 1.71
+      },
+      {
+        "event": "tools",
+        "focus": "Terminal ⌃`",
+        "selected": [
+          "Active",
+          "Northwind, 4 tasks",
+          "Client dashboard, Choosing an empty state, Needs you, 1 of 3 steps, 3 artifacts, updated 18 minutes ago",
+          "Platform, 3 tasks",
+          "Evalkit, 2 tasks",
+          "New tab"
+        ],
+        "width": "380",
+        "elements": 36,
+        "max": 1.71
+      }
+    ]
+  },
+  "panel": {
+    "url": "https://www.affectui.com/screens/agent-tasks",
+    "browser": "149.0.7827.55",
+    "publicTime": "2026-12-31T08:09:13.945Z",
+    "localTime": "2026-12-31T08:14:46.717Z",
+    "tooltipCount": 2,
+    "elements": 194,
+    "steps": [
+      {
+        "event": "initial",
+        "focus": "",
+        "selected": [
+          "Active",
+          "Northwind, 4 tasks",
+          "Ingest pipeline, Picking a queue, Needs you, 2 of 4 steps, 4 artifacts, updated 4 minutes ago",
+          "Platform, 3 tasks",
+          "Evalkit, 2 tasks",
+          "Ingest pipeline"
+        ],
+        "width": "380",
+        "elements": 26,
+        "max": 1.58
+      },
+      {
+        "event": "Home",
+        "focus": "Resize task",
+        "selected": [
+          "Active",
+          "Northwind, 4 tasks",
+          "Ingest pipeline, Picking a queue, Needs you, 2 of 4 steps, 4 artifacts, updated 4 minutes ago",
+          "Platform, 3 tasks",
+          "Evalkit, 2 tasks",
+          "Ingest pipeline"
+        ],
+        "width": "300",
+        "elements": 26,
+        "max": 1.57
+      },
+      {
+        "event": "End",
+        "focus": "Resize task",
+        "selected": [
+          "Active",
+          "Northwind, 4 tasks",
+          "Ingest pipeline, Picking a queue, Needs you, 2 of 4 steps, 4 artifacts, updated 4 minutes ago",
+          "Platform, 3 tasks",
+          "Evalkit, 2 tasks",
+          "Ingest pipeline"
+        ],
+        "width": "520",
+        "elements": 26,
+        "max": 1.58
+      },
+      {
+        "event": "reset",
+        "focus": "Resize task",
+        "selected": [
+          "Active",
+          "Northwind, 4 tasks",
+          "Ingest pipeline, Picking a queue, Needs you, 2 of 4 steps, 4 artifacts, updated 4 minutes ago",
+          "Platform, 3 tasks",
+          "Evalkit, 2 tasks",
+          "Ingest pipeline"
+        ],
+        "width": "380",
+        "elements": 26,
+        "max": 1.58
+      },
+      {
+        "event": "Close Ingest pipeline",
+        "focus": "Open task",
+        "selected": [
+          "Active",
+          "Northwind, 4 tasks",
+          "Ingest pipeline, Picking a queue, Needs you, 2 of 4 steps, 4 artifacts, updated 4 minutes ago",
+          "Platform, 3 tasks",
+          "Evalkit, 2 tasks"
+        ],
+        "width": null,
+        "elements": 16,
+        "max": 2.4
+      },
+      {
+        "event": "empty",
+        "focus": "Open task",
+        "selected": [
+          "Active",
+          "Northwind, 4 tasks",
+          "Ingest pipeline, Picking a queue, Needs you, 2 of 4 steps, 4 artifacts, updated 4 minutes ago",
+          "Platform, 3 tasks",
+          "Evalkit, 2 tasks"
+        ],
+        "width": null,
+        "elements": 16,
+        "max": 2.4
+      },
+      {
+        "event": "rea",
+        "focus": "Ingest pipeline, Picking a queue, Needs you, 2 of 4 steps, 4 artifacts, updated 4 minutes ago",
+        "selected": [
+          "Active",
+          "Northwind, 4 tasks",
+          "Ingest pipeline, Picking a queue, Needs you, 2 of 4 steps, 4 artifacts, updated 4 minutes ago",
+          "Platform, 3 tasks",
+          "Evalkit, 2 tasks",
+          "Ingest pipeline"
+        ],
+        "width": "380",
+        "elements": 26,
+        "max": 1.58
+      },
+      {
+        "event": "close",
+        "focus": "",
+        "selected": [
+          "Active",
+          "Northwind, 4 tasks",
+          "Ingest pipeline, Picking a queue, Needs you, 2 of 4 steps, 4 artifacts, updated 4 minutes ago",
+          "Platform, 3 tasks",
+          "Evalkit, 2 tasks"
+        ],
+        "width": null,
+        "elements": 16,
+        "max": 2.4
+      },
+      {
+        "event": "closed",
+        "focus": "",
+        "selected": [
+          "Active",
+          "Northwind, 4 tasks",
+          "Ingest pipeline, Picking a queue, Needs you, 2 of 4 steps, 4 artifacts, updated 4 minutes ago",
+          "Platform, 3 tasks",
+          "Evalkit, 2 tasks"
+        ],
+        "width": null,
+        "elements": 16,
+        "max": 2.4
+      }
+    ]
+  },
+  "decision": {
+    "url": "https://www.affectui.com/screens/agent-tasks",
+    "browser": "149.0.7827.55",
+    "publicTime": "2026-12-31T08:09:13.947Z",
+    "localTime": "2026-12-31T08:14:46.716Z",
+    "tooltipCount": 0,
+    "elements": 26,
+    "steps": [
+      {
+        "event": "initial",
+        "focus": "",
+        "selected": [
+          "Active",
+          "Northwind, 4 tasks",
+          "Ingest pipeline, Picking a queue, Needs you, 2 of 4 steps, 4 artifacts, updated 4 minutes ago",
+          "Platform, 3 tasks",
+          "Evalkit, 2 tasks",
+          "Ingest pipeline"
+        ],
+        "width": "380",
+        "elements": 26,
+        "max": 1.58
+      },
+      {
+        "event": "decide",
+        "route": "inbox",
+        "max": 0
+      }
+    ]
+  },
+  "tabs": {
+    "url": "https://www.affectui.com/screens/agent-tasks",
+    "browser": "149.0.7827.55",
+    "publicTime": "2026-12-31T08:09:13.928Z",
+    "localTime": "2026-12-31T08:14:46.716Z",
+    "tooltipCount": 0,
+    "elements": 216,
+    "steps": [
+      {
+        "event": "initial",
+        "focus": "",
+        "selected": [
+          "Active",
+          "Northwind, 4 tasks",
+          "Ingest pipeline, Picking a queue, Needs you, 2 of 4 steps, 4 artifacts, updated 4 minutes ago",
+          "Platform, 3 tasks",
+          "Evalkit, 2 tasks",
+          "Ingest pipeline"
+        ],
+        "width": "380",
+        "elements": 26,
+        "max": 1.58
+      },
+      {
+        "event": "Done",
+        "focus": "Done",
+        "selected": [
+          "Done",
+          "Northwind, 1 task",
+          "Platform, 2 tasks",
+          "Evalkit, 1 task",
+          "Ingest pipeline"
+        ],
+        "width": "380",
+        "elements": 21,
+        "max": 1.58
+      },
+      {
+        "event": "done",
+        "focus": "Done",
+        "selected": [
+          "Done",
+          "Northwind, 1 task",
+          "Platform, 2 tasks",
+          "Evalkit, 1 task",
+          "Ingest pipeline"
+        ],
+        "width": "380",
+        "elements": 21,
+        "max": 1.58
+      },
+      {
+        "event": "New task",
+        "focus": "Describe what you want done…",
+        "selected": [
+          "Active",
+          "New task",
+          "Northwind, 4 tasks",
+          "Ingest pipeline, Picking a queue, Needs you, 2 of 4 steps, 4 artifacts, updated 4 minutes ago",
+          "Platform, 3 tasks",
+          "Evalkit, 2 tasks",
+          "Ingest pipeline"
+        ],
+        "width": "380",
+        "elements": 29,
+        "max": 1.83
+      },
+      {
+        "event": "new",
+        "focus": "Describe what you want done…",
+        "selected": [
+          "Active",
+          "New task",
+          "Northwind, 4 tasks",
+          "Ingest pipeline, Picking a queue, Needs you, 2 of 4 steps, 4 artifacts, updated 4 minutes ago",
+          "Platform, 3 tasks",
+          "Evalkit, 2 tasks",
+          "Ingest pipeline"
+        ],
+        "width": "380",
+        "elements": 29,
+        "max": 1.83
+      },
+      {
+        "event": "Escape",
+        "focus": "New task",
+        "selected": [
+          "Active",
+          "Northwind, 4 tasks",
+          "Ingest pipeline, Picking a queue, Needs you, 2 of 4 steps, 4 artifacts, updated 4 minutes ago",
+          "Platform, 3 tasks",
+          "Evalkit, 2 tasks",
+          "Ingest pipeline"
+        ],
+        "width": "380",
+        "elements": 26,
+        "max": 1.58
+      },
+      {
+        "event": "New tab",
+        "focus": "New tab",
+        "selected": [
+          "Active",
+          "Northwind, 4 tasks",
+          "Ingest pipeline, Picking a queue, Needs you, 2 of 4 steps, 4 artifacts, updated 4 minutes ago",
+          "Platform, 3 tasks",
+          "Evalkit, 2 tasks",
+          "New tab"
+        ],
+        "width": "380",
+        "elements": 32,
+        "max": 2.42
+      },
+      {
+        "event": "tabs",
+        "focus": "New tab",
+        "selected": [
+          "Active",
+          "Northwind, 4 tasks",
+          "Ingest pipeline, Picking a queue, Needs you, 2 of 4 steps, 4 artifacts, updated 4 minutes ago",
+          "Platform, 3 tasks",
+          "Evalkit, 2 tasks",
+          "New tab"
+        ],
+        "width": "380",
+        "elements": 32,
+        "max": 2.42
+      }
+    ]
+  },
+  "active": {
+    "url": "https://www.affectui.com/screens/agent-tasks",
+    "browser": "149.0.7827.55",
+    "publicTime": "2026-12-31T08:09:13.932Z",
+    "localTime": "2026-12-31T08:14:46.683Z",
+    "tooltipCount": 0,
+    "elements": 384,
+    "steps": [
+      {
+        "event": "initial",
+        "focus": "",
+        "selected": [
+          "Active",
+          "Northwind, 4 tasks",
+          "Ingest pipeline, Picking a queue, Needs you, 2 of 4 steps, 4 artifacts, updated 4 minutes ago",
+          "Platform, 3 tasks",
+          "Evalkit, 2 tasks",
+          "Ingest pipeline"
+        ],
+        "width": "380",
+        "elements": 26,
+        "max": 1.58
+      },
+      {
+        "event": "row2",
+        "focus": "Client dashboard, Choosing an empty state, Needs you, 1 of 3 steps, 3 artifacts, updated 18 minutes ago",
+        "selected": [
+          "Active",
+          "Northwind, 4 tasks",
+          "Client dashboard, Choosing an empty state, Needs you, 1 of 3 steps, 3 artifacts, updated 18 minutes ago",
+          "Platform, 3 tasks",
+          "Evalkit, 2 tasks",
+          "Client dashboard"
+        ],
+        "width": "380",
+        "elements": 25,
+        "max": 1.16
+      },
+      {
+        "event": "row3",
+        "focus": "Weekly update, Ready to send, Needs you, 2 of 3 steps, 1 artifact, updated 42 minutes ago",
+        "selected": [
+          "Active",
+          "Northwind, 4 tasks",
+          "Weekly update, Ready to send, Needs you, 2 of 3 steps, 1 artifact, updated 42 minutes ago",
+          "Platform, 3 tasks",
+          "Evalkit, 2 tasks",
+          "Weekly update"
+        ],
+        "width": "380",
+        "elements": 23,
+        "max": 1.3
+      },
+      {
+        "event": "row4",
+        "focus": "Onboarding emails, Writing the draft, 1 of 3 steps, 1 artifact, updated 12 minutes ago",
+        "selected": [
+          "Active",
+          "Northwind, 4 tasks",
+          "Onboarding emails, Writing the draft, 1 of 3 steps, 1 artifact, updated 12 minutes ago",
+          "Platform, 3 tasks",
+          "Evalkit, 2 tasks",
+          "Onboarding emails"
+        ],
+        "width": "380",
+        "elements": 22,
+        "max": 1.16
+      },
+      {
+        "event": "row6",
+        "focus": "Billing webhooks, Deploying to staging, 3 of 4 steps, 2 artifacts, updated 6 minutes ago",
+        "selected": [
+          "Active",
+          "Northwind, 4 tasks",
+          "Platform, 3 tasks",
+          "Billing webhooks, Deploying to staging, 3 of 4 steps, 2 artifacts, updated 6 minutes ago",
+          "Evalkit, 2 tasks",
+          "Billing webhooks"
+        ],
+        "width": "380",
+        "elements": 23,
+        "max": 1.16
+      },
+      {
+        "event": "row7",
+        "focus": "API migration, Deciding the v1 end date, Needs you, 2 of 4 steps, 2 artifacts, updated 3 hours ago",
+        "selected": [
+          "Active",
+          "Northwind, 4 tasks",
+          "Platform, 3 tasks",
+          "API migration, Deciding the v1 end date, Needs you, 2 of 4 steps, 2 artifacts, updated 3 hours ago",
+          "Evalkit, 2 tasks",
+          "API migration"
+        ],
+        "width": "380",
+        "elements": 24,
+        "max": 1.57
+      },
+      {
+        "event": "row8",
+        "focus": "Support triage, Rolling out to all queues, 2 of 3 steps, 2 artifacts, updated 25 minutes ago",
+        "selected": [
+          "Active",
+          "Northwind, 4 tasks",
+          "Platform, 3 tasks",
+          "Support triage, Rolling out to all queues, 2 of 3 steps, 2 artifacts, updated 25 minutes ago",
+          "Evalkit, 2 tasks",
+          "Support triage"
+        ],
+        "width": "380",
+        "elements": 23,
+        "max": 1.57
+      },
+      {
+        "event": "row10",
+        "focus": "Launch post, Picking the tone, Needs you, 1 of 4 steps, 2 artifacts, updated 1 hour ago",
+        "selected": [
+          "Active",
+          "Northwind, 4 tasks",
+          "Platform, 3 tasks",
+          "Evalkit, 2 tasks",
+          "Launch post, Picking the tone, Needs you, 1 of 4 steps, 2 artifacts, updated 1 hour ago",
+          "Launch post"
+        ],
+        "width": "380",
+        "elements": 24,
+        "max": 1.56
+      },
+      {
+        "event": "row11",
+        "focus": "Benchmark suite, Running the evals, 3 of 5 steps, 1 artifact, updated 2 minutes ago",
+        "selected": [
+          "Active",
+          "Northwind, 4 tasks",
+          "Platform, 3 tasks",
+          "Evalkit, 2 tasks",
+          "Benchmark suite, Running the evals, 3 of 5 steps, 1 artifact, updated 2 minutes ago",
+          "Benchmark suite"
+        ],
+        "width": "380",
+        "elements": 22,
+        "max": 1.16
+      },
+      {
+        "event": "last",
+        "focus": "Benchmark suite, Running the evals, 3 of 5 steps, 1 artifact, updated 2 minutes ago",
+        "selected": [
+          "Active",
+          "Northwind, 4 tasks",
+          "Platform, 3 tasks",
+          "Evalkit, 2 tasks",
+          "Benchmark suite, Running the evals, 3 of 5 steps, 1 artifact, updated 2 minutes ago",
+          "Benchmark suite"
+        ],
+        "width": "380",
+        "elements": 22,
+        "max": 1.16
+      },
+      {
+        "event": "ArrowUp",
+        "focus": "Launch post, Picking the tone, Needs you, 1 of 4 steps, 2 artifacts, updated 1 hour ago",
+        "selected": [
+          "Active",
+          "Northwind, 4 tasks",
+          "Platform, 3 tasks",
+          "Evalkit, 2 tasks",
+          "Benchmark suite, Running the evals, 3 of 5 steps, 1 artifact, updated 2 minutes ago",
+          "Benchmark suite"
+        ],
+        "width": "380",
+        "elements": 22,
+        "max": 1.16
+      },
+      {
+        "event": "Home",
+        "focus": "Northwind, 4 tasks",
+        "selected": [
+          "Active",
+          "Northwind, 4 tasks",
+          "Platform, 3 tasks",
+          "Evalkit, 2 tasks",
+          "Benchmark suite, Running the evals, 3 of 5 steps, 1 artifact, updated 2 minutes ago",
+          "Benchmark suite"
+        ],
+        "width": "380",
+        "elements": 22,
+        "max": 1.16
+      },
+      {
+        "event": "End",
+        "focus": "Benchmark suite, Running the evals, 3 of 5 steps, 1 artifact, updated 2 minutes ago",
+        "selected": [
+          "Active",
+          "Northwind, 4 tasks",
+          "Platform, 3 tasks",
+          "Evalkit, 2 tasks",
+          "Benchmark suite, Running the evals, 3 of 5 steps, 1 artifact, updated 2 minutes ago",
+          "Benchmark suite"
+        ],
+        "width": "380",
+        "elements": 22,
+        "max": 1.16
+      },
+      {
+        "event": "ArrowLeft",
+        "focus": "Evalkit, 2 tasks",
+        "selected": [
+          "Active",
+          "Northwind, 4 tasks",
+          "Platform, 3 tasks",
+          "Evalkit, 2 tasks",
+          "Benchmark suite, Running the evals, 3 of 5 steps, 1 artifact, updated 2 minutes ago",
+          "Benchmark suite"
+        ],
+        "width": "380",
+        "elements": 22,
+        "max": 1.16
+      },
+      {
+        "event": "ArrowLeft",
+        "focus": "Evalkit, 2 tasks",
+        "selected": [
+          "Active",
+          "Northwind, 4 tasks",
+          "Platform, 3 tasks",
+          "Benchmark suite"
+        ],
+        "width": "380",
+        "elements": 20,
+        "max": 1.16
+      },
+      {
+        "event": "ArrowRight",
+        "focus": "Evalkit, 2 tasks",
+        "selected": [
+          "Active",
+          "Northwind, 4 tasks",
+          "Platform, 3 tasks",
+          "Evalkit, 2 tasks",
+          "Benchmark suite, Running the evals, 3 of 5 steps, 1 artifact, updated 2 minutes ago",
+          "Benchmark suite"
+        ],
+        "width": "380",
+        "elements": 22,
+        "max": 1.16
+      },
+      {
+        "event": "Enter",
+        "focus": "Evalkit, 2 tasks",
+        "selected": [
+          "Active",
+          "Northwind, 4 tasks",
+          "Platform, 3 tasks",
+          "Benchmark suite"
+        ],
+        "width": "380",
+        "elements": 20,
+        "max": 1.16
+      }
+    ]
+  },
+  "agents": {
+    "url": "https://www.affectui.com/screens/agent-tasks",
+    "browser": "149.0.7827.55",
+    "publicTime": "2026-12-31T08:09:13.926Z",
+    "localTime": "2026-12-31T08:14:46.733Z",
+    "tooltipCount": 0,
+    "elements": 26,
+    "steps": [
+      {
+        "event": "initial",
+        "focus": "",
+        "selected": [
+          "Active",
+          "Northwind, 4 tasks",
+          "Ingest pipeline, Picking a queue, Needs you, 2 of 4 steps, 4 artifacts, updated 4 minutes ago",
+          "Platform, 3 tasks",
+          "Evalkit, 2 tasks",
+          "Ingest pipeline"
+        ],
+        "width": "380",
+        "elements": 26,
+        "max": 1.58
+      }
+    ]
+  }
+}
