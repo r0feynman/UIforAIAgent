@@ -1,0 +1,301 @@
+.xu .otMail {
+  position: relative;
+  margin: auto;
+  width: 560px;
+  min-height: 364px;
+  background: var(--card);
+  color: var(--ink);
+  font: 400 13px/20px Inter;
+  letter-spacing: 0;
+  box-shadow:
+    0 0 0 1px #8882,
+    0 1px 3px #0001;
+  border-radius: 11px;
+}
+.otMail
+  :is(
+    section > div,
+    .otSubject,
+    .otTo,
+    footer,
+    .otAI,
+    .otAI > span,
+    .otPerson,
+    button,
+    .otPicker > div:not([role])
+  ) {
+  display: flex;
+  align-items: center;
+}
+.otMail label {
+  width: 58px;
+  flex: none;
+  color: #888;
+}
+.otMail section {
+  padding: 12px 14px 10px 16px;
+}
+.otMail section > div + div {
+  margin-top: 6px;
+}
+.xu .otMail button {
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 500;
+  line-height: 18px;
+  height: 28px;
+  gap: 6px;
+  padding: 0 6px;
+  white-space: nowrap;
+  border-radius: 6px;
+  color: inherit;
+  cursor: pointer;
+  justify-content: center;
+  transition: background 0.14s;
+}
+.xu .otMail button:hover,
+.xu .otMail button:focus-visible {
+  background: #8882;
+}
+.xu .otMail button:disabled {
+  opacity: 0.34;
+  cursor: default;
+}
+.otChip {
+  position: relative;
+}
+.otTo {
+  gap: 6px;
+  flex-wrap: wrap;
+  width: 472px;
+}
+.xu .otChip > button:first-child {
+  background: #8882;
+}
+.xu .otChip .otRemove {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  height: 20px;
+  width: 20px;
+  background: var(--card);
+  opacity: 0;
+  pointer-events: none;
+}
+.xu .otChip:is(:hover, :focus-within) .otRemove {
+  opacity: 1;
+  pointer-events: auto;
+}
+.xu .otTo .otAdd {
+  color: #666;
+  width: 59px;
+}
+.otAdd i:after {
+  content: "♙+";
+  font-style: normal;
+}
+.otMail .otSubject {
+  height: 42px;
+  border-block: 1px solid #8882;
+  padding: 0 14px 0 16px;
+}
+.otMail .otSubject span {
+  font-weight: 500;
+}
+.xu .otMail input:not([type="file"]) {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  outline: 0;
+  font: 500 13px/20px Inter;
+  height: 32px;
+  width: 100%;
+  padding: 0;
+}
+.otBody {
+  padding: 12px 16px 6px;
+}
+.otBody > div {
+  min-height: 168px;
+  white-space: pre-wrap;
+  line-height: 24px;
+  outline: none;
+}
+.otBody i {
+  border-right: 2px solid #448cff;
+  animation: otBlink 0.8s infinite;
+}
+@keyframes otBlink {
+  50% {
+    opacity: 0.2;
+  }
+}
+.otVar {
+  background: #8653ff15;
+  color: #704fff;
+  border-radius: 5px;
+  padding: 2px 5px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.otV3 {
+  color: #ff3486;
+  background: #ff348616;
+}
+.otV5 {
+  color: inherit;
+  background: #8882;
+  font-size: 12px;
+}
+.otV5:before {
+  content: "◕ ";
+  color: inherit;
+}
+.otMail footer {
+  padding: 12px;
+  gap: 6px;
+  color: #666;
+}
+.otMail footer > button:first-of-type {
+  width: 28px;
+  font-size: 18px;
+}
+.otMail footer > button:nth-last-of-type(2) {
+  margin-left: auto;
+  width: 67.5px;
+}
+.xu .otMail footer > button:last-child,
+.xu .otPicker > div:last-child button {
+  background: var(--ink);
+  color: var(--card);
+  width: 71.89px;
+}
+.otMail footer > button:last-child i:before {
+  content: "➤";
+  font-style: normal;
+}
+.otAI {
+  position: relative;
+  box-shadow: 0 0 0 1px #8882;
+  border-radius: 9px;
+  padding: 2px;
+  height: 28px;
+  gap: 1px;
+}
+.otAI > span {
+  width: 146.38px;
+  height: 24px;
+  gap: 8px;
+  padding-left: 6px;
+  font-weight: 500;
+}
+.xu .otAI > button {
+  height: 24px;
+  color: var(--ink);
+  width: 111.63px;
+}
+.xu .otAI .otModel {
+  width: 40px;
+  font-size: 14px;
+  color: #ef7440;
+}
+.otAI i {
+  display: block;
+  width: 12px;
+  height: 12px;
+  background: radial-gradient(#4485ff 1.4px, transparent 1.6px) 0 0/4px 4px;
+}
+.otAI > span i {
+  animation: otBlink 1.2s ease infinite;
+}
+.otPopup {
+  position: absolute;
+  z-index: 4;
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow:
+    0 0 0 1px #8882,
+    0 6px 20px #0001;
+}
+.otPerson {
+  top: 34px;
+  left: 0;
+  gap: 8px;
+  padding: 10px;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.otPerson > div > div {
+  font-size: 12px;
+  font-weight: 400;
+  color: #888;
+}
+.xu .otPerson button {
+  display: inline-flex;
+  height: 18px;
+}
+.otOptions {
+  bottom: 34px;
+  left: 0;
+  padding: 4px;
+  width: 180px;
+}
+.xu .otOptions button {
+  height: 30px;
+  width: 100%;
+  justify-content: flex-start;
+  margin-bottom: 2px;
+}
+.otOptions [aria-checked="true"]:after {
+  content: "✓";
+  margin-left: auto;
+}
+.otPicker {
+  right: 12px;
+  top: 80px;
+  width: 320px;
+}
+.otPicker > div:not([role]) {
+  padding: 8px;
+  height: 44px;
+  color: #888;
+  justify-content: space-between;
+}
+.otPicker [role="listbox"] {
+  padding: 4px;
+  border-block: 1px solid #8882;
+  max-height: 198px;
+  overflow: auto;
+}
+.xu .otPicker [role="option"] {
+  text-align: left;
+  justify-content: flex-start;
+  width: 100%;
+  height: 38px;
+  gap: 8px;
+}
+.xu .otPicker .active {
+  background: #8881;
+}
+.xu .otPicker small {
+  display: block;
+  font-size: 12px;
+  line-height: 14px;
+  font-weight: 400;
+  color: #888;
+}
+.xcomp .xu[data-motion="122"] {
+  padding-inline: 10px;
+}
+.otAvatar {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.otAvatar > * {
+  scale: 0.5625;
+  transform-origin: top left;
+}

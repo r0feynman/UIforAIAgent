@@ -12062,6 +12062,7 @@ function useSizeMotion(inner, index, live) {
     };
   }, [inner, index, live]);
 }
+import { Outreach } from "./outreach";
 import { Recall } from "./recall";
 import { MergeQueue } from "./merge-queue";
 import { Analytics } from "./analytics";
@@ -12197,6 +12198,7 @@ const compactIds = [
 import { AgentsFirst } from "./agents-first";
 export function Preview({ i, clean = true }) {
   if(i>=20&&i<=26)return <AgentsFirst i={i}/>;
+  if (i === 122) return <Outreach Face={Face}/>;
   if (i === 124) return <Recall/>;
   if (i === 123) return <MemoryMap />;
   if ([120,121,126].includes(i)) return <Analytics i={i}/>;
