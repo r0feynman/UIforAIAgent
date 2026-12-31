@@ -1,0 +1,572 @@
+[
+  {
+    "name": "affectui",
+    "reference": [
+      6.21,
+      5.59,
+      66.22,
+      18.63
+    ],
+    "local": [
+      6.19,
+      5.85,
+      66.02,
+      18.57
+    ]
+  },
+  {
+    "name": "Collapse sidebar",
+    "reference": [
+      146.52,
+      6.21,
+      17.38,
+      17.38
+    ],
+    "local": [
+      144.79,
+      5.85,
+      17.88,
+      18.57
+    ]
+  },
+  {
+    "name": "Search… ⌘K",
+    "reference": [
+      6.21,
+      31.04,
+      157.69,
+      18.63
+    ],
+    "local": [
+      6.19,
+      30.95,
+      156.48,
+      18.57
+    ]
+  },
+  {
+    "name": "Research agent",
+    "reference": [
+      6.21,
+      57.12,
+      157.69,
+      18.63
+    ],
+    "local": [
+      6.19,
+      56.39,
+      156.48,
+      18.57
+    ]
+  },
+  {
+    "name": "Accounts",
+    "reference": [
+      6.21,
+      98.09,
+      157.69,
+      18.63
+    ],
+    "local": [
+      6.19,
+      97.76,
+      156.48,
+      18.57
+    ]
+  },
+  {
+    "name": "People",
+    "reference": [
+      6.21,
+      116.72,
+      157.69,
+      18.63
+    ],
+    "local": [
+      6.19,
+      116.33,
+      156.48,
+      18.57
+    ]
+  },
+  {
+    "name": "Investors",
+    "reference": [
+      6.21,
+      135.34,
+      157.69,
+      18.63
+    ],
+    "local": [
+      6.19,
+      134.9,
+      156.48,
+      18.57
+    ]
+  },
+  {
+    "name": "Launches",
+    "reference": [
+      6.21,
+      176.32,
+      157.69,
+      18.63
+    ],
+    "local": [
+      6.19,
+      176.26,
+      156.48,
+      18.57
+    ]
+  },
+  {
+    "name": "Lists",
+    "reference": [
+      6.21,
+      194.94,
+      157.69,
+      18.63
+    ],
+    "local": [
+      6.19,
+      194.83,
+      156.48,
+      18.57
+    ]
+  },
+  {
+    "name": "Dashboards",
+    "reference": [
+      6.21,
+      213.57,
+      157.69,
+      18.63
+    ],
+    "local": [
+      6.19,
+      213.4,
+      156.48,
+      18.57
+    ]
+  },
+  {
+    "name": "AM Alex Morgan",
+    "reference": [
+      6.21,
+      532.67,
+      157.69,
+      21.11
+    ],
+    "local": [
+      6.19,
+      534.68,
+      156.48,
+      18.57
+    ]
+  },
+  {
+    "name": "Resize sidebar",
+    "reference": [
+      165.14,
+      4.97,
+      7.45,
+      548.82
+    ],
+    "local": [
+      165.08,
+      4.81,
+      7.56,
+      549.12
+    ]
+  },
+  {
+    "name": "affectui",
+    "reference": [
+      181.9,
+      37.87,
+      69.56,
+      19.87
+    ],
+    "local": [
+      182.51,
+      37.87,
+      68.27,
+      19.86
+    ]
+  },
+  {
+    "name": "Filter",
+    "reference": [
+      266.99,
+      37.87,
+      56.35,
+      19.87
+    ],
+    "local": [
+      266.36,
+      37.87,
+      56.93,
+      19.86
+    ]
+  },
+  {
+    "name": "Company",
+    "reference": [
+      214.72,
+      68.91,
+      51.53,
+      14.9
+    ],
+    "local": [
+      214.48,
+      68.9,
+      51.71,
+      14.89
+    ]
+  },
+  {
+    "name": "Signal",
+    "reference": [
+      344.11,
+      68.91,
+      39.28,
+      14.9
+    ],
+    "local": [
+      343.48,
+      68.9,
+      39.52,
+      14.89
+    ]
+  },
+  {
+    "name": "People",
+    "reference": [
+      481.39,
+      68.91,
+      41.86,
+      14.9
+    ],
+    "local": [
+      481.46,
+      68.9,
+      42.22,
+      14.89
+    ]
+  },
+  {
+    "name": "Found",
+    "reference": [
+      533.18,
+      68.91,
+      39.58,
+      14.9
+    ],
+    "local": [
+      532.36,
+      68.9,
+      41.16,
+      14.89
+    ]
+  },
+  {
+    "name": "Fit",
+    "reference": [
+      605.31,
+      68.91,
+      26.19,
+      14.9
+    ],
+    "local": [
+      606.07,
+      68.9,
+      26.62,
+      14.89
+    ]
+  },
+  {
+    "name": "1 Bluepeak Canada New funding 214 +18% in 90 days 2h ago 92",
+    "reference": [
+      181.9,
+      87.54,
+      463.14,
+      39.73
+    ],
+    "local": [
+      182.51,
+      87.52,
+      460.7,
+      39.72
+    ]
+  },
+  {
+    "name": "2 Lumen Health United Kingdom Hiring surge 486 +31% in 90 days 5h ago 86",
+    "reference": [
+      181.9,
+      127.27,
+      463.14,
+      39.73
+    ],
+    "local": [
+      182.51,
+      127.24,
+      460.7,
+      39.72
+    ]
+  },
+  {
+    "name": "3 Orbit Freight Netherlands New market 1,240 +7% in 90 days 9h ago 71",
+    "reference": [
+      181.9,
+      167,
+      463.14,
+      39.73
+    ],
+    "local": [
+      182.51,
+      166.97,
+      460.7,
+      39.72
+    ]
+  },
+  {
+    "name": "4 Fernway Germany Product launch 96 +22% in 90 days 14h ago 88",
+    "reference": [
+      181.9,
+      206.74,
+      463.14,
+      39.73
+    ],
+    "local": [
+      182.51,
+      206.69,
+      460.7,
+      39.72
+    ]
+  },
+  {
+    "name": "5 Quanta Retail United States Team growth 3,120 +12% in 90 days 20h ago 64",
+    "reference": [
+      181.9,
+      246.47,
+      463.14,
+      39.73
+    ],
+    "local": [
+      182.51,
+      246.42,
+      460.7,
+      39.72
+    ]
+  },
+  {
+    "name": "6 Halcyon AI France New funding 58 +64% in 90 days 1d ago 95",
+    "reference": [
+      181.9,
+      286.2,
+      463.14,
+      39.73
+    ],
+    "local": [
+      182.51,
+      286.14,
+      460.7,
+      39.72
+    ]
+  },
+  {
+    "name": "7 Kestrel Pay Singapore New leadership 730 +4% in 90 days 1d ago 58",
+    "reference": [
+      181.9,
+      325.94,
+      463.14,
+      39.73
+    ],
+    "local": [
+      182.51,
+      325.87,
+      460.7,
+      39.72
+    ]
+  },
+  {
+    "name": "8 Mosaic Learning Australia Hiring surge 342 +27% in 90 days 1d ago 77",
+    "reference": [
+      181.9,
+      365.67,
+      463.14,
+      39.73
+    ],
+    "local": [
+      182.51,
+      365.59,
+      460.7,
+      39.72
+    ]
+  },
+  {
+    "name": "9 Tidepool Portugal Product launch 41 +15% in 90 days 2d ago 81",
+    "reference": [
+      181.9,
+      405.4,
+      463.14,
+      39.73
+    ],
+    "local": [
+      182.51,
+      405.32,
+      460.7,
+      39.72
+    ]
+  },
+  {
+    "name": "10 Ardent Robotics Japan New market 1,890 +9% in 90 days 2d ago 69",
+    "reference": [
+      181.9,
+      445.14,
+      463.14,
+      39.73
+    ],
+    "local": [
+      182.51,
+      445.04,
+      460.7,
+      39.72
+    ]
+  },
+  {
+    "name": "11 Corvid Security Israel Team growth 412 +19% in 90 days 3d ago 74",
+    "reference": [
+      181.9,
+      484.87,
+      463.14,
+      39.73
+    ],
+    "local": [
+      182.51,
+      484.77,
+      460.7,
+      39.72
+    ]
+  },
+  {
+    "name": "12 Sundial Energy Spain New leadership 1,105 -3% in 90 days 4d ago 42",
+    "reference": [
+      181.9,
+      524.6,
+      463.14,
+      39.73
+    ],
+    "local": [
+      182.51,
+      524.49,
+      460.7,
+      39.72
+    ]
+  },
+  {
+    "name": "Previous page",
+    "reference": [
+      604.07,
+      573.03,
+      18.63,
+      18.63
+    ],
+    "local": [
+      603.48,
+      572.29,
+      18.62,
+      18.62
+    ]
+  },
+  {
+    "name": "Next page",
+    "reference": [
+      626.42,
+      573.03,
+      18.63,
+      18.63
+    ],
+    "local": [
+      625.82,
+      572.29,
+      18.62,
+      18.62
+    ]
+  },
+  {
+    "name": "Resize account",
+    "reference": [
+      656.84,
+      4.97,
+      7.45,
+      548.82
+    ],
+    "local": [
+      656.85,
+      6.2,
+      6.2,
+      546.35
+    ]
+  },
+  {
+    "name": "Account",
+    "reference": [
+      663.67,
+      10.55,
+      59.13,
+      19.87
+    ],
+    "local": [
+      663.05,
+      10.86,
+      58.44,
+      19.85
+    ]
+  },
+  {
+    "name": "Account",
+    "reference": [
+      664.91,
+      11.8,
+      56.65,
+      17.38
+    ],
+    "local": [
+      664.29,
+      12.1,
+      55.97,
+      17.37
+    ]
+  },
+  {
+    "name": "Close account",
+    "reference": [
+      867.3,
+      11.8,
+      17.38,
+      17.38
+    ],
+    "local": [
+      866.71,
+      12.1,
+      17.38,
+      17.37
+    ]
+  },
+  {
+    "name": "No account open Pick a row to see what the agent found, the company's details and its activity.",
+    "reference": [
+      669.88,
+      45.32,
+      209.84,
+      499.15
+    ],
+    "local": [
+      669.26,
+      45.3,
+      208.61,
+      497.32
+    ]
+  }
+]

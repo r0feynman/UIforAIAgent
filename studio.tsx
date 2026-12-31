@@ -23703,6 +23703,14 @@ function Screen({ i }) {
         />
       </R>
     );
+  if (i === 197 && page === i) {
+    return (
+      <R c={"xdesktop layout197 dbLayout" + (theme === 2 ? " insideDark" : theme === 1 ? " insideLight" : "")}>
+        <WorkspaceRail i={i} page={page} narrow={narrow} N={N} theme={theme} Theme={Theme} P={P} />
+        <AccountGrid />
+      </R>
+    );
+  }
   if (i === 225 && page === i) {
     const visit = (x) => {
       if (document.querySelector(".detail .layout225"))
@@ -30081,7 +30089,7 @@ function Measurement({ i }) {
           s={{
             gap: 3,
             gridAutoFlow: "dense",
-            gridAutoRows: i === 143 ? 59 : 54,
+            gridAutoRows: 54,
           }}
         >
           {series(i === 143 ? 23 : 10, (j) => (
@@ -35898,8 +35906,10 @@ function BlockRail({ i }) {
         closed
           ? {
               position: "absolute",
-              left: 15,
-              top: 14,
+              left: ({1:20,4:18,12:12,14:20,17:22})[i],
+              top: i === 12 ? 12 : 22,
+              width: i === 4 || i === 17 ? 28 : 32,
+              height: i === 4 || i === 17 ? 28 : 32,
               zIndex: 3,
               visibility: "visible",
             }
@@ -35945,7 +35955,7 @@ function BlockRail({ i }) {
   const section = {
     1: "Agents",
     4: isEnv ? "Workflows" : "Automations",
-    12: tab === "Ask" ? "Ask" : isEnv ? "Environments" : "Platform",
+    12: tab === "Ask" ? "Ask" : "Environments",
     14: "Urban mobility",
     17: "Support",
   }[i];
@@ -36009,6 +36019,13 @@ function BlockRail({ i }) {
     "7 succeeded, 1 skipped",
     "5 succeeded, 2 failed, 1 skipped",
   ];
+  const sparkle = (delays, color) => (
+    <span className="railSpark" style={{color}} aria-hidden="true">
+      {delays.map((delay,j) => (
+        <i key={j} style={delay ? {animationDelay:delay+"ms"} : {animation:"none"}} />
+      ))}
+    </span>
+  );
   const item = (s, j, g, heading) => {
     const status = heading === "Team" ? ["online", "away", "offline"][j] : "";
     const badge =
@@ -36047,7 +36064,13 @@ function BlockRail({ i }) {
           style={{ "--in": agent ? "200ms" : "150ms", "--out": "150ms" }}
         >
           {agent ? (
-            <Bot n={j + 1} />
+            sparkle(j && !off[s] ? [0,80,0,160,0,240,0,0,0] : [0,0,0,0,0,0,0,0,0], j ? "#55cbbc" : "#409fff")
+          ) : s === "Agent drafts" ? (
+            sparkle([0,80,0,80,160,240,0,160,320], "#3885ff")
+          ) : i === 4 && s === "Runs" ? (
+            <span className="railRunning"><G n={26} z={15}/><i className="railPulse"/></span>
+          ) : flow && j === 1 ? (
+            sparkle([0,80,0,240,160,240,0,0,320], "#82bcff")
           ) : status ? (
             <Face n={j} z={17} />
           ) : heading === "Recent" ? null : flow ? (
@@ -36057,7 +36080,11 @@ function BlockRail({ i }) {
           )}
           <span className="trunc">{s}</span>
           {space}
-          {badge === "●" ? (
+          {i === 12 && s === "Production" ? (
+            <small className="railProduction"><i className="railPulse"/>v2.4 <span>Live</span></small>
+          ) : i === 12 && s === "Staging" ? (
+            <small className="railProduction"><i className="railSpinner"/>Deploying</small>
+          ) : badge === "●" ? (
             <i
               style={{
                 background: col[6],
@@ -36077,8 +36104,9 @@ function BlockRail({ i }) {
                 {series(8, (k) => (
                   <i
                     key={k}
+                    className={j < 2 && k === 7 ? "railBreath" : ""}
                     style={{
-                      width: 2,
+                      width: 3,
                       height: 12,
                       borderRadius: 2,
                       background:
@@ -42786,7 +42814,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
                     }
                     aria-label={companies[org]}
                   >
-                    {teamRail || demoShell ? (
+                    {teamRail || demoShell || i === 197 ? (
                       <span aria-hidden="true" className="teamLogo">
                         <G n={22} z={10} />
                       </span>
@@ -42809,7 +42837,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
                 }
                 act={() => N(!narrow)}
               >
-                {demoShell ? <ShellIcon name="left" /> : <G n={10} />}
+                {demoShell || i === 197 ? <ShellIcon name="left" /> : <G n={10} />}
                 {demoShell && (
                   <PanelHint
                     label={narrow ? "Expand sidebar" : "Collapse sidebar"}
@@ -42852,6 +42880,9 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
             <MainMenu {...(demoShell ? { "aria-label": "Main menu", style: { display: "contents" } } : {})}>
             {nav.map((s, j) => (
               <React.Fragment key={s}>
+                {i === 197 && !narrow && (j === 1 || j === 4) && (
+                  <small className="dbGroup">{j === 1 ? "Database" : "Signals"}</small>
+                )}
                 {i === 225 && !narrow && j === 6 && (
                   <span className="secGroup">Workspace</span>
                 )}
@@ -43095,7 +43126,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
               id={demoShell ? panel + "-account" : undefined}
               act={() => open("Account")}
             >
-              {connect || fullAccount || i === 263 || i === 225 ? (
+              {connect || fullAccount || i === 263 || i === 225 || i === 197 ? (
                 <span className="connectAM">AM</span>
               ) : (
                 <Face z={22} />
@@ -43103,7 +43134,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
               {!narrow && (
                 <>
                   Alex Morgan{space}
-                  {i === 263 || i === 225 || demoShell ? (
+                  {i === 263 || i === 225 || i === 197 || demoShell ? (
                     <G n={15} z={11} />
                   ) : (
                     "···"
@@ -43667,138 +43698,10 @@ function CommandGlyph({ index }) {
   </span>;
 }
 
+import { Accounts } from "./accounts";
+
 function AccountGrid() {
-  const data = split(
-      "Bluepeak|Lumen Health|Orbit Freight|Fernway|Quanta Retail|Halcyon AI|Kestrel Pay|Mosaic Learning|Tidepool|Ardent Robotics|Corvid Security|Sundial Energy",
-    ),
-    countries = split(
-      "Canada|United States|France|Germany|India|Japan|Singapore|Australia|Portugal|Israel|Netherlands|Spain",
-    ),
-    signals = split(
-      "Hiring surge|New funding|Product launch|New market|Team growth|New leadership",
-    );
-  const [sort, S] = state(-1),
-    [dir, D] = state(1),
-    [v, Vv] = state(-1),
-    [filter, F] = state([]),
-    [open, O] = state(false),
-    [pg, P] = state(0),
-    [saved, Save] = state([]);
-  const items = data
-    .map((s, j) => [s, signals[j % 6], 2010 + j, 98 - j * 3, countries[j], j])
-    .filter((a) => !filter.length || filter.some((x) => a.includes(x)))
-    .sort((a, b) =>
-      sort < 0 ? 0 : dir * String(a[sort]).localeCompare(String(b[sort])),
-    );
-  return (
-    <V s={{ position: "relative" }}>
-      <Head a="Accounts" b={items.length + " companies"}>
-        <B act={() => O(!open)}>
-          Filter{filter.length ? " · " + filter.length : ""}
-        </B>
-      </Head>
-      {open && (
-        <Box
-          c="appear"
-          s={{ position: "absolute", right: 0, top: 46, width: 340, zIndex: 3 }}
-        >
-          <Head a="Filter">
-            <B act={() => F([])}>Clear all</B>
-            <B act={() => O(false)}>×</B>
-          </Head>
-          {[signals, countries].map((arr, j) => (
-            <V key={j}>
-              <small>{j ? "Country" : "Signal"}</small>
-              <R c="wraps">
-                {arr.map((s) => (
-                  <B
-                    key={s}
-                    c={filter.includes(s) ? "sel" : ""}
-                    act={() => {
-                      P(0);
-                      F(
-                        filter.includes(s)
-                          ? filter.filter((x) => x !== s)
-                          : [...filter, s],
-                      );
-                    }}
-                  >
-                    {s}
-                  </B>
-                ))}
-              </R>
-            </V>
-          ))}
-        </Box>
-      )}
-      <Grid n={4} s={{ gridTemplateColumns: "1.25fr 1.2fr .7fr .6fr" }}>
-        {map("Company|Signal|Found|Fit", (s, j) => (
-          <B
-            c="flat"
-            key={s}
-            act={() => {
-              S(j);
-              D(j === sort ? -dir : 1);
-            }}
-          >
-            {s}
-            {sort === j ? (dir === 1 ? " ↑" : " ↓") : ""}
-          </B>
-        ))}
-      </Grid>
-      {items.slice(pg * 6, pg * 6 + 6).map((a, k) => (
-        <Grid
-          n={4}
-          key={a[0]}
-          role="button"
-          className={"click " + (a[5] === v ? "sel" : "")}
-          s={{ padding: 7, gridTemplateColumns: "1.25fr 1.2fr .7fr .6fr" }}
-          onClick={() => Vv(a[5])}
-        >
-          <R>
-            <Brand n={a[5]} />
-            {a[0]}
-          </R>
-          <small>{a[1]}</small>
-          <small>{a[2]}</small>
-          <b>{a[3]}%</b>
-        </Grid>
-      ))}
-      <R>
-        <B disabled={pg === 0} act={() => P(pg - 1)}>
-          Previous page
-        </B>
-        {space}
-        {pg + 1}
-        {space}
-        <B disabled={(pg + 1) * 6 >= items.length} act={() => P(pg + 1)}>
-          Next page
-        </B>
-      </R>
-      {v >= 0 && (
-        <Box c="taskSheet">
-          <Head a={data[v]} b={countries[v]} icon={<Brand n={v} />}>
-            <B aria-label="Close account" act={() => Vv(-1)}>
-              ×
-            </B>
-          </Head>
-          <b>{signals[v % 6]}</b>
-          <MiniBars seed={v} />
-          <B
-            act={() =>
-              Save(
-                saved.includes(v)
-                  ? saved.filter((x) => x !== v)
-                  : [...saved, v],
-              )
-            }
-          >
-            {saved.includes(v) ? "Remove from list" : "Add to list"}
-          </B>
-        </Box>
-      )}
-    </V>
-  );
+  return <Accounts G={G} ResizeHandle={ResizeHandle} ShellIcon={ShellIcon} />;
 }
 
 const costUnits = split(
@@ -47687,7 +47590,10 @@ function Picker({ i }) {
   const filtered = list.filter((n) =>
     n.toLowerCase().includes(q.toLowerCase()),
   );
+  const current = filtered[v];
+  const brandIndex = (name) => Math.max(0, list.indexOf(name));
   function toggle(n) {
+    if (!n) return;
     T(chosen.includes(n) ? chosen.filter((x) => x !== n) : [...chosen, n]);
   }
   return (
@@ -47703,7 +47609,7 @@ function Picker({ i }) {
               ? "Find a model"
               : i === 80
                 ? "Choose reviewers…"
-                : "Type a command or search…"
+                : i === 117 ? "Search integrations" : "Type a command or search…"
           }
           value={q}
           onChange={(e) => {
@@ -47727,9 +47633,9 @@ function Picker({ i }) {
           {fold ? "⌄" : "×"}
         </B>
       </R>
-      {i === 117 && (
+      {i === 117 && current && (
         <R c="center soft">
-          <Brand n={v} z={31} />
+          <Brand n={brandIndex(current)} z={31} />
           ······
           <G n={24} />
           ······
@@ -47750,7 +47656,7 @@ function Picker({ i }) {
         n={i === 117 ? 2 : 1}
         s={{ display: fold ? "none" : "grid" }}
       >
-        <V s={{ gap: 3, maxHeight: 390, overflow: "auto" }}>
+        <V s={{ gap: 3, maxHeight: i === 117 ? 378 : 390, overflow: "auto" }}>
           {filtered.map((s, j) => (
             <B
               role="option"
@@ -47763,7 +47669,7 @@ function Picker({ i }) {
               {i === 80 ? (
                 <Face n={j} />
               ) : (
-                <Brand n={i === 129 ? [0, 7, 9, 8, 11][j] : j} />
+                <Brand n={i === 129 ? [0, 7, 9, 8, 11][j] : brandIndex(s)} />
               )}
               {s}
               {space}
@@ -47792,9 +47698,9 @@ function Picker({ i }) {
             </B>
           )}
         </V>
-        {i === 117 && (
+        {i === 117 && current && (
           <V c="soft">
-            <Head a={list[v] || "Integration"} icon={<Brand n={v} z={34} />} />
+            <Head a={current} icon={<Brand n={brandIndex(current)} z={34} />} />
             <p>
               Use this integration to read files, organize resources and create
               tasks.

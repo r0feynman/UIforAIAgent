@@ -32588,6 +32588,15 @@ main.wrap > footer {
   border: 0;
 }
 /* #95 Date range picker */
+@media (min-width: 861px) {
+  .detail .stage.custom:has(.rangePicker) {
+    align-items:flex-start;
+    padding-top:30px;
+    min-height:560px;
+  }
+}
+.detail .stage.custom:has(.rangePicker):not(.dark *) { background:#fafafa; }
+
 .xbig .xu[data-motion="95"] {
   max-width: 100%;
   padding-inline: 12px;
@@ -33016,3 +33025,474 @@ main.wrap > footer {
     padding-block:0;
   }
 }
+/* Accounts database (#197) */
+.xu .xdesktop.dbLayout {
+  background: color-mix(in srgb, var(--ink) 3%, var(--card));
+  border: 0;
+  & .xnav {
+    padding: 8px 9px !important;
+    gap: 0 !important;
+    background: transparent !important;
+  }
+  & .xnav > .xr:first-child {
+    height: 28px;
+  }
+  & .xnav > .xr:first-child button {
+    height: 27px;
+    padding: 4px;
+  }
+  & .xnav > .xr:first-child button [role="img"] {
+    width: 16px;
+    height: 16px;
+  }
+  & .xnav .xbtn.row {
+    height: 27px;
+    min-height: 27px;
+    padding: 0 6px;
+    gap: 7px;
+    font-weight: 400;
+  }
+  & .xnav .xbtn.row[aria-haspopup="dialog"] {
+    background: var(--card);
+    margin: 9px 0 10px;
+    box-shadow: var(--sh);
+  }
+  & .xnav > .xr:first-child button:first-child {flex:0 0 96px;margin-right:auto}
+  & .xnav > .xr:first-child .teamLogo {display:grid;place-items:center;width:16px;height:16px;background:var(--ink);color:var(--card);border-radius:4px}
+  & .xnav .connectAM {display:grid;place-items:center;border-radius:50%;background:#e3efff;color:#2563ae;width:18px;height:18px;font-size:9px}
+  & .dbGroup {
+    padding: 12px 5px 5px;
+    opacity: 0.65;
+  }
+}
+.xu .db197 {
+  --thin: color-mix(in srgb, var(--ink) 6%, transparent);
+  --wash: color-mix(in srgb, var(--ink) 4%, var(--card));
+  zoom: 0.90277778;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: 6px;
+  padding: 10px 10px 10px 2px;
+  letter-spacing: normal;
+  font:
+    400 13px/20px Inter,
+    sans-serif;
+  & button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: 0;
+    padding: 0 8px;
+    gap: 5px;
+    height: 28px;
+    border-radius: 7px;
+    white-space: nowrap;
+    transition: background 140ms;
+  }
+  & button:enabled:hover,
+  & tbody tr:is(:hover, [aria-selected="true"]) {
+    background: var(--thin);
+  }
+  & button:disabled {
+    opacity: 0.43;
+  }
+  & .dbCenter,
+  & .dbInspector,
+  & [role="tabpanel"] {
+    display: flex;
+    position: relative;
+    min-width: 0;
+    flex-direction: column;
+    background: var(--card);
+    border-radius: 10px;
+    box-shadow: 0 0 0 1px var(--thin);
+  }
+  & .dbCenter {
+    flex: 1;
+    padding: 0 20px;
+  }
+  & .dbHeader,
+  & .dbActions,
+  & .dbPager,
+  & .dbStrip,
+  & [role="tablist"],
+  & .dbBottom,
+  & .dbRating,
+  & .dbFact,
+  & .dbEvent,
+  & td > div {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  & .dbHeader {
+    height: 49px;
+    flex: none;
+  }
+  & .dbHeader span,
+  & .dbPager,
+  & th,
+  & td:first-child,
+  & td:nth-child(5),
+  & .dbProfile > span,
+  & .dbProfile > b,
+  & .dbEvent span,
+  & .dbFact,
+  & .dbReport div span:last-child,
+  & .dbEmpty {
+    color: var(--muted);
+  }
+  & .dbHeader button,
+  & .dbEvent span,
+  & .dbReport div span:last-child {
+    margin-left: auto;
+  }
+  & .dbActions {
+    position: relative;
+    gap: 12px;
+    height: 46px;
+    flex: none;
+    padding-bottom: 10px;
+    z-index: 3;
+  }
+  & .dbActions > span {
+    height: 20px;
+    border-right: 1px solid var(--thin);
+  }
+  & .dbActions > button,
+  & .dbBottom button {
+    background: var(--wash);
+    height: 32px;
+    padding: 0 10px;
+    gap: 7px;
+  }
+  & .dbActions > button:first-child {
+    box-shadow: var(--sh);
+    background: var(--card);
+    font-weight: 500;
+  }
+  & .dbLogo {
+    background: var(--ink);
+    height: 16px;
+    width: 16px;
+    border-radius: 4px;
+  }
+  & .dbMenu {
+    position: absolute;
+    top: 26px;
+    left: 0;
+    background: var(--card);
+    padding: 6px;
+    box-shadow:
+      var(--sh),
+      0 12px 24px #0001;
+    border-radius: 12px;
+    zoom: 1.61;
+    width: 174px;
+  }
+  & .dbMenu button {
+    justify-content: space-between;
+    width: 100%;
+    height: 32px;
+  }
+  & .dbFilter {
+    top: 26px;
+    left: 85px;
+    width: 300px;
+    max-height: 350px;
+    overflow: auto;
+    scrollbar-width: none;
+  }
+  & .dbFilter > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 8px;
+    border-bottom: 1px solid var(--thin);
+  }
+  & .dbFilter > div button {
+    width: auto;
+  }
+  & summary {
+    cursor: pointer;
+    padding: 7px;
+  }
+  & .dbFilter details button {
+    padding-left: 30px;
+    justify-content: start;
+    gap: 9px;
+  }
+  & .dbFilter i {
+    border: 1px solid var(--line);
+    height: 15px;
+    width: 15px;
+    border-radius: 3px;
+  }
+  & .dbScroll {
+    min-height: 0;
+    overflow: auto;
+    scrollbar-width: none;
+  }
+  & table {
+    table-layout: fixed;
+    width: 100%;
+    border-spacing: 0;
+    min-width: 660px;
+    white-space: nowrap;
+  }
+  & td,
+  & th {
+    text-align: left;
+    padding: 0 14px;
+    font-weight: 400;
+    font-size: 13px;
+  }
+  & th {
+    background: var(--wash);
+    font-size: 12px;
+    height: 36px;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+  & th:first-child {
+    border-radius: 8px 0 0 8px;
+  }
+  & th:last-child {
+    border-radius: 0 8px 8px 0;
+  }
+  & th button {
+    height:24px;
+    margin: 0 -7px;
+    padding: 0 7px;
+  }
+  & th[aria-sort] {
+    color: var(--ink);
+  }
+  & td {
+    height: 64px;
+    border-bottom: 1px solid var(--thin);
+    overflow: hidden;
+  }
+  & tbody tr {
+    cursor: pointer;
+    transition: background 140ms;
+  }
+  & td:nth-child(2),
+  & td:nth-child(4) {
+    font-weight: 500;
+  }
+  & td:nth-child(2) > div {
+    gap: 12px;
+  }
+  & td:nth-child(4) {
+    text-align: right;
+  }
+  & th:not([aria-sort]) button::after {content:"";width:10px}
+  & th:nth-child(4) button {
+    margin-left: auto;
+  }
+  & td:nth-child(5) {
+    font-size: 12px;
+  }
+  & td small {
+    font-size: 12px;
+    font-weight: 400;
+  }
+  & .dbAgent::before { content:"✣"; }
+  & .dbMark::before {content:attr(data-mark)}
+  & .dbAgent {
+    color: var(--blue);
+    font-size: 17px;
+  }
+  & .dbMark {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    box-shadow: var(--sh);
+    background: var(--card);
+    font-size: 17px;
+  }
+  & .dbSignal {
+    display: inline-block;
+    padding: 1px 8px;
+    background: color-mix(in srgb, currentColor 10%, transparent);
+    font-size: 12px;
+    border-radius: 5px;
+  }
+  & .dbFit {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  & .dbFit i {
+    width: 14px;
+    height: 14px;
+    border-radius: 100%;
+    mask: radial-gradient(circle, transparent 4.5px, black 5px);
+  }
+  & .dbPager {
+    height: 56px;
+  }
+  & .dbPager span {
+    flex: 1;
+  }
+  & .dbInspector {
+    background: color-mix(in srgb, var(--card) 50%, transparent);
+  }
+  & .dbStrip {
+    height: 47px;
+    padding: 0 6px;
+  }
+  & [role="tablist"] {
+    flex: 1;
+    overflow: auto;
+    padding: 3px;
+    scrollbar-width: none;
+  }
+  & [role="tab"][aria-selected="true"] {
+    background: var(--card);
+    box-shadow: var(--sh);
+  }
+  & [role="tabpanel"] {
+    flex: 1;
+    min-height: 0;
+  }
+  & .dbEmpty {
+    margin: auto;
+    text-align: center;
+  }
+  & .dbEmpty .dbMark {
+    transform: rotate(-10deg);
+  }
+  & .dbEmpty .dbMark:nth-child(2) {
+    transform: translateY(-5px);
+  }
+  & .dbEmpty .dbMark:last-child {
+    transform: rotate(10deg);
+  }
+  & .dbEmpty b {
+    display: block;
+    margin: 16px 0 4px;
+    color: var(--ink);
+    font-size: 14px;
+  }
+  & .dbProfile {
+    flex: 1;
+    overflow: auto;
+    padding: 26px;
+    scrollbar-width: none;
+  }
+  & .dbProfile > .dbMark {
+    width: 44px;
+    height: 44px;
+  }
+  & h3 {
+    margin: 14px 0 3px;
+    font-size: 16px;
+  }
+  & .dbRating {
+    margin: 14px 0 18px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  & .dbReport {
+    background: var(--wash);
+    padding: 12px 14px;
+    border-radius: 10px;
+  }
+  & .dbReport > div {
+    display: flex;
+    gap: 6px;
+    font-weight: 500;
+  }
+  & .dbReport p {
+    margin: 6px 0 0;
+    line-height: 20px;
+  }
+  & .dbProfile > b {
+    display: block;
+    margin: 18px 0 8px;
+    font-size: 12px;
+  }
+  & .dbFact,
+  & .dbEvent {
+    height: 34px;
+  }
+  & .dbFact span {
+    margin-left: auto;
+    color: var(--ink);
+    width: 55%;
+  }
+  & .dbEvent:before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--line);
+    margin: 5px;
+  }
+  & .dbEvent span {
+    font-size: 12px;
+  }
+  & .dbBottom {
+    padding: 18px 26px;
+    border-top: 1px solid var(--thin);
+  }
+  & .dbBottom button {
+    flex: 1;
+  }
+  & .dbBottom button:last-child {
+    background: var(--ink);
+    color: var(--card);
+  }
+}
+.xu .dbLayout .xnav + .railGrip {
+  top: 7px;
+  bottom: 7px;
+}
+.xu .db197 {
+  & .dbPager button {
+    width:30px;
+    height:30px;
+  }
+  & .dbPager { margin-right:-2px; gap:6px }
+  & .dbStrip > button { margin-left:auto; width:28px; padding:0 }
+  & [role="tablist"] { flex:0 1 auto; padding:2px }
+  & [role="tab"] { padding:0 10px }
+  & [role="tabpanel"]:has(.dbEmpty) { margin:16px; box-shadow:0 0 0 16px var(--card); }
+  & .dbInspector { overflow:visible }
+}
+
+/* Live indicators in the five sidebar blocks. */
+.xu .railBlock .railSpark {
+  display:grid; grid-template-columns:repeat(3,3px); gap:2px;
+  width:15px; height:15px; align-content:center; justify-content:center;
+}
+.xu .railBlock .railSpark i {width:3px; height:3px; border-radius:1px; background:currentColor}
+.xu .railBlock .railRunning {position:relative; display:flex}
+.xu .railBlock .railPulse {display:inline-block; width:6px; height:6px; background:#19b56c; border-radius:50%}
+.xu .railBlock .railRunning .railPulse {position:absolute; right:-3px; top:-2px; width:7px; height:7px; background:#0a9aff}
+.xu .railBlock .railProduction {display:flex; align-items:center; gap:5px}
+.xu .railBlock .railProduction > span {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+.xu .railBlock .railSpinner {width:10px; height:10px; border-radius:50%; border:2px solid #e1e1e1; border-top-color:#777}
+@media (prefers-reduced-motion:no-preference) {
+  .xu .railBlock .railSpark i {animation:railTwinkle 1200ms ease-in-out infinite}
+  .xu .railBlock .railBreath {animation:railBreath 1200ms ease-in-out infinite}
+  .xu .railBlock .railSpinner {animation:railSpin 800ms linear infinite}
+  .xu .railBlock .railPulse {animation:railPulse 2000ms ease-out infinite}
+  .xu .railBlock .railRunning .railPulse {animation-duration:1800ms; color:#0a9aff}
+  .xu .railBlock .railProduction .railPulse {color:#19b56c}
+  .xu .railBlock .chartBars > div:last-child {animation:railCurrent 1600ms ease-in-out infinite; background:linear-gradient(#058eff40,transparent)}
+}
+@keyframes railCurrent {50% {filter:opacity(.5)}}
+@keyframes railTwinkle {0%,100% {opacity:.38; transform:scale(.84)} 50% {opacity:1; transform:scale(1)}}
+@keyframes railBreath {50% {opacity:.35}}
+@keyframes railPulse {0% {box-shadow:0 0 0 0 currentColor} 75%,100% {box-shadow:0 0 0 5px transparent}}
+@keyframes railSpin {to {transform:rotate(360deg)}}
