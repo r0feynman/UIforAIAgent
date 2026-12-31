@@ -114,3 +114,9 @@ PNG 및 상세 기록은 artifacts/followup/에 생긴다. 검토한 결과는 `
 - [에이전트 탐색과 실행](agents-wave/README.md) 87bb7c6에서 13경로 101시점, 초기 컨트롤 103개와 [독립 검수](agents-wave/audit.md)를 확인했다.
 
 #27–31·73–80·122를 B로 변경했다. Components 35/156개, 전체 110/266개가 B 이상이다. 156개가 미달 또는 미검증이다.
+
+- [모델 도구](model-lab/README.md) ac185c7에서 126시점과 두 자동 전환 경로 및 [독립 검수](model-lab/audit.md)를 확인했다.
+- [실행 상태·전달·복구](agents-status/README.md) 53936bd에서 15경로 87시점, 초기 컨트롤 31개 및 [독립 검수](agents-status/audit.md)를 확인했다.
+- [명령·검토·컨텍스트](agent-widgets/README.md) 61f5f25에서 86개 상태, 초기 컨트롤 114개와 [독립 검수](agent-widgets/audit.md)를 확인했다. 통합 중 누락된 #80 분기를 복원하고 초기 16개 대상도 재검했다.
+
+#32–36·81–88·127–132를 B로 변경했다. Components 54/156개, 전체 129/266개가 B 이상이다. 137개가 미달 또는 미검증이다.

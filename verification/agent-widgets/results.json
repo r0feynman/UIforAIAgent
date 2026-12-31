@@ -1,7 +1,7 @@
 {
   "81": {
     "url": "https://www.affectui.com/components/command-menu",
-    "when": "2026-12-31T08:58:07.458Z",
+    "when": "2026-12-31T09:08:06.782Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,
@@ -202,7 +202,7 @@
   },
   "82": {
     "url": "https://www.affectui.com/components/comments-panel",
-    "when": "2026-12-31T08:58:07.459Z",
+    "when": "2026-12-31T09:08:06.782Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,
@@ -341,7 +341,7 @@
   },
   "83": {
     "url": "https://www.affectui.com/components/commit-trail",
-    "when": "2026-12-31T09:01:30.648Z",
+    "when": "2026-12-31T09:08:09.099Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,
@@ -503,7 +503,7 @@
   },
   "84": {
     "url": "https://www.affectui.com/components/compact-breakdown",
-    "when": "2026-12-31T09:00:09.974Z",
+    "when": "2026-12-31T09:08:09.939Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,
@@ -606,7 +606,7 @@
   },
   "85": {
     "url": "https://www.affectui.com/components/computer-use",
-    "when": "2026-12-31T09:01:30.649Z",
+    "when": "2026-12-31T09:08:10.817Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,
@@ -616,7 +616,7 @@
       894,
       520
     ],
-    "pixelDifference": 7,
+    "pixelDifference": 7.07,
     "controls": 6,
     "maxDelta": 0.53,
     "observations": 12,
@@ -683,7 +683,7 @@
   },
   "86": {
     "url": "https://www.affectui.com/components/confidence-gate",
-    "when": "2026-12-31T09:03:50.639Z",
+    "when": "2026-12-31T09:08:11.477Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,
@@ -723,7 +723,7 @@
   },
   "87": {
     "url": "https://www.affectui.com/components/conflict-radar",
-    "when": "2026-12-31T09:04:03.051Z",
+    "when": "2026-12-31T09:08:49.052Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,
@@ -733,7 +733,7 @@
       894,
       600
     ],
-    "pixelDifference": 5.32,
+    "pixelDifference": 5.31,
     "controls": 37,
     "maxDelta": 0,
     "observations": 10,
@@ -1015,7 +1015,7 @@
   },
   "88": {
     "url": "https://www.affectui.com/components/context-compaction",
-    "when": "2026-12-31T09:01:30.665Z",
+    "when": "2026-12-31T09:08:12.518Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,

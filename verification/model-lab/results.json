@@ -1,0 +1,4878 @@
+{
+  "127": {
+    "url": "https://www.affectui.com/components/model-cascade",
+    "browser": "149.0.7827.55",
+    "time": "2026-12-31T09:07:15.377Z",
+    "geometry": [],
+    "times": [
+      [
+        [
+          0,
+          "Receipt – Blue Bottle Coffee"
+        ],
+        [
+          1717,
+          "Handwritten delivery note"
+        ],
+        [
+          4326,
+          "Invoice 7731 · Northwind Freight"
+        ],
+        [
+          6908,
+          "Rechnung 2026-77 · Holzbau Maier"
+        ],
+        [
+          9516,
+          "Invoice INV-2041 · Acme Supplies"
+        ],
+        [
+          12116,
+          "Receipt – Blue Bottle Coffee"
+        ],
+        [
+          14734,
+          "Credit note CN-118"
+        ],
+        [
+          17322,
+          "Invoice 7731 · Northwind Freight"
+        ],
+        [
+          19914,
+          "Your Figma receipt"
+        ],
+        [
+          22515,
+          "Invoice INV-2041 · Acme Supplies"
+        ]
+      ],
+      [
+        [
+          0,
+          "Receipt – Blue Bottle Coffee"
+        ],
+        [
+          1680,
+          "Handwritten delivery note"
+        ],
+        [
+          4276,
+          "Invoice 7731 · Northwind Freight"
+        ],
+        [
+          6863,
+          "Rechnung 2026-77 · Holzbau Maier"
+        ],
+        [
+          9483,
+          "Invoice INV-2041 · Acme Supplies"
+        ],
+        [
+          12052,
+          "Receipt – Blue Bottle Coffee"
+        ],
+        [
+          14662,
+          "Credit note CN-118"
+        ],
+        [
+          17263,
+          "Invoice 7731 · Northwind Freight"
+        ],
+        [
+          19870,
+          "Your Figma receipt"
+        ],
+        [
+          22469,
+          "Invoice INV-2041 · Acme Supplies"
+        ]
+      ]
+    ],
+    "paths": []
+  },
+  "128": {
+    "url": "https://www.affectui.com/components/model-fit",
+    "browser": "149.0.7827.55",
+    "time": "2026-12-31T09:07:15.378Z",
+    "geometry": [
+      {
+        "name": "Quantization",
+        "box": [
+          542.38,
+          127,
+          148.63,
+          28
+        ],
+        "local": [
+          542.38,
+          127,
+          148.63,
+          28
+        ],
+        "delta": 0
+      },
+      {
+        "name": "Q4",
+        "box": [
+          544.38,
+          129,
+          34,
+          24
+        ],
+        "local": [
+          544.38,
+          129,
+          34,
+          24
+        ],
+        "delta": 0
+      },
+      {
+        "name": "Q5",
+        "box": [
+          580.38,
+          129,
+          34,
+          24
+        ],
+        "local": [
+          580.38,
+          129,
+          34,
+          24
+        ],
+        "delta": 0
+      },
+      {
+        "name": "Q8",
+        "box": [
+          616.38,
+          129,
+          34,
+          24
+        ],
+        "local": [
+          616.38,
+          129,
+          34,
+          24
+        ],
+        "delta": 0
+      },
+      {
+        "name": "F16",
+        "box": [
+          652.38,
+          129,
+          36.63,
+          24
+        ],
+        "local": [
+          652.38,
+          129,
+          36.63,
+          24
+        ],
+        "delta": 0
+      }
+    ],
+    "paths": [
+      {
+        "dates": [
+          "2026-12-31T08:56:02.559Z",
+          "2026-12-31T09:05:39.494Z"
+        ],
+        "states": [
+          {
+            "label": "initial",
+            "focus": "",
+            "result": [
+              "5.4 / 28 GB",
+              "9.0 / 28 GB",
+              "15.0 / 28 GB",
+              "16.8 / 28 GB",
+              "19.8 / 28 GB",
+              "42.6 / 28 GB",
+              "5 of 6 fit at Q4"
+            ]
+          },
+          {
+            "label": "Q5",
+            "focus": "Q5",
+            "result": [
+              "6.3 / 28 GB",
+              "10.6 / 28 GB",
+              "17.7 / 28 GB",
+              "19.8 / 28 GB",
+              "23.4 / 28 GB",
+              "50.5 / 28 GB",
+              "5 of 6 fit at Q5"
+            ]
+          },
+          {
+            "label": "ArrowRight",
+            "focus": "Q8",
+            "result": [
+              "9.1 / 28 GB",
+              "15.5 / 28 GB",
+              "26.1 / 28 GB",
+              "29.3 / 28 GB",
+              "34.6 / 28 GB",
+              "75.0 / 28 GB",
+              "3 of 6 fit at Q8"
+            ]
+          },
+          {
+            "label": "Q8",
+            "focus": "Q8",
+            "result": [
+              "9.1 / 28 GB",
+              "15.5 / 28 GB",
+              "26.1 / 28 GB",
+              "29.3 / 28 GB",
+              "34.6 / 28 GB",
+              "75.0 / 28 GB",
+              "3 of 6 fit at Q8"
+            ]
+          },
+          {
+            "label": "End",
+            "focus": "F16",
+            "result": [
+              "16.6 / 28 GB",
+              "28.6 / 28 GB",
+              "48.6 / 28 GB",
+              "54.6 / 28 GB",
+              "64.6 / 28 GB",
+              "141 / 28 GB",
+              "1 of 6 fit at F16"
+            ]
+          },
+          {
+            "label": "F16",
+            "focus": "F16",
+            "result": [
+              "16.6 / 28 GB",
+              "28.6 / 28 GB",
+              "48.6 / 28 GB",
+              "54.6 / 28 GB",
+              "64.6 / 28 GB",
+              "141 / 28 GB",
+              "1 of 6 fit at F16"
+            ]
+          },
+          {
+            "label": "ArrowRight",
+            "focus": "Q4",
+            "result": [
+              "5.4 / 28 GB",
+              "9.0 / 28 GB",
+              "15.0 / 28 GB",
+              "16.8 / 28 GB",
+              "19.8 / 28 GB",
+              "42.6 / 28 GB",
+              "5 of 6 fit at Q4"
+            ]
+          },
+          {
+            "label": "Home",
+            "focus": "Q4",
+            "result": [
+              "5.4 / 28 GB",
+              "9.0 / 28 GB",
+              "15.0 / 28 GB",
+              "16.8 / 28 GB",
+              "19.8 / 28 GB",
+              "42.6 / 28 GB",
+              "5 of 6 fit at Q4"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "129": {
+    "url": "https://www.affectui.com/components/model-picker",
+    "browser": "149.0.7827.55",
+    "time": "2026-12-31T09:07:15.379Z",
+    "geometry": [
+      {
+        "name": "Model: Sonnet 5.5",
+        "box": [
+          277,
+          113,
+          120.55,
+          28
+        ],
+        "local": [
+          277,
+          113,
+          120.55,
+          28
+        ],
+        "delta": 0
+      },
+      {
+        "name": "Model settings",
+        "box": [
+          277,
+          147,
+          320,
+          337
+        ],
+        "local": [
+          277,
+          147,
+          320,
+          337
+        ],
+        "delta": 0
+      },
+      {
+        "name": "Model",
+        "box": [
+          281,
+          179,
+          312,
+          192
+        ],
+        "local": [
+          281,
+          179,
+          312,
+          192
+        ],
+        "delta": 0
+      },
+      {
+        "name": "Opus 5.5, Hardest problems. Speed 2, quality 5, cost 5 of 5",
+        "box": [
+          281,
+          179,
+          312,
+          48
+        ],
+        "local": [
+          281,
+          179,
+          312,
+          48
+        ],
+        "delta": 0
+      },
+      {
+        "name": "Sonnet 5.5, Everyday work. Speed 4, quality 4, cost 3 of 5",
+        "box": [
+          281,
+          227,
+          312,
+          48
+        ],
+        "local": [
+          281,
+          227,
+          312,
+          48
+        ],
+        "delta": 0
+      },
+      {
+        "name": "Haiku 5.5, Quick and light. Speed 5, quality 3, cost 1 of 5",
+        "box": [
+          281,
+          275,
+          312,
+          48
+        ],
+        "local": [
+          281,
+          275,
+          312,
+          48
+        ],
+        "delta": 0
+      },
+      {
+        "name": "Auto, Picks per message",
+        "box": [
+          281,
+          323,
+          312,
+          48
+        ],
+        "local": [
+          281,
+          323,
+          312,
+          48
+        ],
+        "delta": 0
+      },
+      {
+        "name": "Extended thinking",
+        "box": [
+          281,
+          380,
+          312,
+          32
+        ],
+        "local": [
+          281,
+          380,
+          312,
+          32
+        ],
+        "delta": 0
+      },
+      {
+        "name": "Web search",
+        "box": [
+          281,
+          412,
+          312,
+          32
+        ],
+        "local": [
+          281,
+          412,
+          312,
+          32
+        ],
+        "delta": 0
+      }
+    ],
+    "paths": [
+      {
+        "dates": [
+          "2026-12-31T08:56:02.559Z",
+          "2026-12-31T09:05:39.837Z"
+        ],
+        "states": [
+          {
+            "label": "initial",
+            "focus": "",
+            "result": [
+              [
+                "Model: Sonnet 5.5",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Opus 5.5, Hardest problems. Speed 2, quality 5, cost 5 of 5",
+                "option",
+                "false"
+              ],
+              [
+                "Sonnet 5.5, Everyday work. Speed 4, quality 4, cost 3 of 5",
+                "option",
+                "true"
+              ],
+              [
+                "Haiku 5.5, Quick and light. Speed 5, quality 3, cost 1 of 5",
+                "option",
+                "false"
+              ],
+              [
+                "Auto, Picks per message",
+                "option",
+                "false"
+              ],
+              [
+                "Extended thinking",
+                "switch",
+                "false"
+              ],
+              [
+                "Web search",
+                "switch",
+                "false"
+              ]
+            ]
+          },
+          {
+            "label": "thinking",
+            "focus": "Extended thinking",
+            "result": [
+              [
+                "Model: Sonnet 5.5, extended thinking",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Opus 5.5, Hardest problems. Speed 2, quality 5, cost 5 of 5",
+                "option",
+                "false"
+              ],
+              [
+                "Sonnet 5.5, Everyday work. Speed 4, quality 4, cost 3 of 5",
+                "option",
+                "true"
+              ],
+              [
+                "Haiku 5.5, Quick and light. Speed 5, quality 3, cost 1 of 5",
+                "option",
+                "false"
+              ],
+              [
+                "Auto, Picks per message",
+                "option",
+                "false"
+              ],
+              [
+                "Extended thinking",
+                "switch",
+                "true"
+              ],
+              [
+                "Low",
+                "radio",
+                "false"
+              ],
+              [
+                "Medium",
+                "radio",
+                "true"
+              ],
+              [
+                "High",
+                "radio",
+                "false"
+              ],
+              [
+                "Web search",
+                "switch",
+                "false"
+              ]
+            ]
+          },
+          {
+            "label": "low",
+            "focus": "Low",
+            "result": [
+              [
+                "Model: Sonnet 5.5, extended thinking",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Opus 5.5, Hardest problems. Speed 2, quality 5, cost 5 of 5",
+                "option",
+                "false"
+              ],
+              [
+                "Sonnet 5.5, Everyday work. Speed 4, quality 4, cost 3 of 5",
+                "option",
+                "true"
+              ],
+              [
+                "Haiku 5.5, Quick and light. Speed 5, quality 3, cost 1 of 5",
+                "option",
+                "false"
+              ],
+              [
+                "Auto, Picks per message",
+                "option",
+                "false"
+              ],
+              [
+                "Extended thinking",
+                "switch",
+                "true"
+              ],
+              [
+                "Low",
+                "radio",
+                "true"
+              ],
+              [
+                "Medium",
+                "radio",
+                "false"
+              ],
+              [
+                "High",
+                "radio",
+                "false"
+              ],
+              [
+                "Web search",
+                "switch",
+                "false"
+              ]
+            ]
+          },
+          {
+            "label": "ArrowRight",
+            "focus": "Medium",
+            "result": [
+              [
+                "Model: Sonnet 5.5, extended thinking",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Opus 5.5, Hardest problems. Speed 2, quality 5, cost 5 of 5",
+                "option",
+                "false"
+              ],
+              [
+                "Sonnet 5.5, Everyday work. Speed 4, quality 4, cost 3 of 5",
+                "option",
+                "true"
+              ],
+              [
+                "Haiku 5.5, Quick and light. Speed 5, quality 3, cost 1 of 5",
+                "option",
+                "false"
+              ],
+              [
+                "Auto, Picks per message",
+                "option",
+                "false"
+              ],
+              [
+                "Extended thinking",
+                "switch",
+                "true"
+              ],
+              [
+                "Low",
+                "radio",
+                "false"
+              ],
+              [
+                "Medium",
+                "radio",
+                "true"
+              ],
+              [
+                "High",
+                "radio",
+                "false"
+              ],
+              [
+                "Web search",
+                "switch",
+                "false"
+              ]
+            ]
+          },
+          {
+            "label": "web",
+            "focus": "Web search",
+            "result": [
+              [
+                "Model: Sonnet 5.5, extended thinking",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Opus 5.5, Hardest problems. Speed 2, quality 5, cost 5 of 5",
+                "option",
+                "false"
+              ],
+              [
+                "Sonnet 5.5, Everyday work. Speed 4, quality 4, cost 3 of 5",
+                "option",
+                "true"
+              ],
+              [
+                "Haiku 5.5, Quick and light. Speed 5, quality 3, cost 1 of 5",
+                "option",
+                "false"
+              ],
+              [
+                "Auto, Picks per message",
+                "option",
+                "false"
+              ],
+              [
+                "Extended thinking",
+                "switch",
+                "true"
+              ],
+              [
+                "Low",
+                "radio",
+                "false"
+              ],
+              [
+                "Medium",
+                "radio",
+                "true"
+              ],
+              [
+                "High",
+                "radio",
+                "false"
+              ],
+              [
+                "Web search",
+                "switch",
+                "true"
+              ]
+            ]
+          },
+          {
+            "label": "opus",
+            "focus": "Model: Opus 5.5, extended thinking",
+            "result": [
+              [
+                "Model: Opus 5.5, extended thinking",
+                "BUTTON",
+                "false"
+              ]
+            ]
+          },
+          {
+            "label": "chosen",
+            "focus": "Model: Opus 5.5, extended thinking",
+            "result": [
+              [
+                "Model: Opus 5.5, extended thinking",
+                "BUTTON",
+                "false"
+              ]
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": "Model: Opus 5.5, extended thinking",
+            "result": [
+              [
+                "Model: Opus 5.5, extended thinking",
+                "BUTTON",
+                "false"
+              ]
+            ]
+          },
+          {
+            "label": "open",
+            "focus": "Model",
+            "result": [
+              [
+                "Model: Opus 5.5, extended thinking",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Opus 5.5, Hardest problems. Speed 2, quality 5, cost 5 of 5",
+                "option",
+                "true"
+              ],
+              [
+                "Sonnet 5.5, Everyday work. Speed 4, quality 4, cost 3 of 5",
+                "option",
+                "false"
+              ],
+              [
+                "Haiku 5.5, Quick and light. Speed 5, quality 3, cost 1 of 5",
+                "option",
+                "false"
+              ],
+              [
+                "Auto, Picks per message",
+                "option",
+                "false"
+              ],
+              [
+                "Extended thinking",
+                "switch",
+                "true"
+              ],
+              [
+                "Low",
+                "radio",
+                "false"
+              ],
+              [
+                "Medium",
+                "radio",
+                "true"
+              ],
+              [
+                "High",
+                "radio",
+                "false"
+              ],
+              [
+                "Web search",
+                "switch",
+                "true"
+              ]
+            ]
+          },
+          {
+            "label": "ArrowDown",
+            "focus": "Model",
+            "result": [
+              [
+                "Model: Opus 5.5, extended thinking",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Opus 5.5, Hardest problems. Speed 2, quality 5, cost 5 of 5",
+                "option",
+                "true"
+              ],
+              [
+                "Sonnet 5.5, Everyday work. Speed 4, quality 4, cost 3 of 5",
+                "option",
+                "false"
+              ],
+              [
+                "Haiku 5.5, Quick and light. Speed 5, quality 3, cost 1 of 5",
+                "option",
+                "false"
+              ],
+              [
+                "Auto, Picks per message",
+                "option",
+                "false"
+              ],
+              [
+                "Extended thinking",
+                "switch",
+                "true"
+              ],
+              [
+                "Low",
+                "radio",
+                "false"
+              ],
+              [
+                "Medium",
+                "radio",
+                "true"
+              ],
+              [
+                "High",
+                "radio",
+                "false"
+              ],
+              [
+                "Web search",
+                "switch",
+                "true"
+              ]
+            ]
+          },
+          {
+            "label": "Enter",
+            "focus": "Model: Sonnet 5.5, extended thinking",
+            "result": [
+              [
+                "Model: Sonnet 5.5, extended thinking",
+                "BUTTON",
+                "false"
+              ]
+            ]
+          },
+          {
+            "label": "after",
+            "focus": "Model: Sonnet 5.5, extended thinking",
+            "result": [
+              [
+                "Model: Sonnet 5.5, extended thinking",
+                "BUTTON",
+                "false"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "dates": [
+          "2026-12-31T08:58:28.813Z",
+          "2026-12-31T09:05:39.470Z"
+        ],
+        "states": [
+          {
+            "label": "initial",
+            "focus": "",
+            "result": [
+              [
+                "Model: Sonnet 5.5",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Opus 5.5, Hardest problems. Speed 2, quality 5, cost 5 of 5",
+                "option",
+                "false"
+              ],
+              [
+                "Sonnet 5.5, Everyday work. Speed 4, quality 4, cost 3 of 5",
+                "option",
+                "true"
+              ],
+              [
+                "Haiku 5.5, Quick and light. Speed 5, quality 3, cost 1 of 5",
+                "option",
+                "false"
+              ],
+              [
+                "Auto, Picks per message",
+                "option",
+                "false"
+              ],
+              [
+                "Extended thinking",
+                "switch",
+                "false"
+              ],
+              [
+                "Web search",
+                "switch",
+                "false"
+              ]
+            ]
+          },
+          {
+            "label": "list",
+            "focus": "Model",
+            "result": [
+              [
+                "Model: Sonnet 5.5",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Opus 5.5, Hardest problems. Speed 2, quality 5, cost 5 of 5",
+                "option",
+                "false"
+              ],
+              [
+                "Sonnet 5.5, Everyday work. Speed 4, quality 4, cost 3 of 5",
+                "option",
+                "true"
+              ],
+              [
+                "Haiku 5.5, Quick and light. Speed 5, quality 3, cost 1 of 5",
+                "option",
+                "false"
+              ],
+              [
+                "Auto, Picks per message",
+                "option",
+                "false"
+              ],
+              [
+                "Extended thinking",
+                "switch",
+                "false"
+              ],
+              [
+                "Web search",
+                "switch",
+                "false"
+              ]
+            ]
+          },
+          {
+            "label": "End",
+            "focus": "Model",
+            "result": [
+              [
+                "Model: Sonnet 5.5",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Opus 5.5, Hardest problems. Speed 2, quality 5, cost 5 of 5",
+                "option",
+                "false"
+              ],
+              [
+                "Sonnet 5.5, Everyday work. Speed 4, quality 4, cost 3 of 5",
+                "option",
+                "true"
+              ],
+              [
+                "Haiku 5.5, Quick and light. Speed 5, quality 3, cost 1 of 5",
+                "option",
+                "false"
+              ],
+              [
+                "Auto, Picks per message",
+                "option",
+                "false"
+              ],
+              [
+                "Extended thinking",
+                "switch",
+                "false"
+              ],
+              [
+                "Web search",
+                "switch",
+                "false"
+              ]
+            ]
+          },
+          {
+            "label": "Home",
+            "focus": "Model",
+            "result": [
+              [
+                "Model: Sonnet 5.5",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Opus 5.5, Hardest problems. Speed 2, quality 5, cost 5 of 5",
+                "option",
+                "false"
+              ],
+              [
+                "Sonnet 5.5, Everyday work. Speed 4, quality 4, cost 3 of 5",
+                "option",
+                "true"
+              ],
+              [
+                "Haiku 5.5, Quick and light. Speed 5, quality 3, cost 1 of 5",
+                "option",
+                "false"
+              ],
+              [
+                "Auto, Picks per message",
+                "option",
+                "false"
+              ],
+              [
+                "Extended thinking",
+                "switch",
+                "false"
+              ],
+              [
+                "Web search",
+                "switch",
+                "false"
+              ]
+            ]
+          },
+          {
+            "label": "ArrowUp",
+            "focus": "Model",
+            "result": [
+              [
+                "Model: Sonnet 5.5",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Opus 5.5, Hardest problems. Speed 2, quality 5, cost 5 of 5",
+                "option",
+                "false"
+              ],
+              [
+                "Sonnet 5.5, Everyday work. Speed 4, quality 4, cost 3 of 5",
+                "option",
+                "true"
+              ],
+              [
+                "Haiku 5.5, Quick and light. Speed 5, quality 3, cost 1 of 5",
+                "option",
+                "false"
+              ],
+              [
+                "Auto, Picks per message",
+                "option",
+                "false"
+              ],
+              [
+                "Extended thinking",
+                "switch",
+                "false"
+              ],
+              [
+                "Web search",
+                "switch",
+                "false"
+              ]
+            ]
+          },
+          {
+            "label": "ArrowDown",
+            "focus": "Model",
+            "result": [
+              [
+                "Model: Sonnet 5.5",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Opus 5.5, Hardest problems. Speed 2, quality 5, cost 5 of 5",
+                "option",
+                "false"
+              ],
+              [
+                "Sonnet 5.5, Everyday work. Speed 4, quality 4, cost 3 of 5",
+                "option",
+                "true"
+              ],
+              [
+                "Haiku 5.5, Quick and light. Speed 5, quality 3, cost 1 of 5",
+                "option",
+                "false"
+              ],
+              [
+                "Auto, Picks per message",
+                "option",
+                "false"
+              ],
+              [
+                "Extended thinking",
+                "switch",
+                "false"
+              ],
+              [
+                "Web search",
+                "switch",
+                "false"
+              ]
+            ]
+          },
+          {
+            "label": "ArrowDown",
+            "focus": "Model",
+            "result": [
+              [
+                "Model: Sonnet 5.5",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Opus 5.5, Hardest problems. Speed 2, quality 5, cost 5 of 5",
+                "option",
+                "false"
+              ],
+              [
+                "Sonnet 5.5, Everyday work. Speed 4, quality 4, cost 3 of 5",
+                "option",
+                "true"
+              ],
+              [
+                "Haiku 5.5, Quick and light. Speed 5, quality 3, cost 1 of 5",
+                "option",
+                "false"
+              ],
+              [
+                "Auto, Picks per message",
+                "option",
+                "false"
+              ],
+              [
+                "Extended thinking",
+                "switch",
+                "false"
+              ],
+              [
+                "Web search",
+                "switch",
+                "false"
+              ]
+            ]
+          },
+          {
+            "label": "ArrowDown",
+            "focus": "Model",
+            "result": [
+              [
+                "Model: Sonnet 5.5",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Opus 5.5, Hardest problems. Speed 2, quality 5, cost 5 of 5",
+                "option",
+                "false"
+              ],
+              [
+                "Sonnet 5.5, Everyday work. Speed 4, quality 4, cost 3 of 5",
+                "option",
+                "true"
+              ],
+              [
+                "Haiku 5.5, Quick and light. Speed 5, quality 3, cost 1 of 5",
+                "option",
+                "false"
+              ],
+              [
+                "Auto, Picks per message",
+                "option",
+                "false"
+              ],
+              [
+                "Extended thinking",
+                "switch",
+                "false"
+              ],
+              [
+                "Web search",
+                "switch",
+                "false"
+              ]
+            ]
+          },
+          {
+            "label": "Enter",
+            "focus": "Model: Haiku 5.5",
+            "result": [
+              [
+                "Model: Haiku 5.5",
+                "BUTTON",
+                "false"
+              ]
+            ]
+          },
+          {
+            "label": "change",
+            "focus": "Model",
+            "result": [
+              [
+                "Model: Haiku 5.5",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Opus 5.5, Hardest problems. Speed 2, quality 5, cost 5 of 5",
+                "option",
+                "false"
+              ],
+              [
+                "Sonnet 5.5, Everyday work. Speed 4, quality 4, cost 3 of 5",
+                "option",
+                "false"
+              ],
+              [
+                "Haiku 5.5, Quick and light. Speed 5, quality 3, cost 1 of 5",
+                "option",
+                "true"
+              ],
+              [
+                "Auto, Picks per message",
+                "option",
+                "false"
+              ],
+              [
+                "Extended thinking",
+                "switch",
+                "false"
+              ],
+              [
+                "Web search",
+                "switch",
+                "false"
+              ]
+            ]
+          },
+          {
+            "label": "auto",
+            "focus": "Model: Auto",
+            "result": [
+              [
+                "Model: Auto",
+                "BUTTON",
+                "false"
+              ]
+            ]
+          },
+          {
+            "label": "auto chosen",
+            "focus": "Model: Auto",
+            "result": [
+              [
+                "Model: Auto",
+                "BUTTON",
+                "false"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "130": {
+    "url": "https://www.affectui.com/components/model-pull",
+    "browser": "149.0.7827.55",
+    "time": "2026-12-31T09:07:16.780Z",
+    "geometry": [
+      {
+        "name": "Pulling",
+        "box": [
+          594.44,
+          111,
+          96.56,
+          24
+        ],
+        "local": [
+          594.39,
+          111.5,
+          96.61,
+          24
+        ],
+        "delta": 0.5
+      }
+    ],
+    "times": [
+      [
+        [
+          0,
+          "Pulling"
+        ],
+        [
+          8809,
+          "Verifying"
+        ],
+        [
+          10740,
+          "Loading"
+        ],
+        [
+          12542,
+          "Ready"
+        ],
+        [
+          16859,
+          "Pulling"
+        ]
+      ],
+      [
+        [
+          0,
+          "Pulling"
+        ],
+        [
+          8755,
+          "Verifying"
+        ],
+        [
+          10668,
+          "Loading"
+        ],
+        [
+          12466,
+          "Ready"
+        ],
+        [
+          16820,
+          "Pulling"
+        ]
+      ]
+    ],
+    "paths": [
+      {
+        "dates": [
+          "2026-12-31T08:58:55.829Z",
+          "2026-12-31T09:05:39.467Z"
+        ],
+        "states": [
+          {
+            "label": "initial",
+            "focus": "",
+            "result": "Pulling"
+          },
+          {
+            "label": "ready",
+            "focus": "",
+            "result": "Ready"
+          },
+          {
+            "label": "Run",
+            "focus": "",
+            "result": "Pulling"
+          },
+          {
+            "label": "after",
+            "focus": "",
+            "result": "Pulling"
+          },
+          {
+            "label": "later",
+            "focus": "",
+            "result": "Pulling"
+          }
+        ]
+      }
+    ]
+  },
+  "131": {
+    "url": "https://www.affectui.com/components/model-router",
+    "browser": "149.0.7827.55",
+    "time": "2026-12-31T09:07:16.791Z",
+    "geometry": [
+      {
+        "name": "Strategy",
+        "box": [
+          476.64,
+          137,
+          192.36,
+          26
+        ],
+        "local": [
+          476.64,
+          137,
+          192.36,
+          26
+        ],
+        "delta": 0
+      },
+      {
+        "name": "Cost",
+        "box": [
+          476.64,
+          137,
+          48.41,
+          26
+        ],
+        "local": [
+          476.64,
+          137,
+          48.41,
+          26
+        ],
+        "delta": 0
+      },
+      {
+        "name": "Balanced",
+        "box": [
+          527.05,
+          137,
+          76.91,
+          26
+        ],
+        "local": [
+          527.05,
+          137,
+          76.91,
+          26
+        ],
+        "delta": 0
+      },
+      {
+        "name": "Quality",
+        "box": [
+          605.95,
+          137,
+          63.05,
+          26
+        ],
+        "local": [
+          605.95,
+          137,
+          63.05,
+          26
+        ],
+        "delta": 0
+      },
+      {
+        "name": "Fallback",
+        "box": [
+          235,
+          550,
+          28,
+          16
+        ],
+        "local": [
+          235,
+          550,
+          28,
+          16
+        ],
+        "delta": 0
+      },
+      {
+        "name": "If this model fails: Claude Opus 5.5",
+        "box": [
+          381.91,
+          545,
+          148.05,
+          26
+        ],
+        "local": [
+          382,
+          545,
+          148,
+          26
+        ],
+        "delta": 0.09
+      },
+      {
+        "name": "Retry on: GPT-5.5",
+        "box": [
+          555.95,
+          545,
+          103.05,
+          26
+        ],
+        "local": [
+          556,
+          545,
+          103,
+          26
+        ],
+        "delta": 0.05
+      },
+      {
+        "name": "Deploy policy",
+        "box": [
+          562.05,
+          593,
+          106.95,
+          30
+        ],
+        "local": [
+          562,
+          593,
+          107,
+          30
+        ],
+        "delta": 0.05
+      }
+    ],
+    "paths": [
+      {
+        "dates": [
+          "2026-12-31T08:56:02.559Z",
+          "2026-12-31T09:05:39.589Z"
+        ],
+        "states": [
+          {
+            "label": "initial",
+            "focus": "",
+            "result": [
+              "$0.0046",
+              "17%",
+              "$0.0126",
+              "42%",
+              "$0.0048",
+              "27%",
+              "$0.0007",
+              "14%",
+              "$0.0019",
+              "Policy v14"
+            ]
+          },
+          {
+            "label": "cost",
+            "focus": "Cost",
+            "result": [
+              "44%",
+              "$0.0026",
+              "6%",
+              "$0.0126",
+              "21%",
+              "$0.0048",
+              "49%",
+              "$0.0007",
+              "24%",
+              "$0.0019",
+              "Policy v14"
+            ]
+          },
+          {
+            "label": "ArrowRight",
+            "focus": "Balanced",
+            "result": [
+              "$0.0046",
+              "17%",
+              "$0.0126",
+              "42%",
+              "$0.0048",
+              "27%",
+              "$0.0007",
+              "14%",
+              "$0.0019",
+              "Policy v14"
+            ]
+          },
+          {
+            "label": "ArrowRight",
+            "focus": "Quality",
+            "result": [
+              "92%",
+              "$0.0089",
+              "58%",
+              "$0.0126",
+              "30%",
+              "$0.0048",
+              "8%",
+              "$0.0007",
+              "4%",
+              "$0.0019",
+              "Policy v14"
+            ]
+          },
+          {
+            "label": "fallback",
+            "focus": "Fallback",
+            "result": [
+              "92%",
+              "$0.0089",
+              "58%",
+              "$0.0126",
+              "30%",
+              "$0.0048",
+              "8%",
+              "$0.0007",
+              "4%",
+              "$0.0019",
+              "Policy v14"
+            ]
+          },
+          {
+            "label": "off",
+            "focus": "Fallback",
+            "result": [
+              "92%",
+              "$0.0089",
+              "58%",
+              "$0.0126",
+              "30%",
+              "$0.0048",
+              "8%",
+              "$0.0007",
+              "4%",
+              "$0.0019",
+              "Policy v14"
+            ]
+          },
+          {
+            "label": "fallback",
+            "focus": "Fallback",
+            "result": [
+              "92%",
+              "$0.0089",
+              "58%",
+              "$0.0126",
+              "30%",
+              "$0.0048",
+              "8%",
+              "$0.0007",
+              "4%",
+              "$0.0019",
+              "Policy v14"
+            ]
+          },
+          {
+            "label": "from",
+            "focus": "Claude Opus 5.5 $0.0126",
+            "result": [
+              "92%",
+              "$0.0089",
+              "58%",
+              "$0.0126",
+              "30%",
+              "$0.0048",
+              "8%",
+              "$0.0007",
+              "4%",
+              "$0.0019",
+              "$0.0126",
+              "$0.0048",
+              "$0.0007",
+              "$0.0019",
+              "Policy v14"
+            ]
+          },
+          {
+            "label": "menu",
+            "focus": "Claude Opus 5.5 $0.0126",
+            "result": [
+              "92%",
+              "$0.0089",
+              "58%",
+              "$0.0126",
+              "30%",
+              "$0.0048",
+              "8%",
+              "$0.0007",
+              "4%",
+              "$0.0019",
+              "$0.0126",
+              "$0.0048",
+              "$0.0007",
+              "$0.0019",
+              "Policy v14"
+            ]
+          },
+          {
+            "label": "ArrowDown",
+            "focus": "GPT-5.5 $0.0048",
+            "result": [
+              "92%",
+              "$0.0089",
+              "58%",
+              "$0.0126",
+              "30%",
+              "$0.0048",
+              "8%",
+              "$0.0007",
+              "4%",
+              "$0.0019",
+              "$0.0126",
+              "$0.0048",
+              "$0.0007",
+              "$0.0019",
+              "Policy v14"
+            ]
+          },
+          {
+            "label": "Enter",
+            "focus": "If this model fails: GPT-5.5",
+            "result": [
+              "92%",
+              "$0.0089",
+              "58%",
+              "$0.0126",
+              "30%",
+              "$0.0048",
+              "8%",
+              "$0.0007",
+              "4%",
+              "$0.0019",
+              "Policy v14"
+            ]
+          },
+          {
+            "label": "retry",
+            "focus": "Claude Opus 5.5 $0.0126",
+            "result": [
+              "92%",
+              "$0.0089",
+              "58%",
+              "$0.0126",
+              "30%",
+              "$0.0048",
+              "8%",
+              "$0.0007",
+              "4%",
+              "$0.0019",
+              "$0.0126",
+              "$0.0048",
+              "$0.0007",
+              "$0.0019",
+              "Policy v14"
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": "Retry on: Claude Opus 5.5",
+            "result": [
+              "92%",
+              "$0.0089",
+              "58%",
+              "$0.0126",
+              "30%",
+              "$0.0048",
+              "8%",
+              "$0.0007",
+              "4%",
+              "$0.0019",
+              "Policy v14"
+            ]
+          },
+          {
+            "label": "Deploy policy",
+            "focus": "Deploying",
+            "result": [
+              "92%",
+              "$0.0089",
+              "58%",
+              "$0.0126",
+              "30%",
+              "$0.0048",
+              "8%",
+              "$0.0007",
+              "4%",
+              "$0.0019",
+              "Policy v14"
+            ]
+          },
+          {
+            "label": "deployed",
+            "focus": "Deployed",
+            "result": [
+              "$0.0089",
+              "58%",
+              "$0.0126",
+              "30%",
+              "$0.0048",
+              "8%",
+              "$0.0007",
+              "4%",
+              "$0.0019",
+              "Policy v15"
+            ]
+          }
+        ]
+      },
+      {
+        "dates": [
+          "2026-12-31T08:58:28.813Z",
+          "2026-12-31T09:05:39.456Z"
+        ],
+        "states": [
+          {
+            "label": "initial",
+            "focus": "",
+            "result": [
+              "$0.0046",
+              "17%",
+              "$0.0126",
+              "42%",
+              "$0.0048",
+              "27%",
+              "$0.0007",
+              "14%",
+              "$0.0019",
+              "Policy v14"
+            ]
+          },
+          {
+            "label": "quality",
+            "focus": "Quality",
+            "result": [
+              "92%",
+              "$0.0089",
+              "58%",
+              "$0.0126",
+              "30%",
+              "$0.0048",
+              "8%",
+              "$0.0007",
+              "4%",
+              "$0.0019",
+              "Policy v14"
+            ]
+          },
+          {
+            "label": "Revert",
+            "focus": "Deploy policy",
+            "result": [
+              "$0.0046",
+              "17%",
+              "$0.0126",
+              "42%",
+              "$0.0048",
+              "27%",
+              "$0.0007",
+              "14%",
+              "$0.0019",
+              "Policy v14"
+            ]
+          },
+          {
+            "label": "fallback",
+            "focus": "Fallback",
+            "result": [
+              "$0.0046",
+              "17%",
+              "$0.0126",
+              "42%",
+              "$0.0048",
+              "27%",
+              "$0.0007",
+              "14%",
+              "$0.0019",
+              "Policy v14"
+            ]
+          },
+          {
+            "label": "Deploy policy",
+            "focus": "Deploying",
+            "result": [
+              "$0.0046",
+              "17%",
+              "$0.0126",
+              "42%",
+              "$0.0048",
+              "27%",
+              "$0.0007",
+              "14%",
+              "$0.0019",
+              "Policy v14"
+            ]
+          },
+          {
+            "label": "live",
+            "focus": "Deployed",
+            "result": [
+              "$0.0046",
+              "17%",
+              "$0.0126",
+              "42%",
+              "$0.0048",
+              "27%",
+              "$0.0007",
+              "14%",
+              "$0.0019",
+              "Policy v15"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "132": {
+    "url": "https://www.affectui.com/components/model-usage",
+    "browser": "149.0.7827.55",
+    "time": "2026-12-31T09:07:16.810Z",
+    "geometry": [
+      {
+        "name": "Measure",
+        "box": [
+          513.61,
+          121.5,
+          193.39,
+          26
+        ],
+        "local": [
+          513.64,
+          121.5,
+          193.36,
+          26
+        ],
+        "delta": 0.03
+      },
+      {
+        "name": "Tokens",
+        "box": [
+          513.61,
+          121.5,
+          64.14,
+          26
+        ],
+        "local": [
+          513.64,
+          121.5,
+          64.13,
+          26
+        ],
+        "delta": 0.03
+      },
+      {
+        "name": "Cost",
+        "box": [
+          579.75,
+          121.5,
+          48.41,
+          26
+        ],
+        "local": [
+          579.77,
+          121.5,
+          48.41,
+          26
+        ],
+        "delta": 0.02
+      },
+      {
+        "name": "Requests",
+        "box": [
+          630.16,
+          121.5,
+          76.84,
+          26
+        ],
+        "local": [
+          630.17,
+          121.5,
+          76.83,
+          26
+        ],
+        "delta": 0.01
+      },
+      {
+        "name": "Tokens per company",
+        "box": [
+          231,
+          177.5,
+          476,
+          200
+        ],
+        "local": [
+          231,
+          177.5,
+          476,
+          200
+        ],
+        "delta": 0
+      },
+      {
+        "name": "Anthropic: 4.06M",
+        "box": [
+          239,
+          177.5,
+          106,
+          200
+        ],
+        "local": [
+          239,
+          177.5,
+          106,
+          200
+        ],
+        "delta": 0
+      },
+      {
+        "name": "OpenAI: 2.76M",
+        "box": [
+          357,
+          177.5,
+          106,
+          200
+        ],
+        "local": [
+          357,
+          177.5,
+          106,
+          200
+        ],
+        "delta": 0
+      },
+      {
+        "name": "Google: 1.98M",
+        "box": [
+          475,
+          177.5,
+          106,
+          200
+        ],
+        "local": [
+          475,
+          177.5,
+          106,
+          200
+        ],
+        "delta": 0
+      },
+      {
+        "name": "xAI: 960k",
+        "box": [
+          593,
+          177.5,
+          106,
+          200
+        ],
+        "local": [
+          593,
+          177.5,
+          106,
+          200
+        ],
+        "delta": 0
+      }
+    ],
+    "paths": [
+      {
+        "dates": [
+          "2026-12-31T08:56:02.559Z",
+          "2026-12-31T09:05:39.470Z"
+        ],
+        "states": [
+          {
+            "label": "initial",
+            "focus": "",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Anthropic: 4.06M",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: 2.76M",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: 1.98M",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: 960k",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "Cost",
+            "focus": "Cost",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Anthropic: $25.65",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: $25.06",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: $6.20",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: $3.45",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "company",
+            "focus": "OpenAI: $25.06",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Anthropic: $25.65",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: $25.06",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: $6.20",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: $3.45",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "chosenCost",
+            "focus": "OpenAI: $25.06",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Anthropic: $25.65",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: $25.06",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: $6.20",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: $3.45",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "ArrowRight",
+            "focus": "Google: $6.20",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Anthropic: $25.65",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: $25.06",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: $6.20",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: $3.45",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": "Google: $6.20",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Anthropic: $25.65",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: $25.06",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: $6.20",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: $3.45",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "Requests",
+            "focus": "Requests",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Anthropic: 1,561",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: 1,062",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: 761",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: 370",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "company",
+            "focus": "OpenAI: 1,062",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Anthropic: 1,561",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: 1,062",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: 761",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: 370",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "chosenRequests",
+            "focus": "OpenAI: 1,062",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Anthropic: 1,561",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: 1,062",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: 761",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: 370",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "ArrowRight",
+            "focus": "Google: 761",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Anthropic: 1,561",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: 1,062",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: 761",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: 370",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": "Google: 761",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Anthropic: 1,561",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: 1,062",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: 761",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: 370",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "Tokens",
+            "focus": "Tokens",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Anthropic: 4.06M",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: 2.76M",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: 1.98M",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: 960k",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "company",
+            "focus": "OpenAI: 2.76M",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Anthropic: 4.06M",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: 2.76M",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: 1.98M",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: 960k",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "chosenTokens",
+            "focus": "OpenAI: 2.76M",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Anthropic: 4.06M",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: 2.76M",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: 1.98M",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: 960k",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "ArrowRight",
+            "focus": "Google: 1.98M",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Anthropic: 4.06M",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: 2.76M",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: 1.98M",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: 960k",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": "Google: 1.98M",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Anthropic: 4.06M",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: 2.76M",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: 1.98M",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: 960k",
+                "BUTTON",
+                null
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "dates": [
+          "2026-12-31T08:58:28.813Z",
+          "2026-12-31T09:05:39.466Z"
+        ],
+        "states": [
+          {
+            "label": "initial",
+            "focus": "",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Anthropic: 4.06M",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: 2.76M",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: 1.98M",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: 960k",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "Tokens",
+            "focus": "Tokens",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Anthropic: 4.06M",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: 2.76M",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: 1.98M",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: 960k",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "hoverAnthropic",
+            "focus": "Tokens",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Anthropic: 4.06M",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: 2.76M",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: 1.98M",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: 960k",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "TokensAnthropic",
+            "focus": "Anthropic: 4.06M",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Anthropic: 4.06M",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: 2.76M",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: 1.98M",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: 960k",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "leave",
+            "focus": "Anthropic: 4.06M",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Anthropic: 4.06M",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: 2.76M",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: 1.98M",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: 960k",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": "Anthropic: 4.06M",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Anthropic: 4.06M",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: 2.76M",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: 1.98M",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: 960k",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "hoverOpenAI",
+            "focus": "Anthropic: 4.06M",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Anthropic: 4.06M",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: 2.76M",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: 1.98M",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: 960k",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "TokensOpenAI",
+            "focus": "OpenAI: 2.76M",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Anthropic: 4.06M",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: 2.76M",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: 1.98M",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: 960k",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "leave",
+            "focus": "OpenAI: 2.76M",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Anthropic: 4.06M",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: 2.76M",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: 1.98M",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: 960k",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": "OpenAI: 2.76M",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Anthropic: 4.06M",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: 2.76M",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: 1.98M",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: 960k",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "hoverGoogle",
+            "focus": "OpenAI: 2.76M",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Anthropic: 4.06M",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: 2.76M",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: 1.98M",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: 960k",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "TokensGoogle",
+            "focus": "Google: 1.98M",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Anthropic: 4.06M",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: 2.76M",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: 1.98M",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: 960k",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "leave",
+            "focus": "Google: 1.98M",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Anthropic: 4.06M",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: 2.76M",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: 1.98M",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: 960k",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": "Google: 1.98M",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Anthropic: 4.06M",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: 2.76M",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: 1.98M",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: 960k",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "hoverxAI",
+            "focus": "Google: 1.98M",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Anthropic: 4.06M",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: 2.76M",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: 1.98M",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: 960k",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "TokensxAI",
+            "focus": "xAI: 960k",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Anthropic: 4.06M",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: 2.76M",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: 1.98M",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: 960k",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "leave",
+            "focus": "xAI: 960k",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Anthropic: 4.06M",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: 2.76M",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: 1.98M",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: 960k",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": "xAI: 960k",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Anthropic: 4.06M",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: 2.76M",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: 1.98M",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: 960k",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "Cost",
+            "focus": "Cost",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Anthropic: $25.65",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: $25.06",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: $6.20",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: $3.45",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "hoverAnthropic",
+            "focus": "Cost",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Anthropic: $25.65",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: $25.06",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: $6.20",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: $3.45",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "CostAnthropic",
+            "focus": "Anthropic: $25.65",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Anthropic: $25.65",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: $25.06",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: $6.20",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: $3.45",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "leave",
+            "focus": "Anthropic: $25.65",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Anthropic: $25.65",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: $25.06",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: $6.20",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: $3.45",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": "Anthropic: $25.65",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Anthropic: $25.65",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: $25.06",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: $6.20",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: $3.45",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "hoverOpenAI",
+            "focus": "Anthropic: $25.65",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Anthropic: $25.65",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: $25.06",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: $6.20",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: $3.45",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "CostOpenAI",
+            "focus": "OpenAI: $25.06",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Anthropic: $25.65",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: $25.06",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: $6.20",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: $3.45",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "leave",
+            "focus": "OpenAI: $25.06",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Anthropic: $25.65",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: $25.06",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: $6.20",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: $3.45",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": "OpenAI: $25.06",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Anthropic: $25.65",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: $25.06",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: $6.20",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: $3.45",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "hoverGoogle",
+            "focus": "OpenAI: $25.06",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Anthropic: $25.65",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: $25.06",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: $6.20",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: $3.45",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "CostGoogle",
+            "focus": "Google: $6.20",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Anthropic: $25.65",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: $25.06",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: $6.20",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: $3.45",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "leave",
+            "focus": "Google: $6.20",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Anthropic: $25.65",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: $25.06",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: $6.20",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: $3.45",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": "Google: $6.20",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Anthropic: $25.65",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: $25.06",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: $6.20",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: $3.45",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "hoverxAI",
+            "focus": "Google: $6.20",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Anthropic: $25.65",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: $25.06",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: $6.20",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: $3.45",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "CostxAI",
+            "focus": "xAI: $3.45",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Anthropic: $25.65",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: $25.06",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: $6.20",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: $3.45",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "leave",
+            "focus": "xAI: $3.45",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Anthropic: $25.65",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: $25.06",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: $6.20",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: $3.45",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": "xAI: $3.45",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Anthropic: $25.65",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: $25.06",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: $6.20",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: $3.45",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "Requests",
+            "focus": "Requests",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Anthropic: 1,561",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: 1,062",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: 761",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: 370",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "hoverAnthropic",
+            "focus": "Requests",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Anthropic: 1,561",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: 1,062",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: 761",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: 370",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "RequestsAnthropic",
+            "focus": "Anthropic: 1,561",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Anthropic: 1,561",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: 1,062",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: 761",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: 370",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "leave",
+            "focus": "Anthropic: 1,561",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Anthropic: 1,561",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: 1,062",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: 761",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: 370",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": "Anthropic: 1,561",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Anthropic: 1,561",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: 1,062",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: 761",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: 370",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "hoverOpenAI",
+            "focus": "Anthropic: 1,561",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Anthropic: 1,561",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: 1,062",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: 761",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: 370",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "RequestsOpenAI",
+            "focus": "OpenAI: 1,062",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Anthropic: 1,561",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: 1,062",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: 761",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: 370",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "leave",
+            "focus": "OpenAI: 1,062",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Anthropic: 1,561",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: 1,062",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: 761",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: 370",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": "OpenAI: 1,062",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Anthropic: 1,561",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: 1,062",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: 761",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: 370",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "hoverGoogle",
+            "focus": "OpenAI: 1,062",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Anthropic: 1,561",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: 1,062",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: 761",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: 370",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "RequestsGoogle",
+            "focus": "Google: 761",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Anthropic: 1,561",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: 1,062",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: 761",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: 370",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "leave",
+            "focus": "Google: 761",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Anthropic: 1,561",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: 1,062",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: 761",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: 370",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": "Google: 761",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Anthropic: 1,561",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: 1,062",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: 761",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: 370",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "hoverxAI",
+            "focus": "Google: 761",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Anthropic: 1,561",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: 1,062",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: 761",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: 370",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "RequestsxAI",
+            "focus": "xAI: 370",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Anthropic: 1,561",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: 1,062",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: 761",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: 370",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "leave",
+            "focus": "xAI: 370",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Anthropic: 1,561",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: 1,062",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: 761",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: 370",
+                "BUTTON",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": "xAI: 370",
+            "result": [
+              [
+                "Tokens",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Cost",
+                "BUTTON",
+                "false"
+              ],
+              [
+                "Requests",
+                "BUTTON",
+                "true"
+              ],
+              [
+                "Anthropic: 1,561",
+                "BUTTON",
+                null
+              ],
+              [
+                "OpenAI: 1,062",
+                "BUTTON",
+                null
+              ],
+              [
+                "Google: 761",
+                "BUTTON",
+                null
+              ],
+              [
+                "xAI: 370",
+                "BUTTON",
+                null
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
