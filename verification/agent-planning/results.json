@@ -1,7 +1,7 @@
 {
   "213": {
     "url": "https://www.affectui.com/screens/agent-releases",
-    "when": "2026-12-31T08:16:03.675Z",
+    "when": "2026-12-31T08:17:39.791Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,
@@ -11,7 +11,7 @@
       894,
       558.75
     ],
-    "pixelDifference": 9.35,
+    "pixelDifference": 9.34,
     "controls": 18,
     "maxDelta": 2.45,
     "observations": 24,
@@ -227,7 +227,7 @@
   },
   "216": {
     "url": "https://www.affectui.com/screens/agent-schedules",
-    "when": "2026-12-31T08:16:03.696Z",
+    "when": "2026-12-31T08:17:39.809Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,
@@ -237,7 +237,7 @@
       894,
       558.75
     ],
-    "pixelDifference": 7.88,
+    "pixelDifference": 7.86,
     "controls": 32,
     "maxDelta": 2.45,
     "observations": 27,
@@ -371,55 +371,55 @@
     "geometry": [
       [
         "Inbox triage, 14:00, Done",
-        -0.7,
-        0.21,
-        -0.04,
-        -0.04
-      ],
-      [
-        "Inbox triage, 16:00, Done",
         -0.69,
         0.21,
         -0.04,
         -0.04
       ],
       [
+        "Inbox triage, 16:00, Done",
+        -0.68,
+        0.21,
+        -0.04,
+        -0.04
+      ],
+      [
         "Standup notes, 16:30, Done",
-        -0.68,
-        0.21,
-        -0.04,
-        -0.04
-      ],
-      [
-        "Competitor scan, 17:16, in a moment",
-        -0.68,
-        0.21,
-        -0.04,
-        -0.04
-      ],
-      [
-        "Inbox triage, 18:00, in 44 min",
         -0.67,
         0.21,
         -0.04,
         -0.04
       ],
       [
-        "Inbox triage, 20:00, in 3 h",
+        "Competitor scan, 17:17, in a moment",
+        -0.68,
+        0.21,
+        -0.04,
+        -0.04
+      ],
+      [
+        "Inbox triage, 18:00, in 42 min",
         -0.66,
         0.21,
         -0.04,
         -0.04
       ],
       [
-        "Next: Competitor scan · 17:16, in a moment",
+        "Inbox triage, 20:00, in 3 h",
+        -0.65,
+        0.21,
+        -0.04,
+        -0.04
+      ],
+      [
+        "Next: Competitor scan · 17:17, in a moment",
         -0.72,
         0.25,
         0.07,
         -0.04
       ],
       [
-        "Competitor scan, Every Thursday at 17:16, next Today 17:16, last run Done",
+        "Competitor scan, Every Thursday at 17:17, next Today 17:17, last run Done",
         -0.4,
         0.12,
         -0.34,
@@ -559,7 +559,7 @@
         -0.19
       ],
       [
-        "Competitor scan Every Thursday at 17:16 · Northwind Run now Pause €3.10 per run What it does Check t",
+        "Competitor scan Every Thursday at 17:17 · Northwind Run now Pause €3.10 per run What it does Check t",
         -0.1,
         0.07,
         -1.44,
@@ -580,14 +580,14 @@
         -0.19
       ],
       [
-        "Skip: Today 17:16",
+        "Skip: Today 17:17",
         -1.66,
         0.01,
         0.27,
         0.02
       ],
       [
-        "Skip: Jan 7 17:16",
+        "Skip: Jan 7 17:17",
         -1.66,
         -0.06,
         0.27,
@@ -597,7 +597,7 @@
   },
   "224": {
     "url": "https://www.affectui.com/screens/agents-roadmap",
-    "when": "2026-12-31T08:16:03.696Z",
+    "when": "2026-12-31T08:17:39.813Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,
@@ -607,9 +607,9 @@
       894,
       558.75
     ],
-    "pixelDifference": 8,
+    "pixelDifference": 8.26,
     "controls": 43,
-    "maxDelta": 1.57,
+    "maxDelta": 1.03,
     "observations": 37,
     "changedLabels": [],
     "checks": {
@@ -777,7 +777,7 @@
       [
         "Import 6,840 invoices into Stripe",
         -1.03,
-        0.07,
+        0.08,
         -0.08,
         -0.04
       ],
@@ -791,7 +791,7 @@
       [
         "Sync 2,310 Slack threads into the wiki",
         -1.02,
-        0.06,
+        0.09,
         -0.06,
         -0.04
       ],
@@ -805,7 +805,7 @@
       [
         "Churn analysis for May",
         -1.02,
-        0.03,
+        0.12,
         -0.11,
         -0.04
       ],
@@ -819,7 +819,7 @@
       [
         "Migrate 1,284 repos to Node 22",
         -1.02,
-        -0.08,
+        0.14,
         -0.1,
         -0.04
       ],
@@ -833,7 +833,7 @@
       [
         "Backfill 11.8M product embeddings",
         -1.01,
-        -0.36,
+        0.16,
         0.16,
         -0.04
       ],
@@ -847,7 +847,7 @@
       [
         "Translate the docs into 6 languages",
         -1.02,
-        -0.94,
+        0.18,
         -0.09,
         -0.04
       ],
@@ -861,7 +861,7 @@
       [
         "Security review of 340 pull requests",
         -1.02,
-        -1.57,
+        0.19,
         -0.22,
         -0.04
       ],
@@ -875,7 +875,7 @@
       [
         "Clean up 4,200 HubSpot contacts",
         -1.01,
-        -1.56,
+        0.21,
         -0.28,
         -0.04
       ],
@@ -889,7 +889,7 @@
       [
         "Answer questions in #help",
         -1.02,
-        -1.54,
+        0.23,
         0.01,
         -0.04
       ],
@@ -903,7 +903,7 @@
       [
         "Daily KPI report for the leadership team",
         -1.02,
-        -1.52,
+        0.25,
         -0.13,
         -0.04
       ],
@@ -917,7 +917,7 @@
       [
         "Rotate API keys for 48 services",
         -1.01,
-        -1.5,
+        0.27,
         0.24,
         -0.04
       ],
@@ -931,7 +931,7 @@
       [
         "Write the v4 release notes",
         -1,
-        -1.48,
+        0.29,
         -0.21,
         -0.04
       ],
@@ -945,7 +945,7 @@
       [
         "Archive 2,600 stale GitHub branches",
         -1,
-        -1.46,
+        0.3,
         0.05,
         -0.04
       ],
@@ -959,7 +959,7 @@
       [
         "Rename 860 Figma components",
         -1,
-        -1.45,
+        0.32,
         -0.28,
         -0.04
       ],
@@ -973,7 +973,7 @@
       [
         "Move the docs to the new site",
         -1,
-        -1.43,
+        0.34,
         0.32,
         -0.04
       ],
@@ -987,7 +987,7 @@
       [
         "Collect SOC 2 evidence",
         -1,
-        -1.4,
+        0.37,
         -0.15,
         -0.04
       ],
@@ -1001,7 +1001,7 @@
       [
         "Churn analysis for Q2",
         -1,
-        -1.38,
+        0.39,
         -0.27,
         -0.04
       ],
@@ -1015,7 +1015,7 @@
       [
         "Summer emails to 48,000 contacts",
         -1.01,
-        -1.36,
+        0.41,
         -0.03,
         -0.04
       ],
@@ -1029,7 +1029,7 @@
       [
         "Draft the Q3 roadmap",
         -1,
-        -1.34,
+        0.42,
         0.14,
         -0.04
       ],
