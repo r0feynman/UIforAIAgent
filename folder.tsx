@@ -57,7 +57,12 @@ function Glyph({ icon, size = 14 }) {
 function FileTile({ file: [type, name, time] }) {
   const sheet = type === "XLS";
   return (
-    <button type="button" className="pfTile" title={name}>
+    <button
+      type="button"
+      className="pfTile"
+      data-uploaded={time === "Just now"}
+      title={name}
+    >
       <span className={"pfPreview pf" + type} aria-hidden="true">
         <span className="pfSheet">
           <svg
@@ -114,7 +119,7 @@ function FileTile({ file: [type, name, time] }) {
     </button>
   );
 }
-function FolderActions({ folder, announce, addFiles }) {
+function FolderActions({ folder, announce, addFiles, showFiles }) {
   const [initial, setInitial] = useState<number | null>(null);
   const [active, setActive] = useState(0);
   const trigger = useRef<HTMLButtonElement>(null),
@@ -163,7 +168,8 @@ function FolderActions({ folder, announce, addFiles }) {
   }, [initial]);
   async function share() {
     const link = new URL(catalog[243].doc);
-    link.searchParams.set("folder", folder);
+    if (folder !== "Q3 Campaign" || history.state?.folder === folder)
+      link.searchParams.set("folder", folder);
     try {
       await navigator.clipboard.writeText(link.href);
       announce("Link copied");
@@ -173,6 +179,7 @@ function FolderActions({ folder, announce, addFiles }) {
   }
   function choose(index) {
     close(false);
+    if (index === 2) return showFiles();
     if (index === 1) share();
     else announce(options[index] + " is coming soon");
     requestAnimationFrame(() => {
@@ -222,6 +229,7 @@ function FolderActions({ folder, announce, addFiles }) {
           className="pfTrigger"
           ref={trigger}
           aria-label="More"
+          aria-haspopup="menu"
           onClick={() => (initial === null ? setInitial(0) : close())}
           onKeyDown={(e) => {
             if (e.key === "ArrowUp" || e.key === "ArrowDown") {
@@ -277,18 +285,24 @@ function FolderActions({ folder, announce, addFiles }) {
         hidden
         multiple
         onChange={(e) => {
+          const files = Array.from(e.currentTarget.files || []);
+          if (!files.length) return;
           addFiles(
-            Array.from(e.currentTarget.files || []).map((f) => [
+            files.map((f) => [
               f.name.match(/\.pdf$/i)
                 ? "PDF"
                 : f.name.match(/\.(csv|xlsx?)$/i)
                   ? "XLS"
                   : "DOC",
-              f.name,
+              f.name.replace(/\.[^.]+$/, ""),
               "Just now",
             ]),
           );
           e.currentTarget.value = "";
+          announce(
+            files.length +
+              (files.length === 1 ? " file uploaded" : " files uploaded"),
+          );
         }}
       />
     </>
@@ -325,6 +339,7 @@ function FolderContents({ folder }) {
           </svg>
           <h1>{folder}</h1>
           <FolderActions
+            showFiles={files}
             folder={folder}
             announce={(text) => setNotice({ text, key: performance.now() })}
             addFiles={(items) => add((old) => [...items, ...old])}
@@ -332,7 +347,10 @@ function FolderContents({ folder }) {
         </div>
         <div className="pfGrid">
           {[...added, ...projects[folder]].map((f, i) => (
-            <FileTile file={f} key={f[1] + i} />
+            <FileTile
+              file={f}
+              key={i < added.length ? "upload-" + (added.length - i) : f[1]}
+            />
           ))}
         </div>
       </div>

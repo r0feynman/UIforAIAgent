@@ -33882,3 +33882,21 @@ main.wrap > footer {
 .xu .sharedShell .xnav .xbtn[aria-label="Expand sidebar"] {
   height:25px; min-height:25px; width:27px; min-width:27px; padding:3px;
 }
+
+/* Folder upload and More menu interactions. */
+.xu .pfMain .pfHighlight {
+  transition: transform 180ms cubic-bezier(.22,1,.36,1), background-color 120ms;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .xu .pfMain .pfTile[data-uploaded=true] {animation:pfUploadRise 420ms cubic-bezier(.22,1,.36,1)}
+  .xu .pfMain .pfTrigger:hover svg {animation:pfIconIn 520ms cubic-bezier(.22,1,.36,1)}
+}
+@keyframes pfUploadRise {
+  from {opacity:0;transform:translateY(8px)}
+  to {opacity:1;transform:translateY(0)}
+}
+@keyframes pfIconIn {
+  from {transform:scale(.82)}
+  50% {transform:scale(1.08)}
+  to {transform:scale(1)}
+}

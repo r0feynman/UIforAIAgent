@@ -1,0 +1,7295 @@
+{
+  "doc": "https://www.affectui.com/screens/folder",
+  "date": "2026-12-31T07:00:57.575Z",
+  "browser": "149.0.7827.55",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "rows": [
+    {
+      "project": "Q3 Campaign",
+      "reference": {
+        "steps": [
+          {
+            "label": "Campaign-Brief/hover",
+            "state": {
+              "focus": "outside",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Campaign-Brief/click",
+            "state": {
+              "focus": "DOC Campaign-Brief Document · 2 hours ago",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Space",
+            "state": {
+              "focus": "DOC Campaign-Brief Document · 2 hours ago",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Campaign-Brief/leave",
+            "state": {
+              "focus": "DOC Campaign-Brief Document · 2 hours ago",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Launch-Plan/hover",
+            "state": {
+              "focus": "DOC Campaign-Brief Document · 2 hours ago",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Launch-Plan/click",
+            "state": {
+              "focus": "PDF Launch-Plan PDF · Yesterday",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Space",
+            "state": {
+              "focus": "PDF Launch-Plan PDF · Yesterday",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Launch-Plan/leave",
+            "state": {
+              "focus": "PDF Launch-Plan PDF · Yesterday",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Media-Budget/hover",
+            "state": {
+              "focus": "PDF Launch-Plan PDF · Yesterday",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Media-Budget/click",
+            "state": {
+              "focus": "XLS Media-Budget Spreadsheet · Yesterday",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Space",
+            "state": {
+              "focus": "XLS Media-Budget Spreadsheet · Yesterday",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Media-Budget/leave",
+            "state": {
+              "focus": "XLS Media-Budget Spreadsheet · Yesterday",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Ad-Copy/hover",
+            "state": {
+              "focus": "XLS Media-Budget Spreadsheet · Yesterday",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Ad-Copy/click",
+            "state": {
+              "focus": "DOC Ad-Copy Document · 3 days ago",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Space",
+            "state": {
+              "focus": "DOC Ad-Copy Document · 3 days ago",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Ad-Copy/leave",
+            "state": {
+              "focus": "DOC Ad-Copy Document · 3 days ago",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Results-Q2/hover",
+            "state": {
+              "focus": "DOC Ad-Copy Document · 3 days ago",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Results-Q2/click",
+            "state": {
+              "focus": "XLS Results-Q2 Spreadsheet · Last week",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Space",
+            "state": {
+              "focus": "XLS Results-Q2 Spreadsheet · Last week",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Results-Q2/leave",
+            "state": {
+              "focus": "XLS Results-Q2 Spreadsheet · Last week",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "ArrowUp",
+            "state": {
+              "focus": "Delete folder",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "color",
+                120
+              ],
+              [
+                "ui-dmc-in",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "ArrowDown",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "color",
+                120
+              ],
+              [
+                "background-color",
+                120
+              ],
+              [
+                "transform",
+                180
+              ]
+            ]
+          },
+          {
+            "label": "End",
+            "state": {
+              "focus": "Delete folder",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "background-color",
+                120
+              ],
+              [
+                "transform",
+                179.99930923370815
+              ],
+              [
+                "color",
+                120
+              ]
+            ]
+          },
+          {
+            "label": "Home",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "background-color",
+                120
+              ],
+              [
+                "transform",
+                179.99587729505856
+              ],
+              [
+                "color",
+                120
+              ]
+            ]
+          },
+          {
+            "label": "c",
+            "state": {
+              "focus": "Copy link",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                180
+              ],
+              [
+                "color",
+                120
+              ]
+            ]
+          },
+          {
+            "label": "Escape",
+            "state": {
+              "focus": "More",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Space",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "color",
+                120
+              ],
+              [
+                "ui-dmc-in",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "Tab",
+            "state": {
+              "focus": "Share",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Rename/open",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ],
+              [
+                "color",
+                140
+              ],
+              [
+                "ui-buttonc-icon-in",
+                520
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "ui-dmc-in",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "Rename/hover",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "color",
+                140
+              ],
+              [
+                "ui-buttonc-icon-in",
+                520
+              ],
+              [
+                "background-color",
+                140
+              ]
+            ]
+          },
+          {
+            "label": "Rename/click",
+            "state": {
+              "focus": "More",
+              "menu": [],
+              "status": [
+                "Rename is coming soon"
+              ]
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ],
+              [
+                "ui-as-toast",
+                2200
+              ]
+            ]
+          },
+          {
+            "label": "Copy link/open",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": [
+                "Rename is coming soon"
+              ]
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ],
+              [
+                "color",
+                140
+              ],
+              [
+                "transform",
+                419.2250974842002
+              ],
+              [
+                "ui-buttonc-icon-in",
+                520
+              ],
+              [
+                "box-shadow",
+                160
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "ui-dmc-in",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "Copy link/hover",
+            "state": {
+              "focus": "Copy link",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": [
+                "Rename is coming soon"
+              ]
+            },
+            "motion": [
+              [
+                "color",
+                140
+              ],
+              [
+                "ui-buttonc-icon-in",
+                520
+              ],
+              [
+                "background-color",
+                140
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "transform",
+                180
+              ]
+            ]
+          },
+          {
+            "label": "Copy link/click",
+            "state": {
+              "focus": "More",
+              "menu": [],
+              "status": [
+                "Link copied"
+              ],
+              "copied": "https://www.affectui.com/screens/folder"
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ],
+              [
+                "ui-as-toast",
+                2200
+              ]
+            ]
+          },
+          {
+            "label": "Share",
+            "state": {
+              "focus": "Share",
+              "menu": [],
+              "status": [
+                "Link copied"
+              ],
+              "copied": "https://www.affectui.com/screens/folder"
+            },
+            "motion": [
+              [
+                "box-shadow",
+                140
+              ],
+              [
+                "transform",
+                418.617205439612
+              ],
+              [
+                "box-shadow",
+                160
+              ],
+              [
+                "ui-as-toast",
+                2200
+              ]
+            ]
+          },
+          {
+            "label": "More",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": [
+                "Link copied"
+              ],
+              "copied": "https://www.affectui.com/screens/folder"
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ],
+              [
+                "color",
+                140
+              ],
+              [
+                "ui-buttonc-icon-in",
+                520
+              ],
+              [
+                "box-shadow",
+                140
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "ui-dmc-in",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "outside",
+            "state": {
+              "focus": "outside",
+              "menu": [],
+              "status": [
+                "Link copied"
+              ],
+              "copied": "https://www.affectui.com/screens/folder"
+            },
+            "motion": [
+              [
+                "color",
+                140
+              ],
+              [
+                "ui-buttonc-icon-in",
+                520
+              ],
+              [
+                "background-color",
+                140
+              ]
+            ]
+          },
+          {
+            "label": "Upload files/0",
+            "state": {
+              "focus": "Upload files",
+              "menu": [],
+              "status": [
+                "Link copied"
+              ],
+              "copied": "https://www.affectui.com/screens/folder"
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ]
+            ]
+          },
+          {
+            "label": "Upload files/4",
+            "state": {
+              "focus": "Upload files",
+              "menu": [],
+              "status": [
+                "4 files uploaded"
+              ],
+              "copied": "https://www.affectui.com/screens/folder"
+            },
+            "motion": [
+              [
+                "ui-as-rise",
+                420
+              ],
+              [
+                "ui-as-toast",
+                2200
+              ]
+            ]
+          },
+          {
+            "label": "Upload files/1",
+            "state": {
+              "focus": "Upload files",
+              "menu": [],
+              "status": [
+                "1 file uploaded"
+              ],
+              "copied": "https://www.affectui.com/screens/folder"
+            },
+            "motion": [
+              [
+                "ui-as-rise",
+                420
+              ],
+              [
+                "ui-as-toast",
+                2200
+              ]
+            ]
+          },
+          {
+            "label": "Delete folder/open",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": [
+                "1 file uploaded"
+              ],
+              "copied": "https://www.affectui.com/screens/folder"
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ],
+              [
+                "color",
+                140
+              ],
+              [
+                "ui-buttonc-icon-in",
+                520
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "ui-dmc-in",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "Delete folder/hover",
+            "state": {
+              "focus": "Delete folder",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": [
+                "1 file uploaded"
+              ],
+              "copied": "https://www.affectui.com/screens/folder"
+            },
+            "motion": [
+              [
+                "color",
+                140
+              ],
+              [
+                "ui-buttonc-icon-in",
+                520
+              ],
+              [
+                "background-color",
+                140
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "background-color",
+                120
+              ],
+              [
+                "transform",
+                180
+              ]
+            ]
+          }
+        ],
+        "errors": [],
+        "initial": [
+          {
+            "name": "Files",
+            "box": [
+              179.42,
+              14.72,
+              17.65,
+              11.53
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "Files",
+            "box": [
+              189.35,
+              42.84,
+              30.06,
+              11.53
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "More",
+            "box": [
+              740.95,
+              71.93,
+              14.9,
+              14.9
+            ],
+            "hit": true,
+            "popup": "menu"
+          },
+          {
+            "name": "Share",
+            "box": [
+              760.82,
+              71.93,
+              40.51,
+              14.9
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "Upload files",
+            "box": [
+              806.3,
+              71.93,
+              62.25,
+              14.9
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "DOC Campaign-Brief Document · 2 hours ago",
+            "box": [
+              189.35,
+              101.73,
+              148.38,
+              121.68
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "PDF Launch-Plan PDF · Yesterday",
+            "box": [
+              345.18,
+              101.73,
+              148.38,
+              121.68
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "XLS Media-Budget Spreadsheet · Yesterday",
+            "box": [
+              501.01,
+              101.73,
+              148.38,
+              121.68
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "DOC Ad-Copy Document · 3 days ago",
+            "box": [
+              656.84,
+              101.73,
+              148.38,
+              121.68
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "XLS Results-Q2 Spreadsheet · Last week",
+            "box": [
+              189.35,
+              230.86,
+              148.38,
+              121.68
+            ],
+            "hit": true,
+            "popup": null
+          }
+        ],
+        "files": [
+          "Campaign-Brief",
+          "Launch-Plan",
+          "Media-Budget",
+          "Ad-Copy",
+          "Results-Q2"
+        ],
+        "open": [
+          {
+            "name": "Rename",
+            "box": [
+              592,
+              97,
+              160,
+              32
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "Copy link",
+            "box": [
+              592,
+              130,
+              160,
+              32
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "Delete folder",
+            "box": [
+              592,
+              163,
+              160,
+              32
+            ],
+            "hit": true,
+            "popup": null
+          }
+        ],
+        "uploads": [
+          [
+            "DOC Campaign-Brief Document · 2 hours ago",
+            "PDF Launch-Plan PDF · Yesterday",
+            "XLS Media-Budget Spreadsheet · Yesterday",
+            "DOC Ad-Copy Document · 3 days ago",
+            "XLS Results-Q2 Spreadsheet · Last week"
+          ],
+          [
+            "PDF one.name PDF · Just now",
+            "XLS data Spreadsheet · Just now",
+            "DOC note Document · Just now",
+            "XLS data Spreadsheet · Just now",
+            "DOC Campaign-Brief Document · 2 hours ago",
+            "PDF Launch-Plan PDF · Yesterday",
+            "XLS Media-Budget Spreadsheet · Yesterday",
+            "DOC Ad-Copy Document · 3 days ago",
+            "XLS Results-Q2 Spreadsheet · Last week"
+          ],
+          [
+            "XLS book Spreadsheet · Just now",
+            "PDF one.name PDF · Just now",
+            "XLS data Spreadsheet · Just now",
+            "DOC note Document · Just now",
+            "XLS data Spreadsheet · Just now",
+            "DOC Campaign-Brief Document · 2 hours ago",
+            "PDF Launch-Plan PDF · Yesterday",
+            "XLS Media-Budget Spreadsheet · Yesterday",
+            "DOC Ad-Copy Document · 3 days ago",
+            "XLS Results-Q2 Spreadsheet · Last week"
+          ]
+        ],
+        "multiple": true,
+        "destination": "files"
+      },
+      "local": {
+        "steps": [
+          {
+            "label": "Campaign-Brief/hover",
+            "state": {
+              "focus": "outside",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Campaign-Brief/click",
+            "state": {
+              "focus": "DOC Campaign-Brief Document · 2 hours ago",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Space",
+            "state": {
+              "focus": "DOC Campaign-Brief Document · 2 hours ago",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Campaign-Brief/leave",
+            "state": {
+              "focus": "DOC Campaign-Brief Document · 2 hours ago",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Launch-Plan/hover",
+            "state": {
+              "focus": "DOC Campaign-Brief Document · 2 hours ago",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Launch-Plan/click",
+            "state": {
+              "focus": "PDF Launch-Plan PDF · Yesterday",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Space",
+            "state": {
+              "focus": "PDF Launch-Plan PDF · Yesterday",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Launch-Plan/leave",
+            "state": {
+              "focus": "PDF Launch-Plan PDF · Yesterday",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Media-Budget/hover",
+            "state": {
+              "focus": "PDF Launch-Plan PDF · Yesterday",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Media-Budget/click",
+            "state": {
+              "focus": "XLS Media-Budget Spreadsheet · Yesterday",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Space",
+            "state": {
+              "focus": "XLS Media-Budget Spreadsheet · Yesterday",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Media-Budget/leave",
+            "state": {
+              "focus": "XLS Media-Budget Spreadsheet · Yesterday",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Ad-Copy/hover",
+            "state": {
+              "focus": "XLS Media-Budget Spreadsheet · Yesterday",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Ad-Copy/click",
+            "state": {
+              "focus": "DOC Ad-Copy Document · 3 days ago",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Space",
+            "state": {
+              "focus": "DOC Ad-Copy Document · 3 days ago",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Ad-Copy/leave",
+            "state": {
+              "focus": "DOC Ad-Copy Document · 3 days ago",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Results-Q2/hover",
+            "state": {
+              "focus": "DOC Ad-Copy Document · 3 days ago",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Results-Q2/click",
+            "state": {
+              "focus": "XLS Results-Q2 Spreadsheet · Last week",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Space",
+            "state": {
+              "focus": "XLS Results-Q2 Spreadsheet · Last week",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Results-Q2/leave",
+            "state": {
+              "focus": "XLS Results-Q2 Spreadsheet · Last week",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "ArrowUp",
+            "state": {
+              "focus": "Delete folder",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "background-color",
+                120
+              ],
+              [
+                "transform",
+                180
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "pfOpen",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "ArrowDown",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "background-color",
+                120
+              ],
+              [
+                "transform",
+                180
+              ],
+              [
+                "color",
+                120
+              ]
+            ]
+          },
+          {
+            "label": "End",
+            "state": {
+              "focus": "Delete folder",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "background-color",
+                120
+              ],
+              [
+                "transform",
+                179.99936680402436
+              ],
+              [
+                "color",
+                120
+              ]
+            ]
+          },
+          {
+            "label": "Home",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "background-color",
+                120
+              ],
+              [
+                "transform",
+                179.89441437527117
+              ],
+              [
+                "color",
+                120
+              ]
+            ]
+          },
+          {
+            "label": "c",
+            "state": {
+              "focus": "Copy link",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                180
+              ],
+              [
+                "color",
+                120
+              ]
+            ]
+          },
+          {
+            "label": "Escape",
+            "state": {
+              "focus": "More",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Space",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                180
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "pfOpen",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "Tab",
+            "state": {
+              "focus": "Share",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Rename/open",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "pfIconIn",
+                520
+              ],
+              [
+                "pfOpen",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "Rename/hover",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ]
+            ]
+          },
+          {
+            "label": "Rename/click",
+            "state": {
+              "focus": "More",
+              "menu": [],
+              "status": [
+                "Rename is coming soon"
+              ]
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ],
+              [
+                "pfMessage",
+                2200
+              ]
+            ]
+          },
+          {
+            "label": "Copy link/open",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": [
+                "Rename is coming soon"
+              ]
+            },
+            "motion": [
+              [
+                "transform",
+                419.2066669466004
+              ],
+              [
+                "background-color",
+                140
+              ],
+              [
+                "box-shadow",
+                160
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "pfIconIn",
+                520
+              ],
+              [
+                "pfOpen",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "Copy link/hover",
+            "state": {
+              "focus": "Copy link",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": [
+                "Rename is coming soon"
+              ]
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ],
+              [
+                "transform",
+                180
+              ],
+              [
+                "color",
+                120
+              ]
+            ]
+          },
+          {
+            "label": "Copy link/click",
+            "state": {
+              "focus": "More",
+              "menu": [],
+              "status": [
+                "Link copied"
+              ],
+              "copied": "https://www.affectui.com/screens/folder"
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ],
+              [
+                "pfMessage",
+                2200
+              ]
+            ]
+          },
+          {
+            "label": "Share",
+            "state": {
+              "focus": "Share",
+              "menu": [],
+              "status": [
+                "Link copied"
+              ],
+              "copied": "https://www.affectui.com/screens/folder"
+            },
+            "motion": [
+              [
+                "transform",
+                419.0802861390119
+              ],
+              [
+                "background-color",
+                140
+              ],
+              [
+                "box-shadow",
+                160
+              ],
+              [
+                "pfMessage",
+                2200
+              ]
+            ]
+          },
+          {
+            "label": "More",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": [
+                "Link copied"
+              ],
+              "copied": "https://www.affectui.com/screens/folder"
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ],
+              [
+                "transform",
+                180
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "pfIconIn",
+                520
+              ],
+              [
+                "pfOpen",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "outside",
+            "state": {
+              "focus": "outside",
+              "menu": [],
+              "status": [
+                "Link copied"
+              ],
+              "copied": "https://www.affectui.com/screens/folder"
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ]
+            ]
+          },
+          {
+            "label": "Upload files/0",
+            "state": {
+              "focus": "Upload files",
+              "menu": [],
+              "status": [
+                "Link copied"
+              ],
+              "copied": "https://www.affectui.com/screens/folder"
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ]
+            ]
+          },
+          {
+            "label": "Upload files/4",
+            "state": {
+              "focus": "Upload files",
+              "menu": [],
+              "status": [
+                "4 files uploaded"
+              ],
+              "copied": "https://www.affectui.com/screens/folder"
+            },
+            "motion": [
+              [
+                "pfUploadRise",
+                420
+              ],
+              [
+                "pfMessage",
+                2200
+              ]
+            ]
+          },
+          {
+            "label": "Upload files/1",
+            "state": {
+              "focus": "Upload files",
+              "menu": [],
+              "status": [
+                "1 file uploaded"
+              ],
+              "copied": "https://www.affectui.com/screens/folder"
+            },
+            "motion": [
+              [
+                "pfUploadRise",
+                420
+              ],
+              [
+                "pfMessage",
+                2200
+              ]
+            ]
+          },
+          {
+            "label": "Delete folder/open",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": [
+                "1 file uploaded"
+              ],
+              "copied": "https://www.affectui.com/screens/folder"
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "pfIconIn",
+                520
+              ],
+              [
+                "pfOpen",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "Delete folder/hover",
+            "state": {
+              "focus": "Delete folder",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": [
+                "1 file uploaded"
+              ],
+              "copied": "https://www.affectui.com/screens/folder"
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ],
+              [
+                "background-color",
+                120
+              ],
+              [
+                "transform",
+                180
+              ],
+              [
+                "color",
+                120
+              ]
+            ]
+          }
+        ],
+        "errors": [],
+        "initial": [
+          {
+            "name": "Files",
+            "box": [
+              179.18,
+              14.53,
+              17.26,
+              11.52
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "Files",
+            "box": [
+              189.35,
+              42.64,
+              29.64,
+              11.52
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "More",
+            "box": [
+              741,
+              71.94,
+              14.91,
+              14.91
+            ],
+            "hit": true,
+            "popup": "menu"
+          },
+          {
+            "name": "Share",
+            "box": [
+              760.86,
+              71.94,
+              40.5,
+              14.91
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "Upload files",
+            "box": [
+              806.3,
+              71.94,
+              62.26,
+              14.91
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "DOC Campaign-Brief Document · 2 hours ago",
+            "box": [
+              189.35,
+              101.71,
+              148.38,
+              121.68
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "PDF Launch-Plan PDF · Yesterday",
+            "box": [
+              345.18,
+              101.71,
+              148.38,
+              121.68
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "XLS Media-Budget Spreadsheet · Yesterday",
+            "box": [
+              501.01,
+              101.71,
+              148.38,
+              121.68
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "DOC Ad-Copy Document · 3 days ago",
+            "box": [
+              656.83,
+              101.71,
+              148.38,
+              121.68
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "XLS Results-Q2 Spreadsheet · Last week",
+            "box": [
+              189.35,
+              230.84,
+              148.38,
+              121.68
+            ],
+            "hit": true,
+            "popup": null
+          }
+        ],
+        "files": [
+          "Campaign-Brief",
+          "Launch-Plan",
+          "Media-Budget",
+          "Ad-Copy",
+          "Results-Q2"
+        ],
+        "open": [
+          {
+            "name": "Rename",
+            "box": [
+              591.91,
+              96.85,
+              160,
+              32
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "Copy link",
+            "box": [
+              591.91,
+              129.85,
+              160,
+              32
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "Delete folder",
+            "box": [
+              591.91,
+              162.85,
+              160,
+              32
+            ],
+            "hit": true,
+            "popup": null
+          }
+        ],
+        "uploads": [
+          [
+            "DOC Campaign-Brief Document · 2 hours ago",
+            "PDF Launch-Plan PDF · Yesterday",
+            "XLS Media-Budget Spreadsheet · Yesterday",
+            "DOC Ad-Copy Document · 3 days ago",
+            "XLS Results-Q2 Spreadsheet · Last week"
+          ],
+          [
+            "PDF one.name PDF · Just now",
+            "XLS data Spreadsheet · Just now",
+            "DOC note Document · Just now",
+            "XLS data Spreadsheet · Just now",
+            "DOC Campaign-Brief Document · 2 hours ago",
+            "PDF Launch-Plan PDF · Yesterday",
+            "XLS Media-Budget Spreadsheet · Yesterday",
+            "DOC Ad-Copy Document · 3 days ago",
+            "XLS Results-Q2 Spreadsheet · Last week"
+          ],
+          [
+            "XLS book Spreadsheet · Just now",
+            "PDF one.name PDF · Just now",
+            "XLS data Spreadsheet · Just now",
+            "DOC note Document · Just now",
+            "XLS data Spreadsheet · Just now",
+            "DOC Campaign-Brief Document · 2 hours ago",
+            "PDF Launch-Plan PDF · Yesterday",
+            "XLS Media-Budget Spreadsheet · Yesterday",
+            "DOC Ad-Copy Document · 3 days ago",
+            "XLS Results-Q2 Spreadsheet · Last week"
+          ]
+        ],
+        "multiple": true,
+        "destination": "files"
+      },
+      "differences": []
+    },
+    {
+      "project": "Brand assets",
+      "reference": {
+        "steps": [
+          {
+            "label": "Brand-Guidelines/hover",
+            "state": {
+              "focus": "outside",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Brand-Guidelines/click",
+            "state": {
+              "focus": "PDF Brand-Guidelines PDF · 4 days ago",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Space",
+            "state": {
+              "focus": "PDF Brand-Guidelines PDF · 4 days ago",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Brand-Guidelines/leave",
+            "state": {
+              "focus": "PDF Brand-Guidelines PDF · 4 days ago",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Tone-of-Voice/hover",
+            "state": {
+              "focus": "PDF Brand-Guidelines PDF · 4 days ago",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Tone-of-Voice/click",
+            "state": {
+              "focus": "DOC Tone-of-Voice Document · Last week",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Space",
+            "state": {
+              "focus": "DOC Tone-of-Voice Document · Last week",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Tone-of-Voice/leave",
+            "state": {
+              "focus": "DOC Tone-of-Voice Document · Last week",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Logo-Usage/hover",
+            "state": {
+              "focus": "DOC Tone-of-Voice Document · Last week",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Logo-Usage/click",
+            "state": {
+              "focus": "PDF Logo-Usage PDF · 2 weeks ago",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Space",
+            "state": {
+              "focus": "PDF Logo-Usage PDF · 2 weeks ago",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Logo-Usage/leave",
+            "state": {
+              "focus": "PDF Logo-Usage PDF · 2 weeks ago",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "ArrowUp",
+            "state": {
+              "focus": "Delete folder",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "color",
+                120
+              ],
+              [
+                "ui-dmc-in",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "ArrowDown",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "color",
+                120
+              ],
+              [
+                "background-color",
+                120
+              ],
+              [
+                "transform",
+                180
+              ]
+            ]
+          },
+          {
+            "label": "End",
+            "state": {
+              "focus": "Delete folder",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "background-color",
+                120
+              ],
+              [
+                "transform",
+                179.9995951410626
+              ],
+              [
+                "color",
+                120
+              ]
+            ]
+          },
+          {
+            "label": "Home",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "background-color",
+                120
+              ],
+              [
+                "transform",
+                179.99457053538484
+              ],
+              [
+                "color",
+                120
+              ]
+            ]
+          },
+          {
+            "label": "c",
+            "state": {
+              "focus": "Copy link",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                180
+              ],
+              [
+                "color",
+                120
+              ]
+            ]
+          },
+          {
+            "label": "Escape",
+            "state": {
+              "focus": "More",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Space",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "color",
+                120
+              ],
+              [
+                "ui-dmc-in",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "Tab",
+            "state": {
+              "focus": "Share",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Rename/open",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ],
+              [
+                "color",
+                140
+              ],
+              [
+                "ui-buttonc-icon-in",
+                520
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "ui-dmc-in",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "Rename/hover",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "color",
+                140
+              ],
+              [
+                "ui-buttonc-icon-in",
+                520
+              ],
+              [
+                "background-color",
+                140
+              ]
+            ]
+          },
+          {
+            "label": "Rename/click",
+            "state": {
+              "focus": "More",
+              "menu": [],
+              "status": [
+                "Rename is coming soon"
+              ]
+            },
+            "motion": [
+              [
+                "ui-as-toast",
+                2200
+              ]
+            ]
+          },
+          {
+            "label": "Copy link/open",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": [
+                "Rename is coming soon"
+              ]
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ],
+              [
+                "color",
+                140
+              ],
+              [
+                "ui-buttonc-icon-in",
+                520
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "ui-dmc-in",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "Copy link/hover",
+            "state": {
+              "focus": "Copy link",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": [
+                "Rename is coming soon"
+              ]
+            },
+            "motion": [
+              [
+                "color",
+                140
+              ],
+              [
+                "ui-buttonc-icon-in",
+                520
+              ],
+              [
+                "background-color",
+                140
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "transform",
+                180
+              ]
+            ]
+          },
+          {
+            "label": "Copy link/click",
+            "state": {
+              "focus": "More",
+              "menu": [],
+              "status": [
+                "Link copied"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Brand+assets"
+            },
+            "motion": [
+              [
+                "ui-as-toast",
+                2200
+              ]
+            ]
+          },
+          {
+            "label": "Share",
+            "state": {
+              "focus": "Share",
+              "menu": [],
+              "status": [
+                "Link copied"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Brand+assets"
+            },
+            "motion": [
+              [
+                "box-shadow",
+                140
+              ],
+              [
+                "ui-as-toast",
+                2200
+              ]
+            ]
+          },
+          {
+            "label": "More",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": [
+                "Link copied"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Brand+assets"
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ],
+              [
+                "color",
+                140
+              ],
+              [
+                "ui-buttonc-icon-in",
+                520
+              ],
+              [
+                "box-shadow",
+                140
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "ui-dmc-in",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "outside",
+            "state": {
+              "focus": "outside",
+              "menu": [],
+              "status": [
+                "Link copied"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Brand+assets"
+            },
+            "motion": [
+              [
+                "color",
+                140
+              ],
+              [
+                "ui-buttonc-icon-in",
+                520
+              ],
+              [
+                "background-color",
+                140
+              ]
+            ]
+          },
+          {
+            "label": "Upload files/0",
+            "state": {
+              "focus": "Upload files",
+              "menu": [],
+              "status": [
+                "Link copied"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Brand+assets"
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ]
+            ]
+          },
+          {
+            "label": "Upload files/4",
+            "state": {
+              "focus": "Upload files",
+              "menu": [],
+              "status": [
+                "4 files uploaded"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Brand+assets"
+            },
+            "motion": [
+              [
+                "ui-as-rise",
+                420
+              ],
+              [
+                "ui-as-toast",
+                2200
+              ]
+            ]
+          },
+          {
+            "label": "Upload files/1",
+            "state": {
+              "focus": "Upload files",
+              "menu": [],
+              "status": [
+                "1 file uploaded"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Brand+assets"
+            },
+            "motion": [
+              [
+                "ui-as-rise",
+                420
+              ],
+              [
+                "ui-as-toast",
+                2200
+              ]
+            ]
+          },
+          {
+            "label": "Delete folder/open",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": [
+                "1 file uploaded"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Brand+assets"
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ],
+              [
+                "color",
+                140
+              ],
+              [
+                "ui-buttonc-icon-in",
+                520
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "ui-dmc-in",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "Delete folder/hover",
+            "state": {
+              "focus": "Delete folder",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": [
+                "1 file uploaded"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Brand+assets"
+            },
+            "motion": [
+              [
+                "color",
+                140
+              ],
+              [
+                "ui-buttonc-icon-in",
+                520
+              ],
+              [
+                "background-color",
+                140
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "background-color",
+                120
+              ],
+              [
+                "transform",
+                180
+              ]
+            ]
+          }
+        ],
+        "errors": [],
+        "initial": [
+          {
+            "name": "Files",
+            "box": [
+              179.42,
+              14.72,
+              17.65,
+              11.53
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "Files",
+            "box": [
+              189.35,
+              42.84,
+              30.06,
+              11.53
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "More",
+            "box": [
+              740.95,
+              71.93,
+              14.9,
+              14.9
+            ],
+            "hit": true,
+            "popup": "menu"
+          },
+          {
+            "name": "Share",
+            "box": [
+              760.82,
+              71.93,
+              40.51,
+              14.9
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "Upload files",
+            "box": [
+              806.3,
+              71.93,
+              62.25,
+              14.9
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "PDF Brand-Guidelines PDF · 4 days ago",
+            "box": [
+              189.35,
+              101.73,
+              148.38,
+              121.68
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "DOC Tone-of-Voice Document · Last week",
+            "box": [
+              345.18,
+              101.73,
+              148.38,
+              121.68
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "PDF Logo-Usage PDF · 2 weeks ago",
+            "box": [
+              501.01,
+              101.73,
+              148.38,
+              121.68
+            ],
+            "hit": true,
+            "popup": null
+          }
+        ],
+        "files": [
+          "Brand-Guidelines",
+          "Tone-of-Voice",
+          "Logo-Usage"
+        ],
+        "open": [
+          {
+            "name": "Rename",
+            "box": [
+              592,
+              97,
+              160,
+              32
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "Copy link",
+            "box": [
+              592,
+              130,
+              160,
+              32
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "Delete folder",
+            "box": [
+              592,
+              163,
+              160,
+              32
+            ],
+            "hit": true,
+            "popup": null
+          }
+        ],
+        "uploads": [
+          [
+            "PDF Brand-Guidelines PDF · 4 days ago",
+            "DOC Tone-of-Voice Document · Last week",
+            "PDF Logo-Usage PDF · 2 weeks ago"
+          ],
+          [
+            "PDF one.name PDF · Just now",
+            "XLS data Spreadsheet · Just now",
+            "DOC note Document · Just now",
+            "XLS data Spreadsheet · Just now",
+            "PDF Brand-Guidelines PDF · 4 days ago",
+            "DOC Tone-of-Voice Document · Last week",
+            "PDF Logo-Usage PDF · 2 weeks ago"
+          ],
+          [
+            "XLS book Spreadsheet · Just now",
+            "PDF one.name PDF · Just now",
+            "XLS data Spreadsheet · Just now",
+            "DOC note Document · Just now",
+            "XLS data Spreadsheet · Just now",
+            "PDF Brand-Guidelines PDF · 4 days ago",
+            "DOC Tone-of-Voice Document · Last week",
+            "PDF Logo-Usage PDF · 2 weeks ago"
+          ]
+        ],
+        "multiple": true,
+        "destination": "files"
+      },
+      "local": {
+        "steps": [
+          {
+            "label": "Brand-Guidelines/hover",
+            "state": {
+              "focus": "outside",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Brand-Guidelines/click",
+            "state": {
+              "focus": "PDF Brand-Guidelines PDF · 4 days ago",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Space",
+            "state": {
+              "focus": "PDF Brand-Guidelines PDF · 4 days ago",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Brand-Guidelines/leave",
+            "state": {
+              "focus": "PDF Brand-Guidelines PDF · 4 days ago",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Tone-of-Voice/hover",
+            "state": {
+              "focus": "PDF Brand-Guidelines PDF · 4 days ago",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Tone-of-Voice/click",
+            "state": {
+              "focus": "DOC Tone-of-Voice Document · Last week",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Space",
+            "state": {
+              "focus": "DOC Tone-of-Voice Document · Last week",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Tone-of-Voice/leave",
+            "state": {
+              "focus": "DOC Tone-of-Voice Document · Last week",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Logo-Usage/hover",
+            "state": {
+              "focus": "DOC Tone-of-Voice Document · Last week",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Logo-Usage/click",
+            "state": {
+              "focus": "PDF Logo-Usage PDF · 2 weeks ago",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Space",
+            "state": {
+              "focus": "PDF Logo-Usage PDF · 2 weeks ago",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Logo-Usage/leave",
+            "state": {
+              "focus": "PDF Logo-Usage PDF · 2 weeks ago",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "ArrowUp",
+            "state": {
+              "focus": "Delete folder",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "background-color",
+                120
+              ],
+              [
+                "transform",
+                180
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "pfOpen",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "ArrowDown",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "background-color",
+                120
+              ],
+              [
+                "transform",
+                180
+              ],
+              [
+                "color",
+                120
+              ]
+            ]
+          },
+          {
+            "label": "End",
+            "state": {
+              "focus": "Delete folder",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "background-color",
+                120
+              ],
+              [
+                "transform",
+                179.97666111936644
+              ],
+              [
+                "color",
+                120
+              ]
+            ]
+          },
+          {
+            "label": "Home",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "background-color",
+                120
+              ],
+              [
+                "transform",
+                179.9893127569139
+              ],
+              [
+                "color",
+                120
+              ]
+            ]
+          },
+          {
+            "label": "c",
+            "state": {
+              "focus": "Copy link",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                180
+              ],
+              [
+                "color",
+                120
+              ]
+            ]
+          },
+          {
+            "label": "Escape",
+            "state": {
+              "focus": "More",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Space",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                180
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "pfOpen",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "Tab",
+            "state": {
+              "focus": "Share",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Rename/open",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "pfIconIn",
+                520
+              ],
+              [
+                "pfOpen",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "Rename/hover",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ]
+            ]
+          },
+          {
+            "label": "Rename/click",
+            "state": {
+              "focus": "More",
+              "menu": [],
+              "status": [
+                "Rename is coming soon"
+              ]
+            },
+            "motion": [
+              [
+                "pfMessage",
+                2200
+              ]
+            ]
+          },
+          {
+            "label": "Copy link/open",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": [
+                "Rename is coming soon"
+              ]
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "pfIconIn",
+                520
+              ],
+              [
+                "pfOpen",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "Copy link/hover",
+            "state": {
+              "focus": "Copy link",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": [
+                "Rename is coming soon"
+              ]
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ],
+              [
+                "transform",
+                180
+              ],
+              [
+                "color",
+                120
+              ]
+            ]
+          },
+          {
+            "label": "Copy link/click",
+            "state": {
+              "focus": "More",
+              "menu": [],
+              "status": [
+                "Link copied"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Brand+assets"
+            },
+            "motion": [
+              [
+                "pfMessage",
+                2200
+              ]
+            ]
+          },
+          {
+            "label": "Share",
+            "state": {
+              "focus": "Share",
+              "menu": [],
+              "status": [
+                "Link copied"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Brand+assets"
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ],
+              [
+                "pfMessage",
+                2200
+              ]
+            ]
+          },
+          {
+            "label": "More",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": [
+                "Link copied"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Brand+assets"
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ],
+              [
+                "transform",
+                180
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "pfIconIn",
+                520
+              ],
+              [
+                "pfOpen",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "outside",
+            "state": {
+              "focus": "outside",
+              "menu": [],
+              "status": [
+                "Link copied"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Brand+assets"
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ]
+            ]
+          },
+          {
+            "label": "Upload files/0",
+            "state": {
+              "focus": "Upload files",
+              "menu": [],
+              "status": [
+                "Link copied"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Brand+assets"
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ]
+            ]
+          },
+          {
+            "label": "Upload files/4",
+            "state": {
+              "focus": "Upload files",
+              "menu": [],
+              "status": [
+                "4 files uploaded"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Brand+assets"
+            },
+            "motion": [
+              [
+                "pfUploadRise",
+                420
+              ],
+              [
+                "pfMessage",
+                2200
+              ]
+            ]
+          },
+          {
+            "label": "Upload files/1",
+            "state": {
+              "focus": "Upload files",
+              "menu": [],
+              "status": [
+                "1 file uploaded"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Brand+assets"
+            },
+            "motion": [
+              [
+                "pfUploadRise",
+                420
+              ],
+              [
+                "pfMessage",
+                2200
+              ]
+            ]
+          },
+          {
+            "label": "Delete folder/open",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": [
+                "1 file uploaded"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Brand+assets"
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "pfIconIn",
+                520
+              ],
+              [
+                "pfOpen",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "Delete folder/hover",
+            "state": {
+              "focus": "Delete folder",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": [
+                "1 file uploaded"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Brand+assets"
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ],
+              [
+                "background-color",
+                120
+              ],
+              [
+                "transform",
+                180
+              ],
+              [
+                "color",
+                120
+              ]
+            ]
+          }
+        ],
+        "errors": [],
+        "initial": [
+          {
+            "name": "Files",
+            "box": [
+              179.18,
+              14.53,
+              17.26,
+              11.52
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "Files",
+            "box": [
+              189.35,
+              42.64,
+              29.64,
+              11.52
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "More",
+            "box": [
+              741,
+              71.94,
+              14.91,
+              14.91
+            ],
+            "hit": true,
+            "popup": "menu"
+          },
+          {
+            "name": "Share",
+            "box": [
+              760.86,
+              71.94,
+              40.5,
+              14.91
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "Upload files",
+            "box": [
+              806.3,
+              71.94,
+              62.26,
+              14.91
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "PDF Brand-Guidelines PDF · 4 days ago",
+            "box": [
+              189.35,
+              101.71,
+              148.38,
+              121.68
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "DOC Tone-of-Voice Document · Last week",
+            "box": [
+              345.18,
+              101.71,
+              148.38,
+              121.68
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "PDF Logo-Usage PDF · 2 weeks ago",
+            "box": [
+              501.01,
+              101.71,
+              148.38,
+              121.68
+            ],
+            "hit": true,
+            "popup": null
+          }
+        ],
+        "files": [
+          "Brand-Guidelines",
+          "Tone-of-Voice",
+          "Logo-Usage"
+        ],
+        "open": [
+          {
+            "name": "Rename",
+            "box": [
+              591.91,
+              96.85,
+              160,
+              32
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "Copy link",
+            "box": [
+              591.91,
+              129.85,
+              160,
+              32
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "Delete folder",
+            "box": [
+              591.91,
+              162.85,
+              160,
+              32
+            ],
+            "hit": true,
+            "popup": null
+          }
+        ],
+        "uploads": [
+          [
+            "PDF Brand-Guidelines PDF · 4 days ago",
+            "DOC Tone-of-Voice Document · Last week",
+            "PDF Logo-Usage PDF · 2 weeks ago"
+          ],
+          [
+            "PDF one.name PDF · Just now",
+            "XLS data Spreadsheet · Just now",
+            "DOC note Document · Just now",
+            "XLS data Spreadsheet · Just now",
+            "PDF Brand-Guidelines PDF · 4 days ago",
+            "DOC Tone-of-Voice Document · Last week",
+            "PDF Logo-Usage PDF · 2 weeks ago"
+          ],
+          [
+            "XLS book Spreadsheet · Just now",
+            "PDF one.name PDF · Just now",
+            "XLS data Spreadsheet · Just now",
+            "DOC note Document · Just now",
+            "XLS data Spreadsheet · Just now",
+            "PDF Brand-Guidelines PDF · 4 days ago",
+            "DOC Tone-of-Voice Document · Last week",
+            "PDF Logo-Usage PDF · 2 weeks ago"
+          ]
+        ],
+        "multiple": true,
+        "destination": "files"
+      },
+      "differences": []
+    },
+    {
+      "project": "Hiring",
+      "reference": {
+        "steps": [
+          {
+            "label": "Job-Description/hover",
+            "state": {
+              "focus": "outside",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Job-Description/click",
+            "state": {
+              "focus": "DOC Job-Description Document · Today",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Space",
+            "state": {
+              "focus": "DOC Job-Description Document · Today",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Job-Description/leave",
+            "state": {
+              "focus": "DOC Job-Description Document · Today",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Candidates/hover",
+            "state": {
+              "focus": "DOC Job-Description Document · Today",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Candidates/click",
+            "state": {
+              "focus": "XLS Candidates Spreadsheet · Yesterday",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Space",
+            "state": {
+              "focus": "XLS Candidates Spreadsheet · Yesterday",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Candidates/leave",
+            "state": {
+              "focus": "XLS Candidates Spreadsheet · Yesterday",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Interview-Guide/hover",
+            "state": {
+              "focus": "XLS Candidates Spreadsheet · Yesterday",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Interview-Guide/click",
+            "state": {
+              "focus": "PDF Interview-Guide PDF · 5 days ago",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Space",
+            "state": {
+              "focus": "PDF Interview-Guide PDF · 5 days ago",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Interview-Guide/leave",
+            "state": {
+              "focus": "PDF Interview-Guide PDF · 5 days ago",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Offer-Template/hover",
+            "state": {
+              "focus": "PDF Interview-Guide PDF · 5 days ago",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Offer-Template/click",
+            "state": {
+              "focus": "DOC Offer-Template Document · Last month",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Space",
+            "state": {
+              "focus": "DOC Offer-Template Document · Last month",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Offer-Template/leave",
+            "state": {
+              "focus": "DOC Offer-Template Document · Last month",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "ArrowUp",
+            "state": {
+              "focus": "Delete folder",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "color",
+                120
+              ],
+              [
+                "ui-dmc-in",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "ArrowDown",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "color",
+                120
+              ],
+              [
+                "background-color",
+                120
+              ],
+              [
+                "transform",
+                180
+              ]
+            ]
+          },
+          {
+            "label": "End",
+            "state": {
+              "focus": "Delete folder",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "color",
+                120
+              ],
+              [
+                "background-color",
+                120
+              ],
+              [
+                "transform",
+                179.9998452315374
+              ]
+            ]
+          },
+          {
+            "label": "Home",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "background-color",
+                120
+              ],
+              [
+                "transform",
+                179.98115437351905
+              ],
+              [
+                "color",
+                120
+              ]
+            ]
+          },
+          {
+            "label": "c",
+            "state": {
+              "focus": "Copy link",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                180
+              ],
+              [
+                "color",
+                120
+              ]
+            ]
+          },
+          {
+            "label": "Escape",
+            "state": {
+              "focus": "More",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Space",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "color",
+                120
+              ],
+              [
+                "ui-dmc-in",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "Tab",
+            "state": {
+              "focus": "Share",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Rename/open",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ],
+              [
+                "color",
+                140
+              ],
+              [
+                "ui-buttonc-icon-in",
+                520
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "ui-dmc-in",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "Rename/hover",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "color",
+                140
+              ],
+              [
+                "ui-buttonc-icon-in",
+                520
+              ],
+              [
+                "background-color",
+                140
+              ]
+            ]
+          },
+          {
+            "label": "Rename/click",
+            "state": {
+              "focus": "More",
+              "menu": [],
+              "status": [
+                "Rename is coming soon"
+              ]
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ],
+              [
+                "ui-as-toast",
+                2200
+              ]
+            ]
+          },
+          {
+            "label": "Copy link/open",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": [
+                "Rename is coming soon"
+              ]
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ],
+              [
+                "color",
+                140
+              ],
+              [
+                "transform",
+                419.38625912611747
+              ],
+              [
+                "ui-buttonc-icon-in",
+                520
+              ],
+              [
+                "box-shadow",
+                160
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "ui-dmc-in",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "Copy link/hover",
+            "state": {
+              "focus": "Copy link",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": [
+                "Rename is coming soon"
+              ]
+            },
+            "motion": [
+              [
+                "color",
+                140
+              ],
+              [
+                "ui-buttonc-icon-in",
+                520
+              ],
+              [
+                "background-color",
+                140
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "transform",
+                180
+              ]
+            ]
+          },
+          {
+            "label": "Copy link/click",
+            "state": {
+              "focus": "More",
+              "menu": [],
+              "status": [
+                "Link copied"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Hiring"
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ],
+              [
+                "ui-as-toast",
+                2200
+              ]
+            ]
+          },
+          {
+            "label": "Share",
+            "state": {
+              "focus": "Share",
+              "menu": [],
+              "status": [
+                "Link copied"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Hiring"
+            },
+            "motion": [
+              [
+                "box-shadow",
+                140
+              ],
+              [
+                "transform",
+                419.28081210309676
+              ],
+              [
+                "box-shadow",
+                160
+              ],
+              [
+                "ui-as-toast",
+                2200
+              ]
+            ]
+          },
+          {
+            "label": "More",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": [
+                "Link copied"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Hiring"
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ],
+              [
+                "color",
+                140
+              ],
+              [
+                "ui-buttonc-icon-in",
+                520
+              ],
+              [
+                "box-shadow",
+                140
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "ui-dmc-in",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "outside",
+            "state": {
+              "focus": "outside",
+              "menu": [],
+              "status": [
+                "Link copied"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Hiring"
+            },
+            "motion": [
+              [
+                "color",
+                140
+              ],
+              [
+                "ui-buttonc-icon-in",
+                520
+              ],
+              [
+                "background-color",
+                140
+              ]
+            ]
+          },
+          {
+            "label": "Upload files/0",
+            "state": {
+              "focus": "Upload files",
+              "menu": [],
+              "status": [
+                "Link copied"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Hiring"
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ]
+            ]
+          },
+          {
+            "label": "Upload files/4",
+            "state": {
+              "focus": "Upload files",
+              "menu": [],
+              "status": [
+                "4 files uploaded"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Hiring"
+            },
+            "motion": [
+              [
+                "ui-as-rise",
+                420
+              ],
+              [
+                "ui-as-toast",
+                2200
+              ]
+            ]
+          },
+          {
+            "label": "Upload files/1",
+            "state": {
+              "focus": "Upload files",
+              "menu": [],
+              "status": [
+                "1 file uploaded"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Hiring"
+            },
+            "motion": [
+              [
+                "ui-as-rise",
+                420
+              ],
+              [
+                "ui-as-toast",
+                2200
+              ]
+            ]
+          },
+          {
+            "label": "Delete folder/open",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": [
+                "1 file uploaded"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Hiring"
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ],
+              [
+                "color",
+                140
+              ],
+              [
+                "ui-buttonc-icon-in",
+                520
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "ui-dmc-in",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "Delete folder/hover",
+            "state": {
+              "focus": "Delete folder",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": [
+                "1 file uploaded"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Hiring"
+            },
+            "motion": [
+              [
+                "color",
+                140
+              ],
+              [
+                "ui-buttonc-icon-in",
+                520
+              ],
+              [
+                "background-color",
+                140
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "background-color",
+                120
+              ],
+              [
+                "transform",
+                180
+              ]
+            ]
+          }
+        ],
+        "errors": [],
+        "initial": [
+          {
+            "name": "Files",
+            "box": [
+              179.42,
+              14.72,
+              17.65,
+              11.53
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "Files",
+            "box": [
+              189.35,
+              42.84,
+              30.06,
+              11.53
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "More",
+            "box": [
+              740.95,
+              71.93,
+              14.9,
+              14.9
+            ],
+            "hit": true,
+            "popup": "menu"
+          },
+          {
+            "name": "Share",
+            "box": [
+              760.82,
+              71.93,
+              40.51,
+              14.9
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "Upload files",
+            "box": [
+              806.3,
+              71.93,
+              62.25,
+              14.9
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "DOC Job-Description Document · Today",
+            "box": [
+              189.35,
+              101.73,
+              148.38,
+              121.68
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "XLS Candidates Spreadsheet · Yesterday",
+            "box": [
+              345.18,
+              101.73,
+              148.38,
+              121.68
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "PDF Interview-Guide PDF · 5 days ago",
+            "box": [
+              501.01,
+              101.73,
+              148.38,
+              121.68
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "DOC Offer-Template Document · Last month",
+            "box": [
+              656.84,
+              101.73,
+              148.38,
+              121.68
+            ],
+            "hit": true,
+            "popup": null
+          }
+        ],
+        "files": [
+          "Job-Description",
+          "Candidates",
+          "Interview-Guide",
+          "Offer-Template"
+        ],
+        "open": [
+          {
+            "name": "Rename",
+            "box": [
+              592,
+              97,
+              160,
+              32
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "Copy link",
+            "box": [
+              592,
+              130,
+              160,
+              32
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "Delete folder",
+            "box": [
+              592,
+              163,
+              160,
+              32
+            ],
+            "hit": true,
+            "popup": null
+          }
+        ],
+        "uploads": [
+          [
+            "DOC Job-Description Document · Today",
+            "XLS Candidates Spreadsheet · Yesterday",
+            "PDF Interview-Guide PDF · 5 days ago",
+            "DOC Offer-Template Document · Last month"
+          ],
+          [
+            "PDF one.name PDF · Just now",
+            "XLS data Spreadsheet · Just now",
+            "DOC note Document · Just now",
+            "XLS data Spreadsheet · Just now",
+            "DOC Job-Description Document · Today",
+            "XLS Candidates Spreadsheet · Yesterday",
+            "PDF Interview-Guide PDF · 5 days ago",
+            "DOC Offer-Template Document · Last month"
+          ],
+          [
+            "XLS book Spreadsheet · Just now",
+            "PDF one.name PDF · Just now",
+            "XLS data Spreadsheet · Just now",
+            "DOC note Document · Just now",
+            "XLS data Spreadsheet · Just now",
+            "DOC Job-Description Document · Today",
+            "XLS Candidates Spreadsheet · Yesterday",
+            "PDF Interview-Guide PDF · 5 days ago",
+            "DOC Offer-Template Document · Last month"
+          ]
+        ],
+        "multiple": true,
+        "destination": "files"
+      },
+      "local": {
+        "steps": [
+          {
+            "label": "Job-Description/hover",
+            "state": {
+              "focus": "outside",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Job-Description/click",
+            "state": {
+              "focus": "DOC Job-Description Document · Today",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Space",
+            "state": {
+              "focus": "DOC Job-Description Document · Today",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Job-Description/leave",
+            "state": {
+              "focus": "DOC Job-Description Document · Today",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Candidates/hover",
+            "state": {
+              "focus": "DOC Job-Description Document · Today",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Candidates/click",
+            "state": {
+              "focus": "XLS Candidates Spreadsheet · Yesterday",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Space",
+            "state": {
+              "focus": "XLS Candidates Spreadsheet · Yesterday",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Candidates/leave",
+            "state": {
+              "focus": "XLS Candidates Spreadsheet · Yesterday",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Interview-Guide/hover",
+            "state": {
+              "focus": "XLS Candidates Spreadsheet · Yesterday",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Interview-Guide/click",
+            "state": {
+              "focus": "PDF Interview-Guide PDF · 5 days ago",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Space",
+            "state": {
+              "focus": "PDF Interview-Guide PDF · 5 days ago",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Interview-Guide/leave",
+            "state": {
+              "focus": "PDF Interview-Guide PDF · 5 days ago",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Offer-Template/hover",
+            "state": {
+              "focus": "PDF Interview-Guide PDF · 5 days ago",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Offer-Template/click",
+            "state": {
+              "focus": "DOC Offer-Template Document · Last month",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Space",
+            "state": {
+              "focus": "DOC Offer-Template Document · Last month",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Offer-Template/leave",
+            "state": {
+              "focus": "DOC Offer-Template Document · Last month",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "ArrowUp",
+            "state": {
+              "focus": "Delete folder",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "background-color",
+                120
+              ],
+              [
+                "transform",
+                180
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "pfOpen",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "ArrowDown",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "background-color",
+                120
+              ],
+              [
+                "transform",
+                180
+              ],
+              [
+                "color",
+                120
+              ]
+            ]
+          },
+          {
+            "label": "End",
+            "state": {
+              "focus": "Delete folder",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "background-color",
+                120
+              ],
+              [
+                "transform",
+                179.98426968964205
+              ],
+              [
+                "color",
+                120
+              ]
+            ]
+          },
+          {
+            "label": "Home",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "background-color",
+                120
+              ],
+              [
+                "transform",
+                179.99576357326896
+              ],
+              [
+                "color",
+                120
+              ]
+            ]
+          },
+          {
+            "label": "c",
+            "state": {
+              "focus": "Copy link",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                180
+              ],
+              [
+                "color",
+                120
+              ]
+            ]
+          },
+          {
+            "label": "Escape",
+            "state": {
+              "focus": "More",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Space",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                180
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "pfOpen",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "Tab",
+            "state": {
+              "focus": "Share",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Rename/open",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "pfIconIn",
+                520
+              ],
+              [
+                "pfOpen",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "Rename/hover",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ]
+            ]
+          },
+          {
+            "label": "Rename/click",
+            "state": {
+              "focus": "More",
+              "menu": [],
+              "status": [
+                "Rename is coming soon"
+              ]
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ],
+              [
+                "pfMessage",
+                2200
+              ]
+            ]
+          },
+          {
+            "label": "Copy link/open",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": [
+                "Rename is coming soon"
+              ]
+            },
+            "motion": [
+              [
+                "transform",
+                418.9004974885654
+              ],
+              [
+                "background-color",
+                140
+              ],
+              [
+                "box-shadow",
+                160
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "pfIconIn",
+                520
+              ],
+              [
+                "pfOpen",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "Copy link/hover",
+            "state": {
+              "focus": "Copy link",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": [
+                "Rename is coming soon"
+              ]
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ],
+              [
+                "transform",
+                180
+              ],
+              [
+                "color",
+                120
+              ]
+            ]
+          },
+          {
+            "label": "Copy link/click",
+            "state": {
+              "focus": "More",
+              "menu": [],
+              "status": [
+                "Link copied"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Hiring"
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ],
+              [
+                "pfMessage",
+                2200
+              ]
+            ]
+          },
+          {
+            "label": "Share",
+            "state": {
+              "focus": "Share",
+              "menu": [],
+              "status": [
+                "Link copied"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Hiring"
+            },
+            "motion": [
+              [
+                "transform",
+                419.12014288715454
+              ],
+              [
+                "background-color",
+                140
+              ],
+              [
+                "box-shadow",
+                160
+              ],
+              [
+                "pfMessage",
+                2200
+              ]
+            ]
+          },
+          {
+            "label": "More",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": [
+                "Link copied"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Hiring"
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ],
+              [
+                "transform",
+                180
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "pfIconIn",
+                520
+              ],
+              [
+                "pfOpen",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "outside",
+            "state": {
+              "focus": "outside",
+              "menu": [],
+              "status": [
+                "Link copied"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Hiring"
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ]
+            ]
+          },
+          {
+            "label": "Upload files/0",
+            "state": {
+              "focus": "Upload files",
+              "menu": [],
+              "status": [
+                "Link copied"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Hiring"
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ]
+            ]
+          },
+          {
+            "label": "Upload files/4",
+            "state": {
+              "focus": "Upload files",
+              "menu": [],
+              "status": [
+                "4 files uploaded"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Hiring"
+            },
+            "motion": [
+              [
+                "pfUploadRise",
+                420
+              ],
+              [
+                "pfMessage",
+                2200
+              ]
+            ]
+          },
+          {
+            "label": "Upload files/1",
+            "state": {
+              "focus": "Upload files",
+              "menu": [],
+              "status": [
+                "1 file uploaded"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Hiring"
+            },
+            "motion": [
+              [
+                "pfUploadRise",
+                420
+              ],
+              [
+                "pfMessage",
+                2200
+              ]
+            ]
+          },
+          {
+            "label": "Delete folder/open",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": [
+                "1 file uploaded"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Hiring"
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "pfIconIn",
+                520
+              ],
+              [
+                "pfOpen",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "Delete folder/hover",
+            "state": {
+              "focus": "Delete folder",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": [
+                "1 file uploaded"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Hiring"
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ],
+              [
+                "background-color",
+                120
+              ],
+              [
+                "transform",
+                180
+              ],
+              [
+                "color",
+                120
+              ]
+            ]
+          }
+        ],
+        "errors": [],
+        "initial": [
+          {
+            "name": "Files",
+            "box": [
+              179.18,
+              14.53,
+              17.26,
+              11.52
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "Files",
+            "box": [
+              189.35,
+              42.64,
+              29.64,
+              11.52
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "More",
+            "box": [
+              741,
+              71.94,
+              14.91,
+              14.91
+            ],
+            "hit": true,
+            "popup": "menu"
+          },
+          {
+            "name": "Share",
+            "box": [
+              760.86,
+              71.94,
+              40.5,
+              14.91
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "Upload files",
+            "box": [
+              806.3,
+              71.94,
+              62.26,
+              14.91
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "DOC Job-Description Document · Today",
+            "box": [
+              189.35,
+              101.71,
+              148.38,
+              121.68
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "XLS Candidates Spreadsheet · Yesterday",
+            "box": [
+              345.18,
+              101.71,
+              148.38,
+              121.68
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "PDF Interview-Guide PDF · 5 days ago",
+            "box": [
+              501.01,
+              101.71,
+              148.38,
+              121.68
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "DOC Offer-Template Document · Last month",
+            "box": [
+              656.83,
+              101.71,
+              148.38,
+              121.68
+            ],
+            "hit": true,
+            "popup": null
+          }
+        ],
+        "files": [
+          "Job-Description",
+          "Candidates",
+          "Interview-Guide",
+          "Offer-Template"
+        ],
+        "open": [
+          {
+            "name": "Rename",
+            "box": [
+              591.91,
+              96.85,
+              160,
+              32
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "Copy link",
+            "box": [
+              591.91,
+              129.85,
+              160,
+              32
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "Delete folder",
+            "box": [
+              591.91,
+              162.85,
+              160,
+              32
+            ],
+            "hit": true,
+            "popup": null
+          }
+        ],
+        "uploads": [
+          [
+            "DOC Job-Description Document · Today",
+            "XLS Candidates Spreadsheet · Yesterday",
+            "PDF Interview-Guide PDF · 5 days ago",
+            "DOC Offer-Template Document · Last month"
+          ],
+          [
+            "PDF one.name PDF · Just now",
+            "XLS data Spreadsheet · Just now",
+            "DOC note Document · Just now",
+            "XLS data Spreadsheet · Just now",
+            "DOC Job-Description Document · Today",
+            "XLS Candidates Spreadsheet · Yesterday",
+            "PDF Interview-Guide PDF · 5 days ago",
+            "DOC Offer-Template Document · Last month"
+          ],
+          [
+            "XLS book Spreadsheet · Just now",
+            "PDF one.name PDF · Just now",
+            "XLS data Spreadsheet · Just now",
+            "DOC note Document · Just now",
+            "XLS data Spreadsheet · Just now",
+            "DOC Job-Description Document · Today",
+            "XLS Candidates Spreadsheet · Yesterday",
+            "PDF Interview-Guide PDF · 5 days ago",
+            "DOC Offer-Template Document · Last month"
+          ]
+        ],
+        "multiple": true,
+        "destination": "files"
+      },
+      "differences": []
+    },
+    {
+      "project": "Research",
+      "reference": {
+        "steps": [
+          {
+            "label": "Market-Study/hover",
+            "state": {
+              "focus": "outside",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Market-Study/click",
+            "state": {
+              "focus": "PDF Market-Study PDF · 3 days ago",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Space",
+            "state": {
+              "focus": "PDF Market-Study PDF · 3 days ago",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Market-Study/leave",
+            "state": {
+              "focus": "PDF Market-Study PDF · 3 days ago",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Survey-Results/hover",
+            "state": {
+              "focus": "PDF Market-Study PDF · 3 days ago",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Survey-Results/click",
+            "state": {
+              "focus": "XLS Survey-Results Spreadsheet · Last week",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Space",
+            "state": {
+              "focus": "XLS Survey-Results Spreadsheet · Last week",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Survey-Results/leave",
+            "state": {
+              "focus": "XLS Survey-Results Spreadsheet · Last week",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "ArrowUp",
+            "state": {
+              "focus": "Delete folder",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "color",
+                120
+              ],
+              [
+                "ui-dmc-in",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "ArrowDown",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "color",
+                120
+              ],
+              [
+                "background-color",
+                120
+              ],
+              [
+                "transform",
+                180
+              ]
+            ]
+          },
+          {
+            "label": "End",
+            "state": {
+              "focus": "Delete folder",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "background-color",
+                120
+              ],
+              [
+                "transform",
+                179.99975500692923
+              ],
+              [
+                "color",
+                120
+              ]
+            ]
+          },
+          {
+            "label": "Home",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "background-color",
+                120
+              ],
+              [
+                "transform",
+                179.99300616895437
+              ],
+              [
+                "color",
+                120
+              ]
+            ]
+          },
+          {
+            "label": "c",
+            "state": {
+              "focus": "Copy link",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                180
+              ],
+              [
+                "color",
+                120
+              ]
+            ]
+          },
+          {
+            "label": "Escape",
+            "state": {
+              "focus": "More",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Space",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "color",
+                120
+              ],
+              [
+                "ui-dmc-in",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "Tab",
+            "state": {
+              "focus": "Share",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Rename/open",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ],
+              [
+                "color",
+                140
+              ],
+              [
+                "ui-buttonc-icon-in",
+                520
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "ui-dmc-in",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "Rename/hover",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "color",
+                140
+              ],
+              [
+                "ui-buttonc-icon-in",
+                520
+              ],
+              [
+                "background-color",
+                140
+              ]
+            ]
+          },
+          {
+            "label": "Rename/click",
+            "state": {
+              "focus": "More",
+              "menu": [],
+              "status": [
+                "Rename is coming soon"
+              ]
+            },
+            "motion": [
+              [
+                "ui-as-toast",
+                2200
+              ]
+            ]
+          },
+          {
+            "label": "Copy link/open",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": [
+                "Rename is coming soon"
+              ]
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ],
+              [
+                "color",
+                140
+              ],
+              [
+                "ui-buttonc-icon-in",
+                520
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "ui-dmc-in",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "Copy link/hover",
+            "state": {
+              "focus": "Copy link",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": [
+                "Rename is coming soon"
+              ]
+            },
+            "motion": [
+              [
+                "color",
+                140
+              ],
+              [
+                "ui-buttonc-icon-in",
+                520
+              ],
+              [
+                "background-color",
+                140
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "transform",
+                180
+              ]
+            ]
+          },
+          {
+            "label": "Copy link/click",
+            "state": {
+              "focus": "More",
+              "menu": [],
+              "status": [
+                "Link copied"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Research"
+            },
+            "motion": [
+              [
+                "ui-as-toast",
+                2200
+              ]
+            ]
+          },
+          {
+            "label": "Share",
+            "state": {
+              "focus": "Share",
+              "menu": [],
+              "status": [
+                "Link copied"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Research"
+            },
+            "motion": [
+              [
+                "box-shadow",
+                140
+              ],
+              [
+                "ui-as-toast",
+                2200
+              ]
+            ]
+          },
+          {
+            "label": "More",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": [
+                "Link copied"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Research"
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ],
+              [
+                "color",
+                140
+              ],
+              [
+                "ui-buttonc-icon-in",
+                520
+              ],
+              [
+                "box-shadow",
+                140
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "ui-dmc-in",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "outside",
+            "state": {
+              "focus": "outside",
+              "menu": [],
+              "status": [
+                "Link copied"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Research"
+            },
+            "motion": [
+              [
+                "color",
+                140
+              ],
+              [
+                "ui-buttonc-icon-in",
+                520
+              ],
+              [
+                "background-color",
+                140
+              ]
+            ]
+          },
+          {
+            "label": "Upload files/0",
+            "state": {
+              "focus": "Upload files",
+              "menu": [],
+              "status": [
+                "Link copied"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Research"
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ]
+            ]
+          },
+          {
+            "label": "Upload files/4",
+            "state": {
+              "focus": "Upload files",
+              "menu": [],
+              "status": [
+                "4 files uploaded"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Research"
+            },
+            "motion": [
+              [
+                "ui-as-rise",
+                420
+              ],
+              [
+                "ui-as-toast",
+                2200
+              ]
+            ]
+          },
+          {
+            "label": "Upload files/1",
+            "state": {
+              "focus": "Upload files",
+              "menu": [],
+              "status": [
+                "1 file uploaded"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Research"
+            },
+            "motion": [
+              [
+                "ui-as-rise",
+                420
+              ],
+              [
+                "ui-as-toast",
+                2200
+              ]
+            ]
+          },
+          {
+            "label": "Delete folder/open",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": [
+                "1 file uploaded"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Research"
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ],
+              [
+                "color",
+                140
+              ],
+              [
+                "ui-buttonc-icon-in",
+                520
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "ui-dmc-in",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "Delete folder/hover",
+            "state": {
+              "focus": "Delete folder",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": [
+                "1 file uploaded"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Research"
+            },
+            "motion": [
+              [
+                "color",
+                140
+              ],
+              [
+                "ui-buttonc-icon-in",
+                520
+              ],
+              [
+                "background-color",
+                140
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "background-color",
+                120
+              ],
+              [
+                "transform",
+                180
+              ]
+            ]
+          }
+        ],
+        "errors": [],
+        "initial": [
+          {
+            "name": "Files",
+            "box": [
+              179.42,
+              14.72,
+              17.65,
+              11.53
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "Files",
+            "box": [
+              189.35,
+              42.84,
+              30.06,
+              11.53
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "More",
+            "box": [
+              740.95,
+              71.93,
+              14.9,
+              14.9
+            ],
+            "hit": true,
+            "popup": "menu"
+          },
+          {
+            "name": "Share",
+            "box": [
+              760.82,
+              71.93,
+              40.51,
+              14.9
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "Upload files",
+            "box": [
+              806.3,
+              71.93,
+              62.25,
+              14.9
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "PDF Market-Study PDF · 3 days ago",
+            "box": [
+              189.35,
+              101.73,
+              148.38,
+              121.68
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "XLS Survey-Results Spreadsheet · Last week",
+            "box": [
+              345.18,
+              101.73,
+              148.38,
+              121.68
+            ],
+            "hit": true,
+            "popup": null
+          }
+        ],
+        "files": [
+          "Market-Study",
+          "Survey-Results"
+        ],
+        "open": [
+          {
+            "name": "Rename",
+            "box": [
+              592,
+              97,
+              160,
+              32
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "Copy link",
+            "box": [
+              592,
+              130,
+              160,
+              32
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "Delete folder",
+            "box": [
+              592,
+              163,
+              160,
+              32
+            ],
+            "hit": true,
+            "popup": null
+          }
+        ],
+        "uploads": [
+          [
+            "PDF Market-Study PDF · 3 days ago",
+            "XLS Survey-Results Spreadsheet · Last week"
+          ],
+          [
+            "PDF one.name PDF · Just now",
+            "XLS data Spreadsheet · Just now",
+            "DOC note Document · Just now",
+            "XLS data Spreadsheet · Just now",
+            "PDF Market-Study PDF · 3 days ago",
+            "XLS Survey-Results Spreadsheet · Last week"
+          ],
+          [
+            "XLS book Spreadsheet · Just now",
+            "PDF one.name PDF · Just now",
+            "XLS data Spreadsheet · Just now",
+            "DOC note Document · Just now",
+            "XLS data Spreadsheet · Just now",
+            "PDF Market-Study PDF · 3 days ago",
+            "XLS Survey-Results Spreadsheet · Last week"
+          ]
+        ],
+        "multiple": true,
+        "destination": "files"
+      },
+      "local": {
+        "steps": [
+          {
+            "label": "Market-Study/hover",
+            "state": {
+              "focus": "outside",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Market-Study/click",
+            "state": {
+              "focus": "PDF Market-Study PDF · 3 days ago",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Space",
+            "state": {
+              "focus": "PDF Market-Study PDF · 3 days ago",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Market-Study/leave",
+            "state": {
+              "focus": "PDF Market-Study PDF · 3 days ago",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Survey-Results/hover",
+            "state": {
+              "focus": "PDF Market-Study PDF · 3 days ago",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "Survey-Results/click",
+            "state": {
+              "focus": "XLS Survey-Results Spreadsheet · Last week",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Space",
+            "state": {
+              "focus": "XLS Survey-Results Spreadsheet · Last week",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Survey-Results/leave",
+            "state": {
+              "focus": "XLS Survey-Results Spreadsheet · Last week",
+              "menu": [],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                420
+              ],
+              [
+                "box-shadow",
+                160
+              ]
+            ]
+          },
+          {
+            "label": "ArrowUp",
+            "state": {
+              "focus": "Delete folder",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "background-color",
+                120
+              ],
+              [
+                "transform",
+                180
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "pfOpen",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "ArrowDown",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "background-color",
+                120
+              ],
+              [
+                "transform",
+                180
+              ],
+              [
+                "color",
+                120
+              ]
+            ]
+          },
+          {
+            "label": "End",
+            "state": {
+              "focus": "Delete folder",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "background-color",
+                120
+              ],
+              [
+                "transform",
+                179.99876226599554
+              ],
+              [
+                "color",
+                120
+              ]
+            ]
+          },
+          {
+            "label": "Home",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "background-color",
+                120
+              ],
+              [
+                "transform",
+                179.93242977015834
+              ],
+              [
+                "color",
+                120
+              ]
+            ]
+          },
+          {
+            "label": "c",
+            "state": {
+              "focus": "Copy link",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                180
+              ],
+              [
+                "color",
+                120
+              ]
+            ]
+          },
+          {
+            "label": "Escape",
+            "state": {
+              "focus": "More",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Space",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "transform",
+                180
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "pfOpen",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "Tab",
+            "state": {
+              "focus": "Share",
+              "menu": [],
+              "status": []
+            },
+            "motion": []
+          },
+          {
+            "label": "Rename/open",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "pfIconIn",
+                520
+              ],
+              [
+                "pfOpen",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "Rename/hover",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": []
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ]
+            ]
+          },
+          {
+            "label": "Rename/click",
+            "state": {
+              "focus": "More",
+              "menu": [],
+              "status": [
+                "Rename is coming soon"
+              ]
+            },
+            "motion": [
+              [
+                "pfMessage",
+                2200
+              ]
+            ]
+          },
+          {
+            "label": "Copy link/open",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": [
+                "Rename is coming soon"
+              ]
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "pfIconIn",
+                520
+              ],
+              [
+                "pfOpen",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "Copy link/hover",
+            "state": {
+              "focus": "Copy link",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": [
+                "Rename is coming soon"
+              ]
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ],
+              [
+                "transform",
+                180
+              ],
+              [
+                "color",
+                120
+              ]
+            ]
+          },
+          {
+            "label": "Copy link/click",
+            "state": {
+              "focus": "More",
+              "menu": [],
+              "status": [
+                "Link copied"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Research"
+            },
+            "motion": [
+              [
+                "pfMessage",
+                2200
+              ]
+            ]
+          },
+          {
+            "label": "Share",
+            "state": {
+              "focus": "Share",
+              "menu": [],
+              "status": [
+                "Link copied"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Research"
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ],
+              [
+                "pfMessage",
+                2200
+              ]
+            ]
+          },
+          {
+            "label": "More",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": [
+                "Link copied"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Research"
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ],
+              [
+                "transform",
+                180
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "pfIconIn",
+                520
+              ],
+              [
+                "pfOpen",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "outside",
+            "state": {
+              "focus": "outside",
+              "menu": [],
+              "status": [
+                "Link copied"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Research"
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ]
+            ]
+          },
+          {
+            "label": "Upload files/0",
+            "state": {
+              "focus": "Upload files",
+              "menu": [],
+              "status": [
+                "Link copied"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Research"
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ]
+            ]
+          },
+          {
+            "label": "Upload files/4",
+            "state": {
+              "focus": "Upload files",
+              "menu": [],
+              "status": [
+                "4 files uploaded"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Research"
+            },
+            "motion": [
+              [
+                "pfUploadRise",
+                420
+              ],
+              [
+                "pfMessage",
+                2200
+              ]
+            ]
+          },
+          {
+            "label": "Upload files/1",
+            "state": {
+              "focus": "Upload files",
+              "menu": [],
+              "status": [
+                "1 file uploaded"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Research"
+            },
+            "motion": [
+              [
+                "pfUploadRise",
+                420
+              ],
+              [
+                "pfMessage",
+                2200
+              ]
+            ]
+          },
+          {
+            "label": "Delete folder/open",
+            "state": {
+              "focus": "Rename",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": [
+                "1 file uploaded"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Research"
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ],
+              [
+                "color",
+                120
+              ],
+              [
+                "pfIconIn",
+                520
+              ],
+              [
+                "pfOpen",
+                220
+              ]
+            ]
+          },
+          {
+            "label": "Delete folder/hover",
+            "state": {
+              "focus": "Delete folder",
+              "menu": [
+                "Rename",
+                "Copy link",
+                "Delete folder"
+              ],
+              "status": [
+                "1 file uploaded"
+              ],
+              "copied": "https://www.affectui.com/screens/folder?folder=Research"
+            },
+            "motion": [
+              [
+                "background-color",
+                140
+              ],
+              [
+                "background-color",
+                120
+              ],
+              [
+                "transform",
+                180
+              ],
+              [
+                "color",
+                120
+              ]
+            ]
+          }
+        ],
+        "errors": [],
+        "initial": [
+          {
+            "name": "Files",
+            "box": [
+              179.18,
+              14.53,
+              17.26,
+              11.52
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "Files",
+            "box": [
+              189.35,
+              42.64,
+              29.64,
+              11.52
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "More",
+            "box": [
+              741,
+              71.94,
+              14.91,
+              14.91
+            ],
+            "hit": true,
+            "popup": "menu"
+          },
+          {
+            "name": "Share",
+            "box": [
+              760.86,
+              71.94,
+              40.5,
+              14.91
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "Upload files",
+            "box": [
+              806.3,
+              71.94,
+              62.26,
+              14.91
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "PDF Market-Study PDF · 3 days ago",
+            "box": [
+              189.35,
+              101.71,
+              148.38,
+              121.68
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "XLS Survey-Results Spreadsheet · Last week",
+            "box": [
+              345.18,
+              101.71,
+              148.38,
+              121.68
+            ],
+            "hit": true,
+            "popup": null
+          }
+        ],
+        "files": [
+          "Market-Study",
+          "Survey-Results"
+        ],
+        "open": [
+          {
+            "name": "Rename",
+            "box": [
+              591.91,
+              96.85,
+              160,
+              32
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "Copy link",
+            "box": [
+              591.91,
+              129.85,
+              160,
+              32
+            ],
+            "hit": true,
+            "popup": null
+          },
+          {
+            "name": "Delete folder",
+            "box": [
+              591.91,
+              162.85,
+              160,
+              32
+            ],
+            "hit": true,
+            "popup": null
+          }
+        ],
+        "uploads": [
+          [
+            "PDF Market-Study PDF · 3 days ago",
+            "XLS Survey-Results Spreadsheet · Last week"
+          ],
+          [
+            "PDF one.name PDF · Just now",
+            "XLS data Spreadsheet · Just now",
+            "DOC note Document · Just now",
+            "XLS data Spreadsheet · Just now",
+            "PDF Market-Study PDF · 3 days ago",
+            "XLS Survey-Results Spreadsheet · Last week"
+          ],
+          [
+            "XLS book Spreadsheet · Just now",
+            "PDF one.name PDF · Just now",
+            "XLS data Spreadsheet · Just now",
+            "DOC note Document · Just now",
+            "XLS data Spreadsheet · Just now",
+            "PDF Market-Study PDF · 3 days ago",
+            "XLS Survey-Results Spreadsheet · Last week"
+          ]
+        ],
+        "multiple": true,
+        "destination": "files"
+      },
+      "differences": []
+    }
+  ]
+}
