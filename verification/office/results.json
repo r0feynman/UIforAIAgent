@@ -1,7 +1,7 @@
 {
   "240": {
     "url": "https://www.affectui.com/screens/decisions",
-    "when": "2026-12-31T08:33:21.789Z",
+    "when": "2026-12-31T08:35:17.249Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,
@@ -149,7 +149,7 @@
   },
   "241": {
     "url": "https://www.affectui.com/screens/evals",
-    "when": "2026-12-31T08:33:21.791Z",
+    "when": "2026-12-31T08:35:17.249Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,
@@ -524,7 +524,7 @@
   },
   "245": {
     "url": "https://www.affectui.com/screens/integrations",
-    "when": "2026-12-31T08:33:21.791Z",
+    "when": "2026-12-31T08:35:17.251Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,
@@ -726,7 +726,7 @@
   },
   "255": {
     "url": "https://www.affectui.com/screens/schedule",
-    "when": "2026-12-31T08:33:23.158Z",
+    "when": "2026-12-31T08:35:18.645Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,
