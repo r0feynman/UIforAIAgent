@@ -107,6 +107,13 @@ async function capture(p, t, official) {
       await document.fonts.ready;
     });
     await p.waitForTimeout(750);
+    // The documentation may move the preview as fonts and content settle.
+    // Recenter the page without moving any scrollable area inside the demo.
+    await root.evaluate((e) => {
+      const box = e.getBoundingClientRect();
+      if (box.height <= innerHeight && (box.top < 0 || box.bottom > innerHeight))
+        window.scrollBy({top: box.top + (box.height - innerHeight) / 2, behavior:"instant"});
+    });
     const data = await root.evaluate(inspect);
     const image = await root.screenshot({ timeout: 8000 });
     fs.writeFileSync(

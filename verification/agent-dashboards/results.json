@@ -1,7 +1,7 @@
 {
   "199": {
     "url": "https://www.affectui.com/screens/agent-analytics",
-    "when": "2026-12-31T07:52:07.413Z",
+    "when": "2026-12-31T07:54:14.597Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,
@@ -11,7 +11,7 @@
       894,
       558.75
     ],
-    "pixelDifference": 15.15,
+    "pixelDifference": 15.13,
     "controls": 75,
     "maxDelta": 2.1,
     "observations": 41,
@@ -673,7 +673,7 @@
   },
   "207": {
     "url": "https://www.affectui.com/screens/agent-hq",
-    "when": "2026-12-31T07:52:07.417Z",
+    "when": "2026-12-31T07:54:14.603Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,
@@ -721,7 +721,7 @@
         "Codex: Opened a PR for the invite flow, in Onboarding, 1 h ago"
       ],
       [
-        "Codex: Opened a PR for the invite flow, in Onboarding, 1 h ago",
+        "Codex: Opened a PR for the invite flow, in Onboarding, 2 h ago",
         "Kenny: Read through 3 new sign-ups, in Onboarding, 1 h ago"
       ]
     ],
@@ -1152,7 +1152,7 @@
   },
   "222": {
     "url": "https://www.affectui.com/screens/agent-usage",
-    "when": "2026-12-31T07:52:07.418Z",
+    "when": "2026-12-31T07:54:14.622Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,
@@ -1162,7 +1162,7 @@
       894,
       558.75
     ],
-    "pixelDifference": 7.54,
+    "pixelDifference": 7.56,
     "controls": 18,
     "maxDelta": 2.81,
     "observations": 21,
