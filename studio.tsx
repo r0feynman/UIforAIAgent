@@ -20504,7 +20504,7 @@ function AgentInsights({ i }) {
                 {n === 151 ? (
                   <MinuteWindow />
                 ) : n === 150 ? (
-                  <InsightMigration all={all} />
+                  <InsightMigration />
                 ) : n === 60 ? (
                   <InsightWeek />
                 ) : (
@@ -20610,13 +20610,12 @@ function InsightWeek() {
     </div>
   );
 }
-function InsightMigration({all=false}) {
-  const tick = useInsightTime(200, 88),
-    done = tick >= 70,
-    frac = Math.min(tick / 70, 1);
-  const sec = done
-    ? 846
-    : Math.round(846 * (1 - frac) + 50 * Math.sin(Math.PI * frac));
+function InsightMigration() {
+  const tick = useInsightTime(100, 169),
+    done = tick >= 137,
+    elapsed = Math.min(tick / 137, 1),
+    frac = elapsed * (0.77 + 0.23 * elapsed);
+  const sec = done ? 846 : Math.round(846 * (1 - frac));
   return (
     <div className="aiMigration">
       <div className="aiFlex">
@@ -20643,7 +20642,14 @@ function InsightMigration({all=false}) {
           <div>eu-central-1</div>
         </div>
       </div>
-      <div className="aiRail" role={all?"progressbar":undefined} aria-valuenow={all?Math.round(100*frac):undefined} aria-label={all?"Migrator: Postgres to Supabase, "+Math.round(100*frac)+"%, "+Math.floor(sec/60)+"m "+aiPad(sec%60)+"s left":undefined}>
+      <div
+        className="aiRail"
+        role="progressbar"
+        aria-valuenow={Math.round(100 * frac)}
+        aria-label={"Migrator: Postgres to Supabase, " + (done
+          ? "done in 14m 06s"
+          : Math.round(100 * frac) + "%, " + Math.floor(sec / 60) + "m " + aiPad(sec % 60) + "s left")}
+      >
         <div
           key={tick < 1 ? "reset" : "moving"}
           style={{
