@@ -1,0 +1,354 @@
+{
+  "browser": "149.0.7827.55",
+  "doc": "https://www.affectui.com/screens/agent-workload",
+  "publicTime": "2026-12-31T07:41:19.419Z",
+  "localTime": "2026-12-31T07:41:19.422Z",
+  "viewport": [
+    1440,
+    900
+  ],
+  "steps": [
+    {
+      "event": "initial",
+      "focus": "",
+      "elements": 7,
+      "detail": null,
+      "width": null,
+      "max": 1.6,
+      "observed": null,
+      "local": null
+    },
+    {
+      "event": "Open agent",
+      "focus": "",
+      "elements": 10,
+      "detail": "Agent",
+      "width": "380",
+      "max": 1.5,
+      "observed": null,
+      "local": null
+    },
+    {
+      "event": "Support",
+      "focus": "Support agent – … % of its limit now, at its limit for 6 hours today, peak at 13:00, 1,175 runs",
+      "elements": 10,
+      "detail": "Support agent",
+      "width": "380",
+      "max": 1.5,
+      "observed": null,
+      "local": null
+    },
+    {
+      "event": "Research",
+      "focus": "Research agent – … % of its limit now, peak at 02:00, 315 runs",
+      "elements": 10,
+      "detail": "Research agent",
+      "width": "380",
+      "max": 1.5,
+      "observed": null,
+      "local": null
+    },
+    {
+      "event": "Code reviewer",
+      "focus": "Code reviewer – … % of its limit now, peak at 15:00, 266 runs",
+      "elements": 10,
+      "detail": "Code reviewer",
+      "width": "380",
+      "max": 1.5,
+      "observed": null,
+      "local": null
+    },
+    {
+      "event": "Triage",
+      "focus": "Triage agent – … % of its limit now, peak at 08:00, 721 runs",
+      "elements": 10,
+      "detail": "Triage agent",
+      "width": "380",
+      "max": 1.5,
+      "observed": null,
+      "local": null
+    },
+    {
+      "event": "Billing",
+      "focus": "Billing agent – … % of its limit now, peak at 00:00, 103 runs",
+      "elements": 10,
+      "detail": "Billing agent",
+      "width": "380",
+      "max": 1.5,
+      "observed": null,
+      "local": null
+    },
+    {
+      "event": "Report writer",
+      "focus": "Report writer – … % of its limit now, peak at 07:00, 48 runs",
+      "elements": 10,
+      "detail": "Report writer",
+      "width": "380",
+      "max": 1.5,
+      "observed": null,
+      "local": null
+    },
+    {
+      "event": "ArrowUp",
+      "focus": "Billing agent – … % of its limit now, peak at 00:00, 103 runs",
+      "elements": 10,
+      "detail": "Report writer",
+      "width": "380",
+      "max": 1.5,
+      "observed": null,
+      "local": null
+    },
+    {
+      "event": "Enter",
+      "focus": "Billing agent – … % of its limit now, peak at 00:00, 103 runs",
+      "elements": 10,
+      "detail": "Billing agent",
+      "width": "380",
+      "max": 1.5,
+      "observed": null,
+      "local": null
+    },
+    {
+      "event": "ArrowRight",
+      "focus": "Resize agent",
+      "elements": 10,
+      "detail": "Billing agent",
+      "width": "364",
+      "max": 1.51,
+      "observed": null,
+      "local": null
+    },
+    {
+      "event": "Shift+ArrowLeft",
+      "focus": "Resize agent",
+      "elements": 10,
+      "detail": "Billing agent",
+      "width": "412",
+      "max": 3,
+      "observed": null,
+      "local": null
+    },
+    {
+      "event": "Home",
+      "focus": "Resize agent",
+      "elements": 10,
+      "detail": "Billing agent",
+      "width": "300",
+      "max": 1.51,
+      "observed": null,
+      "local": null
+    },
+    {
+      "event": "End",
+      "focus": "Resize agent",
+      "elements": 10,
+      "detail": "Billing agent",
+      "width": "560",
+      "max": 1.5,
+      "observed": null,
+      "local": null
+    },
+    {
+      "event": "reset",
+      "focus": "Resize agent",
+      "elements": 10,
+      "detail": "Billing agent",
+      "width": "380",
+      "max": 1.5,
+      "observed": null,
+      "local": null
+    },
+    {
+      "event": "close",
+      "focus": "",
+      "elements": 7,
+      "detail": null,
+      "width": null,
+      "max": 1.6,
+      "observed": null,
+      "local": null
+    },
+    {
+      "event": "Home",
+      "focus": "How busy each of 6 agents was, half hour by half hour today – arrow keys go through the squares",
+      "elements": 7,
+      "detail": null,
+      "width": null,
+      "max": 1.6,
+      "observed": "8 % of its limit, Support agent · 00:00",
+      "local": "8 % of its limit, Support agent · 00:00"
+    },
+    {
+      "event": "ArrowRight",
+      "focus": "How busy each of 6 agents was, half hour by half hour today – arrow keys go through the squares",
+      "elements": 7,
+      "detail": null,
+      "width": null,
+      "max": 1.6,
+      "observed": "13 % of its limit, Support agent · 00:30",
+      "local": "13 % of its limit, Support agent · 00:30"
+    },
+    {
+      "event": "End",
+      "focus": "How busy each of 6 agents was, half hour by half hour today – arrow keys go through the squares",
+      "elements": 7,
+      "detail": null,
+      "width": null,
+      "max": 1.6,
+      "observed": "10 % of its limit, Support agent · 23:30 · expected",
+      "local": "10 % of its limit, Support agent · 23:30 · expected"
+    },
+    {
+      "event": "ArrowDown",
+      "focus": "How busy each of 6 agents was, half hour by half hour today – arrow keys go through the squares",
+      "elements": 7,
+      "detail": null,
+      "width": null,
+      "max": 1.6,
+      "observed": "14 % of its limit, Research agent · 23:30 · expected",
+      "local": "14 % of its limit, Research agent · 23:30 · expected"
+    },
+    {
+      "event": "Escape",
+      "focus": "How busy each of 6 agents was, half hour by half hour today – arrow keys go through the squares",
+      "elements": 7,
+      "detail": null,
+      "width": null,
+      "max": 1.6,
+      "observed": null,
+      "local": null
+    },
+    {
+      "event": "hover70",
+      "focus": "How busy each of 6 agents was, half hour by half hour today – arrow keys go through the squares",
+      "elements": 7,
+      "detail": null,
+      "width": null,
+      "max": 1.6,
+      "observed": "6 % of its limit, Support agent · 02:30",
+      "local": "6 % of its limit, Support agent · 02:30"
+    },
+    {
+      "event": "hover160",
+      "focus": "How busy each of 6 agents was, half hour by half hour today – arrow keys go through the squares",
+      "elements": 7,
+      "detail": null,
+      "width": null,
+      "max": 1.6,
+      "observed": "1 % of its limit, Code reviewer · 06:30",
+      "local": "1 % of its limit, Code reviewer · 06:30"
+    },
+    {
+      "event": "hover320",
+      "focus": "How busy each of 6 agents was, half hour by half hour today – arrow keys go through the squares",
+      "elements": 7,
+      "detail": null,
+      "width": null,
+      "max": 1.6,
+      "observed": null,
+      "local": null
+    },
+    {
+      "event": "Select support",
+      "focus": "Support agent – … % of its limit now, at its limit for 6 hours today, peak at 13:00, 1,175 runs",
+      "elements": 10,
+      "detail": "Support agent",
+      "width": "380",
+      "max": 1.5,
+      "observed": null,
+      "local": null
+    },
+    {
+      "event": "Deselect support",
+      "focus": "Support agent – … % of its limit now, at its limit for 6 hours today, peak at 13:00, 1,175 runs",
+      "elements": 7,
+      "detail": null,
+      "width": null,
+      "max": 1.6,
+      "observed": null,
+      "local": null
+    },
+    {
+      "event": "Reopen",
+      "focus": "",
+      "elements": 10,
+      "detail": "Agent",
+      "width": "380",
+      "max": 1.5,
+      "observed": null,
+      "local": null
+    }
+  ],
+  "elements": 237,
+  "cells": 288,
+  "variations": [
+    {
+      "agent": "Support agent",
+      "time": "16:00",
+      "public": 79,
+      "local": 72
+    },
+    {
+      "agent": "Support agent",
+      "time": "16:30",
+      "public": 82,
+      "local": 74
+    },
+    {
+      "agent": "Research agent",
+      "time": "16:00",
+      "public": 21,
+      "local": 18
+    },
+    {
+      "agent": "Research agent",
+      "time": "16:30",
+      "public": 22,
+      "local": 20
+    },
+    {
+      "agent": "Code reviewer",
+      "time": "16:00",
+      "public": 66,
+      "local": 61
+    },
+    {
+      "agent": "Code reviewer",
+      "time": "16:30",
+      "public": 64,
+      "local": 61
+    },
+    {
+      "agent": "Triage agent",
+      "time": "16:30",
+      "public": 47,
+      "local": 45
+    },
+    {
+      "agent": "Billing agent",
+      "time": "16:00",
+      "public": 6,
+      "local": 5
+    },
+    {
+      "agent": "Billing agent",
+      "time": "16:30",
+      "public": 3,
+      "local": 2
+    },
+    {
+      "agent": "Report writer",
+      "time": "16:00",
+      "public": 16,
+      "local": 13
+    },
+    {
+      "agent": "Report writer",
+      "time": "16:30",
+      "public": 11,
+      "local": 12
+    }
+  ],
+  "max": 3,
+  "equalValues": 277
+}
