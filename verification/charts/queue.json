@@ -1,0 +1,120 @@
+[
+  {
+    "browser": "149.0.7827.55",
+    "time": "2026-12-31T08:42:51.644Z",
+    "states": [
+      [
+        3,
+        "Merge queue feat/voice-notes main Merging 1 of 3 feat/voice-notes fix/session-timeout feat/usage-export main feat/voice-notes 4 commits +412 −38 Merging fix/session-timeout 2 commits +36 −19 Queued feat/usage-export 3 commits +167 −12 Queued"
+      ],
+      [
+        1778,
+        "Merge queue fix/session-timeout main Merging 2 of 3 8c1f0b7 feat/voice-notes fix/session-timeout feat/usage-export main feat/voice-notes 8c1f0b7 +412 −38 Merged fix/session-timeout 2 commits +36 −19 Merging feat/usage-export 3 commits +167 −12 Queued"
+      ],
+      [
+        2703,
+        "Merge queue fix/session-timeout main 3 conflicts 8c1f0b7 feat/voice-notes fix/session-timeout feat/usage-export main feat/voice-notes 8c1f0b7 +412 −38 Merged fix/session-timeout 2 commits +36 −19 Resolve feat/usage-export 3 commits +167 −12 Queued"
+      ],
+      [
+        5081,
+        "Merge queue fix/session-timeout main Merging 2 of 3 8c1f0b7 feat/voice-notes fix/session-timeout feat/usage-export main feat/voice-notes 8c1f0b7 +412 −38 Merged fix/session-timeout 2 commits +36 −19 Merging feat/usage-export 3 commits +167 −12 Queued"
+      ],
+      [
+        5306,
+        "Merge queue feat/usage-export main Merging 3 of 3 8c1f0b7 feat/voice-notes e52ad94 fix/session-timeout feat/usage-export main feat/voice-notes 8c1f0b7 +412 −38 Merged fix/session-timeout e52ad94 +36 −19 Merged feat/usage-export 3 commits +167 −12 Merging"
+      ],
+      [
+        6707,
+        "Merge queue feat/usage-export main 3 merged 8c1f0b7 feat/voice-notes e52ad94 fix/session-timeout 1b70c3e feat/usage-export main feat/voice-notes 8c1f0b7 +412 −38 Merged fix/session-timeout e52ad94 +36 −19 Merged feat/usage-export 1b70c3e +167 −12 Merged"
+      ],
+      [
+        9306,
+        "Merge queue feat/voice-notes main 3 in queue feat/voice-notes fix/session-timeout feat/usage-export main feat/voice-notes 4 commits +412 −38 Queued fix/session-timeout 2 commits +36 −19 Queued feat/usage-export 3 commits +167 −12 Queued"
+      ],
+      [
+        9963,
+        "Merge queue feat/voice-notes main Merging 1 of 3 feat/voice-notes fix/session-timeout feat/usage-export main feat/voice-notes 4 commits +412 −38 Merging fix/session-timeout 2 commits +36 −19 Queued feat/usage-export 3 commits +167 −12 Queued"
+      ],
+      [
+        11867,
+        "Merge queue fix/session-timeout main Merging 2 of 3 8c1f0b7 feat/voice-notes fix/session-timeout feat/usage-export main feat/voice-notes 8c1f0b7 +412 −38 Merged fix/session-timeout 2 commits +36 −19 Merging feat/usage-export 3 commits +167 −12 Queued"
+      ],
+      [
+        12791,
+        "Merge queue fix/session-timeout main 3 conflicts 8c1f0b7 feat/voice-notes fix/session-timeout feat/usage-export main feat/voice-notes 8c1f0b7 +412 −38 Merged fix/session-timeout 2 commits +36 −19 Resolve feat/usage-export 3 commits +167 −12 Queued"
+      ],
+      [
+        15129,
+        "Merge queue fix/session-timeout main Merging 2 of 3 8c1f0b7 feat/voice-notes fix/session-timeout feat/usage-export main feat/voice-notes 8c1f0b7 +412 −38 Merged fix/session-timeout 2 commits +36 −19 Merging feat/usage-export 3 commits +167 −12 Queued"
+      ],
+      [
+        15380,
+        "Merge queue feat/usage-export main Merging 3 of 3 8c1f0b7 feat/voice-notes e52ad94 fix/session-timeout feat/usage-export main feat/voice-notes 8c1f0b7 +412 −38 Merged fix/session-timeout e52ad94 +36 −19 Merged feat/usage-export 3 commits +167 −12 Merging"
+      ],
+      [
+        16730,
+        "Merge queue feat/usage-export main 3 merged 8c1f0b7 feat/voice-notes e52ad94 fix/session-timeout 1b70c3e feat/usage-export main feat/voice-notes 8c1f0b7 +412 −38 Merged fix/session-timeout e52ad94 +36 −19 Merged feat/usage-export 1b70c3e +167 −12 Merged"
+      ]
+    ],
+    "period": 9960
+  },
+  {
+    "browser": "149.0.7827.55",
+    "time": "2026-12-31T08:45:07.445Z",
+    "states": [
+      [
+        2,
+        "Merge queue feat/voice-notes main Merging 1 of 3 feat/voice-notes fix/session-timeout feat/usage-export main feat/voice-notes 4 commits +412 −38 Merging fix/session-timeout 2 commits +36 −19 Queued feat/usage-export 3 commits +167 −12 Queued"
+      ],
+      [
+        1814,
+        "Merge queue fix/session-timeout main Merging 2 of 3 8c1f0b7 feat/voice-notes fix/session-timeout feat/usage-export main feat/voice-notes 8c1f0b7 +412 −38 Merged fix/session-timeout 2 commits +36 −19 Merging feat/usage-export 3 commits +167 −12 Queued"
+      ],
+      [
+        2709,
+        "Merge queue fix/session-timeout main 3 conflicts 8c1f0b7 feat/voice-notes fix/session-timeout feat/usage-export main feat/voice-notes 8c1f0b7 +412 −38 Merged fix/session-timeout 2 commits +36 −19 Resolve feat/usage-export 3 commits +167 −12 Queued"
+      ],
+      [
+        5087,
+        "Merge queue fix/session-timeout main Merging 2 of 3 8c1f0b7 feat/voice-notes fix/session-timeout feat/usage-export main feat/voice-notes 8c1f0b7 +412 −38 Merged fix/session-timeout 2 commits +36 −19 Merging feat/usage-export 3 commits +167 −12 Queued"
+      ],
+      [
+        5280,
+        "Merge queue feat/usage-export main Merging 3 of 3 8c1f0b7 feat/voice-notes e52ad94 fix/session-timeout feat/usage-export main feat/voice-notes 8c1f0b7 +412 −38 Merged fix/session-timeout e52ad94 +36 −19 Merged feat/usage-export 3 commits +167 −12 Merging"
+      ],
+      [
+        6721,
+        "Merge queue feat/usage-export main 3 merged 8c1f0b7 feat/voice-notes e52ad94 fix/session-timeout 1b70c3e feat/usage-export main feat/voice-notes 8c1f0b7 +412 −38 Merged fix/session-timeout e52ad94 +36 −19 Merged feat/usage-export 1b70c3e +167 −12 Merged"
+      ],
+      [
+        9280,
+        "Merge queue feat/voice-notes main 3 in queue feat/voice-notes fix/session-timeout feat/usage-export main feat/voice-notes 4 commits +412 −38 Queued fix/session-timeout 2 commits +36 −19 Queued feat/usage-export 3 commits +167 −12 Queued"
+      ],
+      [
+        10014,
+        "Merge queue feat/voice-notes main Merging 1 of 3 feat/voice-notes fix/session-timeout feat/usage-export main feat/voice-notes 4 commits +412 −38 Merging fix/session-timeout 2 commits +36 −19 Queued feat/usage-export 3 commits +167 −12 Queued"
+      ],
+      [
+        11855,
+        "Merge queue fix/session-timeout main Merging 2 of 3 8c1f0b7 feat/voice-notes fix/session-timeout feat/usage-export main feat/voice-notes 8c1f0b7 +412 −38 Merged fix/session-timeout 2 commits +36 −19 Merging feat/usage-export 3 commits +167 −12 Queued"
+      ],
+      [
+        12765,
+        "Merge queue fix/session-timeout main 3 conflicts 8c1f0b7 feat/voice-notes fix/session-timeout feat/usage-export main feat/voice-notes 8c1f0b7 +412 −38 Merged fix/session-timeout 2 commits +36 −19 Resolve feat/usage-export 3 commits +167 −12 Queued"
+      ],
+      [
+        15102,
+        "Merge queue fix/session-timeout main Merging 2 of 3 8c1f0b7 feat/voice-notes fix/session-timeout feat/usage-export main feat/voice-notes 8c1f0b7 +412 −38 Merged fix/session-timeout 2 commits +36 −19 Merging feat/usage-export 3 commits +167 −12 Queued"
+      ],
+      [
+        15358,
+        "Merge queue feat/usage-export main Merging 3 of 3 8c1f0b7 feat/voice-notes e52ad94 fix/session-timeout feat/usage-export main feat/voice-notes 8c1f0b7 +412 −38 Merged fix/session-timeout e52ad94 +36 −19 Merged feat/usage-export 3 commits +167 −12 Merging"
+      ],
+      [
+        16775,
+        "Merge queue feat/usage-export main 3 merged 8c1f0b7 feat/voice-notes e52ad94 fix/session-timeout 1b70c3e feat/usage-export main feat/voice-notes 8c1f0b7 +412 −38 Merged fix/session-timeout e52ad94 +36 −19 Merged feat/usage-export 1b70c3e +167 −12 Merged"
+      ]
+    ],
+    "period": 10012
+  }
+]

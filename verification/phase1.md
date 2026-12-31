@@ -98,3 +98,11 @@ PNG 및 상세 기록은 artifacts/followup/에 생긴다. 검토한 결과는 `
 [결정·평가·연동·일정](office/README.md) 93개 상태, 초기 컨트롤 145개와 [독립 검수](office/audit.md)를 확인했다. 36c4f72에서 #240·241·245·255를 B로 변경했다. 화면 68/69개, 전체 74/266개가 B 이상이다. 192개가 미달 또는 미검증이다.
 
 [워크플로](workflow/README.md) 12개 경로, 131개 시점과 [독립 검수](workflow/audit.md)를 확인했다. 2c34766에서 #265를 B로 변경했다. **Screens 69/69개가 1단계 B 이상이다.** 전체 75/266개가 B 이상이고 Components 156개, Blocks 15개, Illustrations 14개, Motion 6개가 미달 또는 미검증이다. 2단계 정밀 승인은 별개다.
+
+## Components
+
+- [차트와 대기열](charts/README.md)에서 #120·121·126은 71a0851, #125는 bac4fbc로 재측정했다. 89개 조작 시점과 대기열의 충돌·복구·초기화를 [독립 검수](charts/audit.md)와 대조했다.
+- [승인·결정·청구](review-cards/README.md) 8개는 2a08f30에서 84개 컨트롤과 96개 상태 및 [별도 검수](review-cards/audit.md)를 확인했다.
+- [에이전트 시연](agents-first/README.md) 7개는 7a707a8에서 13개 경로 81개 시점과 [독립 검수](agents-first/audit.md)를 확인했다.
+
+19개를 B로 변경했다. Components 19/156개, 전체 94/266개가 1단계 B 이상이다. 172개가 미달 또는 미검증이다. Screens 완료 시점 b4aa1d8의 별도 빌드에서 App Shell, 103개 이동 경로와 266개 키보드 검사(탭 3,230개, 메뉴 409건)를 재실행해 오류가 없었다.

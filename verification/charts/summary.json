@@ -1,0 +1,624 @@
+[
+  {
+    "id": 120,
+    "doc": "https://www.affectui.com/components/kpi-chart",
+    "time": [
+      "2026-12-31T08:42:20.512Z",
+      "2026-12-31T08:43:02.267Z"
+    ],
+    "browser": "149.0.7827.55",
+    "geometry": [
+      {
+        "name": "Revenue chart – use the arrow keys to read the values per day",
+        "public": [
+          273.23,
+          209.5,
+          377.77,
+          124
+        ],
+        "local": [
+          273,
+          209.5,
+          378,
+          124
+        ]
+      }
+    ],
+    "states": [
+      {
+        "label": "initial",
+        "focus": "",
+        "value": "Revenue $96.4k +$7.9k $6k $3k $0 Mon, Mar 3 Organic $4.2k Paid ads $3.6k Referral $1.8k Email $1.2k Direct $600 Mar 3 Mar 6 Mar 9 Top 5 channels"
+      },
+      {
+        "label": "focus",
+        "focus": "Revenue chart – use the arrow keys to read the values per day",
+        "value": "Revenue $96.4k +$7.9k $6k $3k $0 Mon, Mar 3 Organic $4.2k Paid ads $3.6k Referral $1.8k Email $1.2k Direct $600 Mar 3 Mar 6 Mar 9 Top 5 channels"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "Revenue chart – use the arrow keys to read the values per day",
+        "value": "Revenue $96.4k +$7.9k $6k $3k $0 Mon, Mar 3 Organic $4.2k Paid ads $3.6k Referral $1.8k Email $1.2k Direct $600 Mar 3 Mar 6 Mar 9 Top 5 channels"
+      },
+      {
+        "label": "ArrowLeft",
+        "focus": "Revenue chart – use the arrow keys to read the values per day",
+        "value": "Revenue $96.4k +$7.9k $6k $3k $0 Mon, Mar 3 Organic $4.2k Paid ads $3.6k Referral $1.8k Email $1.2k Direct $600 Mar 3 Mar 6 Mar 9 Top 5 channels"
+      },
+      {
+        "label": "End",
+        "focus": "Revenue chart – use the arrow keys to read the values per day",
+        "value": "Revenue $96.4k +$7.9k $6k $3k $0 Mon, Mar 3 Organic $4.2k Paid ads $3.6k Referral $1.8k Email $1.2k Direct $600 Mar 3 Mar 6 Mar 9 Top 5 channels"
+      },
+      {
+        "label": "Home",
+        "focus": "Revenue chart – use the arrow keys to read the values per day",
+        "value": "Revenue $96.4k +$7.9k $6k $3k $0 Mon, Mar 3 Organic $4.2k Paid ads $3.6k Referral $1.8k Email $1.2k Direct $600 Mar 3 Mar 6 Mar 9 Top 5 channels"
+      },
+      {
+        "label": "ArrowLeft",
+        "focus": "Revenue chart – use the arrow keys to read the values per day",
+        "value": "Revenue $96.4k +$7.9k $6k $3k $0 Mon, Mar 3 Organic $4.2k Paid ads $3.6k Referral $1.8k Email $1.2k Direct $600 Mar 3 Mar 6 Mar 9 Top 5 channels"
+      },
+      {
+        "label": "Home",
+        "focus": "Revenue chart – use the arrow keys to read the values per day",
+        "value": "Revenue $96.4k +$7.9k $6k $3k $0 Mon, Mar 3 Organic $4.2k Paid ads $3.6k Referral $1.8k Email $1.2k Direct $600 Mar 3 Mar 6 Mar 9 Top 5 channels"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "Revenue chart – use the arrow keys to read the values per day",
+        "value": "Revenue $96.4k +$7.9k $6k $3k $0 Tue, Mar 4 Organic $4.7k Paid ads $3.3k Referral $2.3k Email $1.1k Direct $900 Mar 3 Mar 6 Mar 9 Top 5 channels"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "Revenue chart – use the arrow keys to read the values per day",
+        "value": "Revenue $96.4k +$7.9k $6k $3k $0 Wed, Mar 5 Paid ads $4.4k Organic $3.9k Referral $2k Email $1.7k Direct $700 Mar 3 Mar 6 Mar 9 Top 5 channels"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "Revenue chart – use the arrow keys to read the values per day",
+        "value": "Revenue $96.4k +$7.9k $6k $3k $0 Thu, Mar 6 Paid ads $4.8k Organic $4.6k Email $2.1k Referral $1.5k Direct $800 Mar 3 Mar 6 Mar 9 Top 5 channels"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "Revenue chart – use the arrow keys to read the values per day",
+        "value": "Revenue $96.4k +$7.9k $6k $3k $0 Fri, Mar 7 Organic $5.4k Paid ads $4k Referral $2.4k Email $1.6k Direct $1k Mar 3 Mar 6 Mar 9 Top 5 channels"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "Revenue chart – use the arrow keys to read the values per day",
+        "value": "Revenue $96.4k +$7.9k $6k $3k $0 Sat, Mar 8 Organic $5.1k Paid ads $4.5k Referral $2.2k Direct $1.4k Email $1.3k Mar 3 Mar 6 Mar 9 Top 5 channels"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "Revenue chart – use the arrow keys to read the values per day",
+        "value": "Revenue $96.4k +$7.9k $6k $3k $0 Sun, Mar 9 Organic $5.9k Paid ads $4.2k Referral $2.7k Email $1.5k Direct $1.1k Mar 3 Mar 6 Mar 9 Top 5 channels"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "Revenue chart – use the arrow keys to read the values per day",
+        "value": "Revenue $96.4k +$7.9k $6k $3k $0 Sun, Mar 9 Organic $5.9k Paid ads $4.2k Referral $2.7k Email $1.5k Direct $1.1k Mar 3 Mar 6 Mar 9 Top 5 channels"
+      },
+      {
+        "label": "Escape",
+        "focus": "Revenue chart – use the arrow keys to read the values per day",
+        "value": "Revenue $96.4k +$7.9k $6k $3k $0 Sun, Mar 9 Organic $5.9k Paid ads $4.2k Referral $2.7k Email $1.5k Direct $1.1k Mar 3 Mar 6 Mar 9 Top 5 channels"
+      },
+      {
+        "label": "hover0.01",
+        "focus": "Revenue chart – use the arrow keys to read the values per day",
+        "value": "Revenue $96.4k +$7.9k $6k $3k $0 Mon, Mar 3 Organic $4.2k Paid ads $3.6k Referral $1.8k Email $1.2k Direct $600 Mar 3 Mar 6 Mar 9 Top 5 channels"
+      },
+      {
+        "label": "hover0.35",
+        "focus": "Revenue chart – use the arrow keys to read the values per day",
+        "value": "Revenue $96.4k +$7.9k $6k $3k $0 Wed, Mar 5 Paid ads $4.4k Organic $3.9k Referral $2k Email $1.7k Direct $700 Mar 3 Mar 6 Mar 9 Top 5 channels"
+      },
+      {
+        "label": "hover0.58",
+        "focus": "Revenue chart – use the arrow keys to read the values per day",
+        "value": "Revenue $96.4k +$7.9k $6k $3k $0 Thu, Mar 6 Paid ads $4.8k Organic $4.6k Email $2.1k Referral $1.5k Direct $800 Mar 3 Mar 6 Mar 9 Top 5 channels"
+      },
+      {
+        "label": "hover0.99",
+        "focus": "Revenue chart – use the arrow keys to read the values per day",
+        "value": "Revenue $96.4k +$7.9k $6k $3k $0 Sun, Mar 9 Organic $5.9k Paid ads $4.2k Referral $2.7k Email $1.5k Direct $1.1k Mar 3 Mar 6 Mar 9 Top 5 channels"
+      },
+      {
+        "label": "leave",
+        "focus": "Revenue chart – use the arrow keys to read the values per day",
+        "value": "Revenue $96.4k +$7.9k $6k $3k $0 Sun, Mar 9 Organic $5.9k Paid ads $4.2k Referral $2.7k Email $1.5k Direct $1.1k Mar 3 Mar 6 Mar 9 Top 5 channels"
+      }
+    ]
+  },
+  {
+    "id": 121,
+    "doc": "https://www.affectui.com/components/latency-range",
+    "time": [
+      "2026-12-31T08:42:20.507Z",
+      "2026-12-31T08:43:02.269Z"
+    ],
+    "browser": "149.0.7827.55",
+    "geometry": [
+      {
+        "name": "Open",
+        "public": [
+          613.53,
+          171,
+          71.47,
+          28
+        ],
+        "local": [
+          614,
+          170.5,
+          71,
+          28
+        ]
+      },
+      {
+        "name": "Latency by hour, 16 hours – arrow keys show each one",
+        "public": [
+          397.39,
+          209,
+          297.61,
+          150
+        ],
+        "local": [
+          397,
+          209,
+          298,
+          150
+        ]
+      }
+    ],
+    "states": [
+      {
+        "label": "initial",
+        "focus": "",
+        "value": "06 10 14 18"
+      },
+      {
+        "label": "focus",
+        "focus": "Latency by hour, 16 hours – arrow keys show each one",
+        "value": "06 10 14 18"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "Latency by hour, 16 hours – arrow keys show each one",
+        "value": "18:00 · 313 runs p95 2.0s p50 737ms 18"
+      },
+      {
+        "label": "ArrowLeft",
+        "focus": "Latency by hour, 16 hours – arrow keys show each one",
+        "value": "17:00 · 451 runs p95 2.1s p50 859ms 17"
+      },
+      {
+        "label": "End",
+        "focus": "Latency by hour, 16 hours – arrow keys show each one",
+        "value": "18:00 · 313 runs p95 2.0s p50 737ms 18"
+      },
+      {
+        "label": "Home",
+        "focus": "Latency by hour, 16 hours – arrow keys show each one",
+        "value": "03:00 · 227 runs p95 1.5s p50 631ms 03"
+      },
+      {
+        "label": "ArrowLeft",
+        "focus": "Latency by hour, 16 hours – arrow keys show each one",
+        "value": "03:00 · 227 runs p95 1.5s p50 631ms 03"
+      },
+      {
+        "label": "Home",
+        "focus": "Latency by hour, 16 hours – arrow keys show each one",
+        "value": "03:00 · 227 runs p95 1.5s p50 631ms 03"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "Latency by hour, 16 hours – arrow keys show each one",
+        "value": "04:00 · 189 runs p95 2.1s p50 781ms 04"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "Latency by hour, 16 hours – arrow keys show each one",
+        "value": "05:00 · 204 runs p95 1.8s p50 644ms 05"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "Latency by hour, 16 hours – arrow keys show each one",
+        "value": "06:00 · 270 runs p95 1.8s p50 721ms 06"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "Latency by hour, 16 hours – arrow keys show each one",
+        "value": "07:00 · 246 runs p95 1.9s p50 733ms 07"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "Latency by hour, 16 hours – arrow keys show each one",
+        "value": "08:00 · 349 runs p95 1.8s p50 692ms 08"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "Latency by hour, 16 hours – arrow keys show each one",
+        "value": "09:00 · 443 runs p95 2.2s p50 760ms 09"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "Latency by hour, 16 hours – arrow keys show each one",
+        "value": "10:00 · 584 runs p95 2.4s p50 971ms 10"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "Latency by hour, 16 hours – arrow keys show each one",
+        "value": "11:00 · 663 runs p95 2.7s p50 1.1s 11"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "Latency by hour, 16 hours – arrow keys show each one",
+        "value": "12:00 · 807 runs p95 3.2s p50 1.2s 12"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "Latency by hour, 16 hours – arrow keys show each one",
+        "value": "13:00 · 885 runs p95 3.2s p50 1.1s 13"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "Latency by hour, 16 hours – arrow keys show each one",
+        "value": "14:00 · 778 runs p95 3.2s p50 1.1s 14"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "Latency by hour, 16 hours – arrow keys show each one",
+        "value": "15:00 · 724 runs p95 4.3s p50 1.1s 15"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "Latency by hour, 16 hours – arrow keys show each one",
+        "value": "16:00 · 552 runs p95 2.8s p50 1.0s 16"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "Latency by hour, 16 hours – arrow keys show each one",
+        "value": "17:00 · 451 runs p95 2.1s p50 859ms 17"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "Latency by hour, 16 hours – arrow keys show each one",
+        "value": "18:00 · 313 runs p95 2.0s p50 737ms 18"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "Latency by hour, 16 hours – arrow keys show each one",
+        "value": "18:00 · 313 runs p95 2.0s p50 737ms 18"
+      },
+      {
+        "label": "Escape",
+        "focus": "Latency by hour, 16 hours – arrow keys show each one",
+        "value": "06 10 14 18"
+      },
+      {
+        "label": "hover0.01",
+        "focus": "Latency by hour, 16 hours – arrow keys show each one",
+        "value": "06 10 14 18"
+      },
+      {
+        "label": "hover0.35",
+        "focus": "Latency by hour, 16 hours – arrow keys show each one",
+        "value": "08:00 · 349 runs p95 1.8s p50 692ms 08"
+      },
+      {
+        "label": "hover0.58",
+        "focus": "Latency by hour, 16 hours – arrow keys show each one",
+        "value": "13:00 · 885 runs p95 3.2s p50 1.1s 13",
+        "local": "12:00 · 807 runs p95 3.2s p50 1.2s 12"
+      },
+      {
+        "label": "hover0.99",
+        "focus": "Latency by hour, 16 hours – arrow keys show each one",
+        "value": "13:00 · 885 runs p95 3.2s p50 1.1s 13",
+        "local": "12:00 · 807 runs p95 3.2s p50 1.2s 12"
+      },
+      {
+        "label": "leave",
+        "focus": "Latency by hour, 16 hours – arrow keys show each one",
+        "value": "07 11 15 19"
+      },
+      {
+        "label": "Open",
+        "focus": "Open",
+        "value": "07 11 15 19"
+      },
+      {
+        "label": "opened",
+        "focus": "Open",
+        "value": "07 11 15 19"
+      },
+      {
+        "label": "Escape",
+        "focus": "Open",
+        "value": "07 11 15 19"
+      }
+    ]
+  },
+  {
+    "id": 126,
+    "doc": "https://www.affectui.com/components/metering-chart",
+    "time": [
+      "2026-12-31T08:42:20.508Z",
+      "2026-12-31T08:43:02.269Z"
+    ],
+    "browser": "149.0.7827.55",
+    "geometry": [
+      {
+        "name": "API calls per day – use the arrow keys to read the values",
+        "public": [
+          239,
+          203,
+          452,
+          168
+        ],
+        "local": [
+          239,
+          203,
+          452,
+          168
+        ]
+      }
+    ],
+    "states": [
+      {
+        "label": "initial",
+        "focus": "",
+        "value": "1,870 Sep 1 GitHub 36% Slack 29% Notion 14% Figma 8% Other 13%"
+      },
+      {
+        "label": "focus",
+        "focus": "API calls per day – use the arrow keys to read the values",
+        "value": "1,870 Sep 1 GitHub 36% Slack 29% Notion 14% Figma 8% Other 13%"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "API calls per day – use the arrow keys to read the values",
+        "value": "1,870 Sep 1 GitHub 36% Slack 29% Notion 14% Figma 8% Other 13%"
+      },
+      {
+        "label": "ArrowLeft",
+        "focus": "API calls per day – use the arrow keys to read the values",
+        "value": "1,870 Sep 1 GitHub 36% Slack 29% Notion 14% Figma 8% Other 13%"
+      },
+      {
+        "label": "End",
+        "focus": "API calls per day – use the arrow keys to read the values",
+        "value": "Sep 21 · live"
+      },
+      {
+        "label": "Home",
+        "focus": "API calls per day – use the arrow keys to read the values",
+        "value": "1,870 Sep 1 GitHub 36% Slack 29% Notion 14% Figma 8% Other 13%"
+      },
+      {
+        "label": "ArrowLeft",
+        "focus": "API calls per day – use the arrow keys to read the values",
+        "value": "1,870 Sep 1 GitHub 36% Slack 29% Notion 14% Figma 8% Other 13%"
+      },
+      {
+        "label": "Home",
+        "focus": "API calls per day – use the arrow keys to read the values",
+        "value": "1,870 Sep 1 GitHub 36% Slack 29% Notion 14% Figma 8% Other 13%"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "API calls per day – use the arrow keys to read the values",
+        "value": "2,290 Sep 2 GitHub 44% Slack 19% Notion 14% Linear 12% Other 11%"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "API calls per day – use the arrow keys to read the values",
+        "value": "2,860 Sep 3 GitHub 31% Slack 26% Notion 21% Linear 10% Other 12%"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "API calls per day – use the arrow keys to read the values",
+        "value": "2,860 Sep 4 GitHub 41% Slack 26% Notion 12% Linear 8% Other 13%"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "API calls per day – use the arrow keys to read the values",
+        "value": "3,230 Sep 5 GitHub 41% Slack 18% Notion 17% Linear 13% Other 11%"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "API calls per day – use the arrow keys to read the values",
+        "value": "2,290 Sep 6 GitHub 31% Slack 28% Notion 20% Linear 8% Other 13%"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "API calls per day – use the arrow keys to read the values",
+        "value": "2,550 Sep 7 GitHub 44% Slack 24% Notion 11% Linear 9% Other 12%"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "API calls per day – use the arrow keys to read the values",
+        "value": "2,700 Sep 8 GitHub 37% Slack 20% Notion 20% Linear 12% Other 11%"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "API calls per day – use the arrow keys to read the values",
+        "value": "2,700 Sep 9 GitHub 34% Slack 29% Notion 17% Linear 7% Other 13%"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "API calls per day – use the arrow keys to read the values",
+        "value": "1,880 Sep 10 GitHub 45% Slack 20% Notion 12% Linear 11% Other 12%"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "API calls per day – use the arrow keys to read the values",
+        "value": "1,080 Sep 11 GitHub 33% Slack 23% Notion 22% Linear 11% Other 11%"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "API calls per day – use the arrow keys to read the values",
+        "value": "3,230 Sep 12 GitHub 37% Slack 28% Notion 14% Figma 8% Other 13%"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "API calls per day – use the arrow keys to read the values",
+        "value": "2,990 Sep 13 GitHub 44% Slack 19% Notion 14% Linear 12% Other 11%"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "API calls per day – use the arrow keys to read the values",
+        "value": "1,730 Sep 14 GitHub 30% Slack 27% Notion 21% Linear 10% Other 12%"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "API calls per day – use the arrow keys to read the values",
+        "value": "2,550 Sep 15 GitHub 41% Slack 26% Notion 12% Linear 8% Other 13%"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "API calls per day – use the arrow keys to read the values",
+        "value": "2,550 Sep 16 GitHub 40% Slack 19% Notion 17% Linear 13% Other 11%"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "API calls per day – use the arrow keys to read the values",
+        "value": "1,880 Sep 17 GitHub 31% Slack 29% Notion 19% Linear 8% Other 13%"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "API calls per day – use the arrow keys to read the values",
+        "value": "2,200 Sep 18 GitHub 44% Slack 23% Notion 11% Linear 10% Other 12%"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "API calls per day – use the arrow keys to read the values",
+        "value": "2,640 Sep 19 GitHub 36% Slack 21% Notion 20% Linear 12% Other 11%"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "API calls per day – use the arrow keys to read the values",
+        "value": "3,110 Sep 20 GitHub 35% Slack 29% Notion 16% Linear 7% Other 13%"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "API calls per day – use the arrow keys to read the values",
+        "value": "Sep 21 · live"
+      },
+      {
+        "label": "ArrowRight",
+        "focus": "API calls per day – use the arrow keys to read the values",
+        "value": "Sep 21 · live"
+      },
+      {
+        "label": "Escape",
+        "focus": "API calls per day – use the arrow keys to read the values",
+        "value": "Sep 21 · live"
+      },
+      {
+        "label": "hover0.01",
+        "focus": "API calls per day – use the arrow keys to read the values",
+        "value": "1,870 Sep 1 GitHub 36% Slack 29% Notion 14% Figma 8% Other 13%"
+      },
+      {
+        "label": "hover0.35",
+        "focus": "API calls per day – use the arrow keys to read the values",
+        "value": "2,700 Sep 8 GitHub 37% Slack 20% Notion 20% Linear 12% Other 11%"
+      },
+      {
+        "label": "hover0.58",
+        "focus": "API calls per day – use the arrow keys to read the values",
+        "value": "2,990 Sep 13 GitHub 44% Slack 19% Notion 14% Linear 12% Other 11%"
+      },
+      {
+        "label": "hover0.99",
+        "focus": "API calls per day – use the arrow keys to read the values",
+        "value": "Sep 21 · live"
+      },
+      {
+        "label": "leave",
+        "focus": "API calls per day – use the arrow keys to read the values",
+        "value": "Sep 21 · live"
+      }
+    ],
+    "live": [
+      [
+        "$51,534",
+        "$51,861",
+        "$51,878",
+        "$51,881",
+        "$51,881",
+        "$51,881",
+        "$51,881",
+        "$51,881",
+        "$51,903",
+        "$51,921",
+        "$51,934",
+        "$51,940",
+        "$51,944",
+        "$51,945",
+        "$51,946",
+        "$51,946",
+        "$51,946",
+        "$51,946",
+        "$51,958",
+        "$52,004",
+        "$52,032",
+        "$52,053",
+        "$52,065",
+        "$52,071",
+        "$52,074",
+        "$52,074",
+        "$52,074",
+        "$52,074",
+        "$52,074",
+        "$52,074",
+        "$52,131",
+        "$52,148",
+        "$52,149",
+        "$52,297",
+        "$52,322"
+      ],
+      [
+        "$51,608",
+        "$51,756",
+        "$51,756",
+        "$51,756",
+        "$51,756",
+        "$51,756",
+        "$51,756",
+        "$51,830",
+        "$51,830",
+        "$51,830",
+        "$51,830",
+        "$51,830",
+        "$51,830",
+        "$51,830",
+        "$51,904",
+        "$51,904",
+        "$51,904",
+        "$51,904",
+        "$51,904",
+        "$51,904",
+        "$51,904",
+        "$51,904",
+        "$51,978",
+        "$51,978",
+        "$51,978",
+        "$51,978",
+        "$51,978",
+        "$51,978",
+        "$51,978",
+        "$51,978",
+        "$52,052",
+        "$52,052",
+        "$52,126",
+        "$52,126",
+        "$52,200"
+      ]
+    ]
+  }
+]

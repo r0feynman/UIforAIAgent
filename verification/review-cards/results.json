@@ -1,7 +1,7 @@
 {
   "65": {
     "url": "https://www.affectui.com/components/ai-answer",
-    "when": "2026-12-31T08:42:52.192Z",
+    "when": "2026-12-31T08:46:02.424Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,
@@ -11,7 +11,7 @@
       894,
       780
     ],
-    "pixelDifference": 3.54,
+    "pixelDifference": 3.52,
     "controls": 13,
     "maxDelta": 0.5,
     "observations": 10,
@@ -125,7 +125,7 @@
   },
   "66": {
     "url": "https://www.affectui.com/components/approval-card",
-    "when": "2026-12-31T08:44:01.295Z",
+    "when": "2026-12-31T08:46:02.445Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,
@@ -198,7 +198,7 @@
   },
   "67": {
     "url": "https://www.affectui.com/components/approval-gates",
-    "when": "2026-12-31T08:44:01.296Z",
+    "when": "2026-12-31T08:46:02.445Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,
@@ -322,7 +322,7 @@
   },
   "68": {
     "url": "https://www.affectui.com/components/autonomy-dial",
-    "when": "2026-12-31T08:44:02.672Z",
+    "when": "2026-12-31T08:46:03.839Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,
@@ -427,7 +427,7 @@
   },
   "69": {
     "url": "https://www.affectui.com/components/away-summary",
-    "when": "2026-12-31T08:44:03.157Z",
+    "when": "2026-12-31T08:46:03.958Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,
@@ -547,7 +547,7 @@
   },
   "70": {
     "url": "https://www.affectui.com/components/belief-trail",
-    "when": "2026-12-31T08:44:03.205Z",
+    "when": "2026-12-31T08:46:04.347Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,
@@ -557,7 +557,7 @@
       894,
       520
     ],
-    "pixelDifference": 2.76,
+    "pixelDifference": 2.86,
     "controls": 5,
     "maxDelta": 0.04,
     "observations": 15,
@@ -620,7 +620,7 @@
   },
   "71": {
     "url": "https://www.affectui.com/components/billing-schedule",
-    "when": "2026-12-31T08:44:04.334Z",
+    "when": "2026-12-31T08:46:05.511Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,
@@ -787,7 +787,7 @@
   },
   "72": {
     "url": "https://www.affectui.com/components/blocked-on-you",
-    "when": "2026-12-31T08:44:04.835Z",
+    "when": "2026-12-31T08:46:05.667Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,
