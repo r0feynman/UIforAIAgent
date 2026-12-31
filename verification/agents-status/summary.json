@@ -1,0 +1,52 @@
+[
+  {
+    "id": 32,
+    "paths": 2,
+    "states": 10,
+    "controls": 1,
+    "max": 0.01,
+    "changedNames": 0,
+    "differences": [],
+    "errors": []
+  },
+  {
+    "id": 33,
+    "paths": 3,
+    "states": 17,
+    "controls": 9,
+    "max": 0,
+    "changedNames": 0,
+    "differences": [],
+    "errors": []
+  },
+  {
+    "id": 34,
+    "paths": 3,
+    "states": 19,
+    "controls": 6,
+    "max": 0,
+    "changedNames": 0,
+    "differences": [],
+    "errors": []
+  },
+  {
+    "id": 35,
+    "paths": 4,
+    "states": 24,
+    "controls": 10,
+    "max": 0.04,
+    "changedNames": 2,
+    "differences": [],
+    "errors": []
+  },
+  {
+    "id": 36,
+    "paths": 3,
+    "states": 17,
+    "controls": 5,
+    "max": 0,
+    "changedNames": 2,
+    "differences": [],
+    "errors": []
+  }
+]

@@ -12078,6 +12078,7 @@ function Frame({ index, clean, big }) {
     el = useRef(null),
     inner = useRef(null);
   const base = [73,74,76,80].includes(index)?894:index===69 ? 636 : index===70 ? 656 : index===72 ? 796 : index===66 ? 456 : rail ? 760 : index>=20&&index<=30 ? 894 : [
+    32, 33, 34, 35, 36,
     0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 15, 18, 19, 31, 37, 38, 41, 42, 44, 48,
     52, 53, 54, 59, 60, 65, 67, 68, 71, 75, 77, 78, 79, 82, 84, 88, 96, 116,
     121, 123, 128, 132, 135, 144, 145, 150, 151, 155, 162, 163, 166, 167, 168,
@@ -12201,14 +12202,17 @@ const compactIds = [
 import { AgentsFirst } from "./agents-first";
 import { Breakdown,CacheFlow,CaseModel,Reviewers } from "./examples/card-flows";
 import { AgentFinder } from "./agents-finder";
+import { AgentHandoff } from "./agents-handoff";
+import { AgentStatus } from "./agents-status";
 import { AgentsTrace } from "./agents-trace";
 export function Preview({ i, clean = true }) {
+  if(i===33||i===35)return <AgentHandoff i={i}/>;
+  if([32,34,36].includes(i))return <AgentStatus i={i}/>;
   if(i===29||i===30)return <AgentsTrace i={i}/>;
   if(i===27||i===28)return <AgentFinder i={i}/>;
   if(i===73)return <Breakdown/>;
   if(i===74)return <CacheFlow/>;
   if(i===76)return <CaseModel/>;
-  if(i===80)return <Reviewers/>;
   if(i>=20&&i<=26)return <AgentsFirst i={i}/>;
   if (i>=127 && i<=132) return <ModelLab i={i}/>;
   if (i === 122) return <Outreach Face={Face}/>;

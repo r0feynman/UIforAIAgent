@@ -1,0 +1,385 @@
+.xu .asStage {
+  & .asHidden {
+    position: absolute;
+    display: block;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  & i[data-mark] {
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    font: normal 13px/16px Inter;
+  }
+  & i[data-mark]:before {
+    content: attr(data-mark);
+  }
+  & .asGroup i,
+  & .asFold i {
+    border-radius: 100%;
+    background: white;
+    box-shadow: 0 0 0 1px #0001;
+  }
+  & .asFold {
+    width: 150.84px;
+    height: 42px;
+    border-radius: 21px;
+    padding: 4px;
+    justify-content: flex-start;
+  }
+  & .asFold i {
+    width: 34px;
+    height: 34px;
+    font-size: 17px;
+    margin-right: -12px;
+  }
+  & .asFold span {
+    margin-left: 16px;
+    color: #555;
+  }
+  & .asFold span:after {
+    content: "⌄";
+    margin-left: 4px;
+    color: #999;
+  }
+  & .asGroup {
+    width: 340px;
+    height: 317px;
+    padding: 12px;
+    border-radius: 17px;
+    animation: asPop 0.28s ease-out;
+  }
+  & .asGroup header {
+    height: 36px;
+    gap: 10px;
+    border: 0;
+    margin-bottom: 10px;
+  }
+  & .asGroup header span {
+    background: #e5f0ff;
+    color: #0070ff;
+    padding: 1px 6px;
+    margin-left: 3px;
+    border-radius: 4px;
+    font-size: 11px;
+  }
+  & .asGroup header button {
+    position: absolute;
+    right: 285px;
+    top: 111.5px;
+    width: 28px;
+    height: 28px;
+    font-size: 15px;
+    color: #222;
+  }
+  & .asGroup > div {
+    height: 30px;
+    padding-left: 26px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #666;
+    position: relative;
+  }
+  & .asGroup > div:before {
+    content: "";
+    position: absolute;
+    left: 12px;
+    top: -12px;
+    width: 10px;
+    height: 27px;
+    border-left: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+    border-radius: 0 0 0 7px;
+  }
+  & .asGroup > div i {
+    width: 20px;
+    height: 20px;
+    font-size: 11px;
+  }
+  & .asGroup > div em {
+    margin-left: auto;
+    margin-right: 2px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1px dashed #777;
+  }
+  & .asGroup > div[data-state="queued"] {
+    opacity: 0.45;
+  }
+  & .asGroup > div[data-state="at work"] em {
+    border: 1px solid #ddd;
+    border-top-color: #147bff;
+    animation: atSpin 1s linear infinite;
+  }
+  & .asGroup > div[data-state="done"] em {
+    background: #0bba6d;
+    border: 0;
+  }
+  & .asGroup > div[data-state="done"] em:before {
+    content: "✓";
+    color: white;
+    font: 10px/12px Inter;
+    display: block;
+    text-align: center;
+  }
+  & .asGroup section {
+    background: #f5f5f5;
+    border-radius: 10px;
+    padding: 8px 10px;
+    margin-top: 12px;
+    font-size: 12.5px;
+    letter-spacing: -0.1px;
+  }
+  & .asGroup section small {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 4px;
+    color: #555;
+    font-weight: 500;
+  }
+  & .asGroup section i {
+    width: 16px;
+    height: 16px;
+    font-size: 9px;
+  }
+  & .asStatus {
+    position: absolute;
+    top: 56px;
+    width: 360px;
+    border-radius: 16px;
+  }
+  & .asStatus > button {
+    display: grid;
+    width: 360px;
+    height: 80px;
+    padding: 12px;
+    border-radius: 16px;
+    grid-template-rows: 24px 24px;
+    align-content: start;
+  }
+  & .asStatus > button span {
+    width: 336px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #888;
+    font-size: 12px;
+  }
+  & .asStatus > button b {
+    font-size: 13px;
+  }
+  & .asStatus > button span:first-child i {
+    background: #ffebe7;
+    color: #ff4135;
+    border-radius: 7px;
+  }
+  & .asStatus > button span:first-child i[data-healthy="true"] {
+    background: #eaf8ee;
+    color: #4dcc86;
+  }
+  & .asStatus strong {
+    font: 500 12px/16px Inter;
+    margin-left: auto;
+    color: #222;
+  }
+  & .asStatus span + span strong {
+    font-weight: 400;
+    color: #888;
+  }
+  & .asStatus em:before {
+    content: "⌃";
+    font-style: normal;
+    color: #999;
+  }
+  & .asStatus button[aria-expanded="false"] em:before {
+    content: "⌄";
+  }
+  & .asStatus > section {
+    width: 336px;
+    margin: auto;
+    position: relative;
+    animation: asPop 0.23s ease-out;
+  }
+  & .asStatus footer {
+    display: flex;
+    justify-content: space-between;
+    font: 11px/16px Inter;
+  }
+  & .asStatus .asHidden {
+    left: 0;
+    bottom: -1px;
+  }
+  & .asHealth {
+    height: 238px;
+  }
+  & .asHealth > div:not(.asCursor) {
+    height: 56px;
+  }
+  & .asHealth > div:nth-child(4) {
+    height: 43px;
+  }
+  & .asHealth > div > div:first-child {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 12px;
+  }
+  & .asHealth > div > div:first-child i {
+    width: 16px;
+    font-size: 16px;
+  }
+  & .asHealth > div time {
+    margin-left: auto;
+  }
+  & .asHealth > div strong {
+    margin-left: 2px;
+  }
+  & .asStatus small[data-state],
+  & .asHealth > div small {
+    padding: 1px 6px;
+    font: 11px/16px Inter;
+    color: #d92700;
+    background: #ffebe7;
+    border-radius: 5px;
+  }
+  & [role="slider"] {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    height: 16px;
+    cursor: crosshair;
+  }
+  & [role="slider"] span {
+    height: 16px;
+    background:
+      linear-gradient(to top, var(--bar) var(--h), transparent var(--h)),
+      #f0f0f0;
+    border-radius: 1px;
+    width: 5px;
+  }
+  & [role="slider"] span[data-current="true"] {
+    outline: 1px solid #777;
+  }
+  & .asCursor {
+    background: #222;
+    color: white;
+    border-radius: 6px;
+    padding: 2px 4px;
+    font-size: 11px;
+    position: absolute;
+    bottom: 9px;
+  }
+  & .asIssue > button {
+    row-gap: 8px;
+  }
+  & .asIssue > button span + span {
+    font-size: 13px;
+  }
+  & .asIssue > button span + span i {
+    color: #4081ff;
+    font-size: 16px;
+  }
+  & .asIssue small[data-state="Resolved"] {
+    background: #dff7e8;
+    color: #008831;
+  }
+  & .asIssue small[data-state="Recovering"] {
+    background: #e1effd;
+    color: #0078ec;
+  }
+  & .asIssue > section {
+    padding-top: 2px;
+    height: 376px;
+  }
+  & .asIssue [role="img"] {
+    height: 128px;
+    position: relative;
+  }
+  & .asIssue [role="img"] small {
+    background: #f5f5f5;
+    color: #666;
+    position: absolute;
+    top: 0;
+    transform: translateX(-50%);
+    font: 500 11px/18px Inter;
+    padding: 0 6px;
+    border-radius: 5px;
+    white-space: nowrap;
+  }
+  & .asIssue [role="img"] + footer {
+    height: 30px;
+    padding-bottom: 8px;
+  }
+  & .asNotice {
+    height: 48px;
+    padding: 8px;
+    display: flex;
+    gap: 10px;
+    background: #f8f8f8;
+    border-radius: 10px;
+    align-items: center;
+  }
+  & .asNotice i {
+    width: 28px;
+    height: 28px;
+    background: white;
+    border-radius: 7px;
+    box-shadow: 0 0 0 1px #0001;
+  }
+  & .asNotice + small {
+    height: 32px;
+    padding-top: 12px;
+  }
+  & .asRun {
+    height: 28px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  & .asRun small {
+    margin-left: auto;
+  }
+  & .asRun i {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    background: #625aff;
+    color: white;
+    font-weight: bold;
+  }
+  & .asRun i[data-mark="M"] {
+    background: white;
+    color: #f65c46;
+  }
+  & .asIssue footer:last-child {
+    margin-top: 8px;
+    gap: 8px;
+  }
+  & .asIssue footer button {
+    width: 164px;
+    height: 32px;
+    font: 500 13px Inter;
+    color: #222;
+    box-shadow: 0 0 0 1px #0001;
+    border-radius: 9px;
+  }
+  & .asIssue footer button:first-child {
+    background: #222;
+    color: white;
+  }
+}
+@keyframes asPop {
+  from {
+    opacity: 0.2;
+    scale: 0.98;
+  }
+}
