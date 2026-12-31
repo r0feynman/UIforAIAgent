@@ -1,0 +1,389 @@
+.xu .atFlame {
+  width: 756px;
+  height: 366.5px;
+  position: relative;
+  & header {
+    padding: 0 16px;
+    height: 65px;
+    justify-content: space-between;
+  }
+  & header b span {
+    color: #0781fa;
+    background: #e3f3ff;
+    padding: 1px 5px;
+    font-size: 12px;
+    border-radius: 4px;
+  }
+  & [role="radiogroup"] {
+    width: 200px;
+    gap: 0;
+  }
+  & [role="radio"] {
+    width: 33.33%;
+    height: 24px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  & .atTrail {
+    display: flex;
+    align-items: center;
+    height: 43px;
+    gap: 8px;
+    padding: 0 16px 0 10px;
+  }
+  & .atTrail span {
+    flex: 1;
+  }
+  & .atTrail button {
+    height: 24px;
+    padding: 0 6px;
+    gap: 8px;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+  & .atTrail button:before {
+    content: "▷";
+    font-size: 10px;
+    color: #888;
+  }
+  & .atTrail button:first-child {
+    width: 56px;
+  }
+  & .atTrail label {
+    width: 200px;
+    gap: 9px;
+    padding: 0 4px 0 10px;
+  }
+  & .atTrail label button {
+    padding: 0;
+    height: 20px;
+    width: 20px;
+  }
+  & .atTrail label button:before {
+    display: none;
+  }
+  & .atGrid {
+    position: relative;
+    margin: 0 12px;
+    height: 244px;
+  }
+  & .atGrid > small {
+    position: absolute;
+    border-left: 1px solid #0001;
+    height: 100%;
+    padding: 2px 4px;
+  }
+  & [role="tree"] {
+    position: absolute;
+    top: 24px;
+    width: 732px;
+    height: 220px;
+    overflow: hidden;
+  }
+  & [role="treeitem"] {
+    position: absolute;
+    height: 20px;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    white-space: nowrap;
+    font: 500 12px/18px Inter;
+    color: #444;
+    background: #f4f4f4;
+    box-shadow: inset 0 0 0 1px #0001;
+    cursor: pointer;
+    transition:
+      left 0.18s,
+      width 0.18s,
+      opacity 0.2s;
+  }
+  & [role="treeitem"]:hover,
+  & [role="treeitem"]:focus-visible {
+    box-shadow: inset 0 0 0 1px #2581ff;
+    outline: none;
+  }
+  & [data-kind="LLM call"] {
+    background: #eef;
+    color: #5453e8;
+  }
+  & [data-kind="Tool call"] {
+    background: #e7f3f8;
+    color: #066d99;
+  }
+  & [data-kind="failed"] {
+    background: #ffe9e4;
+    color: #ad3612;
+  }
+  & [data-live="true"] {
+    background-image: linear-gradient(90deg, transparent 50%, #0001);
+  }
+  & [role="treeitem"] i:before {
+    content: attr(data-mark);
+    font-style: normal;
+    font-size: 15px;
+    color: #448eff;
+    margin: 0 4px;
+  }
+  & [role="treeitem"] span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-right: 4px;
+  }
+  & time {
+    margin: 0 2px 0 auto;
+    padding: 0 4px;
+    background: #fff;
+    flex-shrink: 0;
+    border-radius: 2px;
+    color: #666;
+  }
+  & .atFloat {
+    position: absolute;
+    background: white;
+    box-shadow: 0 3px 12px #0002;
+    border-radius: 7px;
+    padding: 10px;
+    font-size: 12px;
+    pointer-events: none;
+    max-width: 250px;
+    z-index: 3;
+  }
+}
+.xu .atFleet {
+  position: relative;
+  width: 616px;
+  height: 480px;
+  font: 12px/16px Inter;
+  & header {
+    height: 36px;
+    gap: 10px;
+    border: 0;
+    padding-bottom: 0;
+  }
+  & header b:first-child {
+    margin-right: auto;
+    font-size: 13px;
+  }
+  & header b:first-child:before {
+    content: "✦";
+    color: #387fff;
+    margin: 0 10px 0 3px;
+  }
+  & header b:last-child {
+    margin-left: 10px;
+  }
+  & aside {
+    margin-top: 9px;
+    display: grid;
+    gap: 8px;
+    width: 288px;
+  }
+  & aside > button,
+  & .atSub {
+    width: 100%;
+    height: 96px;
+    display: block;
+    padding: 10px;
+    text-align: left;
+    position: relative;
+    background: white;
+    box-shadow:
+      0 1px 3px #0001,
+      0 0 0 1px #00000009;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: opacity 0.25s;
+  }
+  & aside > button[aria-pressed="false"] {
+    opacity: 0.48;
+  }
+  & aside > button:hover {
+    opacity: 1;
+    background: #fff;
+  }
+  & .atTitle {
+    height: 30px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  & .atTitle b {
+    font-size: 13px;
+  }
+  & .atTitle small {
+    font-size: 11px;
+    line-height: 14px;
+  }
+  & .atTitle i:before {
+    content: attr(data-mark);
+    display: grid;
+    place-items: center;
+    border-radius: 6px;
+    box-shadow: 0 0 0 1px #0001;
+    color: #f07345;
+    font: 16px Inter;
+    width: 22px;
+    height: 22px;
+  }
+  & .atTitle i[data-mark="✦"]:before {
+    color: #267aff;
+  }
+  & .atTitle i[data-mark="◎"]:before {
+    color: #111;
+  }
+  & .atTitle span {
+    align-self: start;
+    display: flex;
+    gap: 5px;
+    margin-left: auto;
+    padding: 0 6px;
+    font: 500 11px/18px Inter;
+    border-radius: 4px;
+    background: #eee;
+    color: #777;
+  }
+  & .atTitle span[data-status="Running"] {
+    color: #0082ff;
+    background: #e0f2ff;
+  }
+  & [data-status="Running"]:before {
+    content: "";
+    align-self: center;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 1px solid #5ab0ff;
+    border-left-color: #c6e6ff;
+    animation: atSpin 1s linear infinite;
+  }
+  & .atTitle span[data-status="Done"] {
+    color: #008c35;
+    background: #e4f6eb;
+  }
+  & .atTitle span[data-status="Done"]:before {
+    content: "✓";
+  }
+  & .atTitle span[data-status="Needs you"] {
+    color: #b16100;
+    background: #fff1df;
+  }
+  & .atTitle span[data-status="Failed"] {
+    color: #dc2900;
+    background: #ffeae3;
+  }
+  & .atText {
+    white-space: nowrap;
+    color: #666;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin: 6px 0 7px;
+  }
+  & .atText i {
+    display: inline-block;
+    vertical-align: middle;
+    width: 24px;
+    height: 14px;
+    box-shadow: 0 0 0 1px #0001;
+    background:
+      radial-gradient(circle at 25% 50%, #3383ff 0 3px, transparent 4px),
+      radial-gradient(circle at 75% 50%, #fb6f50 0 3px, transparent 4px);
+    border-radius: 4px;
+    margin-right: 6px;
+  }
+  & footer {
+    display: flex;
+    justify-content: space-between;
+    font: 11px/16px Inter;
+  }
+  & footer b {
+    display: inline;
+  }
+  & footer button {
+    background: white;
+    box-shadow: 0 0 0 1px #0001;
+    height: 20px;
+    color: #222;
+    padding: 0 7px;
+    font-weight: 500;
+  }
+  & .atSub > footer button {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    width: 56px;
+  }
+  & svg {
+    position: absolute;
+    top: 45px;
+    left: 0;
+    pointer-events: none;
+  }
+  & [role="tree"] {
+    width: 272px;
+    position: absolute;
+    left: 344px;
+    display: grid;
+    gap: 10px;
+    transition: opacity 0.2s;
+  }
+  & [role="treeitem"] {
+    width: 240px;
+  }
+  & [role="treeitem"]:has(> [role="group"]) {
+    width: 272px;
+  }
+  & .atSub {
+    width: 240px;
+    border-radius: 8px;
+  }
+  & .atSub[aria-expanded="true"] {
+    box-shadow: 0 0 0 1px #63b7ff;
+    z-index: 3;
+  }
+  & [role="group"] {
+    margin-top: 10px;
+    width: 272px;
+    padding-left: 32px;
+  }
+  & .atDetails {
+    position: absolute;
+    left: 0;
+    width: 312px;
+    z-index: 5;
+    border-radius: 10px;
+    background: white;
+    padding: 12px;
+    box-shadow:
+      0 4px 18px #0002,
+      0 0 0 1px #0001;
+    cursor: auto;
+  }
+  & .atDetails p {
+    margin: 8px 0;
+  }
+  & .atDetails > div footer {
+    justify-content: end;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  & .atDetails button:last-child {
+    background: #222;
+    color: white;
+  }
+  & .atDetails > p {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    gap: 4px;
+  }
+  & .atDetails > p small {
+    flex-shrink: 0;
+    font-size: 10px;
+  }
+}
+@keyframes atSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}

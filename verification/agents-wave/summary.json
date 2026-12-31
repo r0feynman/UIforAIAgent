@@ -1,0 +1,67 @@
+[
+  {
+    "id": 27,
+    "paths": 3,
+    "states": 26,
+    "controls": 17,
+    "max": 2,
+    "liveWidths": [],
+    "changedNames": 0,
+    "differences": [],
+    "errors": []
+  },
+  {
+    "id": 28,
+    "paths": 2,
+    "states": 16,
+    "controls": 5,
+    "max": 0,
+    "liveWidths": [],
+    "changedNames": 0,
+    "differences": [],
+    "errors": []
+  },
+  {
+    "id": 29,
+    "paths": 3,
+    "states": 23,
+    "controls": 53,
+    "max": 2.07,
+    "liveWidths": [
+      4.05,
+      4.06,
+      4.06,
+      4.06,
+      4.06,
+      4.07,
+      4.06,
+      4.07,
+      4.04
+    ],
+    "changedNames": 9,
+    "differences": [],
+    "errors": []
+  },
+  {
+    "id": 30,
+    "paths": 3,
+    "states": 21,
+    "controls": 15,
+    "max": 0,
+    "liveWidths": [],
+    "changedNames": 3,
+    "differences": [],
+    "errors": []
+  },
+  {
+    "id": 31,
+    "paths": 2,
+    "states": 15,
+    "controls": 13,
+    "max": 0.46,
+    "liveWidths": [],
+    "changedNames": 0,
+    "differences": [],
+    "errors": []
+  }
+]

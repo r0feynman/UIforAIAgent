@@ -1,0 +1,556 @@
+.xcomp .xu:has(> .anStage) {
+  padding: 0;
+}
+.detail .stage:has(.anStage) {
+  background: #fafafa;
+}
+.xu .anStage {
+  width: 894px;
+  height: 600px;
+  display: grid;
+  place-items: center;
+  font:
+    13px/18px Inter,
+    sans-serif;
+  letter-spacing: 0;
+  color: #222;
+  & .anPanel {
+    background: #fff;
+    box-shadow:
+      0 0 0 1px #00000009,
+      0 1px 2px #0001;
+    border-radius: 13px;
+  }
+  & button,
+  & input {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+  }
+  & button:hover,
+  & button[aria-pressed="true"] {
+    background: #f8f8f8;
+  }
+  & button:disabled {
+    opacity: 0.4;
+  }
+  & small,
+  & time {
+    font: 12px/16px Inter;
+    color: #919191;
+    display: block;
+  }
+  & b {
+    font-weight: 500;
+    color: #191919;
+    display: block;
+  }
+  & header,
+  & footer,
+  & [role="radiogroup"] {
+    display: flex;
+    align-items: center;
+    color: #919191;
+  }
+  & header {
+    border-bottom: 1px solid #0001;
+  }
+  & [role="radiogroup"] {
+    padding: 2px;
+    gap: 2px;
+    background: #f3f3f3;
+    border-radius: 7px;
+  }
+  & button[aria-checked="true"] {
+    background: #fff;
+    box-shadow: 0 1px 3px #0002;
+    color: #222;
+  }
+  & label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: #f3f3f3;
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 7px;
+    margin-left: 10px;
+    color: #888;
+  }
+  & label input {
+    height: 28px;
+    cursor: text;
+    outline: none;
+  }
+  & label:focus-within {
+    box-shadow: 0 0 0 2px #509aff;
+  }
+}
+.xu .anFinder {
+  width: 804px;
+  height: 440px;
+  display: grid;
+  grid-template-columns: 584px 220px;
+  grid-template-rows: 52px 362px 26px;
+  overflow: hidden;
+  & header,
+  & footer {
+    grid-column: span 2;
+    padding: 0 10px;
+  }
+  & header > button {
+    font-size: 18px;
+    width: 28px;
+    height: 28px;
+    margin-right: 2px;
+  }
+  & header section {
+    flex: 1;
+    margin-left: 8px;
+  }
+  & header b,
+  & aside b {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 20px;
+  }
+  & header small,
+  & footer {
+    font: 11px/14px Inter;
+  }
+  & [role="radio"] {
+    width: 30px;
+    height: 24px;
+    font-size: 16px;
+  }
+  & label {
+    width: 170px;
+  }
+  & input {
+    width: 133px;
+  }
+  & [role="listbox"],
+  & [role="treegrid"] {
+    overflow: auto;
+    font: 12px/15px Inter;
+    scrollbar-width: none;
+  }
+  & [role="listbox"] {
+    display: grid;
+    grid-template-columns: repeat(5, 104px);
+    justify-content: space-between;
+    align-content: start;
+    align-items: start;
+    padding: 18px 19px;
+    row-gap: 17px;
+  }
+  & [role="option"] {
+    text-align: center;
+    padding: 4px 0 5px;
+    cursor: default;
+    outline: none;
+  }
+  & [role="option"] > div {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 4px;
+    border-radius: 8px;
+  }
+  & [role="option"]:hover > div,
+  & [role="option"][aria-selected="true"] > div {
+    background: #eee;
+  }
+  & [role="option"]:focus > div {
+    outline: 2px solid #428bff;
+    outline-offset: 2px;
+  }
+  & [role="option"] > span {
+    display: inline-block;
+    max-width: 94px;
+    overflow-wrap: anywhere;
+    padding: 1px 5px;
+    border-radius: 4px;
+    vertical-align: top;
+  }
+  & [role="option"][aria-selected="true"] > span,
+  & [role="row"][aria-selected="true"] {
+    background: #0165e3;
+    color: white;
+  }
+  & [role="option"] > span i {
+    display: inline-block;
+    border-radius: 50%;
+    width: 6px;
+    height: 6px;
+    background: #028bff;
+    margin: 0 4px 1px 0;
+  }
+  & [role="option"] > span .Done {
+    background: #00cc54;
+  }
+  & [role="option"] > span .Waiting {
+    background: #ff9f08;
+  }
+  & [role="progressbar"] {
+    width: 52px;
+    height: 4px;
+    border-radius: 3px;
+    background: #eee;
+    display: block;
+    position: absolute;
+    bottom: 3px;
+  }
+  & [role="progressbar"] i {
+    height: 4px;
+    border-radius: 3px;
+    background: #0988ff;
+    display: block;
+    transition: width 0.25s;
+  }
+  & [role="row"] {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 12fr 4.5fr 7fr 4fr;
+    height: 24px;
+    margin: 0 10px;
+    border-radius: 4px;
+  }
+  & [role="row"]:first-child {
+    height: 26px;
+    margin: 0;
+    padding: 0 10px;
+    border-bottom: 1px solid #0001;
+    color: #888;
+  }
+  & [role="row"]:nth-child(odd):not([aria-selected="true"]) {
+    background: #f7f7f7;
+  }
+  & [role="row"] > span {
+    line-height: 16px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  & [role="gridcell"] > i {
+    width: 10px;
+    text-align: center;
+    font-style: normal;
+    cursor: pointer;
+  }
+  & [role="row"] > span:last-child {
+    justify-content: end;
+  }
+  & [role="row"] [role="progressbar"] {
+    position: static;
+    width: 64px;
+    margin-left: 14px;
+  }
+  & aside {
+    border-left: 1px solid #0001;
+    overflow: auto;
+    scrollbar-width: none;
+    text-align: center;
+    padding: 0 16px;
+    font: 12px/16px Inter;
+  }
+  & aside > .anFolder,
+  & aside > .anFile {
+    margin: 57px auto 32px;
+    transform: scale(1.37);
+  }
+  & aside > b {
+    margin-top: 40px;
+  }
+  & aside small {
+    margin-top: 2px;
+  }
+  & aside p {
+    color: #696969;
+    margin: 10px 0 16px;
+  }
+  & aside h4 {
+    text-align: left;
+    font-weight: 600;
+    border-bottom: 1px solid #0001;
+    padding-bottom: 5px;
+    margin: 0;
+  }
+  & aside > div {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #00000009;
+    padding: 5px 0;
+    color: #999;
+  }
+  & aside > div span {
+    color: #333;
+  }
+  & footer {
+    border-top: 1px solid #0001;
+    padding: 0 12px;
+    gap: 5px;
+  }
+  & footer button {
+    height: 20px;
+    gap: 5px;
+    padding: 0 5px;
+    color: #333;
+  }
+  & footer > span {
+    margin-left: auto;
+  }
+  & .anFolder {
+    display: grid;
+    grid-template-columns: repeat(3, 4px);
+    grid-template-rows: repeat(3, 4px);
+    place-content: center;
+    gap: 1.5px;
+    border-radius: 4px;
+    position: relative;
+    background: linear-gradient(#83cffe, #51b5fa);
+    width: 54px;
+    height: 37px;
+    margin-top: 7px;
+    box-shadow: 0 2px 3px #0001;
+    isolation: isolate;
+  }
+  & .anFolder::before {
+    content: "";
+    position: absolute;
+    top: -7px;
+    width: 52px;
+    left: 1px;
+    height: 10px;
+    background: #399bf2;
+    clip-path: polygon(0 0, 35% 0, 46% 50%, 100% 50%, 100% 100%, 0 100%);
+    border-radius: 4px 7px 0 0;
+    z-index: -1;
+  }
+  & .anFolder i {
+    background: #2a8dd7;
+    border-radius: 1px;
+  }
+  & .anFile {
+    display: grid;
+    align-items: end;
+    width: 42px;
+    height: 56px;
+    font: 7px Inter;
+    padding: 4px;
+    background: linear-gradient(135deg, #eee, #fafafa);
+    border: 1px solid #eee;
+    border-radius: 4px;
+    color: #888;
+  }
+  & footer .anFolder,
+  & [role="row"] .anFolder,
+  & [role="row"] .anFile {
+    width: 12px;
+    height: 8px;
+    margin: 1px 0 0;
+    border-radius: 1px;
+    display: block;
+    font-size: 0;
+  }
+  & footer .anFolder:before,
+  & [role="row"] .anFolder:before {
+    width: 12px;
+    height: 2px;
+    top: -2px;
+    left: 0;
+  }
+}
+.xu .anFindings {
+  position: absolute;
+  top: 64px;
+  width: 640px;
+  min-height: 333px;
+  padding-bottom: 8px;
+  & header {
+    height: 49px;
+    padding: 0 16px;
+    font-size: 12px;
+    gap: 10px;
+  }
+  & header b {
+    font-size: 13px;
+  }
+  & header i {
+    color: #3284ff;
+    text-align: center;
+    width: 16px;
+    font-style: normal;
+  }
+  & header span:nth-of-type(1) {
+    flex: 1;
+  }
+  & header span:not(:first-of-type)::before {
+    content: "";
+    display: inline-block;
+    margin: 0 6px 1px 0;
+    background: currentColor;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+  & header span {
+    color: #bbb;
+  }
+  & button {
+    gap: 10px;
+  }
+  & > button {
+    height: 40px;
+    width: 100%;
+    text-align: left;
+    padding: 0 10px;
+    justify-content: start;
+  }
+  & button[aria-pressed="true"] {
+    background: #f3f7ff;
+  }
+  & > button:nth-of-type(-n + 4) {
+    height: 48px;
+    gap: 0;
+    color: #939393;
+    font-size: 12px;
+  }
+  & button i {
+    display: grid;
+    place-items: center;
+    box-shadow: 0 0 0 1px #0001;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    font-size: 17px;
+    color: #ff7946;
+    font-style: normal;
+    margin-right: 12px;
+  }
+  & button:nth-of-type(2) i {
+    color: #222;
+  }
+  & button:nth-of-type(3) i {
+    color: #376dff;
+  }
+  & button b {
+    font-size: 13px;
+  }
+  & .anFindingsBar {
+    margin-left: auto;
+    width: 128px;
+    border-radius: 5px;
+    height: 6px;
+    background: #f1f1f1;
+  }
+  & .anFindingsBar div {
+    height: 6px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #def, #92b9ff);
+    transition: width 0.35s;
+  }
+  & .anFindingsBar + time {
+    width: 52px;
+    text-align: right;
+    margin-right: 8px;
+  }
+  & button span {
+    width: 32px;
+    display: flex;
+    color: #ddd;
+    align-items: center;
+    justify-content: end;
+    gap: 4px;
+  }
+  & .Critical {
+    color: #d82e00;
+  }
+  & .Warning {
+    color: #b36100;
+  }
+  & .Note {
+    color: #81b2ff;
+  }
+  & em {
+    width: 10px;
+    height: 10px;
+    background: conic-gradient(currentColor, #fff, currentColor);
+    mask:
+      repeating-linear-gradient(90deg, #000 0 4px, transparent 4px 5px)
+        intersect,
+      repeating-linear-gradient(0deg, #000 0 4px, transparent 4px 5px);
+  }
+  & h5 {
+    height: 40px;
+    margin: 4px 0 0;
+    display: flex;
+    align-items: center;
+    border-top: 1px solid #0001;
+    font: 500 10px Inter;
+    color: #888;
+    letter-spacing: 0.35px;
+    padding-left: 16px;
+    gap: 12px;
+  }
+  & h5 button {
+    font: 12px Inter;
+    height: 20px;
+    background: #f3f3f3;
+    padding: 0 8px;
+  }
+  & p {
+    text-align: center;
+    color: #aaa;
+  }
+  & small code {
+    font: 11px monospace;
+  }
+  & small + time {
+    margin-left: auto;
+    color: #bbb;
+  }
+}
+.xu .anFinder aside {
+  position: relative;
+}
+.xu .anFinder aside [role="progressbar"] {
+  left: 73px;
+  top: 121px;
+  width: 72px;
+}
+.xu .anFindings button i::before {
+  content: attr(data-icon);
+}
+.xu .anFindings button[data-selected="true"] {
+  background: #f8f8f8;
+}
+.xu .anFindings button div:has(> b) {
+  flex-shrink: 0;
+}
+.xu .anFinder header label {
+  width: 170px;
+  flex: none;
+  padding-left: 10px;
+}
+.xu .anFinder header input {
+  min-width: 0;
+}
+.xu .anFinder header section {
+  min-width: 0;
+}
+.xu .anFinder header section b {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}

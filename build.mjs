@@ -46,6 +46,8 @@ write(
     ') format("woff2");font-weight:100 900}' +
     read("gallery.css", "utf8") +
     read("agents-first.css", "utf8") +
+    read("agents-finder.css", "utf8") +
+    read("agents-trace.css", "utf8") +
     read("examples/review-cards.css", "utf8") +
     read("examples/card-flows.css", "utf8") +
     read("agent-dashboards.css", "utf8") +

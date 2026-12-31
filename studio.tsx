@@ -12076,7 +12076,7 @@ function Frame({ index, clean, big }) {
     rail = big && [1, 4, 12, 14, 17].includes(index),
     el = useRef(null),
     inner = useRef(null);
-  const base = [73,74,76,80].includes(index)?894:index===69 ? 636 : index===70 ? 656 : index===72 ? 796 : index===66 ? 456 : rail ? 760 : index>=20&&index<=26 ? 894 : [
+  const base = [73,74,76,80].includes(index)?894:index===69 ? 636 : index===70 ? 656 : index===72 ? 796 : index===66 ? 456 : rail ? 760 : index>=20&&index<=30 ? 894 : [
     0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 15, 18, 19, 31, 37, 38, 41, 42, 44, 48,
     52, 53, 54, 59, 60, 65, 67, 68, 71, 75, 77, 78, 79, 82, 84, 88, 96, 116,
     121, 123, 128, 132, 135, 144, 145, 150, 151, 155, 162, 163, 166, 167, 168,
@@ -12199,7 +12199,11 @@ const compactIds = [
 ];
 import { AgentsFirst } from "./agents-first";
 import { Breakdown,CacheFlow,CaseModel,Reviewers } from "./examples/card-flows";
+import { AgentFinder } from "./agents-finder";
+import { AgentsTrace } from "./agents-trace";
 export function Preview({ i, clean = true }) {
+  if(i===29||i===30)return <AgentsTrace i={i}/>;
+  if(i===27||i===28)return <AgentFinder i={i}/>;
   if(i===73)return <Breakdown/>;
   if(i===74)return <CacheFlow/>;
   if(i===76)return <CaseModel/>;
@@ -19419,6 +19423,16 @@ function AgentGraph() {
   const [elapsed, setElapsed] = state(0),
     [open, show] = state(null),
     [over, highlight] = state(null);
+  const closed = useRef(false);
+  useEffect(() => {
+    function onKey(e) {
+      if (closed.current && e.target === document.body && e.key === 'Escape')
+        e.preventDefault();
+      closed.current = false;
+    }
+    document.addEventListener("keydown", onKey, true);
+    return () => document.removeEventListener("keydown", onKey, true);
+  }, []);
   const frame = useRef(null),
     buttons = useRef([]),
     uid = useId();
@@ -19512,7 +19526,7 @@ function AgentGraph() {
         }}
       >
         <div className="agCardHead">
-          <div className="agBadge" data-v={j}>
+          <div className="agBadge" aria-hidden data-v={j}>
             <AgBadge j={j} size={14} />
           </div>
           <div>
@@ -19522,7 +19536,7 @@ function AgentGraph() {
           {status && <b data-state={status}>{status}</b>}
           <button
             className="agClose"
-            onClick={() => show(null)}
+            onClick={() => { closed.current = true; show(null); }}
             aria-label="Close"
           >
             <i />
@@ -19650,6 +19664,7 @@ function AgentGraph() {
           );
         })}
       </svg>
+      <div role="group" style={{position:"absolute",left:69,top:129,width:756,height:486}} aria-label={"Agent graph: 5 agents and "+(stripe?7:6)+" tools"}>
       {nodes.map(({ j, x, y, title, width, status, summary, log }) => {
         if (j === 10 && !stripe) return null;
         const attention = status === "Error" || status === "Needs you";
@@ -19662,8 +19677,8 @@ function AgentGraph() {
             data-active={selected}
             data-status={status}
             style={{
-              left: x,
-              top: y,
+              left: x-69,
+              top: y-129,
               width,
               height: width,
               opacity: connected(j) ? 1 : 0.29,
@@ -19696,6 +19711,7 @@ function AgentGraph() {
           </div>
         );
       })}
+      </div>
       {clock >= 13650 && clock < 14130 && (
         <div className="agExit">
           <button
