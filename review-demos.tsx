@@ -143,6 +143,15 @@ function Queue({ Brand }) {
     [hint, H] = useState(""),
     root = useRef(null),
     refs = useRef([]);
+  const [intro, showIntro] = useState(false);
+  useEffect(() => {
+    const show = setTimeout(() => showIntro(true), 940);
+    const hide = setTimeout(() => showIntro(false), 2600);
+    return () => {
+      clearTimeout(show);
+      clearTimeout(hide);
+    };
+  }, []);
   const groups = [
       remaining,
       remaining.filter((i) => i <= 1),
@@ -218,7 +227,7 @@ function Queue({ Brand }) {
       e.stopPropagation();
       H("");
       M("");
-      if (mode) focus();
+      if (mode && !e.target.closest("aside")) focus();
       return;
     }
     if (editing || mode === "other") {
@@ -458,14 +467,17 @@ function Queue({ Brand }) {
                 </blockquote>
               ))}
             <small style={{ marginTop: 16 }}>{references[sel]}</small>
-            {hint && (
+            {(hint || (sel === 0 && intro)) && (
               <div role="tooltip" className="rvTip rvBox">
                 <small>AGENT'S NOTE</small>
-                {hint.startsWith("if")
+                {!hint || hint.startsWith("if")
                   ? "Removed the null check – paused accounts have no endpoint, so this now throws for them."
                   : hint.startsWith("i ")
                     ? "Increasing retries may delay delivery."
                     : "This term needs review."}
+                {(!hint || hint.startsWith("if")) && (
+                  <small>accounts.paused · 214 rows</small>
+                )}
               </div>
             )}
           </article>
