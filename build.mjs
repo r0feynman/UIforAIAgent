@@ -55,6 +55,7 @@ write(
     read("agents-work.css", "utf8") +
     read("agents-pacing.css", "utf8") +
     read("agents-final.css", "utf8") +
+    read("blocks-head.css", "utf8") +
     read("examples/review-cards.css", "utf8") +
     read("examples/decision-demos.css", "utf8") +
     read("examples/experiment-widgets.css", "utf8") +

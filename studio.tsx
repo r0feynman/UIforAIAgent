@@ -9390,7 +9390,7 @@ function ClientPage() {
       </div>
       <div className="bookCard">
         <div className="bookRow">
-          <div className="bookTabs" role="tablist">
+          <div className="bookTabs" role="tablist" aria-label="Client sections">
             <i style={{ transform: "translateX(" + 100 * tab + "%)" }} />
             {titles.map((s, j) => (
               <button
@@ -9483,11 +9483,11 @@ function ClientPage() {
             </>
           )}
         </div>
-        <div className="bookBody" key={id + "-" + tab}>
+        <div className="bookBody" role="tabpanel" key={id + "-" + tab}>
           {tab === 0 ? (
             <>
               <div className="bookCompose">
-                <Face z={23} n={1} />
+                <span aria-hidden="true"><Face z={23} n={1} /></span>
                 <div>
                   <textarea
                     aria-label="New context"
@@ -9602,7 +9602,7 @@ function ClientPage() {
                         </>
                       ) : (
                         <>
-                          <Face n={by === "Lena Hart" ? 2 : 0} z={16} />
+                          <span aria-hidden="true"><Face n={by === "Lena Hart" ? 2 : 0} z={16} /></span>
                           <b>{by}</b>{" "}
                           {kind === 3
                             ? "generated"
@@ -14279,6 +14279,7 @@ function AppDirectory({ names, groups, category, links, busy, toggle, mark }) {
           {categories.map((s, j) => (
             <button
               key={s}
+              aria-current={!phrase && j === group ? "true" : undefined}
               className={!phrase && j === group ? "selected" : ""}
               onClick={() => {
                 Gp(j);
@@ -14318,7 +14319,7 @@ function AppDirectory({ names, groups, category, links, busy, toggle, mark }) {
                   <div className="dirBrand">
                     <div aria-hidden="true">{mark(s)}</div>
                     <div>
-                      <strong>{s}</strong>
+                      <strong>{s}<i role="img" aria-label="Verified"/></strong>
                       <span>By {maker(s)}</span>
                     </div>
                   </div>
@@ -20499,7 +20500,7 @@ function AgentInsights({ i }) {
                 {n === 151 ? (
                   <MinuteWindow />
                 ) : n === 150 ? (
-                  <InsightMigration />
+                  <InsightMigration all={all} />
                 ) : n === 60 ? (
                   <InsightWeek />
                 ) : (
@@ -20605,7 +20606,7 @@ function InsightWeek() {
     </div>
   );
 }
-function InsightMigration() {
+function InsightMigration({all=false}) {
   const tick = useInsightTime(200, 88),
     done = tick >= 70,
     frac = Math.min(tick / 70, 1);
@@ -20638,7 +20639,7 @@ function InsightMigration() {
           <div>eu-central-1</div>
         </div>
       </div>
-      <div className="aiRail">
+      <div className="aiRail" role={all?"progressbar":undefined} aria-valuenow={all?Math.round(100*frac):undefined} aria-label={all?"Migrator: Postgres to Supabase, "+Math.round(100*frac)+"%, "+Math.floor(sec/60)+"m "+aiPad(sec%60)+"s left":undefined}>
         <div
           key={tick < 1 ? "reset" : "moving"}
           style={{
@@ -20824,7 +20825,7 @@ function InvoicePaper() {
     </div>
   );
   return (
-    <div className="ivDesk">
+    <div className="ivDesk" onKeyDown={e=>{if(e.key==="Escape")e.stopPropagation()}}>
       <div className="ivScale">
         <header className="ivTop">
           <div role="tablist" aria-label="Document">
@@ -20877,7 +20878,7 @@ function InvoicePaper() {
           )}
         </header>
         <div className="ivStack">
-          <article className="ivBill" inert={front === 1}>
+          <article role="tabpanel" className="ivBill" inert={front === 1}>
             <div>
               {heading(false)}
               <div className="ivAddress">
@@ -20926,7 +20927,7 @@ function InvoicePaper() {
               {totals(false)}
             </div>
           </article>
-          <article className="ivNote" inert={front === 0}>
+          <article role="tabpanel" className="ivNote" inert={front === 0}>
             <div>
               {heading(true)}
               {terms(true)}
@@ -34909,6 +34910,7 @@ function InsightPlot({ n, all }) {
         runs.filter((v) => v > 250).length +
         " over the limit – arrow keys show each one"
       : "Latency by hour, 16 hours – arrow keys show each one";
+  const Dot=all?"span":"i", Bar=all?"span":"div";
   const bind = {
     role: "group",
     tabIndex: 0,
@@ -34954,7 +34956,7 @@ function InsightPlot({ n, all }) {
           <span>250k</span>
           <span>0</span>
           {runs.map((v, j) => (
-            <div
+            <Bar
               key={t + j}
               className="aiBar"
               style={{
@@ -34966,7 +34968,7 @@ function InsightPlot({ n, all }) {
               }}
             >
               {v > 250 && <i />}
-            </div>
+            </Bar>
           ))}
           {selected &&
             tip(
@@ -35026,12 +35028,12 @@ function InsightPlot({ n, all }) {
       </div>
       <div className={"aiPlot" + (dots ? "" : " aiLatency")} {...bind}>
         {dots
-          ? tools.map((s, k) =>
-              Array.from({ length: 14 }, (_, j) => {
+          ? Array.from({length:14},(_,j)=>
+              tools.map((s,k)=>{
                 const value = amount(j, k),
                   active = x === j && y === k;
                 return (
-                  <i
+                  <Dot className={all?"bhDot":undefined}
                     key={k + "-" + j}
                     style={{
                       left: 21 + j * 19.23,
@@ -35055,7 +35057,7 @@ function InsightPlot({ n, all }) {
                 top = Math.max(16, 101 - hi * 20),
                 height = Math.max(5, 109 - lo * 0.02 - top);
               return (
-                <div
+                <Bar
                   key={t + j}
                   className="aiBar"
                   style={{
@@ -35077,7 +35079,7 @@ function InsightPlot({ n, all }) {
                   }}
                 >
                   {hi >= 4 && <i />}
-                </div>
+                </Bar>
               );
             })}
         {selected &&
@@ -49365,6 +49367,21 @@ function AgentPaper({ j }) {
   );
 }
 function GalleryPanels() {
+  const ignore=useRef(false)
+  useEffect(()=>{
+    if(!stage.current?.closest(".detail"))return;
+    const key=e=>{
+      if(e.key==="Tab")ignore.current=false
+      if(ignore.current&&e.target===document.body&&["ArrowLeft","ArrowRight","Escape"].includes(e.key)){
+        e.preventDefault()
+        if(e.key==="Escape")ignore.current=false
+      }
+    }
+    const pointer=()=>ignore.current=false
+    document.addEventListener("keydown",key,true);
+    document.addEventListener("pointerdown",pointer,true);
+    return ()=>{document.removeEventListener("keydown",key,true);document.removeEventListener("pointerdown",pointer,true)}
+  },[])
   const [position, go] = state(10),
     [instant, snap] = state(false);
   const v = (position + 21) % 7,
@@ -49398,7 +49415,7 @@ function GalleryPanels() {
     move(n);
   }
   return (
-    <div className="agentStage">
+    <div className="agentStage" onKeyDown={e=>{if(e.key==="Escape")e.stopPropagation()}}>
       <h3>Agents that run your playbook</h3>
       <div className="agentIntro">
         Give each agent its steps, tools and limits – then
@@ -49441,7 +49458,7 @@ function GalleryPanels() {
                   <button
                     tabIndex={-1}
                     aria-label={"Show " + name}
-                    onClick={() => move(k - position)}
+                    onClick={() => {ignore.current=true;move(k - position)}}
                   >
                     <span>{name}</span>
                   </button>
