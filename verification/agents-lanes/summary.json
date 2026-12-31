@@ -1,0 +1,122 @@
+[
+  {
+    "id": 37,
+    "paths": 3,
+    "states": 15,
+    "controls": 1,
+    "max": 0.26,
+    "changedNames": 0,
+    "motion": [],
+    "timing": [],
+    "differences": [],
+    "errors": []
+  },
+  {
+    "id": 38,
+    "paths": 3,
+    "states": 15,
+    "controls": 12,
+    "max": 0.5,
+    "changedNames": 0,
+    "motion": [],
+    "timing": [],
+    "differences": [],
+    "errors": []
+  },
+  {
+    "id": 39,
+    "paths": 4,
+    "states": 19,
+    "controls": 6,
+    "max": 0.02,
+    "changedNames": 0,
+    "motion": [
+      {
+        "name": "Researcher: Competitor pricing – Done, took 11m",
+        "x": 4.37,
+        "width": 0.06
+      },
+      {
+        "name": "Researcher: Customer interviews – Running, 10m",
+        "x": 4.49,
+        "width": 4.69
+      },
+      {
+        "name": "Writer: Draft pricing page – Running, 16m",
+        "x": 4.44,
+        "width": 4.65
+      },
+      {
+        "name": "Reviewer: PR #482 billing – Done, took 10m",
+        "x": 4.37,
+        "width": 0.06
+      },
+      {
+        "name": "Ops: Sync CRM – Failed, 7m",
+        "x": 4.37,
+        "width": 0.04
+      },
+      {
+        "name": "Ops: Rotate API keys – Needs you, 13m",
+        "x": 4.47,
+        "width": 4.67
+      }
+    ],
+    "timing": [],
+    "differences": [],
+    "errors": []
+  },
+  {
+    "id": 40,
+    "paths": 4,
+    "states": 17,
+    "controls": 1,
+    "max": 0.22,
+    "changedNames": 0,
+    "motion": [],
+    "timing": [],
+    "differences": [],
+    "errors": []
+  },
+  {
+    "id": 41,
+    "paths": 3,
+    "states": 19,
+    "controls": 14,
+    "max": 0.42,
+    "changedNames": 1,
+    "motion": [],
+    "timing": [
+      [
+        0,
+        3,
+        "!Escape",
+        "Running · Build",
+        "Running · Plan"
+      ],
+      [
+        0,
+        4,
+        "Checkout",
+        "Running · Build",
+        "Running · Plan"
+      ],
+      [
+        1,
+        3,
+        "Build log",
+        "Running · Build",
+        "Running · Plan"
+      ],
+      [
+        1,
+        4,
+        "!Escape",
+        "Running · Build",
+        "Running · Plan"
+      ]
+    ],
+    "differences": [],
+    "errors": []
+  }
+]
