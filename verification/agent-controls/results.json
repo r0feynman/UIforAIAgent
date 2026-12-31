@@ -1,7 +1,7 @@
 {
   "205": {
     "url": "https://www.affectui.com/screens/agent-guardrails",
-    "when": "2026-12-31T08:00:04.389Z",
+    "when": "2026-12-31T08:06:17.455Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,
@@ -11,16 +11,11 @@
       894,
       558.75
     ],
-    "pixelDifference": 8.59,
+    "pixelDifference": 8.58,
     "controls": 40,
     "maxDelta": 2.74,
     "observations": 46,
-    "changedLabels": [
-      [
-        "Card numbers & IBANs – Redacted before any reply goes out. Redact, 38 caught in the last hour",
-        "Card numbers & IBANs – Redacted before any reply goes out. Redact, 37 caught in the last hour"
-      ]
-    ],
+    "changedLabels": [],
     "checks": {
       "ArrowLeft": "376",
       "Shift+ArrowRight": "328",
@@ -459,7 +454,7 @@
   },
   "212": {
     "url": "https://www.affectui.com/screens/agent-permissions",
-    "when": "2026-12-31T08:00:04.390Z",
+    "when": "2026-12-31T08:06:17.456Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,
@@ -812,7 +807,7 @@
   },
   "217": {
     "url": "https://www.affectui.com/screens/agent-skills",
-    "when": "2026-12-31T08:00:04.390Z",
+    "when": "2026-12-31T08:06:17.456Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,
