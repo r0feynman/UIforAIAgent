@@ -1,0 +1,921 @@
+.xu .arLayout {
+  position: relative;
+  --ar-line: #eee;
+  --ar-bg: #fafafa;
+  --ar-shadow: 0 0 0 1px #0001, 0 1px 3px #0001;
+  & .cwMain {
+    font:
+      11.8px/17px Inter,
+      sans-serif;
+    align-items: stretch;
+    margin-left: 0;
+  }
+  & .cwMain small,
+  & .wtBody :is(.arApproval, .arStep) small {
+    display: block;
+    font-size: 10.9px;
+    line-height: 16px;
+    color: #919191;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+  & .arReopen {
+    position: absolute;
+    top: 17px;
+    right: 14px;
+    color: #777;
+    border: none;
+    display: grid;
+    place-items: center;
+    border-radius: 5px;
+    background: transparent;
+    width: 25px;
+    height: 25px;
+    cursor: pointer;
+    z-index: 4;
+  }
+  & .arReopen:hover {
+    background: #eee;
+  }
+  & .arThread {
+    align-items: center;
+  }
+  & .arThreadTop {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    top: 9px;
+    right: 48px;
+    color: #aaa;
+    z-index: 2;
+    background: #fff;
+    font-size: 11px;
+  }
+  & .cwMain .arThreadTop button {
+    font-size: 11px;
+    color: #888;
+    gap: 5px;
+    height: 25px;
+  }
+  & .arThreadTop i {
+    background: #00bbb1;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+  & .arThreadTop button + button i {
+    background: #fa0;
+  }
+  & .arThread .cwThread {
+    width: min(658px, 100%);
+    max-height: 100%;
+    mask-image: linear-gradient(
+      transparent,
+      #000 22px,
+      #000 calc(100% - 18px),
+      transparent
+    );
+  }
+  & .arThread .cwThread > div {
+    padding: 51px 0 28px;
+    width: calc(100% - 44px);
+  }
+  & .arThread .cwMine {
+    padding: 8px 12px;
+    margin: 21px 0 21px auto;
+  }
+  & .arThread .cwThread p {
+    margin: 10px 0 11px;
+  }
+  & .arBy {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font:
+      500 11.8px/21px Inter,
+      sans-serif;
+    height: 21px;
+  }
+  & .arBy i {
+    color: #b109ff;
+    font: 600 20px/17px Inter;
+  }
+  & .arBy small {
+    color: #bbb;
+    font-weight: 400;
+  }
+  & .arThread .arTools {
+    font-size: 11.5px;
+    color: #888;
+    height: 25px;
+    margin: 10px 0 0 -7px;
+    gap: 8px;
+    padding: 0 8px;
+  }
+  & .arTools b {
+    color: #3c6;
+    font-weight: 400;
+  }
+  & .arTools i {
+    visibility: hidden;
+  }
+  & .arTools:hover i {
+    visibility: visible;
+  }
+  & .arToolLine {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 16px;
+    color: #888;
+  }
+  & .arJob {
+    display: flex;
+    gap: 10px;
+    height: 46px;
+    align-items: center;
+    box-shadow: var(--ar-shadow);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    padding: 0 9px;
+    font:
+      500 11.6px/16px Inter,
+      sans-serif;
+  }
+  & .arJob i {
+    font-size: 15px;
+    color: #ff9900;
+  }
+  & .arJob small {
+    color: #888;
+    font-weight: 400;
+  }
+  & .arJob > small {
+    margin-left: auto;
+    color: #bbb;
+  }
+  & .arJob button {
+    height: 25px;
+    width: 48px;
+    justify-content: center;
+    color: #555;
+    font-weight: 400;
+  }
+  & :is(.wtBody, .arThread) .arFiles {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  & :is(.wtBody, .arThread) .arFiles button {
+    padding: 0 8px;
+    height: 23px;
+    background: #f5f5f5;
+    gap: 6px;
+    font-size: 10.9px;
+    border-radius: 5px;
+  }
+  & .arFiles i {
+    font: 9px Inter;
+  }
+  & .arThread .arAsked {
+    height: 25px;
+    width: 100%;
+    font-size: 11.5px;
+    color: #666;
+  }
+  & .arAsked:before {
+    content: "●";
+    color: #fa0;
+  }
+  & .arThread .cwReply {
+    position: relative;
+  }
+  & .arThread .arStop {
+    position: absolute;
+    bottom: calc(100% + 5px);
+    right: 0;
+    background: #222;
+    color: white;
+    z-index: 2;
+  }
+  & .arDecision {
+    width: min(614px, calc(100% - 42px));
+    border-radius: 16px;
+    box-shadow: var(--ar-shadow);
+    padding: 8px 6px;
+    flex: none;
+    margin-bottom: 13px;
+  }
+  & .arDecision > div:not([role]) {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 10.8px;
+    color: #888;
+    padding: 0 5px;
+    height: 25px;
+  }
+  & .arDecision b {
+    color: #aa5300;
+    background: #ffead5;
+    border-radius: 4px;
+    padding: 0 5px;
+  }
+  & .arDecision strong {
+    font-weight: 500;
+    display: block;
+    padding: 3px 5px 5px;
+    font-size: 12.6px;
+  }
+  & .arDecision button {
+    margin-left: auto;
+    height: 22px;
+    color: #555;
+  }
+  & .arDecision button[role] {
+    width: 100%;
+    height: 40px;
+    font-size: 11.7px;
+    gap: 9px;
+    color: #222;
+    justify-content: flex-start;
+    text-align: left;
+  }
+  & .arDecision span,
+  & .arDecision em {
+    background: #f5f5f5;
+    color: #888;
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 10px;
+    font-style: normal;
+  }
+  & .arDecision em {
+    margin-left: auto;
+  }
+  & .arDecision input {
+    border: none;
+    flex: 1;
+    font: 12px Inter;
+  }
+  & .arTask {
+    padding: 18px;
+    line-height: 20px;
+  }
+  & .arTask button {
+    margin-top: 16px;
+    box-shadow: var(--ar-shadow);
+  }
+  & :is(.arTask, .arStep, .arRequest) dl {
+    display: grid;
+    grid-template-columns: 69px 1fr;
+    row-gap: 8px;
+    margin: 26px 0;
+  }
+  & :is(.arTask, .arStep, .arRequest) dt {
+    color: #888;
+  }
+  & :is(.arTask, .arStep, .arRequest) dd {
+    margin: 0;
+  }
+  & .arBadge,
+  & .arUses i {
+    display: inline-grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    background: #fff;
+    box-shadow: var(--ar-shadow);
+    border-radius: 4px;
+    flex: none;
+    font: 600 11px Inter;
+  }
+  & .arTrace {
+    padding: 15px 18px 8px;
+    overflow: auto;
+    scrollbar-width: none;
+  }
+  & :is(.arTrace, .arStep, .arBoard) > header {
+    display: flex;
+    align-items: center;
+    height: 34px;
+    gap: 8px;
+    flex: none;
+  }
+  & :is(.arTrace, .arStep, .arBoard) > header > b {
+    color: #1681ed;
+    background: #e5f2ff;
+    border-radius: 5px;
+    padding: 1px 7px;
+    font: 500 10.8px/16px Inter;
+    margin-left: auto;
+  }
+  & .arDone {
+    background: #e6f4ec !important;
+    color: #187543 !important;
+  }
+  & .arFail {
+    background: #fff3f0 !important;
+    color: #d54b25 !important;
+  }
+  & .arAsk {
+    background: #fff4e4 !important;
+    color: #cf6200 !important;
+  }
+  & .arTrace > header > button,
+  & .arBoard > header > button:first-of-type {
+    height: 25px;
+    min-width: 62px;
+    justify-content: center;
+    box-shadow: var(--ar-shadow);
+    font-size: 10.8px;
+  }
+  & .arTrace > header > i {
+    width: 21px;
+    height: 21px;
+  }
+  & .arNumbers {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+    margin: 21px 0 19px;
+    font: 500 13.4px/22px Inter;
+  }
+  & .arNumbers > div {
+    border: 1px solid var(--ar-line);
+    border-radius: 11px;
+    height: 58px;
+    padding: 9px 12px;
+  }
+  & .arNumbers small {
+    font-weight: 400;
+  }
+  & .arLegend {
+    display: flex;
+    justify-content: end;
+    gap: 11px;
+    align-items: center;
+    font: 11px/20px Inter;
+    color: #888;
+    height: 20px;
+    flex: none;
+  }
+  & .arLegend i {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    margin-right: 4px;
+  }
+  & .arAxis {
+    margin: 12px 9px 1px 254px;
+    display: flex;
+    justify-content: space-between;
+    flex: none;
+    height: 17px;
+  }
+  & .arAxis small {
+    color: #bbb;
+    font-size: 10px;
+  }
+  & .arChart {
+    position: relative;
+  }
+  & .arChart > button {
+    width: 100%;
+    padding: 0;
+    height: 29px;
+    margin-bottom: 1.65px;
+    gap: 0;
+    text-align: left;
+    border-radius: 8px;
+  }
+  & .arChart > button[aria-current] {
+    background: #f8f8f8;
+  }
+  & .arChart > button > span {
+    display: flex;
+    align-items: center;
+    margin-left: 9px;
+    width: 245px;
+    gap: 6px;
+    position: relative;
+    white-space: nowrap;
+  }
+  & .arChart > button > span + span {
+    margin: 0 9px 0 0;
+    height: 100%;
+    flex: 1;
+    gap: 7px;
+    background-image: linear-gradient(to right, #00000009 1px, transparent 1px);
+    background-size: calc(100% / 7) 100%;
+  }
+  & .arChart > button > span + span i {
+    height: 13px;
+    min-width: 4px;
+    border-radius: 3px;
+    flex: none;
+  }
+  & .arChart small {
+    font-size: 10px;
+    overflow: visible;
+  }
+  & .arBranch {
+    position: absolute;
+    left: 4px;
+    color: #bbb;
+  }
+  & .arPlayhead {
+    position: absolute;
+    top: -2px;
+    bottom: 0;
+    width: 1.5px;
+    background: #2b9dff;
+    pointer-events: none;
+  }
+  & .arPlayhead:before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: -2px;
+    width: 6px;
+    height: 6px;
+    background: inherit;
+    border-radius: 100%;
+  }
+  & .arToast {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 8px 16px;
+    border-radius: 18px;
+    background: #222;
+    color: #fff;
+  }
+  & .arStep {
+    padding: 20px;
+    font: 11.8px/17px Inter;
+  }
+  & .arStep .arBadge {
+    width: 22px;
+    height: 22px;
+  }
+  & .arCopy {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #888;
+    margin: 23px 0 4px;
+    font-size: 11px;
+  }
+  & .arCopy button {
+    font-size: 11px;
+    width: 53px;
+    color: #888;
+    height: 21px;
+  }
+  & :is(.arStep, .arCode) pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: #f7f7f7;
+    border-radius: 9px;
+    padding: 12px;
+    font: 11px/16px monospace;
+    color: #555;
+    margin: 6px 0;
+  }
+  & .arNothing {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    height: 100%;
+    font: 11.8px/18px Inter;
+    color: #888;
+    text-align: center;
+  }
+  & .arNothing b {
+    color: #222;
+    margin-bottom: 5px;
+    font-weight: 500;
+  }
+  & .arNothing i {
+    height: 38px;
+    width: 38px;
+    display: grid;
+    place-items: center;
+    background: #f5f5f5;
+    font-size: 16px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+  }
+  & .arBoard > header {
+    height: 44px;
+    padding: 0 17px;
+    color: #222;
+    position: relative;
+    z-index: 5;
+  }
+  & .arBoard > header > span {
+    color: #888;
+  }
+  & .arBoard > header > b {
+    margin: 0 auto 0 2px;
+    border-radius: 18px;
+  }
+  & .arBoard > header > button:first-of-type {
+    width: 73px;
+    height: 21px;
+  }
+  & .arBoard > header > button:first-of-type:before {
+    content: "⊙";
+    color: #aaa;
+  }
+  & .arBoard > header > button:last-of-type {
+    height: 25px;
+    width: 25px;
+    justify-content: center;
+  }
+  & .arMenu {
+    position: absolute;
+    top: 43px;
+    right: 11px;
+    width: 248px;
+    padding: 7px;
+    background: #fff;
+    box-shadow:
+      0 4px 16px #0002,
+      0 0 0 1px #0001;
+    border-radius: 12px;
+  }
+  & .arMenu button {
+    width: 100%;
+    height: 46px;
+    font-size: 16px;
+  }
+  & .arMenu button:focus {
+    outline: none;
+    background: #f5f5f5;
+  }
+  & .arScroll {
+    overflow: auto;
+    scrollbar-width: none;
+    overscroll-behavior: contain;
+    flex: 1;
+  }
+  & .arScroll > div {
+    max-width: 650px;
+    width: calc(100% - 58px);
+    margin: auto;
+    padding: 20px 0 25px;
+  }
+  & .arScroll > div > small {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    line-height: 20px;
+    height: 20px;
+    padding-left: 4px;
+    font-size: 11.6px;
+  }
+  & .arScroll h2 {
+    margin: 10px 4px 13px;
+    line-height: 28px;
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.5px;
+  }
+  & .arBar {
+    height: 4px;
+    background: #f5f5f5;
+    margin: 0 4px;
+    border-radius: 8px;
+  }
+  & .arBar i {
+    display: block;
+    height: 100%;
+    border-radius: 8px;
+    background: #2689fe;
+    transition: width 0.25s;
+  }
+  & .arUses {
+    margin: 10px 4px;
+    display: flex;
+    align-items: center;
+    color: #888;
+    gap: 6px;
+    height: 19px;
+  }
+  & .arUses i {
+    font: 700 10px Inter;
+    width: 17px;
+    height: 17px;
+  }
+  & .arBoard .arNumbers {
+    margin: 11px 4px 24px;
+  }
+  & .arBoard .arNumbers > div {
+    padding: 0;
+    border: none;
+    height: 40px;
+  }
+  & :is(.arPlan, .arActivity) {
+    background: var(--ar-bg);
+    border-radius: 13px;
+    padding: 13px 14px;
+    margin-bottom: 11px;
+  }
+  & :is(.arPlan, .arActivity) header,
+  & .arPlan footer {
+    display: flex;
+    justify-content: space-between;
+    height: 20px;
+    align-items: center;
+    margin-bottom: 11px;
+  }
+  & .arRow {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    min-height: 47px;
+    padding-top: 2px;
+  }
+  & .arRow > i {
+    display: grid;
+    place-items: center;
+    font: 10px Inter;
+    width: 14px;
+    height: 14px;
+    border-radius: 100%;
+    margin-top: 2px;
+    box-shadow: 0 0 0 1px #0001;
+    background: #fff;
+    color: #888;
+  }
+  & .arRow > i:first-child {
+    position: relative;
+  }
+  & .arRow:not(:nth-last-child(2)) > i:after {
+    position: absolute;
+    content: "";
+    top: 16px;
+    left: 6px;
+    height: 30px;
+    width: 1px;
+    background: #ddd;
+  }
+  & .arRow[data-current="true"] > i {
+    color: #428afe;
+  }
+  & .arRow:has(~ [data-current="true"]) > i {
+    background: #428afe;
+    color: #fff;
+  }
+  & .arRow > small {
+    margin-left: auto;
+  }
+  & .arRow code {
+    font: 10.5px monospace;
+    padding: 1px 4px;
+    background: #eee;
+    color: #555;
+    border-radius: 4px;
+  }
+  & .arRow button {
+    height: 25px;
+    margin-top: 6px;
+    background: white;
+    box-shadow: var(--ar-shadow);
+  }
+  & .arPlan footer {
+    border-top: 1px solid #eee;
+    color: #999;
+    margin: 0;
+    padding-top: 10px;
+    height: 31px;
+  }
+  & .arActivity > div {
+    margin: 0 0 12px 4px;
+  }
+  & .arToolLog {
+    margin: 8px 0 3px 21px;
+  }
+  & .arToolLog > button {
+    height: 29px;
+    margin-left: -5px;
+    font-size: 11.6px;
+    color: #888;
+  }
+  & .arToolLog > div {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: var(--ar-shadow);
+    margin-top: 4px;
+  }
+  & .arToolLog > div > button {
+    width: 100%;
+    height: 39px;
+    padding: 0 11px;
+    color: #666;
+  }
+  & .arToolLog > div > button small {
+    margin-left: auto;
+  }
+  & .arCode {
+    padding: 10px;
+  }
+  & .arApproval {
+    padding: 14px;
+    font: 11.5px/17px Inter;
+  }
+  & .arApproval .arNothing {
+    height: 161px;
+    margin-bottom: 19px;
+  }
+  & .arDraft,
+  & .arRequest {
+    box-shadow: var(--ar-shadow);
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin: 9px 0 17px;
+    position: relative;
+  }
+  & .arDraft > div:first-child {
+    color: #666;
+    font-size: 10.8px;
+  }
+  & .arDraft p {
+    margin: 5px 0 13px;
+    line-height: 19px;
+  }
+  & .arDraft [role="button"] {
+    cursor: pointer;
+  }
+  & .arDraft del {
+    background: #fff1f0;
+    color: #888;
+    text-decoration-color: #ef7560;
+  }
+  & .arDraft ins {
+    background: #ebf9f0;
+    text-decoration: none;
+  }
+  & .arApproval footer,
+  & .arDraft > div[role] {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: end;
+  }
+  & .arDraft > div[role] {
+    position: absolute;
+    top: 2px;
+    left: 4px;
+    padding: 4px;
+    background: white;
+    border-radius: 7px;
+    box-shadow: var(--ar-shadow);
+  }
+  & .arApproval footer b {
+    margin-right: auto;
+    font-weight: 500;
+    background: #eee;
+    border-radius: 5px;
+    padding: 0 6px;
+  }
+  & .arApproval button {
+    box-shadow: var(--ar-shadow);
+    padding: 0 9px;
+    height: 23px;
+    border-radius: 5px;
+    font-size: 11.3px;
+  }
+  & .arApproval footer button:last-child {
+    background: #222;
+    color: #fff;
+  }
+  & .arDraft footer {
+    border-top: 1px solid #eee;
+    padding-top: 8px;
+  }
+  & .arApproval .arFiles {
+    margin-top: 8px;
+  }
+  & .arApproval .arFiles button {
+    box-shadow: none;
+  }
+  & .arRequest {
+    border: 1px solid #ffdfbc;
+    margin: 0 0 17px;
+    padding: 13px;
+  }
+  & .arRequest b {
+    float: right;
+    font-weight: 500;
+    color: #e67600;
+  }
+  & .arRequest strong {
+    display: block;
+    margin-top: 10px;
+    font-weight: 500;
+  }
+  & .arRequest dl {
+    background: #fafafa;
+    padding: 9px;
+    border-radius: 8px;
+    grid-template-columns: 85px 1fr;
+    margin: 10px 0;
+    row-gap: 5px;
+  }
+  & .arRequest footer button {
+    height: 25px;
+    min-width: 50px;
+    justify-content: center;
+  }
+  & .arRequest footer button:last-child {
+    width: 83px;
+  }
+}
+.xu .wtLayout.arLayout.cwLayout {
+  background: #f8f8f8;
+  & .xnav.standardNav {
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    height: 100% !important;
+    width: 100% !important;
+  }
+  & .arThreadTop {
+    right: 51px;
+  }
+  & .arThreadTop button {
+    width: 77px;
+  }
+  & .arThreadTop button + button {
+    width: 84px;
+  }
+  & .arThread .arTools {
+    min-width: 143px;
+  }
+  & .arChart > button {
+    padding: 0;
+    gap: 0;
+  }
+  & .arCopy {
+    margin-right: -5px;
+  }
+  & .arThread .cwMine {
+    margin-top: 23px;
+  }
+  & .arThread .cwMine:first-child {
+    margin-top: 0;
+  }
+}
+.xu .arLayout.cwLayout {
+  & .arBoard > header {
+    padding-right: 10px;
+    gap: 6px;
+  }
+  & .arBoard:has(+ .arReopen) > header,
+  & .arTrace:has(+ .arReopen) > header {
+    padding-right: 49px;
+  }
+  & .arReopen {
+    z-index: 8;
+  }
+  & .arDraft p {
+    margin-top: 8px;
+    letter-spacing: 0;
+  }
+  & .arDraft :is(del, ins) {
+    padding: 0 3px;
+    border-radius: 3px;
+  }
+  & .arDraft footer {
+    margin-right: -4px;
+  }
+  & .arDraft {
+    padding: 10px 13px 8px;
+  }
+  & .arToolLog > button {
+    min-width: 170px;
+  }
+  & .arDecision button label {
+    cursor: pointer;
+  }
+  & .arBoard .arActivity .arToolLog > div > button {
+    padding-left: 11px;
+  }
+  & .arTrace > header {
+    min-height: 34px;
+  }
+}
+.xu .arLayout.cwLayout .arDraft p {
+  font-size: 11.35px;
+  letter-spacing: -0.035px;
+  margin-right: -2px;
+}
+.xu .arLayout.cwLayout .arDraft :is(del, ins) {
+  padding: 0 2.5px;
+}

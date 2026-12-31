@@ -23654,6 +23654,7 @@ function DeskBody({ i, v, S }) {
   );
 }
 import { Workload, Executions } from "./operations";
+import { AgentRuns } from "./agent-runs";
 function Screen({ i }) {
   const [theme, Theme] = state(0),
     [right, U] = state(true),
@@ -23680,6 +23681,16 @@ function Screen({ i }) {
           <WorkspaceRail i={i} page={page} P={P} narrow={narrow} N={N}
             theme={theme} Theme={Theme} currentFolder={folder} selectFolder={select} />
         )} />
+      </R>
+    );
+  if ([214, 215, 220].includes(i) && i === page)
+    return (
+      <R c={"xdesktop wtLayout sharedShell cwLayout arLayout layout236 layout" + i +
+          (theme === 2 ? " insideDark" : theme === 1 ? " insideLight" : "")}
+        onKeyDown={e => { if (e.key === "Escape") e.stopPropagation(); }}>
+        <WorkspaceRail i={i} page={page} narrow={narrow} N={N} theme={theme} Theme={Theme} P={P} />
+        <AgentRuns id={i} Composer={Composer} ToolEditor={ToolEditor}
+          ToolStart={ToolStart} ResizeHandle={ResizeHandle} G={G} />
       </R>
     );
   if ([200, 201, 202, 237].includes(i) && i === page) {

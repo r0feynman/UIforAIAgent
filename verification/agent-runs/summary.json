@@ -1,0 +1,26 @@
+[
+  {
+    "id": 214,
+    "states": 23,
+    "matched": 39,
+    "max": 1.53,
+    "errors": [],
+    "differences": []
+  },
+  {
+    "id": 215,
+    "states": 41,
+    "matched": 38,
+    "max": 2.48,
+    "errors": [],
+    "differences": []
+  },
+  {
+    "id": 220,
+    "states": 40,
+    "matched": 24,
+    "max": 2.11,
+    "errors": [],
+    "differences": []
+  }
+]
