@@ -58,8 +58,6 @@ function Options({ items, selected, select }) {
               ArrowDown: (i + 1) % 3,
               ArrowLeft: (i + 2) % 3,
               ArrowUp: (i + 2) % 3,
-              Home: 0,
-              End: 2,
             }[e.key];
             if (next == null) return;
             e.preventDefault();
@@ -100,6 +98,7 @@ function Dashboard({
       <div
         className="obDesk"
         data-landing={step === 2}
+        data-step={step}
         data-site={step === 0 && !sites.length}
         style={{ transform: "translateY(" + offset + "px)" }}
       >
@@ -267,20 +266,24 @@ export function Welcome({ i }) {
   }
   useEffect(() => {
     if (step === 3) {
-      let t = setTimeout(() => setLive(true), 850);
+      let t = setTimeout(() => setLive(true), 1300);
       return () => clearTimeout(t);
     }
     if (step > 1) return;
     const sample = site ? "northwind.com" : "Northwind Co.",
-      delay = site ? 420 : 590;
+      delay = site ? 900 : 1100,
+      interval = site ? 103 : 108;
     timers.current = Array.from(sample, (_, j) =>
-      setTimeout(() => setDraft(sample.slice(0, j + 1)), delay + j * 100),
+      setTimeout(() => setDraft(sample.slice(0, j + 1)), delay + j * interval),
     );
     timers.current.push(
-      setTimeout(() => {
-        setEntries((list) => [...list, sample]);
-        setDraft("");
-      }, delay + 1900),
+      setTimeout(
+        () => {
+          setEntries((list) => [...list, sample]);
+          setDraft("");
+        },
+        delay + (sample.length - 1) * interval + 700,
+      ),
     );
     return stop;
   }, [step]);

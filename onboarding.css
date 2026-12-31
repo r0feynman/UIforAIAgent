@@ -362,8 +362,9 @@
     overflow: hidden;
     mask-image: linear-gradient(transparent, #000 3%, #000 67%, transparent);
   }
-  & .obDesk[data-landing="true"] {
-    animation: obLand 1100ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  & .obDesk:not([data-step="3"]) {
+    --obDistance: 138px;
+    animation: obLand 1100ms cubic-bezier(0.22, 1, 0.36, 1) 700ms both;
   }
   & .obDesk[data-site="true"] {
     & .obStats:first-of-type,
@@ -618,7 +619,7 @@
 
 @keyframes obLand {
   from {
-    translate: 0 615px;
+    translate: 0 var(--obDistance);
   }
   to {
     translate: 0 0;
@@ -693,4 +694,11 @@
   .xu .obFrame *::before {
     animation: none !important;
   }
+}
+
+.xu .obFrame .obDesk[data-step="2"]:not([data-step="3"]) {
+  --obDistance: 983px;
+}
+.xu .obFrame .obDesk[data-step="0"]:not([data-step="3"]) {
+  --obDistance: 422px;
 }
