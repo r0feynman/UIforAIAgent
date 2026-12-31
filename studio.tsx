@@ -7476,7 +7476,7 @@ function CompLogo({ j }) {
   return (
     <span className="cpLogo">
       {b >= 0 ? (
-        <Brand n={b} z={11} />
+        <Brand n={b} z={11} decorative />
       ) : (
         <G n={[0, 0, 0, 22, 1, 8, 4, 2, 29, 0, 10, 0, 0, 14][j]} z={11} />
       )}
@@ -7723,7 +7723,7 @@ function Compaction() {
           )}
           <strong>{Math.round(amount / 2000)}%</strong>
         </div>
-        <div className="cpTrack">
+        <div style={{height:16,margin:"12px 0 -4px",padding:"4px 0"}} role="meter" aria-label="Context used" aria-valuemin={0} aria-valuenow={Math.round(amount)} aria-valuemax={200000}><div className="cpTrack" style={{margin:0}}>
           {items.map((r, j) => (
             <span
               key={r.id}
@@ -7756,7 +7756,7 @@ function Compaction() {
           ))}
           <i />
         </div>
-        <div className="cpMeta">
+        </div><div className="cpMeta">
           <span>
             <b>{compFmt(amount)}</b> of 200K
           </span>
@@ -9885,7 +9885,7 @@ function ChannelBreakdown() {
         if (e.key === "Escape") e.stopPropagation();
       }}
     >
-      <div className="cbCard" {...tour}>
+      <div className="cbCard" role="group" {...tour}>
         <div className="cbHeading">
           Revenue by channel
           <MetricModes
@@ -10921,7 +10921,7 @@ function ReviewComments() {
         className="commentPanel"
         ref={panel}
         onKeyDown={(e) => {
-          if (e.key === "Escape") e.stopPropagation();
+          if (e.key === "Escape") {e.stopPropagation();M(false)}
         }}
       >
         <div className="commentBar">
@@ -10938,7 +10938,7 @@ function ReviewComments() {
           </button>
         </div>
         <div className="commentControls">
-          <div role="tablist" aria-label="Comment filters">
+          <div role="tablist" aria-label="Filter comments">
             {["All", "Questions", "Edits"].map((s, j) => (
               <button
                 key={s}
@@ -11002,7 +11002,7 @@ function ReviewComments() {
                 className={"commentItem" + (n.done ? " resolved" : "")}
               >
                 <div className="commentPerson">
-                  <Face n={n.id} z={20} />
+                  <img src={portrait(n.id%3)} width="20" height="20" alt="" style={{borderRadius:"50%"}}/>
                   <b>{n.author}</b>
                   <time>
                     {n.age === "just now"
@@ -11062,7 +11062,7 @@ function ReviewComments() {
           </div>
         </div>
         <div className="commentEntry">
-          <Face n={5} z={20} />
+          <img src={portrait(2)} width="20" height="20" alt="" style={{borderRadius:"50%"}}/>
           <input
             aria-label="Add a comment"
             placeholder="Add a comment or /edit…"
@@ -12077,7 +12077,7 @@ function Frame({ index, clean, big }) {
     rail = big && [1, 4, 12, 14, 17].includes(index),
     el = useRef(null),
     inner = useRef(null);
-  const base = [73,74,76,80].includes(index)?894:index===69 ? 636 : index===70 ? 656 : index===72 ? 796 : index===66 ? 456 : rail ? 760 : index>=20&&index<=30 ? 894 : [
+  const base = [81,83,85,86,87].includes(index)?894:[73,74,76,80].includes(index)?894:index===69 ? 636 : index===70 ? 656 : index===72 ? 796 : index===66 ? 456 : rail ? 760 : index>=20&&index<=30 ? 894 : [
     32, 33, 34, 35, 36,
     0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 15, 18, 19, 31, 37, 38, 41, 42, 44, 48,
     52, 53, 54, 59, 60, 65, 67, 68, 71, 75, 77, 78, 79, 82, 84, 88, 96, 116,
@@ -12205,7 +12205,12 @@ import { AgentFinder } from "./agents-finder";
 import { AgentHandoff } from "./agents-handoff";
 import { AgentStatus } from "./agents-status";
 import { AgentsTrace } from "./agents-trace";
+import {ConflictRadar,Confidence,WebAssistant,CommitTrail,CommandPalette} from "./examples/agent-widgets";
 export function Preview({ i, clean = true }) {
+  if(i===87)return <ConflictRadar/>;
+  if(i===85)return <WebAssistant/>;
+  if(i===83)return <CommitTrail/>;
+  if(i===81)return <CommandPalette Brand={Brand}/>;
   if(i===33||i===35)return <AgentHandoff i={i}/>;
   if([32,34,36].includes(i))return <AgentStatus i={i}/>;
   if(i===29||i===30)return <AgentsTrace i={i}/>;
@@ -12250,7 +12255,7 @@ export function Preview({ i, clean = true }) {
   if (i === 59) return <SupportQueue />;
   if (i === 48) return <BoardPlan />;
   if (i === 2 || insightIds.includes(i)) return <AgentInsights i={i} />;
-  if (i === 86) return <Gate />;
+  if (i === 86) return <Confidence Brand={Brand}/>;
   if (i === 175) return <QuillChat />;
   if (i === 166) return <AccessMap />;
   if (i === 171) return <SpendTrend />;
@@ -17632,7 +17637,7 @@ function MetricModes({
 }) {
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   return (
-    <div className="mdModes" role="radiogroup">
+    <div className="mdModes" role="radiogroup" aria-label={labels===channelPeriods?"Period":undefined}>
       {labels.map((name, j) => (
         <button
           role="radio"

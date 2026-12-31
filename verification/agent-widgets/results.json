@@ -1,0 +1,1082 @@
+{
+  "81": {
+    "url": "https://www.affectui.com/components/command-menu",
+    "when": "2026-12-31T08:58:07.458Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      536
+    ],
+    "pixelDifference": 6.8,
+    "controls": 22,
+    "maxDelta": 0,
+    "observations": 12,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "initial": 16,
+      "ArrowDown": "AskassistantSummaries,drafts,answers⌘2",
+      "Tab": "Postanupdate#team-updates",
+      "Shift+Tab": "WriteanemailGmail⌘1",
+      "End": "WriteanemailGmail⌘1",
+      "ArrowUp": "Help&feedback?",
+      "meeting": [
+        3,
+        "Askassistantabout“meeting”"
+      ],
+      "team": [
+        3,
+        "Askassistantabout“team”"
+      ],
+      "files": [
+        2,
+        "Askassistantabout“files”"
+      ],
+      "zzzz": [
+        1,
+        "Askassistantabout“zzzz”"
+      ],
+      "reset": "",
+      "shortcut": true
+    },
+    "geometry": [
+      [
+        "Command",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Commands",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Suggestions",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Write an email Gmail ⌘ 1",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Ask assistant Summaries, drafts, answers ⌘ 2",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Create a task ClickUp ⌘ 3",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Add contact to CRM HubSpot ⌘ 4",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Schedule a meeting Google Calendar ⌘ 5",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Share",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Post an update #team-updates",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Save as page Notion · Meeting notes",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "General",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "New document N",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Invite teammates I",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Upload files U",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Switch to dark mode ⇧ D",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Go to",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Home G H",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Inbox G I",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Reports G R",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Settings G S",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Help & feedback ?",
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "82": {
+    "url": "https://www.affectui.com/components/comments-panel",
+    "when": "2026-12-31T08:58:07.459Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      520
+    ],
+    "pixelDifference": 5.23,
+    "controls": 15,
+    "maxDelta": 2.75,
+    "observations": 11,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "questions": 2,
+      "active": "Questions",
+      "oldest": true,
+      "order": true,
+      "posted": true,
+      "clear": "",
+      "busy": true,
+      "done": true,
+      "undo": false,
+      "resolved": true,
+      "reopen": false
+    },
+    "geometry": [
+      [
+        "Close comments",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Filter comments",
+        0,
+        0,
+        2.75,
+        0
+      ],
+      [
+        "All",
+        0,
+        0,
+        0.71,
+        0
+      ],
+      [
+        "Questions",
+        0.71,
+        0,
+        -0.67,
+        0
+      ],
+      [
+        "Edits 2",
+        0.05,
+        0,
+        2.7,
+        0
+      ],
+      [
+        "Sort comments",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Resolve comment",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Run edit",
+        0,
+        0,
+        -1.05,
+        0
+      ],
+      [
+        "Resolve comment",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Resolve comment",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Resolve comment",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Run edit",
+        0,
+        0,
+        -1.05,
+        0
+      ],
+      [
+        "Resolve comment",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Add a comment",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Send comment",
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "83": {
+    "url": "https://www.affectui.com/components/commit-trail",
+    "when": "2026-12-31T09:01:30.648Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      620
+    ],
+    "pixelDifference": 3.5,
+    "controls": 18,
+    "maxDelta": 0.42,
+    "observations": 13,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "details": "true",
+      "hash": true,
+      "ArrowDown": "Merge in",
+      "End": "Merge ta",
+      "Home": "Bump ver",
+      "close": "false",
+      "fold": "false",
+      "menuArrowDown": "invoice-pdf",
+      "menuEnd": "tax-rates",
+      "menuHome": "main",
+      "invoice": true,
+      "selected": "Switch branch: invoice-pdf",
+      "tax": true
+    },
+    "geometry": [
+      [
+        "Switch branch: main",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Bump version in package.json – Mara Lind Release 26m",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Copy hash",
+        0.42,
+        0,
+        0,
+        0
+      ],
+      [
+        "Merge invoice-pdf into main – Tomás Reyes , 3 commits 38m",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Render line items as a PDF table – Claude 41m",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Copy hash",
+        0.42,
+        0,
+        0,
+        0
+      ],
+      [
+        "Embed fonts in invoice exports – Tomás Reyes with Claude 43m",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Copy hash",
+        0.42,
+        0,
+        0,
+        0
+      ],
+      [
+        "Add the PDF route in routes.ts – Tomás Reyes 46m",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Copy hash",
+        0.42,
+        0,
+        0,
+        0
+      ],
+      [
+        "Fix rounding in proration.ts – Kai Brandt Fix 44m",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Copy hash",
+        0.42,
+        0,
+        0,
+        0
+      ],
+      [
+        "Merge tax-rates into main – Yuki Sato , 2 commits 48m",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Cache tax rates per region – Claude 51m",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Copy hash",
+        0.42,
+        0,
+        0,
+        0
+      ],
+      [
+        "Look up VAT by billing address – Yuki Sato 56m",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Copy hash",
+        0.42,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "84": {
+    "url": "https://www.affectui.com/components/compact-breakdown",
+    "when": "2026-12-31T09:00:09.974Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      480
+    ],
+    "pixelDifference": 4.39,
+    "controls": 10,
+    "maxDelta": 0.42,
+    "observations": 10,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "week": true,
+      "ArrowRight": "30d",
+      "ArrowRight amount": "$57,600",
+      "End": "90d",
+      "End amount": "$164,200",
+      "Home": "7d",
+      "Home amount": "$13,590",
+      "ArrowLeft": "90d",
+      "ArrowLeft amount": "$164,200",
+      "hover": false
+    },
+    "geometry": [
+      [
+        "Revenue by channel 7d 30d 90d $13,590 12.4% Total revenue Total revenue: $13,590, up 12.4% against t",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Period",
+        0.02,
+        0,
+        -0.02,
+        0
+      ],
+      [
+        "7d",
+        0.02,
+        0,
+        0.19,
+        0
+      ],
+      [
+        "30d",
+        -0.3,
+        0,
+        0.42,
+        0
+      ],
+      [
+        "90d",
+        -0.38,
+        0,
+        0.37,
+        0
+      ],
+      [
+        "Direct $4,820 35%",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Organic search $3,910 29%",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Referrals $2,240 16%",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Social $1,680 12%",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Email $940 7%",
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "85": {
+    "url": "https://www.affectui.com/components/computer-use",
+    "when": "2026-12-31T09:01:30.649Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      520
+    ],
+    "pixelDifference": 7,
+    "controls": 6,
+    "maxDelta": 0.53,
+    "observations": 12,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "paused": "You'reincontrol",
+      "focus": "Hand back",
+      "added": true,
+      "removed": false,
+      "name": "Fieldnote Assistant",
+      "voice": "true",
+      "tone": "true",
+      "length": "true",
+      "summary": true,
+      "restart": "Working",
+      "completed": true,
+      "replay": true
+    },
+    "geometry": [
+      [
+        "Working",
+        -0.09,
+        0,
+        0.09,
+        0
+      ],
+      [
+        "Step 1 of 3",
+        0.53,
+        0.31,
+        -0.37,
+        0.21
+      ],
+      [
+        "Company name",
+        -0.42,
+        0.36,
+        -0.4,
+        -0.22
+      ],
+      [
+        "Add name",
+        -0.39,
+        0.09,
+        0.24,
+        0.32
+      ],
+      [
+        "Continue",
+        0.27,
+        0.09,
+        0.26,
+        0.32
+      ],
+      [
+        "Take over",
+        -0.14,
+        0,
+        0.14,
+        0
+      ]
+    ]
+  },
+  "86": {
+    "url": "https://www.affectui.com/components/confidence-gate",
+    "when": "2026-12-31T09:03:50.639Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      520
+    ],
+    "pixelDifference": 6.13,
+    "controls": 1,
+    "maxDelta": 0.55,
+    "observations": 10,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "start": "0.85",
+      "initial rate": true,
+      "ArrowRight": "0.86",
+      "PageUp": "0.91",
+      "End": "1",
+      "Home": "0.5",
+      "ArrowLeft": "0.5",
+      "automated": true,
+      "gated": true,
+      "new mail": true
+    },
+    "geometry": [
+      [
+        "Threshold – decisions at or above it run on their own",
+        0.48,
+        0,
+        -0.55,
+        0
+      ]
+    ]
+  },
+  "87": {
+    "url": "https://www.affectui.com/components/conflict-radar",
+    "when": "2026-12-31T09:04:03.051Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      600
+    ],
+    "pixelDifference": 5.32,
+    "controls": 37,
+    "maxDelta": 0,
+    "observations": 10,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "initial": true,
+      "first": true,
+      "file": true,
+      "options": 3,
+      "retry": true,
+      "tests": true,
+      "second": true,
+      "kept": "true",
+      "merge": true,
+      "post merge": true
+    },
+    "geometry": [
+      [
+        "Waiting for 3 agents",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Files by agent",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "File Changed Conflict Kept Checkout , working Checkout Working Opus 5.5 · fix/flaky-checkout 0 Files",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "File Changed Conflict Kept",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Checkout , working Checkout Working Opus 5.5 · fix/flaky-checkout 0 Files 0 Conflicts 0 Kept",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Stripe v2 , working Stripe v2 Working GPT-5 · chore/stripe-v2 1 File 0 Conflicts 0 Kept",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Retries , working Retries Working Grok 4 · feat/payment-retry 0 Files 0 Conflicts 0 Kept",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "src/checkout/ payment.ts",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "src/checkout/ payment.ts",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "src/checkout/ receipt.tsx",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "src/checkout/ receipt.tsx",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "tests/ checkout.spec.ts",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "tests/ checkout.spec.ts",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "src/lib/ stripe.ts Stripe v2 Writing… Lines 1–120",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "src/lib/ stripe.ts",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Stripe v2 Writing… Lines 1–120",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "src/lib/ retry.ts",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "src/lib/ retry.ts",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "package.json",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "package.json",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "88": {
+    "url": "https://www.affectui.com/components/context-compaction",
+    "when": "2026-12-31T09:01:30.665Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      640
+    ],
+    "pixelDifference": 2.34,
+    "controls": 5,
+    "maxDelta": 0.5,
+    "observations": 8,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "max": "200000",
+      "start": true,
+      "home": "System prompt, System prompt, 3.2K tokens",
+      "tools": "Tool definitions, 14 tools, 9.8K tokens",
+      "closed": "false",
+      "accumulated": true,
+      "busy": true,
+      "summary": true
+    },
+    "geometry": [
+      [
+        "Context used",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "System prompt, System prompt, 3.2K tokens",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Tool definitions, 14 tools, 9.8K tokens",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Compact now",
+        0,
+        0.5,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  }
+}

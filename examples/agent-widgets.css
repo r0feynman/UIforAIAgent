@@ -1,0 +1,1059 @@
+.xu .agWidget {
+  position: relative;
+  margin: auto;
+  background: var(--card);
+  color: var(--ink);
+  font: 400 13px/1.45 Inter;
+  letter-spacing: 0;
+  border-radius: 12px;
+  box-shadow:
+    0 0 0 1px #8882,
+    0 1px 2px #0001;
+  --awmuted: #8c8c8c;
+  --awline: #8882;
+  --awtint: #8881;
+}
+.xu .agWidget button,
+.xu .agWidget input {
+  font: inherit;
+  color: inherit;
+  background: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: none;
+  border: 0;
+  padding: 0;
+  min-height: 0;
+  border-radius: 6px;
+}
+.xu .agWidget button {
+  cursor: pointer;
+}
+.xu .agWidget button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+.xu .agWidget button:hover {
+  background: var(--awtint);
+}
+.xu .agWidget button:focus-visible {
+  outline: 2px solid #008bff99;
+}
+.xu .agWidget header,
+.xu .agWidget footer {
+  display: flex;
+  align-items: center;
+}
+.xu .agCommands {
+  width: 600px;
+  height: 448px;
+  top: 4px;
+  box-shadow:
+    0 0 0 1px #8882,
+    0 11px 22px -10px #0002;
+}
+.xu .agCommands[data-dark="true"] {
+  background: #28282b;
+  color: #fff;
+}
+.xu .agCommands header {
+  height: 48px;
+  border-bottom: 1px solid var(--awline);
+  padding: 0 12px 0 16px;
+}
+.xu .agCommands header i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid #888;
+  position: relative;
+  margin-right: 15px;
+}
+.xu .agCommands header i:before {
+  content: "";
+  width: 5px;
+  position: absolute;
+  transform: rotate(45deg);
+  right: -3px;
+  bottom: -1px;
+  border-top: 1px solid #888;
+}
+.xu .agCommands header input {
+  width: 512px;
+  height: 20px;
+  outline: 0;
+}
+.xu .agCommands header input::placeholder {
+  color: #bcbcbc;
+}
+.xu .agCommands header kbd {
+  margin-left: auto;
+}
+.xu .agCommands header kbd:before {
+  content: "↵";
+}
+.xu .agCommands [role="listbox"] {
+  height: 360px;
+  overflow: auto;
+  scrollbar-width: none;
+  padding: 0 4px;
+}
+.xu .agCommands [role="group"] small {
+  display: block;
+  height: 30px;
+  padding: 11px 0 0 8px;
+  color: var(--awmuted);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.xu .agCommands [role="option"] {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.xu .agCommands [aria-selected="true"] {
+  background: #8882;
+}
+.xu .agCommands [role="option"] i {
+  width: 20px;
+  height: 20px;
+  margin-right: 10px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  font-style: normal;
+  color: #579afe;
+}
+.xu .agCommands [role="option"] i:not(:empty),
+.xu .agCommands [role="option"] i:not([data-glyph=""]) {
+  box-shadow: 0 0 0 1px #8882;
+  background: var(--card);
+}
+.xu .agCommands [role="option"] i:empty:before {
+  content: attr(data-glyph);
+}
+.xu .agCommands [role="option"] i:empty[data-glyph=""]:before {
+  content: "◇";
+  color: #888;
+}
+.xu .agCommands em {
+  font-style: normal;
+  margin: 0 auto 0 8px;
+  color: var(--awmuted);
+}
+.xu .agCommands kbd {
+  border: 1px solid var(--awline);
+  border-radius: 4px;
+  font: 400 11px/18px Inter;
+  min-width: 20px;
+  padding: 0 4px;
+  color: var(--awmuted);
+  text-align: center;
+  margin-left: 2px;
+}
+.xu .agCommands footer {
+  height: 40px;
+  color: var(--awmuted);
+  border-top: 1px solid var(--awline);
+  font-size: 12px;
+  padding: 0 12px;
+}
+.xu .agCommands footer span {
+  flex: 1;
+}
+.xu .agCommands footer kbd:first-child,
+.xu .agCommands footer kbd:last-child {
+  margin-right: 6px;
+}
+.xu .agWidget .awHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.xu .awTrail {
+  width: 440px;
+  padding: 12px 8px 10px;
+  max-height: 458px;
+  overflow: auto;
+  scrollbar-width: none;
+}
+.xu .awTrail header {
+  height: 20px;
+  padding: 0 8px;
+  margin-bottom: 8px;
+  justify-content: space-between;
+}
+.xu .awTrail small {
+  color: var(--awmuted);
+  font-size: 12px;
+}
+.xu .awTrail header > button {
+  height: 20px;
+  gap: 6px;
+  font-weight: 500;
+}
+.xu .awTrail header > button:after {
+  content: "";
+  border-right: 1px solid #bbb;
+  border-bottom: 1px solid #bbb;
+  rotate: 45deg;
+  width: 5px;
+  height: 5px;
+  margin: 0 3px 3px 1px;
+}
+.xu .awTrail [role="menu"] {
+  position: absolute;
+  left: 12px;
+  top: 36px;
+  z-index: 2;
+  padding: 5px;
+  background: var(--card);
+  border-radius: 9px;
+  box-shadow:
+    0 0 1px #888,
+    0 6px 20px #0002;
+}
+.xu .awTrail [role="menu"] button {
+  justify-content: flex-start;
+  width: 145px;
+  min-height: 30px;
+  padding: 0 8px;
+}
+.xu .awTrail [role="menu"] button:focus {
+  background: var(--awtint);
+  outline: 0;
+}
+.xu .awTrail [role="menu"] [aria-checked="true"]:after {
+  content: "✓";
+  margin-left: auto;
+}
+.xu .awTrailEntry {
+  position: relative;
+  color: var(--awmuted);
+}
+.xu .awTrailEntry:before,
+.xu .awChildren:before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  width: 1.5px;
+  top: 0;
+  bottom: 0;
+  background: #0796ff;
+}
+.xu .awTrailEntry:nth-child(2):before {
+  top: 16px;
+}
+.xu .awTrailEntry > button,
+.xu .awIncoming {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  position: relative;
+  width: 100%;
+  height: 32px;
+  padding: 0 8px 0 40px;
+  color: #666;
+  text-align: left;
+}
+.xu .awTrailEntry > button > i {
+  position: absolute;
+  left: 9px;
+  top: 8px;
+  width: 16px;
+  height: 16px;
+  background: #e2f3ff;
+  border-radius: 50%;
+  color: #0796ff;
+}
+.xu .awTrailEntry > button > i:after {
+  content: "✓";
+  display: grid;
+  place-items: center;
+  font: bold 10px/16px Inter;
+}
+.xu .awTrailEntry code,
+.xu .awIncoming code {
+  font: 11px/15px monospace;
+  padding: 1px 4px;
+  background: var(--awtint);
+  border-radius: 5px;
+}
+.xu .awTrailEntry button code:before {
+  content: "◇ ";
+  color: #bbb;
+}
+.xu .awTrailEntry time,
+.xu .awIncoming small {
+  margin-left: auto;
+  color: #bbb;
+  font-size: 12px;
+}
+.xu .awTrailEntry .awBadge {
+  margin-left: auto;
+  font-size: 11px;
+  padding: 2px 6px;
+  color: #fc3491;
+  background: #fb309122;
+  border-radius: 5px;
+}
+.xu .awTrailEntry .awBadge[data-tag="Fix"] {
+  color: #f80;
+  background: #ff88001a;
+}
+.xu .awTrailEntry .awBadge + time {
+  margin-left: 14px;
+}
+.xu .awTrail .awFold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 300ms;
+}
+.xu .awTrail .awFold > div {
+  overflow: hidden;
+}
+.xu .awTrail .awFold[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.xu .awTrail .awChildren {
+  position: relative;
+  padding: 2px 0 14px;
+}
+.xu .awTrail .awChildren:before {
+  background: none;
+  width: 13px;
+  border: solid #0796ff;
+  border-width: 1px 2px 1px 0;
+  border-radius: 0 12px 12px 0;
+}
+.xu .awTrailEntry[data-child="true"]:before,
+.xu .awTrailEntry[data-child="true"] > button > i:after {
+  display: none;
+}
+.xu .awTrailEntry[data-child="true"] > button {
+  height: 24px;
+  font-size: 12px;
+  color: var(--awmuted);
+  padding-left: 46px;
+}
+.xu .awTrailEntry[data-child="true"] > button > i {
+  width: 5px;
+  height: 5px;
+  top: 10px;
+  left: 27px;
+  background: #0796ff;
+}
+.xu .awTrailEntry section {
+  padding: 5px 10px 10px 40px;
+  font-size: 12px;
+}
+.xu .awTrailEntry[data-child="true"] section {
+  padding-left: 46px;
+}
+.xu .awTrailEntry section > div {
+  height: 20px;
+  display: flex;
+  align-items: center;
+}
+.xu .awTrailEntry section > div + div {
+  height: 24px;
+  gap: 4px;
+}
+.xu .awTrailEntry section code {
+  width: 49px;
+  padding: 0;
+}
+.xu .awTrailEntry section button {
+  width: 24px;
+  height: 24px;
+}
+.xu .awTrailEntry section button:before {
+  content: "⧉";
+}
+.xu .awTrailEntry section span {
+  color: #16b978;
+}
+.xu .awTrailEntry section em {
+  color: #ea5568;
+  font-style: normal;
+}
+.xu .awTrail > div[role="status"] {
+  margin-top: 14px;
+}
+.xu .awFold[data-open="false"] .awChildren {
+  top: -4px;
+}
+.xu .awBrowser {
+  width: 600px;
+  height: 416px;
+  padding: 14px;
+}
+.xu .awBrowser header {
+  height: 20px;
+  gap: 8px;
+  font-weight: 500;
+}
+.xu .awBrowser header:before {
+  content: "⁙";
+  width: 18px;
+  text-align: center;
+  color: #438bfd;
+  font-size: 20px;
+}
+.xu .awBrowser header small {
+  color: #888;
+  font-size: 12px;
+  font-weight: 400;
+}
+.xu .awBrowser header small:before {
+  content: "✺";
+  color: #df866d;
+  margin-right: 5px;
+}
+.xu .awBrowser header span {
+  margin-left: auto;
+  background: #e1f0ff;
+  color: #0670df;
+  padding: 0 6px;
+  font: 400 11px/20px Inter;
+  border-radius: 6px;
+  min-width: 75px;
+  text-align: center;
+}
+.xu .awBrowser header span[data-done="true"] {
+  color: green;
+  background: #e8fff1;
+}
+.xu .awBrowser header span:before {
+  content: "◔";
+  margin-right: 5px;
+}
+.xu .awBrowser section {
+  position: relative;
+  overflow: hidden;
+  margin: 12px 0;
+  height: 308px;
+  box-shadow:
+    0 0 0 1px #8882,
+    0 2px 9px #8881;
+  border-radius: 6px;
+}
+.xu .awBrowser .awAddress {
+  height: 22px;
+  text-align: center;
+  background: #8881;
+  border-bottom: 1px solid #8882;
+  font: 400 10px/16px Inter;
+  color: #999;
+  padding: 3px 60px;
+}
+.xu .awBrowser .awAddress span {
+  display: block;
+  background: var(--card);
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px #8882;
+}
+.xu .awBrowser .awAddress:before {
+  content: "•••";
+  letter-spacing: 2px;
+  color: #8884;
+  position: absolute;
+  left: 7px;
+}
+.xu .awBrowser aside {
+  position: absolute;
+  left: 325px;
+  top: 36px;
+  width: 342px;
+  height: 260px;
+  border: 5px solid #8881;
+  border-left-width: 29px;
+  border-radius: 6px;
+  opacity: 0.34;
+  font-size: 8px;
+  transition: 0.55s;
+}
+.xu .awBrowser aside article,
+.xu .awBrowser aside div {
+  margin: 5px;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px #8882;
+  min-height: 18px;
+  padding: 5px;
+}
+.xu .awBrowser aside article {
+  min-height: 50px;
+}
+.xu .awBrowser aside[data-finished="true"] {
+  left: 85px;
+  transform: scale(1.07);
+  opacity: 1;
+  z-index: 1;
+  width: 400px;
+  background: var(--card);
+}
+.xu .awBrowser .awMock {
+  position: absolute;
+  left: 30px;
+  top: 109px;
+  text-align: center;
+  width: 261px;
+  color: #555;
+  font-size: 8px;
+}
+.xu .awMock:has([role="radiogroup"]),
+.xu .awMock:has([aria-label="Step 3 of 3"]) {
+  top: 65px;
+}
+.xu .awMock [role="img"] {
+  width: 33px;
+  height: 2px;
+  margin: auto;
+  background: #8881;
+}
+.xu .awMock [role="img"] i {
+  display: block;
+  background: #888;
+  height: 2px;
+  transition: 0.4s;
+}
+.xu .awMock h3 {
+  font: 500 14px/20px Inter;
+  margin: 11px 0 4px;
+}
+.xu .awMock p {
+  font: 400 8px/12px Inter;
+  color: #888;
+  margin: 0 0 16px;
+}
+.xu .awMock .awField,
+.xu .awMock [role="radiogroup"],
+.xu .awMock label,
+.xu .awMock .awField + div {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.xu .awMock .awField {
+  height: 26px;
+  background: var(--card);
+  border-radius: 6px;
+  padding: 0 4px 0 7px;
+  box-shadow:
+    0 0 0 1px #8882,
+    -6px 2px 26px #449efc33,
+    10px 0 24px #ea459522;
+  margin-bottom: 6px;
+}
+.xu .awMock input {
+  width: 209px;
+  height: 26px;
+}
+.xu .awMock button {
+  font-size: 8px;
+  padding: 3px 6px;
+  box-shadow: 0 0 0 1px #8882;
+  margin: 4px auto;
+}
+.xu .awMock .awField button {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  padding: 0;
+  font-size: 12px;
+  border-radius: 4px;
+}
+.xu .awMock button:last-child:not([role="radio"]),
+.xu .awMock [aria-checked="true"] {
+  background: #222;
+  color: white;
+}
+.xu .awMock button:disabled {
+  opacity: 0.34;
+}
+.xu .awMock > div:not([class]) {
+  padding: 3px;
+}
+.xu .awMock > div[role="img"] {
+  padding: 0;
+}
+.xu .awBrowserCursor {
+  position: absolute;
+  z-index: 3;
+  background: #121218;
+  color: white;
+  box-shadow: 0 4px 15px #5f14af44;
+  border-radius: 9px;
+  font: 500 12px/24px Inter;
+  white-space: nowrap;
+  max-width: 94px;
+  padding: 0 8px;
+  transition: 0.6s;
+  pointer-events: none;
+  margin: 18px 0 0 8px;
+}
+.xu .awBrowserCursor:before {
+  content: "➤";
+  position: absolute;
+  top: -19px;
+  left: -15px;
+  color: #111;
+  font-size: 17px;
+  rotate: -120deg;
+}
+.xu .awBrowser footer {
+  height: 36px;
+  background: #8881;
+  border-radius: 7px;
+  padding: 4px;
+  font: 400 12px/20px Inter;
+  gap: 8px;
+}
+.xu .awBrowser footer span {
+  margin: 0 6px;
+}
+.xu .awBrowser footer span:before {
+  content: "◌";
+  color: #389bff;
+  margin-right: 8px;
+}
+.xu .awBrowser footer em {
+  color: #999;
+  font-style: normal;
+}
+.xu .awBrowser footer button {
+  margin-left: auto;
+  height: 28px;
+  min-width: 92px;
+  padding: 0 8px;
+  background: var(--card);
+  box-shadow: 0 1px 2px #8883;
+  font-weight: 500;
+}
+.xu .awBrowser footer button:before {
+  content: "☝";
+  margin-right: 6px;
+}
+.xu .awGate {
+  position: relative;
+  margin: auto;
+  width: 772px;
+  height: 300px;
+  display: grid;
+  grid-template-columns: 215px 293px 192px;
+  align-items: center;
+  gap: 36px;
+}
+.xu .awGate .agWidget {
+  padding: 6px;
+  width: 100%;
+}
+.xu .awGate header {
+  height: 44px;
+  gap: 10px;
+  font-weight: 500;
+  padding: 0 6px;
+  line-height: 16px;
+}
+.xu .awGate header i {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  color: #0a92ff;
+  font-size: 21px;
+  box-shadow: 0 0 0 1px #8882;
+  font-style: normal;
+  border-radius: 8px;
+}
+.xu .awGate small {
+  display: block;
+  color: #888;
+  font-size: 12px;
+  font-weight: 400;
+  max-width: 136px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.xu .awGate header > span {
+  margin-left: auto;
+  background: #8882;
+  font-size: 11px;
+  color: #666;
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+.xu .awTicket {
+  animation: awArrive 0.35s both;
+}
+@keyframes awArrive {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+.xu .awTicket > div:not(.awHidden) {
+  padding: 9px 11px;
+  margin: 4px 0 8px;
+  background: var(--awtint);
+  border: 1px solid #8881;
+  border-radius: 7px;
+  font: 400 12px/18px Inter;
+  color: #666;
+  min-height: 96px;
+}
+.xu .awTicket strong {
+  display: block;
+  color: var(--ink);
+  font-weight: 500;
+  margin-bottom: 3px;
+}
+.xu .awTicket footer {
+  height: 36px;
+  font: 11px monospace;
+  color: #777;
+  box-shadow: 0 0 0 1px #8881;
+  border-radius: 7px;
+  padding: 0 8px;
+  gap: 5px;
+}
+.xu .awTicket footer:before {
+  content: "⁙";
+  color: #2496ff;
+  font-size: 16px;
+}
+.xu .awTicket footer span {
+  margin-left: auto;
+  font: 500 11px/16px Inter;
+  padding: 0 4px;
+  background: #e5f3ff;
+  color: #008fff;
+  border-radius: 5px;
+}
+.xu .awTicket footer span[data-human="true"],
+.xu .awOutcome[data-human="true"] i {
+  color: #ff3266;
+  background: #ffe5ef;
+}
+.xu .awGate .awThreshold {
+  height: 299px;
+}
+.xu .awThreshold section {
+  background: var(--awtint);
+  padding: 9px 12px;
+  margin: 5px 0 8px;
+  border-radius: 7px;
+  height: 173px;
+  box-shadow: 0 0 0 1px #8882;
+  font-size: 11px;
+}
+.xu .awThreshold section header {
+  height: 16px;
+  justify-content: space-between;
+  padding: 0;
+  margin-bottom: 6px;
+  color: #fa3661;
+  font-weight: 400;
+}
+.xu .awThreshold section header span {
+  color: #008cff;
+  background: none;
+  padding: 0;
+}
+.xu .awThreshold section footer {
+  color: #888;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+.xu .awThreshold .awCols {
+  display: flex;
+  gap: 2px;
+  align-items: flex-end;
+  position: relative;
+  height: 112px;
+}
+.xu .awCols div {
+  flex: 1;
+  display: grid;
+  gap: 2px;
+}
+.xu .awCols i {
+  height: 7px;
+  background: #8ecfff;
+  transition: background-color 0.2s;
+}
+.xu .awCols [data-human="true"] i {
+  background: #ff86b4;
+}
+.xu .awCols [data-human="true"]:nth-child(3n) i {
+  background: #ff565b;
+}
+.xu .awCols b {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid #0796ff;
+}
+.xu .awCols b span {
+  position: absolute;
+  transform: translateX(-50%);
+  font-weight: 500;
+  color: white;
+  background: #0796ff;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.xu .awCols input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: ew-resize;
+}
+.xu .awCols:focus-within b span {
+  box-shadow: 0 0 0 2px #008eff55;
+}
+.xu .awThreshold > footer {
+  gap: 8px;
+}
+.xu .awThreshold > footer > div {
+  flex: 1;
+  height: 56px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px #8881;
+  color: #888;
+  font-size: 11px;
+}
+.xu .awThreshold strong {
+  display: block;
+  color: var(--ink);
+  font: 500 14px/24px Inter;
+  animation: awArrive 0.2s both;
+}
+.xu .awOutcome + .awOutcome {
+  margin-top: 28px;
+}
+.xu .awGate .awOutcome header {
+  height: 40px;
+}
+.xu .awGate .awOutcome small {
+  max-width: 90px;
+}
+.xu .awOutcome i {
+  background: #e6f5ff;
+  box-shadow: none;
+}
+.xu .awRadar {
+  width: 560px;
+  height: 464px;
+}
+.xu .awRadar header {
+  height: 52px;
+  padding: 0 12px 0 16px;
+  border-bottom: 1px solid var(--awline);
+  font-weight: 500;
+}
+.xu .awRadar header:before {
+  content: "◎";
+  font-size: 17px;
+  color: #7ba7ff;
+  margin-right: 10px;
+}
+.xu .awRadar header button {
+  height: 24px;
+  min-width: 131px;
+  margin-left: auto;
+  font-size: 12px;
+  background: var(--ink);
+  color: var(--card);
+  padding: 0 8px;
+}
+.xu .awRadar header button:disabled {
+  color: var(--awmuted);
+  background: transparent;
+  opacity: 1;
+  box-shadow: 0 0 0 1px var(--awline);
+}
+.xu .awRadar header button[data-merged="true"] {
+  background: #159367;
+}
+.xu .awRadar [role="row"] {
+  display: grid;
+  grid-template-columns: 248px repeat(3, 104px);
+  height: 36px;
+  border-top: 1px solid var(--awline);
+  color: #666;
+}
+.xu .awRadar [role="row"]:first-child {
+  height: 32px;
+  border: none;
+  font-size: 12px;
+  color: #888;
+}
+.xu .awRadar [role="row"]:odd:not(:first-child) {
+  background: #8881;
+}
+.xu .awRadar [role="row"] > div {
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+}
+.xu .awRadar [role="row"] > div + div {
+  box-shadow: inset 1px 0 var(--awline);
+}
+.xu .awRadar [role="row"] > div:first-child {
+  justify-content: flex-start;
+  padding: 0 16px;
+}
+.xu .awRadar [role="cell"] span {
+  color: #bbb;
+}
+.xu .awRadar [role="cell"]:first-child i {
+  margin-right: 10px;
+  width: 6px;
+  height: 6px;
+}
+.xu .awRadar [role="columnheader"]:first-child > span {
+  margin-right: 12px;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.xu .awRadar i[data-agent] {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px var(--awline);
+  margin-right: 6px;
+  font-style: normal;
+  color: #333;
+}
+.xu .awRadar i[data-agent="0"]:before {
+  content: "✺";
+  color: #dd7c5f;
+}
+.xu .awRadar i[data-agent="1"]:before {
+  content: "◎";
+}
+.xu .awRadar i[data-agent="2"]:before {
+  content: "⌀";
+}
+.xu .awRadar i[data-state] {
+  display: inline-block;
+  background: #8882;
+  width: 4px;
+  height: 4px;
+  border-radius: 5px;
+}
+.xu .awRadar i[data-state="Changed"],
+.xu .awRadar i[data-state="Writing…"] {
+  background: #e1ecff;
+  box-shadow: inset 0 1px #adceff;
+  width: 32px;
+  height: 7px;
+}
+.xu .awRadar i[data-state="Writing…"] {
+  background: linear-gradient(90deg, #e1ecff 10%, #fff, #e1ecff 80%);
+  background-size: 60px;
+  animation: awPulse 1s linear infinite;
+}
+@keyframes awPulse {
+  to {
+    background-position: 60px;
+  }
+}
+.xu .awRadar i[data-state="Conflict"] {
+  background: #ffe3c5;
+  width: 32px;
+  height: 7px;
+}
+.xu .awRadar i[data-state="Kept"] {
+  background: #d8f5e6;
+  width: 32px;
+  height: 7px;
+}
+.xu .awRadar [role="columnheader"] i[data-state] {
+  width: 12px;
+  height: 6px;
+}
+.xu .awRadar [role="row"][data-open="true"] {
+  background: #8882;
+}
+.xu .awRadar [role="row"][data-target="true"]:hover {
+  background: #8882;
+}
+.xu .awRadar .awTip {
+  position: absolute;
+  bottom: 98%;
+  width: 158px;
+  padding: 10px;
+  box-shadow: 0 1px 6px #8883;
+  color: var(--ink);
+  background: var(--card);
+  border-radius: 8px;
+  font-size: 12px;
+  z-index: 1;
+  pointer-events: none;
+}
+.xu .awRadar footer,
+.xu .awRadar section {
+  height: 164px;
+  color: var(--awmuted);
+  border-top: 1px solid var(--awline);
+  font-size: 12px;
+  justify-content: center;
+}
+.xu .awRadar section {
+  padding: 14px 12px;
+}
+.xu .awRadar section b {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  margin: 0 5px;
+}
+.xu .awRadar [role="radiogroup"] {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.xu .awRadar [role="radio"] {
+  flex: 1;
+  height: 105px;
+  display: block;
+  align-content: start;
+  box-shadow: 0 0 0 1px var(--awline);
+  padding: 12px;
+  text-align: left;
+  border-radius: 10px;
+  color: #666;
+  animation: awArrive 0.3s both;
+}
+.xu .awRadar [role="radio"] > div {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.xu .awRadar [role="radio"] small {
+  margin-left: auto;
+  color: green;
+}

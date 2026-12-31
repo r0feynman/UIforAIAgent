@@ -51,6 +51,7 @@ write(
     read("agents-status.css", "utf8") +
     read("agents-handoff.css", "utf8") +
     read("examples/review-cards.css", "utf8") +
+    read("examples/agent-widgets.css", "utf8") +
     read("examples/card-flows.css", "utf8") +
     read("agent-dashboards.css", "utf8") +
     read("agent-controls.css", "utf8") +
