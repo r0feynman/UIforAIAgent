@@ -59,6 +59,7 @@ write(
     read("getting-started.css","utf8") +
     read("flow-settings.css","utf8") +
     read("analytics.css","utf8") +
+    read("merge-queue.css","utf8") +
     read("onboarding.css", "utf8") +
     read("worklists.css", "utf8") +
     read("review.css", "utf8") +

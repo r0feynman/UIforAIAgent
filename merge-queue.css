@@ -1,0 +1,98 @@
+.xu .mqDemo {
+  margin: auto;
+  width: 420px;
+  height: 354px;
+  box-shadow:
+    0 0 0 1px #8882,
+    0 1px 2px #0001;
+  border-radius: 17px;
+  background: var(--card);
+  color: var(--ink);
+  font: 400 13px/18px Inter;
+  padding: 12px 16px 8px;
+}
+.mqDemo > div:not(.mqBranch) {
+  display: flex;
+  align-items: center;
+  height: 24px;
+  gap: 7px;
+}
+.mqDemo > div:first-child {
+  font-weight: 500;
+}
+.mqDemo > div:first-child span {
+  width: 24px;
+  line-height: 24px;
+  text-align: center;
+  border-radius: 6px;
+  margin-left: auto;
+}
+.mqStatus {
+  font-size: 12px;
+  margin: 10px 0 12px;
+}
+.mqStatus span {
+  border-radius: 7px;
+  background: #8881;
+  line-height: 24px;
+  padding: 0 8px;
+}
+.mqStatus span:before {
+  content: "";
+  display: inline-block;
+  vertical-align: 2px;
+  background: var(--dot, #aaa);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+.mqStatus b {
+  color: #aaa;
+}
+.mqStatus div,
+.mqRow span {
+  margin-left: auto;
+}
+.mqBranch {
+  width: 404px;
+  height: 162px;
+  background: #8881;
+  border-radius: 11px;
+  margin: 0 -8px 6px;
+  font-size: 11px;
+}
+.xu .mqDemo .mqRow {
+  height: 32px;
+}
+.mqRow span {
+  font-size: 12px;
+  color: #888;
+  margin-right: 18px;
+}
+.xu .mqRow code {
+  font: 12px/16px monospace;
+  color: #00a34a;
+  background: none;
+  padding: 0;
+}
+.xu .mqRow code + code {
+  color: #e43b19;
+}
+.mqRow small {
+  margin-left: 9px;
+  line-height: 18px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 0 6px;
+}
+.mqTrace {
+  stroke-dasharray: 1;
+  animation: mqDraw 0.42s ease both;
+}
+@keyframes mqDraw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}

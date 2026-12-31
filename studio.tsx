@@ -12063,6 +12063,7 @@ function useSizeMotion(inner, index, live) {
     };
   }, [inner, index, live]);
 }
+import { MergeQueue } from "./merge-queue";
 import { Analytics } from "./analytics";
 function Frame({ index, clean, big }) {
   const rec = records[index],
@@ -12197,6 +12198,7 @@ export function Preview({ i, clean = true }) {
   if (i === 123) return <MemoryMap />;
   if ([120,121,126].includes(i)) return <Analytics i={i}/>;
   if (i === 41) return <DevLoop />;
+  if (i === 125) return <MergeQueue/>;
   if (i === 54) return <AtlasMachine />;
   if (i === 42) return <Mailroom />;
   if (i === 52) return <TicketRouter />;
