@@ -1,0 +1,686 @@
+{
+  "113": {
+    "url": "https://www.affectui.com/components/handoff-request",
+    "when": "2026-12-31T09:51:45.177Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      520
+    ],
+    "pixelDifference": 2.38,
+    "controls": 3,
+    "maxDelta": 0.09,
+    "observations": 15,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "ticket 0": "Take over the email with Tyler Brooks",
+      "join 0": "Joining the email with Tyler Brooks",
+      "hand 0": "Hand Tyler Brooks back to the agents",
+      "leaving 0": "Handing Tyler Brooks back to the agents",
+      "status 0": "TylerBrooksisbackwiththeagents",
+      "ticket 1": "Take over the live chat with Megan Carter",
+      "join 1": "Joining the live chat with Megan Carter",
+      "hand 1": "Hand Megan Carter back to the agents",
+      "leaving 1": "Handing Megan Carter back to the agents",
+      "status 1": "MeganCarterisbackwiththeagents",
+      "ticket 2": "Take over the email with Jordan Hayes",
+      "join 2": "Joining the email with Jordan Hayes",
+      "hand 2": "Hand Jordan Hayes back to the agents",
+      "leaving 2": "Handing Jordan Hayes back to the agents",
+      "status 2": "JordanHayesisbackwiththeagents"
+    },
+    "geometry": [
+      [
+        "Billing You Claude ChatGPT Gemini Triage Tried by Claude, ChatGPT, Gemini and Triage Tyler Brooks Wa",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Take over the email with Tyler Brooks",
+        -0.09,
+        0,
+        0.09,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "114": {
+    "url": "https://www.affectui.com/components/handoff-swimlanes",
+    "when": "2026-12-31T09:51:45.178Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      520
+    ],
+    "pixelDifference": 7.3,
+    "controls": 15,
+    "maxDelta": 1,
+    "observations": 8,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "worker": true,
+      "return": "Coder, Writes code – 1 task",
+      "task": true,
+      "closed": 0,
+      "approval": true,
+      "choice": true,
+      "finish": true,
+      "done": "Done"
+    },
+    "geometry": [
+      [
+        "Running",
+        0.06,
+        -0.31,
+        -0.06,
+        0
+      ],
+      [
+        "You, Owner – 1 task",
+        0,
+        -0.31,
+        0,
+        0
+      ],
+      [
+        "Planner, Splits the work – 1 task",
+        0,
+        -0.31,
+        0,
+        0
+      ],
+      [
+        "Coder, Writes code – 1 task",
+        0,
+        -0.31,
+        0,
+        0
+      ],
+      [
+        "Writer, Docs & changelog – 1 task",
+        0,
+        -0.31,
+        0,
+        0
+      ],
+      [
+        "Reviewer, Reviews PRs – 1 task",
+        0,
+        -0.31,
+        0,
+        0
+      ],
+      [
+        "Vercel, Deploys – 1 task",
+        0,
+        -0.32,
+        0,
+        0
+      ],
+      [
+        "Start – Ship the billing fix – You, Done",
+        -0.01,
+        0.99,
+        0,
+        0
+      ],
+      [
+        "Split into tasks – Planner, Running",
+        0,
+        0.99,
+        0,
+        -0.01
+      ],
+      [
+        "Fix invoice rounding – Coder, Queued",
+        -0.01,
+        1,
+        0,
+        -0.01
+      ],
+      [
+        "Draft the changelog – Writer, Queued",
+        -0.01,
+        0.99,
+        0,
+        -0.01
+      ],
+      [
+        "Review PR #482 – Reviewer, Queued",
+        0,
+        0.99,
+        0,
+        -0.01
+      ],
+      [
+        "Approve deploy – You, Queued",
+        -0.01,
+        0.99,
+        0,
+        0
+      ],
+      [
+        "Deploy to production – Vercel, Queued",
+        -0.02,
+        0.99,
+        0.02,
+        -0.01
+      ],
+      [
+        "End – Shipped – You, Queued",
+        -0.01,
+        1,
+        0.01,
+        0.01
+      ]
+    ]
+  },
+  "115": {
+    "url": "https://www.affectui.com/components/inference-trace",
+    "when": "2026-12-31T09:51:45.178Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      520
+    ],
+    "pixelDifference": 4.26,
+    "controls": 1,
+    "maxDelta": 0.01,
+    "observations": 8,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "running": "Generating",
+      "820 ms": true,
+      "1.19 s": true,
+      "Done in 5.63 s": true,
+      "187 tokens": true,
+      "43.1 tok/s": true,
+      "finished": "Donein5.63s",
+      "repeat": true
+    },
+    "geometry": [
+      [
+        "Generating",
+        -0.01,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "116": {
+    "url": "https://www.affectui.com/components/inline-diff",
+    "when": "2026-12-31T09:52:23.356Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      440
+    ],
+    "pixelDifference": 7.5,
+    "controls": 12,
+    "maxDelta": 2.65,
+    "observations": 5,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "left after y": true,
+      "all": true,
+      "undo": true,
+      "complete": true,
+      "undo ready": true
+    },
+    "geometry": [
+      [
+        "Suggestion 1 of 4: remove “we are very excited to announce that”. Press Y to accept, N to reject",
+        -0.47,
+        0.16,
+        -0.84,
+        0.72
+      ],
+      [
+        "Suggestion 2 of 4: replace “available” with “live”. Press Y to accept, N to reject",
+        -0.47,
+        0.22,
+        1.27,
+        1
+      ],
+      [
+        "Suggestion 3 of 4: replace “a lot faster than before” with “twice as fast”. Press Y to accept, N to ",
+        -0.39,
+        0.22,
+        2.25,
+        1.2
+      ],
+      [
+        "Suggestion 4 of 4: replace “with just a single” with “in one”. Press Y to accept, N to reject",
+        -0.39,
+        0.62,
+        1.21,
+        1
+      ],
+      [
+        "Previous suggestion",
+        -2.65,
+        1.95,
+        -0.19,
+        -0.19
+      ],
+      [
+        "Next suggestion",
+        -1.13,
+        1.95,
+        -0.19,
+        -0.19
+      ],
+      [
+        "Reject all",
+        -2.5,
+        1.95,
+        1.22,
+        -0.19
+      ],
+      [
+        "Accept all",
+        -2.47,
+        1.95,
+        1.66,
+        -0.19
+      ],
+      [
+        "Review suggestion",
+        -0.47,
+        0.01,
+        -0.44,
+        -1.37
+      ],
+      [
+        "Accept suggestion",
+        -1.06,
+        -0.58,
+        0.52,
+        -0.19
+      ],
+      [
+        "Reject suggestion",
+        -0.14,
+        -0.58,
+        -0.17,
+        -0.19
+      ],
+      [
+        "",
+        1.14,
+        0.14,
+        -0.14,
+        -0.14
+      ]
+    ]
+  },
+  "117": {
+    "url": "https://www.affectui.com/components/integration-picker",
+    "when": "2026-12-31T09:51:46.639Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      540
+    ],
+    "pixelDifference": 7.8,
+    "controls": 17,
+    "maxDelta": 1.62,
+    "observations": 18,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "search focus": "Search integrations",
+      "stripe": "Disconnect Stripe",
+      "off": "Connect Stripe",
+      "total": true,
+      "none": true,
+      "reset": "",
+      "added": "Disconnect Figma",
+      "count": true,
+      "app 0": "Disconnect Linear",
+      "app 1": "Disconnect Figma",
+      "app 2": "Disconnect Notion",
+      "app 3": "Connect Stripe",
+      "app 4": "Connect HubSpot",
+      "app 5": "Connect Shopify",
+      "app 6": "Connect Airtable",
+      "app 7": "Connect Webflow",
+      "app 8": "Connect Vercel",
+      "app 9": "Connect ClickUp"
+    },
+    "geometry": [
+      [
+        "Back",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Search integrations",
+        1.62,
+        0,
+        -0.31,
+        0
+      ],
+      [
+        "Integrations",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Connected",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Linear Project management",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Notion Docs & wiki",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Stripe Payments",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Available",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Figma Design",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "HubSpot CRM",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Shopify Commerce",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Airtable Databases",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Webflow Website",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Vercel Developer tools",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "ClickUp Project management",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Disconnect Linear",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Explore integration",
+        0,
+        0,
+        0.08,
+        0
+      ]
+    ]
+  },
+  "118": {
+    "url": "https://www.affectui.com/components/integration-settings",
+    "when": "2026-12-31T09:51:46.652Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      520
+    ],
+    "pixelDifference": 6.12,
+    "controls": 6,
+    "maxDelta": 1.56,
+    "observations": 11,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "domain": "lumen-studio.com",
+      "invalid": true,
+      "restore": "lumen-studio.com",
+      "zones": 13,
+      "zone": true,
+      "saved": true,
+      "key generated": true,
+      "copy available": true,
+      "hidden": true,
+      "pause": true,
+      "resume": "true"
+    },
+    "geometry": [
+      [
+        "Shopify store sync",
+        -0.73,
+        0.08,
+        0.64,
+        0.09
+      ],
+      [
+        "Generate a new API key",
+        0.09,
+        0.02,
+        -0.19,
+        0.17
+      ],
+      [
+        "yourstore.com",
+        0.17,
+        0.48,
+        -0.73,
+        0.17
+      ],
+      [
+        "(GMT +01:00) Berlin",
+        0.09,
+        0.31,
+        -0.19,
+        0.17
+      ],
+      [
+        "Discard",
+        -1.56,
+        -0.25,
+        0.44,
+        -0.36
+      ],
+      [
+        "Save",
+        -0.84,
+        -0.25,
+        0.28,
+        -0.36
+      ]
+    ]
+  },
+  "119": {
+    "url": "https://www.affectui.com/components/judge-bracket",
+    "when": "2026-12-31T09:51:47.731Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      800
+    ],
+    "pixelDifference": 7.25,
+    "controls": 10,
+    "maxDelta": 0,
+    "observations": 10,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "quarter 1": "Answer of Idempotency key",
+      "quarter 2": "Answer of Row lock",
+      "quarter 3": "Answer of Webhook dedupe",
+      "quarter 4": "Answer of Button debounce",
+      "semi": true,
+      "match": true,
+      "final": true,
+      "winner": true,
+      "score": true,
+      "restart": true
+    },
+    "geometry": [
+      [
+        "8 attempts, judged by Claude Opus",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Quarterfinal 1: Idempotency key against Retry guard",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Quarterfinal 2: Row lock against No retries",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Quarterfinal 3: Webhook dedupe against State machine",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Quarterfinal 4: Button debounce against Refund later",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Semifinal 1: to be decided against to be decided",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Semifinal 2: to be decided against to be decided",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Final: to be decided against to be decided",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Answer of Idempotency key",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Answer of Retry guard",
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  }
+}

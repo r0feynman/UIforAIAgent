@@ -117,6 +117,10 @@ async function capture(p, t, official) {
       // The public preview can briefly show the preceding loop before learning starts.
       await p.waitForTimeout(750);
       await root.getByRole("status").filter({hasText:/^2 rules kept$/}).first().waitFor({state:"attached", timeout:22000});
+    } else if (t.id === 116 && process.env.MATCH_SUGGESTION === "1") {
+      await p.waitForTimeout(750);
+      await root.getByRole("group", {name: "Review suggestion"}).waitFor({state:"visible", timeout:5000});
+      await p.waitForTimeout(180);
     } else await p.waitForTimeout(750);
     // The documentation may move the preview as fonts and content settle.
     // Recenter the page without moving any scrollable area inside the demo.
