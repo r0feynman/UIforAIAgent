@@ -12838,20 +12838,20 @@ main.wrap > footer {
 .layout236 .homeReply ol {
   padding: 0 18px;
 }
-.xu .layout236 .xnav {
+.xu :is(.layout226,.layout227,.layout228,.layout229,.layout230,.layout236) .xnav {
   gap: 0 !important;
   padding: 8px !important;
 }
-.xu .layout236 .xnav .threadLine {
+.xu :is(.layout226,.layout227,.layout228,.layout229,.layout230,.layout236) .xnav .threadLine {
   position: relative;
   height: 27px;
   flex-shrink: 0;
 }
-.xu .layout236 .xnav .threadLine > .xbtn:first-child {
+.xu :is(.layout226,.layout227,.layout228,.layout229,.layout230,.layout236) .xnav .threadLine > .xbtn:first-child {
   height: 27px;
   min-width: 0;
 }
-.xu .layout236 .xnav .threadLine > .xbtn:not(:first-child) {
+.xu :is(.layout226,.layout227,.layout228,.layout229,.layout230,.layout236) .xnav .threadLine > .xbtn:not(:first-child) {
   opacity: 0;
   position: absolute;
   right: 24px;
@@ -12863,19 +12863,19 @@ main.wrap > footer {
   justify-content: center;
   padding: 0;
 }
-.xu .layout236 .xnav .threadLine > .xbtn:last-child {
+.xu :is(.layout226,.layout227,.layout228,.layout229,.layout230,.layout236) .xnav .threadLine > .xbtn:last-child {
   right: 2px;
 }
-.xu .layout236 .xnav .threadLine:is(:hover, :focus-within) > .xbtn {
+.xu :is(.layout226,.layout227,.layout228,.layout229,.layout230,.layout236) .xnav .threadLine:is(:hover, :focus-within) > .xbtn {
   opacity: 1;
 }
-.xu .layout236 .xnav .railSet {
+.xu :is(.layout226,.layout227,.layout228,.layout229,.layout230,.layout236) .xnav .railSet {
   gap: 0;
 }
-.xu .layout236 .xnav .railSet .hr {
+.xu :is(.layout226,.layout227,.layout228,.layout229,.layout230,.layout236) .xnav .railSet .hr {
   padding: 9px 6px 4px;
 }
-.xu .layout236 .xnav .costMember {
+.xu :is(.layout226,.layout227,.layout228,.layout229,.layout230,.layout236) .xnav .costMember {
   padding-left: 22px;
 }
 .xu .layout236 .draftMenu.popDirect .xbtn {
@@ -12908,21 +12908,21 @@ main.wrap > footer {
   height: 36px !important;
   min-height: 36px !important;
 }
-.xu .layout236 .workspaceAccount .xnav {
+.xu :is(.layout226,.layout227,.layout228,.layout229,.layout230,.layout236) .workspaceAccount .xnav {
   background: #f8f8f8 !important;
   border: none;
   padding: 0 8px 0 0 !important;
 }
-.xu .layout236 .xnav .railSet {
+.xu :is(.layout226,.layout227,.layout228,.layout229,.layout230,.layout236) .xnav .railSet {
   border: 0;
 }
-.xu .layout236 .xnav .railSet .hr {
+.xu :is(.layout226,.layout227,.layout228,.layout229,.layout230,.layout236) .xnav .railSet .hr {
   border: none;
 }
-.xu .layout236 .xnav .threadLine.costMember {
+.xu :is(.layout226,.layout227,.layout228,.layout229,.layout230,.layout236) .xnav .threadLine.costMember {
   padding-left: 13px;
 }
-.xu .layout236 .xnav .threadLine .xbtn {
+.xu :is(.layout226,.layout227,.layout228,.layout229,.layout230,.layout236) .xnav .threadLine .xbtn {
   font-weight: 400;
 }
 .xu .layout236 .home269 h2 {
@@ -34587,10 +34587,10 @@ main.wrap > footer {
   }
 }
 /* Align Assistant Home thread actions with the button that opened the menu. */
-.xu .layout236 .xnav .railSet .hr { height: 32.5px; }
-.xu .layout236 .xnav .threadLine.costMember {padding-left:0}
-.xu .layout236 .xnav [aria-label=Projects] .threadLine.costMember > .xbtn:first-child {padding-left:22px}
-.xu .layout236 .xnav .threadLine > .xbtn:not(:first-child) {
+.xu :is(.layout226,.layout227,.layout228,.layout229,.layout230,.layout236) .xnav .railSet .hr { height: 32.5px; }
+.xu :is(.layout226,.layout227,.layout228,.layout229,.layout230,.layout236) .xnav .threadLine.costMember {padding-left:0}
+.xu :is(.layout226,.layout227,.layout228,.layout229,.layout230,.layout236) .xnav [aria-label=Projects] .threadLine.costMember > .xbtn:first-child {padding-left:22px}
+.xu :is(.layout226,.layout227,.layout228,.layout229,.layout230,.layout236) .xnav .threadLine > .xbtn:not(:first-child) {
   top:2.7px;
   min-height:21.67px;
   height:21.67px;
@@ -34598,9 +34598,9 @@ main.wrap > footer {
   width:21.67px;
   right:27px;
 }
-.xu .layout236 .xnav .threadLine > .xbtn:last-child {right:3.6px}
-.xu .layout236 .workspaceMenu.homeActions,
-.xu .layout236 .homeActions .connectChild {
+.xu :is(.layout226,.layout227,.layout228,.layout229,.layout230,.layout236) .xnav .threadLine > .xbtn:last-child {right:3.6px}
+.xu :is(.layout226,.layout227,.layout228,.layout229,.layout230,.layout236) .workspaceMenu.homeActions,
+.xu :is(.layout226,.layout227,.layout228,.layout229,.layout230,.layout236) .homeActions .connectChild {
   padding:4.5px!important;
   border:none;
   border-radius:11px;
@@ -34609,8 +34609,8 @@ main.wrap > footer {
   gap:.9px;
   box-shadow:0 0 0 1px #0001,0 8px 28px #0002;
 }
-.xu .layout236 .homeActions .connectChild {width:164.25px!important}
-.xu .layout236 .homeActions .xbtn.row {
+.xu :is(.layout226,.layout227,.layout228,.layout229,.layout230,.layout236) .homeActions .connectChild {width:164.25px!important}
+.xu :is(.layout226,.layout227,.layout228,.layout229,.layout230,.layout236) .homeActions .xbtn.row {
   position:relative;
   min-height:28.89px;
   height:28.89px;
@@ -34618,9 +34618,9 @@ main.wrap > footer {
   font-size:11.74px;
   font-weight:400;
 }
-.xu .layout236 .homeActions .xbtn.row[aria-haspopup=menu]:after {content:"";width:5px;height:5px;border-top:1px solid;border-right:1px solid;transform:rotate(45deg)}
-.xu .layout236 .homeActions .homeRule {margin-top:9.03px}
-.xu .layout236 .homeActions .homeRule:before {
+.xu :is(.layout226,.layout227,.layout228,.layout229,.layout230,.layout236) .homeActions .xbtn.row[aria-haspopup=menu]:after {content:"";width:5px;height:5px;border-top:1px solid;border-right:1px solid;transform:rotate(45deg)}
+.xu :is(.layout226,.layout227,.layout228,.layout229,.layout230,.layout236) .homeActions .homeRule {margin-top:9.03px}
+.xu :is(.layout226,.layout227,.layout228,.layout229,.layout230,.layout236) .homeActions .homeRule:before {
   position:absolute;content:"";inset:-5px -3px auto;height:1px;background:var(--line);
 }
 

@@ -1,7 +1,7 @@
 const { chromium } = require("playwright"),
   c = require("../catalog.json"),
   fs = require("fs"),
-  uri = require("url").pathToFileURL(process.cwd() + "/index.html").href;
+  uri = require("url").pathToFileURL(require("node:path").resolve(process.env.GALLERY || "index.html")).href;
 const viewport = { width: 1440, height: 900 };
 async function run(b, id, pub) {
   let p = await b.newPage({
@@ -37,7 +37,8 @@ async function run(b, id, pub) {
       bt = (n) => role("button", n),
       wait = (n) => p.waitForTimeout(n),
       press = (k) => p.keyboard.press(k);
-    await bt("Create table").waitFor();
+    if (id === 236) await bt("Create table").waitFor();
+    else await root.locator("button").first().waitFor({state:"attached"});
     if (pub)
       await p
         .getByRole("button", { name: "Decline", exact: true })
@@ -61,6 +62,10 @@ async function run(b, id, pub) {
           s +
           ".png",
       });
+    if (id !== 236 && await bt("Expand sidebar").count()) {
+      await bt("Expand sidebar").click();
+      await wait(700);
+    }
     await shot("start");
     out.initial = await root.evaluate((n) => {
       let b = n.getBoundingClientRect();
@@ -97,8 +102,7 @@ async function run(b, id, pub) {
       "Escape",
       "Options for Q3 launch messaging",
       "Escape",
-      "Open workspace",
-      "Close workspace",
+      ...(id === 236 ? ["Open workspace", "Close workspace"] : []),
     ]) {
       if (n === "Escape") await press(n);
       else {
@@ -188,8 +192,9 @@ async function run(b, id, pub) {
   }
   return out;
 }
+module.exports = {run, viewport};
 const assert = require("node:assert/strict");
-(async () => {
+if (require.main === module) (async () => {
   const b = await chromium.launch();
   try {
     const id = 236,

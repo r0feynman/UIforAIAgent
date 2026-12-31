@@ -41754,6 +41754,7 @@ function usesSharedRail(i) {
 }
 function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, selectFolder }) {
   const demoShell = (i >= 232 && i <= 235) || i === 243;
+  const chatList = [226, 227, 228, 229, 230, 236].includes(i);
   const settingsPage = i >= 256 && i <= 264;
   const sharedRail = usesSharedRail(i);
   const sharedMenus = sharedRail || demoShell;
@@ -41763,7 +41764,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
     fromWorkspace = useRef(false),
     accountClick = useRef(false),
     analytics = [228, 229].includes(i),
-    connect = i === 227 || analytics || i === 236,
+    connect = chatList,
     restoreItem = useRef("");
   const [order, sortChats] = state(
       i === 236
@@ -41771,7 +41772,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
         : [2, 3, 4, 8, 9, 10, 11, 12, 13],
     ),
     [parents, reparent] = state({
-      0: analytics || i === 236 ? 1 : undefined,
+      0: chatList ? 1 : undefined,
       2: i === 229 ? undefined : 1,
       3: 1,
       4: 1,
@@ -41799,7 +41800,9 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
       split(
         connect
           ? "Q3 launch messaging|Q3 Campaign|" +
-              (i === 228
+              (i === 226 ? "Board report"
+                : i === 230 ? "Weekly content posts"
+                : i === 228
                 ? "Q3 revenue review"
                 : i === 229
                   ? "AI spend in November"
@@ -41810,7 +41813,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
             : "Q3 launch messaging|Q3 Campaign|Follow-up after sales calls|Ad hooks for the linen overshirt|Q3 budget split by channel|Brand assets|Hiring|Research|Onboarding email draft|August content calendar",
       ),
     ),
-    [active, A] = state(projects || analytics ? 2 : -1);
+    [active, A] = state(projects || (i >= 226 && i <= 230) ? 2 : -1);
   const settingsRail =
     sharedRail ||
     i === 225 ||
@@ -41829,7 +41832,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
   );
   const [archived, Archive] = state([]),
     [sections, Sections] = state({}),
-    [unread, Unread] = state(analytics || i === 236 ? [3] : []),
+    [unread, Unread] = state(chatList ? [3] : []),
     [folders, Fold] = state(
       connect
         ? ["Q3 Campaign"]
@@ -41997,7 +42000,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
         c={
           "threadLine" +
           (analytics && narrow ? " costCollapsed" : "") +
-          ((analytics || i === 236) && !folder && parents[j]
+          (chatList && !folder && parents[j]
             ? " costMember"
             : "")
         }
@@ -42038,9 +42041,9 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
         </B>
         <B
           c="flat"
-          tabIndex={analytics || i === 236 ? -1 : undefined}
+          tabIndex={chatList ? -1 : undefined}
           aria-label={(star.includes(j) ? "Unpin " : "Pin ") + s}
-          aria-pressed={i === 236 ? star.includes(j) : undefined}
+          aria-pressed={chatList ? star.includes(j) : undefined}
           act={() => pin(j)}
         >
           {star.includes(j) ? "★" : "☆"}
@@ -42049,7 +42052,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
     );
   }
   const submenu =
-    (i === 236 && menu === "Copy") ||
+    (chatList && menu === "Copy") ||
     [
       "Language",
       "Appearance",
@@ -42571,10 +42574,10 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
     };
   }, [menu, sharedMenus, teamSub, accountSub]);
   const children =
-    i === 236 ? ["Section", "Project", "Copy"] : ["Section", "Project"];
+    chatList ? ["Section", "Project", "Copy"] : ["Section", "Project"];
   const projectSub = connect && children.includes(menu);
   const [peek, showPeek] = state("");
-  const homeActions = i === 236 && (menu === "Chat" || projectSub);
+  const homeActions = chatList && (menu === "Chat" || projectSub);
   useLayoutEffect(() => {
     if (!homeActions) return;
     const host = root.current, actions = menuRef.current;
@@ -43063,9 +43066,9 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
                       </B>
                       <B
                         c="flat"
-                        tabIndex={analytics || i === 236 ? -1 : undefined}
+                        tabIndex={chatList ? -1 : undefined}
                         aria-label={(star.includes(j) ? "Unpin " : "Pin ") + s}
-                        aria-pressed={i === 236 ? star.includes(j) : undefined}
+                        aria-pressed={chatList ? star.includes(j) : undefined}
                         act={() => pin(j)}
                       >
                         {star.includes(j) ? "★" : "☆"}
@@ -43252,7 +43255,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
             } : undefined}
             role={searching ? undefined : menu === "Search" ? "dialog" : "menu"}
             aria-label={
-              searching || (i === 236 && (menu === "Chat" || projectSub)) ? undefined : menu
+              searching || (chatList && (menu === "Chat" || projectSub)) ? undefined : menu
             }
             c={
               "workspaceMenu appear" +
@@ -43511,7 +43514,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
                     <B
                       key={s}
                       role="menuitem"
-                      tabIndex={analytics || i === 236 ? -1 : undefined}
+                      tabIndex={chatList ? -1 : undefined}
                       c={"row" + (homeActions && ["Share", "Open in new window", "Archive", "Archive chats", "Remove project", ...(projectIds.includes(active) ? ["Section"] : [])].includes(s) ? " homeRule" : "")}
                       onFocus={() => previewMenu(s)}
                       onMouseMove={() => previewMenu(s)}
@@ -43565,7 +43568,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
                             role={
                               nested === "Copy" ? "menuitem" : "menuitemradio"
                             }
-                            tabIndex={analytics || i === 236 ? -1 : undefined}
+                            tabIndex={chatList ? -1 : undefined}
                             aria-checked={
                               nested === "Copy" ? undefined : opt === currentSub
                             }
