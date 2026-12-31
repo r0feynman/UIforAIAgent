@@ -1,0 +1,1011 @@
+[
+  {
+    "id": 7,
+    "paths": 4,
+    "states": 24,
+    "controls": 14,
+    "max": 0.63,
+    "changedNames": 0,
+    "timing": [],
+    "differences": [],
+    "errors": []
+  },
+  {
+    "id": 8,
+    "paths": 4,
+    "states": 22,
+    "controls": 19,
+    "max": 2.23,
+    "changedNames": 1,
+    "timing": [
+      [
+        0,
+        0,
+        "init",
+        [
+          "You to Orchestrator, 14:02: Launch the new pricing page by Friday – per-seat plans, keep a free tier",
+          "Orchestrator started Researcher: Find out what Linear, Notion and Figma charge per seat, and what th",
+          "Orchestrator started Writer: Draft the copy for Free, Pro and Team – short, one line per plan.",
+          "Researcher to Orchestrator, 14:04: Linear $10, Notion $12, Figma $15 per seat. All three keep a free",
+          "Writer to Researcher, 14:04: Do any of them cap seats on the free tier? I'd like to say ours doesn't",
+          "Shared context Opus 5.5 51.7K of 200K tokens 26% 51.7K of 200K tokens used, 26 percent System prompt"
+        ],
+        [
+          "You to Orchestrator, 14:02: Launch the new pricing page by Friday – per-seat plans, keep a free tier",
+          "Orchestrator started Researcher: Find out what Linear, Notion and Figma charge per seat, and what th",
+          "Orchestrator started Writer: Draft the copy for Free, Pro and Team – short, one line per plan.",
+          "Researcher to Orchestrator, 14:04: Linear $10, Notion $12, Figma $15 per seat. All three keep a free",
+          "Writer to Researcher, 14:04: Do any of them cap seats on the free tier? I'd like to say ours doesn't",
+          "Shared context ✳ Opus 5.5 51.7K of 200K tokens 26% System prompt 4.2K Tools 12.8K Files 12.8K Conver"
+        ]
+      ],
+      [
+        0,
+        1,
+        "Researcher",
+        [
+          "You to Orchestrator, 14:02: Launch the new pricing page by Friday – per-seat plans, keep a free tier",
+          "Orchestrator started Researcher: Find out what Linear, Notion and Figma charge per seat, and what th",
+          "Orchestrator started Writer: Draft the copy for Free, Pro and Team – short, one line per plan.",
+          "Researcher to Orchestrator, 14:04: Linear $10, Notion $12, Figma $15 per seat. All three keep a free",
+          "Writer to Researcher, 14:04: Do any of them cap seats on the free tier? I'd like to say ours doesn't",
+          "Researcher to Writer, 14:05: writing…",
+          "Shared context Opus 5.5 55.0K of 200K tokens 28% 55.3K of 200K tokens used, 28 percent System prompt"
+        ],
+        [
+          "You to Orchestrator, 14:02: Launch the new pricing page by Friday – per-seat plans, keep a free tier",
+          "Orchestrator started Researcher: Find out what Linear, Notion and Figma charge per seat, and what th",
+          "Orchestrator started Writer: Draft the copy for Free, Pro and Team – short, one line per plan.",
+          "Researcher to Orchestrator, 14:04: Linear $10, Notion $12, Figma $15 per seat. All three keep a free",
+          "Writer to Researcher, 14:04: Do any of them cap seats on the free tier? I'd like to say ours doesn't",
+          "Researcher to Writer, 14:05: writing…",
+          "Shared context ✳ Opus 5.5 55.3K of 200K tokens 28% System prompt 4.2K Tools 12.8K Files 12.8K Conver"
+        ]
+      ],
+      [
+        0,
+        2,
+        "!ArrowRight",
+        [
+          "You to Orchestrator, 14:02: Launch the new pricing page by Friday – per-seat plans, keep a free tier",
+          "Orchestrator started Researcher: Find out what Linear, Notion and Figma charge per seat, and what th",
+          "Orchestrator started Writer: Draft the copy for Free, Pro and Team – short, one line per plan.",
+          "Researcher to Orchestrator, 14:04: Linear $10, Notion $12, Figma $15 per seat. All three keep a free",
+          "Writer to Researcher, 14:04: Do any of them cap seats on the free tier? I'd like to say ours doesn't",
+          "Researcher to Writer, 14:05: None cap seats – Notion limits guests to 10, Linear caps issues at 250.",
+          "Shared context Opus 5.5 55.3K of 200K tokens 28% 55.3K of 200K tokens used, 28 percent System prompt"
+        ],
+        [
+          "You to Orchestrator, 14:02: Launch the new pricing page by Friday – per-seat plans, keep a free tier",
+          "Orchestrator started Researcher: Find out what Linear, Notion and Figma charge per seat, and what th",
+          "Orchestrator started Writer: Draft the copy for Free, Pro and Team – short, one line per plan.",
+          "Researcher to Orchestrator, 14:04: Linear $10, Notion $12, Figma $15 per seat. All three keep a free",
+          "Writer to Researcher, 14:04: Do any of them cap seats on the free tier? I'd like to say ours doesn't",
+          "Researcher to Writer, 14:05: None cap seats – Notion limits guests to 10, Linear caps issues at 250.",
+          "Shared context ✳ Opus 5.5 55.3K of 200K tokens 28% System prompt 4.2K Tools 12.8K Files 12.8K Conver"
+        ]
+      ],
+      [
+        0,
+        3,
+        "!Home",
+        [
+          "You to Orchestrator, 14:02: Launch the new pricing page by Friday – per-seat plans, keep a free tier",
+          "Orchestrator started Researcher: Find out what Linear, Notion and Figma charge per seat, and what th",
+          "Orchestrator started Writer: Draft the copy for Free, Pro and Team – short, one line per plan.",
+          "Researcher to Orchestrator, 14:04: Linear $10, Notion $12, Figma $15 per seat. All three keep a free",
+          "Writer to Researcher, 14:04: Do any of them cap seats on the free tier? I'd like to say ours doesn't",
+          "Researcher to Writer, 14:05: None cap seats – Notion limits guests to 10, Linear caps issues at 250.",
+          "Shared context Opus 5.5 55.3K of 200K tokens 28% 55.3K of 200K tokens used, 28 percent System prompt"
+        ],
+        [
+          "You to Orchestrator, 14:02: Launch the new pricing page by Friday – per-seat plans, keep a free tier",
+          "Orchestrator started Researcher: Find out what Linear, Notion and Figma charge per seat, and what th",
+          "Orchestrator started Writer: Draft the copy for Free, Pro and Team – short, one line per plan.",
+          "Researcher to Orchestrator, 14:04: Linear $10, Notion $12, Figma $15 per seat. All three keep a free",
+          "Writer to Researcher, 14:04: Do any of them cap seats on the free tier? I'd like to say ours doesn't",
+          "Researcher to Writer, 14:05: None cap seats – Notion limits guests to 10, Linear caps issues at 250.",
+          "Shared context ✳ Opus 5.5 55.3K of 200K tokens 28% System prompt 4.2K Tools 12.8K Files 12.8K Conver"
+        ]
+      ],
+      [
+        0,
+        4,
+        "!End",
+        [
+          "You to Orchestrator, 14:02: Launch the new pricing page by Friday – per-seat plans, keep a free tier",
+          "Orchestrator started Researcher: Find out what Linear, Notion and Figma charge per seat, and what th",
+          "Orchestrator started Writer: Draft the copy for Free, Pro and Team – short, one line per plan.",
+          "Researcher to Orchestrator, 14:04: Linear $10, Notion $12, Figma $15 per seat. All three keep a free",
+          "Writer to Researcher, 14:04: Do any of them cap seats on the free tier? I'd like to say ours doesn't",
+          "Researcher to Writer, 14:05: None cap seats – Notion limits guests to 10, Linear caps issues at 250.",
+          "Writer to Orchestrator, 14:06: writing…",
+          "Shared context Opus 5.5 64.3K of 200K tokens 32% 65.3K of 200K tokens used, 33 percent System prompt"
+        ],
+        [
+          "You to Orchestrator, 14:02: Launch the new pricing page by Friday – per-seat plans, keep a free tier",
+          "Orchestrator started Researcher: Find out what Linear, Notion and Figma charge per seat, and what th",
+          "Orchestrator started Writer: Draft the copy for Free, Pro and Team – short, one line per plan.",
+          "Researcher to Orchestrator, 14:04: Linear $10, Notion $12, Figma $15 per seat. All three keep a free",
+          "Writer to Researcher, 14:04: Do any of them cap seats on the free tier? I'd like to say ours doesn't",
+          "Researcher to Writer, 14:05: None cap seats – Notion limits guests to 10, Linear caps issues at 250.",
+          "Writer to Orchestrator, 14:06: writing…",
+          "Shared context ✳ Opus 5.5 65.3K of 200K tokens 33% System prompt 4.2K Tools 12.8K Files 19.2K Conver"
+        ]
+      ],
+      [
+        0,
+        5,
+        "!Escape",
+        [
+          "You to Orchestrator, 14:02: Launch the new pricing page by Friday – per-seat plans, keep a free tier",
+          "Orchestrator started Researcher: Find out what Linear, Notion and Figma charge per seat, and what th",
+          "Orchestrator started Writer: Draft the copy for Free, Pro and Team – short, one line per plan.",
+          "Researcher to Orchestrator, 14:04: Linear $10, Notion $12, Figma $15 per seat. All three keep a free",
+          "Writer to Researcher, 14:04: Do any of them cap seats on the free tier? I'd like to say ours doesn't",
+          "Researcher to Writer, 14:05: None cap seats – Notion limits guests to 10, Linear caps issues at 250.",
+          "Writer to Orchestrator, 14:06: Copy for the three plans is ready in Notion – Free says “no seat limi",
+          "Shared context Opus 5.5 65.3K of 200K tokens 33% 65.3K of 200K tokens used, 33 percent System prompt"
+        ],
+        [
+          "You to Orchestrator, 14:02: Launch the new pricing page by Friday – per-seat plans, keep a free tier",
+          "Orchestrator started Researcher: Find out what Linear, Notion and Figma charge per seat, and what th",
+          "Orchestrator started Writer: Draft the copy for Free, Pro and Team – short, one line per plan.",
+          "Researcher to Orchestrator, 14:04: Linear $10, Notion $12, Figma $15 per seat. All three keep a free",
+          "Writer to Researcher, 14:04: Do any of them cap seats on the free tier? I'd like to say ours doesn't",
+          "Researcher to Writer, 14:05: None cap seats – Notion limits guests to 10, Linear caps issues at 250.",
+          "Writer to Orchestrator, 14:06: Copy for the three plans is ready in Notion – Free says “no seat limi",
+          "Shared context ✳ Opus 5.5 65.3K of 200K tokens 33% System prompt 4.2K Tools 12.8K Files 19.2K Conver"
+        ]
+      ],
+      [
+        1,
+        0,
+        "init",
+        [
+          "You to Orchestrator, 14:02: Launch the new pricing page by Friday – per-seat plans, keep a free tier",
+          "Orchestrator started Researcher: Find out what Linear, Notion and Figma charge per seat, and what th",
+          "Orchestrator started Writer: Draft the copy for Free, Pro and Team – short, one line per plan.",
+          "Researcher to Orchestrator, 14:04: Linear $10, Notion $12, Figma $15 per seat. All three keep a free",
+          "Writer to Researcher, 14:04: Do any of them cap seats on the free tier? I'd like to say ours doesn't",
+          "Researcher to Writer, 14:05: writing…",
+          "Shared context Opus 5.5 51.7K of 200K tokens 26% 55.3K of 200K tokens used, 28 percent System prompt"
+        ],
+        [
+          "You to Orchestrator, 14:02: Launch the new pricing page by Friday – per-seat plans, keep a free tier",
+          "Orchestrator started Researcher: Find out what Linear, Notion and Figma charge per seat, and what th",
+          "Orchestrator started Writer: Draft the copy for Free, Pro and Team – short, one line per plan.",
+          "Researcher to Orchestrator, 14:04: Linear $10, Notion $12, Figma $15 per seat. All three keep a free",
+          "Writer to Researcher, 14:04: Do any of them cap seats on the free tier? I'd like to say ours doesn't",
+          "Shared context ✳ Opus 5.5 51.7K of 200K tokens 26% System prompt 4.2K Tools 12.8K Files 12.8K Conver"
+        ]
+      ],
+      [
+        1,
+        1,
+        "Open web_search",
+        [
+          "You to Orchestrator, 14:02: Launch the new pricing page by Friday – per-seat plans, keep a free tier",
+          "Orchestrator started Researcher: Find out what Linear, Notion and Figma charge per seat, and what th",
+          "Orchestrator started Writer: Draft the copy for Free, Pro and Team – short, one line per plan.",
+          "Researcher to Orchestrator, 14:04: Linear $10, Notion $12, Figma $15 per seat. All three keep a free",
+          "Writer to Researcher, 14:04: Do any of them cap seats on the free tier? I'd like to say ours doesn't",
+          "Researcher to Writer, 14:05: None cap seats – Notion limits guests to 10, Linear caps issues at 250.",
+          "\"linear pricing per seat 2026\" \"notion plus plan price per member\" \"figma professional seat price\" \"",
+          "Shared context Opus 5.5 55.3K of 200K tokens 28% 55.3K of 200K tokens used, 28 percent System prompt"
+        ],
+        [
+          "You to Orchestrator, 14:02: Launch the new pricing page by Friday – per-seat plans, keep a free tier",
+          "Orchestrator started Researcher: Find out what Linear, Notion and Figma charge per seat, and what th",
+          "Orchestrator started Writer: Draft the copy for Free, Pro and Team – short, one line per plan.",
+          "Researcher to Orchestrator, 14:04: Linear $10, Notion $12, Figma $15 per seat. All three keep a free",
+          "Writer to Researcher, 14:04: Do any of them cap seats on the free tier? I'd like to say ours doesn't",
+          "Researcher to Writer, 14:05: writing…",
+          "\"linear pricing per seat 2026\" \"notion plus plan price per member\" \"figma professional seat price\" \"",
+          "Shared context ✳ Opus 5.5 55.3K of 200K tokens 28% System prompt 4.2K Tools 12.8K Files 12.8K Conver"
+        ]
+      ],
+      [
+        1,
+        2,
+        "!Tab",
+        [
+          "You to Orchestrator, 14:02: Launch the new pricing page by Friday – per-seat plans, keep a free tier",
+          "Orchestrator started Researcher: Find out what Linear, Notion and Figma charge per seat, and what th",
+          "Orchestrator started Writer: Draft the copy for Free, Pro and Team – short, one line per plan.",
+          "Researcher to Orchestrator, 14:04: Linear $10, Notion $12, Figma $15 per seat. All three keep a free",
+          "Writer to Researcher, 14:04: Do any of them cap seats on the free tier? I'd like to say ours doesn't",
+          "Researcher to Writer, 14:05: None cap seats – Notion limits guests to 10, Linear caps issues at 250.",
+          "Writer to Orchestrator, 14:06: writing…",
+          "1 new ↓",
+          "\"linear pricing per seat 2026\" \"notion plus plan price per member\" \"figma professional seat price\" \"",
+          "Shared context Opus 5.5 64.9K of 200K tokens 32% 65.3K of 200K tokens used, 33 percent System prompt"
+        ],
+        [
+          "You to Orchestrator, 14:02: Launch the new pricing page by Friday – per-seat plans, keep a free tier",
+          "Orchestrator started Researcher: Find out what Linear, Notion and Figma charge per seat, and what th",
+          "Orchestrator started Writer: Draft the copy for Free, Pro and Team – short, one line per plan.",
+          "Researcher to Orchestrator, 14:04: Linear $10, Notion $12, Figma $15 per seat. All three keep a free",
+          "Writer to Researcher, 14:04: Do any of them cap seats on the free tier? I'd like to say ours doesn't",
+          "Researcher to Writer, 14:05: None cap seats – Notion limits guests to 10, Linear caps issues at 250.",
+          "\"linear pricing per seat 2026\" \"notion plus plan price per member\" \"figma professional seat price\" \"",
+          "Shared context ✳ Opus 5.5 55.3K of 200K tokens 28% System prompt 4.2K Tools 12.8K Files 12.8K Conver"
+        ]
+      ],
+      [
+        1,
+        3,
+        "!Escape",
+        [
+          "You to Orchestrator, 14:02: Launch the new pricing page by Friday – per-seat plans, keep a free tier",
+          "Orchestrator started Researcher: Find out what Linear, Notion and Figma charge per seat, and what th",
+          "Orchestrator started Writer: Draft the copy for Free, Pro and Team – short, one line per plan.",
+          "Researcher to Orchestrator, 14:04: Linear $10, Notion $12, Figma $15 per seat. All three keep a free",
+          "Writer to Researcher, 14:04: Do any of them cap seats on the free tier? I'd like to say ours doesn't",
+          "Researcher to Writer, 14:05: None cap seats – Notion limits guests to 10, Linear caps issues at 250.",
+          "Writer to Orchestrator, 14:06: Copy for the three plans is ready in Notion – Free says “no seat limi",
+          "1 new ↓",
+          "Shared context Opus 5.5 65.3K of 200K tokens 33% 65.3K of 200K tokens used, 33 percent System prompt"
+        ],
+        [
+          "You to Orchestrator, 14:02: Launch the new pricing page by Friday – per-seat plans, keep a free tier",
+          "Orchestrator started Researcher: Find out what Linear, Notion and Figma charge per seat, and what th",
+          "Orchestrator started Writer: Draft the copy for Free, Pro and Team – short, one line per plan.",
+          "Researcher to Orchestrator, 14:04: Linear $10, Notion $12, Figma $15 per seat. All three keep a free",
+          "Writer to Researcher, 14:04: Do any of them cap seats on the free tier? I'd like to say ours doesn't",
+          "Researcher to Writer, 14:05: None cap seats – Notion limits guests to 10, Linear caps issues at 250.",
+          "Shared context ✳ Opus 5.5 55.3K of 200K tokens 28% System prompt 4.2K Tools 12.8K Files 12.8K Conver"
+        ]
+      ],
+      [
+        1,
+        4,
+        "Open pricing-table",
+        [
+          "You to Orchestrator, 14:02: Launch the new pricing page by Friday – per-seat plans, keep a free tier",
+          "Orchestrator started Researcher: Find out what Linear, Notion and Figma charge per seat, and what th",
+          "Orchestrator started Writer: Draft the copy for Free, Pro and Team – short, one line per plan.",
+          "Researcher to Orchestrator, 14:04: Linear $10, Notion $12, Figma $15 per seat. All three keep a free",
+          "Writer to Researcher, 14:04: Do any of them cap seats on the free tier? I'd like to say ours doesn't",
+          "Researcher to Writer, 14:05: None cap seats – Notion limits guests to 10, Linear caps issues at 250.",
+          "Writer to Orchestrator, 14:06: Copy for the three plans is ready in Notion – Free says “no seat limi",
+          "1 new ↓",
+          "Product Free tier Per seat Annual Linear 250 issues $10 $8 Notion 10 guests $12 $10 Figma 3 files $1",
+          "Shared context Opus 5.5 65.3K of 200K tokens 33% 65.3K of 200K tokens used, 33 percent System prompt"
+        ],
+        [
+          "You to Orchestrator, 14:02: Launch the new pricing page by Friday – per-seat plans, keep a free tier",
+          "Orchestrator started Researcher: Find out what Linear, Notion and Figma charge per seat, and what th",
+          "Orchestrator started Writer: Draft the copy for Free, Pro and Team – short, one line per plan.",
+          "Researcher to Orchestrator, 14:04: Linear $10, Notion $12, Figma $15 per seat. All three keep a free",
+          "Writer to Researcher, 14:04: Do any of them cap seats on the free tier? I'd like to say ours doesn't",
+          "Researcher to Writer, 14:05: None cap seats – Notion limits guests to 10, Linear caps issues at 250.",
+          "Writer to Orchestrator, 14:06: writing…",
+          "Product Free tier Per seat Annual Linear 250 issues $10 $8 Notion 10 guests $12 $10 Figma 3 files $1",
+          "Shared context ✳ Opus 5.5 65.3K of 200K tokens 33% System prompt 4.2K Tools 12.8K Files 19.2K Conver"
+        ]
+      ],
+      [
+        1,
+        5,
+        "!Escape",
+        [
+          "You to Orchestrator, 14:02: Launch the new pricing page by Friday – per-seat plans, keep a free tier",
+          "Orchestrator started Researcher: Find out what Linear, Notion and Figma charge per seat, and what th",
+          "Orchestrator started Writer: Draft the copy for Free, Pro and Team – short, one line per plan.",
+          "Researcher to Orchestrator, 14:04: Linear $10, Notion $12, Figma $15 per seat. All three keep a free",
+          "Writer to Researcher, 14:04: Do any of them cap seats on the free tier? I'd like to say ours doesn't",
+          "Researcher to Writer, 14:05: None cap seats – Notion limits guests to 10, Linear caps issues at 250.",
+          "Writer to Orchestrator, 14:06: Copy for the three plans is ready in Notion – Free says “no seat limi",
+          "Orchestrator started Coder: Build /pricing from the copy and the competitor table.",
+          "2 new ↓",
+          "Shared context Opus 5.5 68.8K of 200K tokens 34% 68.9K of 200K tokens used, 34 percent System prompt"
+        ],
+        [
+          "You to Orchestrator, 14:02: Launch the new pricing page by Friday – per-seat plans, keep a free tier",
+          "Orchestrator started Researcher: Find out what Linear, Notion and Figma charge per seat, and what th",
+          "Orchestrator started Writer: Draft the copy for Free, Pro and Team – short, one line per plan.",
+          "Researcher to Orchestrator, 14:04: Linear $10, Notion $12, Figma $15 per seat. All three keep a free",
+          "Writer to Researcher, 14:04: Do any of them cap seats on the free tier? I'd like to say ours doesn't",
+          "Researcher to Writer, 14:05: None cap seats – Notion limits guests to 10, Linear caps issues at 250.",
+          "Writer to Orchestrator, 14:06: Copy for the three plans is ready in Notion – Free says “no seat limi",
+          "Shared context ✳ Opus 5.5 65.3K of 200K tokens 33% System prompt 4.2K Tools 12.8K Files 19.2K Conver"
+        ]
+      ],
+      [
+        2,
+        0,
+        "init",
+        [
+          "You to Orchestrator, 14:02: Launch the new pricing page by Friday – per-seat plans, keep a free tier",
+          "Orchestrator started Researcher: Find out what Linear, Notion and Figma charge per seat, and what th",
+          "Orchestrator started Writer: Draft the copy for Free, Pro and Team – short, one line per plan.",
+          "Researcher to Orchestrator, 14:04: Linear $10, Notion $12, Figma $15 per seat. All three keep a free",
+          "Writer to Researcher, 14:04: Do any of them cap seats on the free tier? I'd like to say ours doesn't",
+          "Shared context Opus 5.5 51.7K of 200K tokens 26% 51.7K of 200K tokens used, 26 percent System prompt"
+        ],
+        [
+          "You to Orchestrator, 14:02: Launch the new pricing page by Friday – per-seat plans, keep a free tier",
+          "Orchestrator started Researcher: Find out what Linear, Notion and Figma charge per seat, and what th",
+          "Orchestrator started Writer: Draft the copy for Free, Pro and Team – short, one line per plan.",
+          "Researcher to Orchestrator, 14:04: Linear $10, Notion $12, Figma $15 per seat. All three keep a free",
+          "Writer to Researcher, 14:04: Do any of them cap seats on the free tier? I'd like to say ours doesn't",
+          "Shared context ✳ Opus 5.5 51.7K of 200K tokens 26% System prompt 4.2K Tools 12.8K Files 12.8K Conver"
+        ]
+      ],
+      [
+        2,
+        1,
+        "Name an agent",
+        [
+          "You to Orchestrator, 14:02: Launch the new pricing page by Friday – per-seat plans, keep a free tier",
+          "Orchestrator started Researcher: Find out what Linear, Notion and Figma charge per seat, and what th",
+          "Orchestrator started Writer: Draft the copy for Free, Pro and Team – short, one line per plan.",
+          "Researcher to Orchestrator, 14:04: Linear $10, Notion $12, Figma $15 per seat. All three keep a free",
+          "Writer to Researcher, 14:04: Do any of them cap seats on the free tier? I'd like to say ours doesn't",
+          "Shared context Opus 5.5 51.7K of 200K tokens 26% 51.7K of 200K tokens used, 26 percent System prompt"
+        ],
+        [
+          "You to Orchestrator, 14:02: Launch the new pricing page by Friday – per-seat plans, keep a free tier",
+          "Orchestrator started Researcher: Find out what Linear, Notion and Figma charge per seat, and what th",
+          "Orchestrator started Writer: Draft the copy for Free, Pro and Team – short, one line per plan.",
+          "Researcher to Orchestrator, 14:04: Linear $10, Notion $12, Figma $15 per seat. All three keep a free",
+          "Writer to Researcher, 14:04: Do any of them cap seats on the free tier? I'd like to say ours doesn't",
+          "Shared context ✳ Opus 5.5 51.7K of 200K tokens 26% System prompt 4.2K Tools 12.8K Files 12.8K Conver"
+        ]
+      ],
+      [
+        2,
+        2,
+        "!ArrowDown",
+        [
+          "You to Orchestrator, 14:02: Launch the new pricing page by Friday – per-seat plans, keep a free tier",
+          "Orchestrator started Researcher: Find out what Linear, Notion and Figma charge per seat, and what th",
+          "Orchestrator started Writer: Draft the copy for Free, Pro and Team – short, one line per plan.",
+          "Researcher to Orchestrator, 14:04: Linear $10, Notion $12, Figma $15 per seat. All three keep a free",
+          "Writer to Researcher, 14:04: Do any of them cap seats on the free tier? I'd like to say ours doesn't",
+          "Shared context Opus 5.5 51.7K of 200K tokens 26% 51.7K of 200K tokens used, 26 percent System prompt"
+        ],
+        [
+          "You to Orchestrator, 14:02: Launch the new pricing page by Friday – per-seat plans, keep a free tier",
+          "Orchestrator started Researcher: Find out what Linear, Notion and Figma charge per seat, and what th",
+          "Orchestrator started Writer: Draft the copy for Free, Pro and Team – short, one line per plan.",
+          "Researcher to Orchestrator, 14:04: Linear $10, Notion $12, Figma $15 per seat. All three keep a free",
+          "Writer to Researcher, 14:04: Do any of them cap seats on the free tier? I'd like to say ours doesn't",
+          "Shared context ✳ Opus 5.5 51.7K of 200K tokens 26% System prompt 4.2K Tools 12.8K Files 12.8K Conver"
+        ]
+      ],
+      [
+        2,
+        3,
+        "!Enter",
+        [
+          "You to Orchestrator, 14:02: Launch the new pricing page by Friday – per-seat plans, keep a free tier",
+          "Orchestrator started Researcher: Find out what Linear, Notion and Figma charge per seat, and what th",
+          "Orchestrator started Writer: Draft the copy for Free, Pro and Team – short, one line per plan.",
+          "Researcher to Orchestrator, 14:04: Linear $10, Notion $12, Figma $15 per seat. All three keep a free",
+          "Writer to Researcher, 14:04: Do any of them cap seats on the free tier? I'd like to say ours doesn't",
+          "Shared context Opus 5.5 51.7K of 200K tokens 26% 51.7K of 200K tokens used, 26 percent System prompt"
+        ],
+        [
+          "You to Orchestrator, 14:02: Launch the new pricing page by Friday – per-seat plans, keep a free tier",
+          "Orchestrator started Researcher: Find out what Linear, Notion and Figma charge per seat, and what th",
+          "Orchestrator started Writer: Draft the copy for Free, Pro and Team – short, one line per plan.",
+          "Researcher to Orchestrator, 14:04: Linear $10, Notion $12, Figma $15 per seat. All three keep a free",
+          "Writer to Researcher, 14:04: Do any of them cap seats on the free tier? I'd like to say ours doesn't",
+          "Shared context ✳ Opus 5.5 51.7K of 200K tokens 26% System prompt 4.2K Tools 12.8K Files 12.8K Conver"
+        ]
+      ],
+      [
+        2,
+        4,
+        "!Escape",
+        [
+          "You to Orchestrator, 14:02: Launch the new pricing page by Friday – per-seat plans, keep a free tier",
+          "Orchestrator started Researcher: Find out what Linear, Notion and Figma charge per seat, and what th",
+          "Orchestrator started Writer: Draft the copy for Free, Pro and Team – short, one line per plan.",
+          "Researcher to Orchestrator, 14:04: Linear $10, Notion $12, Figma $15 per seat. All three keep a free",
+          "Writer to Researcher, 14:04: Do any of them cap seats on the free tier? I'd like to say ours doesn't",
+          "Shared context Opus 5.5 51.7K of 200K tokens 26% 51.7K of 200K tokens used, 26 percent System prompt"
+        ],
+        [
+          "You to Orchestrator, 14:02: Launch the new pricing page by Friday – per-seat plans, keep a free tier",
+          "Orchestrator started Researcher: Find out what Linear, Notion and Figma charge per seat, and what th",
+          "Orchestrator started Writer: Draft the copy for Free, Pro and Team – short, one line per plan.",
+          "Researcher to Orchestrator, 14:04: Linear $10, Notion $12, Figma $15 per seat. All three keep a free",
+          "Writer to Researcher, 14:04: Do any of them cap seats on the free tier? I'd like to say ours doesn't",
+          "Shared context ✳ Opus 5.5 51.7K of 200K tokens 26% System prompt 4.2K Tools 12.8K Files 12.8K Conver"
+        ]
+      ],
+      [
+        3,
+        0,
+        "init",
+        [
+          "You to Orchestrator, 14:02: Launch the new pricing page by Friday – per-seat plans, keep a free tier",
+          "Orchestrator started Researcher: Find out what Linear, Notion and Figma charge per seat, and what th",
+          "Orchestrator started Writer: Draft the copy for Free, Pro and Team – short, one line per plan.",
+          "Researcher to Orchestrator, 14:04: Linear $10, Notion $12, Figma $15 per seat. All three keep a free",
+          "Writer to Researcher, 14:04: Do any of them cap seats on the free tier? I'd like to say ours doesn't",
+          "Shared context Opus 5.5 51.7K of 200K tokens 26% 51.7K of 200K tokens used, 26 percent System prompt"
+        ],
+        [
+          "You to Orchestrator, 14:02: Launch the new pricing page by Friday – per-seat plans, keep a free tier",
+          "Orchestrator started Researcher: Find out what Linear, Notion and Figma charge per seat, and what th",
+          "Orchestrator started Writer: Draft the copy for Free, Pro and Team – short, one line per plan.",
+          "Researcher to Orchestrator, 14:04: Linear $10, Notion $12, Figma $15 per seat. All three keep a free",
+          "Writer to Researcher, 14:04: Do any of them cap seats on the free tier? I'd like to say ours doesn't",
+          "Shared context ✳ Opus 5.5 51.7K of 200K tokens 26% System prompt 4.2K Tools 12.8K Files 12.8K Conver"
+        ]
+      ],
+      [
+        3,
+        1,
+        "text:Compare July results",
+        [
+          "You to Orchestrator, 14:02: Launch the new pricing page by Friday – per-seat plans, keep a free tier",
+          "Orchestrator started Researcher: Find out what Linear, Notion and Figma charge per seat, and what th",
+          "Orchestrator started Writer: Draft the copy for Free, Pro and Team – short, one line per plan.",
+          "Researcher to Orchestrator, 14:04: Linear $10, Notion $12, Figma $15 per seat. All three keep a free",
+          "Writer to Researcher, 14:04: Do any of them cap seats on the free tier? I'd like to say ours doesn't",
+          "Shared context Opus 5.5 51.7K of 200K tokens 26% 51.7K of 200K tokens used, 26 percent System prompt"
+        ],
+        [
+          "You to Orchestrator, 14:02: Launch the new pricing page by Friday – per-seat plans, keep a free tier",
+          "Orchestrator started Researcher: Find out what Linear, Notion and Figma charge per seat, and what th",
+          "Orchestrator started Writer: Draft the copy for Free, Pro and Team – short, one line per plan.",
+          "Researcher to Orchestrator, 14:04: Linear $10, Notion $12, Figma $15 per seat. All three keep a free",
+          "Writer to Researcher, 14:04: Do any of them cap seats on the free tier? I'd like to say ours doesn't",
+          "Shared context ✳ Opus 5.5 51.7K of 200K tokens 26% System prompt 4.2K Tools 12.8K Files 12.8K Conver"
+        ]
+      ],
+      [
+        3,
+        2,
+        "Send",
+        [
+          "You to Orchestrator, 14:02: Launch the new pricing page by Friday – per-seat plans, keep a free tier",
+          "Orchestrator started Researcher: Find out what Linear, Notion and Figma charge per seat, and what th",
+          "Orchestrator started Writer: Draft the copy for Free, Pro and Team – short, one line per plan.",
+          "Researcher to Orchestrator, 14:04: Linear $10, Notion $12, Figma $15 per seat. All three keep a free",
+          "Writer to Researcher, 14:04: Do any of them cap seats on the free tier? I'd like to say ours doesn't",
+          "You to everyone, 18:56: Compare July results",
+          "Orchestrator to You, 18:56: writing…",
+          "Shared context Opus 5.5 58.9K of 200K tokens 29% 58.9K of 200K tokens used, 29 percent System prompt"
+        ],
+        [
+          "You to Orchestrator, 14:02: Launch the new pricing page by Friday – per-seat plans, keep a free tier",
+          "Orchestrator started Researcher: Find out what Linear, Notion and Figma charge per seat, and what th",
+          "Orchestrator started Writer: Draft the copy for Free, Pro and Team – short, one line per plan.",
+          "Researcher to Orchestrator, 14:04: Linear $10, Notion $12, Figma $15 per seat. All three keep a free",
+          "Writer to Researcher, 14:04: Do any of them cap seats on the free tier? I'd like to say ours doesn't",
+          "You to everyone, 18:56: Compare July results",
+          "Orchestrator to You, 18:56: writing…",
+          "Shared context ✳ Opus 5.5 58.9K of 200K tokens 29% System prompt 4.2K Tools 12.8K Files 12.8K Conver"
+        ]
+      ],
+      [
+        3,
+        3,
+        "You",
+        [
+          "You to Orchestrator, 14:02: Launch the new pricing page by Friday – per-seat plans, keep a free tier",
+          "Orchestrator started Researcher: Find out what Linear, Notion and Figma charge per seat, and what th",
+          "Orchestrator started Writer: Draft the copy for Free, Pro and Team – short, one line per plan.",
+          "Researcher to Orchestrator, 14:04: Linear $10, Notion $12, Figma $15 per seat. All three keep a free",
+          "Writer to Researcher, 14:04: Do any of them cap seats on the free tier? I'd like to say ours doesn't",
+          "You to everyone, 18:56: Compare July results",
+          "Orchestrator to You, 18:56: writing…",
+          "Shared context Opus 5.5 58.9K of 200K tokens 29% 58.9K of 200K tokens used, 29 percent System prompt"
+        ],
+        [
+          "You to Orchestrator, 14:02: Launch the new pricing page by Friday – per-seat plans, keep a free tier",
+          "Orchestrator started Researcher: Find out what Linear, Notion and Figma charge per seat, and what th",
+          "Orchestrator started Writer: Draft the copy for Free, Pro and Team – short, one line per plan.",
+          "Researcher to Orchestrator, 14:04: Linear $10, Notion $12, Figma $15 per seat. All three keep a free",
+          "Writer to Researcher, 14:04: Do any of them cap seats on the free tier? I'd like to say ours doesn't",
+          "You to everyone, 18:56: Compare July results",
+          "Orchestrator to You, 18:56: Got it – I'll pass that on and keep everyone on it.",
+          "Shared context ✳ Opus 5.5 58.9K of 200K tokens 29% System prompt 4.2K Tools 12.8K Files 12.8K Conver"
+        ]
+      ],
+      [
+        3,
+        4,
+        "Everyone",
+        [
+          "You to Orchestrator, 14:02: Launch the new pricing page by Friday – per-seat plans, keep a free tier",
+          "Orchestrator started Researcher: Find out what Linear, Notion and Figma charge per seat, and what th",
+          "Orchestrator started Writer: Draft the copy for Free, Pro and Team – short, one line per plan.",
+          "Researcher to Orchestrator, 14:04: Linear $10, Notion $12, Figma $15 per seat. All three keep a free",
+          "Writer to Researcher, 14:04: Do any of them cap seats on the free tier? I'd like to say ours doesn't",
+          "You to everyone, 18:56: Compare July results",
+          "Orchestrator to You, 18:56: Got it – I'll pass that on and keep everyone on it.",
+          "Shared context Opus 5.5 58.9K of 200K tokens 29% 58.9K of 200K tokens used, 29 percent System prompt"
+        ],
+        [
+          "You to Orchestrator, 14:02: Launch the new pricing page by Friday – per-seat plans, keep a free tier",
+          "Orchestrator started Researcher: Find out what Linear, Notion and Figma charge per seat, and what th",
+          "Orchestrator started Writer: Draft the copy for Free, Pro and Team – short, one line per plan.",
+          "Researcher to Orchestrator, 14:04: Linear $10, Notion $12, Figma $15 per seat. All three keep a free",
+          "Writer to Researcher, 14:04: Do any of them cap seats on the free tier? I'd like to say ours doesn't",
+          "You to everyone, 18:56: Compare July results",
+          "Orchestrator to You, 18:56: Got it – I'll pass that on and keep everyone on it.",
+          "Shared context ✳ Opus 5.5 58.9K of 200K tokens 29% System prompt 4.2K Tools 12.8K Files 12.8K Conver"
+        ]
+      ]
+    ],
+    "differences": [],
+    "errors": []
+  },
+  {
+    "id": 9,
+    "paths": 4,
+    "states": 24,
+    "controls": 17,
+    "max": 0.5,
+    "changedNames": 0,
+    "timing": [],
+    "differences": [],
+    "errors": []
+  },
+  {
+    "id": 10,
+    "paths": 4,
+    "states": 23,
+    "controls": 17,
+    "max": 0.47,
+    "changedNames": 4,
+    "timing": [
+      [
+        0,
+        0,
+        "init",
+        [
+          "Launch lead Opus 5.5 Running Launch the new pricing page by Friday 1 needs you $2.15 · 26m 14s",
+          "Support lead Sonnet 5.5 Running Answer the open tickets in the queue 1 failed $1.02 · 29m 14s",
+          "Ops Gemini 3.8 Flash Needs you Rotate the API keys No sub-agents $0.05 · 11m 14s",
+          "Release GPT-6 Sol Needs you Merge the checkout fix $0.34 · 14m 14s Answer",
+          "Merge the checkout fix All 212 tests are green – merge to main? Waiting for you · 14m 01s",
+          "Rotate the API keys Rotate the Stripe keys in production now? Waiting for you · 11m 01s"
+        ],
+        [
+          "Launch lead Opus 5.5 Running Launch the new pricing page by Friday 1 needs you $2.15 · 26m 13s",
+          "Support lead Sonnet 5.5 Running Answer the open tickets in the queue 1 failed $1.02 · 29m 13s",
+          "Ops Gemini 3.8 Flash Needs you Rotate the API keys No sub-agents $0.05 · 11m 13s",
+          "Release GPT-6 Sol Needs you Merge the checkout fix $0.34 · 14m 13s Answer",
+          "Merge the checkout fix All 212 tests are green – merge to main? Waiting for you · 14m 01s",
+          "Rotate the API keys Rotate the Stripe keys in production now? Waiting for you · 11m 01s"
+        ]
+      ],
+      [
+        0,
+        1,
+        "radio:Running 3",
+        [
+          "Launch lead Opus 5.5 Running Launch the new pricing page by Friday 1/1 running $1.63 · 26m 19s",
+          "Support lead Sonnet 5.5 Running Answer the open tickets in the queue No sub-agents $0.96 · 29m 19s"
+        ],
+        [
+          "Launch lead Opus 5.5 Running Launch the new pricing page by Friday 1/1 running $1.63 · 26m 18s",
+          "Support lead Sonnet 5.5 Running Answer the open tickets in the queue No sub-agents $0.96 · 29m 18s"
+        ]
+      ],
+      [
+        0,
+        2,
+        "!ArrowRight",
+        [
+          "Launch lead Opus 5.5 Running Launch the new pricing page by Friday 1 needs you $1.76 · 26m 24s",
+          "Support lead Sonnet 5.5 Running Answer the open tickets in the queue 1 failed $1.02 · 29m 24s",
+          "Ops Gemini 3.8 Flash Needs you Rotate the API keys No sub-agents $0.05 · 11m 24s",
+          "Release GPT-6 Sol Needs you Merge the checkout fix $0.34 · 14m 24s Answer",
+          "Merge the checkout fix All 212 tests are green – merge to main? Waiting for you · 14m 02s",
+          "Rotate the API keys Rotate the Stripe keys in production now? Waiting for you · 11m 02s"
+        ],
+        [
+          "Launch lead Opus 5.5 Running Launch the new pricing page by Friday 1 needs you $1.76 · 26m 22s",
+          "Support lead Sonnet 5.5 Running Answer the open tickets in the queue 1 failed $1.02 · 29m 22s",
+          "Ops Gemini 3.8 Flash Needs you Rotate the API keys No sub-agents $0.05 · 11m 22s",
+          "Release GPT-6 Sol Needs you Merge the checkout fix $0.34 · 14m 22s Answer",
+          "Merge the checkout fix All 212 tests are green – merge to main? Waiting for you · 14m 02s",
+          "Rotate the API keys Rotate the Stripe keys in production now? Waiting for you · 11m 02s"
+        ]
+      ],
+      [
+        0,
+        3,
+        "!End",
+        [
+          "Support lead Sonnet 5.5 Running Answer the open tickets in the queue 1 failed $1.02 · 29m 29s",
+          "Billing Sonnet 5.5 Failed Refund $240 to Acme Corp $0.06 · 4m 00s Resolve"
+        ],
+        [
+          "Support lead Sonnet 5.5 Running Answer the open tickets in the queue 1 failed $1.02 · 29m 28s",
+          "Billing Sonnet 5.5 Failed Refund $240 to Acme Corp $0.06 · 4m 00s Resolve"
+        ]
+      ],
+      [
+        0,
+        4,
+        "!Home",
+        [
+          "Launch lead Opus 5.5 Running Launch the new pricing page by Friday 1 needs you $2.15 · 26m 34s",
+          "Support lead Sonnet 5.5 Running Answer the open tickets in the queue 1 failed $1.02 · 29m 34s",
+          "Ops Gemini 3.8 Flash Needs you Rotate the API keys No sub-agents $0.05 · 11m 34s",
+          "Release GPT-6 Sol Needs you Merge the checkout fix $0.34 · 14m 34s Answer",
+          "Merge the checkout fix All 212 tests are green – merge to main? Waiting for you · 14m 02s",
+          "Rotate the API keys Rotate the Stripe keys in production now? Waiting for you · 11m 02s"
+        ],
+        [
+          "Launch lead Opus 5.5 Running Launch the new pricing page by Friday 1 needs you $2.15 · 26m 33s",
+          "Support lead Sonnet 5.5 Running Answer the open tickets in the queue 1 failed $1.02 · 29m 33s",
+          "Ops Gemini 3.8 Flash Needs you Rotate the API keys No sub-agents $0.05 · 11m 33s",
+          "Release GPT-6 Sol Needs you Merge the checkout fix $0.34 · 14m 33s Answer",
+          "Merge the checkout fix All 212 tests are green – merge to main? Waiting for you · 14m 03s",
+          "Rotate the API keys Rotate the Stripe keys in production now? Waiting for you · 11m 03s"
+        ]
+      ],
+      [
+        0,
+        5,
+        "!Escape",
+        [
+          "Launch lead Opus 5.5 Running Launch the new pricing page by Friday 1 needs you $2.15 · 26m 39s",
+          "Support lead Sonnet 5.5 Running Answer the open tickets in the queue 1 failed $1.02 · 29m 39s",
+          "Ops Gemini 3.8 Flash Needs you Rotate the API keys No sub-agents $0.05 · 11m 39s",
+          "Release GPT-6 Sol Needs you Merge the checkout fix $0.34 · 14m 39s Answer",
+          "Merge the checkout fix All 212 tests are green – merge to main? Waiting for you · 14m 02s",
+          "Rotate the API keys Rotate the Stripe keys in production now? Waiting for you · 11m 02s"
+        ],
+        [
+          "Launch lead Opus 5.5 Running Launch the new pricing page by Friday 1 needs you $2.15 · 26m 37s",
+          "Support lead Sonnet 5.5 Running Answer the open tickets in the queue 1 failed $1.02 · 29m 37s",
+          "Ops Gemini 3.8 Flash Needs you Rotate the API keys No sub-agents $0.05 · 11m 37s",
+          "Release GPT-6 Sol Needs you Merge the checkout fix $0.34 · 14m 37s Answer",
+          "Merge the checkout fix All 212 tests are green – merge to main? Waiting for you · 14m 03s",
+          "Rotate the API keys Rotate the Stripe keys in production now? Waiting for you · 11m 03s"
+        ]
+      ],
+      [
+        1,
+        0,
+        "init",
+        [
+          "Launch lead Opus 5.5 Running Launch the new pricing page by Friday 1 needs you $2.15 · 26m 14s",
+          "Support lead Sonnet 5.5 Running Answer the open tickets in the queue 1 failed $1.02 · 29m 14s",
+          "Ops Gemini 3.8 Flash Needs you Rotate the API keys No sub-agents $0.05 · 11m 14s",
+          "Release GPT-6 Sol Needs you Merge the checkout fix $0.34 · 14m 14s Answer",
+          "Merge the checkout fix All 212 tests are green – merge to main? Waiting for you · 14m 01s",
+          "Rotate the API keys Rotate the Stripe keys in production now? Waiting for you · 11m 01s"
+        ],
+        [
+          "Launch lead Opus 5.5 Running Launch the new pricing page by Friday 1 needs you $2.15 · 26m 12s",
+          "Support lead Sonnet 5.5 Running Answer the open tickets in the queue 1 failed $1.02 · 29m 12s",
+          "Ops Gemini 3.8 Flash Needs you Rotate the API keys No sub-agents $0.05 · 11m 12s",
+          "Release GPT-6 Sol Needs you Merge the checkout fix $0.34 · 14m 12s Answer",
+          "Merge the checkout fix All 212 tests are green – merge to main? Waiting for you · 14m 01s",
+          "Rotate the API keys Rotate the Stripe keys in production now? Waiting for you · 11m 01s"
+        ]
+      ],
+      [
+        1,
+        1,
+        "Merge the checkout",
+        [
+          "Launch lead Opus 5.5 Running Launch the new pricing page by Friday 1 needs you $2.15 · 26m 19s",
+          "Support lead Sonnet 5.5 Running Answer the open tickets in the queue 1 failed $1.02 · 29m 19s",
+          "Ops Gemini 3.8 Flash Needs you Rotate the API keys No sub-agents $0.05 · 11m 19s",
+          "Release GPT-6 Sol Needs you Merge the checkout fix $0.34 · 14m 19s Answer",
+          "Merge the checkout fix All 212 tests are green – merge to main? Waiting for you · 14m 01s",
+          "Rotate the API keys Rotate the Stripe keys in production now? Waiting for you · 11m 01s"
+        ],
+        [
+          "Launch lead Opus 5.5 Running Launch the new pricing page by Friday 1 needs you $2.15 · 26m 18s",
+          "Support lead Sonnet 5.5 Running Answer the open tickets in the queue 1 failed $1.02 · 29m 18s",
+          "Ops Gemini 3.8 Flash Needs you Rotate the API keys No sub-agents $0.05 · 11m 18s",
+          "Release GPT-6 Sol Needs you Merge the checkout fix $0.34 · 14m 18s Answer",
+          "Merge the checkout fix All 212 tests are green – merge to main? Waiting for you · 14m 01s",
+          "Rotate the API keys Rotate the Stripe keys in production now? Waiting for you · 11m 01s"
+        ]
+      ],
+      [
+        1,
+        3,
+        "Refund",
+        [
+          "Launch lead Opus 5.5 Running Launch the new pricing page by Friday 2/3 running $2.15 · 26m 29s",
+          "Support lead Sonnet 5.5 Running Answer the open tickets in the queue 1 failed $1.02 · 29m 29s",
+          "Ops Gemini 3.8 Flash Needs you Rotate the API keys No sub-agents $0.05 · 11m 29s",
+          "Rotate the API keys Rotate the Stripe keys in production now? Waiting for you · 11m 02s"
+        ],
+        [
+          "Launch lead Opus 5.5 Running Launch the new pricing page by Friday 2/3 running $2.15 · 26m 28s",
+          "Support lead Sonnet 5.5 Running Answer the open tickets in the queue 1 failed $1.02 · 29m 28s",
+          "Ops Gemini 3.8 Flash Needs you Rotate the API keys No sub-agents $0.05 · 11m 28s",
+          "Rotate the API keys Rotate the Stripe keys in production now? Waiting for you · 11m 02s"
+        ]
+      ],
+      [
+        1,
+        5,
+        "Rotate the API",
+        [
+          "Launch lead Opus 5.5 Running Launch the new pricing page by Friday 2/3 running $2.15 · 26m 40s",
+          "Support lead Sonnet 5.5 Running Answer the open tickets in the queue 1/1 running $1.02 · 29m 40s",
+          "Ops Gemini 3.8 Flash Needs you Rotate the API keys No sub-agents $0.05 · 11m 40s",
+          "Rotate the API keys Rotate the Stripe keys in production now? Waiting for you · 11m 03s"
+        ],
+        [
+          "Launch lead Opus 5.5 Running Launch the new pricing page by Friday 2/3 running $2.15 · 26m 39s",
+          "Support lead Sonnet 5.5 Running Answer the open tickets in the queue 1/1 running $1.02 · 29m 39s",
+          "Ops Gemini 3.8 Flash Needs you Rotate the API keys No sub-agents $0.05 · 11m 39s",
+          "Rotate the API keys Rotate the Stripe keys in production now? Waiting for you · 11m 03s"
+        ]
+      ],
+      [
+        1,
+        6,
+        "Reject",
+        [
+          "Launch lead Opus 5.5 Running Launch the new pricing page by Friday 2/3 running $2.15 · 26m 45s",
+          "Support lead Sonnet 5.5 Running Answer the open tickets in the queue 1/1 running $1.02 · 29m 45s"
+        ],
+        [
+          "Launch lead Opus 5.5 Running Launch the new pricing page by Friday 2/3 running $2.15 · 26m 43s",
+          "Support lead Sonnet 5.5 Running Answer the open tickets in the queue 1/1 running $1.02 · 29m 43s"
+        ]
+      ],
+      [
+        2,
+        0,
+        "init",
+        [
+          "Launch lead Opus 5.5 Running Launch the new pricing page by Friday 1 needs you $2.15 · 26m 15s",
+          "Support lead Sonnet 5.5 Running Answer the open tickets in the queue 1 failed $1.02 · 29m 15s",
+          "Ops Gemini 3.8 Flash Needs you Rotate the API keys No sub-agents $0.05 · 11m 15s",
+          "Release GPT-6 Sol Needs you Merge the checkout fix $0.34 · 14m 15s Answer",
+          "Merge the checkout fix All 212 tests are green – merge to main? Waiting for you · 14m 01s",
+          "Rotate the API keys Rotate the Stripe keys in production now? Waiting for you · 11m 01s"
+        ],
+        [
+          "Launch lead Opus 5.5 Running Launch the new pricing page by Friday 1 needs you $2.15 · 26m 13s",
+          "Support lead Sonnet 5.5 Running Answer the open tickets in the queue 1 failed $1.02 · 29m 13s",
+          "Ops Gemini 3.8 Flash Needs you Rotate the API keys No sub-agents $0.05 · 11m 13s",
+          "Release GPT-6 Sol Needs you Merge the checkout fix $0.34 · 14m 13s Answer",
+          "Merge the checkout fix All 212 tests are green – merge to main? Waiting for you · 14m 01s",
+          "Rotate the API keys Rotate the Stripe keys in production now? Waiting for you · 11m 01s"
+        ]
+      ],
+      [
+        2,
+        1,
+        "select:[role=treeitem][aria-label^=Release] [tabindex]",
+        [
+          "Launch lead Opus 5.5 Running Launch the new pricing page by Friday 1 needs you $2.15 · 26m 20s",
+          "Support lead Sonnet 5.5 Running Answer the open tickets in the queue 1 failed $1.02 · 29m 20s",
+          "Ops Gemini 3.8 Flash Needs you Rotate the API keys No sub-agents $0.05 · 11m 20s",
+          "Release GPT-6 Sol Needs you Merge the checkout fix $0.34 · 14m 20s Answer Needs your answer All 212 ",
+          "Merge the checkout fix All 212 tests are green – merge to main? Waiting for you · 14m 01s",
+          "Rotate the API keys Rotate the Stripe keys in production now? Waiting for you · 11m 01s"
+        ],
+        [
+          "Launch lead Opus 5.5 Running Launch the new pricing page by Friday 1 needs you $2.15 · 26m 18s",
+          "Support lead Sonnet 5.5 Running Answer the open tickets in the queue 1 failed $1.02 · 29m 18s",
+          "Ops Gemini 3.8 Flash Needs you Rotate the API keys No sub-agents $0.05 · 11m 18s",
+          "Release GPT-6 Sol Needs you Merge the checkout fix $0.34 · 14m 18s Answer Needs your answer All 212 ",
+          "Merge the checkout fix All 212 tests are green – merge to main? Waiting for you · 14m 01s",
+          "Rotate the API keys Rotate the Stripe keys in production now? Waiting for you · 11m 01s"
+        ]
+      ],
+      [
+        2,
+        2,
+        "!Tab",
+        [
+          "Launch lead Opus 5.5 Running Launch the new pricing page by Friday 1 needs you $2.15 · 26m 25s",
+          "Support lead Sonnet 5.5 Running Answer the open tickets in the queue 1 failed $1.02 · 29m 25s",
+          "Ops Gemini 3.8 Flash Needs you Rotate the API keys No sub-agents $0.05 · 11m 25s",
+          "Release GPT-6 Sol Needs you Merge the checkout fix $0.34 · 14m 25s Answer Needs your answer All 212 ",
+          "Merge the checkout fix All 212 tests are green – merge to main? Waiting for you · 14m 02s",
+          "Rotate the API keys Rotate the Stripe keys in production now? Waiting for you · 11m 02s"
+        ],
+        [
+          "Launch lead Opus 5.5 Running Launch the new pricing page by Friday 1 needs you $2.15 · 26m 22s",
+          "Support lead Sonnet 5.5 Running Answer the open tickets in the queue 1 failed $1.02 · 29m 22s",
+          "Ops Gemini 3.8 Flash Needs you Rotate the API keys No sub-agents $0.05 · 11m 22s",
+          "Release GPT-6 Sol Needs you Merge the checkout fix $0.34 · 14m 22s Answer Needs your answer All 212 ",
+          "Merge the checkout fix All 212 tests are green – merge to main? Waiting for you · 14m 02s",
+          "Rotate the API keys Rotate the Stripe keys in production now? Waiting for you · 11m 02s"
+        ]
+      ],
+      [
+        2,
+        3,
+        "!Escape",
+        [
+          "Launch lead Opus 5.5 Running Launch the new pricing page by Friday 1 needs you $2.15 · 26m 30s",
+          "Support lead Sonnet 5.5 Running Answer the open tickets in the queue 1 failed $1.02 · 29m 30s",
+          "Ops Gemini 3.8 Flash Needs you Rotate the API keys No sub-agents $0.05 · 11m 30s",
+          "Release GPT-6 Sol Needs you Merge the checkout fix $0.34 · 14m 30s Answer",
+          "Merge the checkout fix All 212 tests are green – merge to main? Waiting for you · 14m 02s",
+          "Rotate the API keys Rotate the Stripe keys in production now? Waiting for you · 11m 02s"
+        ],
+        [
+          "Launch lead Opus 5.5 Running Launch the new pricing page by Friday 1 needs you $2.15 · 26m 28s",
+          "Support lead Sonnet 5.5 Running Answer the open tickets in the queue 1 failed $1.02 · 29m 28s",
+          "Ops Gemini 3.8 Flash Needs you Rotate the API keys No sub-agents $0.05 · 11m 28s",
+          "Release GPT-6 Sol Needs you Merge the checkout fix $0.34 · 14m 28s Answer",
+          "Merge the checkout fix All 212 tests are green – merge to main? Waiting for you · 14m 02s",
+          "Rotate the API keys Rotate the Stripe keys in production now? Waiting for you · 11m 02s"
+        ]
+      ],
+      [
+        3,
+        0,
+        "init",
+        [
+          "Launch lead Opus 5.5 Running Launch the new pricing page by Friday 1 needs you $2.15 · 26m 15s",
+          "Support lead Sonnet 5.5 Running Answer the open tickets in the queue 1 failed $1.02 · 29m 15s",
+          "Ops Gemini 3.8 Flash Needs you Rotate the API keys No sub-agents $0.05 · 11m 15s",
+          "Release GPT-6 Sol Needs you Merge the checkout fix $0.34 · 14m 15s Answer",
+          "Merge the checkout fix All 212 tests are green – merge to main? Waiting for you · 14m 01s",
+          "Rotate the API keys Rotate the Stripe keys in production now? Waiting for you · 11m 01s"
+        ],
+        [
+          "Launch lead Opus 5.5 Running Launch the new pricing page by Friday 1 needs you $2.15 · 26m 12s",
+          "Support lead Sonnet 5.5 Running Answer the open tickets in the queue 1 failed $1.02 · 29m 12s",
+          "Ops Gemini 3.8 Flash Needs you Rotate the API keys No sub-agents $0.05 · 11m 12s",
+          "Release GPT-6 Sol Needs you Merge the checkout fix $0.34 · 14m 12s Answer",
+          "Merge the checkout fix All 212 tests are green – merge to main? Waiting for you · 14m 01s",
+          "Rotate the API keys Rotate the Stripe keys in production now? Waiting for you · 11m 01s"
+        ]
+      ],
+      [
+        3,
+        1,
+        "Merge the checkout",
+        [
+          "Launch lead Opus 5.5 Running Launch the new pricing page by Friday 1 needs you $2.15 · 26m 20s",
+          "Support lead Sonnet 5.5 Running Answer the open tickets in the queue 1 failed $1.02 · 29m 20s",
+          "Ops Gemini 3.8 Flash Needs you Rotate the API keys No sub-agents $0.05 · 11m 20s",
+          "Release GPT-6 Sol Needs you Merge the checkout fix $0.34 · 14m 20s Answer",
+          "Merge the checkout fix All 212 tests are green – merge to main? Waiting for you · 14m 01s",
+          "Rotate the API keys Rotate the Stripe keys in production now? Waiting for you · 11m 01s"
+        ],
+        [
+          "Launch lead Opus 5.5 Running Launch the new pricing page by Friday 1 needs you $2.15 · 26m 18s",
+          "Support lead Sonnet 5.5 Running Answer the open tickets in the queue 1 failed $1.02 · 29m 18s",
+          "Ops Gemini 3.8 Flash Needs you Rotate the API keys No sub-agents $0.05 · 11m 18s",
+          "Release GPT-6 Sol Needs you Merge the checkout fix $0.34 · 14m 18s Answer",
+          "Merge the checkout fix All 212 tests are green – merge to main? Waiting for you · 14m 01s",
+          "Rotate the API keys Rotate the Stripe keys in production now? Waiting for you · 11m 01s"
+        ]
+      ],
+      [
+        3,
+        2,
+        "!Tab",
+        [
+          "Launch lead Opus 5.5 Running Launch the new pricing page by Friday 1 needs you $2.15 · 26m 25s",
+          "Support lead Sonnet 5.5 Running Answer the open tickets in the queue 1 failed $1.02 · 29m 25s",
+          "Ops Gemini 3.8 Flash Needs you Rotate the API keys No sub-agents $0.05 · 11m 25s",
+          "Release GPT-6 Sol Needs you Merge the checkout fix $0.34 · 14m 25s Answer",
+          "Merge the checkout fix All 212 tests are green – merge to main? Waiting for you · 14m 02s",
+          "Rotate the API keys Rotate the Stripe keys in production now? Waiting for you · 11m 02s"
+        ],
+        [
+          "Launch lead Opus 5.5 Running Launch the new pricing page by Friday 1 needs you $2.15 · 26m 22s",
+          "Support lead Sonnet 5.5 Running Answer the open tickets in the queue 1 failed $1.02 · 29m 22s",
+          "Ops Gemini 3.8 Flash Needs you Rotate the API keys No sub-agents $0.05 · 11m 22s",
+          "Release GPT-6 Sol Needs you Merge the checkout fix $0.34 · 14m 22s Answer",
+          "Merge the checkout fix All 212 tests are green – merge to main? Waiting for you · 14m 02s",
+          "Rotate the API keys Rotate the Stripe keys in production now? Waiting for you · 11m 02s"
+        ]
+      ],
+      [
+        3,
+        3,
+        "!Escape",
+        [
+          "Launch lead Opus 5.5 Running Launch the new pricing page by Friday 1 needs you $2.15 · 26m 30s",
+          "Support lead Sonnet 5.5 Running Answer the open tickets in the queue 1 failed $1.02 · 29m 30s",
+          "Ops Gemini 3.8 Flash Needs you Rotate the API keys No sub-agents $0.05 · 11m 30s",
+          "Release GPT-6 Sol Needs you Merge the checkout fix $0.34 · 14m 30s Answer",
+          "Merge the checkout fix All 212 tests are green – merge to main? Waiting for you · 14m 02s",
+          "Rotate the API keys Rotate the Stripe keys in production now? Waiting for you · 11m 02s"
+        ],
+        [
+          "Launch lead Opus 5.5 Running Launch the new pricing page by Friday 1 needs you $2.15 · 26m 27s",
+          "Support lead Sonnet 5.5 Running Answer the open tickets in the queue 1 failed $1.02 · 29m 27s",
+          "Ops Gemini 3.8 Flash Needs you Rotate the API keys No sub-agents $0.05 · 11m 27s",
+          "Release GPT-6 Sol Needs you Merge the checkout fix $0.34 · 14m 27s Answer",
+          "Merge the checkout fix All 212 tests are green – merge to main? Waiting for you · 14m 02s",
+          "Rotate the API keys Rotate the Stripe keys in production now? Waiting for you · 11m 02s"
+        ]
+      ],
+      [
+        3,
+        4,
+        "Rotate the API",
+        [
+          "Launch lead Opus 5.5 Running Launch the new pricing page by Friday 1 needs you $2.15 · 26m 35s",
+          "Support lead Sonnet 5.5 Running Answer the open tickets in the queue 1 failed $1.02 · 29m 35s",
+          "Ops Gemini 3.8 Flash Needs you Rotate the API keys No sub-agents $0.05 · 11m 35s",
+          "Release GPT-6 Sol Needs you Merge the checkout fix $0.34 · 14m 35s Answer",
+          "Merge the checkout fix All 212 tests are green – merge to main? Waiting for you · 14m 03s",
+          "Rotate the API keys Rotate the Stripe keys in production now? Waiting for you · 11m 03s"
+        ],
+        [
+          "Launch lead Opus 5.5 Running Launch the new pricing page by Friday 1 needs you $2.15 · 26m 33s",
+          "Support lead Sonnet 5.5 Running Answer the open tickets in the queue 1 failed $1.02 · 29m 33s",
+          "Ops Gemini 3.8 Flash Needs you Rotate the API keys No sub-agents $0.05 · 11m 33s",
+          "Release GPT-6 Sol Needs you Merge the checkout fix $0.34 · 14m 33s Answer",
+          "Merge the checkout fix All 212 tests are green – merge to main? Waiting for you · 14m 03s",
+          "Rotate the API keys Rotate the Stripe keys in production now? Waiting for you · 11m 03s"
+        ]
+      ],
+      [
+        3,
+        5,
+        "!Escape",
+        [
+          "Launch lead Opus 5.5 Running Launch the new pricing page by Friday 1 needs you $2.15 · 26m 40s",
+          "Support lead Sonnet 5.5 Running Answer the open tickets in the queue 1 failed $1.02 · 29m 40s",
+          "Ops Gemini 3.8 Flash Needs you Rotate the API keys No sub-agents $0.05 · 11m 40s",
+          "Release GPT-6 Sol Needs you Merge the checkout fix $0.34 · 14m 40s Answer",
+          "Merge the checkout fix All 212 tests are green – merge to main? Waiting for you · 14m 03s",
+          "Rotate the API keys Rotate the Stripe keys in production now? Waiting for you · 11m 03s"
+        ],
+        [
+          "Launch lead Opus 5.5 Running Launch the new pricing page by Friday 1 needs you $2.15 · 26m 37s",
+          "Support lead Sonnet 5.5 Running Answer the open tickets in the queue 1 failed $1.02 · 29m 37s",
+          "Ops Gemini 3.8 Flash Needs you Rotate the API keys No sub-agents $0.05 · 11m 37s",
+          "Release GPT-6 Sol Needs you Merge the checkout fix $0.34 · 14m 37s Answer",
+          "Merge the checkout fix All 212 tests are green – merge to main? Waiting for you · 14m 03s",
+          "Rotate the API keys Rotate the Stripe keys in production now? Waiting for you · 11m 03s"
+        ]
+      ]
+    ],
+    "differences": [],
+    "errors": []
+  },
+  {
+    "id": 11,
+    "paths": 4,
+    "states": 23,
+    "controls": 17,
+    "max": 0.72,
+    "changedNames": 0,
+    "timing": [
+      [
+        0,
+        2,
+        "!ArrowLeft",
+        [
+          "Merge the checkout fix All 212 tests are green – merge to main? Waiting for you · 14m 01s",
+          "Rotate the API keys Rotate the Stripe keys in production now? Waiting for you · 11m 01s"
+        ],
+        [
+          "Merge the checkout fix All 212 tests are green – merge to main? Waiting for you · 14m 02s",
+          "Rotate the API keys Rotate the Stripe keys in production now? Waiting for you · 11m 02s"
+        ]
+      ],
+      [
+        0,
+        3,
+        "!Home",
+        [
+          "Merge the checkout fix All 212 tests are green – merge to main? Waiting for you · 14m 01s",
+          "Rotate the API keys Rotate the Stripe keys in production now? Waiting for you · 11m 01s"
+        ],
+        [
+          "Merge the checkout fix All 212 tests are green – merge to main? Waiting for you · 14m 02s",
+          "Rotate the API keys Rotate the Stripe keys in production now? Waiting for you · 11m 02s"
+        ]
+      ]
+    ],
+    "differences": [],
+    "errors": []
+  }
+]

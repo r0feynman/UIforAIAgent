@@ -1,0 +1,516 @@
+{
+  "176": {
+    "url": "https://www.affectui.com/illustrations/agent-mode",
+    "when": "2026-12-31T09:59:44.887Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      520
+    ],
+    "pixelDifference": 21.17,
+    "controls": 0,
+    "maxDelta": 0,
+    "observations": 5,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "initial": 1,
+      "agent": 1,
+      "hover": true,
+      "return": 1,
+      "drift": true
+    },
+    "effects": {
+      "public": {
+        "start": [
+          1060,
+          9000,
+          11000,
+          13000
+        ],
+        "hover": {
+          "pixels": 16816,
+          "maxChannelMean": 2.997
+        }
+      },
+      "local": {
+        "start": [
+          1060,
+          9000,
+          13000
+        ],
+        "hover": {
+          "pixels": 12141,
+          "maxChannelMean": 2.557
+        }
+      }
+    },
+    "geometry": []
+  },
+  "177": {
+    "url": "https://www.affectui.com/illustrations/glass-folder",
+    "when": "2026-12-31T09:59:44.888Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      520
+    ],
+    "pixelDifference": 3.78,
+    "controls": 1,
+    "maxDelta": 0,
+    "observations": 3,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "lift": true,
+      "release": true,
+      "image": "Blue folder holding three documents behind a frosted front pocket"
+    },
+    "effects": {
+      "public": {
+        "start": [],
+        "lift": {
+          "pixels": 16558,
+          "maxChannelMean": 1.845
+        },
+        "release": {
+          "pixels": 16558,
+          "maxChannelMean": 1.845
+        }
+      },
+      "local": {
+        "start": [],
+        "lift": {
+          "pixels": 16670,
+          "maxChannelMean": 2.146
+        },
+        "release": {
+          "pixels": 16670,
+          "maxChannelMean": 2.146
+        }
+      }
+    },
+    "geometry": [
+      [
+        "Blue folder holding three documents behind a frosted front pocket",
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "178": {
+    "url": "https://www.affectui.com/illustrations/glow-keyboard",
+    "when": "2026-12-31T09:59:44.888Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      520
+    ],
+    "pixelDifference": 41.93,
+    "controls": 2,
+    "maxDelta": 0.42,
+    "observations": 5,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "auto entry": true,
+      "typed": "Demo",
+      "backspace": "Dem",
+      "submit": "",
+      "glow": true
+    },
+    "effects": {
+      "public": {
+        "start": [
+          900,
+          1060,
+          4000,
+          6000
+        ]
+      },
+      "local": {
+        "start": [
+          900,
+          6000
+        ]
+      }
+    },
+    "geometry": [
+      [
+        "AI chat input above a glass keyboard and a moving colour gradient",
+        0,
+        -0.01,
+        0,
+        0.02
+      ],
+      [
+        "Ask AI anything...",
+        0.42,
+        -0.16,
+        0,
+        0
+      ]
+    ]
+  },
+  "179": {
+    "url": "https://www.affectui.com/illustrations/inspect-agent-card",
+    "when": "2026-12-31T09:59:46.392Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      480
+    ],
+    "pixelDifference": 6.85,
+    "controls": 0,
+    "maxDelta": 0,
+    "observations": 8,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "Header0": true,
+      "width0": "Fill236px",
+      "Task2": true,
+      "width2": "Fill236px",
+      "Meta4": true,
+      "width4": "Fill236px",
+      "Header6": true,
+      "width6": "Fill236px"
+    },
+    "effects": {
+      "public": {
+        "start": [
+          900
+        ]
+      },
+      "local": {
+        "start": [
+          900,
+          2600
+        ]
+      }
+    },
+    "geometry": []
+  },
+  "180": {
+    "url": "https://www.affectui.com/illustrations/inspect-composer",
+    "when": "2026-12-31T09:59:46.520Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      480
+    ],
+    "pixelDifference": 5.83,
+    "controls": 0,
+    "maxDelta": 0,
+    "observations": 8,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "Message0": true,
+      "width0": "Fill292px",
+      "Toolbar2": true,
+      "width2": "Fill300px",
+      "Footer4": true,
+      "width4": "Fill308px",
+      "Message6": true,
+      "width6": "Fill292px"
+    },
+    "effects": {
+      "public": {
+        "start": []
+      },
+      "local": {
+        "start": [
+          2600
+        ]
+      }
+    },
+    "geometry": []
+  },
+  "181": {
+    "url": "https://www.affectui.com/illustrations/integration-flow",
+    "when": "2026-12-31T09:59:46.632Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      520
+    ],
+    "pixelDifference": 74.39,
+    "controls": 1,
+    "maxDelta": 0.02,
+    "observations": 3,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "image": "Integrations like Slack, Okta and Snowflake sending data into a central data analysis hub",
+      "animated": true,
+      "duration": true
+    },
+    "effects": {
+      "public": {
+        "start": [
+          8000,
+          16000
+        ],
+        "animated": {
+          "pixels": 330279,
+          "maxChannelMean": 14.687
+        }
+      },
+      "local": {
+        "start": [
+          16000
+        ],
+        "animated": {
+          "pixels": 83591,
+          "maxChannelMean": 8.889
+        }
+      }
+    },
+    "geometry": [
+      [
+        "Integrations like Slack, Okta and Snowflake sending data into a central data analysis hub",
+        0,
+        0,
+        0,
+        -0.02
+      ]
+    ]
+  },
+  "182": {
+    "url": "https://www.affectui.com/illustrations/model-menu",
+    "when": "2026-12-31T09:59:47.798Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      480
+    ],
+    "pixelDifference": 2.94,
+    "controls": 0,
+    "maxDelta": 0,
+    "observations": 2,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "cycling": [
+        0,
+        1,
+        2
+      ],
+      "models": "BestmodelsDeepSeekGPTClaudeOpusGeminiMistralLargeQwenLlama"
+    },
+    "effects": {
+      "public": {
+        "start": []
+      },
+      "local": {
+        "start": []
+      }
+    },
+    "geometry": []
+  },
+  "183": {
+    "url": "https://www.affectui.com/illustrations/outreach-branches",
+    "when": "2026-12-31T09:59:48.890Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      520
+    ],
+    "pixelDifference": 2.86,
+    "controls": 1,
+    "maxDelta": 0,
+    "observations": 3,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "image": "Lines branching out to Gmail, Slack and Notion tiles",
+      "animated": true,
+      "duration": true
+    },
+    "effects": {
+      "public": {
+        "start": [
+          4200
+        ],
+        "animated": {
+          "pixels": 380,
+          "maxChannelMean": 0.025
+        }
+      },
+      "local": {
+        "start": [
+          4200
+        ],
+        "animated": {
+          "pixels": 4156,
+          "maxChannelMean": 0.852
+        }
+      }
+    },
+    "geometry": [
+      [
+        "Lines branching out to Gmail, Slack and Notion tiles",
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "184": {
+    "url": "https://www.affectui.com/illustrations/progress-pill",
+    "when": "2026-12-31T09:59:49.053Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      520
+    ],
+    "pixelDifference": 2.7,
+    "controls": 0,
+    "maxDelta": 0,
+    "observations": 6,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "Read 24 sources0": true,
+      "Pull the numbers1": true,
+      "Draft the report2": true,
+      "Report ready3": true,
+      "completion": true,
+      "Read 24 sources5": true
+    },
+    "effects": {
+      "public": {
+        "start": [
+          420,
+          600,
+          1200,
+          1800,
+          2400,
+          9000
+        ]
+      },
+      "local": {
+        "start": [
+          600,
+          1200,
+          9000
+        ]
+      }
+    },
+    "geometry": []
+  },
+  "185": {
+    "url": "https://www.affectui.com/illustrations/project-flow",
+    "when": "2026-12-31T09:59:49.133Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      520
+    ],
+    "pixelDifference": 1.69,
+    "controls": 1,
+    "maxDelta": 0.02,
+    "observations": 4,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "project": "A client task branching into subtasks and assigned roles",
+      "roles visible": true,
+      "drop": true,
+      "subtask": true
+    },
+    "effects": {
+      "public": {
+        "start": [
+          80,
+          150,
+          200,
+          250,
+          300,
+          400,
+          450,
+          500,
+          550,
+          600,
+          750
+        ],
+        "roles visible": {
+          "pixels": 3564,
+          "maxChannelMean": 0.662
+        },
+        "drop": {
+          "pixels": 7697,
+          "maxChannelMean": 1.358
+        }
+      },
+      "local": {
+        "start": [
+          450,
+          600,
+          750
+        ],
+        "roles visible": {
+          "pixels": 3241,
+          "maxChannelMean": 0.449
+        },
+        "drop": {
+          "pixels": 7591,
+          "maxChannelMean": 1.135
+        }
+      }
+    },
+    "geometry": [
+      [
+        "A client task branching into subtasks and assigned roles",
+        0,
+        0.02,
+        0,
+        -0.01
+      ]
+    ]
+  }
+}
