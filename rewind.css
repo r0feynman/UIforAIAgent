@@ -1,0 +1,493 @@
+.rdRewind {
+  width: 772px;
+  height: 365px;
+  margin: auto;
+  position: relative;
+}
+.rdRewind .rvBox {
+  position: relative;
+  z-index: 1;
+}
+.rdRewind header {
+  display: flex;
+  height: 51px;
+  padding: 0 12px 1px 18px;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--rvLine);
+  font-size: 12px;
+  color: #898989;
+}
+.rdRewind header b {
+  font-size: 13px;
+}
+.rdRewind time {
+  margin-left: auto;
+  background: #8881;
+  border-radius: 5px;
+  padding: 0 7px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.rdRewind header button {
+  width: 26px;
+  height: 26px;
+}
+.rdTrack {
+  height: 202px;
+  position: relative;
+  background: linear-gradient(
+    transparent 81px,
+    var(--rvLine) 81px 82px,
+    transparent 82px 133px,
+    var(--rvLine) 133px 134px,
+    transparent 134px
+  );
+}
+.rdTrack small {
+  position: absolute;
+  top: 6px;
+  color: #aaa;
+  font-size: 11px;
+  transform: translateX(-50%);
+}
+.rdTrack small:first-child {
+  transform: none;
+}
+.rdTrack small:after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 24px;
+  border-left: 1px dashed var(--rvLine);
+  height: 156px;
+}
+.rdTrack small:first-child:after {
+  left: 0;
+}
+.rdLane {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 44px;
+  transition: opacity 0.15s;
+}
+.rdLane button {
+  height: 18px;
+  width: 82.45px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.rdRewind i,
+.rdTrip i {
+  background: radial-gradient(var(--tone, #388aff) 1.55px, transparent 1.65px) 0
+    0/4px 4px;
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+}
+.rdLane span,
+.rdLane em {
+  position: absolute;
+  top: 21px;
+  display: block;
+  font: 500 11.5px/22px Inter;
+  height: 22px;
+  border-radius: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-indent: 6px;
+  color: var(--tone);
+  background: color-mix(in srgb, currentColor 9%, var(--card));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 19%, transparent);
+}
+.rdLane .rdDiscard {
+  color: #ababab;
+}
+.rdLane em {
+  font-size: 10.5px;
+  box-shadow: none;
+  padding-right: 6px;
+}
+.rdLane u {
+  position: absolute;
+  top: -20px;
+  border-left: 1.5px solid var(--tone);
+  border-bottom: 1.5px solid var(--tone);
+  height: 52px;
+  width: 27px;
+  border-radius: 0 0 0 9px;
+}
+.rdTrack label {
+  position: absolute;
+  top: 25px;
+  border-left: 1px solid #72bbff;
+  height: 161px;
+  color: #098eff;
+  font: 11px Inter;
+  white-space: nowrap;
+  pointer-events: none;
+  text-indent: -11px;
+  line-height: 0;
+}
+.rdContext {
+  position: absolute;
+  bottom: 0;
+  border: 1px solid var(--rvLine);
+  width: 100%;
+  height: 126px;
+  border-radius: 12px;
+  background: #8881;
+  padding: 23px 16px 10px;
+  font-size: 11px;
+  color: color-mix(in srgb, var(--ink) 65%, transparent);
+}
+.rdContext > div {
+  display: flex;
+  gap: 9px;
+  height: 22px;
+  align-items: center;
+}
+.rdContext span {
+  margin-left: auto;
+  color: #999;
+}
+.rdContext > div:first-child {
+  margin-bottom: 3px;
+}
+.rdContext section {
+  margin-left: auto;
+  width: 566px;
+  background: #8882;
+  height: 5px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.rdContext section div {
+  height: 100%;
+  opacity: 0.74;
+}
+.rdContext section div div {
+  float: right;
+  background: #bbb;
+  opacity: 1;
+}
+.rdContext b {
+  width: 29px;
+  text-align: right;
+}
+.rdWhy {
+  margin: auto;
+  width: 680px;
+  height: 690px;
+}
+.rdWhy header,
+.rdWhy section > div,
+.rdWhy footer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  font-size: 12px;
+  color: #929292;
+}
+.rdWhy b {
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.rdWhy header span,
+.rdWhy section span:not(.rdFile) {
+  flex: 1;
+}
+.rdWhy header em,
+.rdWhy mark {
+  font: 500 11px/16px Inter;
+  border-radius: 4px;
+  padding: 1px 5px;
+  color: #0484ff;
+  background: #009aff18;
+  margin-right: 9px;
+}
+.rdWhy mark {
+  color: #ff5030;
+  background: #ff503018;
+  margin-right: 1px;
+}
+.rdWhy [role="tree"] {
+  width: 680px;
+  height: 340px;
+  position: relative;
+  margin: 12px 0 18px;
+}
+.rdWhy label {
+  position: absolute;
+  top: 90px;
+  left: 327px;
+  font: 500 9px/16px Inter;
+  color: #939393;
+  padding: 0 6px;
+  background: var(--card);
+  box-shadow: 0 1px 2px #0002;
+  border-radius: 4px;
+}
+.rdWhy label + label {
+  top: 218px;
+  left: 150px;
+}
+.rdWhy button.rvBox {
+  position: absolute;
+  height: 84px;
+  background: var(--card);
+  align-items: start;
+  border-radius: 11px;
+  flex-direction: column;
+  padding: 9px 10px;
+  font: 11px/18px Inter;
+  color: #929292;
+}
+.rdWhy button b {
+  color: var(--ink);
+}
+.rdWhy button.rvBox:hover,
+.rdWhy button[aria-selected="true"] {
+  box-shadow:
+    0 0 0 1px #8882,
+    0 2px 5px #0001;
+}
+.rdWhy i {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px #0002;
+  font: 700 12px Inter;
+}
+.rdFile {
+  display: inline-block;
+  border-radius: 4px;
+  background: #8882;
+  padding: 0 6px;
+  font-size: 11px;
+  color: color-mix(in srgb, var(--ink) 65%, transparent);
+}
+.rdWhy section {
+  padding: 10px 14px 12px;
+}
+.rdWhy p {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 6px 0 8px;
+}
+.rdWhy section small {
+  margin-top: 7px;
+  font-size: 10px;
+}
+.rdWhy pre {
+  padding: 8px 10px;
+  background: #8881;
+  border-radius: 6px;
+  margin: 3px 0 10px;
+  font: 12px/17px monospace;
+}
+.rdWhy footer {
+  justify-content: flex-end;
+}
+.rdWhy footer button {
+  padding: 0 8px;
+  height: 24px;
+  box-shadow: 0 0 0 1px #8882;
+  color: var(--ink);
+}
+.rdWhy footer button:last-child {
+  background: var(--ink);
+  color: var(--card);
+}
+.rdTrip {
+  width: 520px;
+  position: relative;
+}
+.rdTrip [role="region"] {
+  height: 252px;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+}
+.rdChat {
+  flex: 1;
+  overflow: auto;
+  scrollbar-width: none;
+  line-height: 20px;
+}
+.rdBubble {
+  max-width: 400px;
+  padding: 7px 12px;
+  background: #8881;
+  border-radius: 14px 14px 3px 14px;
+  margin: 0 0 14px auto;
+  box-shadow: inset 0 0 0 1px #8881;
+}
+.rdAnswer {
+  white-space: pre-wrap;
+  padding-left: 24px;
+}
+.rdAnswer b,
+.rdTrip footer,
+.rdQueued,
+.rdActions,
+.rdActions [role="radiogroup"] {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+.rdAnswer b {
+  margin-left: -22px;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.rdAnswer .rdBubble {
+  margin-top: 10px;
+}
+.rdCaret {
+  display: inline-block;
+  width: 6px;
+  height: 14px;
+  background: var(--ink);
+  vertical-align: middle;
+}
+.rdTrip footer {
+  height: 22px;
+  margin: 8px 0 0 24px;
+  color: #999;
+}
+.rdTrip kbd {
+  background: #8881;
+  padding: 0 3px;
+}
+.rdTrip footer button {
+  color: var(--ink);
+  padding: 3px 5px;
+}
+.rdComposer {
+  padding: 4px;
+  background: #8881;
+  border-radius: 10px;
+}
+.rdQueued {
+  height: 36px;
+  padding: 0 6px 2px 14px;
+  color: #999;
+  gap: 8px;
+}
+.rdQueued span {
+  flex: 1;
+  color: var(--ink);
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rdQueued button {
+  width: 24px;
+  height: 24px;
+}
+.rdComposer section {
+  height: 94px;
+  padding: 10px 8px 8px;
+  border-radius: 9px;
+  box-shadow: 0 0 0 1px #8884;
+}
+.rdComposer textarea {
+  display: block;
+  background: none;
+  width: 100%;
+  height: 40px;
+  border: 0;
+  resize: none;
+  outline: none;
+  font: 13px/20px Inter;
+  padding: 0 4px;
+  color: inherit;
+  margin-bottom: 8px;
+}
+.rdComposer section:focus-within {
+  box-shadow: 0 0 0 1px #8888;
+}
+.rdActions [role="radiogroup"] {
+  padding: 2px;
+  gap: 0;
+  width: 92.28px;
+  background: #8881;
+  border-radius: 7px;
+}
+.rdActions button {
+  height: 28px;
+  padding: 0 10px;
+  background: #8881;
+}
+.rdActions [role="radio"] {
+  height: 24px;
+  width: 48.05px;
+  background: none;
+  color: #888;
+}
+.rdActions [role="radio"] + button {
+  width: 40.23px;
+}
+.rdActions button[aria-checked="true"] {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 1px 3px #0001;
+}
+.rdActions .rdBlack {
+  background: var(--ink);
+  color: var(--card);
+  border-radius: 14px;
+  min-width: 28px;
+}
+.rdActions .rdBlack[aria-label] {
+  width: 28px;
+  padding: 0;
+  font-size: 11px;
+}
+.rdPermit {
+  width: 104.66px;
+  white-space: nowrap;
+}
+.rdActions [role="menu"] {
+  position: absolute;
+  bottom: 34px;
+  left: 0;
+  width: 272px;
+  padding: 4px;
+  box-shadow: 0 4px 24px #0002;
+  z-index: 2;
+}
+.rdActions [role="menuitemradio"] {
+  width: 100%;
+  height: 48px;
+  text-align: left;
+  font-size: 13px;
+  background: none;
+  gap: 12px;
+}
+.rdActions [role="menuitemradio"]:focus,
+.rdActions [role="menuitemradio"]:hover {
+  background: #8881;
+}
+.rdActions [role="menuitemradio"] div {
+  flex: 1;
+}
+.rdHidden {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
