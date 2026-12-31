@@ -96,3 +96,8 @@
     stroke-dashoffset: 1;
   }
 }
+.mqStatus [role=status] {
+  font-size: 13px;
+  line-height: 20px;
+  text-align: right;
+}
