@@ -16791,80 +16791,7 @@ function FlowEditor() {
   );
 }
 
-function Setup() {
-  const [s, S] = state(1),
-    [links, L] = state([1]),
-    [name, N] = state("Acme"),
-    [invite, A] = state("");
-  const labels = split(
-    "Create workspace|Connect your tools|Invite team|Start a project|Watch tutorial",
-  );
-  return (
-    <Grid s={{ padding: 30, gridTemplateColumns: "28% 1fr", gap: 36 }}>
-      <V>
-        <b className="h">Welcome, Alex</b>
-        {labels.map((a, j) => (
-          <B c={"row " + (s === j ? "sel" : "")} act={() => S(j)} key={a}>
-            {s > j ? "✓" : j + 1}　{a}
-          </B>
-        ))}
-        <Bar v={s * 25} />
-      </V>
-      <V c="appear" key={s}>
-        <Head a={labels[s]} b={name} />
-        {s === 1 ? (
-          map(
-            "Slack|Notion|Google Drive|HubSpot|Linear|Google Calendar",
-            (a, j) => (
-              <Head a={a} key={a} icon={<Brand n={j} />}>
-                <Switch
-                  aria-label={"Connect " + a}
-                  checked={links.includes(j)}
-                  onChange={() =>
-                    L(
-                      links.includes(j)
-                        ? links.filter((x) => x !== j)
-                        : links.concat(j),
-                    )
-                  }
-                />
-              </Head>
-            ),
-          )
-        ) : s === 0 ? (
-          <input
-            aria-label="Workspace"
-            value={name}
-            onChange={(e) => N(e.target.value)}
-          />
-        ) : s === 2 ? (
-          <input
-            placeholder="Email"
-            value={invite}
-            onChange={(e) => A(e.target.value)}
-          />
-        ) : s === 3 ? (
-          <input placeholder="Project name" />
-        ) : (
-          <Box>
-            <Tag n={1}>Ready</Tag>
-            <b>{links.length} apps connected</b>
-          </Box>
-        )}
-        <R>
-          <B disabled={!s} act={() => S(s - 1)}>
-            Back
-          </B>
-          {space}
-          <B act={() => S((s + 1) % 5)}>Skip for now</B>
-          <B dark act={() => S((s + 1) % 5)}>
-            {s === 4 ? "Restart" : "Continue"}
-          </B>
-        </R>
-      </V>
-    </Grid>
-  );
-}
+import { GettingStarted } from "./getting-started";
 function BrowserTask() {
   const [v, S] = state(false),
     k = useClock(v ? 0 : 1700);
@@ -23346,7 +23273,7 @@ function DeskBody({ i, v, S }) {
   if (i === 197) return <AccountGrid />;
   if (i === 245) return <Integrations i={245} />;
   if (i === 265) return <FlowEditor />;
-  if (i === 252) return <Setup />;
+  if (i === 252) return <GettingStarted Brand={Brand} />;
   if (i === 238) return <BrandRegions G={G}/>;
   if (i === 253) return <PromptExplorer G={G}/>;
   if (i === 207) return <AgentHQ G={G}/>;
@@ -23782,6 +23709,12 @@ function Screen({ i }) {
     return <R c={"xdesktop acShell sharedShell layout"+i+(theme===2?" insideDark":theme===1?" insideLight":"")} onKeyDown={e=>{if(e.key==="Escape")e.stopPropagation()}}>
       <WorkspaceRail i={i} page={page} narrow={narrow} N={N} theme={theme} Theme={Theme} P={P}/>
       <AgentControls id={i} G={G} Resize={ResizeHandle} visit={n=>document.querySelector(".detail .acShell")?window.dispatchEvent(new CustomEvent("gallery:navigate",{detail:n})):P(n)}/>
+    </R>
+  }
+  if (i===252 && page===i) {
+    return <R c={"xdesktop wtLayout opShell sharedShell layout252" + (theme===2?" insideDark":theme===1?" insideLight":"")} onKeyDown={e=>{if(e.key==="Escape")e.stopPropagation()}}>
+      <WorkspaceRail i={i} page={page} narrow={narrow} N={N} theme={theme} Theme={Theme} P={P}/>
+      <GettingStarted Brand={Brand}/>
     </R>
   }
   if ([219,244].includes(i) && page===i) {

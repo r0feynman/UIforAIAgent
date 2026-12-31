@@ -1,0 +1,422 @@
+.xu .opShell.layout252 {
+  & .gsPage {
+    margin-right: 8px;
+  }
+  & .gsPage header {
+    gap: 10px;
+  }
+  & .gsPage header span {
+    font-weight: 400;
+    color: var(--opMute);
+  }
+  & .gsGrid {
+    display: grid;
+    grid-template-columns: 224px 542px;
+    gap: 58px;
+    justify-content: center;
+    padding: 13px 8px 30px;
+    overflow: auto;
+  }
+  & .gsGrid p {
+    color: var(--opMute);
+    font: 400 11.74px/17px Inter;
+  }
+  & .gsGrid small {
+    background: transparent;
+    color: var(--opMute);
+    padding: 0;
+    font: 500 10.83px/16px Inter;
+  }
+  & .gsGrid h2 {
+    font: 500 19.86px/26px Inter;
+    letter-spacing: -0.02em;
+    margin: 4px 0;
+    outline: none;
+  }
+  & .gsWork {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  & .gsWork > p {
+    margin-bottom: 20px;
+  }
+  & .gsGrid aside {
+    grid-column: 1;
+    grid-row: 1;
+    padding-top: 10px;
+  }
+  & .gsGrid h3 {
+    font: 500 18px/23px Inter;
+    letter-spacing: -0.02em;
+    margin: 4px 0;
+  }
+  & .gsProgress {
+    padding: 17px 7px 10px;
+    color: var(--opMute);
+    font-size: 10.83px;
+  }
+  & .gsProgress > div {
+    height: 3px;
+    background: var(--opSoft);
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  & .gsProgress i {
+    display: block;
+    background: var(--ink);
+    height: 3px;
+    border-radius: 4px;
+    transition: width 0.3s;
+  }
+  & .gsGrid aside button {
+    height: 46px;
+    width: 100%;
+    margin-bottom: 1px;
+    padding: 0 7px;
+    gap: 9px;
+  }
+  & .gsGrid aside button i {
+    flex: none;
+    border: 1px solid var(--opLine);
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font: 10px Inter;
+    align-self: flex-start;
+    margin-top: 9px;
+  }
+  & .gsGrid aside button:not([aria-current]):not(:last-child) {
+    color: color-mix(in srgb, var(--ink) 68%, transparent);
+  }
+  & .gsGrid aside button[aria-current] {
+    background: var(--opSoft);
+  }
+  & .gsGrid aside button[aria-current] i {
+    border-color: var(--ink);
+  }
+  & .gsGrid aside button:last-child {
+    margin-top: 18px;
+    height: 49px;
+  }
+  & .gsGrid aside button:last-child i {
+    width: 25px;
+    height: 25px;
+    border-radius: 8px;
+    background: var(--opSoft);
+    font-size: 15px;
+  }
+  & .gsGrid aside button p {
+    font-size: 10.83px;
+  }
+  & .gsApps {
+    padding: 3px 0;
+  }
+  & .gsApps label {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    height: 50.55px;
+    cursor: pointer;
+    padding: 0 7px 0 13px;
+  }
+  & .gsApps label + label {
+    border-top: 1px solid var(--opLine);
+  }
+  & .gsApps label:hover {
+    background: var(--opSoft);
+  }
+  & .gsApps i {
+    display: grid;
+    place-items: center;
+    width: 25px;
+    height: 25px;
+    border-radius: 6px;
+    box-shadow:
+      0 1px 3px #0002,
+      0 0 0 1px var(--opLine);
+  }
+  & .gsApps b {
+    font: 500 10px Inter;
+    margin-left: 9px;
+    color: #129859;
+    background: #e4f8ec;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+  & .gsApps input {
+    margin: 0 0 0 auto;
+    appearance: none;
+    width: 39.7px;
+    height: 28.9px;
+    cursor: pointer;
+    display: grid;
+    align-items: center;
+    padding: 0 5px;
+  }
+  & .gsApps input:before {
+    content: "";
+    width: 29px;
+    height: 18px;
+    border-radius: 15px;
+    background: var(--opLine);
+  }
+  & .gsApps input:checked:before {
+    background: var(--ink);
+  }
+  & .gsApps input:after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    margin-left: 2px;
+    border-radius: 50%;
+    background: var(--card);
+    box-shadow: 0 1px 3px #0003;
+    transition: translate 0.14s;
+  }
+  & .gsApps input:checked:after {
+    translate: 11px;
+  }
+  & .gsWork footer {
+    display: flex;
+    align-items: center;
+    gap: 7.2px;
+    margin-top: 21.67px;
+  }
+  & .gsWork footer > button:first-child {
+    margin-right: auto;
+    padding: 0;
+    line-height: 16.76px;
+    color: var(--opMute);
+  }
+  & .gsWork .gsSmall {
+    border-radius: 5px;
+    font-size: 11.74px;
+    box-shadow:
+      0 0 0 1px var(--opLine),
+      0 1px 2px #0001;
+    height: 21.67px;
+    justify-content: center;
+    min-width: 54px;
+  }
+  & .gsWork footer > button:last-child {
+    background: var(--ink);
+    color: var(--card);
+    padding: 0 10px;
+  }
+  & .gsWork footer > button:last-child:hover {
+    opacity: 0.85;
+  }
+  & .gsWorkspace label,
+  .gsInvite section,
+  .gsRole > button {
+    display: flex;
+    align-items: center;
+    padding: 0 11px;
+    border-radius: 7px;
+    box-shadow: 0 0 0 1px var(--opLine);
+    height: 32.5px;
+    gap: 2px;
+  }
+  & .gsWorkspace label {
+    margin: 6px 0 18.5px;
+  }
+  & .gsGrid input:not([role="switch"]) {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: none;
+    background: transparent;
+    font: inherit;
+    color: inherit;
+    padding: 0;
+  }
+  & .gsGrid :is(label, section):has(> input:not([role="switch"]):focus) {
+    box-shadow: 0 0 0 2px #09f;
+  }
+  & .gsGrid input:not([role="switch"]):focus {
+    outline: none;
+  }
+  & .gsWorkspace label span {
+    width: 108px;
+    color: var(--opMute);
+  }
+  & .gsWorkspace label:nth-of-type(2) {
+    margin-bottom: 4px;
+  }
+  & .gsWorkspace p,
+  .gsInvite p {
+    margin: 4px 0 12px;
+    font-size: 10.83px;
+  }
+  & .gsSizes,
+  .gsAgents {
+    display: flex;
+    gap: 7.2px;
+    margin-top: 6px;
+  }
+  & .gsSizes button,
+  .gsAgents button {
+    flex: 1;
+    justify-content: center;
+    height: 25.3px;
+    box-shadow: 0 0 0 1px var(--opLine);
+  }
+  & .gsGrid button[aria-checked="true"] {
+    box-shadow: inset 0 0 0 1.4px var(--ink);
+    background: var(--opSoft);
+  }
+  & .gsAgents {
+    gap: 10.83px;
+  }
+  & .gsAgents button {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    height: 158px;
+    gap: 7px;
+    padding: 11px;
+  }
+  & .gsAgents i {
+    font: 16px Inter;
+    color: #0090ff;
+  }
+  & .gsInvite > div {
+    display: flex;
+    gap: 10.83px;
+    margin-top: 5px;
+  }
+  & .gsInvite > div > section {
+    flex: 1;
+    padding: 0 4px;
+    min-height: 29px;
+    flex-wrap: wrap;
+    height: auto;
+    gap: 5px;
+  }
+  & .gsInvite section span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 4px;
+    border-radius: 6px;
+    background: var(--opSoft);
+    white-space: nowrap;
+  }
+  & .gsInvite section span i {
+    font: 10px Inter;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    width: 15px;
+    height: 15px;
+    background: #ddebff;
+    color: #068;
+  }
+  & .gsInvite section span button {
+    padding: 0;
+    width: 16.25px;
+    height: 16.25px;
+    justify-content: center;
+  }
+  & .gsInvite section input {
+    height: 21.67px !important;
+    min-width: 48px !important;
+  }
+  & .gsInvite > section {
+    margin-top: 6px;
+    justify-content: space-between;
+    height: 43px;
+  }
+  & .gsRole {
+    position: relative;
+  }
+  & .gsRole > button {
+    width: 94px;
+    justify-content: space-between;
+  }
+  & .gsRole [role="menu"] {
+    position: absolute;
+    right: 0;
+    top: 41px;
+    width: 244px;
+    background: var(--card);
+    border-radius: 12px;
+    padding: 6px;
+    box-shadow: 0 2px 10px #0002;
+    z-index: 5;
+  }
+  & .gsRole [role="menu"] button {
+    height: 46.53px;
+    width: 100%;
+    margin-bottom: 1.45px;
+    justify-content: space-between;
+    font-size: 18px;
+  }
+  & .gsRole [role="menu"] button:focus {
+    background: var(--opSoft);
+  }
+  & .gsReady {
+    font: 20px/46px Inter;
+    color: green;
+  }
+  & .gsFinish button {
+    width: 100%;
+    height: 50.55px;
+    justify-content: space-between;
+  }
+  & .gsFinish + footer {
+    margin-top: 25px;
+  }
+  & .gsNotice {
+    position: absolute;
+    bottom: 20px;
+    align-self: center;
+    background: var(--ink);
+    color: var(--card);
+    padding: 9px 15px;
+    border-radius: 9px;
+  }
+}
+.xu .opShell.layout252 {
+  & .gsGrid aside {
+    padding-top: 1px;
+  }
+  & .gsGrid:has(.gsApps) aside {
+    padding-top: 12px;
+  }
+  & .gsWorkspace p {
+    margin-bottom: 17px;
+  }
+  & .gsWork footer > button:last-child {
+    padding-inline: 8px;
+  }
+  & .gsInvite > div > section {
+    gap: 2px;
+    padding-right: 0;
+  }
+  & .gsInvite > section {
+    margin-top: -4px;
+    height: 35px;
+  }
+  & .gsInvite > section button {
+    width: 77px;
+  }
+  & .gsInvite + footer {
+    margin-top: 32px;
+  }
+  &
+    .gsWork
+    footer
+    button:is([aria-label="Create agent"], [aria-label="Creating agent"]) {
+    padding-inline: 7px;
+  }
+}
+.xu .wtLayout.layout252.sharedShell .xnav {
+  margin:0;
+  width:100%!important;
+  height:100%!important;
+  border:0;
+}
