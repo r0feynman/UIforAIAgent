@@ -72,6 +72,7 @@ write(
     read("getting-started.css","utf8") +
     read("flow-settings.css","utf8") +
     read("analytics.css","utf8") +
+    read("planner.css","utf8") +
     read("prompt-tools.css","utf8") +
     read("run-demos.css","utf8") +
     read("model-lab.css","utf8") +

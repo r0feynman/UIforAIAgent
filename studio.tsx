@@ -12049,6 +12049,7 @@ function useSizeMotion(inner, index, live) {
     };
   }, [inner, index, live]);
 }
+import { Planner } from "./planner";
 import { PromptTools } from "./prompt-tools";
 import { RunDemos } from "./run-demos";
 import { ModelLab } from "./model-lab";
@@ -12068,7 +12069,7 @@ function Frame({ index, clean, big }) {
     32, 33, 34, 35, 36, 39, 40, 43, 45, 46, 47, 49, 50, 51,
     0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 15, 18, 19, 31, 37, 38, 41, 42, 44, 48,
     52, 53, 54, 59, 60, 65, 67, 68, 71, 75, 77, 78, 79, 82, 84, 88, 96, 116,
-    121, 123, 128, 132, 133, 134, 135, 136, 137, 138, 139, 140, 144, 145, 150, 151, 155, 162, 163, 166, 167, 168,
+    121, 123, 128, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 150, 151, 155, 162, 163, 166, 167, 168,
     171, 173, 175,
   ].includes(index)
     ? 894
@@ -12229,6 +12230,7 @@ export function Preview({ i, clean = true }) {
   if(i===76)return <CaseModel/>;
   if(i===80)return <Reviewers/>;
   if(i>=20&&i<=26)return <AgentsFirst i={i}/>;
+  if (i>=141 && i<=143) return <Planner i={i} Brand={Brand}/>;
   if (i>=138 && i<=140) return <PromptTools i={i}/>;
   if ([133,134,136,137].includes(i)) return <RunDemos i={i}/>;
   if (i>=127 && i<=132) return <ModelLab i={i}/>;
