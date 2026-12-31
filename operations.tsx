@@ -539,14 +539,14 @@ function execution(
   return { id, title, type, start, trigger, parent, duration, appear };
 }
 const initialRuns = [
-  execution("digest", "Weekly support digest", 3, -7.8, "Schedule"),
+  execution("digest", "Weekly support digest", 3, -7.55, "Schedule"),
   execution("ticket", "Ticket #4821 · Refund request", 0, -2.8, "Webhook"),
   execution("order", "Look up order #1043", 1, -0.8, "Handoff", "ticket"),
-  execution("review", "Review digest", 4, 1.2, "Handoff", "digest", 4, 0),
+  execution("review", "Review digest", 4, 1.45, "Handoff", "digest", 4, 0),
   execution("parcel", "Ticket #4822 · Parcel missing", 0, 2.1, "Webhook"),
   execution("refund", "Refund $240 · order #1043", 2, 3.7, "Handoff", "order"),
   execution("carrier", "Carrier tracking #4822", 1, 4.3, "Handoff", "parcel"),
-  execution("pricing", "Competitor pricing scan", 1, 11.2, "Schedule", "", 15),
+  execution("pricing", "Competitor pricing scan", 1, 11.1, "Schedule", "", 15),
 ];
 const labelClock = (n: number) => new Date(n).toTimeString().slice(0, 8);
 const compactTokens = (n: number) =>
@@ -559,7 +559,7 @@ function useDemoClock() {
     let prev = performance.now();
     const timer = setInterval(() => {
       const t = performance.now();
-      const dt = Math.min(1, (t - prev) * 0.0014);
+      const dt = Math.min(1, (t - prev) * 0.0015);
       prev = t;
       advance((n) => n + dt);
     }, 90);
@@ -597,16 +597,17 @@ export function Executions({ G, Separator }) {
       ),
     );
   const tickets = [...manual];
-  const generated = Math.max(0, Math.floor((now - 5.8) / 3.8));
+  const generated = Math.max(0, Math.floor((now - 5.5) / 3.8));
   const skipped = Math.max(0, generated - 18);
-  for (let n = skipped; n < generated; n++) tickets.push(9.6 + n * 3.8);
+  for (let n = skipped; n < generated; n++) tickets.push(9.3 + n * 3.8);
   tickets
     .sort((a, b) => a - b)
     .forEach((t, index) => {
       const k =
-        index + Math.min(skipped, Math.max(0, Math.floor((t - 5.8) / 3.8)));
-      const name = testTickets[k % 4],
-        tag = "#" + (4826 + k),
+        index + Math.min(skipped, Math.max(0, Math.floor((t - 5.5) / 3.8)));
+      const ticketIndex = k + (retry !== null && retry < t ? 1 : 0);
+      const name = testTickets[ticketIndex % 4],
+        tag = "#" + (4826 + ticketIndex),
         id = "sample" + k;
       runs.push(
         execution(
@@ -639,7 +640,7 @@ export function Executions({ G, Separator }) {
         ),
       );
     });
-  const refundNext = decision ? decision.time + 3 : 10.2;
+  const refundNext = decision?.yes ? Math.max(9.5, decision.time + 3) : 11.4;
   runs.push(
     execution(
       "next",
@@ -649,7 +650,7 @@ export function Executions({ G, Separator }) {
       "Handoff",
       "refund",
       5,
-      Math.min(refundNext, 10),
+      Math.min(refundNext, 9.35),
     ),
   );
   runs.push(
@@ -661,7 +662,7 @@ export function Executions({ G, Separator }) {
       "Handoff",
       "next",
       4,
-      refundNext - 3,
+      Math.max(12.8, refundNext - 3),
     ),
   );
   runs.push(
@@ -669,18 +670,18 @@ export function Executions({ G, Separator }) {
       "ship",
       "Reply · parcel #4822",
       3,
-      retry === null ? 14 : retry + 5,
+      retry === null ? 11.55 : retry + 5,
       "Handoff",
       retry === null ? "carrier" : "retry",
       5,
-      13.5,
+      11.3,
     ),
   );
   const rows = runs
     .filter((r) => now >= r.appear)
     .sort((a, b) => a.start - b.start);
   const selected = auto
-    ? now < 1.2
+    ? now < 1.45
       ? "order"
       : now < 3.7
         ? "review"
