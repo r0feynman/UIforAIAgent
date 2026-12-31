@@ -1,0 +1,601 @@
+[
+  {
+    "id": 0,
+    "paths": 3,
+    "states": 16,
+    "controls": 23,
+    "max": 2.22,
+    "changedNames": 0,
+    "timing": [],
+    "differences": [],
+    "errors": []
+  },
+  {
+    "id": 2,
+    "paths": 4,
+    "states": 25,
+    "controls": 17,
+    "max": 0.76,
+    "changedNames": 4,
+    "timing": [
+      [
+        0,
+        0,
+        "init",
+        [
+          "Tool calls: 1,778 calls over 14 days – arrow keys show each day and tool",
+          "Working: 24h 35m, 54%",
+          "Tool calls: 6h 15m, 14%",
+          "Waiting on you: 10h 41m, 24%",
+          "Idle: 3h 39m, 8%",
+          "Migrator: Postgres to Supabase, 9%, 12m 47s left"
+        ],
+        [
+          "Tool calls: 1,774 calls over 14 days – arrow keys show each day and tool",
+          "Working: 24h 28m, 54%",
+          "Tool calls: 6h 12m, 14%",
+          "Waiting on you: 10h 41m, 24%",
+          "Idle: 3h 39m, 8%",
+          "Migrator: Postgres to Supabase, 9%, 13m 07s left"
+        ]
+      ],
+      [
+        0,
+        1,
+        "focus:Tool calls:",
+        [
+          "Tool calls: 1,782 calls over 14 days – arrow keys show each day and tool",
+          "Working: 24h 35m, 54%",
+          "Tool calls: 6h 15m, 14%",
+          "Waiting on you: 10h 41m, 24%",
+          "Idle: 3h 39m, 8%",
+          "Migrator: Postgres to Supabase, 13%, 12m 17s left"
+        ],
+        [
+          "Tool calls: 1,778 calls over 14 days – arrow keys show each day and tool",
+          "Working: 24h 35m, 54%",
+          "Tool calls: 6h 15m, 14%",
+          "Waiting on you: 10h 41m, 24%",
+          "Idle: 3h 39m, 8%",
+          "Migrator: Postgres to Supabase, 13%, 12m 37s left"
+        ]
+      ],
+      [
+        0,
+        2,
+        "!ArrowRight",
+        [
+          "Tool calls: 1,782 calls over 14 days – arrow keys show each day and tool",
+          "Web search Day 26 8 calls",
+          "Working: 24h 35m, 54%",
+          "Tool calls: 6h 15m, 14%",
+          "Waiting on you: 10h 41m, 24%",
+          "Idle: 3h 39m, 8%",
+          "Migrator: Postgres to Supabase, 15%, 11m 57s left"
+        ],
+        [
+          "Tool calls: 1,782 calls over 14 days – arrow keys show each day and tool",
+          "Web search Day 26 8 calls",
+          "Working: 24h 35m, 54%",
+          "Tool calls: 6h 15m, 14%",
+          "Waiting on you: 10h 41m, 24%",
+          "Idle: 3h 39m, 8%",
+          "Migrator: Postgres to Supabase, 16%, 12m 17s left"
+        ]
+      ],
+      [
+        0,
+        3,
+        "!ArrowDown",
+        [
+          "Tool calls: 1,786 calls over 14 days – arrow keys show each day and tool",
+          "Code runner Day 26 4 calls",
+          "Working: 24h 42m, 54%",
+          "Tool calls: 6h 18m, 14%",
+          "Waiting on you: 10h 41m, 24%",
+          "Idle: 3h 39m, 8%",
+          "Migrator: Postgres to Supabase, 19%, 11m 26s left"
+        ],
+        [
+          "Tool calls: 1,782 calls over 14 days – arrow keys show each day and tool",
+          "Code runner Day 26 4 calls",
+          "Working: 24h 35m, 54%",
+          "Tool calls: 6h 15m, 14%",
+          "Waiting on you: 10h 41m, 24%",
+          "Idle: 3h 39m, 8%",
+          "Migrator: Postgres to Supabase, 19%, 11m 56s left"
+        ]
+      ],
+      [
+        0,
+        4,
+        "!Home",
+        [
+          "Tool calls: 1,790 calls over 14 days – arrow keys show each day and tool",
+          "Code runner Day 13 71 calls",
+          "Working: 24h 42m, 54%",
+          "Tool calls: 6h 18m, 14%",
+          "Waiting on you: 10h 41m, 24%",
+          "Idle: 3h 39m, 8%",
+          "Migrator: Postgres to Supabase, 21%, 11m 05s left"
+        ],
+        [
+          "Tool calls: 1,786 calls over 14 days – arrow keys show each day and tool",
+          "Code runner Day 13 71 calls",
+          "Working: 24h 42m, 54%",
+          "Tool calls: 6h 18m, 14%",
+          "Waiting on you: 10h 41m, 24%",
+          "Idle: 3h 39m, 8%",
+          "Migrator: Postgres to Supabase, 23%, 11m 26s left"
+        ]
+      ],
+      [
+        0,
+        5,
+        "!End",
+        [
+          "Tool calls: 1,794 calls over 14 days – arrow keys show each day and tool",
+          "Code runner Day 26 8 calls",
+          "Working: 24h 49m, 55%",
+          "Tool calls: 6h 21m, 14%",
+          "Waiting on you: 10h 41m, 23%",
+          "Idle: 3h 39m, 8%",
+          "Migrator: Postgres to Supabase, 25%, 10m 33s left"
+        ],
+        [
+          "Tool calls: 1,790 calls over 14 days – arrow keys show each day and tool",
+          "Code runner Day 26 4 calls",
+          "Working: 24h 42m, 54%",
+          "Tool calls: 6h 18m, 14%",
+          "Waiting on you: 10h 41m, 24%",
+          "Idle: 3h 39m, 8%",
+          "Migrator: Postgres to Supabase, 26%, 11m 05s left"
+        ]
+      ],
+      [
+        0,
+        6,
+        "!Escape",
+        [
+          "Tool calls: 1,794 calls over 14 days – arrow keys show each day and tool",
+          "Working: 24h 49m, 55%",
+          "Tool calls: 6h 21m, 14%",
+          "Waiting on you: 10h 41m, 23%",
+          "Idle: 3h 39m, 8%",
+          "Migrator: Postgres to Supabase, 28%, 10m 11s left"
+        ],
+        [
+          "Tool calls: 1,794 calls over 14 days – arrow keys show each day and tool",
+          "Working: 24h 49m, 55%",
+          "Tool calls: 6h 21m, 14%",
+          "Waiting on you: 10h 41m, 23%",
+          "Idle: 3h 39m, 8%",
+          "Migrator: Postgres to Supabase, 30%, 10m 33s left"
+        ]
+      ],
+      [
+        1,
+        0,
+        "init",
+        [
+          "Tool calls: 1,778 calls over 14 days – arrow keys show each day and tool",
+          "Working: 24h 35m, 54%",
+          "Tool calls: 6h 15m, 14%",
+          "Waiting on you: 10h 41m, 24%",
+          "Idle: 3h 39m, 8%",
+          "Migrator: Postgres to Supabase, 9%, 12m 47s left"
+        ],
+        [
+          "Tool calls: 1,774 calls over 14 days – arrow keys show each day and tool",
+          "Working: 24h 28m, 54%",
+          "Tool calls: 6h 12m, 14%",
+          "Waiting on you: 10h 41m, 24%",
+          "Idle: 3h 39m, 8%",
+          "Migrator: Postgres to Supabase, 9%, 13m 07s left"
+        ]
+      ],
+      [
+        1,
+        1,
+        "focus:Tokens per run",
+        [
+          "Tool calls: 1,782 calls over 14 days – arrow keys show each day and tool",
+          "Working: 24h 35m, 54%",
+          "Tool calls: 6h 15m, 14%",
+          "Waiting on you: 10h 41m, 24%",
+          "Idle: 3h 39m, 8%",
+          "Migrator: Postgres to Supabase, 13%, 12m 17s left"
+        ],
+        [
+          "Tool calls: 1,778 calls over 14 days – arrow keys show each day and tool",
+          "Working: 24h 35m, 54%",
+          "Tool calls: 6h 15m, 14%",
+          "Waiting on you: 10h 41m, 24%",
+          "Idle: 3h 39m, 8%",
+          "Migrator: Postgres to Supabase, 11%, 12m 47s left"
+        ]
+      ],
+      [
+        1,
+        2,
+        "!ArrowLeft",
+        [
+          "Tool calls: 1,786 calls over 14 days – arrow keys show each day and tool",
+          "Working: 24h 42m, 54%",
+          "Tool calls: 6h 18m, 14%",
+          "Waiting on you: 10h 41m, 24%",
+          "Idle: 3h 39m, 8%",
+          "Run #1226 · Opus 5.5 Tokens 218k",
+          "Migrator: Postgres to Supabase, 17%, 11m 46s left"
+        ],
+        [
+          "Tool calls: 1,782 calls over 14 days – arrow keys show each day and tool",
+          "Working: 24h 35m, 54%",
+          "Tool calls: 6h 15m, 14%",
+          "Waiting on you: 10h 41m, 24%",
+          "Idle: 3h 39m, 8%",
+          "Run #1226 · Opus 5.5 Tokens 218k",
+          "Migrator: Postgres to Supabase, 16%, 12m 17s left"
+        ]
+      ],
+      [
+        1,
+        3,
+        "!Home",
+        [
+          "Tool calls: 1,790 calls over 14 days – arrow keys show each day and tool",
+          "Working: 24h 42m, 54%",
+          "Tool calls: 6h 18m, 14%",
+          "Waiting on you: 10h 41m, 24%",
+          "Idle: 3h 39m, 8%",
+          "Run #1201 · Opus 5.5 Tokens 157k",
+          "Migrator: Postgres to Supabase, 20%, 11m 16s left"
+        ],
+        [
+          "Tool calls: 1,786 calls over 14 days – arrow keys show each day and tool",
+          "Working: 24h 42m, 54%",
+          "Tool calls: 6h 18m, 14%",
+          "Waiting on you: 10h 41m, 24%",
+          "Idle: 3h 39m, 8%",
+          "Run #1201 · Opus 5.5 Tokens 157k",
+          "Migrator: Postgres to Supabase, 20%, 11m 46s left"
+        ]
+      ],
+      [
+        1,
+        4,
+        "!End",
+        [
+          "Tool calls: 1,790 calls over 14 days – arrow keys show each day and tool",
+          "Working: 24h 42m, 54%",
+          "Tool calls: 6h 18m, 14%",
+          "Waiting on you: 10h 41m, 24%",
+          "Idle: 3h 39m, 8%",
+          "Run #1226 · Opus 5.5 Tokens 218k",
+          "Migrator: Postgres to Supabase, 24%, 10m 44s left"
+        ],
+        [
+          "Tool calls: 1,786 calls over 14 days – arrow keys show each day and tool",
+          "Working: 24h 42m, 54%",
+          "Tool calls: 6h 18m, 14%",
+          "Waiting on you: 10h 41m, 24%",
+          "Idle: 3h 39m, 8%",
+          "Run #1226 · Opus 5.5 Tokens 218k",
+          "Migrator: Postgres to Supabase, 23%, 11m 26s left"
+        ]
+      ],
+      [
+        1,
+        5,
+        "!Escape",
+        [
+          "Tool calls: 1,794 calls over 14 days – arrow keys show each day and tool",
+          "Working: 24h 49m, 55%",
+          "Tool calls: 6h 21m, 14%",
+          "Waiting on you: 10h 41m, 23%",
+          "Idle: 3h 39m, 8%",
+          "Migrator: Postgres to Supabase, 28%, 10m 11s left"
+        ],
+        [
+          "Tool calls: 1,790 calls over 14 days – arrow keys show each day and tool",
+          "Working: 24h 42m, 54%",
+          "Tool calls: 6h 18m, 14%",
+          "Waiting on you: 10h 41m, 24%",
+          "Idle: 3h 39m, 8%",
+          "Migrator: Postgres to Supabase, 27%, 10m 54s left"
+        ]
+      ],
+      [
+        2,
+        0,
+        "init",
+        [
+          "Tool calls: 1,774 calls over 14 days – arrow keys show each day and tool",
+          "Working: 24h 28m, 54%",
+          "Tool calls: 6h 12m, 14%",
+          "Waiting on you: 10h 41m, 24%",
+          "Idle: 3h 39m, 8%",
+          "Migrator: Postgres to Supabase, 7%, 13m 07s left"
+        ],
+        [
+          "Tool calls: 1,778 calls over 14 days – arrow keys show each day and tool",
+          "Working: 24h 35m, 54%",
+          "Tool calls: 6h 15m, 14%",
+          "Waiting on you: 10h 41m, 24%",
+          "Idle: 3h 39m, 8%",
+          "Migrator: Postgres to Supabase, 10%, 12m 57s left"
+        ]
+      ],
+      [
+        2,
+        1,
+        "focus:Latency by hour",
+        [
+          "Tool calls: 1,778 calls over 14 days – arrow keys show each day and tool",
+          "Working: 24h 35m, 54%",
+          "Tool calls: 6h 15m, 14%",
+          "Waiting on you: 10h 41m, 24%",
+          "Idle: 3h 39m, 8%",
+          "Migrator: Postgres to Supabase, 11%, 12m 37s left"
+        ],
+        [
+          "Tool calls: 1,778 calls over 14 days – arrow keys show each day and tool",
+          "Working: 24h 35m, 54%",
+          "Tool calls: 6h 15m, 14%",
+          "Waiting on you: 10h 41m, 24%",
+          "Idle: 3h 39m, 8%",
+          "Migrator: Postgres to Supabase, 14%, 12m 27s left"
+        ]
+      ],
+      [
+        2,
+        2,
+        "!ArrowRight",
+        [
+          "Tool calls: 1,782 calls over 14 days – arrow keys show each day and tool",
+          "Working: 24h 35m, 54%",
+          "Tool calls: 6h 15m, 14%",
+          "Waiting on you: 10h 41m, 24%",
+          "Idle: 3h 39m, 8%",
+          "18:00 · 313 runs p95 2.0s p50 737ms",
+          "Migrator: Postgres to Supabase, 13%, 12m 17s left"
+        ],
+        [
+          "Tool calls: 1,782 calls over 14 days – arrow keys show each day and tool",
+          "Working: 24h 35m, 54%",
+          "Tool calls: 6h 15m, 14%",
+          "Waiting on you: 10h 41m, 24%",
+          "Idle: 3h 39m, 8%",
+          "18:00 · 313 runs p95 2.0s p50 737ms",
+          "Migrator: Postgres to Supabase, 17%, 12m 07s left"
+        ]
+      ],
+      [
+        2,
+        3,
+        "!ArrowLeft",
+        [
+          "Tool calls: 1,786 calls over 14 days – arrow keys show each day and tool",
+          "Working: 24h 42m, 54%",
+          "Tool calls: 6h 18m, 14%",
+          "Waiting on you: 10h 41m, 24%",
+          "Idle: 3h 39m, 8%",
+          "18:00 · 313 runs p95 2.0s p50 737ms",
+          "Migrator: Postgres to Supabase, 16%, 11m 47s left"
+        ],
+        [
+          "Tool calls: 1,786 calls over 14 days – arrow keys show each day and tool",
+          "Working: 24h 42m, 54%",
+          "Tool calls: 6h 18m, 14%",
+          "Waiting on you: 10h 41m, 24%",
+          "Idle: 3h 39m, 8%",
+          "18:00 · 313 runs p95 2.0s p50 737ms",
+          "Migrator: Postgres to Supabase, 21%, 11m 36s left"
+        ]
+      ],
+      [
+        2,
+        4,
+        "!Escape",
+        [
+          "Tool calls: 1,786 calls over 14 days – arrow keys show each day and tool",
+          "Working: 24h 42m, 54%",
+          "Tool calls: 6h 18m, 14%",
+          "Waiting on you: 10h 41m, 24%",
+          "Idle: 3h 39m, 8%",
+          "Migrator: Postgres to Supabase, 20%, 11m 16s left"
+        ],
+        [
+          "Tool calls: 1,790 calls over 14 days – arrow keys show each day and tool",
+          "Working: 24h 42m, 54%",
+          "Tool calls: 6h 18m, 14%",
+          "Waiting on you: 10h 41m, 24%",
+          "Idle: 3h 39m, 8%",
+          "Migrator: Postgres to Supabase, 26%, 11m 05s left"
+        ]
+      ],
+      [
+        3,
+        0,
+        "init",
+        [
+          "Tool calls: 1,774 calls over 14 days – arrow keys show each day and tool",
+          "Working: 24h 28m, 54%",
+          "Tool calls: 6h 12m, 14%",
+          "Waiting on you: 10h 41m, 24%",
+          "Idle: 3h 39m, 8%",
+          "Migrator: Postgres to Supabase, 7%, 13m 07s left"
+        ],
+        [
+          "Tool calls: 1,774 calls over 14 days – arrow keys show each day and tool",
+          "Working: 24h 28m, 54%",
+          "Tool calls: 6h 12m, 14%",
+          "Waiting on you: 10h 41m, 24%",
+          "Idle: 3h 39m, 8%",
+          "Migrator: Postgres to Supabase, 9%, 13m 07s left"
+        ]
+      ],
+      [
+        3,
+        1,
+        "focus:Move the window",
+        [
+          "Tool calls: 1,778 calls over 14 days – arrow keys show each day and tool",
+          "Working: 24h 35m, 54%",
+          "Tool calls: 6h 15m, 14%",
+          "Waiting on you: 10h 41m, 24%",
+          "Idle: 3h 39m, 8%",
+          "Migrator: Postgres to Supabase, 9%, 12m 47s left"
+        ],
+        [
+          "Tool calls: 1,778 calls over 14 days – arrow keys show each day and tool",
+          "Working: 24h 35m, 54%",
+          "Tool calls: 6h 15m, 14%",
+          "Waiting on you: 10h 41m, 24%",
+          "Idle: 3h 39m, 8%",
+          "Migrator: Postgres to Supabase, 13%, 12m 37s left"
+        ]
+      ],
+      [
+        3,
+        2,
+        "!ArrowLeft",
+        [
+          "Tool calls: 1,782 calls over 14 days – arrow keys show each day and tool",
+          "Working: 24h 35m, 54%",
+          "Tool calls: 6h 15m, 14%",
+          "Waiting on you: 10h 41m, 24%",
+          "Idle: 3h 39m, 8%",
+          "Migrator: Postgres to Supabase, 13%, 12m 17s left"
+        ],
+        [
+          "Tool calls: 1,782 calls over 14 days – arrow keys show each day and tool",
+          "Working: 24h 35m, 54%",
+          "Tool calls: 6h 15m, 14%",
+          "Waiting on you: 10h 41m, 24%",
+          "Idle: 3h 39m, 8%",
+          "Migrator: Postgres to Supabase, 16%, 12m 17s left"
+        ]
+      ],
+      [
+        3,
+        3,
+        "!ArrowRight",
+        [
+          "Tool calls: 1,782 calls over 14 days – arrow keys show each day and tool",
+          "Working: 24h 35m, 54%",
+          "Tool calls: 6h 15m, 14%",
+          "Waiting on you: 10h 41m, 24%",
+          "Idle: 3h 39m, 8%",
+          "Migrator: Postgres to Supabase, 15%, 11m 57s left"
+        ],
+        [
+          "Tool calls: 1,786 calls over 14 days – arrow keys show each day and tool",
+          "Working: 24h 42m, 54%",
+          "Tool calls: 6h 18m, 14%",
+          "Waiting on you: 10h 41m, 24%",
+          "Idle: 3h 39m, 8%",
+          "Migrator: Postgres to Supabase, 20%, 11m 46s left"
+        ]
+      ],
+      [
+        3,
+        4,
+        "!Tab",
+        [
+          "Tool calls: 1,786 calls over 14 days – arrow keys show each day and tool",
+          "Working: 24h 42m, 54%",
+          "Tool calls: 6h 18m, 14%",
+          "Waiting on you: 10h 41m, 24%",
+          "Idle: 3h 39m, 8%",
+          "Migrator: Postgres to Supabase, 19%, 11m 26s left"
+        ],
+        [
+          "Tool calls: 1,786 calls over 14 days – arrow keys show each day and tool",
+          "Working: 24h 42m, 54%",
+          "Tool calls: 6h 18m, 14%",
+          "Waiting on you: 10h 41m, 24%",
+          "Idle: 3h 39m, 8%",
+          "Migrator: Postgres to Supabase, 23%, 11m 26s left"
+        ]
+      ],
+      [
+        3,
+        5,
+        "!ArrowRight",
+        [
+          "Tool calls: 1,790 calls over 14 days – arrow keys show each day and tool",
+          "Working: 24h 42m, 54%",
+          "Tool calls: 6h 18m, 14%",
+          "Waiting on you: 10h 41m, 24%",
+          "Idle: 3h 39m, 8%",
+          "Migrator: Postgres to Supabase, 21%, 11m 05s left"
+        ],
+        [
+          "Tool calls: 1,790 calls over 14 days – arrow keys show each day and tool",
+          "Working: 24h 42m, 54%",
+          "Tool calls: 6h 18m, 14%",
+          "Waiting on you: 10h 41m, 24%",
+          "Idle: 3h 39m, 8%",
+          "Migrator: Postgres to Supabase, 27%, 10m 54s left"
+        ]
+      ],
+      [
+        3,
+        6,
+        "!Escape",
+        [
+          "Tool calls: 1,794 calls over 14 days – arrow keys show each day and tool",
+          "Working: 24h 49m, 55%",
+          "Tool calls: 6h 21m, 14%",
+          "Waiting on you: 10h 41m, 23%",
+          "Idle: 3h 39m, 8%",
+          "Migrator: Postgres to Supabase, 25%, 10m 33s left"
+        ],
+        [
+          "Tool calls: 1,794 calls over 14 days – arrow keys show each day and tool",
+          "Working: 24h 49m, 55%",
+          "Tool calls: 6h 21m, 14%",
+          "Waiting on you: 10h 41m, 23%",
+          "Idle: 3h 39m, 8%",
+          "Migrator: Postgres to Supabase, 30%, 10m 33s left"
+        ]
+      ]
+    ],
+    "differences": [],
+    "errors": []
+  },
+  {
+    "id": 3,
+    "paths": 4,
+    "states": 19,
+    "controls": 33,
+    "max": 1.5,
+    "changedNames": 0,
+    "timing": [],
+    "differences": [],
+    "errors": []
+  },
+  {
+    "id": 5,
+    "paths": 4,
+    "states": 22,
+    "controls": 20,
+    "max": 2.02,
+    "changedNames": 0,
+    "timing": [],
+    "differences": [],
+    "errors": []
+  },
+  {
+    "id": 6,
+    "paths": 3,
+    "states": 17,
+    "controls": 7,
+    "max": 0.81,
+    "changedNames": 0,
+    "timing": [],
+    "differences": [],
+    "errors": []
+  }
+]
