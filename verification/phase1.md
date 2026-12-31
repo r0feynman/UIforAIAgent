@@ -133,3 +133,13 @@ PNG 및 상세 기록은 artifacts/followup/에 생긴다. 검토한 결과는 `
 - [메일과 노선·모니터·조직도](agents-map/README.md) f231580의 99시점과 초기 요소 54개, [독립 검수](agents-map/audit.md)를 확인했다. #42와 #44의 로컬 로고 등 부가 노드는 초기 동작 요소 집계에서 제외했다.
 
 #42–46·89–96을 B로 변경했다. Components 77/156개, 전체 152/266개가 B 이상이다. 114개가 미달 또는 미검증이다.
+
+- [작업 계획·실행](agents-work/README.md) d128db0에서 95시점, 고정 요소 51개와 [독립 검수](agents-work/audit.md)를 확인했다.
+- [의사결정과 첨부](decision-demos/README.md) 206b50e에서 82상태, 초기 126개와 [독립 검수](decision-demos/audit.md)를 대조했다.
+- [프로젝트와 프롬프트](prompt-tools/README.md) 7ca160a와 00c0722에서 초기 35개와 6경로 63시점 및 [독립 검수](prompt-tools/audit.md)를 확인했다. #139 편집 전송 조건과 Tab 이후 편집 유지 동작을 수정했다.
+
+#47–51·97–104·138–140을 B로 변경했다. Components 93/156개, 전체 168/266개가 B 이상이다. 98개가 미달 또는 미검증이다.
+
+- [재정렬과 응답 생성](rank-stream/README.md) cf13321에서 11개 대상, 자동 50시점·조작 14시점과 [독립 검수](rank-stream/audit.md)를 확인했다.
+
+#144–145를 B로 변경했다. Components 95/156개, 전체 170/266개가 B 이상이다. 96개가 미달 또는 미검증이다.

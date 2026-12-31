@@ -1,0 +1,205 @@
+[
+  {
+    "id": 47,
+    "paths": 3,
+    "states": 21,
+    "controls": 17,
+    "max": 0.44,
+    "changedNames": 0,
+    "timing": [],
+    "differences": [],
+    "errors": []
+  },
+  {
+    "id": 48,
+    "paths": 4,
+    "states": 17,
+    "controls": 14,
+    "max": 0.2,
+    "changedNames": 0,
+    "timing": [],
+    "differences": [],
+    "errors": []
+  },
+  {
+    "id": 49,
+    "paths": 4,
+    "states": 20,
+    "controls": 6,
+    "max": 1,
+    "changedNames": 7,
+    "timing": [
+      [
+        0,
+        0,
+        "init",
+        "Jobs: 4 running, 3 waiting",
+        "Jobs: 3 running, 3 waiting"
+      ],
+      [
+        0,
+        2,
+        "One worker more",
+        "Jobs: 1 running, 4 waiting",
+        "Jobs: 2 running, 3 waiting"
+      ],
+      [
+        0,
+        3,
+        "One worker less",
+        "Jobs: 0 running, 4 waiting",
+        "Jobs: 2 running, 4 waiting"
+      ],
+      [
+        0,
+        4,
+        "Resume the queue",
+        "Jobs: 4 running, 0 waiting",
+        "Jobs: 2 running, 2 waiting"
+      ],
+      [
+        1,
+        0,
+        "init",
+        "Jobs: 4 running, 3 waiting",
+        "Jobs: 3 running, 3 waiting"
+      ],
+      [
+        1,
+        2,
+        "One worker less",
+        "Jobs: 2 running, 4 waiting",
+        "Jobs: 2 running, 3 waiting"
+      ],
+      [
+        2,
+        1,
+        "#4400",
+        "Jobs: 4 running, 1 waiting",
+        "Jobs: 4 running, 2 waiting"
+      ],
+      [
+        2,
+        1,
+        "#4400",
+        [
+          "Rate limited · 8s"
+        ],
+        [
+          "Rate limited · 7s"
+        ]
+      ],
+      [
+        2,
+        2,
+        "Score lead",
+        "Jobs: 4 running, 1 waiting",
+        "Jobs: 4 running, 2 waiting"
+      ],
+      [
+        2,
+        3,
+        "!Tab",
+        "Jobs: 4 running, 2 waiting",
+        "Jobs: 4 running, 3 waiting"
+      ],
+      [
+        2,
+        4,
+        "!Escape",
+        "Jobs: 4 running, 2 waiting",
+        "Jobs: 4 running, 9 waiting"
+      ],
+      [
+        2,
+        4,
+        "!Escape",
+        [
+          "Rate limited · 7s"
+        ],
+        [
+          "Rate limited · 6s"
+        ]
+      ],
+      [
+        3,
+        0,
+        "init",
+        "Jobs: 4 running, 3 waiting",
+        "Jobs: 3 running, 3 waiting"
+      ],
+      [
+        3,
+        2,
+        "#4000",
+        "Jobs: 4 running, 12 waiting",
+        "Jobs: 4 running, 13 waiting"
+      ],
+      [
+        3,
+        3,
+        "#4900",
+        "Jobs: 3 running, 12 waiting",
+        "Jobs: 2 running, 17 waiting"
+      ]
+    ],
+    "differences": [],
+    "errors": [],
+    "moving": [
+      [
+        "Embed 240 docs · 4/5, Tool call",
+        2
+      ],
+      [
+        "Embed 240 docs · 5/5, Tool call, running 1.3s, 93%",
+        0
+      ],
+      [
+        "Update roadmap page, Tool call, running 1.0s, 94%",
+        0
+      ],
+      [
+        "Open PR #500, Tool call, running 0.4s, 38%",
+        4.82
+      ],
+      [
+        "Score lead – Tailspin, LLM call, waiting 2.0s, position 1 of 3",
+        0.41
+      ],
+      [
+        "Draft reply – Acme VIP, LLM call, running 1.4s, 75%, high priority",
+        0
+      ],
+      [
+        "Post digest to #support, Tool call, waiting 0.8s, position 2 of 3",
+        0.41
+      ],
+      [
+        "Classify 12 support emails, LLM call, waiting 0.3s, position 3 of 3",
+        9.17
+      ]
+    ]
+  },
+  {
+    "id": 50,
+    "paths": 3,
+    "states": 18,
+    "controls": 8,
+    "max": 0.89,
+    "changedNames": 0,
+    "timing": [],
+    "differences": [],
+    "errors": []
+  },
+  {
+    "id": 51,
+    "paths": 3,
+    "states": 19,
+    "controls": 6,
+    "max": 0.44,
+    "changedNames": 0,
+    "timing": [],
+    "differences": [],
+    "errors": []
+  }
+]

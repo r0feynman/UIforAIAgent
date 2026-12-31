@@ -1,0 +1,4707 @@
+{
+  "138": {
+    "time": "2026-12-31T09:28:25.623Z",
+    "url": "https://www.affectui.com/components/project-card",
+    "browser": "149.0.7827.55",
+    "commit": "7ca160a6d352082d9c007fda28684fd290892444",
+    "pixel": 3.97,
+    "geometry": [
+      [
+        "BUTTON",
+        "Onboarding flow: 3 of 5 done, In progress, due Oct 24",
+        [
+          287,
+          90,
+          320,
+          64
+        ],
+        [
+          287,
+          90,
+          320,
+          64
+        ],
+        0
+      ],
+      [
+        "BUTTON",
+        "In progress",
+        [
+          341,
+          122,
+          92.59,
+          20
+        ],
+        [
+          341,
+          122,
+          93.03,
+          20
+        ],
+        0.44
+      ],
+      [
+        "BUTTON",
+        "Only Mara's subtasks",
+        [
+          545,
+          112,
+          20,
+          20
+        ],
+        [
+          545,
+          112,
+          20,
+          20
+        ],
+        0
+      ],
+      [
+        "BUTTON",
+        "Only Jonas's subtasks",
+        [
+          560,
+          112,
+          20,
+          20
+        ],
+        [
+          560,
+          112,
+          20,
+          20
+        ],
+        0
+      ],
+      [
+        "BUTTON",
+        "Only Priya's subtasks",
+        [
+          575,
+          112,
+          20,
+          20
+        ],
+        [
+          575,
+          112,
+          20,
+          20
+        ],
+        0
+      ],
+      [
+        "radiogroup",
+        "Status",
+        [
+          287,
+          152,
+          320,
+          39
+        ],
+        [
+          287,
+          152,
+          320,
+          39
+        ],
+        0
+      ],
+      [
+        "radio",
+        "To do",
+        [
+          299,
+          155,
+          56.02,
+          24
+        ],
+        [
+          299,
+          155,
+          56,
+          24
+        ],
+        0.02
+      ],
+      [
+        "radio",
+        "In progress",
+        [
+          359.02,
+          155,
+          88.59,
+          24
+        ],
+        [
+          359,
+          155,
+          88.58,
+          24
+        ],
+        0.02
+      ],
+      [
+        "radio",
+        "In review",
+        [
+          451.61,
+          155,
+          75.64,
+          24
+        ],
+        [
+          451.58,
+          155,
+          75.63,
+          24
+        ],
+        0.03
+      ],
+      [
+        "radio",
+        "Done",
+        [
+          531.25,
+          155,
+          54.19,
+          24
+        ],
+        [
+          531.2,
+          155,
+          54.19,
+          24
+        ],
+        0.05
+      ],
+      [
+        "checkbox",
+        "Welcome screen M",
+        [
+          293,
+          161,
+          308,
+          32
+        ],
+        [
+          293,
+          161,
+          308,
+          32
+        ],
+        0
+      ],
+      [
+        "checkbox",
+        "Workspace setup J",
+        [
+          293,
+          193,
+          308,
+          32
+        ],
+        [
+          293,
+          193,
+          308,
+          32
+        ],
+        0
+      ],
+      [
+        "checkbox",
+        "Invite teammates M",
+        [
+          293,
+          225,
+          308,
+          32
+        ],
+        [
+          293,
+          225,
+          308,
+          32
+        ],
+        0
+      ],
+      [
+        "checkbox",
+        "First-run checklist P",
+        [
+          293,
+          257,
+          308,
+          32
+        ],
+        [
+          293,
+          257,
+          308,
+          32
+        ],
+        0
+      ],
+      [
+        "checkbox",
+        "Lifecycle emails J",
+        [
+          293,
+          289,
+          308,
+          32
+        ],
+        [
+          293,
+          289,
+          308,
+          32
+        ],
+        0
+      ],
+      [
+        "BUTTON",
+        "Open",
+        [
+          532.53,
+          310.98,
+          66.47,
+          28
+        ],
+        [
+          532.53,
+          335.5,
+          66.47,
+          28
+        ],
+        24.52
+      ]
+    ],
+    "openAfterTransition": [
+      [
+        "Open",
+        "BUTTON",
+        null,
+        false,
+        true,
+        532.53,
+        335.5,
+        66.47,
+        28
+      ],
+      [
+        "Open",
+        "BUTTON",
+        null,
+        false,
+        true,
+        532.53,
+        335.5,
+        66.47,
+        28
+      ]
+    ],
+    "paths": [
+      {
+        "time": [
+          "2026-12-31T09:12:30.717Z",
+          "2026-12-31T09:30:38.748Z"
+        ],
+        "steps": [
+          {
+            "label": "initial",
+            "focus": [
+              "",
+              ""
+            ],
+            "items": [
+              [
+                "Onboarding flow: 3 of 5 done, In progress, due Oct 24",
+                "true",
+                false
+              ],
+              [
+                "In progress",
+                "false",
+                false
+              ],
+              [
+                "Only Mara's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Only Jonas's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Only Priya's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Status",
+                null,
+                false
+              ],
+              [
+                "To do",
+                "false",
+                false
+              ],
+              [
+                "In progress",
+                "true",
+                false
+              ],
+              [
+                "In review",
+                "false",
+                false
+              ],
+              [
+                "Done",
+                "false",
+                false
+              ],
+              [
+                "Welcome screen M",
+                "true",
+                false
+              ],
+              [
+                "Workspace setup J",
+                "true",
+                false
+              ],
+              [
+                "Invite teammates M",
+                "true",
+                false
+              ],
+              [
+                "First-run checklist P",
+                "false",
+                false
+              ],
+              [
+                "Lifecycle emails J",
+                "false",
+                false
+              ],
+              [
+                "Open",
+                null,
+                false
+              ]
+            ]
+          },
+          {
+            "label": "Space",
+            "focus": [
+              "Only Mara's subtasks",
+              "Only Mara's subtasks"
+            ],
+            "items": [
+              [
+                "Onboarding flow: 3 of 5 done, In progress, due Oct 24",
+                "true",
+                false
+              ],
+              [
+                "In progress",
+                "false",
+                false
+              ],
+              [
+                "Only Mara's subtasks",
+                "true",
+                false
+              ],
+              [
+                "Only Jonas's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Only Priya's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Status",
+                null,
+                false
+              ],
+              [
+                "To do",
+                "false",
+                false
+              ],
+              [
+                "In progress",
+                "true",
+                false
+              ],
+              [
+                "In review",
+                "false",
+                false
+              ],
+              [
+                "Done",
+                "false",
+                false
+              ],
+              [
+                "Welcome screen M",
+                "true",
+                false
+              ],
+              [
+                "Workspace setup J",
+                "true",
+                false
+              ],
+              [
+                "Invite teammates M",
+                "true",
+                false
+              ],
+              [
+                "First-run checklist P",
+                "false",
+                false
+              ],
+              [
+                "Lifecycle emails J",
+                "false",
+                false
+              ],
+              [
+                "Open",
+                null,
+                false
+              ]
+            ]
+          },
+          {
+            "label": "welcome",
+            "focus": [
+              "Welcome screen M",
+              "Welcome screen M"
+            ],
+            "items": [
+              [
+                "Onboarding flow: 2 of 5 done, In progress, due Oct 24",
+                "true",
+                false
+              ],
+              [
+                "In progress",
+                "false",
+                false
+              ],
+              [
+                "Only Mara's subtasks",
+                "true",
+                false
+              ],
+              [
+                "Only Jonas's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Only Priya's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Status",
+                null,
+                false
+              ],
+              [
+                "To do",
+                "false",
+                false
+              ],
+              [
+                "In progress",
+                "true",
+                false
+              ],
+              [
+                "In review",
+                "false",
+                false
+              ],
+              [
+                "Done",
+                "false",
+                false
+              ],
+              [
+                "Welcome screen M",
+                "false",
+                false
+              ],
+              [
+                "Workspace setup J",
+                "true",
+                false
+              ],
+              [
+                "Invite teammates M",
+                "true",
+                false
+              ],
+              [
+                "First-run checklist P",
+                "false",
+                false
+              ],
+              [
+                "Lifecycle emails J",
+                "false",
+                false
+              ],
+              [
+                "Open",
+                null,
+                false
+              ]
+            ]
+          },
+          {
+            "label": "Space",
+            "focus": [
+              "Only Mara's subtasks",
+              "Only Mara's subtasks"
+            ],
+            "items": [
+              [
+                "Onboarding flow: 2 of 5 done, In progress, due Oct 24",
+                "true",
+                false
+              ],
+              [
+                "In progress",
+                "false",
+                false
+              ],
+              [
+                "Only Mara's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Only Jonas's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Only Priya's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Status",
+                null,
+                false
+              ],
+              [
+                "To do",
+                "false",
+                false
+              ],
+              [
+                "In progress",
+                "true",
+                false
+              ],
+              [
+                "In review",
+                "false",
+                false
+              ],
+              [
+                "Done",
+                "false",
+                false
+              ],
+              [
+                "Welcome screen M",
+                "false",
+                false
+              ],
+              [
+                "Workspace setup J",
+                "true",
+                false
+              ],
+              [
+                "Invite teammates M",
+                "true",
+                false
+              ],
+              [
+                "First-run checklist P",
+                "false",
+                false
+              ],
+              [
+                "Lifecycle emails J",
+                "false",
+                false
+              ],
+              [
+                "Open",
+                null,
+                false
+              ]
+            ]
+          },
+          {
+            "label": "status",
+            "focus": [
+              "In progress",
+              "In progress"
+            ],
+            "items": [
+              [
+                "Onboarding flow: 2 of 5 done, In progress, due Oct 24",
+                "true",
+                false
+              ],
+              [
+                "In progress",
+                "true",
+                false
+              ],
+              [
+                "Only Mara's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Only Jonas's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Only Priya's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Status",
+                null,
+                false
+              ],
+              [
+                "To do",
+                "false",
+                false
+              ],
+              [
+                "In progress",
+                "true",
+                false
+              ],
+              [
+                "In review",
+                "false",
+                false
+              ],
+              [
+                "Done",
+                "false",
+                false
+              ],
+              [
+                "Welcome screen M",
+                "false",
+                false
+              ],
+              [
+                "Workspace setup J",
+                "true",
+                false
+              ],
+              [
+                "Invite teammates M",
+                "true",
+                false
+              ],
+              [
+                "First-run checklist P",
+                "false",
+                false
+              ],
+              [
+                "Lifecycle emails J",
+                "false",
+                false
+              ],
+              [
+                "Open",
+                null,
+                false
+              ]
+            ]
+          },
+          {
+            "label": "ArrowDown",
+            "focus": [
+              "In progress",
+              "In progress"
+            ],
+            "items": [
+              [
+                "Onboarding flow: 2 of 5 done, In progress, due Oct 24",
+                "true",
+                false
+              ],
+              [
+                "In progress",
+                "true",
+                false
+              ],
+              [
+                "Only Mara's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Only Jonas's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Only Priya's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Status",
+                null,
+                false
+              ],
+              [
+                "To do",
+                "false",
+                false
+              ],
+              [
+                "In progress",
+                "true",
+                false
+              ],
+              [
+                "In review",
+                "false",
+                false
+              ],
+              [
+                "Done",
+                "false",
+                false
+              ],
+              [
+                "Welcome screen M",
+                "false",
+                false
+              ],
+              [
+                "Workspace setup J",
+                "true",
+                false
+              ],
+              [
+                "Invite teammates M",
+                "true",
+                false
+              ],
+              [
+                "First-run checklist P",
+                "false",
+                false
+              ],
+              [
+                "Lifecycle emails J",
+                "false",
+                false
+              ],
+              [
+                "Open",
+                null,
+                false
+              ]
+            ]
+          },
+          {
+            "label": "Enter",
+            "focus": [
+              "In progress",
+              "In progress"
+            ],
+            "items": [
+              [
+                "Onboarding flow: 2 of 5 done, In progress, due Oct 24",
+                "true",
+                false
+              ],
+              [
+                "In progress",
+                "false",
+                false
+              ],
+              [
+                "Only Mara's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Only Jonas's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Only Priya's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Status",
+                null,
+                false
+              ],
+              [
+                "To do",
+                "false",
+                false
+              ],
+              [
+                "In progress",
+                "true",
+                false
+              ],
+              [
+                "In review",
+                "false",
+                false
+              ],
+              [
+                "Done",
+                "false",
+                false
+              ],
+              [
+                "Welcome screen M",
+                "false",
+                false
+              ],
+              [
+                "Workspace setup J",
+                "true",
+                false
+              ],
+              [
+                "Invite teammates M",
+                "true",
+                false
+              ],
+              [
+                "First-run checklist P",
+                "false",
+                false
+              ],
+              [
+                "Lifecycle emails J",
+                "false",
+                false
+              ],
+              [
+                "Open",
+                null,
+                false
+              ]
+            ]
+          },
+          {
+            "label": "state",
+            "focus": [
+              "In progress",
+              "In progress"
+            ],
+            "items": [
+              [
+                "Onboarding flow: 2 of 5 done, In progress, due Oct 24",
+                "true",
+                false
+              ],
+              [
+                "In progress",
+                "false",
+                false
+              ],
+              [
+                "Only Mara's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Only Jonas's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Only Priya's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Status",
+                null,
+                false
+              ],
+              [
+                "To do",
+                "false",
+                false
+              ],
+              [
+                "In progress",
+                "true",
+                false
+              ],
+              [
+                "In review",
+                "false",
+                false
+              ],
+              [
+                "Done",
+                "false",
+                false
+              ],
+              [
+                "Welcome screen M",
+                "false",
+                false
+              ],
+              [
+                "Workspace setup J",
+                "true",
+                false
+              ],
+              [
+                "Invite teammates M",
+                "true",
+                false
+              ],
+              [
+                "First-run checklist P",
+                "false",
+                false
+              ],
+              [
+                "Lifecycle emails J",
+                "false",
+                false
+              ],
+              [
+                "Open",
+                null,
+                false
+              ]
+            ]
+          },
+          {
+            "label": "Open",
+            "focus": [
+              "Open",
+              "Open"
+            ],
+            "items": [
+              [
+                "Onboarding flow: 2 of 5 done, In progress, due Oct 24",
+                "true",
+                false
+              ],
+              [
+                "In progress",
+                "false",
+                false
+              ],
+              [
+                "Only Mara's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Only Jonas's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Only Priya's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Status",
+                null,
+                false
+              ],
+              [
+                "To do",
+                "false",
+                false
+              ],
+              [
+                "In progress",
+                "true",
+                false
+              ],
+              [
+                "In review",
+                "false",
+                false
+              ],
+              [
+                "Done",
+                "false",
+                false
+              ],
+              [
+                "Welcome screen M",
+                "false",
+                false
+              ],
+              [
+                "Workspace setup J",
+                "true",
+                false
+              ],
+              [
+                "Invite teammates M",
+                "true",
+                false
+              ],
+              [
+                "First-run checklist P",
+                "false",
+                false
+              ],
+              [
+                "Lifecycle emails J",
+                "false",
+                false
+              ],
+              [
+                "Open",
+                null,
+                false
+              ]
+            ]
+          },
+          {
+            "label": "expanded",
+            "focus": [
+              "Open",
+              "Open"
+            ],
+            "items": [
+              [
+                "Onboarding flow: 2 of 5 done, In progress, due Oct 24",
+                "true",
+                false
+              ],
+              [
+                "In progress",
+                "false",
+                false
+              ],
+              [
+                "Only Mara's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Only Jonas's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Only Priya's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Status",
+                null,
+                false
+              ],
+              [
+                "To do",
+                "false",
+                false
+              ],
+              [
+                "In progress",
+                "true",
+                false
+              ],
+              [
+                "In review",
+                "false",
+                false
+              ],
+              [
+                "Done",
+                "false",
+                false
+              ],
+              [
+                "Welcome screen M",
+                "false",
+                false
+              ],
+              [
+                "Workspace setup J",
+                "true",
+                false
+              ],
+              [
+                "Invite teammates M",
+                "true",
+                false
+              ],
+              [
+                "First-run checklist P",
+                "false",
+                false
+              ],
+              [
+                "Lifecycle emails J",
+                "false",
+                false
+              ],
+              [
+                "Open",
+                null,
+                false
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "time": [
+          "2026-12-31T09:28:04.371Z",
+          "2026-12-31T09:30:38.749Z"
+        ],
+        "steps": [
+          {
+            "label": "initial",
+            "focus": [
+              "",
+              ""
+            ],
+            "items": [
+              [
+                "Onboarding flow: 3 of 5 done, In progress, due Oct 24",
+                "true",
+                false
+              ],
+              [
+                "In progress",
+                "false",
+                false
+              ],
+              [
+                "Only Mara's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Only Jonas's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Only Priya's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Status",
+                null,
+                false
+              ],
+              [
+                "To do",
+                "false",
+                false
+              ],
+              [
+                "In progress",
+                "true",
+                false
+              ],
+              [
+                "In review",
+                "false",
+                false
+              ],
+              [
+                "Done",
+                "false",
+                false
+              ],
+              [
+                "Welcome screen M",
+                "true",
+                false
+              ],
+              [
+                "Workspace setup J",
+                "true",
+                false
+              ],
+              [
+                "Invite teammates M",
+                "true",
+                false
+              ],
+              [
+                "First-run checklist P",
+                "false",
+                false
+              ],
+              [
+                "Lifecycle emails J",
+                "false",
+                false
+              ],
+              [
+                "Open",
+                null,
+                false
+              ]
+            ]
+          },
+          {
+            "label": "status",
+            "focus": [
+              "In progress",
+              "In progress"
+            ],
+            "items": [
+              [
+                "Onboarding flow: 3 of 5 done, In progress, due Oct 24",
+                "true",
+                false
+              ],
+              [
+                "In progress",
+                "true",
+                false
+              ],
+              [
+                "Only Mara's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Only Jonas's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Only Priya's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Status",
+                null,
+                false
+              ],
+              [
+                "To do",
+                "false",
+                false
+              ],
+              [
+                "In progress",
+                "true",
+                false
+              ],
+              [
+                "In review",
+                "false",
+                false
+              ],
+              [
+                "Done",
+                "false",
+                false
+              ],
+              [
+                "Welcome screen M",
+                "true",
+                false
+              ],
+              [
+                "Workspace setup J",
+                "true",
+                false
+              ],
+              [
+                "Invite teammates M",
+                "true",
+                false
+              ],
+              [
+                "First-run checklist P",
+                "false",
+                false
+              ],
+              [
+                "Lifecycle emails J",
+                "false",
+                false
+              ],
+              [
+                "Open",
+                null,
+                false
+              ]
+            ]
+          },
+          {
+            "label": "menu",
+            "focus": [
+              "In progress",
+              "In progress"
+            ],
+            "items": [
+              [
+                "Onboarding flow: 3 of 5 done, In progress, due Oct 24",
+                "true",
+                false
+              ],
+              [
+                "In progress",
+                "true",
+                false
+              ],
+              [
+                "Only Mara's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Only Jonas's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Only Priya's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Status",
+                null,
+                false
+              ],
+              [
+                "To do",
+                "false",
+                false
+              ],
+              [
+                "In progress",
+                "true",
+                false
+              ],
+              [
+                "In review",
+                "false",
+                false
+              ],
+              [
+                "Done",
+                "false",
+                false
+              ],
+              [
+                "Welcome screen M",
+                "true",
+                false
+              ],
+              [
+                "Workspace setup J",
+                "true",
+                false
+              ],
+              [
+                "Invite teammates M",
+                "true",
+                false
+              ],
+              [
+                "First-run checklist P",
+                "false",
+                false
+              ],
+              [
+                "Lifecycle emails J",
+                "false",
+                false
+              ],
+              [
+                "Open",
+                null,
+                false
+              ]
+            ]
+          },
+          {
+            "label": "done",
+            "focus": [
+              "",
+              ""
+            ],
+            "items": [
+              [
+                "Onboarding flow: 3 of 5 done, Done, due Oct 24",
+                "true",
+                false
+              ],
+              [
+                "Done",
+                "false",
+                false
+              ],
+              [
+                "Only Mara's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Only Jonas's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Only Priya's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Status",
+                null,
+                false
+              ],
+              [
+                "To do",
+                "false",
+                false
+              ],
+              [
+                "In progress",
+                "false",
+                false
+              ],
+              [
+                "In review",
+                "false",
+                false
+              ],
+              [
+                "Done",
+                "true",
+                false
+              ],
+              [
+                "Welcome screen M",
+                "true",
+                false
+              ],
+              [
+                "Workspace setup J",
+                "true",
+                false
+              ],
+              [
+                "Invite teammates M",
+                "true",
+                false
+              ],
+              [
+                "First-run checklist P",
+                "false",
+                false
+              ],
+              [
+                "Lifecycle emails J",
+                "false",
+                false
+              ],
+              [
+                "Open",
+                null,
+                false
+              ]
+            ]
+          },
+          {
+            "label": "complete",
+            "focus": [
+              "",
+              ""
+            ],
+            "items": [
+              [
+                "Onboarding flow: 3 of 5 done, Done, due Oct 24",
+                "true",
+                false
+              ],
+              [
+                "Done",
+                "false",
+                false
+              ],
+              [
+                "Only Mara's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Only Jonas's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Only Priya's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Status",
+                null,
+                false
+              ],
+              [
+                "To do",
+                "false",
+                false
+              ],
+              [
+                "In progress",
+                "false",
+                false
+              ],
+              [
+                "In review",
+                "false",
+                false
+              ],
+              [
+                "Done",
+                "true",
+                false
+              ],
+              [
+                "Welcome screen M",
+                "true",
+                false
+              ],
+              [
+                "Workspace setup J",
+                "true",
+                false
+              ],
+              [
+                "Invite teammates M",
+                "true",
+                false
+              ],
+              [
+                "First-run checklist P",
+                "false",
+                false
+              ],
+              [
+                "Lifecycle emails J",
+                "false",
+                false
+              ],
+              [
+                "Open",
+                null,
+                false
+              ]
+            ]
+          },
+          {
+            "label": "close",
+            "focus": [
+              "Onboarding flow: 3 of 5 done, Done, due Oct 24",
+              "Onboarding flow: 3 of 5 done, Done, due Oct 24"
+            ],
+            "items": [
+              [
+                "Onboarding flow: 3 of 5 done, Done, due Oct 24",
+                "false",
+                false
+              ],
+              [
+                "Done",
+                "false",
+                false
+              ],
+              [
+                "Only Mara's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Only Jonas's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Only Priya's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Status",
+                null,
+                false
+              ],
+              [
+                "To do",
+                "false",
+                false
+              ],
+              [
+                "In progress",
+                "false",
+                false
+              ],
+              [
+                "In review",
+                "false",
+                false
+              ],
+              [
+                "Done",
+                "true",
+                false
+              ],
+              [
+                "Welcome screen M",
+                "true",
+                false
+              ],
+              [
+                "Workspace setup J",
+                "true",
+                false
+              ],
+              [
+                "Invite teammates M",
+                "true",
+                false
+              ],
+              [
+                "First-run checklist P",
+                "false",
+                false
+              ],
+              [
+                "Lifecycle emails J",
+                "false",
+                false
+              ],
+              [
+                "Open",
+                null,
+                false
+              ]
+            ]
+          },
+          {
+            "label": "closed",
+            "focus": [
+              "Onboarding flow: 3 of 5 done, Done, due Oct 24",
+              "Onboarding flow: 3 of 5 done, Done, due Oct 24"
+            ],
+            "items": [
+              [
+                "Onboarding flow: 3 of 5 done, Done, due Oct 24",
+                "false",
+                false
+              ],
+              [
+                "Done",
+                "false",
+                false
+              ],
+              [
+                "Only Mara's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Only Jonas's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Only Priya's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Status",
+                null,
+                false
+              ],
+              [
+                "To do",
+                "false",
+                false
+              ],
+              [
+                "In progress",
+                "false",
+                false
+              ],
+              [
+                "In review",
+                "false",
+                false
+              ],
+              [
+                "Done",
+                "true",
+                false
+              ],
+              [
+                "Welcome screen M",
+                "true",
+                false
+              ],
+              [
+                "Workspace setup J",
+                "true",
+                false
+              ],
+              [
+                "Invite teammates M",
+                "true",
+                false
+              ],
+              [
+                "First-run checklist P",
+                "false",
+                false
+              ],
+              [
+                "Lifecycle emails J",
+                "false",
+                false
+              ],
+              [
+                "Open",
+                null,
+                false
+              ]
+            ]
+          },
+          {
+            "label": "reopen",
+            "focus": [
+              "Onboarding flow: 3 of 5 done, Done, due Oct 24",
+              "Onboarding flow: 3 of 5 done, Done, due Oct 24"
+            ],
+            "items": [
+              [
+                "Onboarding flow: 3 of 5 done, Done, due Oct 24",
+                "true",
+                false
+              ],
+              [
+                "Done",
+                "false",
+                false
+              ],
+              [
+                "Only Mara's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Only Jonas's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Only Priya's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Status",
+                null,
+                false
+              ],
+              [
+                "To do",
+                "false",
+                false
+              ],
+              [
+                "In progress",
+                "false",
+                false
+              ],
+              [
+                "In review",
+                "false",
+                false
+              ],
+              [
+                "Done",
+                "true",
+                false
+              ],
+              [
+                "Welcome screen M",
+                "true",
+                false
+              ],
+              [
+                "Workspace setup J",
+                "true",
+                false
+              ],
+              [
+                "Invite teammates M",
+                "true",
+                false
+              ],
+              [
+                "First-run checklist P",
+                "false",
+                false
+              ],
+              [
+                "Lifecycle emails J",
+                "false",
+                false
+              ],
+              [
+                "Open",
+                null,
+                false
+              ]
+            ]
+          },
+          {
+            "label": "check",
+            "focus": [
+              "Workspace setup J",
+              "Workspace setup J"
+            ],
+            "items": [
+              [
+                "Onboarding flow: 2 of 5 done, Done, due Oct 24",
+                "true",
+                false
+              ],
+              [
+                "Done",
+                "false",
+                false
+              ],
+              [
+                "Only Mara's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Only Jonas's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Only Priya's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Status",
+                null,
+                false
+              ],
+              [
+                "To do",
+                "false",
+                false
+              ],
+              [
+                "In progress",
+                "false",
+                false
+              ],
+              [
+                "In review",
+                "false",
+                false
+              ],
+              [
+                "Done",
+                "true",
+                false
+              ],
+              [
+                "Welcome screen M",
+                "true",
+                false
+              ],
+              [
+                "Workspace setup J",
+                "false",
+                false
+              ],
+              [
+                "Invite teammates M",
+                "true",
+                false
+              ],
+              [
+                "First-run checklist P",
+                "false",
+                false
+              ],
+              [
+                "Lifecycle emails J",
+                "false",
+                false
+              ],
+              [
+                "Open",
+                null,
+                false
+              ]
+            ]
+          },
+          {
+            "label": "checked",
+            "focus": [
+              "Workspace setup J",
+              "Workspace setup J"
+            ],
+            "items": [
+              [
+                "Onboarding flow: 2 of 5 done, Done, due Oct 24",
+                "true",
+                false
+              ],
+              [
+                "Done",
+                "false",
+                false
+              ],
+              [
+                "Only Mara's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Only Jonas's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Only Priya's subtasks",
+                "false",
+                false
+              ],
+              [
+                "Status",
+                null,
+                false
+              ],
+              [
+                "To do",
+                "false",
+                false
+              ],
+              [
+                "In progress",
+                "false",
+                false
+              ],
+              [
+                "In review",
+                "false",
+                false
+              ],
+              [
+                "Done",
+                "true",
+                false
+              ],
+              [
+                "Welcome screen M",
+                "true",
+                false
+              ],
+              [
+                "Workspace setup J",
+                "false",
+                false
+              ],
+              [
+                "Invite teammates M",
+                "true",
+                false
+              ],
+              [
+                "First-run checklist P",
+                "false",
+                false
+              ],
+              [
+                "Lifecycle emails J",
+                "false",
+                false
+              ],
+              [
+                "Open",
+                null,
+                false
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "139": {
+    "time": "2026-12-31T09:30:32.264Z",
+    "url": "https://www.affectui.com/components/prompt-history",
+    "browser": "149.0.7827.55",
+    "commit": "00c072216912863f41121c7981163ccef9c1f569",
+    "pixel": 3.38,
+    "geometry": [
+      [
+        "BUTTON",
+        "Draft a launch email for our new pricing, 3 files: Pricing launch, launch-email.docx, pricing-2027.x",
+        [
+          213,
+          149,
+          274.27,
+          26
+        ],
+        [
+          212.98,
+          149,
+          274.11,
+          26
+        ],
+        0.16
+      ],
+      [
+        "INPUT",
+        "Edit the prompt",
+        [
+          219,
+          179,
+          481,
+          26
+        ],
+        [
+          218.98,
+          179,
+          481.02,
+          26
+        ],
+        0.02
+      ],
+      [
+        "BUTTON",
+        "Send as a new version",
+        [
+          704,
+          182,
+          20,
+          20
+        ],
+        [
+          704,
+          182,
+          20,
+          20
+        ],
+        0
+      ],
+      [
+        "BUTTON",
+        "Add a line about the free tier, 2 files: launch-email.docx, pricing-2027.xlsx – edit",
+        [
+          213,
+          209,
+          206.11,
+          26
+        ],
+        [
+          212.98,
+          209,
+          206.73,
+          26
+        ],
+        0.62
+      ]
+    ],
+    "paths": [
+      {
+        "time": [
+          "2026-12-31T09:28:04.383Z",
+          "2026-12-31T09:30:38.749Z"
+        ],
+        "steps": [
+          {
+            "label": "initial",
+            "focus": [
+              "",
+              ""
+            ],
+            "items": [
+              [
+                "Draft a launch email for our new pricing, 3 files: Pricing launch, launch-email.docx, pricing-2027.xlsx – edit",
+                null,
+                false
+              ],
+              [
+                "Make it shorter, 1 file: launch-email.docx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Add a line about the free tier, 2 files: launch-email.docx, pricing-2027.xlsx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Make it more playful, version 2, 2 files: launch-email.docx, Email header.fig – edit",
+                null,
+                false
+              ]
+            ],
+            "differences": [
+              [
+                "Draft a launch email for our new pricing, 3 files: Pricing launch, launch-email.docx, pricing-2027.xlsx – edit",
+                null,
+                false
+              ],
+              [
+                "Edit the prompt",
+                null,
+                false
+              ],
+              [
+                "Send as a new version",
+                null,
+                false
+              ],
+              [
+                "Add a line about the free tier, 2 files: launch-email.docx, pricing-2027.xlsx – edit",
+                null,
+                false
+              ]
+            ],
+            "answer": [
+              [
+                "Make it more playful, version 2, Writer is answering, 2 files: launch-email.docx, Email header.fig – edit"
+              ],
+              []
+            ]
+          },
+          {
+            "label": "open",
+            "focus": [
+              "Edit the prompt",
+              "Edit the prompt"
+            ],
+            "items": [
+              [
+                "Edit the prompt",
+                null,
+                false
+              ],
+              [
+                "Send as a new version",
+                null,
+                true
+              ],
+              [
+                "Make it shorter, 1 file: launch-email.docx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Add a line about the free tier, 2 files: launch-email.docx, pricing-2027.xlsx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Make it more playful, version 2, 2 files: launch-email.docx, Email header.fig – edit",
+                null,
+                false
+              ],
+              [
+                "Keep it under 80 words, 1 file: launch-email.docx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Add a P.S. about annual plans, version 3, 3 files: annual-plans.pdf, launch-email.docx, Pricing deck.pptx – edit",
+                null,
+                false
+              ]
+            ],
+            "answer": [
+              [
+                "Add a P.S. about annual plans, version 3, Writer is answering, 3 files: annual-plans.pdf, launch-email.docx, Pricing deck.pptx – edit"
+              ],
+              []
+            ]
+          },
+          {
+            "label": "Draft",
+            "focus": [
+              "Edit the prompt",
+              "Edit the prompt"
+            ],
+            "items": [
+              [
+                "Edit the prompt",
+                null,
+                false
+              ],
+              [
+                "Send as a new version",
+                null,
+                true
+              ],
+              [
+                "Make it shorter, 1 file: launch-email.docx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Add a line about the free tier, 2 files: launch-email.docx, pricing-2027.xlsx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Make it more playful, version 2, 2 files: launch-email.docx, Email header.fig – edit",
+                null,
+                false
+              ],
+              [
+                "Keep it under 80 words, 1 file: launch-email.docx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Add a P.S. about annual plans, version 3, 3 files: annual-plans.pdf, launch-email.docx, Pricing deck.pptx – edit",
+                null,
+                false
+              ]
+            ],
+            "answer": [
+              [],
+              []
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": [
+              "Draft a launch email for our new pricing, 3 files: Pricing launch, launch-email.docx, pricing-2027.xlsx – edit",
+              "Draft a launch email for our new pricing, 3 files: Pricing launch, launch-email.docx, pricing-2027.xlsx – edit"
+            ],
+            "items": [
+              [
+                "Draft a launch email for our new pricing, 3 files: Pricing launch, launch-email.docx, pricing-2027.xlsx – edit",
+                null,
+                false
+              ],
+              [
+                "Make it shorter, 1 file: launch-email.docx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Add a line about the free tier, 2 files: launch-email.docx, pricing-2027.xlsx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Make it more playful, version 2, 2 files: launch-email.docx, Email header.fig – edit",
+                null,
+                false
+              ],
+              [
+                "Keep it under 80 words, 1 file: launch-email.docx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Add a P.S. about annual plans, version 3, 3 files: annual-plans.pdf, launch-email.docx, Pricing deck.pptx – edit",
+                null,
+                false
+              ]
+            ],
+            "answer": [
+              [],
+              []
+            ]
+          },
+          {
+            "label": "open",
+            "focus": [
+              "Make it shorter, 1 file: launch-email.docx – edit",
+              "Make it shorter, 1 file: launch-email.docx – edit"
+            ],
+            "items": [
+              [
+                "Draft a launch email for our new pricing, 3 files: Pricing launch, launch-email.docx, pricing-2027.xlsx – edit",
+                null,
+                false
+              ],
+              [
+                "Make it shorter, 1 file: launch-email.docx – edit",
+                null,
+                false
+              ],
+              [
+                "Add a line about the free tier, 2 files: launch-email.docx, pricing-2027.xlsx – edit",
+                null,
+                false
+              ],
+              [
+                "Make it more playful, version 2, 2 files: launch-email.docx, Email header.fig, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Keep it under 80 words, 1 file: launch-email.docx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Add a P.S. about annual plans, version 3, 3 files: annual-plans.pdf, launch-email.docx, Pricing deck.pptx, a version you left – open",
+                null,
+                false
+              ]
+            ],
+            "answer": [
+              [],
+              []
+            ]
+          },
+          {
+            "label": "Make it ",
+            "focus": [
+              "Make it shorter, 1 file: launch-email.docx – edit",
+              "Make it shorter, 1 file: launch-email.docx – edit"
+            ],
+            "items": [
+              [
+                "Draft a launch email for our new pricing, 3 files: Pricing launch, launch-email.docx, pricing-2027.xlsx – edit",
+                null,
+                false
+              ],
+              [
+                "Make it shorter, 1 file: launch-email.docx – edit",
+                null,
+                false
+              ],
+              [
+                "Add a line about the free tier, 2 files: launch-email.docx, pricing-2027.xlsx – edit",
+                null,
+                false
+              ],
+              [
+                "Make it more playful, version 2, 2 files: launch-email.docx, Email header.fig, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Keep it under 80 words, 1 file: launch-email.docx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Add a P.S. about annual plans, version 3, 3 files: annual-plans.pdf, launch-email.docx, Pricing deck.pptx, a version you left – open",
+                null,
+                false
+              ]
+            ],
+            "answer": [
+              [],
+              []
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": [
+              "Make it shorter, 1 file: launch-email.docx – edit",
+              "Make it shorter, 1 file: launch-email.docx – edit"
+            ],
+            "items": [
+              [
+                "Draft a launch email for our new pricing, 3 files: Pricing launch, launch-email.docx, pricing-2027.xlsx – edit",
+                null,
+                false
+              ],
+              [
+                "Make it shorter, 1 file: launch-email.docx – edit",
+                null,
+                false
+              ],
+              [
+                "Add a line about the free tier, 2 files: launch-email.docx, pricing-2027.xlsx – edit",
+                null,
+                false
+              ],
+              [
+                "Make it more playful, version 2, 2 files: launch-email.docx, Email header.fig, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Keep it under 80 words, 1 file: launch-email.docx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Add a P.S. about annual plans, version 3, 3 files: annual-plans.pdf, launch-email.docx, Pricing deck.pptx, a version you left – open",
+                null,
+                false
+              ]
+            ],
+            "answer": [
+              [],
+              []
+            ]
+          },
+          {
+            "label": "open",
+            "focus": [
+              "Edit the prompt",
+              "Edit the prompt"
+            ],
+            "items": [
+              [
+                "Draft a launch email for our new pricing, 3 files: Pricing launch, launch-email.docx, pricing-2027.xlsx – edit",
+                null,
+                false
+              ],
+              [
+                "Make it shorter, 1 file: launch-email.docx – edit",
+                null,
+                false
+              ],
+              [
+                "Edit the prompt",
+                null,
+                false
+              ],
+              [
+                "Send as a new version",
+                null,
+                true
+              ],
+              [
+                "Make it more playful, version 2, 2 files: launch-email.docx, Email header.fig, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Keep it under 80 words, 1 file: launch-email.docx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Add a P.S. about annual plans, version 3, 3 files: annual-plans.pdf, launch-email.docx, Pricing deck.pptx, a version you left – open",
+                null,
+                false
+              ]
+            ],
+            "answer": [
+              [],
+              []
+            ]
+          },
+          {
+            "label": "Add a li",
+            "focus": [
+              "Edit the prompt",
+              "Edit the prompt"
+            ],
+            "items": [
+              [
+                "Draft a launch email for our new pricing, 3 files: Pricing launch, launch-email.docx, pricing-2027.xlsx – edit",
+                null,
+                false
+              ],
+              [
+                "Make it shorter, 1 file: launch-email.docx – edit",
+                null,
+                false
+              ],
+              [
+                "Edit the prompt",
+                null,
+                false
+              ],
+              [
+                "Send as a new version",
+                null,
+                true
+              ],
+              [
+                "Make it more playful, version 2, 2 files: launch-email.docx, Email header.fig, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Keep it under 80 words, 1 file: launch-email.docx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Add a P.S. about annual plans, version 3, 3 files: annual-plans.pdf, launch-email.docx, Pricing deck.pptx, a version you left – open",
+                null,
+                false
+              ]
+            ],
+            "answer": [
+              [],
+              []
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": [
+              "Add a line about the free tier, 2 files: launch-email.docx, pricing-2027.xlsx – edit",
+              "Add a line about the free tier, 2 files: launch-email.docx, pricing-2027.xlsx – edit"
+            ],
+            "items": [
+              [
+                "Draft a launch email for our new pricing, 3 files: Pricing launch, launch-email.docx, pricing-2027.xlsx – edit",
+                null,
+                false
+              ],
+              [
+                "Make it shorter, 1 file: launch-email.docx – edit",
+                null,
+                false
+              ],
+              [
+                "Add a line about the free tier, 2 files: launch-email.docx, pricing-2027.xlsx – edit",
+                null,
+                false
+              ],
+              [
+                "Make it more playful, version 2, 2 files: launch-email.docx, Email header.fig, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Keep it under 80 words, 1 file: launch-email.docx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Add a P.S. about annual plans, version 3, 3 files: annual-plans.pdf, launch-email.docx, Pricing deck.pptx, a version you left – open",
+                null,
+                false
+              ]
+            ],
+            "answer": [
+              [],
+              []
+            ]
+          },
+          {
+            "label": "open",
+            "focus": [
+              "Make it more playful, version 2, 2 files: launch-email.docx, Email header.fig – edit",
+              "Make it more playful, version 2, 2 files: launch-email.docx, Email header.fig – edit"
+            ],
+            "items": [
+              [
+                "Draft a launch email for our new pricing, 3 files: Pricing launch, launch-email.docx, pricing-2027.xlsx – edit",
+                null,
+                false
+              ],
+              [
+                "Make it shorter, 1 file: launch-email.docx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Add a line about the free tier, 2 files: launch-email.docx, pricing-2027.xlsx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Make it more playful, version 2, 2 files: launch-email.docx, Email header.fig – edit",
+                null,
+                false
+              ],
+              [
+                "Keep it under 80 words, 1 file: launch-email.docx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Add a P.S. about annual plans, version 3, 3 files: annual-plans.pdf, launch-email.docx, Pricing deck.pptx – edit",
+                null,
+                false
+              ]
+            ],
+            "answer": [
+              [],
+              []
+            ]
+          },
+          {
+            "label": "Make it ",
+            "focus": [
+              "Make it more playful, version 2, 2 files: launch-email.docx, Email header.fig – edit",
+              "Make it more playful, version 2, 2 files: launch-email.docx, Email header.fig – edit"
+            ],
+            "items": [
+              [
+                "Draft a launch email for our new pricing, 3 files: Pricing launch, launch-email.docx, pricing-2027.xlsx – edit",
+                null,
+                false
+              ],
+              [
+                "Make it shorter, 1 file: launch-email.docx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Add a line about the free tier, 2 files: launch-email.docx, pricing-2027.xlsx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Make it more playful, version 2, 2 files: launch-email.docx, Email header.fig – edit",
+                null,
+                false
+              ],
+              [
+                "Keep it under 80 words, 1 file: launch-email.docx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Add a P.S. about annual plans, version 3, 3 files: annual-plans.pdf, launch-email.docx, Pricing deck.pptx – edit",
+                null,
+                false
+              ]
+            ],
+            "answer": [
+              [],
+              []
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": [
+              "Make it more playful, version 2, 2 files: launch-email.docx, Email header.fig – edit",
+              "Make it more playful, version 2, 2 files: launch-email.docx, Email header.fig – edit"
+            ],
+            "items": [
+              [
+                "Draft a launch email for our new pricing, 3 files: Pricing launch, launch-email.docx, pricing-2027.xlsx – edit",
+                null,
+                false
+              ],
+              [
+                "Make it shorter, 1 file: launch-email.docx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Add a line about the free tier, 2 files: launch-email.docx, pricing-2027.xlsx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Make it more playful, version 2, 2 files: launch-email.docx, Email header.fig – edit",
+                null,
+                false
+              ],
+              [
+                "Keep it under 80 words, 1 file: launch-email.docx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Add a P.S. about annual plans, version 3, 3 files: annual-plans.pdf, launch-email.docx, Pricing deck.pptx – edit",
+                null,
+                false
+              ]
+            ],
+            "answer": [
+              [],
+              []
+            ]
+          }
+        ]
+      },
+      {
+        "time": [
+          "2026-12-31T09:28:04.380Z",
+          "2026-12-31T09:30:38.749Z"
+        ],
+        "steps": [
+          {
+            "label": "initial",
+            "focus": [
+              "",
+              ""
+            ],
+            "items": [
+              [
+                "Draft a launch email for our new pricing, 3 files: Pricing launch, launch-email.docx, pricing-2027.xlsx – edit",
+                null,
+                false
+              ],
+              [
+                "Edit the prompt",
+                null,
+                false
+              ],
+              [
+                "Send as a new version",
+                null,
+                false
+              ],
+              [
+                "Add a line about the free tier, 2 files: launch-email.docx, pricing-2027.xlsx – edit",
+                null,
+                false
+              ]
+            ],
+            "answer": [
+              [],
+              []
+            ]
+          },
+          {
+            "label": "edit",
+            "focus": [
+              "Edit the prompt",
+              "Edit the prompt"
+            ],
+            "items": [
+              [
+                "Edit the prompt",
+                null,
+                false
+              ],
+              [
+                "Send as a new version",
+                null,
+                true
+              ],
+              [
+                "Make it shorter, 1 file: launch-email.docx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Add a line about the free tier, 2 files: launch-email.docx, pricing-2027.xlsx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Make it more playful, version 2, 2 files: launch-email.docx, Email header.fig – edit",
+                null,
+                false
+              ],
+              [
+                "Keep it under 80 words, 1 file: launch-email.docx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Add a P.S. about annual plans, version 3, 3 files: annual-plans.pdf, launch-email.docx, Pricing deck.pptx – edit",
+                null,
+                false
+              ]
+            ],
+            "answer": [
+              [
+                "Add a P.S. about annual plans, version 3, Writer is answering, 3 files: annual-plans.pdf, launch-email.docx, Pricing deck.pptx – edit"
+              ],
+              []
+            ]
+          },
+          {
+            "label": "Enter",
+            "focus": [
+              "Revise launch, version 4, Writer is answering, 1 file: launch-email.docx – edit",
+              "Revise launch, version 4, Writer is answering, 1 file: launch-email.docx – edit"
+            ],
+            "items": [
+              [
+                "Draft a launch email for our new pricing, 3 files: Pricing launch, launch-email.docx, pricing-2027.xlsx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Make it shorter, 1 file: launch-email.docx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Add a line about the free tier, 2 files: launch-email.docx, pricing-2027.xlsx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Make it more playful, version 2, 2 files: launch-email.docx, Email header.fig, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Keep it under 80 words, 1 file: launch-email.docx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Add a P.S. about annual plans, version 3, 3 files: annual-plans.pdf, launch-email.docx, Pricing deck.pptx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Revise launch, version 4, 1 file: launch-email.docx – edit",
+                null,
+                false
+              ]
+            ],
+            "answer": [
+              [
+                "Add a P.S. about annual plans, version 3, stopped, 3 files: annual-plans.pdf, launch-email.docx, Pricing deck.pptx, a version you left – open",
+                "Revise launch, version 4, Writer is answering, 1 file: launch-email.docx – edit"
+              ],
+              [
+                "Revise launch, version 4, Writer is answering, 1 file: launch-email.docx – edit"
+              ]
+            ]
+          },
+          {
+            "label": "branch",
+            "focus": [
+              "Revise launch, version 4, 1 file: launch-email.docx – edit",
+              "Revise launch, version 4, Writer is answering, 1 file: launch-email.docx – edit"
+            ],
+            "items": [
+              [
+                "Draft a launch email for our new pricing, 3 files: Pricing launch, launch-email.docx, pricing-2027.xlsx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Make it shorter, 1 file: launch-email.docx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Add a line about the free tier, 2 files: launch-email.docx, pricing-2027.xlsx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Make it more playful, version 2, 2 files: launch-email.docx, Email header.fig, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Keep it under 80 words, 1 file: launch-email.docx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Add a P.S. about annual plans, version 3, 3 files: annual-plans.pdf, launch-email.docx, Pricing deck.pptx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Revise launch, version 4, 1 file: launch-email.docx – edit",
+                null,
+                false
+              ]
+            ],
+            "answer": [
+              [
+                "Add a P.S. about annual plans, version 3, stopped, 3 files: annual-plans.pdf, launch-email.docx, Pricing deck.pptx, a version you left – open"
+              ],
+              [
+                "Revise launch, version 4, Writer is answering, 1 file: launch-email.docx – edit"
+              ]
+            ]
+          },
+          {
+            "label": "later",
+            "focus": [
+              "Revise launch, version 4, 1 file: launch-email.docx – edit",
+              "Revise launch, version 4, 1 file: launch-email.docx – edit"
+            ],
+            "items": [
+              [
+                "Draft a launch email for our new pricing, 3 files: Pricing launch, launch-email.docx, pricing-2027.xlsx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Make it shorter, 1 file: launch-email.docx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Add a line about the free tier, 2 files: launch-email.docx, pricing-2027.xlsx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Make it more playful, version 2, 2 files: launch-email.docx, Email header.fig, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Keep it under 80 words, 1 file: launch-email.docx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Add a P.S. about annual plans, version 3, 3 files: annual-plans.pdf, launch-email.docx, Pricing deck.pptx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Revise launch, version 4, 1 file: launch-email.docx – edit",
+                null,
+                false
+              ]
+            ],
+            "answer": [
+              [
+                "Add a P.S. about annual plans, version 3, stopped, 3 files: annual-plans.pdf, launch-email.docx, Pricing deck.pptx, a version you left – open"
+              ],
+              []
+            ]
+          },
+          {
+            "label": "old",
+            "focus": [
+              "Draft a launch email for our new pricing, 3 files: Pricing launch, launch-email.docx, pricing-2027.xlsx – edit",
+              "Draft a launch email for our new pricing, 3 files: Pricing launch, launch-email.docx, pricing-2027.xlsx – edit"
+            ],
+            "items": [
+              [
+                "Draft a launch email for our new pricing, 3 files: Pricing launch, launch-email.docx, pricing-2027.xlsx – edit",
+                null,
+                false
+              ],
+              [
+                "Make it shorter, 1 file: launch-email.docx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Add a line about the free tier, 2 files: launch-email.docx, pricing-2027.xlsx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Make it more playful, version 2, 2 files: launch-email.docx, Email header.fig – edit",
+                null,
+                false
+              ],
+              [
+                "Keep it under 80 words, 1 file: launch-email.docx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Add a P.S. about annual plans, version 3, 3 files: annual-plans.pdf, launch-email.docx, Pricing deck.pptx – edit",
+                null,
+                false
+              ],
+              [
+                "Revise launch, version 4, 1 file: launch-email.docx, a version you left – open",
+                null,
+                false
+              ]
+            ],
+            "answer": [
+              [
+                "Add a P.S. about annual plans, version 3, stopped, 3 files: annual-plans.pdf, launch-email.docx, Pricing deck.pptx – edit"
+              ],
+              []
+            ]
+          },
+          {
+            "label": "back",
+            "focus": [
+              "Draft a launch email for our new pricing, 3 files: Pricing launch, launch-email.docx, pricing-2027.xlsx – edit",
+              "Draft a launch email for our new pricing, 3 files: Pricing launch, launch-email.docx, pricing-2027.xlsx – edit"
+            ],
+            "items": [
+              [
+                "Draft a launch email for our new pricing, 3 files: Pricing launch, launch-email.docx, pricing-2027.xlsx – edit",
+                null,
+                false
+              ],
+              [
+                "Make it shorter, 1 file: launch-email.docx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Add a line about the free tier, 2 files: launch-email.docx, pricing-2027.xlsx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Make it more playful, version 2, 2 files: launch-email.docx, Email header.fig – edit",
+                null,
+                false
+              ],
+              [
+                "Keep it under 80 words, 1 file: launch-email.docx, a version you left – open",
+                null,
+                false
+              ],
+              [
+                "Add a P.S. about annual plans, version 3, 3 files: annual-plans.pdf, launch-email.docx, Pricing deck.pptx – edit",
+                null,
+                false
+              ],
+              [
+                "Revise launch, version 4, 1 file: launch-email.docx, a version you left – open",
+                null,
+                false
+              ]
+            ],
+            "answer": [
+              [
+                "Add a P.S. about annual plans, version 3, stopped, 3 files: annual-plans.pdf, launch-email.docx, Pricing deck.pptx – edit"
+              ],
+              []
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "140": {
+    "time": "2026-12-31T09:30:32.265Z",
+    "url": "https://www.affectui.com/components/prompt-library",
+    "browser": "149.0.7827.55",
+    "commit": "00c072216912863f41121c7981163ccef9c1f569",
+    "pixel": 7.8,
+    "geometry": [
+      [
+        "group",
+        "Prompts 4 ⚲ Summarize a meeting Notes Write release notes Product Explain an error Debug Draft a col",
+        [
+          137,
+          70,
+          620,
+          294
+        ],
+        [
+          137,
+          70,
+          620,
+          294
+        ],
+        0
+      ],
+      [
+        "INPUT",
+        "Search templates",
+        [
+          173,
+          112,
+          167,
+          28
+        ],
+        [
+          173,
+          112,
+          167,
+          28
+        ],
+        0
+      ],
+      [
+        "listbox",
+        "Templates",
+        [
+          145,
+          148,
+          203,
+          134
+        ],
+        [
+          145,
+          148,
+          203,
+          134
+        ],
+        0
+      ],
+      [
+        "option",
+        "Summarize a meeting Notes",
+        [
+          145,
+          148,
+          203,
+          32
+        ],
+        [
+          145,
+          148,
+          203,
+          32
+        ],
+        0
+      ],
+      [
+        "option",
+        "Write release notes Product",
+        [
+          145,
+          182,
+          203,
+          32
+        ],
+        [
+          145,
+          182,
+          203,
+          32
+        ],
+        0
+      ],
+      [
+        "option",
+        "Explain an error Debug",
+        [
+          145,
+          216,
+          203,
+          32
+        ],
+        [
+          145,
+          216,
+          203,
+          32
+        ],
+        0
+      ],
+      [
+        "option",
+        "Draft a cold email Sales",
+        [
+          145,
+          250,
+          203,
+          32
+        ],
+        [
+          145,
+          250,
+          203,
+          32
+        ],
+        0
+      ],
+      [
+        "INPUT",
+        "product – Name of the product",
+        [
+          521.89,
+          115.02,
+          49.47,
+          22
+        ],
+        [
+          521.89,
+          115.02,
+          49.45,
+          22
+        ],
+        0.02
+      ],
+      [
+        "INPUT",
+        "version – Version number, e.g. 2.4",
+        [
+          587.02,
+          115.02,
+          46.84,
+          22
+        ],
+        [
+          587,
+          115.02,
+          46.7,
+          22
+        ],
+        0.14
+      ],
+      [
+        "INPUT",
+        "audience – Who reads the notes",
+        [
+          670.3,
+          115.02,
+          58.11,
+          22
+        ],
+        [
+          670.14,
+          115.02,
+          58.06,
+          22
+        ],
+        0.16
+      ],
+      [
+        "INPUT",
+        "tone – How it should sound",
+        [
+          468.02,
+          143.02,
+          48.67,
+          22
+        ],
+        [
+          468.02,
+          143.02,
+          49.36,
+          22
+        ],
+        0.69
+      ],
+      [
+        "region",
+        "Write release notes for {product} {version} for {audience}. Keep the tone friendly and group the cha",
+        [
+          373,
+          228.02,
+          368,
+          76
+        ],
+        [
+          373,
+          228,
+          368,
+          76
+        ],
+        0.02
+      ],
+      [
+        "BUTTON",
+        "Copy prompt",
+        [
+          555.92,
+          328.5,
+          72.67,
+          28
+        ],
+        [
+          555.94,
+          328.5,
+          72.66,
+          28
+        ],
+        0.02
+      ],
+      [
+        "BUTTON",
+        "Use prompt",
+        [
+          636.59,
+          328.5,
+          112.41,
+          28
+        ],
+        [
+          636.59,
+          328.5,
+          112.41,
+          28
+        ],
+        0
+      ],
+      [
+        "status",
+        "",
+        [
+          137,
+          364,
+          1,
+          1
+        ],
+        [
+          137,
+          364,
+          1,
+          1
+        ],
+        0
+      ]
+    ],
+    "paths": [
+      {
+        "time": [
+          "2026-12-31T09:12:30.716Z",
+          "2026-12-31T09:30:38.749Z"
+        ],
+        "steps": [
+          {
+            "label": "initial",
+            "focus": [
+              "",
+              ""
+            ],
+            "items": [
+              [
+                "Search templates",
+                null,
+                false
+              ],
+              [
+                "product – Name of the product",
+                null,
+                false
+              ],
+              [
+                "version – Version number, e.g. 2.4",
+                null,
+                false
+              ],
+              [
+                "audience – Who reads the notes",
+                null,
+                false
+              ],
+              [
+                "tone – How it should sound",
+                null,
+                false
+              ],
+              [
+                "Write release notes for {product} {version} for {audience}. Keep the tone friendly and group the changes into New, Improved and Fixed.",
+                null,
+                false
+              ],
+              [
+                "Copy prompt",
+                null,
+                false
+              ],
+              [
+                "Use prompt",
+                null,
+                false
+              ]
+            ]
+          },
+          {
+            "label": "search",
+            "focus": [
+              "Search templates",
+              "Search templates"
+            ],
+            "items": [
+              [
+                "Search templates",
+                null,
+                false
+              ],
+              [
+                "product – Name of the product",
+                null,
+                false
+              ],
+              [
+                "version – Version number, e.g. 2.4",
+                null,
+                false
+              ],
+              [
+                "audience – Who reads the notes",
+                null,
+                false
+              ],
+              [
+                "tone – How it should sound",
+                null,
+                false
+              ],
+              [
+                "Write release notes for {product} {version} for {audience}. Keep the tone friendly and group the changes into New, Improved and Fixed.",
+                null,
+                false
+              ],
+              [
+                "Copy prompt",
+                null,
+                false
+              ],
+              [
+                "Use prompt",
+                null,
+                false
+              ]
+            ]
+          },
+          {
+            "label": "filter",
+            "focus": [
+              "Search templates",
+              "Search templates"
+            ],
+            "items": [
+              [
+                "Search templates",
+                null,
+                false
+              ],
+              [
+                "product – Name of the product",
+                null,
+                false
+              ],
+              [
+                "version – Version number, e.g. 2.4",
+                null,
+                false
+              ],
+              [
+                "audience – Who reads the notes",
+                null,
+                false
+              ],
+              [
+                "tone – How it should sound",
+                null,
+                false
+              ],
+              [
+                "Write release notes for {product} {version} for {audience}. Keep the tone friendly and group the changes into New, Improved and Fixed.",
+                null,
+                false
+              ],
+              [
+                "Copy prompt",
+                null,
+                false
+              ],
+              [
+                "Use prompt",
+                null,
+                false
+              ]
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": [
+              "Search templates",
+              "Search templates"
+            ],
+            "items": [
+              [
+                "Search templates",
+                null,
+                false
+              ],
+              [
+                "product – Name of the product",
+                null,
+                false
+              ],
+              [
+                "version – Version number, e.g. 2.4",
+                null,
+                false
+              ],
+              [
+                "audience – Who reads the notes",
+                null,
+                false
+              ],
+              [
+                "tone – How it should sound",
+                null,
+                false
+              ],
+              [
+                "Write release notes for {product} {version} for {audience}. Keep the tone friendly and group the changes into New, Improved and Fixed.",
+                null,
+                false
+              ],
+              [
+                "Copy prompt",
+                null,
+                false
+              ],
+              [
+                "Use prompt",
+                null,
+                false
+              ]
+            ]
+          },
+          {
+            "label": "first",
+            "focus": [
+              "Summarize a meeting Notes",
+              "Summarize a meeting Notes"
+            ],
+            "items": [
+              [
+                "Search templates",
+                null,
+                false
+              ],
+              [
+                "audience – Who reads the summary",
+                null,
+                false
+              ],
+              [
+                "length – How long it may be",
+                null,
+                false
+              ],
+              [
+                "topic – What the open questions are about",
+                null,
+                false
+              ],
+              [
+                "Summarize the meeting below for {audience} in under 150 words. Lead with the decisions, then list open questions about {topic}.",
+                null,
+                false
+              ],
+              [
+                "Copy prompt",
+                null,
+                false
+              ],
+              [
+                "Use prompt",
+                null,
+                false
+              ]
+            ]
+          },
+          {
+            "label": "notes",
+            "focus": [
+              "Summarize a meeting Notes",
+              "Summarize a meeting Notes"
+            ],
+            "items": [
+              [
+                "Search templates",
+                null,
+                false
+              ],
+              [
+                "audience – Who reads the summary",
+                null,
+                false
+              ],
+              [
+                "length – How long it may be",
+                null,
+                false
+              ],
+              [
+                "topic – What the open questions are about",
+                null,
+                false
+              ],
+              [
+                "Summarize the meeting below for {audience} in under 150 words. Lead with the decisions, then list open questions about {topic}.",
+                null,
+                false
+              ],
+              [
+                "Copy prompt",
+                null,
+                false
+              ],
+              [
+                "Use prompt",
+                null,
+                false
+              ]
+            ]
+          },
+          {
+            "label": "ArrowDown",
+            "focus": [
+              "Write release notes Product",
+              "Write release notes Product"
+            ],
+            "items": [
+              [
+                "Search templates",
+                null,
+                false
+              ],
+              [
+                "product – Name of the product",
+                null,
+                false
+              ],
+              [
+                "version – Version number, e.g. 2.4",
+                null,
+                false
+              ],
+              [
+                "audience – Who reads the notes",
+                null,
+                false
+              ],
+              [
+                "tone – How it should sound",
+                null,
+                false
+              ],
+              [
+                "Write release notes for {product} {version} for {audience}. Keep the tone friendly and group the changes into New, Improved and Fixed.",
+                null,
+                false
+              ],
+              [
+                "Copy prompt",
+                null,
+                false
+              ],
+              [
+                "Use prompt",
+                null,
+                false
+              ]
+            ]
+          },
+          {
+            "label": "Enter",
+            "focus": [
+              "Write release notes Product",
+              "Write release notes Product"
+            ],
+            "items": [
+              [
+                "Search templates",
+                null,
+                false
+              ],
+              [
+                "product – Name of the product",
+                null,
+                false
+              ],
+              [
+                "version – Version number, e.g. 2.4",
+                null,
+                false
+              ],
+              [
+                "audience – Who reads the notes",
+                null,
+                false
+              ],
+              [
+                "tone – How it should sound",
+                null,
+                false
+              ],
+              [
+                "Write release notes for {product} {version} for {audience}. Keep the tone friendly and group the changes into New, Improved and Fixed.",
+                null,
+                false
+              ],
+              [
+                "Copy prompt",
+                null,
+                false
+              ],
+              [
+                "Use prompt",
+                null,
+                false
+              ]
+            ]
+          },
+          {
+            "label": "Use prompt",
+            "focus": [
+              "Use prompt",
+              "Use prompt"
+            ],
+            "items": [
+              [
+                "Search templates",
+                null,
+                false
+              ],
+              [
+                "product – Name of the product",
+                null,
+                false
+              ],
+              [
+                "version – Version number, e.g. 2.4",
+                null,
+                false
+              ],
+              [
+                "audience – Who reads the notes",
+                null,
+                false
+              ],
+              [
+                "tone – How it should sound",
+                null,
+                false
+              ],
+              [
+                "Write release notes for Sample Sample for Sample. Keep the tone friendly and group the changes into New, Improved and Fixed.",
+                null,
+                false
+              ],
+              [
+                "Copy prompt",
+                null,
+                false
+              ],
+              [
+                "Use prompt",
+                null,
+                false
+              ]
+            ]
+          },
+          {
+            "label": "used",
+            "focus": [
+              "Use prompt",
+              "Use prompt"
+            ],
+            "items": [
+              [
+                "Search templates",
+                null,
+                false
+              ],
+              [
+                "product – Name of the product",
+                null,
+                false
+              ],
+              [
+                "version – Version number, e.g. 2.4",
+                null,
+                false
+              ],
+              [
+                "audience – Who reads the notes",
+                null,
+                false
+              ],
+              [
+                "tone – How it should sound",
+                null,
+                false
+              ],
+              [
+                "Write release notes for Sample Sample for Sample. Keep the tone friendly and group the changes into New, Improved and Fixed.",
+                null,
+                false
+              ],
+              [
+                "Copy prompt",
+                null,
+                false
+              ],
+              [
+                "Use prompt",
+                null,
+                false
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "time": [
+          "2026-12-31T09:28:04.383Z",
+          "2026-12-31T09:30:38.749Z"
+        ],
+        "steps": [
+          {
+            "label": "initial",
+            "focus": [
+              "",
+              ""
+            ],
+            "items": [
+              [
+                "Search templates",
+                null,
+                false
+              ],
+              [
+                "audience – Who reads the summary",
+                null,
+                false
+              ],
+              [
+                "length – How long it may be",
+                null,
+                false
+              ],
+              [
+                "topic – What the open questions are about",
+                null,
+                false
+              ],
+              [
+                "Summarize the meeting below for {audience} in under 150 words. Lead with the decisions, then list open questions about {topic}.",
+                null,
+                false
+              ],
+              [
+                "product – Name of the product",
+                null,
+                false
+              ],
+              [
+                "version – Version number, e.g. 2.4",
+                null,
+                false
+              ],
+              [
+                "audience – Who reads the notes",
+                null,
+                false
+              ],
+              [
+                "tone – How it should sound",
+                null,
+                false
+              ],
+              [
+                "Write release notes for {product} {version} for {audience}. Keep the tone friendly and group the changes into New, Improved and Fixed.",
+                null,
+                false
+              ],
+              [
+                "Copy prompt",
+                null,
+                false
+              ],
+              [
+                "Use prompt",
+                null,
+                false
+              ]
+            ],
+            "differences": [
+              [
+                "Search templates",
+                null,
+                false
+              ],
+              [
+                "product – Name of the product",
+                null,
+                false
+              ],
+              [
+                "version – Version number, e.g. 2.4",
+                null,
+                false
+              ],
+              [
+                "audience – Who reads the notes",
+                null,
+                false
+              ],
+              [
+                "tone – How it should sound",
+                null,
+                false
+              ],
+              [
+                "Write release notes for {product} {version} for {audience}. Keep the tone friendly and group the changes into New, Improved and Fixed.",
+                null,
+                false
+              ],
+              [
+                "Copy prompt",
+                null,
+                false
+              ],
+              [
+                "Use prompt",
+                null,
+                false
+              ]
+            ]
+          },
+          {
+            "label": "Summarize",
+            "focus": [
+              "Summarize a meeting Notes",
+              "Summarize a meeting Notes"
+            ],
+            "items": [
+              [
+                "Search templates",
+                null,
+                false
+              ],
+              [
+                "audience – Who reads the summary",
+                null,
+                false
+              ],
+              [
+                "length – How long it may be",
+                null,
+                false
+              ],
+              [
+                "topic – What the open questions are about",
+                null,
+                false
+              ],
+              [
+                "Summarize the meeting below for {audience} in under 150 words. Lead with the decisions, then list open questions about {topic}.",
+                null,
+                false
+              ],
+              [
+                "Copy prompt",
+                null,
+                false
+              ],
+              [
+                "Use prompt",
+                null,
+                false
+              ]
+            ]
+          },
+          {
+            "label": "template0",
+            "focus": [
+              "Summarize a meeting Notes",
+              "Summarize a meeting Notes"
+            ],
+            "fields": [
+              [
+                "Search templates",
+                "",
+                "Search templates"
+              ],
+              [
+                "audience",
+                "",
+                "audience – Who reads the summary"
+              ],
+              [
+                "length",
+                "150 words",
+                "length – How long it may be"
+              ],
+              [
+                "topic",
+                "",
+                "topic – What the open questions are about"
+              ]
+            ],
+            "items": [
+              [
+                "Search templates",
+                null,
+                false
+              ],
+              [
+                "audience – Who reads the summary",
+                null,
+                false
+              ],
+              [
+                "length – How long it may be",
+                null,
+                false
+              ],
+              [
+                "topic – What the open questions are about",
+                null,
+                false
+              ],
+              [
+                "Summarize the meeting below for {audience} in under 150 words. Lead with the decisions, then list open questions about {topic}.",
+                null,
+                false
+              ],
+              [
+                "Copy prompt",
+                null,
+                false
+              ],
+              [
+                "Use prompt",
+                null,
+                false
+              ]
+            ]
+          },
+          {
+            "label": "Write release",
+            "focus": [
+              "Write release notes Product",
+              "Write release notes Product"
+            ],
+            "items": [
+              [
+                "Search templates",
+                null,
+                false
+              ],
+              [
+                "product – Name of the product",
+                null,
+                false
+              ],
+              [
+                "version – Version number, e.g. 2.4",
+                null,
+                false
+              ],
+              [
+                "audience – Who reads the notes",
+                null,
+                false
+              ],
+              [
+                "tone – How it should sound",
+                null,
+                false
+              ],
+              [
+                "Write release notes for {product} {version} for {audience}. Keep the tone friendly and group the changes into New, Improved and Fixed.",
+                null,
+                false
+              ],
+              [
+                "Copy prompt",
+                null,
+                false
+              ],
+              [
+                "Use prompt",
+                null,
+                false
+              ]
+            ]
+          },
+          {
+            "label": "template1",
+            "focus": [
+              "Write release notes Product",
+              "Write release notes Product"
+            ],
+            "fields": [
+              [
+                "Search templates",
+                "",
+                "Search templates"
+              ],
+              [
+                "product",
+                "",
+                "product – Name of the product"
+              ],
+              [
+                "version",
+                "",
+                "version – Version number, e.g. 2.4"
+              ],
+              [
+                "audience",
+                "",
+                "audience – Who reads the notes"
+              ],
+              [
+                "tone",
+                "friendly",
+                "tone – How it should sound"
+              ]
+            ],
+            "items": [
+              [
+                "Search templates",
+                null,
+                false
+              ],
+              [
+                "product – Name of the product",
+                null,
+                false
+              ],
+              [
+                "version – Version number, e.g. 2.4",
+                null,
+                false
+              ],
+              [
+                "audience – Who reads the notes",
+                null,
+                false
+              ],
+              [
+                "tone – How it should sound",
+                null,
+                false
+              ],
+              [
+                "Write release notes for {product} {version} for {audience}. Keep the tone friendly and group the changes into New, Improved and Fixed.",
+                null,
+                false
+              ],
+              [
+                "Copy prompt",
+                null,
+                false
+              ],
+              [
+                "Use prompt",
+                null,
+                false
+              ]
+            ]
+          },
+          {
+            "label": "Explain",
+            "focus": [
+              "Explain an error Debug",
+              "Explain an error Debug"
+            ],
+            "items": [
+              [
+                "Search templates",
+                null,
+                false
+              ],
+              [
+                "language – Programming language",
+                null,
+                false
+              ],
+              [
+                "error – The error message",
+                null,
+                false
+              ],
+              [
+                "framework – Framework or runtime in use",
+                null,
+                false
+              ],
+              [
+                "Explain this {language} error in plain words: {error}. Say what most likely caused it and suggest a fix that works with {framework}.",
+                null,
+                false
+              ],
+              [
+                "Copy prompt",
+                null,
+                false
+              ],
+              [
+                "Use prompt",
+                null,
+                false
+              ]
+            ]
+          },
+          {
+            "label": "template2",
+            "focus": [
+              "Explain an error Debug",
+              "Explain an error Debug"
+            ],
+            "fields": [
+              [
+                "Search templates",
+                "",
+                "Search templates"
+              ],
+              [
+                "language",
+                "",
+                "language – Programming language"
+              ],
+              [
+                "error",
+                "",
+                "error – The error message"
+              ],
+              [
+                "framework",
+                "",
+                "framework – Framework or runtime in use"
+              ]
+            ],
+            "items": [
+              [
+                "Search templates",
+                null,
+                false
+              ],
+              [
+                "language – Programming language",
+                null,
+                false
+              ],
+              [
+                "error – The error message",
+                null,
+                false
+              ],
+              [
+                "framework – Framework or runtime in use",
+                null,
+                false
+              ],
+              [
+                "Explain this {language} error in plain words: {error}. Say what most likely caused it and suggest a fix that works with {framework}.",
+                null,
+                false
+              ],
+              [
+                "Copy prompt",
+                null,
+                false
+              ],
+              [
+                "Use prompt",
+                null,
+                false
+              ]
+            ]
+          },
+          {
+            "label": "Draft",
+            "focus": [
+              "Draft a cold email Sales",
+              "Draft a cold email Sales"
+            ],
+            "items": [
+              [
+                "Search templates",
+                null,
+                false
+              ],
+              [
+                "name – First name of the person",
+                null,
+                false
+              ],
+              [
+                "role – Their job title",
+                null,
+                false
+              ],
+              [
+                "company – Where they work",
+                null,
+                false
+              ],
+              [
+                "hook – Something specific about them",
+                null,
+                false
+              ],
+              [
+                "length – How long it may be",
+                null,
+                false
+              ],
+              [
+                "Draft a short cold email to {name}, {role} at {company}. Open with {hook} and ask for a 15-minute call. No more than 120 words.",
+                null,
+                false
+              ],
+              [
+                "Copy prompt",
+                null,
+                false
+              ],
+              [
+                "Use prompt",
+                null,
+                false
+              ]
+            ]
+          },
+          {
+            "label": "template3",
+            "focus": [
+              "Draft a cold email Sales",
+              "Draft a cold email Sales"
+            ],
+            "fields": [
+              [
+                "Search templates",
+                "",
+                "Search templates"
+              ],
+              [
+                "name",
+                "",
+                "name – First name of the person"
+              ],
+              [
+                "role",
+                "",
+                "role – Their job title"
+              ],
+              [
+                "company",
+                "",
+                "company – Where they work"
+              ],
+              [
+                "hook",
+                "",
+                "hook – Something specific about them"
+              ],
+              [
+                "length",
+                "120 words",
+                "length – How long it may be"
+              ]
+            ],
+            "items": [
+              [
+                "Search templates",
+                null,
+                false
+              ],
+              [
+                "name – First name of the person",
+                null,
+                false
+              ],
+              [
+                "role – Their job title",
+                null,
+                false
+              ],
+              [
+                "company – Where they work",
+                null,
+                false
+              ],
+              [
+                "hook – Something specific about them",
+                null,
+                false
+              ],
+              [
+                "length – How long it may be",
+                null,
+                false
+              ],
+              [
+                "Draft a short cold email to {name}, {role} at {company}. Open with {hook} and ask for a 15-minute call. No more than 120 words.",
+                null,
+                false
+              ],
+              [
+                "Copy prompt",
+                null,
+                false
+              ],
+              [
+                "Use prompt",
+                null,
+                false
+              ]
+            ]
+          },
+          {
+            "label": "none",
+            "focus": [
+              "Search templates",
+              "Search templates"
+            ],
+            "items": [
+              [
+                "Search templates",
+                null,
+                false
+              ],
+              [
+                "name – First name of the person",
+                null,
+                false
+              ],
+              [
+                "role – Their job title",
+                null,
+                false
+              ],
+              [
+                "company – Where they work",
+                null,
+                false
+              ],
+              [
+                "hook – Something specific about them",
+                null,
+                false
+              ],
+              [
+                "length – How long it may be",
+                null,
+                false
+              ],
+              [
+                "Draft a short cold email to {name}, {role} at {company}. Open with {hook} and ask for a 15-minute call. No more than 120 words.",
+                null,
+                false
+              ],
+              [
+                "Copy prompt",
+                null,
+                false
+              ],
+              [
+                "Use prompt",
+                null,
+                false
+              ]
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": [
+              "Search templates",
+              "Search templates"
+            ],
+            "items": [
+              [
+                "Search templates",
+                null,
+                false
+              ],
+              [
+                "name – First name of the person",
+                null,
+                false
+              ],
+              [
+                "role – Their job title",
+                null,
+                false
+              ],
+              [
+                "company – Where they work",
+                null,
+                false
+              ],
+              [
+                "hook – Something specific about them",
+                null,
+                false
+              ],
+              [
+                "length – How long it may be",
+                null,
+                false
+              ],
+              [
+                "Draft a short cold email to {name}, {role} at {company}. Open with {hook} and ask for a 15-minute call. No more than 120 words.",
+                null,
+                false
+              ],
+              [
+                "Copy prompt",
+                null,
+                false
+              ],
+              [
+                "Use prompt",
+                null,
+                false
+              ]
+            ]
+          },
+          {
+            "label": "copy",
+            "focus": [
+              "Copy prompt",
+              "Copy prompt"
+            ],
+            "items": [
+              [
+                "Search templates",
+                null,
+                false
+              ],
+              [
+                "name – First name of the person",
+                null,
+                false
+              ],
+              [
+                "role – Their job title",
+                null,
+                false
+              ],
+              [
+                "company – Where they work",
+                null,
+                false
+              ],
+              [
+                "hook – Something specific about them",
+                null,
+                false
+              ],
+              [
+                "length – How long it may be",
+                null,
+                false
+              ],
+              [
+                "Draft a short cold email to {name}, {role} at {company}. Open with {hook} and ask for a 15-minute call. No more than 120 words.",
+                null,
+                false
+              ],
+              [
+                "Copy prompt",
+                null,
+                false
+              ],
+              [
+                "Use prompt",
+                null,
+                false
+              ]
+            ]
+          },
+          {
+            "label": "copied",
+            "focus": [
+              "Copy prompt",
+              "Copy prompt"
+            ],
+            "items": [
+              [
+                "Search templates",
+                null,
+                false
+              ],
+              [
+                "name – First name of the person",
+                null,
+                false
+              ],
+              [
+                "role – Their job title",
+                null,
+                false
+              ],
+              [
+                "company – Where they work",
+                null,
+                false
+              ],
+              [
+                "hook – Something specific about them",
+                null,
+                false
+              ],
+              [
+                "length – How long it may be",
+                null,
+                false
+              ],
+              [
+                "Draft a short cold email to {name}, {role} at {company}. Open with {hook} and ask for a 15-minute call. No more than 120 words.",
+                null,
+                false
+              ],
+              [
+                "Copy prompt",
+                null,
+                false
+              ],
+              [
+                "Use prompt",
+                null,
+                false
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

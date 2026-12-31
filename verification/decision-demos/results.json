@@ -1,0 +1,1150 @@
+{
+  "97": {
+    "url": "https://www.affectui.com/components/decision-loop",
+    "when": "2026-12-31T09:31:03.940Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      543
+    ],
+    "pixelDifference": 11.22,
+    "controls": 11,
+    "maxDelta": 0.61,
+    "observations": 14,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "paused": true,
+      "csv": true,
+      "next": true,
+      "score": true,
+      "raise": true,
+      "lower": true,
+      "detail": true,
+      "close": "false",
+      "Not sure the yearly plan": true,
+      "How do I add a teammate?": true,
+      "Refund for the unused add-on": true,
+      "Invoice shows the wrong": true,
+      "Charged twice": true,
+      "back": true
+    },
+    "geometry": [
+      [
+        "Pause",
+        0.11,
+        0,
+        0,
+        0
+      ],
+      [
+        "Previous event",
+        -0.27,
+        0,
+        0,
+        0
+      ],
+      [
+        "Next event",
+        -0.61,
+        0,
+        0,
+        0
+      ],
+      [
+        "Ticket triage – details",
+        0.11,
+        0,
+        0.09,
+        0
+      ],
+      [
+        "Acts alone above",
+        0.1,
+        0,
+        0,
+        0
+      ],
+      [
+        "Lower the threshold",
+        0.1,
+        0,
+        0,
+        0
+      ],
+      [
+        "Raise the threshold",
+        0.1,
+        0,
+        0,
+        0
+      ],
+      [
+        "Refund – last decision",
+        0.2,
+        0,
+        -0.2,
+        0
+      ],
+      [
+        "Reply – last decision",
+        0.2,
+        0,
+        -0.2,
+        0
+      ],
+      [
+        "Bug report – last decision",
+        0.2,
+        0,
+        -0.2,
+        0
+      ],
+      [
+        "Human review – last decision",
+        0.2,
+        0,
+        -0.2,
+        0
+      ]
+    ]
+  },
+  "98": {
+    "url": "https://www.affectui.com/components/decision-pipeline",
+    "when": "2026-12-31T09:31:03.941Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      600
+    ],
+    "pixelDifference": 5.55,
+    "controls": 8,
+    "maxDelta": 0,
+    "observations": 13,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "paused": true,
+      "csv": true,
+      "next": true,
+      "bug": true,
+      "latency": true,
+      "Extract": "true",
+      "Check": "true",
+      "Infer": "true",
+      "Route": "true",
+      "Bug report": "true",
+      "human": true,
+      "refund": true,
+      "back": true
+    },
+    "geometry": [
+      [
+        "Pause",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Previous run",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Next run",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Extract – details",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Check – details",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Infer – details",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Route – details",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Refund $38 – details",
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "99": {
+    "url": "https://www.affectui.com/components/decision-table",
+    "when": "2026-12-31T09:31:03.941Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      640
+    ],
+    "pixelDifference": 8.3,
+    "controls": 69,
+    "maxDelta": 1,
+    "observations": 12,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "Noah": true,
+      "rule 1": true,
+      "Noah result": true,
+      "Sofia": true,
+      "rule 5": true,
+      "Sofia result": true,
+      "Theo": true,
+      "rule 7": true,
+      "Theo result": true,
+      "Lena": true,
+      "rule 3": true,
+      "Lena result": true
+    },
+    "geometry": [
+      [
+        "Refund approval",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "F Amount number Tier string Reason string Days number Decision Next step",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Hit policy First",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Amount number",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Tier string",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Reason string",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Days number",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Decision",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Next step",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Rule 1, did not match",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "1",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "> 500",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "–",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "–",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "–",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Review",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "#refunds",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Rule 2",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "2",
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        "≤ 50",
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        "–",
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        "–",
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        "≤ 30",
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        "Approve",
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        "Refund",
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        "Rule 3",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "3",
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        "[50..500]",
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        "Gold Platinum",
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        "–",
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        "≤ 60",
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        "Approve",
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        "Refund",
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        "Rule 4",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "4",
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        "–",
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        "–",
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        "Damaged Lost",
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        "≤ 30",
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        "Approve",
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        "Refund",
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        "Rule 5",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "5",
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        "–",
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        "–",
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        "Changed mind",
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        "> 14",
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        "Reject",
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        "Reply",
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        "Rule 6",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "6",
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        "–",
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        "–",
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        "–",
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        "> 60",
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        "Reject",
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        "Reply",
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        "Rule 7",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "7",
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        "–",
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        "–",
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        "–",
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        "–",
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        "Review",
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        "Ticket",
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        "Check Lena Hoffmann again",
+        0,
+        0.5,
+        0,
+        0
+      ],
+      [
+        "Check Noah Bennett again",
+        0,
+        0.5,
+        0,
+        0
+      ],
+      [
+        "Check Sofia Marín again",
+        0,
+        0.5,
+        0,
+        0
+      ],
+      [
+        "Check Theo Laurent again",
+        0,
+        0.5,
+        0,
+        0
+      ]
+    ]
+  },
+  "100": {
+    "url": "https://www.affectui.com/components/decision-tree",
+    "when": "2026-12-31T09:31:05.374Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      640
+    ],
+    "pixelDifference": 8.07,
+    "controls": 13,
+    "maxDelta": 2.67,
+    "observations": 9,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "custom": "Your own instruction for the incident agent – Enter sends, Shift+Enter for a new line",
+      "close": true,
+      "sales": true,
+      "infra": true,
+      "incident": true,
+      "then": true,
+      "branch": "Post on the status page – the agent's pick",
+      "choice": true,
+      "next": true
+    },
+    "geometry": [
+      [
+        "Decisions 3 waiting for you 1 of 3 High risk Incident agent Opus 5.5 Checkout errors jumped to 18% a",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "How should the agent go on?",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Roll back to #481 – the agent's pick",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Tell customers about it?",
+        0,
+        0,
+        -0.41,
+        0
+      ],
+      [
+        "Post on the status page – the agent's pick",
+        -0.33,
+        0,
+        -0.41,
+        0
+      ],
+      [
+        "Only tell the team",
+        0.6,
+        0,
+        -0.02,
+        0
+      ],
+      [
+        "Ship a hotfix",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Wait for the test run?",
+        0.01,
+        0,
+        -0.13,
+        0
+      ],
+      [
+        "Ship right away",
+        0.14,
+        0,
+        0.25,
+        0
+      ],
+      [
+        "Skips 1,284 tests – the agent is unsure",
+        1.14,
+        1.42,
+        0.25,
+        0
+      ],
+      [
+        "After the tests",
+        2.67,
+        0,
+        -0.13,
+        0
+      ],
+      [
+        "Turn the flag off",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "4 Other…",
+        0.01,
+        0,
+        0.22,
+        0
+      ]
+    ]
+  },
+  "101": {
+    "url": "https://www.affectui.com/components/deep-research-progress",
+    "when": "2026-12-31T09:31:05.395Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      640
+    ],
+    "pixelDifference": 8.09,
+    "controls": 12,
+    "maxDelta": 0.23,
+    "observations": 7,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "start": 6,
+      "ArrowDown": "Premium requests in Copilot",
+      "Home": "Billing for AI products",
+      "deeper": true,
+      "expanded": true,
+      "stopped": true,
+      "again": false
+    },
+    "geometry": [
+      [
+        "Stop",
+        0.23,
+        0,
+        -0.23,
+        0
+      ],
+      [
+        "Sources",
+        0,
+        0,
+        0.14,
+        0
+      ],
+      [
+        "Billing for AI products, stripe.com, read",
+        0,
+        0,
+        0.14,
+        0
+      ],
+      [
+        "Premium requests in Copilot, github.blog, read",
+        0,
+        0,
+        0.14,
+        0
+      ],
+      [
+        "AI credits on every plan, figma.com, read",
+        0,
+        0,
+        0.14,
+        0
+      ],
+      [
+        "v0 moves to credits, vercel.com, read",
+        0,
+        0,
+        0.14,
+        0
+      ],
+      [
+        "Agentforce pricing, salesforce.com, queued",
+        0,
+        0,
+        0.14,
+        0
+      ],
+      [
+        "Breeze agents and credits, hubspot.com, queued",
+        0,
+        0,
+        0.14,
+        0
+      ],
+      [
+        "Dig deeper into What the big platforms charge",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Dig deeper into Paying per outcome",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Dig deeper into Model costs and margins",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Dig deeper into What to recommend",
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "102": {
+    "url": "https://www.affectui.com/components/delegate-board",
+    "when": "2026-12-31T09:31:05.414Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      720
+    ],
+    "pixelDifference": 11.25,
+    "controls": 9,
+    "maxDelta": 0.64,
+    "observations": 6,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "initial": "false",
+      "pickup": true,
+      "writer": true,
+      "cost": true,
+      "auto": "true",
+      "queue": true
+    },
+    "geometry": [
+      [
+        "Auto",
+        0.08,
+        0.02,
+        -0.47,
+        -0.39
+      ],
+      [
+        "Write release notes ~12 min",
+        0.11,
+        -0.25,
+        0.39,
+        0.02
+      ],
+      [
+        "Fix flaky checkout test ~20 min",
+        0.11,
+        -0.23,
+        0.39,
+        0.02
+      ],
+      [
+        "Summarize churn calls ~15 min",
+        0.11,
+        -0.22,
+        0.39,
+        0.02
+      ],
+      [
+        "Update pricing page ~10 min",
+        0.11,
+        -0.2,
+        0.39,
+        0.02
+      ],
+      [
+        "Clean up CRM duplicates ~18 min",
+        0.11,
+        -0.19,
+        0.39,
+        0.02
+      ],
+      [
+        "Competitor scan",
+        0.33,
+        -0.33,
+        -0.16,
+        -0.19
+      ],
+      [
+        "Refactor auth",
+        0.33,
+        -0.64,
+        0.45,
+        -0.19
+      ],
+      [
+        "Upgrade Stripe SDK",
+        0.59,
+        -0.64,
+        0.06,
+        -0.19
+      ]
+    ]
+  },
+  "103": {
+    "url": "https://www.affectui.com/components/diff-timeline",
+    "when": "2026-12-31T09:31:06.639Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      640
+    ],
+    "pixelDifference": 3.11,
+    "controls": 2,
+    "maxDelta": 0.36,
+    "observations": 13,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "page.tsx": true,
+      "landing-page.tsx": true,
+      "pricing.tsx": true,
+      "brand.ts": true,
+      "hero.png": true,
+      "hero.test.tsx": true,
+      "Done · 15 edits": true,
+      "added": true,
+      "removed": true,
+      "net": true,
+      "Home": true,
+      "ArrowRight": true,
+      "End": true
+    },
+    "geometry": [
+      [
+        "Frontend agent – lines added and removed over time; use the arrow keys to step through the edits",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        -0.36,
+        0,
+        -0.28,
+        0.36
+      ]
+    ]
+  },
+  "104": {
+    "url": "https://www.affectui.com/components/dropzone",
+    "when": "2026-12-31T09:31:07.205Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      640
+    ],
+    "pixelDifference": 2.76,
+    "controls": 2,
+    "maxDelta": 0,
+    "observations": 8,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "initial": true,
+      "size": true,
+      "lost": true,
+      "two": true,
+      "three": true,
+      "removed": false,
+      "none": true,
+      "unsupported": true
+    },
+    "geometry": [
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "PDF PNG Release to upload 4 files PDF, PNG, JPG and more · up to 25 MB each",
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  }
+}

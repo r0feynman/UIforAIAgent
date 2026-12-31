@@ -1,0 +1,849 @@
+{
+  "144": {
+    "time": "2026-12-31T09:32:27.820Z",
+    "url": "https://www.affectui.com/components/rerank-list",
+    "browser": "149.0.7827.55",
+    "diff": 7.76,
+    "controls": [
+      [
+        "Pause",
+        "Pause",
+        [
+          675,
+          96,
+          24,
+          24
+        ],
+        [
+          675,
+          96,
+          24,
+          24
+        ],
+        0
+      ],
+      [
+        "API keys › Creating a key, Docs: relevance 0.31",
+        "API keys › Creating a key, Docs: similarity 0.86",
+        [
+          191,
+          208,
+          512,
+          44
+        ],
+        [
+          191,
+          208,
+          512,
+          44
+        ],
+        0
+      ],
+      [
+        "API keys › Rotating keys, Docs: relevance 0.96",
+        "API keys › Rotating keys, Docs: similarity 0.84",
+        [
+          191,
+          254,
+          512,
+          44
+        ],
+        [
+          191,
+          254,
+          512,
+          44
+        ],
+        0
+      ],
+      [
+        "Changelog 2.14, Changelog: similarity 0.79",
+        "Changelog 2.14, Changelog: similarity 0.79",
+        [
+          191,
+          300,
+          512,
+          44
+        ],
+        [
+          191,
+          300,
+          512,
+          44
+        ],
+        0
+      ],
+      [
+        "Key rotation at peak, Support thread: similarity 0.77",
+        "Key rotation at peak, Support thread: similarity 0.77",
+        [
+          191,
+          346,
+          512,
+          44
+        ],
+        [
+          191,
+          346,
+          512,
+          44
+        ],
+        0
+      ],
+      [
+        "Security overview, PDF: similarity 0.75",
+        "Security overview, PDF: similarity 0.75",
+        [
+          191,
+          392,
+          512,
+          44
+        ],
+        [
+          191,
+          392,
+          512,
+          44
+        ],
+        0
+      ],
+      [
+        "Runbook › Incident 412, PDF: similarity 0.68",
+        "Runbook › Incident 412, PDF: similarity 0.68",
+        [
+          191,
+          438,
+          512,
+          44
+        ],
+        [
+          191,
+          438,
+          512,
+          44
+        ],
+        0
+      ],
+      [
+        "Previous question",
+        "Previous question",
+        [
+          401.83,
+          518,
+          24,
+          24
+        ],
+        [
+          401.83,
+          516,
+          24,
+          24
+        ],
+        2
+      ],
+      [
+        "Next question",
+        "Next question",
+        [
+          468.17,
+          518,
+          24,
+          24
+        ],
+        [
+          468.17,
+          516,
+          24,
+          24
+        ],
+        2
+      ]
+    ],
+    "actions": [
+      {
+        "label": "initial",
+        "state": "1",
+        "focus": "",
+        "controls": [
+          [
+            "Pause",
+            "Previous question",
+            "Next question"
+          ],
+          [
+            "Pause",
+            "Previous question",
+            "Next question"
+          ]
+        ]
+      },
+      {
+        "label": "Pause",
+        "state": "1",
+        "focus": "Play",
+        "controls": [
+          [
+            "Play",
+            "Previous question",
+            "Next question"
+          ],
+          [
+            "Play",
+            "Previous question",
+            "Next question"
+          ]
+        ]
+      },
+      {
+        "label": "Next question",
+        "state": "2",
+        "focus": "Next question",
+        "controls": [
+          [
+            "Play",
+            "Previous question",
+            "Next question"
+          ],
+          [
+            "Play",
+            "Previous question",
+            "Next question"
+          ]
+        ]
+      },
+      {
+        "label": "next",
+        "state": "2",
+        "focus": "Next question",
+        "controls": [
+          [
+            "Play",
+            "Previous question",
+            "Next question"
+          ],
+          [
+            "Play",
+            "Previous question",
+            "Next question"
+          ]
+        ]
+      },
+      {
+        "label": "ArrowRight",
+        "state": "2",
+        "focus": "Next question",
+        "controls": [
+          [
+            "Play",
+            "Previous question",
+            "Next question"
+          ],
+          [
+            "Play",
+            "Previous question",
+            "Next question"
+          ]
+        ]
+      },
+      {
+        "label": "ArrowLeft",
+        "state": "2",
+        "focus": "Next question",
+        "controls": [
+          [
+            "Play",
+            "Previous question",
+            "Next question"
+          ],
+          [
+            "Play",
+            "Previous question",
+            "Next question"
+          ]
+        ]
+      },
+      {
+        "label": "Previous question",
+        "state": "1",
+        "focus": "Previous question",
+        "controls": [
+          [
+            "Play",
+            "Previous question",
+            "Next question"
+          ],
+          [
+            "Play",
+            "Previous question",
+            "Next question"
+          ]
+        ]
+      },
+      {
+        "label": "resume",
+        "state": "1",
+        "focus": "Pause",
+        "controls": [
+          [
+            "Pause",
+            "Previous question",
+            "Next question"
+          ],
+          [
+            "Pause",
+            "Previous question",
+            "Next question"
+          ]
+        ]
+      },
+      {
+        "label": "playing",
+        "state": "1",
+        "focus": "Pause",
+        "controls": [
+          [
+            "Pause",
+            "Previous question",
+            "Next question"
+          ],
+          [
+            "Pause",
+            "Previous question",
+            "Next question"
+          ]
+        ]
+      }
+    ],
+    "auto": [
+      {
+        "time": "2026-12-31T09:28:45.414Z",
+        "states": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "1",
+          "3",
+          "3",
+          "3",
+          "3",
+          "3",
+          "3",
+          "3"
+        ],
+        "details": [
+          "Reranker Cross-encoder 6 found How do I rotate an API key without downtime? 6 chunks Si",
+          "Reranker Cross-encoder Reranking 3/6 How do I rotate an API key without downtime? 6 chu",
+          "Reranker Cross-encoder Reranking 5/6 How do I rotate an API key without downtime? 6 chu",
+          "Reranker Cross-encoder Top 3 → prompt How do I rotate an API key without downtime? 6 ch",
+          "Reranker Cross-encoder Top 3 → prompt How do I rotate an API key without downtime? 6 ch",
+          "Reranker Cross-encoder Top 3 → prompt How do I rotate an API key without downtime? 6 ch",
+          "Reranker Cross-encoder Top 3 → prompt How do I rotate an API key without downtime? 6 ch",
+          "Reranker Cross-encoder Top 3 → prompt How do I rotate an API key without downtime? 6 ch",
+          "Reranker Cross-encoder 6 found How do I rotate an API key without downtime? Why was my ",
+          "Reranker Cross-encoder 6 found Why was my card charged twice? 6 chunks Similarity 1 Bil",
+          "Reranker Cross-encoder Reranking 3/6 Why was my card charged twice? 6 chunks Relevance ",
+          "Reranker Cross-encoder Reranking 5/6 Why was my card charged twice? 6 chunks Relevance ",
+          "Reranker Cross-encoder Top 3 → prompt Why was my card charged twice? 6 chunks Relevance",
+          "Reranker Cross-encoder Top 3 → prompt Why was my card charged twice? 6 chunks Relevance",
+          "Reranker Cross-encoder Top 3 → prompt Why was my card charged twice? 6 chunks Relevance",
+          "Reranker Cross-encoder Top 3 → prompt Why was my card charged twice? 6 chunks Relevance",
+          "Reranker Cross-encoder Top 3 → prompt Why was my card charged twice? 6 chunks Relevance",
+          "Reranker Cross-encoder 6 found Why was my card charged twice? Can I export my data to C",
+          "Reranker Cross-encoder Reranking 1/6 Can I export my data to CSV? 6 chunks Relevance 1 ",
+          "Reranker Cross-encoder Reranking 3/6 Can I export my data to CSV? 6 chunks Relevance 1 ",
+          "Reranker Cross-encoder Reranking 5/6 Can I export my data to CSV? 6 chunks Relevance 1 ",
+          "Reranker Cross-encoder Top 3 → prompt Can I export my data to CSV? 6 chunks Relevance 1",
+          "Reranker Cross-encoder Top 3 → prompt Can I export my data to CSV? 6 chunks Relevance 1",
+          "Reranker Cross-encoder Top 3 → prompt Can I export my data to CSV? 6 chunks Relevance 1",
+          "Reranker Cross-encoder Top 3 → prompt Can I export my data to CSV? 6 chunks Relevance 1"
+        ]
+      },
+      {
+        "time": "2026-12-31T09:32:30.026Z",
+        "states": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "1",
+          "3",
+          "3",
+          "3",
+          "3",
+          "3",
+          "3",
+          "3"
+        ],
+        "details": [
+          "Reranker Cross-encoder 6 found How do I rotate an API key without downtime? 6 chunks Si",
+          "Reranker Cross-encoder Reranking 2/6 How do I rotate an API key without downtime? 6 chu",
+          "Reranker Cross-encoder Reranking 5/6 How do I rotate an API key without downtime? 6 chu",
+          "Reranker Cross-encoder Top 3 → prompt How do I rotate an API key without downtime? 6 ch",
+          "Reranker Cross-encoder Top 3 → prompt How do I rotate an API key without downtime? 6 ch",
+          "Reranker Cross-encoder Top 3 → prompt How do I rotate an API key without downtime? 6 ch",
+          "Reranker Cross-encoder Top 3 → prompt How do I rotate an API key without downtime? 6 ch",
+          "Reranker Cross-encoder Top 3 → prompt How do I rotate an API key without downtime? 6 ch",
+          "Reranker Cross-encoder 6 found How do I rotate an API key without downtime? Why was my ",
+          "Reranker Cross-encoder 6 found Why was my card charged twice? 6 chunks Similarity 1 Bil",
+          "Reranker Cross-encoder Reranking 2/6 Why was my card charged twice? 6 chunks Relevance ",
+          "Reranker Cross-encoder Reranking 5/6 Why was my card charged twice? 6 chunks Relevance ",
+          "Reranker Cross-encoder Top 3 → prompt Why was my card charged twice? 6 chunks Relevance",
+          "Reranker Cross-encoder Top 3 → prompt Why was my card charged twice? 6 chunks Relevance",
+          "Reranker Cross-encoder Top 3 → prompt Why was my card charged twice? 6 chunks Relevance",
+          "Reranker Cross-encoder Top 3 → prompt Why was my card charged twice? 6 chunks Relevance",
+          "Reranker Cross-encoder Top 3 → prompt Why was my card charged twice? 6 chunks Relevance",
+          "Reranker Cross-encoder 6 found Why was my card charged twice? Can I export my data to C",
+          "Reranker Cross-encoder 6 found Can I export my data to CSV? 6 chunks Similarity 1 Expor",
+          "Reranker Cross-encoder Reranking 2/6 Can I export my data to CSV? 6 chunks Relevance 1 ",
+          "Reranker Cross-encoder Reranking 5/6 Can I export my data to CSV? 6 chunks Relevance 1 ",
+          "Reranker Cross-encoder Top 3 → prompt Can I export my data to CSV? 6 chunks Relevance 1",
+          "Reranker Cross-encoder Top 3 → prompt Can I export my data to CSV? 6 chunks Relevance 1",
+          "Reranker Cross-encoder Top 3 → prompt Can I export my data to CSV? 6 chunks Relevance 1",
+          "Reranker Cross-encoder Top 3 → prompt Can I export my data to CSV? 6 chunks Relevance 1"
+        ]
+      }
+    ]
+  },
+  "145": {
+    "time": "2026-12-31T09:32:27.822Z",
+    "url": "https://www.affectui.com/components/response-stream",
+    "browser": "149.0.7827.55",
+    "diff": 3.04,
+    "controls": [
+      [
+        "Stop Esc",
+        "Stop Esc",
+        [
+          211,
+          175,
+          100.94,
+          28
+        ],
+        [
+          211,
+          175,
+          101,
+          28
+        ],
+        0.06
+      ],
+      [
+        "Writing an answer",
+        "Writing an answer",
+        [
+          187,
+          117,
+          1,
+          1
+        ],
+        [
+          187,
+          117,
+          1,
+          1
+        ],
+        0
+      ]
+    ],
+    "actions": [
+      {
+        "label": "initial",
+        "state": "Writing an answer",
+        "focus": "",
+        "controls": [
+          [
+            "Stop Esc"
+          ],
+          [
+            "Stop Esc"
+          ]
+        ]
+      },
+      {
+        "label": "stop",
+        "state": "Answer stopped",
+        "focus": "",
+        "controls": [
+          [
+            "Continue",
+            "Dismiss"
+          ],
+          [
+            "Continue",
+            "Dismiss"
+          ]
+        ]
+      },
+      {
+        "label": "stopped",
+        "state": "Answer stopped",
+        "focus": "",
+        "controls": [
+          [
+            "Continue",
+            "Dismiss"
+          ],
+          [
+            "Continue",
+            "Dismiss"
+          ]
+        ]
+      },
+      {
+        "label": "continue",
+        "state": "Writing an answer",
+        "focus": "",
+        "controls": [
+          [
+            "Stop Esc"
+          ],
+          [
+            "Stop Esc"
+          ]
+        ]
+      },
+      {
+        "label": "end",
+        "state": "Writing an answer",
+        "focus": "",
+        "controls": [
+          [
+            "Remove “Then draft the email to the finance team”",
+            "Changed course: Keep it shorter",
+            "Stop Esc"
+          ],
+          [
+            "Remove “Keep it shorter”",
+            "Remove “Then draft the email to the finance team”",
+            "Changed course: Keep it shorter",
+            "Stop Esc"
+          ]
+        ]
+      }
+    ],
+    "auto": [
+      {
+        "time": "2026-12-31T09:28:45.418Z",
+        "states": [
+          "Writing an answer",
+          "Writing an answer",
+          "Writing an answer",
+          "Answer stopped",
+          "Answer stopped",
+          "Answer stopped",
+          "Writing an answer",
+          "Writing an answer",
+          "Writing an answer",
+          "Writing an answer",
+          "Writing an answer",
+          "Answer failed – Rate limit – the model is busy. Retrying picks up from here.",
+          "Answer failed – Rate limit – the model is busy. Retrying picks up from here.",
+          "Answer failed – Rate limit – the model is busy. Retrying picks up from here.",
+          "Answer failed – Rate limit – the model is busy. Retrying picks up from here.",
+          "Writing an answer",
+          "Answer finished",
+          "Answer finished",
+          "Answer finished",
+          "Answer finished",
+          "Answer finished",
+          "Answer finished",
+          "Answer finished",
+          "Writing an answer",
+          "Writing an answer"
+        ],
+        "details": [
+          [
+            "Stop Esc"
+          ],
+          [
+            "Stop Esc"
+          ],
+          [
+            "Stop Esc"
+          ],
+          [
+            "Continue",
+            "Dismiss"
+          ],
+          [
+            "Continue",
+            "Dismiss"
+          ],
+          [
+            "Continue",
+            "Dismiss"
+          ],
+          [
+            "Stop Esc"
+          ],
+          [
+            "Remove “Keep it shorter”",
+            "Stop Esc"
+          ],
+          [
+            "Remove “Keep it shorter”",
+            "Stop Esc"
+          ],
+          [
+            "Remove “Keep it shorter”",
+            "Changed course: Keep it shorter",
+            "Stop Esc"
+          ],
+          [
+            "Remove “Then draft the email to the finance team”",
+            "Changed course: Keep it shorter",
+            "Stop Esc"
+          ],
+          [
+            "Remove “Then draft the email to the finance team”",
+            "Changed course: Keep it shorter",
+            "Retry"
+          ],
+          [
+            "Remove “Then draft the email to the finance team”",
+            "Changed course: Keep it shorter",
+            "Retry"
+          ],
+          [
+            "Remove “Then draft the email to the finance team”",
+            "Changed course: Keep it shorter",
+            "Retry"
+          ],
+          [
+            "Remove “Then draft the email to the finance team”",
+            "Changed course: Keep it shorter",
+            "Retry"
+          ],
+          [
+            "Remove “Then draft the email to the finance team”",
+            "Changed course: Keep it shorter",
+            "Stop Esc"
+          ],
+          [
+            "Remove “Then draft the email to the finance team”",
+            "Changed course: Keep it shorter",
+            "Copy answer",
+            "Regenerate answer"
+          ],
+          [
+            "Remove “Then draft the email to the finance team”",
+            "Changed course: Keep it shorter",
+            "Copy answer",
+            "Regenerate answer"
+          ],
+          [
+            "Remove “Then draft the email to the finance team”",
+            "Changed course: Keep it shorter",
+            "Copy answer",
+            "Regenerate answer"
+          ],
+          [
+            "Remove “Then draft the email to the finance team”",
+            "Changed course: Keep it shorter",
+            "Copy answer",
+            "Regenerate answer"
+          ],
+          [
+            "Remove “Then draft the email to the finance team”",
+            "Changed course: Keep it shorter",
+            "Copy answer",
+            "Regenerate answer"
+          ],
+          [
+            "Remove “Then draft the email to the finance team”",
+            "Changed course: Keep it shorter",
+            "Copy answer",
+            "Regenerate answer"
+          ],
+          [
+            "Remove “Then draft the email to the finance team”",
+            "Changed course: Keep it shorter",
+            "Copy answer",
+            "Regenerate answer"
+          ],
+          [
+            "Stop Esc"
+          ],
+          [
+            "Stop Esc"
+          ]
+        ]
+      },
+      {
+        "time": "2026-12-31T09:32:30.027Z",
+        "states": [
+          "Writing an answer",
+          "Writing an answer",
+          "Writing an answer",
+          "Writing an answer",
+          "Answer stopped",
+          "Answer stopped",
+          "Writing an answer",
+          "Writing an answer",
+          "Writing an answer",
+          "Writing an answer",
+          "Writing an answer",
+          "Answer failed – Rate limit – the model is busy. Retrying picks up from here.",
+          "Answer failed – Rate limit – the model is busy. Retrying picks up from here.",
+          "Answer failed – Rate limit – the model is busy. Retrying picks up from here.",
+          "Answer failed – Rate limit – the model is busy. Retrying picks up from here.",
+          "Writing an answer",
+          "Writing an answer",
+          "Answer finished",
+          "Answer finished",
+          "Answer finished",
+          "Answer finished",
+          "Answer finished",
+          "Answer finished",
+          "Answer finished",
+          "Writing an answer"
+        ],
+        "details": [
+          [
+            "Stop Esc"
+          ],
+          [
+            "Stop Esc"
+          ],
+          [
+            "Stop Esc"
+          ],
+          [
+            "Stop Esc"
+          ],
+          [
+            "Continue",
+            "Dismiss"
+          ],
+          [
+            "Continue",
+            "Dismiss"
+          ],
+          [
+            "Stop Esc"
+          ],
+          [
+            "Stop Esc"
+          ],
+          [
+            "Remove “Keep it shorter”",
+            "Stop Esc"
+          ],
+          [
+            "Remove “Keep it shorter”",
+            "Changed course: Keep it shorter",
+            "Stop Esc"
+          ],
+          [
+            "Remove “Keep it shorter”",
+            "Remove “Then draft the email to the finance team”",
+            "Changed course: Keep it shorter",
+            "Stop Esc"
+          ],
+          [
+            "Remove “Then draft the email to the finance team”",
+            "Changed course: Keep it shorter",
+            "Retry"
+          ],
+          [
+            "Remove “Then draft the email to the finance team”",
+            "Changed course: Keep it shorter",
+            "Retry"
+          ],
+          [
+            "Remove “Then draft the email to the finance team”",
+            "Changed course: Keep it shorter",
+            "Retry"
+          ],
+          [
+            "Remove “Then draft the email to the finance team”",
+            "Changed course: Keep it shorter",
+            "Retry"
+          ],
+          [
+            "Remove “Then draft the email to the finance team”",
+            "Changed course: Keep it shorter",
+            "Stop Esc"
+          ],
+          [
+            "Remove “Then draft the email to the finance team”",
+            "Changed course: Keep it shorter",
+            "Stop Esc"
+          ],
+          [
+            "Remove “Then draft the email to the finance team”",
+            "Changed course: Keep it shorter",
+            "Copy answer",
+            "Regenerate answer"
+          ],
+          [
+            "Remove “Then draft the email to the finance team”",
+            "Changed course: Keep it shorter",
+            "Copy answer",
+            "Regenerate answer"
+          ],
+          [
+            "Remove “Then draft the email to the finance team”",
+            "Changed course: Keep it shorter",
+            "Copy answer",
+            "Regenerate answer"
+          ],
+          [
+            "Remove “Then draft the email to the finance team”",
+            "Changed course: Keep it shorter",
+            "Copy answer",
+            "Regenerate answer"
+          ],
+          [
+            "Remove “Then draft the email to the finance team”",
+            "Changed course: Keep it shorter",
+            "Copy answer",
+            "Regenerate answer"
+          ],
+          [
+            "Remove “Then draft the email to the finance team”",
+            "Changed course: Keep it shorter",
+            "Copy answer",
+            "Regenerate answer"
+          ],
+          [
+            "Remove “Then draft the email to the finance team”",
+            "Changed course: Keep it shorter",
+            "Copy answer",
+            "Regenerate answer"
+          ],
+          [
+            "Stop Esc"
+          ]
+        ]
+      }
+    ]
+  }
+}
