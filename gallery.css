@@ -33496,3 +33496,31 @@ main.wrap > footer {
 @keyframes railBreath {50% {opacity:.35}}
 @keyframes railPulse {0% {box-shadow:0 0 0 0 currentColor} 75%,100% {box-shadow:0 0 0 5px transparent}}
 @keyframes railSpin {to {transform:rotate(360deg)}}
+.xu[data-motion="12"] .railBlock [role=tablist] {position:relative; isolation:isolate}
+.xu[data-motion="12"] .railBlock [role=tablist]::before {
+  content:"";
+  position:absolute;
+  inset:0 auto 0 0;
+  width:calc(50% - 2px);
+  border-radius:9px;
+  background:white;
+  box-shadow:0 1px 2px #0001;
+  z-index:-1;
+}
+.xu[data-motion="12"] .railBlock [role=tablist]:has([role=tab]:last-child[aria-selected=true])::before {
+  transform:translateX(calc(100% + 4px));
+}
+.xu[data-motion="12"] .railBlock [role=tablist] .xbtn[role=tab] {
+  color:#666;
+  background:transparent;
+  box-shadow:none;
+  border-color:transparent;
+}
+.xu[data-motion="12"] .railBlock [role=tablist] .xbtn[aria-selected=true] {color:#222}
+@media (prefers-reduced-motion:no-preference) {
+  .xu[data-motion="12"] .railBlock [role=tablist]::before {
+    transition:transform 380ms cubic-bezier(.2,.8,.2,1);
+  }
+  .xu[data-motion="12"] .railBlock [role=tablist] .xbtn[role=tab] {transition:color 200ms}
+  .xu .railBlock .chartBars > div:last-child > i {transition-duration:600ms}
+}

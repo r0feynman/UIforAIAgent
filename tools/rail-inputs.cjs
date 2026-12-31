@@ -81,7 +81,7 @@ async function run(browser, id, local) {
         el.addEventListener(
           type,
           (e) => {
-            for (const a of e.target.getAnimations()) {
+            for (const a of e.target.getAnimations({subtree:!!e.pseudoElement})) {
               const prop = a.transitionProperty || a.animationName || "web";
               const t = a.effect.getTiming();
               const v = [prop, t.duration, t.delay];
