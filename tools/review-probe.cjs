@@ -60,9 +60,9 @@ const paths = {
   150: async ({ btn, click, snap, press }) => {
     await click("Open");
     await snap("expanded", 200, true);
-    await press("Tab");
     await press("Enter");
     await press("Escape");
+    await press("Tab");
     await snap("closed", 180, true);
   },
   151: async ({ btn, by, click, press, snap }) => {
