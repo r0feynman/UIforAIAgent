@@ -12078,7 +12078,7 @@ function Frame({ index, clean, big }) {
     el = useRef(null),
     inner = useRef(null);
   const base = [81,83,85,86,87].includes(index)?894:[73,74,76,80].includes(index)?894:index===69 ? 636 : index===70 ? 656 : index===72 ? 796 : index===66 ? 456 : rail ? 760 : index>=20&&index<=30 ? 894 : [
-    32, 33, 34, 35, 36,
+    32, 33, 34, 35, 36, 39, 40,
     0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 15, 18, 19, 31, 37, 38, 41, 42, 44, 48,
     52, 53, 54, 59, 60, 65, 67, 68, 71, 75, 77, 78, 79, 82, 84, 88, 96, 116,
     121, 123, 128, 132, 135, 144, 145, 150, 151, 155, 162, 163, 166, 167, 168,
@@ -12202,6 +12202,7 @@ const compactIds = [
 import { AgentsFirst } from "./agents-first";
 import { Breakdown,CacheFlow,CaseModel,Reviewers } from "./examples/card-flows";
 import { AgentFinder } from "./agents-finder";
+import { AgentsLanes } from "./agents-lanes";
 import { AgentHandoff } from "./agents-handoff";
 import { AgentStatus } from "./agents-status";
 import { AgentsTrace } from "./agents-trace";
@@ -12211,6 +12212,7 @@ export function Preview({ i, clean = true }) {
   if(i===85)return <WebAssistant/>;
   if(i===83)return <CommitTrail/>;
   if(i===81)return <CommandPalette Brand={Brand}/>;
+  if(i===39||i===40)return <AgentsLanes i={i}/>;
   if(i===33||i===35)return <AgentHandoff i={i}/>;
   if([32,34,36].includes(i))return <AgentStatus i={i}/>;
   if(i===29||i===30)return <AgentsTrace i={i}/>;
@@ -13537,7 +13539,7 @@ function DevLoop() {
     popup = useRef(null),
     byKey = useRef(false);
   useEffect(() => {
-    const start = performance.now() - 473;
+    const start = performance.now();
     const tick = () =>
       update(
         Math.min(720, (((performance.now() - start) % 28850) * 720) / 24180),
@@ -21069,6 +21071,7 @@ function Island() {
       </span>
       <div
         className="isBox"
+        role={opened?"group":undefined} aria-label={opened?"Agent Lumen":undefined}
         ref={island}
         data-open={opened}
         style={{
@@ -21321,8 +21324,8 @@ function Issues() {
     }
   };
   return (
-    <div className="issueDemo">
-      <div className="issueTabs">
+    <div className="issueDemo" onKeyDown={e=>{if(e.key==="Escape")e.stopPropagation()}}>
+      <div className="issueTabs" role="group" aria-label="Layout">
         {["Stack", "Cycle"].map((s, j) => (
           <button
             key={s}
@@ -21398,10 +21401,10 @@ function Issues() {
                         : slot === 2
                           ? 224
                           : slot < 0
-                            ? -48
-                            : 272,
-                  left: top ? 0 : 14,
-                  right: top ? 0 : 14,
+                            ? -22
+                            : 246,
+                  left: top ? 0 : slot<0||slot>2 ? 24:14,
+                  right: top ? 0 : slot<0||slot>2 ? 24:14,
                   height: top ? 164 : 44,
                   opacity: slot < 0 || slot > 2 ? 0 : 1,
                   zIndex: top ? 4 : 1,
@@ -21432,7 +21435,7 @@ function Issues() {
                   (top && delta ? "issueDrag" : "")
                 }
                 style={style}
-                aria-hidden={!top}
+                role="group" aria-label={(j+1)+" of 6: "+title}
               >
                 {cycle && (
                   <div className="issueMini">
