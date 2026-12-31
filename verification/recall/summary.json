@@ -1,0 +1,1554 @@
+[
+  {
+    "id": 123,
+    "doc": "https://www.affectui.com/components/memory-graph",
+    "browser": "149.0.7827.55",
+    "controls": [
+      {
+        "name": "Assistant, Personal assistant – Using Linear. Add files or tools",
+        "public": [
+          335,
+          323,
+          224,
+          100
+        ],
+        "local": [
+          335,
+          323,
+          224,
+          100
+        ],
+        "diff": 0
+      },
+      {
+        "name": "Prefers short answers, from Chat · Feedback, recalled now",
+        "public": [
+          73,
+          285,
+          208,
+          74
+        ],
+        "local": [
+          73,
+          285,
+          208,
+          74
+        ],
+        "diff": 0
+      },
+      {
+        "name": "Product designer at Lumen, from maya-cv.pdf",
+        "public": [
+          73,
+          387,
+          208,
+          74
+        ],
+        "local": [
+          73,
+          387,
+          208,
+          74
+        ],
+        "diff": 0
+      },
+      {
+        "name": "Redesign ships Dec 4, from kickoff-notes.docx",
+        "public": [
+          106,
+          189,
+          208,
+          74
+        ],
+        "local": [
+          106,
+          189,
+          208,
+          74
+        ],
+        "diff": 0
+      },
+      {
+        "name": "Q4 design budget €48k, from budget-q4.xlsx",
+        "public": [
+          106,
+          483,
+          208,
+          74
+        ],
+        "local": [
+          106,
+          483,
+          208,
+          74
+        ],
+        "diff": 0
+      },
+      {
+        "name": "GitHub, Read & write, lumen/web",
+        "public": [
+          613,
+          285,
+          208,
+          74
+        ],
+        "local": [
+          613,
+          285,
+          208,
+          74
+        ],
+        "diff": 0
+      },
+      {
+        "name": "Linear, Read, Redesign, in use",
+        "public": [
+          613,
+          387,
+          208,
+          74
+        ],
+        "local": [
+          613,
+          387,
+          208,
+          74
+        ],
+        "diff": 0
+      },
+      {
+        "name": "Notion, Read, Design wiki",
+        "public": [
+          580,
+          189,
+          208,
+          74
+        ],
+        "local": [
+          580,
+          189,
+          208,
+          74
+        ],
+        "diff": 0
+      },
+      {
+        "name": "Figma, Read, Lumen files",
+        "public": [
+          580,
+          483,
+          208,
+          74
+        ],
+        "local": [
+          580,
+          483,
+          208,
+          74
+        ],
+        "diff": 0
+      },
+      {
+        "name": "Vercel, Deploy, Previews",
+        "public": [
+          480,
+          81,
+          208,
+          74
+        ],
+        "local": [
+          480,
+          81,
+          208,
+          74
+        ],
+        "diff": 0
+      }
+    ],
+    "paths": [
+      {
+        "dates": [
+          "2026-12-31T08:48:34.586Z",
+          "2026-12-31T08:52:00.552Z"
+        ],
+        "states": [
+          {
+            "action": "initial",
+            "focus": "",
+            "state": []
+          },
+          {
+            "action": "Assistant",
+            "focus": "Assistant, Personal assistant – Using Linear. Add files or tools",
+            "state": []
+          },
+          {
+            "action": "showAssistant",
+            "focus": "Assistant, Personal assistant – Using Linear. Add files or tools",
+            "state": []
+          },
+          {
+            "action": "Escape",
+            "focus": "Assistant, Personal assistant – Using Linear. Add files or tools",
+            "local": "Assistant, Personal assistant – 4 memories. Add files or tools",
+            "state": []
+          },
+          {
+            "action": "Prefers",
+            "focus": "Prefers short answers, from Chat · Feedback",
+            "state": []
+          },
+          {
+            "action": "showPrefers",
+            "focus": "Prefers short answers, from Chat · Feedback",
+            "state": []
+          },
+          {
+            "action": "Escape",
+            "focus": "Prefers short answers, from Chat · Feedback",
+            "state": []
+          },
+          {
+            "action": "Redesign",
+            "focus": "Redesign ships Dec 4, from kickoff-notes.docx",
+            "state": []
+          },
+          {
+            "action": "showRedesign",
+            "focus": "Redesign ships Dec 4, from kickoff-notes.docx",
+            "state": []
+          },
+          {
+            "action": "Escape",
+            "focus": "Redesign ships Dec 4, from kickoff-notes.docx",
+            "state": []
+          },
+          {
+            "action": "GitHub",
+            "focus": "GitHub, Read & write, lumen/web",
+            "state": [
+              [
+                "Allow access",
+                "switch",
+                "true"
+              ]
+            ]
+          },
+          {
+            "action": "showGitHub",
+            "focus": "GitHub, Read & write, lumen/web",
+            "state": [
+              [
+                "Allow access",
+                "switch",
+                "true"
+              ]
+            ]
+          },
+          {
+            "action": "Escape",
+            "focus": "GitHub, Read & write, lumen/web",
+            "state": []
+          },
+          {
+            "action": "Vercel",
+            "focus": "Vercel, Deploy, Previews",
+            "state": [
+              [
+                "Allow access",
+                "switch",
+                "true"
+              ]
+            ]
+          },
+          {
+            "action": "showVercel",
+            "focus": "Vercel, Deploy, Previews",
+            "state": [
+              [
+                "Allow access",
+                "switch",
+                "true"
+              ]
+            ]
+          },
+          {
+            "action": "Escape",
+            "focus": "Vercel, Deploy, Previews",
+            "state": []
+          }
+        ]
+      },
+      {
+        "dates": [
+          "2026-12-31T08:48:34.576Z",
+          "2026-12-31T08:52:00.552Z"
+        ],
+        "states": [
+          {
+            "action": "initial",
+            "focus": "",
+            "state": []
+          },
+          {
+            "action": "GitHub",
+            "focus": "GitHub, Read & write, lumen/web",
+            "state": [
+              [
+                "Allow access",
+                "switch",
+                "true"
+              ]
+            ]
+          },
+          {
+            "action": "revoke",
+            "focus": "Allow access",
+            "state": [
+              [
+                "Allow access",
+                "switch",
+                "false"
+              ]
+            ]
+          },
+          {
+            "action": "Escape",
+            "focus": "GitHub, Read & write, lumen/web, switched off",
+            "state": []
+          },
+          {
+            "action": "ArrowDown",
+            "focus": "Linear, Read, Redesign",
+            "state": []
+          },
+          {
+            "action": "End",
+            "focus": "Figma, Read, Lumen files, in use",
+            "state": []
+          },
+          {
+            "action": "Home",
+            "focus": "Vercel, Deploy, Previews",
+            "state": []
+          },
+          {
+            "action": "ArrowLeft",
+            "focus": "Assistant, Personal assistant – 5 memories. Add files or tools",
+            "state": []
+          },
+          {
+            "action": "ArrowLeft",
+            "focus": "Likes dark mockups, from redesign-drafts.fig",
+            "state": []
+          },
+          {
+            "action": "End",
+            "focus": "Q4 design budget €48k, from budget-q4.xlsx",
+            "state": []
+          },
+          {
+            "action": "Home",
+            "focus": "Likes dark mockups, from redesign-drafts.fig",
+            "state": []
+          },
+          {
+            "action": "ArrowRight",
+            "focus": "Assistant, Personal assistant – Using Notion. Add files or tools",
+            "state": []
+          },
+          {
+            "action": "Assistant",
+            "focus": "Assistant, Personal assistant – Using Notion. Add files or tools",
+            "local": "Assistant, Personal assistant – Learning…. Add files or tools",
+            "state": []
+          },
+          {
+            "action": "Add",
+            "focus": "Add to Assistant",
+            "state": []
+          },
+          {
+            "action": "dialog",
+            "focus": "Add to Assistant",
+            "state": []
+          },
+          {
+            "action": "Escape",
+            "focus": "Assistant, Personal assistant – 5 memories. Add files or tools",
+            "state": []
+          }
+        ]
+      },
+      {
+        "dates": [
+          "2026-12-31T08:48:34.580Z",
+          "2026-12-31T08:52:00.549Z"
+        ],
+        "states": [
+          {
+            "action": "initial",
+            "focus": "",
+            "state": []
+          },
+          {
+            "action": "Prefers",
+            "focus": "Prefers short answers, from Chat · Feedback, recalled now",
+            "state": []
+          },
+          {
+            "action": "pause",
+            "focus": "Use this memory",
+            "state": []
+          },
+          {
+            "action": "Escape",
+            "focus": "Prefers short answers, from Chat · Feedback, switched off",
+            "state": []
+          },
+          {
+            "action": "budget",
+            "focus": "Q4 design budget €48k, from budget-q4.xlsx",
+            "state": []
+          },
+          {
+            "action": "Forget",
+            "focus": "",
+            "state": []
+          },
+          {
+            "action": "forgot",
+            "focus": "",
+            "state": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 124,
+    "doc": "https://www.affectui.com/components/memory-panel",
+    "browser": "149.0.7827.55",
+    "controls": [
+      {
+        "name": "Memory",
+        "public": [
+          247,
+          45,
+          400,
+          482
+        ],
+        "local": [
+          247,
+          45,
+          400,
+          482
+        ],
+        "diff": 0
+      },
+      {
+        "name": "Use memory",
+        "public": [
+          510.67,
+          57,
+          126.33,
+          28
+        ],
+        "local": [
+          510.67,
+          57,
+          126.33,
+          28
+        ],
+        "diff": 0
+      },
+      {
+        "name": "Category",
+        "public": [
+          260,
+          94,
+          344,
+          34
+        ],
+        "local": [
+          260,
+          94,
+          344,
+          34
+        ],
+        "diff": 0
+      },
+      {
+        "name": "All 8",
+        "public": [
+          263,
+          97,
+          49.55,
+          28
+        ],
+        "local": [
+          263,
+          97,
+          49.55,
+          28
+        ],
+        "diff": 0
+      },
+      {
+        "name": "Preferences 3",
+        "public": [
+          316.55,
+          97,
+          109.13,
+          28
+        ],
+        "local": [
+          316.55,
+          97,
+          109.13,
+          28
+        ],
+        "diff": 0
+      },
+      {
+        "name": "Work 3",
+        "public": [
+          429.67,
+          97,
+          66.53,
+          28
+        ],
+        "local": [
+          429.67,
+          97,
+          66.52,
+          28
+        ],
+        "diff": 0.01
+      },
+      {
+        "name": "Projects 2",
+        "public": [
+          500.2,
+          97,
+          84.48,
+          28
+        ],
+        "local": [
+          500.19,
+          97,
+          84.47,
+          28
+        ],
+        "diff": 0.01
+      },
+      {
+        "name": "Search memories",
+        "public": [
+          609,
+          97,
+          28,
+          28
+        ],
+        "local": [
+          609,
+          97,
+          28,
+          28
+        ],
+        "diff": 0
+      },
+      {
+        "name": "Edit “Prefers TypeScript examples over plain JavaScript”",
+        "public": [
+          549,
+          198,
+          28,
+          28
+        ],
+        "local": [
+          549,
+          198,
+          28,
+          28
+        ],
+        "diff": 0
+      },
+      {
+        "name": "Pause “Prefers TypeScript examples over plain JavaScript”",
+        "public": [
+          579,
+          198,
+          28,
+          28
+        ],
+        "local": [
+          579,
+          198,
+          28,
+          28
+        ],
+        "diff": 0
+      },
+      {
+        "name": "Forget “Prefers TypeScript examples over plain JavaScript”",
+        "public": [
+          609,
+          198,
+          28,
+          28
+        ],
+        "local": [
+          609,
+          198,
+          28,
+          28
+        ],
+        "diff": 0
+      },
+      {
+        "name": "Edit “Likes short answers first, details only when asked”",
+        "public": [
+          549,
+          255,
+          28,
+          28
+        ],
+        "local": [
+          549,
+          255,
+          28,
+          28
+        ],
+        "diff": 0
+      },
+      {
+        "name": "Resume “Likes short answers first, details only when asked”",
+        "public": [
+          579,
+          255,
+          28,
+          28
+        ],
+        "local": [
+          579,
+          255,
+          28,
+          28
+        ],
+        "diff": 0
+      },
+      {
+        "name": "Forget “Likes short answers first, details only when asked”",
+        "public": [
+          609,
+          255,
+          28,
+          28
+        ],
+        "local": [
+          609,
+          255,
+          28,
+          28
+        ],
+        "diff": 0
+      },
+      {
+        "name": "Edit “Designs with Inter and a 4px spacing grid”",
+        "public": [
+          549,
+          312,
+          28,
+          28
+        ],
+        "local": [
+          549,
+          312,
+          28,
+          28
+        ],
+        "diff": 0
+      },
+      {
+        "name": "Pause “Designs with Inter and a 4px spacing grid”",
+        "public": [
+          579,
+          312,
+          28,
+          28
+        ],
+        "local": [
+          579,
+          312,
+          28,
+          28
+        ],
+        "diff": 0
+      },
+      {
+        "name": "Forget “Designs with Inter and a 4px spacing grid”",
+        "public": [
+          609,
+          312,
+          28,
+          28
+        ],
+        "local": [
+          609,
+          312,
+          28,
+          28
+        ],
+        "diff": 0
+      },
+      {
+        "name": "Edit “Product designer and front-end developer at a small studio”",
+        "public": [
+          549,
+          401,
+          28,
+          28
+        ],
+        "local": [
+          549,
+          401,
+          28,
+          28
+        ],
+        "diff": 0
+      },
+      {
+        "name": "Pause “Product designer and front-end developer at a small studio”",
+        "public": [
+          579,
+          401,
+          28,
+          28
+        ],
+        "local": [
+          579,
+          401,
+          28,
+          28
+        ],
+        "diff": 0
+      },
+      {
+        "name": "Forget “Product designer and front-end developer at a small studio”",
+        "public": [
+          609,
+          401,
+          28,
+          28
+        ],
+        "local": [
+          609,
+          401,
+          28,
+          28
+        ],
+        "diff": 0
+      },
+      {
+        "name": "New memory",
+        "public": [
+          253,
+          445,
+          388,
+          32
+        ],
+        "local": [
+          253,
+          445,
+          388,
+          32
+        ],
+        "diff": 0
+      }
+    ],
+    "paths": [
+      {
+        "dates": [
+          "2026-12-31T08:43:28.287Z",
+          "2026-12-31T08:51:50.891Z"
+        ],
+        "states": [
+          {
+            "action": "initial",
+            "focus": "",
+            "state": [
+              [
+                "Use memory",
+                "switch",
+                "true"
+              ],
+              [
+                "All 8",
+                "radio",
+                "true"
+              ],
+              [
+                "Preferences 3",
+                "radio",
+                "false"
+              ],
+              [
+                "Work 3",
+                "radio",
+                "false"
+              ],
+              [
+                "Projects 2",
+                "radio",
+                "false"
+              ]
+            ]
+          },
+          {
+            "action": "switch",
+            "focus": "Use memory",
+            "state": [
+              [
+                "Use memory",
+                "switch",
+                "false"
+              ],
+              [
+                "All 8",
+                "radio",
+                "true"
+              ],
+              [
+                "Preferences 3",
+                "radio",
+                "false"
+              ],
+              [
+                "Work 3",
+                "radio",
+                "false"
+              ],
+              [
+                "Projects 2",
+                "radio",
+                "false"
+              ]
+            ]
+          },
+          {
+            "action": "off",
+            "focus": "Use memory",
+            "state": [
+              [
+                "Use memory",
+                "switch",
+                "false"
+              ],
+              [
+                "All 8",
+                "radio",
+                "true"
+              ],
+              [
+                "Preferences 3",
+                "radio",
+                "false"
+              ],
+              [
+                "Work 3",
+                "radio",
+                "false"
+              ],
+              [
+                "Projects 2",
+                "radio",
+                "false"
+              ]
+            ]
+          },
+          {
+            "action": "switch",
+            "focus": "Use memory",
+            "state": [
+              [
+                "Use memory",
+                "switch",
+                "true"
+              ],
+              [
+                "All 8",
+                "radio",
+                "true"
+              ],
+              [
+                "Preferences 3",
+                "radio",
+                "false"
+              ],
+              [
+                "Work 3",
+                "radio",
+                "false"
+              ],
+              [
+                "Projects 2",
+                "radio",
+                "false"
+              ]
+            ]
+          },
+          {
+            "action": "work",
+            "focus": "Work 3",
+            "state": [
+              [
+                "Use memory",
+                "switch",
+                "true"
+              ],
+              [
+                "All 8",
+                "radio",
+                "false"
+              ],
+              [
+                "Preferences 3",
+                "radio",
+                "false"
+              ],
+              [
+                "Work 3",
+                "radio",
+                "true"
+              ],
+              [
+                "Projects 2",
+                "radio",
+                "false"
+              ]
+            ]
+          },
+          {
+            "action": "ArrowRight",
+            "focus": "Projects 2",
+            "state": [
+              [
+                "Use memory",
+                "switch",
+                "true"
+              ],
+              [
+                "All 8",
+                "radio",
+                "false"
+              ],
+              [
+                "Preferences 3",
+                "radio",
+                "false"
+              ],
+              [
+                "Work 3",
+                "radio",
+                "false"
+              ],
+              [
+                "Projects 2",
+                "radio",
+                "true"
+              ]
+            ]
+          },
+          {
+            "action": "Home",
+            "focus": "All 8",
+            "state": [
+              [
+                "Use memory",
+                "switch",
+                "true"
+              ],
+              [
+                "All 8",
+                "radio",
+                "true"
+              ],
+              [
+                "Preferences 3",
+                "radio",
+                "false"
+              ],
+              [
+                "Work 3",
+                "radio",
+                "false"
+              ],
+              [
+                "Projects 2",
+                "radio",
+                "false"
+              ]
+            ]
+          },
+          {
+            "action": "Search memories",
+            "focus": "Search memories",
+            "state": [
+              [
+                "Use memory",
+                "switch",
+                "true"
+              ]
+            ]
+          },
+          {
+            "action": "search",
+            "focus": "Search memories",
+            "state": [
+              [
+                "Use memory",
+                "switch",
+                "true"
+              ]
+            ]
+          },
+          {
+            "action": "Escape",
+            "focus": "Search memories",
+            "state": [
+              [
+                "Use memory",
+                "switch",
+                "true"
+              ],
+              [
+                "All 8",
+                "radio",
+                "true"
+              ],
+              [
+                "Preferences 3",
+                "radio",
+                "false"
+              ],
+              [
+                "Work 3",
+                "radio",
+                "false"
+              ],
+              [
+                "Projects 2",
+                "radio",
+                "false"
+              ]
+            ]
+          },
+          {
+            "action": "New memory",
+            "focus": "New memory",
+            "state": [
+              [
+                "Use memory",
+                "switch",
+                "true"
+              ],
+              [
+                "All 8",
+                "radio",
+                "true"
+              ],
+              [
+                "Preferences 3",
+                "radio",
+                "false"
+              ],
+              [
+                "Work 3",
+                "radio",
+                "false"
+              ],
+              [
+                "Projects 2",
+                "radio",
+                "false"
+              ],
+              [
+                "Preferences",
+                "radio",
+                "true"
+              ],
+              [
+                "Work",
+                "radio",
+                "false"
+              ],
+              [
+                "Projects",
+                "radio",
+                "false"
+              ]
+            ]
+          },
+          {
+            "action": "add",
+            "focus": "New memory",
+            "state": [
+              [
+                "Use memory",
+                "switch",
+                "true"
+              ],
+              [
+                "All 8",
+                "radio",
+                "true"
+              ],
+              [
+                "Preferences 3",
+                "radio",
+                "false"
+              ],
+              [
+                "Work 3",
+                "radio",
+                "false"
+              ],
+              [
+                "Projects 2",
+                "radio",
+                "false"
+              ],
+              [
+                "Preferences",
+                "radio",
+                "true"
+              ],
+              [
+                "Work",
+                "radio",
+                "false"
+              ],
+              [
+                "Projects",
+                "radio",
+                "false"
+              ]
+            ]
+          },
+          {
+            "action": "Enter",
+            "focus": "New memory",
+            "state": [
+              [
+                "Use memory",
+                "switch",
+                "true"
+              ],
+              [
+                "All 9",
+                "radio",
+                "true"
+              ],
+              [
+                "Preferences 4",
+                "radio",
+                "false"
+              ],
+              [
+                "Work 3",
+                "radio",
+                "false"
+              ],
+              [
+                "Projects 2",
+                "radio",
+                "false"
+              ]
+            ]
+          },
+          {
+            "action": "saved",
+            "focus": "New memory",
+            "state": [
+              [
+                "Use memory",
+                "switch",
+                "true"
+              ],
+              [
+                "All 9",
+                "radio",
+                "true"
+              ],
+              [
+                "Preferences 4",
+                "radio",
+                "false"
+              ],
+              [
+                "Work 3",
+                "radio",
+                "false"
+              ],
+              [
+                "Projects 2",
+                "radio",
+                "false"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "dates": [
+          "2026-12-31T08:43:28.276Z",
+          "2026-12-31T08:51:50.890Z"
+        ],
+        "states": [
+          {
+            "action": "initial",
+            "focus": "",
+            "state": [
+              [
+                "Use memory",
+                "switch",
+                "true"
+              ],
+              [
+                "All 8",
+                "radio",
+                "true"
+              ],
+              [
+                "Preferences 3",
+                "radio",
+                "false"
+              ],
+              [
+                "Work 3",
+                "radio",
+                "false"
+              ],
+              [
+                "Projects 2",
+                "radio",
+                "false"
+              ]
+            ]
+          },
+          {
+            "action": "Edit",
+            "focus": "Edit memory",
+            "state": [
+              [
+                "Use memory",
+                "switch",
+                "true"
+              ],
+              [
+                "All 8",
+                "radio",
+                "true"
+              ],
+              [
+                "Preferences 3",
+                "radio",
+                "false"
+              ],
+              [
+                "Work 3",
+                "radio",
+                "false"
+              ],
+              [
+                "Projects 2",
+                "radio",
+                "false"
+              ]
+            ]
+          },
+          {
+            "action": "showEdit",
+            "focus": "Edit memory",
+            "state": [
+              [
+                "Use memory",
+                "switch",
+                "true"
+              ],
+              [
+                "All 8",
+                "radio",
+                "true"
+              ],
+              [
+                "Preferences 3",
+                "radio",
+                "false"
+              ],
+              [
+                "Work 3",
+                "radio",
+                "false"
+              ],
+              [
+                "Projects 2",
+                "radio",
+                "false"
+              ]
+            ]
+          },
+          {
+            "action": "Escape",
+            "focus": "Edit “Prefers TypeScript examples over plain JavaScript”",
+            "state": [
+              [
+                "Use memory",
+                "switch",
+                "true"
+              ],
+              [
+                "All 8",
+                "radio",
+                "true"
+              ],
+              [
+                "Preferences 3",
+                "radio",
+                "false"
+              ],
+              [
+                "Work 3",
+                "radio",
+                "false"
+              ],
+              [
+                "Projects 2",
+                "radio",
+                "false"
+              ]
+            ]
+          },
+          {
+            "action": "Pause",
+            "focus": "Resume “Prefers TypeScript examples over plain JavaScript”",
+            "state": [
+              [
+                "Use memory",
+                "switch",
+                "true"
+              ],
+              [
+                "All 8",
+                "radio",
+                "true"
+              ],
+              [
+                "Preferences 3",
+                "radio",
+                "false"
+              ],
+              [
+                "Work 3",
+                "radio",
+                "false"
+              ],
+              [
+                "Projects 2",
+                "radio",
+                "false"
+              ]
+            ]
+          },
+          {
+            "action": "showPause",
+            "focus": "Resume “Prefers TypeScript examples over plain JavaScript”",
+            "state": [
+              [
+                "Use memory",
+                "switch",
+                "true"
+              ],
+              [
+                "All 8",
+                "radio",
+                "true"
+              ],
+              [
+                "Preferences 3",
+                "radio",
+                "false"
+              ],
+              [
+                "Work 3",
+                "radio",
+                "false"
+              ],
+              [
+                "Projects 2",
+                "radio",
+                "false"
+              ]
+            ]
+          },
+          {
+            "action": "Resume",
+            "focus": "Pause “Prefers TypeScript examples over plain JavaScript”",
+            "state": [
+              [
+                "Use memory",
+                "switch",
+                "true"
+              ],
+              [
+                "All 8",
+                "radio",
+                "true"
+              ],
+              [
+                "Preferences 3",
+                "radio",
+                "false"
+              ],
+              [
+                "Work 3",
+                "radio",
+                "false"
+              ],
+              [
+                "Projects 2",
+                "radio",
+                "false"
+              ]
+            ]
+          },
+          {
+            "action": "showResume",
+            "focus": "Pause “Prefers TypeScript examples over plain JavaScript”",
+            "state": [
+              [
+                "Use memory",
+                "switch",
+                "true"
+              ],
+              [
+                "All 8",
+                "radio",
+                "true"
+              ],
+              [
+                "Preferences 3",
+                "radio",
+                "false"
+              ],
+              [
+                "Work 3",
+                "radio",
+                "false"
+              ],
+              [
+                "Projects 2",
+                "radio",
+                "false"
+              ]
+            ]
+          },
+          {
+            "action": "Forget",
+            "focus": "",
+            "state": [
+              [
+                "Use memory",
+                "switch",
+                "true"
+              ],
+              [
+                "All 7",
+                "radio",
+                "true"
+              ],
+              [
+                "Preferences 2",
+                "radio",
+                "false"
+              ],
+              [
+                "Work 3",
+                "radio",
+                "false"
+              ],
+              [
+                "Projects 2",
+                "radio",
+                "false"
+              ]
+            ]
+          },
+          {
+            "action": "showForget",
+            "focus": "",
+            "state": [
+              [
+                "Use memory",
+                "switch",
+                "true"
+              ],
+              [
+                "All 7",
+                "radio",
+                "true"
+              ],
+              [
+                "Preferences 2",
+                "radio",
+                "false"
+              ],
+              [
+                "Work 3",
+                "radio",
+                "false"
+              ],
+              [
+                "Projects 2",
+                "radio",
+                "false"
+              ]
+            ]
+          },
+          {
+            "action": "Escape",
+            "focus": "",
+            "state": [
+              [
+                "Use memory",
+                "switch",
+                "true"
+              ],
+              [
+                "All 7",
+                "radio",
+                "true"
+              ],
+              [
+                "Preferences 2",
+                "radio",
+                "false"
+              ],
+              [
+                "Work 3",
+                "radio",
+                "false"
+              ],
+              [
+                "Projects 2",
+                "radio",
+                "false"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

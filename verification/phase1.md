@@ -106,3 +106,5 @@ PNG 및 상세 기록은 artifacts/followup/에 생긴다. 검토한 결과는 `
 - [에이전트 시연](agents-first/README.md) 7개는 7a707a8에서 13개 경로 81개 시점과 [독립 검수](agents-first/audit.md)를 확인했다.
 
 19개를 B로 변경했다. Components 19/156개, 전체 94/266개가 1단계 B 이상이다. 172개가 미달 또는 미검증이다. Screens 완료 시점 b4aa1d8의 별도 빌드에서 App Shell, 103개 이동 경로와 266개 키보드 검사(탭 3,230개, 메뉴 409건)를 재실행해 오류가 없었다.
+
+[메모리 그래프와 목록](recall/README.md) 64시점과 [독립 검수](recall/audit.md) 120시점을 확인했다. 273c9f1에서 #123·124를 B로 변경했다. Components 21/156개, 전체 96/266개가 B 이상이다. 170개가 미달 또는 미검증이다.
