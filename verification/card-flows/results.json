@@ -1,0 +1,1204 @@
+{
+  "73": {
+    "url": "https://www.affectui.com/components/breakdown-chart",
+    "when": "2026-12-31T08:53:20.881Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      800
+    ],
+    "pixelDifference": 6.62,
+    "controls": 15,
+    "maxDelta": 0.59,
+    "observations": 12,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "initial": true,
+      "hide": true,
+      "backlog": true,
+      "metric": "Story points",
+      "points": true,
+      "collision": "None",
+      "urgent": true,
+      "teams": true,
+      "feature": true,
+      "feature count": true,
+      "status": true,
+      "empty": true
+    },
+    "geometry": [
+      [
+        "Task count",
+        0,
+        0.39,
+        0,
+        0
+      ],
+      [
+        "Status",
+        0,
+        0.39,
+        0,
+        0
+      ],
+      [
+        "Priority",
+        0,
+        0.39,
+        0,
+        0
+      ],
+      [
+        "Backlog: 26 tasks",
+        0,
+        -0.02,
+        0,
+        0
+      ],
+      [
+        "Todo: 36 tasks",
+        0,
+        -0.02,
+        0,
+        0
+      ],
+      [
+        "In progress: 34 tasks",
+        0,
+        -0.02,
+        0,
+        0
+      ],
+      [
+        "In review: 13 tasks",
+        0,
+        -0.02,
+        0,
+        0
+      ],
+      [
+        "Done: 96 tasks",
+        0,
+        -0.02,
+        0,
+        0
+      ],
+      [
+        "Canceled: 7 tasks",
+        0,
+        -0.02,
+        0,
+        0
+      ],
+      [
+        "Priority – click to show or hide",
+        0,
+        -0.02,
+        -0.41,
+        0
+      ],
+      [
+        "Urgent",
+        0,
+        -0.02,
+        -0.08,
+        0
+      ],
+      [
+        "High",
+        -0.08,
+        -0.02,
+        0.39,
+        0
+      ],
+      [
+        "Medium",
+        0.31,
+        -0.02,
+        -0.33,
+        0
+      ],
+      [
+        "Low",
+        -0.02,
+        -0.02,
+        0.2,
+        0
+      ],
+      [
+        "None",
+        0.19,
+        -0.02,
+        -0.59,
+        0
+      ]
+    ]
+  },
+  "74": {
+    "url": "https://www.affectui.com/components/cache-flow",
+    "when": "2026-12-31T08:53:20.882Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      588
+    ],
+    "pixelDifference": 10.2,
+    "controls": 9,
+    "maxDelta": 0.5,
+    "observations": 17,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "24h": "60.7% answered from cache, Intercom 186 a second, Slack 64 a second, API 141 a second; 154 a second sent to a model, 1.6 a second fail",
+      "24hIntercom1": [
+        "60.7%",
+        "186 a second",
+        "50 a second",
+        "0.27%"
+      ],
+      "24hSlack2": [
+        "60.7%",
+        "64 a second",
+        "26 a second",
+        "0.42%"
+      ],
+      "24hAPI3": [
+        "60.7%",
+        "141 a second",
+        "77 a second",
+        "0.56%"
+      ],
+      "24hAPI4": [
+        "60.7%",
+        "391 a second",
+        "154 a second",
+        "0.40%"
+      ],
+      "7d": "61.9% answered from cache, Intercom 210 a second, Slack 58 a second, API 169 a second; 167 a second sent to a model, 1.7 a second fail",
+      "7dIntercom6": [
+        "61.9%",
+        "210 a second",
+        "54 a second",
+        "0.26%"
+      ],
+      "7dSlack7": [
+        "61.9%",
+        "58 a second",
+        "23 a second",
+        "0.40%"
+      ],
+      "7dAPI8": [
+        "61.9%",
+        "169 a second",
+        "90 a second",
+        "0.54%"
+      ],
+      "7dAPI9": [
+        "61.9%",
+        "437 a second",
+        "167 a second",
+        "0.39%"
+      ],
+      "30d": "58.2% answered from cache, Intercom 196 a second, Slack 49 a second, API 152 a second; 166 a second sent to a model, 1.7 a second fail",
+      "30dIntercom11": [
+        "58.2%",
+        "196 a second",
+        "58 a second",
+        "0.30%"
+      ],
+      "30dSlack12": [
+        "58.2%",
+        "49 a second",
+        "21 a second",
+        "0.44%"
+      ],
+      "30dAPI13": [
+        "58.2%",
+        "152 a second",
+        "86 a second",
+        "0.58%"
+      ],
+      "30dAPI14": [
+        "58.2%",
+        "397 a second",
+        "166 a second",
+        "0.43%"
+      ],
+      "right": "30d",
+      "home": "30d"
+    },
+    "geometry": [
+      [
+        "Period",
+        -0.05,
+        -0.5,
+        0.05,
+        0
+      ],
+      [
+        "24h",
+        -0.05,
+        -0.5,
+        0.22,
+        0
+      ],
+      [
+        "7d",
+        0.17,
+        -0.5,
+        -0.2,
+        0
+      ],
+      [
+        "30d",
+        -0.03,
+        -0.5,
+        0.03,
+        0
+      ],
+      [
+        "61.9% answered from cache, Intercom 210 a second, Slack 58 a second, API 169 a second; 167 a second ",
+        0,
+        -0.5,
+        0,
+        0
+      ],
+      [
+        "Follow a source",
+        0,
+        -0.5,
+        0,
+        0
+      ],
+      [
+        "Intercom",
+        0,
+        -0.5,
+        0.25,
+        0
+      ],
+      [
+        "Slack",
+        0.25,
+        -0.5,
+        -0.23,
+        0
+      ],
+      [
+        "API",
+        0.02,
+        -0.5,
+        -0.48,
+        0
+      ]
+    ]
+  },
+  "75": {
+    "url": "https://www.affectui.com/components/calendar",
+    "when": "2026-12-31T08:53:37.620Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      627.39
+    ],
+    "pixelDifference": 9.53,
+    "controls": 20,
+    "maxDelta": 1,
+    "observations": 12,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "today": true,
+      "later": true,
+      "home": true,
+      "Day": "true",
+      "Day controls": 51,
+      "Month": "true",
+      "Month controls": 38,
+      "Year": "true",
+      "Year controls": 380,
+      "Week": "true",
+      "Week controls": 3,
+      "prev": true
+    },
+    "geometry": [
+      [
+        "View",
+        0.05,
+        0,
+        0,
+        0
+      ],
+      [
+        "Day",
+        0.04,
+        0,
+        0,
+        0
+      ],
+      [
+        "Week",
+        0.04,
+        0,
+        0,
+        0
+      ],
+      [
+        "Month",
+        0.05,
+        0,
+        0,
+        0
+      ],
+      [
+        "Year",
+        0.05,
+        0,
+        0,
+        0
+      ],
+      [
+        "Previous week",
+        0.03,
+        0,
+        0,
+        0
+      ],
+      [
+        "Today",
+        0.03,
+        0,
+        -0.03,
+        0
+      ],
+      [
+        "Next week",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Join",
+        0,
+        0,
+        0.02,
+        0
+      ],
+      [
+        "Join",
+        0,
+        0.06,
+        0.02,
+        0
+      ],
+      [
+        "Join",
+        -0.16,
+        0.06,
+        0.19,
+        0
+      ],
+      [
+        "Join",
+        -0.16,
+        0,
+        0.19,
+        0
+      ],
+      [
+        "Join",
+        -0.14,
+        0.06,
+        0.17,
+        0
+      ],
+      [
+        "Join",
+        -0.14,
+        0.06,
+        0.17,
+        0
+      ],
+      [
+        "Join",
+        -0.14,
+        0,
+        0.17,
+        0
+      ],
+      [
+        "Now, 11:20 AM",
+        -0.98,
+        0,
+        1,
+        -0.16
+      ],
+      [
+        "Join",
+        -0.14,
+        0,
+        0.19,
+        0
+      ],
+      [
+        "Join",
+        -0.14,
+        0.06,
+        0.19,
+        0
+      ],
+      [
+        "Join",
+        -0.13,
+        0,
+        0.17,
+        0
+      ],
+      [
+        "Join",
+        -0.13,
+        0,
+        0.17,
+        0
+      ]
+    ]
+  },
+  "76": {
+    "url": "https://www.affectui.com/components/case-model",
+    "when": "2026-12-31T08:53:37.621Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      640
+    ],
+    "pixelDifference": 8.3,
+    "controls": 19,
+    "maxDelta": 2.34,
+    "observations": 15,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "paused": true,
+      "dialog": true,
+      "file": true,
+      "closed": "false",
+      "plan": true,
+      "planned": 1,
+      "reset": 1,
+      "roof": true,
+      "value": true,
+      "next": "Claim #4819",
+      "bike": true,
+      "home": "Claim #4821",
+      "paused after reset": true,
+      "progress": 1,
+      "covered": 1
+    },
+    "geometry": [
+      [
+        "Cases",
+        0,
+        0,
+        0.09,
+        0.5
+      ],
+      [
+        "Claim #4821",
+        0,
+        0,
+        0.22,
+        0.5
+      ],
+      [
+        "Claim #4822",
+        -0.14,
+        0,
+        0.3,
+        0.5
+      ],
+      [
+        "Claim #4819",
+        -0.2,
+        0,
+        0.3,
+        0.5
+      ],
+      [
+        "Case file",
+        -0.28,
+        0,
+        0.28,
+        0.42
+      ],
+      [
+        "Claim form",
+        1.12,
+        0.09,
+        0.16,
+        0.25
+      ],
+      [
+        "Policy",
+        1.09,
+        0.09,
+        0,
+        0.25
+      ],
+      [
+        "Photos",
+        0.91,
+        0.09,
+        0.39,
+        0.25
+      ],
+      [
+        "Pause",
+        -2.34,
+        0.45,
+        -0.47,
+        -0.47
+      ],
+      [
+        "Restart",
+        0.47,
+        0.45,
+        -0.47,
+        -0.47
+      ],
+      [
+        "Read the claim, Intake agent, Working",
+        0.34,
+        -0.11,
+        0.16,
+        0.37
+      ],
+      [
+        "Check the cover, Policy agent, Waiting",
+        0.34,
+        0.05,
+        0.16,
+        0.37
+      ],
+      [
+        "Milestone Claim covered, not reached yet",
+        0.34,
+        0.2,
+        0.16,
+        -0.39
+      ],
+      [
+        "Assess the damage, Vision agent, Waiting",
+        0.44,
+        -0.11,
+        0.16,
+        0.37
+      ],
+      [
+        "Price the repair, Estimate agent, Waiting",
+        0.44,
+        0.05,
+        0.16,
+        0.37
+      ],
+      [
+        "Site visit, Theo Laurent, adjuster, Optional, optional",
+        0.44,
+        0.2,
+        0.16,
+        0.37
+      ],
+      [
+        "Approve the payout, Mara Lindqvist, Waiting",
+        0.53,
+        -0.11,
+        0.16,
+        0.37
+      ],
+      [
+        "Pay out $2,480, Stripe, Waiting",
+        0.53,
+        0.05,
+        0.16,
+        0.37
+      ],
+      [
+        "Milestone Claim settled, not reached yet",
+        0.53,
+        0.2,
+        0.16,
+        -0.39
+      ]
+    ]
+  },
+  "77": {
+    "url": "https://www.affectui.com/components/chat-composer",
+    "when": "2026-12-31T08:53:23.268Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      520
+    ],
+    "pixelDifference": 2.89,
+    "controls": 10,
+    "maxDelta": 1.86,
+    "observations": 15,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "disabled": true,
+      "plan": true,
+      "pdf": true,
+      "return": "Add",
+      "Auto": "true",
+      "Auto close": "Auto",
+      "Request approval": "true",
+      "Request approval close": "Request approval",
+      "Connect apps": "true",
+      "Connect apps close": "Connect apps",
+      "newline": "Review only\n",
+      "enabled": true,
+      "send": "",
+      "focus": "Message",
+      "sent": true
+    },
+    "geometry": [
+      [
+        "Message",
+        0.02,
+        -0.3,
+        -0.03,
+        0.44
+      ],
+      [
+        "Add",
+        0.86,
+        0.14,
+        0,
+        0
+      ],
+      [
+        "Request approval",
+        0.02,
+        0.14,
+        -0.3,
+        0
+      ],
+      [
+        "Auto",
+        1.2,
+        0.14,
+        0.05,
+        0
+      ],
+      [
+        "Voice input",
+        0.41,
+        0.14,
+        1,
+        0
+      ],
+      [
+        "Send message",
+        -1.86,
+        0.14,
+        1,
+        0
+      ],
+      [
+        "Discard recording",
+        -0.66,
+        -0.15,
+        0,
+        0
+      ],
+      [
+        "Use recording",
+        -0.86,
+        -0.15,
+        0,
+        0
+      ],
+      [
+        "Work in a folder",
+        -1.28,
+        0.44,
+        -1.83,
+        0.44
+      ],
+      [
+        "Connect apps",
+        -0.3,
+        0.44,
+        1.58,
+        0.44
+      ]
+    ]
+  },
+  "78": {
+    "url": "https://www.affectui.com/components/cited-answer",
+    "when": "2026-12-31T08:53:24.849Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      740
+    ],
+    "pixelDifference": 6.89,
+    "controls": 15,
+    "maxDelta": 0.48,
+    "observations": 15,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "cites": 9,
+      "open0": true,
+      "copy0": true,
+      "close0": true,
+      "open2": true,
+      "copy2": true,
+      "close2": true,
+      "open4": true,
+      "copy4": true,
+      "close4": true,
+      "open7": true,
+      "copy7": true,
+      "close7": true,
+      "follow": "Follow up",
+      "back": "Follow up"
+    },
+    "geometry": [
+      [
+        "Answer with sources",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Source 1: Tokenwise – Prompt caching, explained: what gets stored and for how long",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Source 1: Tokenwise – Prompt caching, explained: what gets stored and for how long",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Source 2: Latency Notes – Designing cache-friendly prompts",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Source 1: Tokenwise – Prompt caching, explained: what gets stored and for how long",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Source 3: Inference Weekly – Semantic caching for LLM apps in production",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Source 3: Inference Weekly – Semantic caching for LLM apps in production",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Sources",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "T Tokenwise 1",
+        0,
+        0,
+        -0.48,
+        0
+      ],
+      [
+        "Source 1: Tokenwise – Prompt caching, explained: what gets stored and for how long",
+        0,
+        0,
+        -0.48,
+        0
+      ],
+      [
+        "L Latency Notes 2",
+        -0.48,
+        0,
+        0.42,
+        0
+      ],
+      [
+        "Source 2: Latency Notes – Designing cache-friendly prompts",
+        -0.48,
+        0,
+        0.42,
+        0
+      ],
+      [
+        "I Inference Weekly 3",
+        -0.06,
+        0,
+        0,
+        0
+      ],
+      [
+        "Source 3: Inference Weekly – Semantic caching for LLM apps in production",
+        -0.06,
+        0,
+        0,
+        0
+      ],
+      [
+        "Follow up",
+        0.34,
+        0,
+        -0.34,
+        0
+      ]
+    ]
+  },
+  "79": {
+    "url": "https://www.affectui.com/components/collaboration-stream",
+    "when": "2026-12-31T08:53:37.622Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      764
+    ],
+    "pixelDifference": 5.07,
+    "controls": 18,
+    "maxDelta": 2.05,
+    "observations": 8,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "filter": "true",
+      "ArrowRight": "Writer",
+      "End": "Writer",
+      "Home": "Everyone",
+      "menu": true,
+      "draft": "Sample follow-up\n",
+      "cleared": "",
+      "posted": true
+    },
+    "geometry": [
+      [
+        "Agent chat: Launch the new pricing page – show messages of",
+        0.19,
+        -0.41,
+        -0.02,
+        -0.41
+      ],
+      [
+        "Everyone",
+        0.19,
+        -0.41,
+        1.23,
+        -0.41
+      ],
+      [
+        "You",
+        1.81,
+        -0.41,
+        -1.65,
+        -0.41
+      ],
+      [
+        "Researcher",
+        0.55,
+        -0.41,
+        -1.28,
+        -0.41
+      ],
+      [
+        "Writer",
+        -0.34,
+        -0.41,
+        -1.55,
+        -0.41
+      ],
+      [
+        "Agent chat",
+        0.17,
+        -1.22,
+        0.44,
+        0.25
+      ],
+      [
+        "You to Orchestrator, 14:02: Launch the new pricing page by Friday – per-seat plans, keep a free tier",
+        0.19,
+        -1.22,
+        -0.02,
+        0.5
+      ],
+      [
+        "Orchestrator started Researcher: Find out what Linear, Notion and Figma charge per seat, and what th",
+        0.19,
+        -0.72,
+        -0.02,
+        0
+      ],
+      [
+        "Orchestrator started Writer: Draft the copy for Free, Pro and Team – short, one line per plan.",
+        0.19,
+        -0.72,
+        -0.02,
+        0
+      ],
+      [
+        "Researcher to Orchestrator, 14:04: Linear $10, Notion $12, Figma $15 per seat. All three keep a free",
+        0.19,
+        -0.72,
+        -0.02,
+        0.56
+      ],
+      [
+        "Replying to Orchestrator: Find out what Linear, Notion and Figma charge per seat, and what their fre",
+        -0.22,
+        -0.59,
+        -1.22,
+        0
+      ],
+      [
+        "Open web_search ×6",
+        -0.22,
+        -1.69,
+        -0.83,
+        0.94
+      ],
+      [
+        "Open pricing-table.csv",
+        -1.05,
+        -1.69,
+        -0.82,
+        0.94
+      ],
+      [
+        "Writer to Researcher, 14:04: Do any of them cap seats on the free tier? I'd like to say ours doesn't",
+        0.19,
+        -0.16,
+        -0.02,
+        0.44
+      ],
+      [
+        "Replying to Orchestrator: Draft the copy for Free, Pro and Team – short, one line per plan. – show i",
+        -0.22,
+        -0.03,
+        -0.1,
+        0
+      ],
+      [
+        "Message the agents",
+        -1.03,
+        1.63,
+        2.05,
+        -0.41
+      ],
+      [
+        "Name an agent",
+        -1.03,
+        0.41,
+        -0.41,
+        -0.41
+      ],
+      [
+        "Send",
+        1.42,
+        0.41,
+        -0.41,
+        -0.41
+      ]
+    ]
+  },
+  "80": {
+    "url": "https://www.affectui.com/components/combobox",
+    "when": "2026-12-31T08:53:25.692Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      560
+    ],
+    "pixelDifference": 4.82,
+    "controls": 16,
+    "maxDelta": 0,
+    "observations": 10,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "options": 10,
+      "selected": true,
+      "matched": 3,
+      "maya": true,
+      "create": true,
+      "created": 11,
+      "arm": true,
+      "removed": true,
+      "closed": "false",
+      "open": "true"
+    },
+    "geometry": [
+      [
+        "Add reviewers…",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Close list",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "DESIGN MC Maya Chen Product Designer JW Jonas Weber Design Lead PR Priya Raman Brand Designer ENGINE",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "DESIGN MC Maya Chen Product Designer JW Jonas Weber Design Lead PR Priya Raman Brand Designer",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "MC Maya Chen Product Designer",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "JW Jonas Weber Design Lead",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "PR Priya Raman Brand Designer",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "ENGINEERING SO Sara Okafor Staff Engineer LM Leo Martins Frontend NP Nina Petrova Backend TB Tom Bec",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "SO Sara Okafor Staff Engineer",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "LM Leo Martins Frontend",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "NP Nina Petrova Backend",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "TB Tom Becker iOS",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "PRODUCT EY Elif Yilmaz Head of Product DK Daniel Kim Product Manager LM Lucas Moreau Product Analyst",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "EY Elif Yilmaz Head of Product",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "DK Daniel Kim Product Manager",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "LM Lucas Moreau Product Analyst",
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  }
+}

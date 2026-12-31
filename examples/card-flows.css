@@ -1,0 +1,843 @@
+.xu .cf {
+  position: relative;
+  margin: auto;
+  letter-spacing: 0;
+  font: 400 13px/1.45 Inter;
+  color: var(--ink);
+  --fade: color-mix(in srgb, var(--ink) 52%, var(--card));
+  --ed: 0 0 0 1px #8882;
+  --fill: #8881;
+  & button {
+    border: none;
+    box-shadow: none;
+    font: 500 12px/1.4 Inter;
+    color: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    gap: 6px;
+    cursor: pointer;
+    background: none;
+    white-space: nowrap;
+    border-radius: 6px;
+    transition: background-color 0.16s;
+  }
+  & button:focus-visible {
+    outline: 2px solid var(--blue);
+  }
+  & button:hover,
+  & .on {
+    background: var(--fill);
+  }
+  & b {
+    font-weight: 500;
+  }
+  & i {
+    display: inline-block;
+    font-style: normal;
+  }
+  & header,
+  & footer {
+    display: flex;
+    align-items: center;
+  }
+  & small {
+    color: var(--fade);
+    font-size: 12px;
+    font-weight: 400;
+  }
+  & .cfHidden {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    pointer-events: none;
+  }
+}
+.xu .cfBreak {
+  width: 560px;
+  min-height: 650px;
+  border-radius: 11px;
+  background: var(--card);
+  box-shadow: var(--ed);
+  top: -6px;
+  & header {
+    justify-content: space-between;
+    height: 50px;
+    padding: 0 16px;
+    font-size: 15px;
+  }
+  & header small {
+    display: inline;
+  }
+  & .cfControls {
+    display: flex;
+    gap: 8px;
+    padding: 0 16px;
+  }
+  & .cfControls > div {
+    flex: 1;
+    position: relative;
+  }
+  & .cfControls > div > button {
+    height: 28px;
+    width: 100%;
+    padding: 0 10px;
+    font-size: 13px;
+    box-shadow: var(--ed);
+    justify-content: space-between;
+    margin-top: 3px;
+  }
+  & .cfControls > div > button:after {
+    content: "⌄";
+    color: var(--fade);
+  }
+  & [role="listbox"],
+  & aside {
+    position: absolute;
+    z-index: 5;
+    top: 56px;
+    left: 0;
+    background: var(--card);
+    padding: 5px;
+    border-radius: 8px;
+    box-shadow:
+      var(--ed),
+      0 6px 12px #0001;
+    animation: secReveal 0.18s;
+    width: 100%;
+  }
+  & [role="option"] {
+    justify-content: start;
+    text-align: left;
+    width: 100%;
+    height: 32px;
+    padding: 0 9px;
+  }
+  & [role="option"]:focus {
+    background: var(--hover);
+    outline: none;
+  }
+  & [aria-selected="true"]:after {
+    content: "✓";
+    margin-left: auto;
+  }
+  & .cfChart {
+    position: relative;
+    display: flex;
+    width: 500px;
+    gap: 4px;
+    margin: 19.6px 16px 42px;
+    height: 196px;
+  }
+  & .cfChart button {
+    height: 100%;
+    flex: 1;
+    flex-direction: column-reverse;
+    gap: 0;
+    justify-content: start;
+    position: relative;
+  }
+  & .cfChart button i {
+    width: 12px;
+    box-shadow: inset 0 1px #fff;
+    transition: height 0.36s;
+  }
+  & .cfChart button i:last-of-type {
+    border-radius: 3px 3px 0 0;
+  }
+  & .cfChart button span {
+    position: absolute;
+    top: 208px;
+    font-size: 11px;
+  }
+  & .cfChart small {
+    position: absolute;
+    right: -28px;
+    line-height: 12px;
+    text-align: right;
+    width: 100%;
+    transform: translateY(-50%);
+    font-size: 11px;
+  }
+  & .cfChart small:before {
+    content: "";
+    height: 1px;
+    background: #8882;
+    width: 100%;
+    position: absolute;
+    left: -28px;
+    top: 5px;
+  }
+  & aside {
+    top: 20px;
+    width: 154px;
+    pointer-events: none;
+    padding: 12px;
+  }
+  & aside span {
+    float: right;
+  }
+  & aside i,
+  & td i,
+  & footer i {
+    height: 8px;
+    width: 8px;
+    border-radius: 2px;
+  }
+  & aside i,
+  & td i {
+    margin-right: 6px;
+  }
+  & table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+  & thead tr {
+    height: 33px;
+    font-size: 10px;
+    letter-spacing: 0.4px;
+    color: var(--fade);
+  }
+  & td {
+    border-top: 1px solid #8882;
+    text-align: right;
+    padding: 0 8px;
+  }
+  & tr.active {
+    background: var(--fill);
+  }
+  & td:first-child {
+    text-align: left;
+    padding-left: 16px;
+  }
+  & td:first-child span {
+    display: inline-block;
+    width: 24px;
+  }
+  & td:last-child {
+    padding-right: 16px;
+  }
+  & tbody tr {
+    height: 36px;
+  }
+  & footer {
+    height: 44px;
+    border-top: 1px solid #8882;
+    padding: 0 8px;
+  }
+  & [role="group"] {
+    margin-right: auto;
+    display: flex;
+    gap: 2px;
+  }
+  & footer button {
+    height: 28px;
+    padding: 0 8px;
+  }
+  & button[aria-pressed="false"] {
+    opacity: 0.45;
+    text-decoration: line-through;
+  }
+}
+.xu .cfCache {
+  width: 772px;
+  height: 485px;
+  top: 4px;
+  background: var(--card);
+  box-shadow: var(--ed);
+  border-radius: 14px;
+  padding: 16px;
+  & header {
+    height: 24px;
+    gap: 10px;
+  }
+  & header b:before {
+    content: "✣";
+    color: #178aff;
+    margin-right: 10px;
+  }
+  & header small {
+    margin-right: auto;
+  }
+  & [role="radiogroup"],
+  & [role="group"] {
+    display: flex;
+    gap: 2px;
+  }
+  & [role="radio"] {
+    height: 24px;
+    width: 39px;
+  }
+  & [role="radio"]:nth-child(2) {
+    width: 31px;
+  }
+  & [role="radio"][aria-checked="true"],
+  & [role="group"] button {
+    background: #8882;
+  }
+  & [role="group"] {
+    height: 26px;
+    gap: 6px;
+    margin: 12px 0;
+  }
+  & [role="group"] button[aria-pressed="true"] {
+    box-shadow: 0 0 0 1px var(--blue);
+  }
+  & .cfRate {
+    height: 82px;
+    padding: 14px 0;
+  }
+  & .cfRate b {
+    font-size: 22px;
+  }
+  & b small {
+    display: inline;
+    margin-left: 3px;
+  }
+  & em {
+    background: #0b94261a;
+    color: #0a9346;
+    font: 500 12px Inter;
+    padding: 3px 6px;
+    border-radius: 5px;
+    margin-left: 10px;
+  }
+  & em:before {
+    content: "↗ ";
+  }
+  & .cfGraph {
+    position: relative;
+    height: 240px;
+  }
+  & .cfGraph span {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    position: absolute;
+    font: 500 12px Inter;
+    height: 25px;
+    padding: 0 8px;
+    border-radius: 7px;
+    box-shadow: var(--ed);
+    background: var(--card);
+  }
+  & .cfGraph span:last-child {
+    color: #ed334b;
+    background: #f360651d;
+  }
+  & .cfDot {
+    animation: cfWalk 4s linear infinite;
+  }
+  & i:before {
+    content: "◈";
+    color: #138afa;
+  }
+  & i {
+    width: 13px;
+  }
+  & footer {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    font-size: 15px;
+  }
+  & footer div {
+    height: 57px;
+    border-radius: 8px;
+    box-shadow: var(--ed);
+    padding: 9px 12px;
+  }
+  & footer small {
+    font-size: 11px;
+  }
+  & b {
+    display: inline-block;
+    animation: secReveal 0.2s;
+  }
+}
+@keyframes cfWalk {
+  to {
+    stroke-dashoffset: -306;
+  }
+}
+.xu .cfReview {
+  width: 420px;
+  height: 450px;
+  & > small {
+    height: 23px;
+    font-weight: 500;
+    padding-left: 2px;
+  }
+  & .cfInput {
+    display: flex;
+    align-items: center;
+    height: 32px;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 9px;
+    box-shadow: var(--ed);
+    background: var(--card);
+  }
+  & .cfInput:focus-within {
+    box-shadow: 0 0 0 1px var(--blue);
+  }
+  & input {
+    flex: 1;
+    min-width: 0;
+    height: 24px;
+    outline: none;
+    border: none;
+    box-shadow: none;
+    background: none;
+    font: inherit;
+    padding-left: 6px;
+    color: inherit;
+  }
+  & .cfInput > button {
+    width: 24px;
+    height: 24px;
+  }
+  & .cfInput > button:before {
+    content: "⌃";
+  }
+  & [aria-label="Open list"]:before {
+    transform: rotate(180deg);
+  }
+  & .cfInput > span {
+    display: flex;
+    height: 24px;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    border-radius: 6px;
+    background: #8882;
+    padding: 0 5px;
+  }
+  & .cfInput > span.remove {
+    background: #f5535333;
+  }
+  & .cfInput > span button:after {
+    content: "×";
+  }
+  & section {
+    margin-top: 6px;
+    background: var(--card);
+    border-radius: 10px;
+    box-shadow:
+      var(--ed),
+      0 8px 20px #0001;
+    overflow: hidden;
+    animation: secReveal 0.2s;
+  }
+  & [role="listbox"] {
+    max-height: 300px;
+    overflow: auto;
+    scrollbar-width: none;
+    padding: 4px;
+  }
+  & [role="group"] > small {
+    font-size: 10px;
+    letter-spacing: 0.4px;
+    padding-left: 8px;
+    height: 28px;
+    line-height: 32px;
+    font-weight: 500;
+  }
+  & [role="group"]:first-child > small {
+    height: 24px;
+    line-height: 24px;
+  }
+  & [role="option"] {
+    height: 32px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-inline: 8px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  & [role="option"][aria-selected="true"]:after {
+    content: "✓";
+    margin-left: auto;
+  }
+  & i {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #8882;
+    display: inline-grid;
+    place-items: center;
+    font-size: 8px;
+  }
+  & mark {
+    background: none;
+    color: inherit;
+    font-weight: 650;
+  }
+  & .cfNo {
+    padding: 9px;
+    color: var(--fade);
+  }
+  & footer {
+    border-top: 1px solid #8882;
+    height: 32px;
+    padding: 0 12px;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--fade);
+  }
+}
+.xu .cfClaim {
+  width: 754px;
+  height: 398px;
+  top: -20px;
+  font-size: 11.2px;
+  & header {
+    justify-content: space-between;
+  }
+  & [role="tablist"] {
+    display: flex;
+    gap: -9px;
+  }
+  & [role="tab"] {
+    width: 133px;
+    height: 42px;
+    box-shadow: var(--ed);
+    background: var(--fill);
+    font-size: 11px;
+    border-radius: 11px 11px 0 0;
+    justify-content: start;
+    padding-left: 16px;
+    gap: 8px;
+    margin-left: -9px;
+  }
+  & [role="tab"]:first-child {
+    width: 126px;
+    margin: 0;
+    padding-left: 9px;
+  }
+  & [role="tab"] i {
+    background: #197eff18;
+    color: #168aff;
+    height: 24px;
+    width: 24px;
+    display: grid;
+    place-items: center;
+    border-radius: 7px;
+  }
+  & [role="tab"] i:before {
+    content: "▱";
+  }
+  & [role="tab"][aria-selected="true"] {
+    z-index: 2;
+    background: var(--card);
+    box-shadow: 0 -1px 0 #8882;
+  }
+  & [role="list"] {
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    height: 35px;
+    align-self: start;
+    gap: 5px;
+    width: 370px;
+  }
+  & [role="listitem"] {
+    height: 21px;
+    border-radius: 6px;
+    box-shadow: var(--ed);
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 6px;
+  }
+  & [role="listitem"]:before {
+    content: "◈";
+    color: #198fff;
+    margin-right: 5px;
+  }
+  & [role="listitem"].incoming {
+    opacity: 0.58;
+  }
+  & [role="list"] button {
+    height: 22px;
+    width: 22px;
+  }
+  & main {
+    height: 356px;
+    display: flex;
+    justify-content: space-between;
+    padding: 13px 14px;
+    background: var(--card);
+    box-shadow: var(--ed);
+    border-radius: 0 15px 15px 15px;
+    position: relative;
+  }
+  & main svg {
+    position: absolute;
+    inset: 0;
+  }
+  & section {
+    position: relative;
+    border-radius: 14px;
+    width: 207px;
+    border: 1px dashed #8884;
+    background: #8881;
+    padding: 39px 13px 0;
+  }
+  & section > small {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    border-radius: 5px;
+    font-size: 9px;
+    padding: 1px 6px;
+    background: var(--card);
+    box-shadow: var(--ed);
+  }
+  & section button {
+    width: 180px;
+    height: 73px;
+    border-radius: 10px;
+    position: relative;
+    display: block;
+    margin-bottom: 24px;
+    background: var(--card);
+    box-shadow: var(--ed);
+    text-align: left;
+    font-size: 11px;
+    padding: 6px;
+  }
+  & section button > div {
+    display: flex;
+    gap: 8px;
+    margin: 2px 4px 6px;
+    align-items: center;
+  }
+  & section button:after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -4px;
+    width: 7px;
+    height: 7px;
+    background: var(--card);
+    transform: rotate(45deg);
+    border: 1px solid #8885;
+  }
+  & section button + button:before {
+    content: "";
+    height: 24px;
+    border-left: 1px dashed #8886;
+    position: absolute;
+    left: 50%;
+    top: -24px;
+  }
+  & section button + button:after {
+    left: calc(50% - 4px);
+    top: -4px;
+  }
+  & section button.Working {
+    background: linear-gradient(114deg, var(--card), #188cff24, var(--card));
+    background-size: 230%;
+    animation: cfLoad 1.6s linear infinite;
+  }
+  & section button.Optional {
+    opacity: 0.68;
+    border: 1px dashed #8885;
+  }
+  & section img,
+  & section i {
+    height: 25px;
+    width: 24px;
+    box-shadow: var(--ed);
+    border-radius: 7px;
+    background: var(--card);
+    display: inline-grid;
+    place-items: center;
+  }
+  & section i:before {
+    content: "⠿";
+    color: var(--blue);
+  }
+  & section button small {
+    font-size: 10px;
+  }
+  & section button.cfMilestone {
+    height: 29px;
+    display: flex;
+    justify-content: start;
+    border-radius: 16px;
+    font-size: 10px;
+  }
+  & .cfMilestone i {
+    height: 17px;
+    width: 17px;
+  }
+  & footer {
+    padding: 4px 6px;
+    justify-content: space-between;
+    color: var(--fade);
+    font-size: 9.5px;
+    height: 26px;
+    border-radius: 5px;
+    background: #8881;
+  }
+  & em {
+    background: #8881;
+    font-style: normal;
+    padding: 2px 5px;
+    border-radius: 4px;
+  }
+  & .Working em {
+    color: var(--blue);
+    background: #008bff12;
+  }
+  & .Done em {
+    color: #00a963;
+    background: #00af5612;
+  }
+  & aside {
+    position: absolute;
+    z-index: 5;
+    padding: 15px;
+    width: 260px;
+    background: var(--card);
+    box-shadow:
+      var(--ed),
+      0 8px 18px #0002;
+    border-radius: 10px;
+    animation: secReveal 0.16s;
+  }
+  & aside > div {
+    margin-block: 9px;
+    padding-block: 7px;
+    border-top: 1px solid #8882;
+  }
+  & aside button {
+    background: var(--ink);
+    color: var(--card);
+    padding: 7px 10px;
+  }
+}
+@keyframes cfLoad {
+  to {
+    background-position: 230%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xu .cf * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.xu .dyNow {
+  pointer-events: none;
+}
+.xu .caPills > span:first-child > .caTab {
+  width: 109px;
+}
+.xu .caPills > span:nth-child(2) > .caTab {
+  width: 131px;
+}
+.xu[data-motion="77"] .draftArea {
+  & .messageBox textarea {
+    margin-inline: 4px;
+    width: calc(100% - 8px);
+    height: 49px;
+    min-height: 49px;
+    max-height: 49px;
+    align-self: center;
+    position: relative;
+    top: 4px;
+  }
+  & .draftButtons {
+    position: relative;
+  }
+  & .draftButtons > .xbtn {
+    height: 34px;
+    min-height: 34px;
+    flex-shrink: 0;
+  }
+  & .draftButtons > .xbtn:nth-child(2) {
+    width: 178px;
+  }
+  & .draftButtons > .modelButton {
+    width: 76px;
+  }
+  & .recordControls[inert] {
+    right: 0;
+    top: 8px;
+    gap: 9.5px;
+  }
+  & .recordControls[inert] .xbtn {
+    width: 34px;
+    height: 34px;
+    min-height: 34px;
+  }
+  & .composerFoot > .xbtn {
+    height: 32px;
+    min-height: 32px;
+  }
+}
+.xu .streamSolo {
+  & .streamBar {
+    width: 597.33px;
+    overflow: visible;
+  }
+  & .streamBar > small {
+    position: absolute;
+    right: 0;
+  }
+  & .streamFeed {
+    margin-inline: 6.66px;
+    padding: 15px 0 15px;
+  }
+  & .streamFeed > .streamLine,
+  & .streamFeed > .streamStarted {
+    margin: 0 -6.66px;
+    width: 643.33px;
+    padding: 4px 8px;
+    cursor: pointer;
+  }
+  & .streamFeed > .streamStarted {
+    height: 25px;
+    padding-left: 28px;
+  }
+  & .streamLine > .streamNote {
+    cursor: inherit;
+  }
+  & .streamLine .streamQuote {
+    height: 37.5px;
+    margin-top: 6.5px;
+  }
+}
+.xu[data-motion="77"] .draftArea .recordControls[inert] {
+  top: -10px;
+}
+.xu .streamSolo .streamFeed {
+  margin-right: 0;
+  margin-bottom: 13px;
+}
+.xu .streamSolo .streamLine .streamQuote {
+  margin-top: 5px;
+}
+.xu .streamSolo .streamLine .streamText {
+  letter-spacing: -0.007em;
+}
+.xu[data-motion="77"] .cfSent {
+  position: absolute;
+  left: 50%;
+  bottom: 120px;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--card);
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  animation: secReveal 0.2s;
+}

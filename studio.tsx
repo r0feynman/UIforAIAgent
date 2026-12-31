@@ -7075,7 +7075,7 @@ function DiaryCalendar() {
           .map((p) => (
             <span key={p}>
               <i data-person={p}>
-                {p === "P" ? "PR" : <Face n={"LSTMNJ".indexOf(p)} z={22} />}
+                {p === "P" ? "PR" : <img src={portrait("LSTMNJ".indexOf(p)%3)} alt="" width={22} height={22} style={{borderRadius:"50%"}}/>}
               </i>
               {detail ? diaryPeople[p] : null}
             </span>
@@ -7167,7 +7167,7 @@ function DiaryCalendar() {
                 data-weekend={week && diaryIndex(n) > 4}
               >
                 {diaryEvents(n).map((e, j) => block(n, e, j))}
-                {!n && <div className="dyNow" />}
+                {!n && <div className="dyNow" role="img" aria-label="Now, 11:20 AM" />}
               </div>
             ))}
           </div>
@@ -7231,9 +7231,9 @@ function DiaryCalendar() {
       }}
     >
       <div className="dyCard">
-        <div className="dyTop">
+        <div className="dyTop" onKeyDown={e=>{if(e.key==="Escape")e.stopPropagation()}}>
           <strong>{title}</strong>
-          <div role="radiogroup">
+          <div role="radiogroup" aria-label="View">
             {["Day", "Week", "Month", "Year"].map((mode) => (
               <button
                 role="radio"
@@ -8717,7 +8717,7 @@ function CitedAnswer() {
         }
       }}
     >
-      <div className="caPaper">
+      <div className="caPaper" role="group" aria-label="Answer with sources">
         <div className="caContent">
           <div className="caHeading">
             {brand(0)} {brand(1)} {brand(2)}{" "}
@@ -8757,7 +8757,7 @@ function CitedAnswer() {
               "Stream the rest, so people see the first words while the answer is still being written.",
             )}
           </div>
-          <div className="caPills">{[6, 7, 8].map(cite)}</div>
+          <div className="caPills" role="list" aria-label="Sources">{[6,7,8].map(j=><span role="listitem" key={j}>{cite(j)}</span>)}</div>
           <div className="caReveal" data-open={shown >= 0} inert={shown < 0}>
             <div>
               {present && (
@@ -10253,7 +10253,7 @@ function Composer({
   }
   const appLogo = (j) =>
     j === 0 ? (
-      <Brand n={4} z={16} />
+      <Brand n={4} z={16} decorative={screen===77} />
     ) : j === 1 ? (
       <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden>
         {["#28b8ec", "#2ab482", "#ecb42e", "#d52659"].map((c, k) => (
@@ -10450,6 +10450,56 @@ function Composer({
     );
     Vc(false);
   }
+  const recordControls=(rec || [15, 77, 201, 226, 227, 230].includes(screen)) && (
+            <R
+              c="recordControls"
+              inert={!rec}
+              s={
+                !rec
+                  ? {
+                      visibility: screen===77?"visible":"hidden",opacity:screen===77?0:undefined,
+                      position: "absolute",
+                      pointerEvents: "none",
+                    }
+                  : {}
+              }
+            >
+              <Wave count={16} />
+              <small>{ticks}s</small>
+              <B
+                aria-label="Discard recording"
+                act={() => {
+                  Vc(false);
+                  if (screen === 15 || screen === 201)
+                    Announce("Recording discarded.");
+                }}
+                style={
+                  screen === 15
+                    ? undefined
+                    : [201, 226, 230].includes(screen)
+                      ? { transition: "background-color 160ms ease" }
+                      : { transitionDuration: "160ms" }
+                }
+              >
+                ×
+              </B>
+              <B
+                aria-label="Use recording"
+                act={finish}
+                style={
+                  [201, 226, 230].includes(screen)
+                    ? {
+                        transition: "none",
+                        background: "#161616",
+                        color: "#fff",
+                      }
+                    : { transitionDuration: "160ms" }
+                }
+              >
+                ✓
+              </B>
+            </R>
+          );
   return (
     <div
       ref={box}
@@ -10516,56 +10566,7 @@ function Composer({
             <span className="trunc">{policy}</span>
           </B>
           {space}
-          {(rec || [15, 201, 226, 227, 230].includes(screen)) && (
-            <R
-              c="recordControls"
-              inert={!rec}
-              s={
-                !rec
-                  ? {
-                      visibility: "hidden",
-                      position: "absolute",
-                      pointerEvents: "none",
-                    }
-                  : {}
-              }
-            >
-              <Wave count={16} />
-              <small>{ticks}s</small>
-              <B
-                aria-label="Discard recording"
-                act={() => {
-                  Vc(false);
-                  if (screen === 15 || screen === 201)
-                    Announce("Recording discarded.");
-                }}
-                style={
-                  screen === 15
-                    ? undefined
-                    : [201, 226, 230].includes(screen)
-                      ? { transition: "background-color 160ms ease" }
-                      : { transitionDuration: "160ms" }
-                }
-              >
-                ×
-              </B>
-              <B
-                aria-label="Use recording"
-                act={finish}
-                style={
-                  [201, 226, 230].includes(screen)
-                    ? {
-                        transition: "none",
-                        background: "#161616",
-                        color: "#fff",
-                      }
-                    : { transitionDuration: "160ms" }
-                }
-              >
-                ✓
-              </B>
-            </R>
-          )}
+          {screen!==77&&recordControls}
           {screen !== 220 && (
             <B
               hidden={rec}
@@ -10614,7 +10615,8 @@ function Composer({
           >
             <G n={7} z={17} />
           </B>
-        </R>
+          {screen===77&&recordControls}
+          </R>
       </Box>
       {full && (
         <R c="composerFoot">
@@ -10644,8 +10646,8 @@ function Composer({
       {((screen !== 236 && screen !== 96 && screen !== 15) || announce) && (
         <span
           className="draftAnnounce"
-          role={screen === 15 ? undefined : "status"}
-          aria-live={screen === 15 ? "polite" : undefined}
+          role={screen === 15 || screen===77 ? undefined : "status"}
+          aria-live={screen === 15||screen===77 ? "polite" : undefined}
         >
           {announce}
         </span>
@@ -12074,7 +12076,7 @@ function Frame({ index, clean, big }) {
     rail = big && [1, 4, 12, 14, 17].includes(index),
     el = useRef(null),
     inner = useRef(null);
-  const base = index===69 ? 636 : index===70 ? 656 : index===72 ? 796 : index===66 ? 456 : rail ? 760 : index>=20&&index<=26 ? 894 : [
+  const base = [73,74,76,80].includes(index)?894:index===69 ? 636 : index===70 ? 656 : index===72 ? 796 : index===66 ? 456 : rail ? 760 : index>=20&&index<=26 ? 894 : [
     0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 15, 18, 19, 31, 37, 38, 41, 42, 44, 48,
     52, 53, 54, 59, 60, 65, 67, 68, 71, 75, 77, 78, 79, 82, 84, 88, 96, 116,
     121, 123, 128, 132, 135, 144, 145, 150, 151, 155, 162, 163, 166, 167, 168,
@@ -12196,7 +12198,12 @@ const compactIds = [
   138, 152, 157,
 ];
 import { AgentsFirst } from "./agents-first";
+import { Breakdown,CacheFlow,CaseModel,Reviewers } from "./examples/card-flows";
 export function Preview({ i, clean = true }) {
+  if(i===73)return <Breakdown/>;
+  if(i===74)return <CacheFlow/>;
+  if(i===76)return <CaseModel/>;
+  if(i===80)return <Reviewers/>;
   if(i>=20&&i<=26)return <AgentsFirst i={i}/>;
   if (i === 122) return <Outreach Face={Face}/>;
   if (i === 124) return <Recall/>;
@@ -28840,7 +28847,7 @@ function LiveSession({ solo = false }) {
       }}
     >
       <div className="streamMain">
-        <div className="streamBar">
+        <div className="streamBar" role={solo?"toolbar":undefined} aria-label={solo?"Agent chat: Launch the new pricing page – show messages of":undefined}>
           {names.slice(0, step >= 5 ? 6 : step >= 4 ? 5 : 4).map((x, j) => (
             <button
               key={x}
@@ -28878,7 +28885,7 @@ function LiveSession({ solo = false }) {
           </small>
         </div>
         <div
-          className="streamFeed"
+          className="streamFeed" role={solo?"log":undefined} aria-label={solo?"Agent chat":undefined}
           ref={feed}
           onWheel={(e) => {
             const node = e.currentTarget;
@@ -47382,6 +47389,11 @@ function Chat({ i = 77, initial = "", full = i === 77, screen = i }) {
     );
     return () => clearInterval(h);
   }, [hold, msg, entries]);
+  useEffect(()=>{
+    if(screen!==77||!entries.length)return;
+    const id=setTimeout(()=>E([]),2200);
+    return()=>clearTimeout(id);
+  },[screen,entries]);
   function send() {
     if (!text.trim()) return;
     E([...entries, text]);
@@ -47566,7 +47578,7 @@ function Chat({ i = 77, initial = "", full = i === 77, screen = i }) {
             </Box>
           ),
         )}
-      {entries.map((s, j) => (
+      {screen!==77 && entries.map((s, j) => (
         <V key={j} c="appear">
           <R>
             {space}
@@ -47584,6 +47596,7 @@ function Chat({ i = 77, initial = "", full = i === 77, screen = i }) {
         </V>
       ))}
       {(!answer || i === 149) && compose}
+      {screen===77&&entries.length>0&&<span role="status" className="cfSent">Message sent.</span>}
     </V>
   );
 }
