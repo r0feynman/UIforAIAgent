@@ -1,0 +1,42 @@
+[
+  {
+    "id": 200,
+    "states": 51,
+    "keyboard": 30,
+    "menuText": 30,
+    "matched": 56,
+    "max": 2.98,
+    "errors": [],
+    "differences": []
+  },
+  {
+    "id": 201,
+    "states": 66,
+    "keyboard": 30,
+    "menuText": 30,
+    "matched": 107,
+    "max": 2.21,
+    "errors": [],
+    "differences": []
+  },
+  {
+    "id": 202,
+    "states": 59,
+    "keyboard": 30,
+    "menuText": 30,
+    "matched": 64,
+    "max": 2.49,
+    "errors": [],
+    "differences": []
+  },
+  {
+    "id": 237,
+    "states": 59,
+    "keyboard": 30,
+    "menuText": 30,
+    "matched": 55,
+    "max": 2.12,
+    "errors": [],
+    "differences": []
+  }
+]

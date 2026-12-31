@@ -11546,6 +11546,7 @@ import React, {
 } from "react";
 import records from "./catalog.json";
 import { ProjectFolder } from "./folder";
+import { ChatWorkspace, OverviewCards } from "./chat-workspace";
 import { icons, countries } from "./assets";
 import { portrait, toast } from "./data";
 import { Avatar } from "./affectui-source/components/avatar-clean";
@@ -14645,8 +14646,8 @@ function ToolEditor({ item, current, flat }) {
     [edited, Edited] = state(false),
     [styleLabel, StyleLabel] = state("Text");
   const sheet = item.type === 3,
-    title = toolPages[item.type];
-  const [history, Stack] = state(() => [sheetData()]),
+    title = item.title || toolPages[item.type];
+  const [history, Stack] = state(() => [item.rows || sheetData()]),
     [step, Step] = state(0),
     [at, At] = state([1, 0]),
     [address, Address] = state("A2"),
@@ -14684,7 +14685,7 @@ function ToolEditor({ item, current, flat }) {
         "Number format",
         "Sort A to Z by " + col,
         "Sort Z to A by " + col,
-        "Rows and columns",
+        ...(item.rows ? ["Insert row above", "Insert column left", "Delete"] : ["Rows and columns"]),
       ]
     : [
         "Undo",
@@ -14697,7 +14698,7 @@ function ToolEditor({ item, current, flat }) {
         "More formatting",
       ];
   const icons = sheet
-    ? [Undo02Icon, Redo02Icon, TextBoldIcon, TextFontIcon, SortByUp01Icon, SortByDown01Icon, Table01Icon]
+    ? [Undo02Icon, Redo02Icon, TextBoldIcon, TextFontIcon, SortByUp01Icon, SortByDown01Icon, Table01Icon, Table01Icon, Delete02Icon]
     : [Undo02Icon, Redo02Icon, TextIcon, TextBoldIcon, TextItalicIcon, TextUnderlineIcon, Link01Icon, MoreHorizontalIcon];
   const opts = {
     "Block style": ["Text", "Heading 1", "Heading 2", "Heading 3", "Quote"],
@@ -14710,6 +14711,7 @@ function ToolEditor({ item, current, flat }) {
       "Clear formatting",
     ].map(workspaceShortcut),
     "Number format": ["General", "Number", "Percent", "Currency"],
+    Delete: ["Delete row", "Delete column"],
     "Rows and columns": [
       "Insert row above",
       "Insert column left",
@@ -15142,6 +15144,7 @@ function ToolEditor({ item, current, flat }) {
   }
   function run(j) {
     const name = controls[j];
+    if (item.rows && (j === 6 || j === 7)) return changeGrid(j - 6);
     if (opts[name] || name === "Link") {
       linkFromEditor.current = false;
       if (name === "Link")
@@ -15212,7 +15215,7 @@ function ToolEditor({ item, current, flat }) {
     if (menu === "Number format") {
       rangeEdit(b => b.fmt = label, label + " format");
       table.current?.focus({preventScroll:true});
-    } else changeGrid(j);
+    } else changeGrid(menu === "Delete" ? j + 2 : j);
   }
   function changeGrid(j, after = false) {
     const insert = j < 2, axis = j % 2;
@@ -15550,7 +15553,7 @@ function ToolEditor({ item, current, flat }) {
             }}
             onKeyDown={editorKey}
           >
-            {item.type === 1 ? (
+            {item.content || (item.type === 1 ? (
               <>
                 <h1>Design tokens – naming guide</h1>
                 <p>
@@ -15583,7 +15586,7 @@ function ToolEditor({ item, current, flat }) {
                   ))}
                 </ul>
               </>
-            )}
+            ))}
           </div>
           <small className="wtCount">
             {summary}
@@ -20231,7 +20234,7 @@ function GuidePanel({ reset }: { reset: () => void }) {
   );
 }
 
-function AssistantLanding() {
+function AssistantLanding({overview = false}) {
   const options = [
     "Company knowledge",
     "Create document",
@@ -20357,7 +20360,7 @@ function AssistantLanding() {
   return (
     <div className={"home269" + (started ? " homeThread" : "")}>
       {!started ? (
-        <h2>Good {greeting}! What's next on your list?</h2>
+        overview ? <h2 className="cwBrand"><i className="railBrand" />affectUI</h2> : <h2>Good {greeting}! What's next on your list?</h2>
       ) : (
         <div className="homeHistory" ref={panel}>
           {items.map((s, j) => {
@@ -20420,7 +20423,8 @@ function AssistantLanding() {
         screen={236}
         replied={started}
       />
-      {!started && (
+      {!started && overview && <OverviewCards Glyph={G} />}
+      {!started && !overview && (
         <div className="homeQuick">
           {options.map((s, j) => (
             <button key={s} onClick={() => run(s)}>
@@ -23677,6 +23681,18 @@ function Screen({ i }) {
         )} />
       </R>
     );
+  if ([200, 201, 202, 237].includes(i) && i === page) {
+    const rail = <WorkspaceRail i={i} page={page} narrow={narrow} N={N} theme={theme} Theme={Theme} P={P} />;
+    return (
+      <R c={"xdesktop wtLayout layout236 cwLayout layout" + i +
+        (theme === 2 ? " insideDark" : theme === 1 ? " insideLight" : "")}
+        onKeyDown={e => { if (e.key === "Escape") e.stopPropagation(); }}>
+        {i === 237 ? <PanelDemo i={i} rail={rail} /> :
+          <ChatWorkspace id={i} rail={rail} Composer={Composer} ToolEditor={ToolEditor}
+            ToolStart={ToolStart} ResizeHandle={ResizeHandle} Glyph={G} />}
+      </R>
+    );
+  }
   if ((shell || i === 236) && i === page)
     return (
       <R
@@ -41692,7 +41708,7 @@ function ResizeHandle({
   function key(e) {
     if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
       e.preventDefault();
-      const step = home
+      const step = home && !workspace
         ? e.shiftKey
           ? 42
           : 14
@@ -41766,10 +41782,10 @@ function usesSharedRail(i) {
 }
 function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, selectFolder }) {
   const demoShell = (i >= 232 && i <= 235) || i === 243;
-  const chatList = [226, 227, 228, 229, 230, 236].includes(i);
+  const chatList = [200, 201, 202, 226, 227, 228, 229, 230, 236, 237].includes(i);
   const settingsPage = i >= 256 && i <= 264;
   const sharedRail = usesSharedRail(i);
-  const sharedMenus = sharedRail || demoShell;
+  const sharedMenus = sharedRail || demoShell || i === 201;
   const accountDelay = useRef(null),
     fullAccount = sharedMenus,
     teamRail = i === 225,
@@ -41779,13 +41795,13 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
     connect = chatList,
     restoreItem = useRef("");
   const [order, sortChats] = state(
-      i === 236
+      i === 236 || i === 237
         ? [0, 3, 4, 8, 9, 10, 11, 12, 13]
         : [2, 3, 4, 8, 9, 10, 11, 12, 13],
     ),
     [parents, reparent] = state({
       0: chatList ? 1 : undefined,
-      2: i === 229 ? undefined : 1,
+      2: i === 229 || i === 202 ? undefined : 1,
       3: 1,
       4: 1,
       10: 5,
@@ -41795,7 +41811,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
     });
   const projects = i === 201,
     projectIds = [1, 5, 6, 7],
-    members = connect
+    members = connect && !projects
       ? projectIds.map((p) => order.filter((j) => parents[j] === p))
       : [[2, 3, 4], [], [10], [11, 12]];
   const [project, Project] = state("All projects"),
@@ -41810,9 +41826,11 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
     [star, F] = state([0]),
     [threads, D] = state(
       split(
-        connect
+        connect && !projects
           ? "Q3 launch messaging|Q3 Campaign|" +
-              (i === 226 ? "Board report"
+              (i === 200 ? "Follow-up after sales calls"
+                : i === 202 ? "Generate on-brand creative"
+                : i === 226 ? "Board report"
                 : i === 230 ? "Weekly content posts"
                 : i === 228
                 ? "Q3 revenue review"
@@ -41825,9 +41843,9 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
             : "Q3 launch messaging|Q3 Campaign|Follow-up after sales calls|Ad hooks for the linen overshirt|Q3 budget split by channel|Brand assets|Hiring|Research|Onboarding email draft|August content calendar",
       ),
     ),
-    [active, A] = state(projects || (i >= 226 && i <= 230) ? 2 : -1);
+    [active, A] = state(projects || (i >= 226 && i <= 230) || i === 200 || i === 202 ? 2 : -1);
   const settingsRail =
-    sharedRail ||
+    projects || sharedRail ||
     i === 225 ||
     (demoShell && ["Workspace", "Switch workspace", "Search"].includes(menu)) ||
     (fullAccount &&
@@ -41844,9 +41862,9 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
   );
   const [archived, Archive] = state([]),
     [sections, Sections] = state({}),
-    [unread, Unread] = state(chatList ? [3] : []),
+    [unread, Unread] = state(analytics || (chatList && !projects) ? [3] : []),
     [folders, Fold] = state(
-      connect
+      connect && !projects
         ? ["Q3 Campaign"]
         : projects
           ? ["Summer collection"]
@@ -42738,6 +42756,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
             <V c="projectStrip">
               <B
                 c="flat"
+                id={panel + "-team"}
                 aria-label="affectui"
                 aria-haspopup="menu"
                 aria-expanded={menu === "Workspace"}
@@ -42762,6 +42781,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
               )}
               <B
                 c="flat"
+                id={panel + "-account"}
                 aria-label="Alex Morgan"
                 aria-haspopup="menu"
                 aria-expanded={menu === "Account"}
@@ -42770,7 +42790,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
                 AM
               </B>
             </V>
-            <R>
+            <R c="cwProjectHeader">
               <B
                 c="flat grow"
                 aria-haspopup="menu"
@@ -42797,35 +42817,31 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
               New chat
             </B>
             {project === "All projects" && star.length > 0 && (
-              <small>Pinned</small>
+              <div className="railSet" role="group" aria-label="Pinned">
+                <small className="hr">Pinned</small>
+                {star.map(projectRow)}
+              </div>
             )}
-            {star.map((j) =>
-              project === "All projects" || (j === 0 && project === "Brand")
-                ? projectRow(j)
-                : null,
-            )}
-            <small>Projects</small>
-            {projectIds.map((j, k) =>
-              project !== "All projects" && project !== threads[j] ? null : (
-                <React.Fragment key={j}>
-                  {projectRow(j)}
-                  {folders.includes(threads[j]) && (
-                    <V s={{ paddingLeft: 16, gap: 1 }}>
-                      {members[k].length ? (
-                        members[k].map((m) => projectRow(m))
-                      ) : (
-                        <small>No chats yet</small>
-                      )}
-                    </V>
-                  )}
-                </React.Fragment>
-              ),
-            )}
+            <div className="railSet" role="group" aria-label="Projects">
+              <small className="hr">Projects</small>
+              {projectIds.map((j,k) =>
+                project !== "All projects" && project !== threads[j] ? null : (
+                  <React.Fragment key={j}>
+                    {!star.includes(j) && projectRow(j)}
+                    {folders.includes(threads[j]) && (
+                      members[k].length
+                        ? members[k].filter(m => !star.includes(m)).map(projectRow)
+                        : <small>No chats yet</small>
+                    )}
+                  </React.Fragment>
+                ),
+              )}
+            </div>
             {project === "All projects" && (
-              <>
-                <small>Chats</small>
-                {[8, 9].map((j) => projectRow(j))}
-              </>
+              <div className="railSet" role="group" aria-label="Chats">
+                <small className="hr">Chats</small>
+                {[8, 9].filter(j => !star.includes(j)).map(projectRow)}
+              </div>
             )}
           </>
         )}
@@ -49421,11 +49437,11 @@ function ToolStart({ item, change, pane }) {
       </div>
       <small>Suggested</small>
       <div className="wtList">
-        {toolSuggestions.map(([a, b, c], k) => (
+        {(item.suggestions || toolSuggestions).map(([a, b, c], k) => (
           <button
             key={b}
-            aria-label={a + " " + b + " " + c}
-            onClick={() => k && change({ type: k })}
+            aria-label={(a ? a + " " : "") + b + " " + c}
+            onClick={() => (item.suggestions || k) && change({ type: k })}
           >
             <i>{a}</i>
             <div>
@@ -49439,7 +49455,7 @@ function ToolStart({ item, change, pane }) {
   );
 }
 function ToolPanel({ open, setOpen, width, W, i, back, toggle, tip, hover }) {
-  const shell = i >= 232 && i <= 235;
+  const shell = i >= 232 && i <= 237;
   const workspace = useId();
   const pane = key => ({
     role: "tabpanel",
@@ -49838,8 +49854,8 @@ function ShellGuide({ collapsed = false }) {
   );
 }
 function PanelDemo({ i, rail }) {
-  const [open, SetOpen] = state(i !== 236),
-    [width, W] = state(i === 236 ? 322 : 360);
+  const [open, SetOpen] = state(i !== 236 && i !== 237),
+    [width, W] = state(360);
   const [tip, Tip] = state(""),
     back = useRef(null),
     delay = useRef(null),
@@ -49882,8 +49898,8 @@ function PanelDemo({ i, rail }) {
       {rail}
       <div className="wtMain">
         {i === 232 && <div style={{ height: 43 }} />}
-        {i === 236 ? (
-          <AssistantLanding />
+        {i === 236 || i === 237 ? (
+          <AssistantLanding overview={i === 237} />
         ) : (
           <div className="wtCenter">
             <i>
