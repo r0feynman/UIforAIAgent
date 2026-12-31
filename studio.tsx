@@ -12065,7 +12065,7 @@ function Frame({ index, clean, big }) {
     rail = big && [1, 4, 12, 14, 17].includes(index),
     el = useRef(null),
     inner = useRef(null);
-  const base = index>=97&&index<=104?894:index>=89&&index<=94?894:[81,83,85,86,87].includes(index)?894:[73,74,76,80].includes(index)?894:index===69 ? 636 : index===70 ? 656 : index===72 ? 796 : index===66 ? 456 : rail ? 760 : index>=20&&index<=30 ? 894 : [
+  const base = index>=97&&index<=112?894:index>=89&&index<=94?894:[81,83,85,86,87].includes(index)?894:[73,74,76,80].includes(index)?894:index===69 ? 636 : index===70 ? 656 : index===72 ? 796 : index===66 ? 456 : rail ? 760 : index>=20&&index<=30 ? 894 : [
     32, 33, 34, 35, 36, 39, 40, 43, 45, 46, 47, 49, 50, 51,
     0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 15, 18, 19, 31, 37, 38, 41, 42, 44, 48,
     52, 53, 54, 55, 56, 57, 59, 60, 65, 67, 68, 71, 75, 77, 78, 79, 82, 84, 88, 96, 116,
@@ -12200,7 +12200,9 @@ import { AgentsTrace } from "./agents-trace";
 import {ConflictRadar,Confidence,WebAssistant,CommitTrail,CommandPalette} from "./examples/agent-widgets";
 import {DataGrid,RunCost,CriticalPath,ContextMap,ContextWindow,ContextRelay} from "./examples/context-widgets";
 import {Delegate,DiffChart,Upload,Research,DecisionTree,RefundRules,Triage} from "./examples/decision-demos";
+import {ExperimentPreview} from "./examples/experiment-widgets";
 export function Preview({ i, clean = true }) {
+  if (i>=105&&i<=112) return <ExperimentPreview id={i}/>;
   if(i===97||i===98)return <Triage pipeline={i===98}/>;
   if(i===102)return <Delegate/>;
   if(i===103)return <DiffChart/>;

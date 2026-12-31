@@ -1,0 +1,1053 @@
+.xu .ew {
+  position: relative;
+  margin: auto;
+  font: 400 13px/1.45 Inter;
+  letter-spacing: 0;
+  color: var(--ink);
+  --edge: #8882;
+  --tint: #8881;
+  --muted: #888;
+}
+.xu .ew button,
+.xu .ew input {
+  border: 0;
+  box-shadow: none;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border-radius: 6px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+.xu .ew button {
+  cursor: pointer;
+}
+.xu .ew button:hover {
+  background: var(--tint);
+}
+.xu .ew button:focus-visible {
+  outline: 2px solid #57a7ff;
+}
+.xu .ew button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+.xu .ew .ewCard,
+.xu .ewCard {
+  background: var(--card);
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 1px var(--edge),
+    0 1px 2px #8881;
+}
+.xu .ew small {
+  font-size: 12px;
+  color: #8b8b8b;
+}
+.xu .ew b {
+  font-weight: 500;
+}
+.xu .ew header,
+.xu .ew footer {
+  display: flex;
+  align-items: center;
+}
+.xu .ew button:before,
+.xu .ew .icon:before {
+  content: attr(data-icon);
+  margin-right: 6px;
+}
+.xu .ew button:not([data-icon]):before {
+  display: none;
+}
+.xu .ewExperiment {
+  width: 340px;
+  top: -15px;
+  transition: height 0.25s;
+}
+.xu .ewExperiment > button {
+  width: 100%;
+  height: 64px;
+  padding: 12px;
+  text-align: left;
+  gap: 10px;
+}
+.xu .ewExperiment > button div {
+  display: flex;
+  gap: 3px;
+  padding: 6px;
+  align-items: flex-end;
+  background: #8881;
+  width: 36px;
+  height: 36px;
+  border-radius: 7px;
+  cursor: default;
+}
+.xu .ewExperiment > button div span {
+  width: 6px;
+  border-radius: 2px;
+  cursor: pointer;
+}
+.xu .ewExperiment em {
+  background: #17b7590f;
+  color: #009342;
+  font: 500 12px/20px Inter;
+  border-radius: 5px;
+  padding: 2px 6px;
+  margin-left: auto;
+}
+.xu .ewExperiment [aria-label="Metric"] {
+  display: flex;
+  margin: -3px 9px 5px;
+  height: 34px;
+  padding: 3px;
+  gap: 4px;
+}
+.xu .ewExperiment [aria-label="Metric"] button {
+  padding: 0 10px;
+  box-shadow: inset 0 0 0 1px #8882;
+  color: #666;
+  font-weight: 500;
+}
+.xu .ewExperiment [aria-checked="true"] {
+  background: #8882;
+  color: var(--ink) !important;
+}
+.xu .ewExperiment [aria-label="Winner"] {
+  margin: 0 12px 10px;
+  height: 136px;
+}
+.xu .ewExperiment [aria-label="Winner"] button {
+  position: relative;
+  left: -6px;
+  width: 328px;
+  height: 44px;
+  margin-bottom: 2px;
+  padding: 0 6px 10px;
+  gap: 8px;
+}
+.xu .ewExperiment i {
+  width: 20px;
+  font: 500 11px/20px Inter;
+  border-radius: 5px;
+}
+.xu .ewExperiment [aria-label="Winner"] b {
+  margin-left: auto;
+}
+.xu .ewExperiment [aria-label="Winner"] em {
+  margin: 0;
+  padding: 0 6px;
+  font-size: 11px;
+  min-width: 50px;
+}
+.xu .ewExperiment u {
+  position: absolute;
+  bottom: 8px;
+  left: 34px;
+  right: 6px;
+  height: 3px;
+  border-radius: 2px;
+  background: #8882;
+}
+.xu .ewExperiment u span {
+  display: block;
+  height: 3px;
+  border-radius: 2px;
+  transition: width 0.25s;
+}
+.xu .ewExperiment footer {
+  height: 44px;
+  padding: 0 12px;
+  border-top: 1px solid #8882;
+  color: #888;
+  font-size: 12px;
+}
+.xu .ewExperiment footer button,
+.xu .ew .ewBlack {
+  background: var(--ink);
+  color: var(--card);
+  margin-left: auto;
+  height: 28px;
+  padding: 0 10px;
+  font: 500 12px Inter;
+}
+
+.xu .ewExtract {
+  width: 1196px;
+  min-width: 1196px;
+  height: 524px;
+  top: -29px;
+  left: -169px;
+  transform: scale(0.63);
+  font-size: 12px;
+}
+.xu .ewExtract > header {
+  justify-content: center;
+  gap: 6px;
+}
+.xu .ewExtract > header button {
+  height: 40px;
+  background: #8882;
+  border-radius: 10px;
+  font-weight: 500;
+}
+.xu .ewExtract > header [aria-pressed="true"] {
+  background: var(--card);
+  box-shadow: 0 1px 5px #8883;
+}
+.xu .ewExtract > .ewCard {
+  position: absolute;
+  padding: 12px;
+}
+.xu .ewExtract small {
+  display: block;
+}
+.xu .ewExtract em {
+  margin-left: auto;
+  font: 500 11px/18px Inter;
+  background: #8882;
+  border-radius: 4px;
+  padding: 0 6px;
+  color: #777;
+}
+.xu .ewExtract article,
+.xu .ewExtract ul {
+  margin: 8px 0 0;
+  padding: 10px;
+  background: #8881;
+  border-radius: 8px;
+  color: #555;
+}
+.xu .ewExtract p {
+  margin: 10px 0;
+  line-height: 1.7;
+}
+.xu .ewExtract mark {
+  background: #8aceffaa;
+}
+.xu .ewExtract s {
+  text-decoration-color: red;
+  color: #aaa;
+}
+.xu .ewSource {
+  top: 101px;
+  width: 416px;
+  left: 0;
+}
+.xu .ewExtract .ewFields {
+  left: 466px;
+  top: 58px;
+  width: 362px;
+  padding: 6px;
+}
+.xu .ewFields header {
+  height: 50px;
+  padding: 0 6px;
+}
+.xu .ewExtract .ewFields button {
+  margin: 0 auto 2px;
+  width: 347px;
+  height: 34px;
+  justify-content: start;
+  padding: 0 10px;
+  gap: 8px;
+  background: #8881;
+}
+.xu .ewFields b {
+  margin-left: auto;
+}
+.xu .ewFields i {
+  margin-left: auto;
+  width: 64px;
+  height: 8px;
+  border-radius: 6px;
+  background: #8883;
+}
+.xu .ewExtract code {
+  font: 11px monospace;
+  background: #8882;
+  padding: 3px 6px;
+  border-radius: 4px;
+}
+.xu .ewExtract .ewFields .selected {
+  background: var(--card);
+  box-shadow: 0 1px 5px #8885;
+}
+.xu .ewFields .selected code {
+  color: #098aff;
+  background: #058aff11;
+}
+.xu .ewDetail {
+  width: 320px;
+  left: 876px;
+  top: 104px;
+}
+.xu .ewDetail:before,
+.xu .ewFields:before {
+  content: "";
+  position: absolute;
+  width: 50px;
+  left: -49px;
+  top: 25px;
+  border-top: 2px solid #60adff;
+}
+.xu .ewFields:before {
+  height: 54px;
+  top: 104px;
+  border-radius: 0 0 40px;
+  border: 0;
+  border-right: 2px solid #60adff;
+  border-bottom: 2px solid #60adff;
+}
+.xu .ewDetail h3 {
+  font: 500 18px/24px monospace;
+  margin: 12px 0 14px;
+}
+.xu .ewDetail footer {
+  gap: 6px;
+  margin-top: 10px;
+}
+.xu .ewDetail footer button {
+  height: 28px;
+  width: 145px;
+  box-shadow: 0 0 0 1px #8883;
+}
+.xu .ewDetail article {
+  min-height: 70px;
+}
+.xu .ewDetail article p {
+  margin: 6px 0 0;
+}
+.xu .ewDetail input:not([type="radio"]) {
+  height: 30px;
+  width: 100%;
+  outline: 1px solid #46adff;
+  margin-bottom: 8px;
+}
+.xu .ewDetail input[type="radio"] {
+  appearance: auto;
+  display: inline;
+}
+.xu .ewExtract > section {
+  width: 720px;
+  top: 396px;
+  left: 238px;
+}
+.xu .ewExtract ul {
+  height: 60px;
+  overflow: auto;
+  padding: 2px 10px;
+  list-style: none;
+}
+.xu .ewExtract li {
+  line-height: 28px;
+}
+.xu .ewExtract li small {
+  float: right;
+}
+.xu .ewFallback {
+  width: 740px;
+  height: 352px;
+  top: 6px;
+}
+.xu .ewFallback header {
+  height: 16px;
+  padding: 0 2px;
+  margin-bottom: 16px;
+}
+.xu .ewFallback [role="status"] {
+  height: 16px;
+  display: flex;
+  margin-left: auto;
+  width: 219px;
+  justify-content: space-between;
+  font: 12px/16px Inter;
+}
+.xu .ewFallback [role="status"] span {
+  color: #888;
+  border-right: 1px solid #8882;
+  padding-right: 12px;
+}
+.xu .ewFallback main {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  padding: 0 16px;
+  background: radial-gradient(#8882 1px, transparent 1px) 6px 6px/12px 12px;
+  height: 314px;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px #8882;
+}
+.xu .ewFallback svg {
+  position: absolute;
+  left: 0;
+  pointer-events: none;
+}
+.xu .ewFallback main > div {
+  width: 140px;
+  height: 52px;
+  padding: 9px 0 0 40px;
+  position: relative;
+}
+.xu .ewFallback main > div:before {
+  content: "↝";
+  position: absolute;
+  left: 8px;
+  color: #4495f5;
+  font-size: 19px;
+}
+.xu .ewFallback small {
+  display: block;
+  font: 10px monospace;
+}
+.xu .ewFallback ol {
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+.xu .ewFallback li {
+  width: 332px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px 10px;
+  position: relative;
+  font: 11px/16px Inter;
+  color: #888;
+}
+.xu .ewFallback li div {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px #8882;
+}
+.xu .ewFallback li div:before {
+  content: "✳";
+  color: #888;
+  font-size: 18px;
+}
+.xu .ewFallback li i {
+  font: 10px Inter;
+}
+.xu .ewFallback li b {
+  color: var(--ink);
+  font-size: 13px;
+}
+.xu .ewFallback li section:last-of-type {
+  margin-left: auto;
+  text-align: right;
+}
+.xu .ewFallback .trying {
+  outline: 1px solid #8dbaff;
+}
+.xu .ewFallback u {
+  left: 46px;
+  right: 12px;
+  position: absolute;
+  bottom: 7px;
+  background: #8881;
+  height: 5px;
+  mask: repeating-linear-gradient(to right, black 0 5px, transparent 5px 7px);
+}
+.xu .ewFallback u span {
+  background: #4698fa;
+  display: block;
+  height: 100%;
+}
+
+.xu .ewHidden {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+.xu .ewFan {
+  width: 756px;
+  height: 190px;
+}
+.xu .ewFan header {
+  height: 20px;
+  margin: 0 0 16px;
+  color: #888;
+}
+.xu .ewFan b {
+  color: var(--ink);
+}
+.xu .ewFan section {
+  position: relative;
+  padding: 14px 10px 11px;
+  height: 154px;
+}
+.xu .ewFan [aria-label^="240"] {
+  display: grid;
+  width: 728px;
+  height: 96px;
+  margin: auto;
+  padding: 2px;
+  grid-template-columns: repeat(45, 12px);
+  gap: 4px;
+  justify-content: space-between;
+}
+.xu .ewFan [aria-label^="240"] span {
+  width: 12px;
+  height: 12px;
+  border: 1px solid;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background 0.28s;
+}
+@keyframes ewBusy {
+  50% {
+    transform: scale(0.9);
+    opacity: 0.65;
+  }
+}
+.xu .ewFan .running {
+  animation: ewBusy 1s infinite;
+}
+.xu .ewFan footer {
+  margin-top: 9px;
+  justify-content: space-between;
+}
+.xu .ewFan footer [role="group"] {
+  display: flex;
+  gap: 2px;
+}
+.xu .ewFan button {
+  font-size: 12px;
+  height: 24px;
+  padding: 0 5px;
+  gap: 6px;
+  white-space: nowrap;
+}
+.xu .ewFan button[aria-pressed="true"] {
+  background: #8882;
+}
+.xu .ewFan button i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  border: 1px solid;
+}
+.xu .ewFan article {
+  position: absolute;
+  padding: 10px 12px;
+  pointer-events: none;
+  font-size: 12px;
+}
+.xu .ewMemory {
+  width: 680px;
+  padding: 16px;
+  transition: height 0.3s;
+}
+.xu .ewMemory header {
+  color: #888;
+  font-size: 12px;
+  line-height: 18px;
+  margin-bottom: 2px;
+}
+.xu .ewMemory > header {
+  height: 18px;
+  margin-bottom: 10px;
+}
+.xu .ewMemory > header b {
+  margin-left: auto;
+  width: 278px;
+}
+.xu .ewMemory > div {
+  position: relative;
+  transition: height 0.35s;
+}
+.xu .ewMemory section {
+  width: 278px;
+  height: 60px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  padding: 9px 12px;
+  background: #8881;
+  animation: ewAppear 0.35s ease;
+}
+.xu .ewMemory section header b {
+  color: var(--ink);
+}
+.xu .ewMemory aside {
+  position: absolute;
+  right: 0;
+  transition: top 0.35s;
+}
+.xu .ewMemory aside section {
+  background: var(--card);
+}
+.xu .ewMemory svg {
+  position: absolute;
+  overflow: visible;
+  left: 276px;
+  top: 0;
+}
+.xu .ewMemory small {
+  margin-left: auto;
+}
+.xu .ewMemory em {
+  background: #3b89ff22;
+  color: #3a86ff;
+  padding: 0 5px;
+  border-radius: 4px;
+  font: 500 11px/18px Inter;
+}
+.xu .ewMemory aside section:nth-child(2) em {
+  color: #9963ff;
+  background: #ac88ff33;
+}
+.xu .ewMemory button {
+  margin-left: auto;
+  padding: 3px 9px;
+  color: var(--ink);
+  border: 1px solid #8883;
+}
+@keyframes ewAppear {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.xu .ewFlow {
+  width: 620px;
+  height: 492px;
+}
+.xu .ewFlow > header {
+  height: 32px;
+  margin-bottom: 4px;
+}
+.xu .ewFlow > header button {
+  width: 86px;
+}
+.xu .ewFlow small {
+  font-size: 12px;
+  color: #888;
+}
+.xu .ewFlow [role="group"] {
+  width: 620px;
+  height: 420px;
+  overflow: auto;
+  scrollbar-width: none;
+  padding-top: 24px;
+}
+.xu .ewFlow section {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+}
+.xu .ewLane {
+  width: 256px;
+  text-align: center;
+  position: relative;
+}
+.xu .ewLane:first-child:not(section > *) {
+  margin: auto;
+}
+.xu .ewLane:before {
+  content: "";
+  width: 1px;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  position: absolute;
+  background: #66b3fe;
+}
+.xu .ewLane > small {
+  position: relative;
+  display: block;
+  height: 14px;
+  background: var(--card);
+  font: 11px/14px Inter;
+}
+.xu .ewFlow .ewUnit {
+  position: relative;
+  height: 140px;
+}
+.xu .ewFlow .ewNode {
+  position: relative;
+  display: block;
+  width: 256px;
+  height: 92px;
+  padding: 10px;
+  text-align: left;
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--card);
+}
+.xu .ewFlow .ewNode:hover,
+.xu .ewFlow .ewNode[aria-pressed="true"] {
+  outline: 1px solid #61afff;
+}
+.xu .ewNode header {
+  height: 30px;
+  align-items: start;
+}
+.xu .ewNode header:before {
+  content: "⠿";
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px #8882;
+  text-align: center;
+  width: 24px;
+  margin: 2px 8px 0 0;
+  font: 15px/24px Inter;
+  color: #267fea;
+}
+.xu .ewNode header b {
+  line-height: 16px;
+}
+.xu .ewNode header small {
+  display: block;
+  font: 11px/14px Inter;
+}
+.xu .ewNode em {
+  font: 500 11px/18px Inter;
+  border-radius: 4px;
+  background: #8882;
+  color: #555;
+  padding: 0 6px;
+  margin-left: auto;
+}
+.xu .ewNode > div {
+  font: 12px/16px Inter;
+  color: #666;
+  margin-top: 6px;
+}
+.xu .ewNode > small {
+  position: absolute;
+  right: 10px;
+  bottom: 9px;
+  font: 11px Inter;
+}
+.xu .ewNode aside {
+  position: relative;
+  width: 206px;
+  border-radius: 2px;
+  height: 3px;
+  background: #8882;
+  margin-top: 12px;
+}
+.xu .ewNode u {
+  display: block;
+  height: 3px;
+  background: #17b272;
+  transition: width 0.1s;
+}
+.xu .ewFlow .ewPlus {
+  position: relative;
+  display: flex;
+  width: 20px;
+  height: 20px;
+  margin: 14px auto;
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: 0 0 0 1px #8882;
+  color: #aaa;
+}
+.xu .ewFlow footer {
+  height: 32px;
+  margin-top: 4px;
+  color: #888;
+  font-size: 12px;
+  gap: 8px;
+}
+.xu .ewFlow .ewRemove {
+  position: absolute;
+  right: -10px;
+  top: -10px;
+  background: var(--card);
+  width: 20px;
+  height: 20px;
+}
+.xu .ewFlow article {
+  position: absolute;
+  width: 220px;
+  padding: 6px;
+  z-index: 2;
+}
+.xu .ewFlow article button {
+  display: block;
+  height: 40px;
+  text-align: left;
+  width: 100%;
+  padding: 0 10px;
+}
+.xu .ewFlow article small {
+  display: block;
+  font-size: 11px;
+}
+
+.xu .ewFunnel {
+  width: 520px;
+  height: 513px;
+  padding: 14.5px 8px;
+}
+.xu .ewFunnel > header {
+  height: 22px;
+  padding: 0 8px;
+  gap: 8px;
+  margin-bottom: 11px;
+}
+.xu .ewFunnel em {
+  font: 500 11px Inter;
+  padding: 4px 7px;
+  background: #8881;
+  border-radius: 5px;
+}
+.xu .ewFunnel small {
+  font: 11px/15px Inter;
+  color: #888;
+  display: block;
+}
+.xu .ewFunnel header > small {
+  margin-left: auto;
+}
+.xu .ewFunnel [role="radiogroup"] {
+  display: flex;
+  gap: 2px;
+}
+.xu .ewFunnel [role="radio"] {
+  font: 500 11px Inter;
+  height: 22px;
+}
+.xu .ewFunnel [aria-checked="true"],
+.xu .ewFunnel [aria-selected="true"] {
+  background: #8882;
+}
+.xu .ewFunnel [role="option"] {
+  width: 504px;
+  position: relative;
+  height: 40px;
+  justify-content: start;
+  text-align: left;
+  font: 12px/16px Inter;
+  padding: 0 8px;
+}
+.xu .ewFunnel i:before {
+  content: "◈";
+  margin-right: 8px;
+}
+.xu .ewFunnel [role="option"] div:last-child {
+  margin-left: auto;
+  text-align: right;
+}
+.xu .ewFunnel aside {
+  position: absolute;
+  left: 62%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  height: 16px;
+  border-radius: 4px;
+}
+.xu .ewFunnel u {
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  box-shadow: 0 0 0 1px #318eff22;
+}
+.xu .ewFunnel u span {
+  width: 34px;
+  height: 10px;
+  border-radius: 4px;
+  background: #9163fa44;
+}
+.xu .ewFunnel section {
+  margin: 10px 8px 0;
+  border-top: 1px solid #8882;
+  height: 199px;
+}
+.xu .ewFunnel section header {
+  height: 42px;
+}
+.xu .ewFunnel section header small {
+  margin: 0;
+}
+.xu .ewFunnel article {
+  height: 48px;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  animation: ewAppear 0.2s;
+}
+.xu .ewFunnel article i {
+  width: 32px;
+  font-size: 16px;
+}
+.xu .ewFunnel article code {
+  font: 11px/18px monospace;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 338px;
+}
+.xu .ewFunnel article button,
+.xu .ewFunnel article > b,
+.xu .ewFunnel article > small {
+  margin-left: auto;
+}
+.xu .ewFunnel article button {
+  width: 81px;
+  height: 24px;
+  font: 500 12px Inter;
+  box-shadow: 0 0 0 1px #8882;
+}
+.xu .ewRelay {
+  width: 400px;
+  height: 408px;
+  padding: 15px 16px;
+}
+.xu .ewRelay small {
+  font: 12px/16px Inter;
+  color: #888;
+}
+.xu .ewRelay header small,
+.xu .ewRelay button[aria-label="Close"],
+.xu .ewRelay li small {
+  margin-left: auto;
+}
+.xu .ewRelay [role="group"] {
+  position: absolute;
+  top: 82px;
+  left: 8px;
+  display: flex;
+}
+.xu .ewRelay [role="group"]:before {
+  position: absolute;
+  content: "";
+  height: 2px;
+  background: #8883;
+  left: 48px;
+  right: 48px;
+  top: 18px;
+}
+.xu .ewRelay [role="group"] button {
+  position: relative;
+  width: 96px;
+  height: 80px;
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+}
+.xu .ewRelay i {
+  display: grid;
+  place-items: center;
+  background: var(--card);
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px #8882;
+  margin-bottom: 8px;
+  height: 38px;
+  width: 38px;
+  color: #888;
+}
+.xu .ewRelay i:before {
+  content: "⠿";
+  font: 16px Inter;
+}
+.xu .ewRelay .working {
+  color: #4187ff;
+  opacity: 1;
+  animation: ewBusy 1s infinite;
+}
+.xu .ewRelay .done:before {
+  content: "✓";
+  color: #2db76f;
+}
+.xu .ewRelay ol {
+  position: absolute;
+  top: 196px;
+  left: 0;
+  width: 100%;
+  height: 160px;
+  overflow: auto;
+  list-style: none;
+  padding: 0 16px;
+  margin: 0;
+  scrollbar-width: none;
+}
+.xu .ewRelay li {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  color: #666;
+  animation: ewAppear 0.24s;
+}
+.xu .ewRelay li:before {
+  content: "⠿";
+  color: #aaa;
+  margin-right: 12px;
+}
+.xu .ewRelay article {
+  position: absolute;
+  z-index: 2;
+  top: 164px;
+  width: 310px;
+  left: 45px;
+  padding: 14px;
+  font-size: 12px;
+}
+.xu .ewRelay article small {
+  display: block;
+}
+.xu .ewRelay article header {
+  margin-bottom: 6px;
+  color: #888;
+}
+.xu .ewRelay footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-top: 1px solid #8882;
+  height: 44px;
+  padding: 0 8px 0 16px;
+  gap: 4px;
+}
+.xu .ewRelay footer button:first-of-type {
+  margin-left: auto;
+  width: 28px;
+  height: 28px;
+}
+.xu .ewRelay footer button:last-child {
+  width: 76px;
+  height: 28px;
+  box-shadow: 0 0 0 1px #8882;
+  font-weight: 500;
+}
+
+.xu .ewFlow section {
+  margin-top: -14px;
+}
+.xu .ewFlow section > .ewLane > .ewPlus {
+  margin-bottom: 8px;
+}
+.xu .ewFlow section .ewUnit:last-child .ewPlus {
+  margin-top: 20px;
+}
+.xu .ewFan .running {
+  animation: none;
+}
+.xu .ewFan .running:before {
+  display: block;
+  content: "";
+  background: #568cff22;
+  width: 100%;
+  height: 100%;
+  animation: ewBusy 1s infinite;
+}
+.xu .ewFlow > header button[aria-label="Stop"] {
+  width: 63.5px;
+}
