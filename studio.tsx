@@ -12072,7 +12072,7 @@ function Frame({ index, clean, big }) {
     rail = big && [1, 4, 12, 14, 17].includes(index),
     el = useRef(null),
     inner = useRef(null);
-  const base = index===69 ? 636 : index===70 ? 656 : index===72 ? 796 : index===66 ? 456 : rail ? 760 : [
+  const base = index===69 ? 636 : index===70 ? 656 : index===72 ? 796 : index===66 ? 456 : rail ? 760 : index>=20&&index<=26 ? 894 : [
     0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 15, 18, 19, 31, 37, 38, 41, 42, 44, 48,
     52, 53, 54, 59, 60, 65, 67, 68, 71, 75, 77, 78, 79, 82, 84, 88, 96, 116,
     121, 123, 128, 132, 135, 144, 145, 150, 151, 155, 162, 163, 166, 167, 168,
@@ -12193,7 +12193,9 @@ const compactIds = [
   32, 34, 36, 37, 38, 44, 56, 57, 58, 59, 66, 69, 80, 84, 105, 117, 118, 129,
   138, 152, 157,
 ];
+import { AgentsFirst } from "./agents-first";
 export function Preview({ i, clean = true }) {
+  if(i>=20&&i<=26)return <AgentsFirst i={i}/>;
   if (i === 123) return <MemoryMap />;
   if ([120,121,126].includes(i)) return <Analytics i={i}/>;
   if (i === 41) return <DevLoop />;

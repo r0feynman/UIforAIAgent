@@ -1,0 +1,1012 @@
+.xcomp .xu:has(> .afStage) {
+  padding: 0;
+}
+.detail .stage:has(.afStage) {
+  background: #fafafa;
+}
+.xu .afStage {
+  font:
+    13px/18px Inter,
+    sans-serif;
+  letter-spacing: 0;
+  display: grid;
+  place-items: center;
+  width: 894px;
+  color: #222;
+  position: relative;
+  & button,
+  & input {
+    font: inherit;
+    cursor: pointer;
+    color: inherit;
+    border: 0;
+    background: #f3f3f3;
+    padding: 0 9px;
+    border-radius: 6px;
+    height: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  & button:hover {
+    background: #eee;
+  }
+  & button:disabled {
+    opacity: 0.4;
+  }
+  & .afCard {
+    background: #fff;
+    border-radius: 13px;
+    box-shadow:
+      0 0 0 1px #00000009,
+      0 1px 2px #0001;
+  }
+  & header,
+  & footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  & header {
+    color: #919191;
+  }
+  & b {
+    color: #222;
+    font-weight: 500;
+  }
+  & small,
+  & time {
+    font: 12px/16px Inter;
+    color: #919191;
+  }
+  & header > small,
+  & footer > small {
+    margin-left: auto;
+  }
+  & a,
+  & em {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 7px;
+    background: #f2f2f2;
+    white-space: nowrap;
+    height: 22px;
+    border-radius: 6px;
+    gap: 5px;
+    vertical-align: middle;
+    font: 12px Inter;
+    color: #222;
+    text-decoration: none;
+  }
+  & [data-tone="green"] {
+    color: #008e35;
+    background: #e6f7e9;
+  }
+  & [data-tone="red"] {
+    color: #ed3925;
+    background: #feecec;
+  }
+  & [data-tone="blue"] {
+    color: #108af6;
+    background: #e1f2ff;
+  }
+  & i {
+    font-style: normal;
+  }
+  & .afMark {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    background: radial-gradient(circle, currentColor 1.6px, transparent 1.8px) 0
+      0/5px 5px;
+    flex: none;
+  }
+  & .afPoint {
+    position: absolute;
+    background: #76caff;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px white;
+  }
+  & .afActivity {
+    width: 560px;
+    position: absolute;
+    top: 93px;
+    left: 167px;
+    overflow: hidden;
+  }
+  & .afActivity header {
+    height: 41px;
+    padding: 6px 16px 0;
+  }
+  & .afActivity [role="region"] {
+    max-height: 440px;
+    padding: 0 16px 20px 68px;
+    overflow: auto;
+    scrollbar-width: none;
+  }
+  & .afActivity article {
+    position: relative;
+    padding: 2px 0;
+  }
+  & .afActivity article:before {
+    content: "";
+    position: absolute;
+    left: calc(-47px + var(--lane));
+    top: 0;
+    bottom: 0;
+    border-left: 1px solid #72bdff;
+  }
+  & .afActivity article > small {
+    height: 34px;
+    display: flex;
+    align-items: center;
+    margin-bottom: 0;
+  }
+  & .afActivity article > div {
+    height: 32px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #666;
+  }
+  & .afActivity .afPoint {
+    left: calc(-50px + var(--lane));
+  }
+  & .afActivity article:last-child .afPoint {
+    background: #008aff;
+    box-shadow: 0 0 0 4px #e1edff;
+  }
+  & .afActivity time {
+    margin-left: auto;
+  }
+  & .afActivity a:hover {
+    background: #dedede;
+  }
+  & .afActivity a i {
+    width: 13px;
+    text-align: center;
+    color: #222;
+  }
+  & .afActivity article p {
+    width: 415px;
+    background: #f5f5f5;
+    border-radius: 8px;
+    line-height: 20px;
+    padding: 8px 12px;
+    margin: 2px 0 8px;
+  }
+  & .afActivity article footer {
+    height: 32px;
+    gap: 6px;
+  }
+  & .afActivity button {
+    width: 72px;
+    font-size: 12px;
+  }
+  & .afActivity button:first-child {
+    background: black;
+    color: white;
+    width: 73px;
+  }
+  & .afCheck {
+    position: absolute;
+    top: 109px;
+    left: 207px;
+    width: 480px;
+  }
+  & .afCheck header {
+    height: 38px;
+    padding: 6px 16px 0;
+  }
+  & .afCheck ol {
+    margin: 0;
+    padding: 0 0 10px;
+  }
+  & .afCheck li {
+    height: 30px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 0 14px 0 37px;
+    gap: 7px;
+  }
+  & .afCheck li:not(:last-child) {
+    cursor: pointer;
+  }
+  & .afCheck li[data-left="true"] {
+    opacity: 0.45;
+  }
+  & .afCheck li:before {
+    content: "";
+    position: absolute;
+    height: 30px;
+    border-left: 1px solid #82baff;
+    left: 22px;
+  }
+  & .afCheck li:last-child:before {
+    height: 16px;
+    top: 0;
+  }
+  & .afCheck li .afPoint {
+    left: 19px;
+  }
+  & .afCheck li[data-branch="true"]:before {
+    left: 36px;
+  }
+  & .afCheck li[data-branch="true"] .afPoint {
+    left: 33px;
+  }
+  & .afCheck li:has(~ li:nth-child(7)),
+  & .afCheck li[data-branch="true"] {
+    padding-left: 51px;
+  }
+  & .afCheck li:last-child .afPoint {
+    background: #0087ff;
+  }
+  & .afCheck .afService {
+    display: grid;
+    width: 19px;
+    height: 19px;
+    place-items: center;
+    border-radius: 6px;
+    box-shadow: var(--sh);
+  }
+  & .afCheck li small {
+    margin-left: auto;
+    color: #bbb;
+  }
+  & .afCheck li time {
+    width: 40px;
+    text-align: right;
+  }
+  & .afCheck li em {
+    height: 18px;
+    font-size: 11px;
+  }
+  & .afCheck button {
+    opacity: 0;
+    position: absolute;
+    right: 10px;
+    width: 72px;
+    height: 21px;
+    font-size: 12px;
+  }
+  & .afCheck li:is(:hover, :focus, :focus-within) button {
+    opacity: 1;
+  }
+  & .afCheck li:is(:hover, :focus) time {
+    opacity: 0;
+  }
+  & .afNetwork {
+    width: 772px;
+    height: 434px;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 48px 194px 48px;
+    gap: 72px 10px;
+  }
+  & .afNetwork svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 2;
+  }
+  & .afNetwork .afCard {
+    min-width: 0;
+  }
+  & .afNetwork .afCard:is(:hover, :focus) {
+    box-shadow:
+      0 0 0 1px #abc,
+      0 5px 10px #0001;
+  }
+  & .afNetwork header {
+    height: 48px;
+    padding: 0 12px;
+  }
+  & .afNetwork header small,
+  & .afNetwork p small {
+    display: block;
+  }
+  & .afNetwork p {
+    padding: 8px 10px;
+    height: 74px;
+    margin: 6px;
+    background: #f7f7f7;
+    box-shadow: 0 0 0 1px #eee;
+    border-radius: 7px;
+    font-size: 12px;
+    animation: afArrive 0.3s ease;
+  }
+  & .afNetwork p small {
+    font-size: 11px;
+  }
+  & .afNetwork footer {
+    height: 34px;
+    padding: 0 10px;
+  }
+  & .afNetwork footer button {
+    margin-left: auto;
+    width: 61px;
+    height: 24px;
+  }
+  & .afHeat {
+    display: flex;
+    gap: 3px;
+    padding: 4px 12px;
+    height: 24px;
+  }
+  & .afHeat i {
+    flex: 1;
+    border-radius: 2px;
+    opacity: 0.7;
+  }
+  & .afUser {
+    font-size: 21px;
+    display: grid;
+    place-items: center;
+    width: 21px;
+  }
+  & .afLamp {
+    margin-left: auto;
+    background: #ddd;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+  & .afLamp[data-busy="true"] {
+    background: #1abf5f;
+  }
+  & .afFolder {
+    width: 20px;
+    height: 15px;
+    background: linear-gradient(#97d2ff, #54acff);
+    border-radius: 3px;
+  }
+  & .afVote {
+    width: 640px;
+    padding: 14px 16px;
+  }
+  & .afVote header > small {
+    padding: 0 8px;
+    border-radius: 6px;
+    height: 20px;
+    line-height: 20px;
+  }
+  & .afVote header > small[data-tone="green"]:before {
+    content: "✓ ";
+  }
+  & .afVoting {
+    display: flex;
+    position: relative;
+    justify-content: space-between;
+    margin-top: 18px;
+    height: 204px;
+    align-items: center;
+  }
+  & .afVoting svg {
+    position: absolute;
+    pointer-events: none;
+  }
+  & .afVoting > div:first-of-type {
+    display: grid;
+    gap: 6px;
+  }
+  & .afVoting > div:first-of-type > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    background: #f7f7f7;
+    width: 168px;
+    height: 36px;
+    border-radius: 11px;
+    padding: 0 12px;
+  }
+  & .afVoting > div:first-of-type > div:after {
+    content: "";
+    position: absolute;
+    background: var(--v);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    right: -3px;
+  }
+  & .afVoting > div:last-child {
+    display: grid;
+    gap: 10px;
+  }
+  & .afVoting > div:last-child > div {
+    height: 58px;
+    width: 216px;
+    opacity: 0.56;
+    box-shadow: 0 0 0 1px #eee;
+    border-radius: 12px;
+    padding: 8px 14px;
+  }
+  & .afVoting > div:last-child > div[data-win="true"] {
+    opacity: 1;
+    box-shadow: var(--sh);
+  }
+  & .afVoting em {
+    margin-left: auto;
+    height: 20px;
+    font-size: 11px;
+  }
+  & .afVoting small {
+    display: flex;
+    align-items: center;
+    margin-top: 4px;
+  }
+  & .afVoting small i {
+    width: 3px;
+    height: 11px;
+    margin-right: 2px;
+    border-radius: 3px;
+  }
+  & .afVoting small span {
+    margin-left: auto;
+  }
+  & .afVote footer {
+    margin-top: 14px;
+    height: 36px;
+    background: #fdeef5;
+    color: #ff3890;
+    padding: 0 12px;
+    border-radius: 10px;
+  }
+  & .afBranches {
+    width: 772px;
+  }
+  & .afBranches .afCard {
+    height: 305px;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+  }
+  & .afBranches header {
+    height: 50px;
+    padding: 0 12px 0 18px;
+  }
+  & .afBranches header > small {
+    margin-left: 0;
+  }
+  & .afBranches time {
+    margin-left: auto;
+    padding: 1px 7px;
+    background: #f6f6f6;
+    border-radius: 5px;
+    color: #555;
+  }
+  & .afBranches button {
+    height: 26px;
+    width: 26px;
+    background: none;
+    padding: 0;
+  }
+  & .afChart {
+    position: relative;
+    height: 239px;
+    overflow: hidden;
+    background: repeating-linear-gradient(
+        to bottom,
+        #eee 0 1px,
+        transparent 1px 52px
+      )
+      0 30px;
+    border-top: 1px solid #eee;
+  }
+  & .afChart > i {
+    position: absolute;
+    top: 7px;
+    color: #aaa;
+    font-size: 11px;
+    transform: translateX(50%);
+  }
+  & .afChart > i:after {
+    content: "";
+    display: block;
+    height: 210px;
+    border-left: 1px dashed #ddd;
+    margin-left: 50%;
+  }
+  & .afChart .afNow {
+    right: 20px;
+    color: #2287ff;
+  }
+  & .afChart .afNow:after {
+    border-left: 1px solid #74b6ff;
+  }
+  & .afChart button {
+    position: absolute;
+    font-size: 12px;
+    gap: 5px;
+    justify-content: start;
+    height: 18px;
+    color: #222;
+    white-space: nowrap;
+  }
+  & .afChart [data-dim="true"] {
+    opacity: 0.5;
+  }
+  & .afBars {
+    display: flex;
+    gap: 2px;
+    position: absolute;
+    white-space: nowrap;
+  }
+  & .afBars:before {
+    content: "";
+    position: absolute;
+    left: -12px;
+    bottom: 50%;
+    width: 12px;
+    height: 48px;
+    border-bottom: 1px solid;
+    border-left: 1px solid;
+    border-radius: 0 0 0 9px;
+  }
+  & .afBars span,
+  & .afBar {
+    padding: 0 6px;
+    font-size: 11px;
+    height: 22px;
+    line-height: 20px;
+    border: 1px solid color-mix(in srgb, currentColor 25%, white);
+    border-radius: 6px;
+    background: color-mix(in srgb, currentColor 10%, white);
+  }
+  & .afBar {
+    position: absolute;
+    width: 90px;
+    color: #087aff;
+  }
+  & .afContext {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px 24px;
+    border: 1px solid #e6e6e6;
+    background: #f6f6f6;
+    padding: 20px 16px 14px;
+    height: 126px;
+    margin-top: -14px;
+    border-radius: 0 0 12px 12px;
+  }
+  & .afContext header {
+    grid-column: 1/-1;
+    height: 22px;
+    padding: 0;
+    font-size: 11px;
+  }
+  & .afContext header small {
+    margin-left: auto;
+    font-size: 11px;
+  }
+  & .afContext > div {
+    display: grid;
+    grid-template-columns: 17px 106px 1fr 33px;
+    gap: 4px;
+    font-size: 11px;
+    color: #666;
+    align-items: center;
+  }
+  & .afContext > div > i:not(.afMark) {
+    height: 5px;
+    border-radius: 5px;
+    background: #e4e4e4;
+  }
+  & .afContext i span {
+    display: block;
+    height: 100%;
+    border-radius: 5px;
+  }
+  & .afContext b {
+    text-align: right;
+  }
+}
+@keyframes afArrive {
+  from {
+    opacity: 0;
+    translate: 0 7px;
+  }
+}
+.xu .afStage {
+  & .afCrew {
+    width: 760px;
+    height: 500px;
+    position: relative;
+  }
+  & .afCrew > header {
+    height: 28px;
+  }
+  & .afCrew > header button {
+    margin-left: -8px;
+    width: 193px;
+    background: none;
+    color: #222;
+    justify-content: start;
+  }
+  & .afProjectMenu {
+    position: absolute;
+    z-index: 4;
+    top: 34px;
+    left: -8px;
+    width: 300px;
+    padding: 4px;
+    display: grid;
+    gap: 1px;
+  }
+  & .afProjectMenu [role="option"] {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 32px;
+    padding: 0 12px;
+    cursor: pointer;
+    border-radius: 8px;
+  }
+  & .afProjectMenu [data-focus="true"] {
+    background: #f5f5f5;
+  }
+  & .afCrew [role="tree"] {
+    height: 456px;
+    margin-top: 16px;
+  }
+  & .afCrew [role="tree"] > [role="treeitem"] {
+    width: 208px;
+    margin-left: 262px;
+    position: relative;
+  }
+  & .afCrew [role="tree"] > [role="treeitem"]:after {
+    content: "";
+    position: absolute;
+    height: 40px;
+    left: 50%;
+    bottom: -40px;
+    border-left: 1px solid #a6ccff;
+  }
+  & .afTeam {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 40px;
+    position: relative;
+    align-items: start;
+  }
+  & .afTeam:before {
+    content: "";
+    position: absolute;
+    width: 488px;
+    top: -19px;
+    height: 19px;
+    left: 122px;
+    border: 1px solid #a6ccff;
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+  }
+  & .afTeam > [role="treeitem"] {
+    width: 236px;
+  }
+  & .afTeam [role="group"] {
+    display: grid;
+    gap: 10px;
+    margin-top: 10px;
+    padding-left: 28px;
+    position: relative;
+  }
+  & .afTeam [role="group"]:before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 23px;
+    bottom: 53px;
+    width: 5px;
+    border-bottom: 1px solid #a6ccff;
+    border-left: 1px solid #a6ccff;
+  }
+  & .afCrew .afPerson {
+    border-radius: 9px;
+    height: 115px;
+    width: 208px;
+    padding: 10px;
+    cursor: pointer;
+    color: #666;
+    font-size: 12px;
+  }
+  & .afPerson:is(:hover, :focus) {
+    box-shadow: 0 0 0 1px #94c7ff;
+  }
+  & .afPerson[data-child="true"] {
+    height: 83px;
+  }
+  & .afPerson header {
+    height: 31px;
+    align-items: start;
+  }
+  & .afPerson header b {
+    font-size: 13px;
+  }
+  & .afPerson header small {
+    display: block;
+    font-size: 11px;
+    line-height: 13px;
+  }
+  & .afPerson header em {
+    height: 18px;
+    font-size: 11px;
+    margin-left: auto;
+  }
+  & .afPerson footer {
+    height: 24px;
+    font: 11px Inter;
+    color: #888;
+  }
+  & .afPerson footer > i {
+    flex: 1;
+    height: 3px;
+    background: #eee;
+  }
+  & .afPerson footer > i i {
+    display: block;
+    height: 3px;
+  }
+  & .afPeek {
+    position: absolute;
+    width: 208px;
+    z-index: 5;
+    padding: 10px;
+    box-shadow:
+      var(--sh),
+      0 12px 35px #0002;
+  }
+  & .afPeek header button {
+    margin-left: auto;
+    width: 20px;
+    height: 20px;
+  }
+  & .afPeek footer {
+    gap: 5px;
+  }
+  & .afPeek input {
+    width: 118px;
+  }
+  & .afCursors {
+    width: 700px;
+    height: 588px;
+  }
+  & .afCursors [role="tablist"] {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 6px;
+    height: 28px;
+  }
+  & .afCursors [role="tab"] {
+    width: 45px;
+    height: 28px;
+    background: #eee;
+    color: #888;
+  }
+  & .afCursors [role="tab"] + button {
+    width: 54px;
+  }
+  & .afCursors [role="tab"][aria-selected="true"] {
+    background: white;
+    color: #222;
+    box-shadow: var(--sh);
+  }
+  & .afDocument {
+    position: relative;
+    height: 555px;
+    overflow: hidden;
+  }
+  & .afDocument header {
+    height: 44px;
+    border-bottom: 1px solid #eee;
+    padding: 0 10px 0 16px;
+  }
+  & .afDocument header > button {
+    height: 28px;
+    width: 82px;
+    background: #222;
+    color: white;
+  }
+  & .afDocument header [role="group"] {
+    display: flex;
+    gap: 3px;
+    position: absolute;
+  }
+  & .afDocument header [role="group"] button {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1px solid #eee;
+    background: white;
+  }
+  & .afDocument header [aria-pressed="true"] {
+    outline: 1px solid #222;
+  }
+  & .afDocument article {
+    padding: 32px 44px;
+    font: 14px/22px Inter;
+    color: #555;
+    mask-image: linear-gradient(black 63%, transparent 94%);
+  }
+  & .afDocument article h2 {
+    font: 500 20px/28px Inter;
+    color: #111;
+    margin: 0 0 12px;
+  }
+  & .afDocument article h3 {
+    font: 500 14px Inter;
+    color: #111;
+    margin: 29px 0 10px;
+  }
+  & .afDocument article pre {
+    background: #fafafa;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font: 12px/19px monospace;
+  }
+  & .afDocument .afHero {
+    display: flex;
+    gap: 24px;
+    margin-top: 16px;
+  }
+  & .afHero [role="img"] {
+    background: linear-gradient(100deg, #eee, #f5f5f5, #eee);
+    width: 306px;
+    flex: none;
+    height: 88px;
+    border-radius: 7px;
+  }
+  & .afHero p {
+    margin: 0;
+  }
+  & .afDocument aside {
+    position: absolute;
+    background: #222;
+    color: #eee;
+    font: 11px/17px Inter;
+    padding: 4px 8px;
+    box-shadow: 0 4px 14px #7762cd66;
+    border-radius: 8px;
+    pointer-events: none;
+    transition: left 1s;
+  }
+  & .afDocument aside b {
+    color: white;
+  }
+  & .afDocument aside:before {
+    content: "➤";
+    transform: rotate(-115deg);
+    position: absolute;
+    top: -16px;
+    left: -15px;
+    color: #222;
+    font-size: 20px;
+  }
+  & .afComment {
+    position: absolute;
+    left: 18px;
+    top: 304px;
+    z-index: 4;
+  }
+  & .afComment > button {
+    background: black;
+    border-radius: 50%;
+    color: #ff6e18;
+    width: 28px;
+    height: 28px;
+  }
+  & .afComment [role="group"] {
+    background: white;
+    border-radius: 9px;
+    box-shadow: var(--sh);
+    position: absolute;
+    width: 248px;
+    padding: 11px;
+    top: 0;
+    left: 0;
+    height: 132px;
+  }
+  & .afComment p {
+    margin: 6px 0;
+    font-size: 12px;
+  }
+  & .afComment footer {
+    position: absolute;
+    bottom: 10px;
+    gap: 6px;
+  }
+  & .afComment input {
+    width: 194px;
+    height: 28px;
+  }
+  & .afComment footer button {
+    width: 28px;
+    height: 28px;
+  }
+  & .afDocument ins {
+    background: #d5ffdb;
+    text-decoration: none;
+  }
+  & .afDocument del {
+    background: #ffdfdc;
+  }
+  & .afDocument table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  & .afDocument td,
+  & .afDocument th {
+    border-bottom: 1px solid #eee;
+    height: 42px;
+    text-align: left;
+  }
+  & .afStatus {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    top: 620px;
+    overflow: hidden;
+  }
+}
+.xu .afStage {
+  & .afActivity article > div {
+    transform: translateY(-4px);
+  }
+  & .afActivity [role="region"] {
+    padding-bottom: 16px;
+  }
+  & .afActivity article:first-child:before {
+    top: 48px;
+  }
+  & .afActivity article:last-child:before {
+    bottom: 22px;
+  }
+  & .afActivity a {
+    padding: 0 8.5px;
+  }
+  & .afVote header > small[data-tone="green"] {
+    min-width: 86px;
+  }
+  & .afPerson[data-child="true"] em:after {
+    content: "•";
+  }
+  & .afDocument article {
+    font-size: 13.5px;
+    letter-spacing: -0.1px;
+  }
+  & .afHero p {
+    font-size: 13px;
+  }
+  & .afComment [aria-hidden="true"] {
+    opacity: 0;
+    pointer-events: none;
+  }
+  & .afComment[data-open="true"] > button {
+    width: 248px;
+    height: 132px;
+  }
+  & .afComment [role="group"] {
+    pointer-events: none;
+  }
+  & .afComment [aria-hidden="false"] footer {
+    pointer-events: auto;
+  }
+  & .afComment footer {
+    bottom: 9px;
+  }
+  & .afNetwork .afMark {
+    width: 20px;
+  }
+}
+.xu .afStage .afBadges:before {
+  content: "◈　◉";
+}
+.xu .afStage .afVote > header small {
+  text-align: center;
+}
