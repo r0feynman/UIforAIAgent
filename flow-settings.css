@@ -1,0 +1,365 @@
+.xu .workflow {
+  & .fsPanel {
+    right: 16px;
+    top: 16px;
+    bottom: 16px;
+    width: 289px;
+    background: var(--card);
+    color: var(--ink);
+    border-radius: 14px;
+    font: 400 11.74px/16px Inter;
+    box-shadow:
+      0 0 0 1px var(--line),
+      0 3px 16px #0001;
+    display: flex;
+    flex-direction: column;
+  }
+  & .fsPanel button {
+    border: 0;
+    border-radius: 6px;
+    font: inherit;
+    color: inherit;
+    display: flex;
+    align-items: center;
+    padding: 0 7px;
+    gap: 5px;
+    background: transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    height: 25px;
+  }
+  & .fsPanel button:is(:hover, .active, [aria-pressed="true"]) {
+    background: var(--soft);
+  }
+  & .fsPanel button:disabled {
+    opacity: 0.3;
+  }
+  & .fsPanel header {
+    height: 48px;
+    display: flex;
+    align-items: center;
+    padding: 0 8px 0 10px;
+    gap: 2px;
+    flex: none;
+    border-bottom: 1px solid var(--line);
+  }
+  & .fsPanel header button {
+    color: var(--muted);
+    width: 25px;
+    justify-content: center;
+  }
+  & .fsPanel header i {
+    width: 25px;
+    height: 25px;
+    display: grid;
+    place-items: center;
+    background: var(--soft);
+    border-radius: 6px;
+    margin-right: 7px;
+  }
+  & .fsPanel header > div {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-weight: 500;
+  }
+  & .fsPanel small {
+    display: block;
+    font: 400 10.83px/16px Inter;
+    color: var(--muted);
+  }
+  & .fsInner {
+    padding: 0 14px 14px 12px;
+    overflow: auto;
+    scrollbar-width: none;
+  }
+  & .fsInner p {
+    font-size: 10.83px;
+    line-height: 16px;
+    margin: 18px 0 6px;
+  }
+  & .fsInner > p:first-child,
+  .fsHttp p {
+    margin-top: 9px;
+  }
+  & .fsInner .fsWarning {
+    padding: 10px 8px;
+    background: #ff920018;
+    color: #b65e00;
+    border-radius: 7px;
+  }
+  & .fsInner label:not(.fsToggle),
+  .fsInner textarea,
+  .fsPicker > button:not([aria-haspopup="menu"]),
+  .fsTarget,
+  .fsInner pre {
+    background: color-mix(in srgb, var(--ink) 3%, transparent);
+    box-shadow: 0 0 0 1px var(--line);
+    border-radius: 6px;
+    display: flex;
+    border: 0;
+    padding: 0 9px;
+    align-items: center;
+    height: 29px;
+    width: 100%;
+    min-width: 0;
+    color: inherit;
+    font: inherit;
+  }
+  & .fsInner input:not([type="checkbox"]) {
+    background: none;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    font: inherit;
+    outline: none;
+    color: inherit;
+    text-overflow: ellipsis;
+  }
+  & .fsInner label:focus-within {
+    outline: 2px solid #09f;
+  }
+  & .fsInner textarea {
+    height: 84px;
+    resize: none;
+    padding: 8px;
+  }
+  & .fsInner pre {
+    padding: 10px;
+    display: block;
+    height: auto;
+    font: 10px/15px monospace;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  & .fsInner h5 {
+    font: 400 10px/14px Inter;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    margin: 14px 0 9px;
+    padding-top: 13px;
+  }
+  & .fsCondition,
+  .fsHttp {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 5px;
+  }
+  & .fsHttp > div:first-child {
+    width: 87px;
+    flex: none;
+  }
+  & .fsHttp > div:last-child {
+    min-width: 0;
+  }
+  & .fsCondition > label:first-child {
+    width: 78px;
+    flex: none;
+  }
+  & .fsCondition > .fsPicker {
+    width: 83px;
+    flex: none;
+  }
+  & .fsCondition > button {
+    width: 25px;
+    flex: none;
+  }
+  & .fsInner .fsAdd,
+  .fsConnect {
+    color: var(--muted);
+    margin-left: -7px;
+  }
+  & .fsPanel .fsTarget {
+    justify-content: space-between;
+    padding-right: 1px;
+    margin-bottom: 4px;
+  }
+  & .fsLinks p {
+    margin-top: 6px;
+  }
+  & .fsPicker {
+    position: relative;
+    min-width: 0;
+  }
+  & .fsPicker > button {
+    justify-content: space-between;
+  }
+  & .fsPicker span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  & .fsPicker > div {
+    position: absolute;
+    z-index: 4;
+    top: 36px;
+    left: 0;
+    background: var(--card);
+    border-radius: 10px;
+    min-width: 200px;
+    width: 100%;
+    padding: 6px;
+    box-shadow:
+      0 3px 15px #0002,
+      0 0 0 1px var(--line);
+  }
+  & .fsPicker > div > button {
+    width: 100%;
+    min-height: 43px;
+    height: auto;
+    font-size: 16px;
+    color: var(--ink);
+    flex-wrap: wrap;
+    text-align: left;
+    padding: 7px;
+  }
+  & .fsPicker > div small {
+    white-space: normal;
+  }
+  & .fsTags {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  & .fsTags button {
+    height: 22px;
+    font-size: 10.83px;
+    box-shadow: 0 0 0 1px var(--line);
+  }
+  & .fsTags button[aria-pressed="true"] {
+    color: #008bff;
+    background: #0090ff12;
+  }
+  & .fsToggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  & .fsToggle input {
+    appearance: none;
+    cursor: pointer;
+    width: 35px;
+    height: 29px;
+    position: relative;
+    margin: 0;
+  }
+  & .fsToggle input:before,
+  & .fsToggle input:after {
+    content: "";
+    display: block;
+    position: absolute;
+    background: #ddd;
+    border-radius: 20px;
+    width: 25px;
+    height: 15px;
+    left: 4px;
+    top: 7px;
+  }
+  & .fsToggle input:checked:before {
+    background: #0090ff;
+  }
+  & .fsToggle input:after {
+    width: 11px;
+    height: 11px;
+    left: 6px;
+    top: 9px;
+    background: white;
+  }
+  & .fsToggle input:checked:after {
+    left: 16px;
+  }
+  & .flowTools[role="toolbar"] {
+    gap: 3px;
+    padding: 4px;
+    transition: left 0.25s;
+  }
+  & .flowTools[role="toolbar"] button {
+    height: 25px;
+    min-width: 25px;
+    padding: 0 5px;
+    justify-content: center;
+    border-radius: 6px;
+  }
+  & .flowTools[role="toolbar"] button:last-child {
+    background: #007ace;
+    color: white;
+    margin-left: 6px;
+  }
+  & .flowTools[role="toolbar"] button:first-child {
+    margin-right: 7px;
+  }
+  & .flowTools[role="toolbar"] button[aria-pressed="true"] {
+    background: #edf6ff;
+    color: #007ace;
+  }
+  & .wfHead .xbtn {
+    height: 25px;
+    min-height: 0;
+  }
+}
+
+.xu .workflow .linkWire {
+  width: 94px;
+  height: 36px;
+  z-index: 1;
+  font-size: 10px;
+  background-clip: content-box !important;
+  padding: 7px 24px;
+}
+.xu .workflow .graphSpace {
+  top: 9px;
+}
+.xu .workflow .wfHead {
+  padding-top: 6px;
+  padding-bottom: 2px;
+  gap: 11px;
+}
+.xu .workflow .wfHead button:nth-child(1) {
+  width: 136px;
+}
+.xu .workflow .wfHead button:nth-child(2) {
+  width: 151px;
+}
+.xu .workflow .wfHead button:nth-child(3) {
+  width: 136px;
+}
+.xu .workflow .wfHead button:nth-child(4) {
+  width: 78px;
+}
+.xu .workflow .flowTools {
+  padding: 3px;
+}
+.xu .workflow .flowTools button:not(:nth-child(6)) {
+  min-width: 25px;
+  width: 25px;
+  padding: 0;
+}
+.xu .workflow .flowTools button:is(:first-child, :nth-child(3), :nth-child(7)) {
+  margin-right: 8px;
+}
+.xu .workflow .nodePalette:not(.nodePop *) {
+  padding: 9px 4px !important;
+  gap: 1px !important;
+}
+.xu .workflow .nodePalette:not(.nodePop *) > small:not(:first-of-type) {
+  min-height: 35px;
+}
+.xu .workflow .nodePalette [aria-label="Close nodes"] {
+  min-height: 25px;
+  height: 25px;
+  margin-right: 3px;
+}
+.xu .workflow .nodePalette:not(.nodePop *) > small:first-of-type {
+  margin-top: 7px;
+}
+.xu .workflow .flowTools button:nth-child(7) {
+  margin-right: 1px;
+}
+.xu .workflow .flowTools[role="toolbar"] {
+  padding: 3px;
+}

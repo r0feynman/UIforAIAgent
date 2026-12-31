@@ -15609,6 +15609,7 @@ function ToolEditor({ item, current, flat }) {
     </>
   );
 }
+import {FlowSettings, badge as workflowBadge, config as workflowConfig} from "./flow-settings";
 function FlowEditor() {
   const types = split(
     "New signup|Document upload|Schedule|Webhook|AI Agent|HTTP request|Calculation|File parser|Validation|Branch|Merge|Wait|Loop|Database|Notification|Send email|Webhook call|End",
@@ -15755,7 +15756,8 @@ function FlowEditor() {
         ),
     );
     A(-1);
-    J(0);
+    inspect(false);
+    focusNode(Math.min(j,list.length-2));
   }
   function insertAt(e, j, side = "") {
     markPointer(e.detail > 0);
@@ -15776,7 +15778,7 @@ function FlowEditor() {
     Z(
       Math.min(
         1,
-        Math.round(55800 / (Math.max(5, list.length - 2) * 113)) / 100,
+        Math.round(53110 / (Math.max(5, list.length - 2) * 113)) / 100,
       ),
     );
   const zoom = (d) =>
@@ -15853,7 +15855,7 @@ function FlowEditor() {
       root.current.getBoundingClientRect().width / root.current.offsetWidth;
     const resize = (e) =>
       setPanelHeight(
-        Math.min(625, Math.max(176, Math.round(h + (y - e.clientY) / zoom))),
+        Math.min(617, Math.max(146, Math.round(h + (y - e.clientY) / zoom))),
       );
     const stop = () => {
       window.removeEventListener("pointermove", resize);
@@ -15901,7 +15903,7 @@ function FlowEditor() {
       );
     });
   const errors = nodes.filter(
-    (n) => n.orig === 1 || (n.orig < 0 && types.indexOf(n.type) < 4),
+    (n) => workflowBadge(n,"Ready")==="Not configured",
   );
   const previousStep = completed.at(-1);
   const say = finished
@@ -15925,20 +15927,20 @@ function FlowEditor() {
         aria-orientation="horizontal"
         aria-label="Resize run panel"
         aria-valuenow={panelHeight}
-        aria-valuemin={176}
-        aria-valuemax={625}
-        onPointerDown={resizeRun}
+        aria-valuemin={146}
+        aria-valuemax={617}
+        onDoubleClick={()=>setPanelHeight(254)} onPointerDown={resizeRun}
         onKeyDown={(e) => {
           const value = {
-            ArrowUp: panelHeight + 24,
-            ArrowDown: panelHeight - 24,
-            Home: 176,
-            End: 625,
+            ArrowUp: panelHeight + (e.shiftKey?58:14),
+            ArrowDown: panelHeight - (e.shiftKey?58:14),
+            Home: 146,
+            End: 617,
           }[e.key];
           if (value) {
             e.preventDefault();
             e.stopPropagation();
-            setPanelHeight(Math.min(625, Math.max(176, value)));
+            setPanelHeight(Math.min(617, Math.max(146, value)));
           }
         }}
       />
@@ -16127,7 +16129,7 @@ function FlowEditor() {
       e.preventDefault();
       e.stopPropagation();
       if (menu || insert >= 0) dismiss();
-      else if (inspecting) inspect(false);
+      else if (inspecting) closeSettings();
       else if (show) Sh(false);
       else {
         A(-1);
@@ -16175,7 +16177,11 @@ function FlowEditor() {
     }
     if (k === "delete" || k === "backspace") {
       if (j >= 0) remove(j);
-      else if (edge >= 0) E(-1);
+      else if (edge >= 0) {
+        const parent=nodes.findIndex(n=>n.uid===nodes[edge].from);
+        change(nodes.map((n,i)=>i===edge?{...n,from:null,outlet:""}:n));
+        if(parent>=0)focusNode(parent);
+      }
       return;
     }
     if (k === "c") M(1);
@@ -16340,6 +16346,11 @@ function FlowEditor() {
       </button>
     );
   };
+  function focusNode(j) {
+    J(j);
+    requestAnimationFrame(()=>root.current?.querySelector('[data-node="'+j+'"]')?.focus({preventScroll:true}));
+  }
+  function closeSettings(){inspect(false);focusNode(active);A(-1)}
   const reveal = (j) => {
     A(j);
     inspect(true);
@@ -16496,7 +16507,7 @@ function FlowEditor() {
                   : "Action"),
       desc = badges(
         nodes[j],
-        status[orig] ||
+        workflowBadge(nodes[j],status[orig] ||
           (k < 4
             ? "Not configured"
             : k === 4
@@ -16505,7 +16516,7 @@ function FlowEditor() {
                 ? "GET"
                 : k === 9
                   ? "2 paths"
-                  : "Ready"),
+                  : "Ready")),
       );
     const [x, y] = location(j);
     return (
@@ -16556,7 +16567,7 @@ function FlowEditor() {
             <small>{desc}</small>
           </R>
           <small className="trunc">
-            {hints[orig] || details[k] || "Configure this step"}
+            {orig===1&&workflowConfig(nodes[j]).source>=0?"Listens for new uploads":hints[orig] || details[k] || "Configure this step"}
           </small>
           <div
             className="trunc"
@@ -16569,7 +16580,7 @@ function FlowEditor() {
           >
             {[
               "auth.user_created · Sign-up form",
-              ".pdf　.docx",
+              workflowConfig(nodes[j]).fields.join("　"),
               "Auto　 CRM lookup　 Web search",
               "GET api.clearbit.com/v2/companies",
               "Yes → Notify team　 No → Create record",
@@ -16675,8 +16686,8 @@ function FlowEditor() {
                   className="linkWire"
                   style={{
                     position: "absolute",
-                    top: location(j)[1] - 2,
-                    left: location(j)[0] + (n.outlet === "Yes" ? 160 : 52),
+                    top: location(j)[1] - 14,
+                    left: location(j)[0] + (n.outlet === "Yes" ? 123 : 28),
                     background: edge === j ? col[0] : paper,
                   }}
                   aria-label={
@@ -16715,28 +16726,7 @@ function FlowEditor() {
       )}
 
       {inspecting && active >= 0 && insert < 0 && (
-        <Box c="nodePop appear" s={{ right: 12, top: 60, width: 225 }}>
-          <Head a="Node details">
-            <B aria-label="Close details" act={() => A(-1)}>
-              ×
-            </B>
-          </Head>
-          <input
-            aria-label="Name"
-            value={list[active]}
-            onChange={(e) =>
-              change(
-                nodes.map((s, j) =>
-                  j === active ? { ...s, name: e.target.value } : s,
-                ),
-              )
-            }
-          />
-          <B act={() => add(nodes[active])}>Duplicate</B>
-          <B disabled={list.length === 1} act={() => remove(active)}>
-            Remove
-          </B>
-        </Box>
+        <FlowSettings key={nodes[active].uid} nodes={nodes} index={active} close={closeSettings} change={change} remove={()=>remove(active)} />
       )}
       {mode === 1 && (
         <textarea
@@ -16747,7 +16737,7 @@ function FlowEditor() {
           onChange={(e) => T(e.target.value)}
         />
       )}
-      <R c="flowTools" s={{ bottom: show ? panelHeight + 14 : 13 }}>
+      <R role="toolbar" aria-label="Canvas" c="flowTools" s={{left:inspecting?"45%":"59.5%", bottom: show ? panelHeight + 14 : 18 }}>
         <B aria-label="Add node" aria-pressed={open} act={() => O(!open)}>
           ＋
         </B>
