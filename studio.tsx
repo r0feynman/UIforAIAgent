@@ -37335,27 +37335,25 @@ function RankDemo() {
         <div className="rnSlide">
           <div>
             <div className="rnNav">
-              {paused && (
-                <button
-                  aria-label="Previous question"
-                  onClick={() => jump(-1, true)}
+              <button
+                tabIndex={paused ? 0 : -1}
+                aria-label="Previous question"
+                onClick={() => jump(-1, true)}
                 >
-                  <svg width="12" height="12" fill="none" stroke="currentColor">
-                    <path d="M8 2 4 6l4 4" />
-                  </svg>
+                <svg width="12" height="12" fill="none" stroke="currentColor">
+                  <path d="M8 2 4 6l4 4" />
+                </svg>
                 </button>
-              )}
               {num + 1} / 3
-              {paused && (
-                <button
-                  aria-label="Next question"
-                  onClick={() => jump(1, true)}
+              <button
+                tabIndex={paused ? 0 : -1}
+                aria-label="Next question"
+                onClick={() => jump(1, true)}
                 >
-                  <svg width="12" height="12" fill="none" stroke="currentColor">
-                    <path d="m4 2 4 4-4 4" />
-                  </svg>
+                <svg width="12" height="12" fill="none" stroke="currentColor">
+                  <path d="m4 2 4 4-4 4" />
+                </svg>
                 </button>
-              )}
             </div>
           </div>
         </div>
@@ -37566,7 +37564,7 @@ function ResponseStream() {
               </div>
               {step > 55 && (
                 <>
-                  <div className="rsRule">
+                  <div className="rsRule" role="separator" aria-label="Changed course: Keep it shorter">
                     <svg
                       width="12"
                       height="12"
