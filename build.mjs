@@ -45,6 +45,7 @@ write(
     font +
     ') format("woff2");font-weight:100 900}' +
     read("gallery.css", "utf8") +
+    read("review.css", "utf8") +
     '</style><body><div id="root"></div><script type="text/plain" id="licenses">' +
     notes +
     "</script><script>" +

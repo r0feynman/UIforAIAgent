@@ -1371,15 +1371,15 @@ main.wrap > footer {
     overflow: hidden;
   }
   .xouter.xbig.xscreen:not(.fitScreen),
-  .xouter.xbig.xblock {
+  .xouter.xbig.xblock:not(.fitRail) {
     overflow: auto;
   }
   .xscreen.xbig:not(.fitScreen),
-  .xblock.xbig {
+  .xblock.xbig:not(.fitRail) {
     height: 480px !important;
   }
   .xscreen.xbig:not(.fitScreen) .xu,
-  .xblock.xbig .xu {
+  .xblock.xbig:not(.fitRail) .xu {
     transform: scale(0.7) !important;
     left: 0;
     translate: 0 0;
@@ -32466,14 +32466,25 @@ main.wrap > footer {
   .xu .pfMain *, .xu .pfMain button { transition: none !important; }
 }
 /* Scale the demo to the public frame, keeping the gallery card centered. */
-.detail:has(.fitScreen) { max-width: min(894px, calc(100vw - 322px)); }
+.detail:has(.xbig) { max-width: min(894px, calc(100vw - 322px)); }
 .detail .stage.custom:has(.fitScreen) { min-height: 0; }
+@media (min-width: 1216px) {
+  /* Match initial demo spacing but allow expanded controls to grow. */
+  .detail .stage.custom:has(.xbig:not(.xscreen)) {
+    min-height: var(--preview-height, 460px);
+  }
+  .xart.xbig .xu .xscene {
+    height: calc(var(--preview-height) / 1.4);
+  }
+}
 .fitScreen .xu .xdesktop { height: 812.5px; }
+.fitRail.xbig .xu { padding: 0; top: 28px; }
+.detail .stage.custom:has(.fitRail) { min-height: 0; }
 @media (max-width: 860px) {
-  .detail:has(.fitScreen) { max-width: calc(100vw - 56px); }
+  .detail:has(.xbig) { max-width: calc(100vw - 56px); }
 }
 @media (max-width: 640px) {
-  .detail:has(.fitScreen) { max-width: calc(100vw - 32px); }
+  .detail:has(.xbig) { max-width: calc(100vw - 32px); }
 }
 .fitScreen .xu .wtLayout .workspaceAccount .workspaceMenu:is(.secAccount,.secNested) {
   scale: calc(.6876923077 / var(--frame-zoom));
@@ -32600,4 +32611,278 @@ main.wrap > footer {
   box-shadow: 0 0 0 1px #0001;
   background: none;
   border: 0;
+}
+/* #95 Date range picker */
+.xbig .xu[data-motion="95"] {
+  max-width: 100%;
+  padding-inline: 12px;
+}
+.xbig .xu[data-motion="95"]:has(.rangeTrigger small) {
+  padding-inline: 6px;
+}
+.xu .rangePicker {
+  --rp-line: color-mix(in srgb, var(--ink) 7%, transparent);
+  --rp-shade: color-mix(in srgb, var(--ink) 7%, var(--card));
+  width: min(100%, 652px);
+  margin: auto;
+  font:
+    500 13px/20px Inter,
+    sans-serif;
+  letter-spacing: normal;
+  & button,
+  & [role="listbox"] span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 28px;
+    padding: 0 10px;
+    border: none;
+    border-radius: 6px;
+    background: none;
+    white-space: nowrap;
+    transition:
+      background-color 120ms,
+      color 120ms;
+  }
+  & button:enabled:hover,
+  & [aria-selected="true"][role="option"],
+  & [aria-checked="true"],
+  & span[data-current] {
+    background: var(--rp-shade);
+    color: var(--ink);
+  }
+  & button:disabled,
+  & [role="listbox"] span:not([data-current]) {
+    opacity: 0.32;
+  }
+  & .rangeTrigger {
+    background: var(--card);
+    gap: 9px;
+    box-shadow: var(--sh);
+    margin-bottom: 6px;
+    border-radius: 9px;
+    max-width: 100%;
+    flex-wrap: wrap;
+    min-height: 32px;
+    height: auto;
+  }
+  & svg,
+  & small {
+    color: color-mix(in srgb, var(--ink) 50%, var(--card));
+  }
+  & [role="dialog"] {
+    background: var(--card);
+    border-radius: 12px;
+    box-shadow:
+      0 0 0 1px var(--rp-line),
+      0 12px 26px -10px #0002;
+    overflow: hidden;
+    transform-origin: top;
+    animation: rangeOpen 260ms ease-out;
+  }
+  & .rangeBody {
+    display: flex;
+  }
+  & [role="listbox"] {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    width: 140px;
+    border-right: 1px solid var(--rp-line);
+    padding: 4px;
+    color: color-mix(in srgb, var(--ink) 67%, var(--card));
+  }
+  & [role="listbox"] > :is(button, span) {
+    justify-content: flex-start;
+    flex-shrink: 0;
+  }
+  & .rangeCalendars {
+    position: relative;
+    flex: 1;
+    display: flex;
+    gap: 24px;
+    padding: 10px 20px;
+  }
+  & .rangeCalendars > button {
+    position: absolute;
+    top: 10px;
+    width: 28px;
+    padding: 0;
+    z-index: 1;
+  }
+  & .rangeCalendars > button:first-child {
+    left: 12px;
+  }
+  & .rangeCalendars > button:nth-child(2) {
+    right: 12px;
+  }
+  & .rangeMonth {
+    flex: 1;
+    text-align: center;
+  }
+  & .rangeTitle {
+    line-height: 28px;
+  }
+  & [role="row"] {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    height: 28px;
+    margin-bottom: 6px;
+  }
+  & [role="row"]:first-child {
+    height: 20px;
+    margin-top: 6px;
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  & [role="gridcell"] {
+    position: relative;
+    display: grid;
+    place-items: center;
+  }
+  & [role="gridcell"] button {
+    font-weight: 400;
+    width: 28px;
+    padding: 0;
+    position: relative;
+  }
+  & [data-band]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--rp-shade);
+  }
+  & [data-band="preview"]::before {
+    opacity: 0.55;
+  }
+  & [data-band="compare"]::before {
+    background: var(--tint);
+  }
+  & [data-from]::before {
+    left: calc(50% - 14px);
+    border-start-start-radius: 6px;
+    border-end-start-radius: 6px;
+  }
+  & [data-to]::before {
+    right: calc(50% - 14px);
+    border-start-end-radius: 6px;
+    border-end-end-radius: 6px;
+  }
+  & [data-end="compare"] {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--blue) 40%, transparent);
+  }
+  & [aria-current="date"] {
+    color: var(--blue);
+  }
+  & [aria-current="date"]::after {
+    content: "";
+    position: absolute;
+    bottom: 3px;
+    width: 4px;
+    height: 4px;
+    background: #3786ff;
+    border-radius: 50%;
+  }
+  & button[data-end="picked"],
+  & .rangeActions button:last-child {
+    background: var(--ink);
+    color: var(--card);
+  }
+  & .rangeFooter {
+    position: relative;
+    min-height: 85px;
+    border-top: 1px solid var(--rp-line);
+    padding: 10px 14px;
+  }
+  & .rangeSummary,
+  & [role="radiogroup"],
+  & .rangeActions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  & [role="radiogroup"] {
+    gap: 4px;
+    margin-top: 8px;
+    color: color-mix(in srgb, var(--ink) 67%, var(--card));
+  }
+  & [role="radiogroup"] small {
+    margin-right: 4px;
+  }
+  & .rangeFooter button {
+    box-shadow: inset 0 0 0 1px var(--rp-line);
+  }
+  & .rangeActions {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+  }
+  & .rangeComparison {
+    margin-top: 8px;
+    line-height: 16px;
+  }
+  & .rangeComparison::before {
+    content: "";
+    display: inline-block;
+    width: 12px;
+    height: 6px;
+    border: 1px solid #4a86ff66;
+    border-radius: 2px;
+    background: var(--tint);
+    margin-right: 6px;
+  }
+}
+.xu .rangePicker[data-compact] {
+  & .rangeBody {
+    display: block;
+  }
+  & [role="listbox"] {
+    flex-direction: row;
+    overflow-x: auto;
+    scrollbar-width: none;
+    width: 100%;
+    gap: 4px;
+    padding: 8px;
+    border-right: none;
+    border-bottom: 1px solid var(--rp-line);
+  }
+  & [role="option"] {
+    box-shadow: inset 0 0 0 1px var(--rp-line);
+  }
+  & .rangeCalendars {
+    padding: 10px 8px;
+    min-height: 280px;
+  }
+  & .rangeFooter {
+    padding-inline: 12px;
+  }
+  & [role="radiogroup"] small {
+    width: 100%;
+  }
+  & .rangeActions {
+    position: static;
+    justify-content: flex-end;
+    margin-top: 12px;
+  }
+  & [role="radiogroup"] {
+    flex-wrap: wrap;
+  }
+  & .rangeFooter button {
+    padding: 0 10px;
+  }
+}
+@keyframes rangeOpen {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xu .rangePicker [role="dialog"],
+  .xu .rangePicker button {
+    animation: none;
+    transition: none;
+  }
 }

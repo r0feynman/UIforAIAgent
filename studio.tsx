@@ -6426,13 +6426,39 @@ function RangeSelect() {
         }) +
         " – " +
         fmt(b);
-  const compare =
-    v.c === 1
-      ? [v.a - (v.b - v.a + 1), v.a - 1]
-      : [v.a, v.b].map((n) => {
+  const [compact, setCompact] = state(() => window.innerWidth < 600);
+  useLayoutEffect(() => {
+    const stage = btn.current.parentElement;
+    if (!stage) return;
+    const ro = new ResizeObserver(() => setCompact(stage.clientWidth < 600));
+    ro.observe(stage);
+    return () => ro.disconnect();
+  }, []);
+  useEffect(() => {
+    const picker = btn.current.parentElement;
+    if (!open || !picker.closest(".xbig")) return;
+    function dismiss(e) {
+      if (!picker.contains(e.target)) {
+        reset(stored);
+        O(false);
+      }
+    }
+    document.addEventListener("pointerdown", dismiss);
+    return () => document.removeEventListener("pointerdown", dismiss);
+  }, [open, stored]);
+  const edge = v.b ?? hover ?? v.a;
+  const start = Math.min(v.a, edge),
+    end = Math.max(v.a, edge);
+  const days = end - start + 1;
+  const compareFor = (a, b, c) =>
+    c === 1
+      ? [a - (b - a + 1), a - 1]
+      : [a, b].map((n) => {
           let a = date(n);
           return stamp(a.getUTCFullYear() - 1, a.getUTCMonth(), a.getUTCDate());
         });
+  const compare = compareFor(start, end, v.c);
+  const applied = compareFor(stored.a, stored.b, stored.c);
   function reset(next) {
     set(next);
     C(next.b);
@@ -6450,10 +6476,12 @@ function RangeSelect() {
     reset({ ...v, a, b, p: j });
   }
   function seek(n) {
+    n = Math.min(n, today);
     C(n);
     const m = base(n);
-    if (m < left) L(m);
-    if (m > left + 1) L(m - 1);
+    if (compact) L(m - 1);
+    else if (m < left) L(m);
+    else if (m > left + 1) L(m - 1);
     requestAnimationFrame(() =>
       area.current?.querySelector('[data-day="' + n + '"]')?.focus(),
     );
@@ -6492,55 +6520,102 @@ function RangeSelect() {
   function grid(m) {
     const first = startMonth(m),
       offset = (date(first).getUTCDay() + 6) % 7;
+    const title = fmt(first, { month: "long", year: "numeric" });
+    const count = Math.ceil((startMonth(m + 1) - first + offset) / 7) * 7;
     return (
-      <V c="grow" s={{ gap: 8 }}>
-        <b style={{ textAlign: "center" }}>
-          {fmt(first, { month: "long", year: "numeric" })}
-        </b>
-        <Grid n={7} role="grid" s={{ gap: 2, textAlign: "center" }}>
-          {split("Mo|Tu|We|Th|Fr|Sa|Su").map((t) => (
-            <small key={t}>{t}</small>
+      <div className="rangeMonth" key={m}>
+        <div className="rangeTitle" aria-live="polite">
+          {title}
+        </div>
+        <div role="grid" aria-label={title}>
+          <div role="row">
+            {split("Mo|Tu|We|Th|Fr|Sa|Su").map((t) => (
+              <span role="columnheader" key={t}>
+                {t}
+              </span>
+            ))}
+          </div>
+          {series(count / 7, (row) => (
+            <div role="row" key={row}>
+              {series(7, (col) => {
+                const n = first + row * 7 + col - offset;
+                if (base(n) !== m) return <span key={col} role="gridcell" />;
+                const active = n >= start && n <= end;
+                const secondary = v.c > 0 && n >= compare[0] && n <= compare[1];
+                const [a, b] = active ? [start, end] : compare;
+                return (
+                  <div
+                    role="gridcell"
+                    key={col}
+                    aria-selected={active}
+                    data-band={
+                      active
+                        ? v.b == null
+                          ? "preview"
+                          : "picked"
+                        : secondary
+                          ? "compare"
+                          : undefined
+                    }
+                    data-from={n === a || n === first || col === 0 || undefined}
+                    data-to={
+                      n === b ||
+                      n === startMonth(m + 1) - 1 ||
+                      col === 6 ||
+                      undefined
+                    }
+                  >
+                    <button
+                      type="button"
+                      data-day={n}
+                      disabled={n > today}
+                      aria-current={n === today ? "date" : undefined}
+                      data-end={
+                        n === v.a || n === v.b
+                          ? "picked"
+                          : secondary && compare.includes(n)
+                            ? "compare"
+                            : undefined
+                      }
+                      aria-label={fmt(n, {
+                        weekday: "long",
+                        month: "long",
+                        day: "numeric",
+                        year: "numeric",
+                      })}
+                      tabIndex={cursor === n ? 0 : -1}
+                      onKeyDown={(e) => key(e, n)}
+                      onFocus={() => {
+                        C(n);
+                        H(n);
+                      }}
+                      onMouseEnter={() => {
+                        if (n <= today) H(n);
+                      }}
+                      onMouseLeave={() => H(null)}
+                      onClick={() => choose(n)}
+                    >
+                      {date(n).getUTCDate()}
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
           ))}
-          {series(42, (k) => {
-            const n = first + k - offset;
-            if (base(n) !== m) return <span key={k} role="gridcell" />;
-            const b = v.b ?? hover ?? v.a,
-              mid = n >= Math.min(b, v.a) && n <= Math.max(b, v.a);
-            return (
-              <div key={k} role="gridcell" aria-selected={mid}>
-                <B
-                  data-day={n}
-                  aria-label={fmt(n, {
-                    weekday: "long",
-                    month: "long",
-                    day: "numeric",
-                    year: "numeric",
-                  })}
-                  tabIndex={cursor === n ? 0 : -1}
-                  onKeyDown={(e) => key(e, n)}
-                  onFocus={() => {
-                    C(n);
-                    H(n);
-                  }}
-                  onMouseEnter={() => H(n)}
-                  onMouseLeave={() => H(null)}
-                  act={() => choose(n)}
-                  c={mid ? "sel" : "flat"}
-                  dark={n === v.a || n === v.b}
-                  style={{ padding: 0, width: "100%", height: 32 }}
-                >
-                  {date(n).getUTCDate()}
-                </B>
-              </div>
-            );
-          })}
-        </Grid>
-      </V>
+        </div>
+      </div>
     );
   }
+  function move(d) {
+    L(left + d);
+    const next = left + d + (compact ? 1 : 0);
+    C(Math.min(today, Math.max(startMonth(next), shift(d))));
+    H(null);
+  }
   return (
-    <V
-      s={{ gap: 12 }}
+    <div
+      className="rangePicker"
+      data-compact={compact || undefined}
       onKeyDown={(e) => {
         if (open && e.key === "Escape") {
           e.stopPropagation();
@@ -6549,103 +6624,105 @@ function RangeSelect() {
         }
       }}
     >
-      <R>
-        <B
-          ref={btn}
-          aria-haspopup="dialog"
-          aria-controls={dialog}
-          aria-expanded={open}
-          act={() => {
-            if (open) close(false);
-            else {
-              reset(stored);
-              O(true);
-            }
-          }}
-        >
-          <G n={6} />
-          {short(stored.a, stored.b)}
-        </B>
-      </R>
+      <button
+        type="button"
+        className="rangeTrigger"
+        ref={btn}
+        aria-haspopup="dialog"
+        aria-controls={dialog}
+        aria-expanded={open}
+        onClick={() => {
+          if (open) close(false);
+          else {
+            reset(stored);
+            O(true);
+          }
+        }}
+      >
+        <G n={6} z={14} />
+        {short(stored.a, stored.b)}
+        {stored.c > 0 && <small>vs. {short(applied[0], applied[1])}</small>}
+        <G n={open ? 7 : 15} z={12} />
+      </button>
       {open && (
-        <Box
+        <div
           id={dialog}
+          ref={area}
           role="dialog"
           aria-label="Select date range"
-          ref={area}
-          c="appear"
         >
-          <R s={{ gap: 17, alignItems: "stretch" }}>
-            <V role="listbox" aria-label="Presets" s={{ width: 138, gap: 3 }}>
+          <div className="rangeBody">
+            <div role="listbox" aria-label="Presets">
               {names.map((s, j) => (
-                <B
+                <button
+                  type="button"
                   key={s}
                   role="option"
                   aria-selected={v.p === j}
-                  c={"row " + (v.p === j ? "sel" : "flat")}
-                  act={() => preset(j)}
+                  onClick={() => preset(j)}
                   onKeyDown={(e) => {
                     if (
-                      ["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)
-                    ) {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      let k =
-                        e.key === "Home"
-                          ? 0
-                          : e.key === "End"
-                            ? 8
-                            : (j + (e.key === "ArrowDown" ? 1 : 8)) % 9;
-                      e.currentTarget.parentElement.children[k].focus();
-                      preset(k);
-                    }
+                      !["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)
+                    )
+                      return;
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const k =
+                      e.key === "Home"
+                        ? 0
+                        : e.key === "End"
+                          ? 8
+                          : (j + (e.key === "ArrowDown" ? 1 : 8)) % 9;
+                    e.currentTarget.parentElement.children[k].focus();
+                    preset(k);
                   }}
                 >
                   {s}
-                </B>
+                </button>
               ))}
-            </V>
-            <V c="grow" s={{ gap: 8 }}>
-              <R>
-                <B
-                  c="flat"
-                  aria-label="Previous month"
-                  act={() => {
-                    L(left - 1);
-                    C(shift(-1));
-                  }}
-                >
-                  ‹
-                </B>
-                {space}
-                <B
-                  c="flat"
-                  aria-label="Next month"
-                  act={() => {
-                    L(left + 1);
-                    C(shift(1));
-                  }}
-                >
-                  ›
-                </B>
-              </R>
-              <R s={{ gap: 16 }}>
-                {grid(left)}
-                {grid(left + 1)}
-              </R>
-            </V>
-          </R>
-          <R c="hr">
-            <small>Compare</small>
-            {["Off", "Previous period", "Previous year"].map((s, j) => (
-              <B
-                key={s}
-                role="radio"
-                aria-checked={v.c === j}
-                c={v.c === j ? "sel" : "flat"}
-                act={() => set({ ...v, c: j })}
-                onKeyDown={(e) => {
-                  if (["ArrowLeft", "ArrowRight"].includes(e.key)) {
+              <span data-current={v.p === -1 || undefined}>Custom</span>
+            </div>
+            <div className="rangeCalendars">
+              <button
+                type="button"
+                aria-label="Previous month"
+                onClick={() => move(-1)}
+              >
+                <G n={25} />
+              </button>
+              <button
+                type="button"
+                aria-label="Next month"
+                onClick={() => move(1)}
+              >
+                <G n={21} />
+              </button>
+              {!compact && grid(left)}
+              {grid(left + 1)}
+            </div>
+          </div>
+          <div className="rangeFooter">
+            <div className="rangeSummary">
+              <span>
+                {v.b == null && hover == null
+                  ? fmt(v.a) + " – pick an end"
+                  : short(start, end)}
+              </span>
+              <small>
+                {days} {days === 1 ? "day" : "days"}
+              </small>
+            </div>
+            <div role="radiogroup" aria-label="Compare">
+              <small>Compare</small>
+              {["Off", "Previous period", "Previous year"].map((s, j) => (
+                <button
+                  type="button"
+                  key={s}
+                  role="radio"
+                  aria-checked={v.c === j}
+                  onClick={() => set({ ...v, c: j })}
+                  onKeyDown={(e) => {
+                    if (!["ArrowLeft", "ArrowRight"].includes(e.key)) return;
                     e.preventDefault();
                     e.stopPropagation();
                     const k = (j + (e.key === "ArrowLeft" ? 2 : 1)) % 3;
@@ -6653,27 +6730,33 @@ function RangeSelect() {
                       .querySelectorAll("[role=radio]")
                       [k].focus();
                     set({ ...v, c: k });
-                  }
-                }}
+                  }}
+                >
+                  {s}
+                </button>
+              ))}
+            </div>
+            {v.c > 0 && (
+              <small className="rangeComparison">
+                vs. {short(compare[0], compare[1])}
+              </small>
+            )}
+            <div className="rangeActions">
+              <button type="button" onClick={() => close(false)}>
+                Cancel
+              </button>
+              <button
+                type="button"
+                disabled={v.b == null}
+                onClick={() => close(true)}
               >
-                {s}
-              </B>
-            ))}
-          </R>
-          {v.c > 0 && v.b != null && (
-            <small>{short(compare[0], compare[1])}</small>
-          )}
-          <R>
-            <small>{v.b != null ? short(v.a, v.b) : fmt(v.a) + " – …"}</small>
-            {space}
-            <B act={() => close(false)}>Cancel</B>
-            <B dark disabled={v.b == null} act={() => close(true)}>
-              Apply
-            </B>
-          </R>
-        </Box>
+                Apply
+              </button>
+            </div>
+          </div>
+        </div>
       )}
-    </V>
+    </div>
   );
 }
 
@@ -11961,9 +12044,10 @@ function Frame({ index, clean, big }) {
     screen = rec.cat === "screens",
     block = rec.cat === "blocks",
     art = index >= 176 && index <= 196,
+    rail = big && [1, 4, 12, 14, 17].includes(index),
     el = useRef(null),
     inner = useRef(null);
-  const base = [
+  const base = rail ? 760 : [
     0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 15, 18, 19, 31, 37, 38, 41, 42, 44, 48,
     52, 53, 54, 59, 60, 65, 67, 68, 71, 75, 77, 78, 79, 82, 84, 88, 96, 116,
     121, 123, 128, 132, 135, 144, 145, 150, 151, 155, 162, 163, 166, 167, 168,
@@ -12013,7 +12097,9 @@ function Frame({ index, clean, big }) {
                 : base === 800
                   ? 0.81
                   : 0.72;
-      const scale = Math.min(
+      const scale = rail
+        ? Math.min(0.72, Math.max(1, x - 32) / base)
+        : index === 95 && big ? 1 : Math.min(
         (x * ratio) / base,
         big ? (art ? 1.4 : 1) : 1,
         big || art || screen || !content
@@ -12041,10 +12127,15 @@ function Frame({ index, clean, big }) {
         "xouter " +
         (screen ? "xscreen" : art ? "xart" : block ? "xblock" : "xcomp") +
         (big && screen ? " fitScreen" : "") +
+        (rail ? " fitRail" : "") +
         (big ? " xbig" : "")
       }
       ref={el}
-      style={big && screen ? { aspectRatio: "8 / 5" } : { height: height || Math.round((zoom || 0.5) * base * 0.62) }}
+      style={
+        big && screen ? { aspectRatio: "8 / 5" }
+        : rail ? { height: 800 * zoom + 56 }
+        : { height: height || Math.round((zoom || 0.5) * base * 0.62) }
+      }
     >
       <div
         className={"xu " + (clean || !rec.dual ? "" : "xclassic")}
@@ -15016,19 +15107,30 @@ function ToolEditor({ item, current, flat }) {
     const box = frame.getBoundingClientRect();
     const scale = box.width / frame.offsetWidth;
     const active = table.current.querySelector("[data-active=true]").getBoundingClientRect();
-    const grid = table.current.getBoundingClientRect();
-    // The menu is anchored in the scaled workspace, with an inset from the table.
     const rowHeader = pos[1] < 0;
-    const x = (grid.left - box.left + (keyboard ? active.left + 11 - grid.left : e.clientX - grid.left) * .84) / scale + (rowHeader ? -2 : 1);
-    const pointerOffset = keyboard ? active.bottom - grid.top : e.clientY - grid.top;
-    const y = (grid.top - box.top + pointerOffset * .84 + (rowHeader ? (pointerOffset-40)*.021 : 0)) / scale + 106;
+    // The public preview places its 1440-unit canvas in the document column.
+    // Reconstruct that origin independently of the gallery's centered card.
+    const doc = frame.closest(".fitScreen");
+    const designScale = box.width / 1440;
+    const left = doc ? (window.innerWidth - box.width) / 2 + (window.innerWidth > 860 ? 124 : 0) : box.left;
+    const top = doc ? (window.innerHeight - box.height) / 2 : box.top;
+    const dx = (keyboard ? active.left + 11 : e.clientX) - box.left;
+    const dy = (keyboard ? active.bottom : e.clientY) - box.top;
+    // A fixed menu in a transformed canvas is offset by the pointer's
+    // displacement from its initial rendered position. Include its 4px inset.
+    const anchor = (origin, delta) =>
+      ((origin + delta) * (1 - designScale) + delta + 4 - 2 * designScale) * designScale / scale;
+    const shiftLeft = left + dx + 200 * designScale > window.innerWidth - 8;
+    const x = anchor(left, dx) - (shiftLeft ? 196 * designScale ** 2 / scale : 0);
+    const y = anchor(top, dy);
+    const menuX = Math.min(frame.offsetWidth - 177, Math.max(4,x));
     Context({
-      x:Math.min(frame.offsetWidth-148,Math.max(4,x)),
-      y:Math.min(frame.offsetHeight-220,Math.max(4,y+1)),
+      x:menuX,
+      y:Math.min(frame.offsetHeight-220,Math.max(4,y)),
       label:selectedCell(...pos) ? address : rowHeader
         ? cellName(pos[0],0) + ":" + cellName(pos[0],rows[0].length - 1)
         : pos[0]<0 ? cellName(0,pos[1]) + ":" + cellName(rows.length - 1,pos[1]) : cellName(...pos),
-      flip:frame.offsetWidth - x < 185 || window.innerWidth - (x*scale + box.left) < 378*scale,
+      flip:frame.offsetWidth - menuX < 197,
     });
   }
   function closeContext(restore = true) {
@@ -35757,6 +35859,8 @@ function HourlyRuns({ runs }) {
   );
 }
 function BlockRail({ i }) {
+  const inset = [1,14,17].includes(i) ? 8 : 0;
+  const dock = i === 4 ? 288 : 272;
   const groups = railMenus[i],
     initial = {
       1: "Lead qualifier",
@@ -35857,7 +35961,7 @@ function BlockRail({ i }) {
     </>
   );
   const toggle = (s, label) => (
-    <label className="railSwitch">
+    <label className="railSwitch" title={s==="scout"?"Deep research":(off[s]?"Run ":"Pause ")+s}>
       <input
         role="switch"
         aria-labelledby={s === "scout" ? "research-mode-" + i : undefined}
@@ -35951,7 +36055,7 @@ function BlockRail({ i }) {
           ) : status ? (
             <Face n={j} z={17} />
           ) : heading === "Recent" ? null : flow ? (
-            <Brand n={j} z={15} />
+            <Brand n={[4,9,12,3,12][j]} z={15} />
           ) : (
             <G n={[2, 5, 13, 14, 8, 1, 30, 7][(j + g * 3) % 8]} z={15} />
           )}
@@ -35998,7 +36102,7 @@ function BlockRail({ i }) {
             {toggle(s, s + " on")}
             <R c="agentBottom">
               {series(3 - j, (k) => (
-                <Brand n={j * 3 + k} z={14} />
+                <Brand key={k} n={j ? [12,3][k] : [4,15,16][k]} z={14} />
               ))}
               {space}
               <small>{off[s] ? "Paused" : amount[j] + " runs"}</small>
@@ -36041,18 +36145,18 @@ function BlockRail({ i }) {
       s={{
         alignItems: "stretch",
         position: "relative",
-        height: 760,
+        height: 800,
         gap: 0,
-        width: 722,
+        width: 760,
         margin: "auto",
       }}
     >
-      <V c="railDock" s={{ width: closed ? 0 : 258 }}>
+      <V c="railDock" s={{ width: closed ? 0 : dock, margin: closed ? 0 : inset }}>
         <V
-          s={{ width: 258, padding: 10, gap: 5, height: "100%" }}
+          s={{ width: dock, paddingInline:i===4?16:12, paddingTop:({1:14,4:20,12:12,14:14,17:12})[i], gap:0, height:"100%" }}
           data-folded={closed}
         >
-          <R>
+          <R c="railTop">
             {i === 17 || i === 14 ? (
               <R s={{ paddingLeft: 6 }}>{brand}</R>
             ) : (
@@ -36072,9 +36176,9 @@ function BlockRail({ i }) {
             {close}
           </R>
           {primary && (
-            <R>
+            <R c="railPrimary">
               <B
-                c="grow"
+                c={i===1?"grow flat":"grow"}
                 dark={i !== 1}
                 title={i === 1 ? primary : undefined}
                 aria-label={i === 1 ? undefined : primary}
@@ -36094,7 +36198,7 @@ function BlockRail({ i }) {
           )}
           {i === 12 && (
             <R
-              role="tablist"
+              role="tablist" aria-label="View"
               onKeyDown={(e) => {
                 if (!["ArrowLeft", "ArrowRight"].includes(e.key)) return;
                 e.preventDefault();
@@ -36119,13 +36223,13 @@ function BlockRail({ i }) {
               ))}
             </R>
           )}
-          <V c="railScroll">
+          <V c="railScroll" s={{marginTop:({1:1,4:12,12:14,14:12,17:14})[i],gap:i===17?10:i===14?33:i===12?18:16}}>
             {groups.map(([heading, items], g) => {
               const rows = split(items).map((s, j) => item(s, j, g, heading));
               return (
-                <V key={g} s={{ gap: 1 }}>
+                <V key={g} s={{ gap: !g || i===17 ? 0 : i===1 ? 6 : i===4 ? 2 : 4 }}>
                   {heading && (
-                    <R s={{ paddingTop: 8 }}>
+                    <R c="railHeading">
                       {i === 17 || heading === "Urban mobility" ? (
                         <B
                           c="flat"
@@ -36169,7 +36273,7 @@ function BlockRail({ i }) {
           </V>
           {i === 1 && <HourlyRuns runs={total} />}
           {i === 4 && (
-            <V c="railBox">
+            <V c="railBox" role="group" aria-label="Task runs: 8,420 / 10,000">
               <R>Task runs{space}8,420 / 10,000</R>
               <progress max={10000} value={8420} />
               <R>
@@ -36239,8 +36343,8 @@ function BlockRail({ i }) {
         </V>
       </V>
       <V
-        c="grow"
-        s={{ padding: 31, paddingLeft: closed ? 60 : 31, gap: 8, minWidth: 0 }}
+        c="grow railCanvas"
+        s={{ padding: i===12?32:28, paddingLeft: closed ? 60 : i===12?32:28, gap: 6, minWidth: 0, marginBlock:i===12?0:8 }}
       >
         <small>{section}</small>
         <b className="big">

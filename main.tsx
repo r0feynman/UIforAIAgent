@@ -1,3 +1,5 @@
+import previewHeights from "./preview-heights.json";
+import { Grade, Review, ReviewFilter, matchesGrade } from "./review";
 import { Component, useState, useEffect, useRef, useLayoutEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { items as free } from "./items";
@@ -182,7 +184,8 @@ function Stage({ item, clean, big = false, rev }) {
   }, []);
   if (item.index != null)
     return (
-      <div className="stage custom" data-demo={item.key} ref={ref}>
+      <div className="stage custom" data-demo={item.key} ref={ref}
+        style={big && previewHeights[item.key] ? {"--preview-height":previewHeights[item.key]+"px"} : undefined}>
         <Boundary key={rev + ":" + clean}>
           <Frame index={item.index} clean={clean} big={big} />
         </Boundary>
@@ -230,7 +233,7 @@ function Tile({ item, clean, isSaved, bookmark, open }) {
         <button className="name" onClick={open}>
           <strong>
             {item.title}
-            {item.index != null && <em>Pro 재구현</em>}
+            {item.index != null && <Grade index={item.index} />}
           </strong>
           <span>{item.desc}</span>
         </button>
@@ -254,9 +257,10 @@ function getSaved() {
   }
 }
 function App() {
+  const [grade, setGrade] = useState("");
   const [scope, filt] = useState("all");
   const pool = items.filter(
-    (x) => scope === "all" || (scope === "pro") === (x.index != null),
+    (x) => matchesGrade(x.index,grade) && (scope === "all" || (scope === "pro") === (x.index != null)),
   );
   const [cat, choose] = useState("all"),
     [q, search] = useState(""),
@@ -412,6 +416,7 @@ function App() {
   );
   const home = () => {
     filt("all");
+    setGrade("");
     choose("all");
     search("");
     pos.current = 0;
@@ -501,6 +506,7 @@ function App() {
                   value={scope}
                   onChange={(e) => {
                     filt(e.target.value);
+                    setGrade("");
                     choose("all");
                     search("");
                     window.scrollTo(0, 0);
@@ -513,6 +519,7 @@ function App() {
                 {!["illustrations", "motion", "screens"].includes(cat) && modes}
               </div>
             </div>
+            {scope !== "free" && <ReviewFilter category={cat} value={grade} labels={cats} onChange={g=>{setGrade(g); if(g) filt("pro");}}/>}
             <div
               className={
                 "gallery " +
@@ -561,7 +568,7 @@ function App() {
                 <div className="name">
                   <strong>
                     {view.title}
-                    {view.index != null && <em>Pro 재구현</em>}
+                    {view.index != null && <Grade index={view.index} />}
                   </strong>
                   <span>
                     {cats[view.cat]} · {view.desc}
@@ -581,6 +588,7 @@ function App() {
               </div>
               <Stage key={id} big item={view} rev={rev} clean={clean} />
             </section>
+            {view.index != null && <Review index={view.index} />}
             <div className="sources">
               <a href={view.doc} target="_blank" rel="noopener">
                 공식 데모 <I name="link" />

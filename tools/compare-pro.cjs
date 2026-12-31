@@ -1,5 +1,6 @@
 // Measure public previews, without navigating links or sending form data.
 // Each run records a single starting state. It never assigns grades.
+const sample = require("./pro-gesture.cjs");
 const { chromium } = require("playwright");
 const { PNG } = require("pngjs");
 const fs = require("node:fs");
@@ -138,7 +139,7 @@ function difference(a, b) {
   const b = await chromium.launch({
     executablePath: process.env.CHROME_BIN || undefined,
   });
-  const ctx = await b.newContext({
+  const contextOptions = {
     viewport,
     locale: "en-US",
     timezoneId: "Asia/Seoul",
@@ -147,7 +148,7 @@ function difference(a, b) {
     colorScheme: "light",
     serviceWorkers: "block",
     acceptDownloads: false,
-  });
+  };
   let failed = 0,
     done = 0;
   try {
@@ -155,6 +156,7 @@ function difference(a, b) {
       Array.from(
         { length: Math.min(queue.length, Number(process.env.WORKERS || 3)) },
         async () => {
+          const ctx = await b.newContext(contextOptions);
           const pub = await ctx.newPage(),
             demo = await ctx.newPage();
           await demo.route(/^https?:/, (r) => r.abort());
@@ -179,6 +181,20 @@ function difference(a, b) {
               row.public = a.value.data;
               row.local = l.value.data;
               row.pixelDifference = difference(a.value.image, l.value.image);
+              if (process.env.GESTURES === "1") {
+                await ctx.setOffline(true);
+                try {
+                  row.sample = await sample(pub, demo, row);
+                } catch (e) {
+                  row.sample = { failure: e.message.slice(0, 180) };
+                } finally {
+                  await Promise.all([
+                    pub.goto("about:blank"),
+                    demo.goto("about:blank"),
+                  ]);
+                  await ctx.setOffline(false);
+                }
+              }
             } catch (e) {
               row.failure = e.message.slice(0, 300);
               failed++;
