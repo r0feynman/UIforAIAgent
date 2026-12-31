@@ -56,3 +56,5 @@ PNG 및 상세 기록은 artifacts/followup/에 생긴다. 검토한 결과는 `
 [3867a2b Folder 검수](folder/audit.md)에서 #243을 B로 변경했다. 화면 6/69개, 전체 12/266개가 B 이상이고 254개가 미달 또는 미검증이다. 파일·메뉴와 별도로 [공통 사이드바](screen-rail/243.json)를 재검했다.
 
 [9ab4009 온보딩](onboarding/README.md)과 [6c07b84 Assistant Home](assistant-home/README.md)의 본문·입력·메뉴·진행 상태를 재검했다. [온보딩 독립 검수](onboarding/audit.md) 및 [Assistant Home 독립 검수](home-audit.md)에 따라 #236, #248~251을 B로 변경했다. 화면 11/69개, 전체 17/266개가 B 이상이며 249개가 미달 또는 미검증이다.
+
+[설정 9개](settings/README.md)의 141개 동작 관찰값, 178개 위치, 36개 효과와 메뉴 81개를 확인했다. 18bdaf7의 검사 결과와 [독립 검수](settings/audit.md) 및 [보안 화면 검수](settings/security-audit.md)에 따라 #256~264를 B로 변경했다. 화면 20/69개, 전체 26/266개가 B 이상이다. 240개가 미달 또는 미검증이다.

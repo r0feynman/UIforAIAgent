@@ -1,7 +1,7 @@
 {
   "256": {
     "url": "https://www.affectui.com/screens/settings-general",
-    "when": "2026-12-31T07:15:48.080Z",
+    "when": "2026-12-31T07:19:45.429Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,
@@ -92,7 +92,7 @@
   },
   "257": {
     "url": "https://www.affectui.com/screens/settings-members",
-    "when": "2026-12-31T07:15:48.087Z",
+    "when": "2026-12-31T07:19:45.431Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,
@@ -373,7 +373,7 @@
   },
   "258": {
     "url": "https://www.affectui.com/screens/settings-models",
-    "when": "2026-12-31T07:15:48.087Z",
+    "when": "2026-12-31T07:20:48.669Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,
@@ -737,7 +737,7 @@
   },
   "259": {
     "url": "https://www.affectui.com/screens/settings-notifications",
-    "when": "2026-12-31T07:15:49.462Z",
+    "when": "2026-12-31T07:19:46.797Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,
@@ -1085,7 +1085,7 @@
   },
   "260": {
     "url": "https://www.affectui.com/screens/settings-preferences",
-    "when": "2026-12-31T07:15:49.552Z",
+    "when": "2026-12-31T07:19:46.816Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,
@@ -1315,7 +1315,7 @@
   },
   "261": {
     "url": "https://www.affectui.com/screens/settings-privacy",
-    "when": "2026-12-31T07:15:49.579Z",
+    "when": "2026-12-31T07:19:47.401Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,
@@ -1524,7 +1524,7 @@
   },
   "262": {
     "url": "https://www.affectui.com/screens/settings-profile",
-    "when": "2026-12-31T07:15:50.721Z",
+    "when": "2026-12-31T07:19:48.003Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,
@@ -1680,7 +1680,7 @@
   },
   "263": {
     "url": "https://www.affectui.com/screens/settings-security",
-    "when": "2026-12-31T07:15:50.808Z",
+    "when": "2026-12-31T07:19:48.486Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,
@@ -1886,7 +1886,7 @@
   },
   "264": {
     "url": "https://www.affectui.com/screens/settings-subscription",
-    "when": "2026-12-31T07:15:50.832Z",
+    "when": "2026-12-31T07:19:49.066Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,
