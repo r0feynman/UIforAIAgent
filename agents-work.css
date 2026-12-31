@@ -1,0 +1,791 @@
+.xu .anStage .awPixel {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  background: radial-gradient(circle, currentColor 1.8px, transparent 2px) 0
+    0/5px 5px;
+  mask:
+    linear-gradient(#fff 0 0) 0 0/100% 5px no-repeat,
+    linear-gradient(#fff 0 0) 0 9px/100% 5px no-repeat,
+    linear-gradient(#fff 0 0) 5px 0/5px 100% no-repeat;
+}
+.xu .awOverlap,
+.xu .awRecap,
+.xu .awQueue,
+.xu .awRoad {
+  position: relative;
+  font:
+    13px/18px Inter,
+    sans-serif;
+  & b,
+  & strong {
+    font-weight: 500;
+  }
+  & small {
+    font-size: 11px;
+    line-height: 18px;
+    padding: 0 6px;
+    border-radius: 5px;
+    background: #f4f4f4;
+    color: #666;
+  }
+  & .awCodex {
+    width: 13px;
+    height: 13px;
+    border: 3px double #222;
+    border-radius: 50%;
+    transform: rotate(30deg);
+  }
+  & header,
+  & footer {
+    display: flex;
+    align-items: center;
+  }
+  & .awLive {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+}
+.xu .awOverlap {
+  width: 720px;
+  height: 433px;
+  & > header {
+    position: absolute;
+    left: 18px;
+    top: 16px;
+    right: 18px;
+    font-weight: 500;
+    gap: 8px;
+    color: #111;
+  }
+  & > header small {
+    margin-right: auto;
+  }
+  & > header span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #888;
+    font-size: 12px;
+    font-weight: 400;
+    margin-left: 4px;
+  }
+  & > header i {
+    border-radius: 100%;
+    width: 6px;
+    height: 6px;
+  }
+  & > button {
+    position: absolute;
+    gap: 8px;
+    height: 32px;
+    border-radius: 9px;
+    box-shadow:
+      0 0 0 1px #0001,
+      0 1px 2px #0001;
+    justify-content: start;
+    padding: 0 10px;
+    background: white;
+  }
+  & button span,
+  & aside div span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #888;
+  }
+  & button[data-chip] {
+    justify-content: center;
+    height: 22px;
+    box-shadow: none;
+    padding: 0;
+    border-radius: 6px;
+  }
+  & [data-chip="0"] {
+    color: #ed3418;
+    background: #ffebe8;
+  }
+  & [data-chip="1"] {
+    color: #a65e00;
+    background: #ffefd5;
+  }
+  & [data-chip="2"] {
+    color: #666;
+    background: #f2f2f2;
+  }
+  & button[data-chip]:is(:hover, [aria-expanded="true"]) {
+    box-shadow: 0 0 0 1px currentColor;
+    filter: saturate(1.3);
+  }
+  & button:not([data-chip]):is(:hover, [aria-expanded="true"]) {
+    background: #f6f6f6;
+  }
+  & aside {
+    position: absolute;
+    width: 272px;
+    background: white;
+    padding: 10px 12px;
+    border-radius: 11px;
+    box-shadow:
+      0 0 0 1px #0001,
+      0 10px 22px #0002;
+    z-index: 4;
+  }
+  & aside div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 24px;
+  }
+  & aside header {
+    justify-content: space-between;
+    font-size: 12px;
+    color: #999;
+  }
+  & aside p {
+    margin: 7px 0 5px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 8px;
+  }
+  & aside div.awNote {
+    font-size: 12px;
+    line-height: 16px;
+    align-items: start;
+    height: 38px;
+  }
+  & .awNote small {
+    white-space: nowrap;
+  }
+  & .awNote span {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+  }
+  & footer {
+    color: #929292;
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    top: 392px;
+    border-top: 1px solid #eee;
+    font-size: 12px;
+    padding-top: 9px;
+    gap: 9px;
+  }
+}
+.xu .awRecap {
+  width: 804px;
+  height: 532px;
+  padding: 17px 16px 12px;
+  color: #909090;
+  font-size: 12px;
+  & > header {
+    font-size: 15px;
+    line-height: 21px;
+    color: #111;
+    font-weight: 500;
+    justify-content: space-between;
+    margin-bottom: 3px;
+  }
+  & > header span {
+    font-size: 12px;
+    color: #909090;
+    font-weight: 400;
+  }
+  & > header b {
+    color: #222;
+  }
+  & .awGraph {
+    position: relative;
+    background:
+      linear-gradient(#00000009 1px, transparent 1px) 0 0/100% 24px,
+      linear-gradient(90deg, #00000009 1px, transparent 1px) 19px 0/57px 100%;
+    margin-top: 15px;
+    height: 96px;
+  }
+  & label {
+    position: absolute;
+    color: white;
+    background: #242424;
+    padding: 3px 6px;
+    border-radius: 6px;
+    font-size: 11px;
+  }
+  & .awTimes {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #bbb;
+    height: 32px;
+    padding-top: 2px;
+  }
+  & .awGroups {
+    display: grid;
+    grid-template-columns: repeat(3, 252px);
+    gap: 8px;
+  }
+  & .awGroups section {
+    min-width: 0;
+    background: #f4f4f6;
+    border-radius: 14px;
+    height: 318px;
+    padding: 4px;
+  }
+  & .awGroups header {
+    height: 32px;
+    justify-content: space-between;
+    padding: 0 10px;
+  }
+  & .awGroups header small {
+    background: #eeebf5;
+  }
+  & article {
+    position: relative;
+    height: 90px;
+    border-radius: 10px;
+    background: white;
+    box-shadow:
+      0 0 0 1px #0001,
+      0 1px 2px #0001;
+    padding: 10px 10px 8px 35px;
+    margin-bottom: 4px;
+  }
+  & article > i {
+    position: absolute;
+    left: 9px;
+    top: 10px;
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 6px;
+    box-shadow:
+      0 0 0 1px #0001,
+      0 1px 2px #0001;
+  }
+  & .awSlack {
+    width: 10px;
+    height: 10px;
+    background: conic-gradient(
+      #29b6cc 25%,
+      #10c361 0 50%,
+      #fb4a5d 0 75%,
+      #f5be44 0
+    );
+    border-radius: 40%;
+  }
+  & article strong {
+    font-size: 13px;
+    color: #222;
+  }
+  & article div {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-top: 2px;
+  }
+  & article span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+  }
+  & article small {
+    font-size: 10px;
+    line-height: 16px;
+  }
+  & time {
+    color: #bbb;
+    font-size: 11px;
+  }
+  & footer {
+    position: absolute;
+    right: 10px;
+    left: 9px;
+    bottom: 9px;
+    gap: 5px;
+    justify-content: end;
+  }
+  & footer small {
+    margin-right: auto;
+    font-size: 11px;
+    line-height: 20px;
+  }
+  & footer small[data-done="true"] {
+    background: #eafaf1;
+    color: #008832;
+  }
+  & button {
+    height: 24px;
+    width: 57px;
+    font-weight: 500;
+  }
+  & button.awDo {
+    box-shadow:
+      0 0 0 1px #0001,
+      0 1px 2px #0001;
+    color: #222;
+    border-radius: 7px;
+  }
+}
+.xu .awRoad {
+  width: 772px;
+  height: 464px;
+  overflow: hidden;
+  font-size: 12px;
+  user-select: none;
+  & > div {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.25s;
+  }
+  & strong,
+  & small {
+    position: absolute;
+    top: 17px;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: #666;
+  }
+  & strong {
+    padding-left: 3px;
+  }
+  & strong:after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 22px;
+    height: 415px;
+    width: 1px;
+    background: repeating-linear-gradient(#0001 0 3px, transparent 3px 7px);
+  }
+  & small {
+    top: 37px;
+    width: 36px;
+    text-align: center;
+    background: none;
+    color: #999;
+  }
+  & small:before {
+    content: "";
+    position: absolute;
+    top: -15px;
+    left: 18px;
+    height: 6px;
+    width: 1px;
+    background: #ddd;
+  }
+  & .awToday {
+    position: absolute;
+    left: 424px;
+    top: 37px;
+    width: 1px;
+    height: 427px;
+    background: #c6c4ff;
+    pointer-events: none;
+  }
+  & .awToday span {
+    position: absolute;
+    background: #292452;
+    border-radius: 5px;
+    color: white;
+    font-size: 11px;
+    white-space: nowrap;
+    padding: 0 6px;
+    left: -21px;
+  }
+  & div > button {
+    position: absolute;
+    height: 54px;
+    color: #535353;
+    padding: 2px 4px 4px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  & button > span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+    font-weight: 500;
+  }
+  & button > span i {
+    color: #aaa;
+    font-style: normal;
+  }
+  & button > span em {
+    width: 16px;
+    height: 16px;
+    border-radius: 100%;
+    background: #e8efff;
+    color: #5559cc;
+    text-align: center;
+    font-style: normal;
+    font-size: 10px;
+  }
+  & button:nth-of-type(-n + 2) > span em {
+    background: #ffebe5;
+    color: #d74923;
+  }
+  & button > div {
+    height: 24px;
+    border-radius: 4px;
+    position: relative;
+    background: #00000006;
+    box-shadow: inset 0 0 0 1px #0001;
+  }
+  & button > div b,
+  & .awMini b {
+    display: block;
+    height: 100%;
+    background: repeating-linear-gradient(
+      135deg,
+      #7064ff14 0 5px,
+      #7064ff40 5px 6px
+    );
+    border: 1px solid #c3bfff;
+    border-radius: 4px 0 0 4px;
+    border-right: 2px solid #5d5285;
+  }
+  & button > div i {
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 100%;
+    border: 1px dashed #ff54a5;
+    background: #fff0f6;
+    border-radius: 0 4px 4px 0;
+  }
+  & button > div em {
+    position: absolute;
+    top: 8px;
+    width: 8px;
+    height: 8px;
+    transform: rotate(45deg);
+    background: #585380;
+    border: 1px solid #585380;
+    box-shadow: 0 0 0 3px white;
+  }
+  & aside {
+    position: absolute;
+    width: 272px;
+    font-size: 12px;
+    line-height: 16px;
+    padding: 12px;
+    color: #aaa;
+    background: #212124;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px #0002;
+  }
+  & aside header {
+    color: white;
+    gap: 8px;
+    font-size: 13px;
+  }
+  & aside small {
+    position: static;
+    background: #333;
+    color: #ccc;
+    width: auto;
+    margin-left: auto;
+  }
+  & aside small:before {
+    display: none;
+  }
+  & aside p {
+    margin: 8px 0 10px;
+    border-bottom: 1px solid #ffffff12;
+    padding-bottom: 10px;
+  }
+  & aside div {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 4px;
+  }
+  & aside span {
+    color: #eee;
+    max-width: 198px;
+    text-align: right;
+  }
+  & .awMini {
+    height: 48px;
+    background: #ffffff12;
+    border-radius: 6px;
+    margin: 6px 0 10px;
+  }
+  & aside footer {
+    background: #2a3542;
+    border-radius: 7px;
+    color: #eee;
+    margin-top: 10px;
+    padding: 6px;
+  }
+  & aside button {
+    width: 62px;
+    flex-shrink: 0;
+    background: #ffffff18;
+    height: 24px;
+  }
+}
+.xu .anStage :is(.awOverlap, .awRecap, .awRoad, .awQueue) header {
+  border: 0;
+}
+.xu .awRecap > header {
+  height: 21px;
+}
+.xu .awRecap > header span b,
+.xu .awRecap > div small {
+  display: inline-block;
+}
+.xu .awRoad {
+  transform: translateY(-20px);
+}
+.xu .awRoad aside[data-preview="true"] {
+  pointer-events: none;
+}
+.xu .awQueue {
+  width: 756px;
+  transform: translateY(5px);
+  & > header {
+    height: 52px;
+    padding: 0 12px 0 16px;
+    gap: 8px;
+    color: #999;
+  }
+  & > header > i {
+    color: #328aff;
+    font-style: normal;
+  }
+  & > header > small {
+    background: #e7f4ff;
+    color: #0878e8;
+    margin-right: auto;
+    line-height: 20px;
+    font-size: 12px;
+  }
+  & > header > small[data-limit="true"] {
+    width: 118px;
+    color: #bd7700;
+    background: #fff4da;
+  }
+  & > header > b,
+  & > header button {
+    color: #111;
+  }
+  & > header > button,
+  & > header > div {
+    height: 28px;
+    border-radius: 7px;
+    box-shadow: 0 0 0 1px #0001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  & > header > div {
+    width: 78px;
+    padding-left: 10px;
+  }
+  & > header > div b {
+    width: 18px;
+    text-align: center;
+    color: #111;
+  }
+  & > header > div button {
+    width: 24px;
+    height: 24px;
+    color: #999;
+    font-size: 16px;
+  }
+  & .awStats {
+    border-block: 1px solid #eee;
+    height: 68px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    align-items: center;
+    color: #999;
+    font-size: 10px;
+    letter-spacing: 0.05em;
+  }
+  & .awStats div {
+    height: 42px;
+    border-right: 1px solid #eee;
+    padding-left: 20px;
+  }
+  & .awStats b {
+    display: block;
+    color: #222;
+    font-size: 15px;
+    margin-top: 3px;
+  }
+  & .awJobs {
+    position: relative;
+    padding-top: 40px;
+  }
+  & .awJobs > header {
+    position: absolute;
+    top: 13px;
+    left: 16px;
+    gap: 7px;
+    color: #999;
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
+  & .awJobs > header b {
+    width: 175px;
+    color: #222;
+    font-size: 12px;
+  }
+  & .awJobs > span {
+    position: absolute;
+    left: 55px;
+    color: #aaa;
+  }
+  & .awWorker,
+  & .awTotal {
+    height: 40px;
+    width: 387px;
+    background: #fafafa;
+    border: 1px solid #f1f1f1;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 7px;
+    margin: 0 0 6px 237px;
+    font-weight: 500;
+  }
+  & .awWorker > i,
+  & .awJob > i {
+    display: grid;
+    place-items: center;
+    background: white;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    box-shadow: 0 0 0 1px #0001;
+  }
+  & .awWorker small {
+    margin-left: auto;
+  }
+  & .awTotal {
+    position: absolute;
+    right: 16px;
+    width: 92px;
+    display: block;
+    padding: 12px;
+    color: #888;
+    font-size: 10px;
+  }
+  & .awTotal b {
+    display: block;
+    font-size: 20px;
+    color: #111;
+    margin-top: 16px;
+  }
+  & .awJob {
+    position: absolute;
+    justify-content: start;
+    gap: 6px;
+    padding: 0 6px;
+    font-size: 12px;
+    box-shadow: 0 0 0 1px #0001;
+    transition:
+      top 0.27s,
+      left 0.27s,
+      width 0.25s,
+      height 0.25s;
+    overflow: hidden;
+  }
+  & .awJob > i {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+  & .awJob span {
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  & .awJob time {
+    margin-left: auto;
+    color: #888;
+  }
+  & aside {
+    position: absolute;
+    z-index: 8;
+    width: 280px;
+    height: 264px;
+    background: white;
+    color: #888;
+    padding: 16px 12px;
+    border-radius: 12px;
+    box-shadow:
+      0 0 0 1px #0001,
+      0 12px 32px #0002;
+  }
+  & aside b {
+    color: #222;
+  }
+  & aside header {
+    height: 42px;
+    justify-content: space-between;
+  }
+  & aside div {
+    display: flex;
+    justify-content: space-between;
+    line-height: 28px;
+    font-size: 11px;
+  }
+  & aside button {
+    width: 28px;
+    height: 28px;
+  }
+  & aside > button {
+    margin-top: 8px;
+    color: #e33;
+    box-shadow: 0 0 0 1px #0001;
+    width: 77px;
+  }
+  & > footer {
+    display: block;
+    position: relative;
+    border-top: 1px solid #eee;
+    height: 185px;
+    padding: 12px 16px 0;
+    color: #888;
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
+  & > footer svg {
+    position: absolute;
+    left: 42px;
+    top: 38px;
+  }
+  & > footer span {
+    position: absolute;
+    bottom: 10px;
+    left: 42px;
+    font-size: 12px;
+  }
+  & > footer span:last-child {
+    left: auto;
+    right: 16px;
+  }
+  & > footer div {
+    position: absolute;
+    left: 14px;
+    font-size: 12px;
+    top: 29px;
+  }
+  & > footer div:first-child {
+    top: 142px;
+  }
+  & > footer div:last-of-type {
+    top: 85px;
+  }
+}
