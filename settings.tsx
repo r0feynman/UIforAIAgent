@@ -47,6 +47,16 @@ export function Settings({ i, G }) {
     </Icon.Provider>
   );
 }
+function useReturnFocus(open: boolean) {
+  const button = useRef<HTMLButtonElement>(null),
+    previous = useRef(open);
+  useEffect(() => {
+    if (previous.current && !open)
+      button.current?.focus({ preventScroll: true });
+    previous.current = open;
+  }, [open]);
+  return button;
+}
 function Title({ name, children }) {
   return (
     <>
@@ -69,9 +79,15 @@ function Heading({ name, children, action = null }) {
 function Box({ children }) {
   return <div className="secBox">{children}</div>;
 }
-function Row({ name, sub = null, children }) {
+function Row({
+  name,
+  sub = null,
+  children,
+  onKeyDown = undefined,
+  role = undefined,
+}) {
   return (
-    <div className="secLine">
+    <div className="secLine" role={role} onKeyDown={onKeyDown}>
       <div className="secLabel">
         <b>{name}</b>
         {sub && <div>{sub}</div>}
@@ -120,6 +136,10 @@ function Choice({
   const current = value ?? chosen,
     open = active !== -1,
     idx = Math.max(0, options.indexOf(current));
+  useEffect(() => {
+    if (menu && open)
+      document.getElementById(id + active)?.focus({ preventScroll: true });
+  }, [menu, open, id, active]);
   const commit = (j) => {
     set(options[j]);
     pick?.(options[j], j);
@@ -147,7 +167,10 @@ function Choice({
     }
     e.stopPropagation();
     e.preventDefault();
-    if (k === "Escape") return highlight(-1);
+    if (k === "Escape") {
+      ref.current?.focus();
+      return highlight(-1);
+    }
     if (k === "Home" || k === "End")
       return highlight(k === "Home" ? 0 : options.length - 1);
     if (!open) return highlight(idx);
@@ -163,7 +186,9 @@ function Choice({
     <div
       className="secLength pfChoice"
       style={{ width }}
-      onBlur={() => highlight(-1)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) highlight(-1);
+      }}
     >
       <button
         type="button"
@@ -193,6 +218,8 @@ function Choice({
           {options.map((x, j) => (
             <div
               role={menu ? "menuitemradio" : "option"}
+              tabIndex={menu ? -1 : undefined}
+              onKeyDown={menu ? key : undefined}
               aria-selected={menu ? undefined : x === current}
               aria-checked={menu ? x === current : undefined}
               key={x}
@@ -348,6 +375,7 @@ function General() {
     [danger, ask] = state(false),
     [typed, type] = state(""),
     notify = useContext(Message);
+  const deleteButton = useReturnFocus(danger);
   return (
     <>
       <Title name="General">Set up the basics of your workspace.</Title>
@@ -410,6 +438,7 @@ function General() {
         >
           {!danger ? (
             <button
+              ref={deleteButton}
               className="secDanger"
               onClick={() => {
                 type("");
@@ -1479,6 +1508,7 @@ function Preferences() {
       "Works in Figma and Linear; the team ships every second Thursday",
       "Likes short bullet points over long paragraphs",
     ]);
+  const clearButton = useReturnFocus(confirm);
   return (
     <>
       <Title name="Preferences">Make the assistant work the way you do.</Title>
@@ -1575,8 +1605,19 @@ function Preferences() {
           saved.length > 0 &&
           (confirm ? (
             <>
-              <button onClick={() => ask(false)}>Cancel</button>
               <button
+                onKeyDown={(e) => {
+                  if (e.key === "Escape") ask(false);
+                }}
+                onClick={() => ask(false)}
+              >
+                Cancel
+              </button>
+              <button
+                autoFocus
+                onKeyDown={(e) => {
+                  if (e.key === "Escape") ask(false);
+                }}
                 className="secDanger"
                 onClick={() => {
                   store([]);
@@ -1587,7 +1628,9 @@ function Preferences() {
               </button>
             </>
           ) : (
-            <button onClick={() => ask(true)}>Clear all</button>
+            <button ref={clearButton} onClick={() => ask(true)}>
+              Clear all
+            </button>
           ))
         }
       >
@@ -1640,6 +1683,7 @@ function Models() {
   const notify = useContext(Message);
   const all = [...vendors, ["Custom", custom]];
   const collapsed = (provider) => !query && closed.includes(provider);
+  const keyButton = useReturnFocus(api);
   const groups = all.map(([provider, names]) => [
     provider,
     names.filter(
@@ -1830,7 +1874,7 @@ function Models() {
         name="API keys"
         action={
           !api && (
-            <button onClick={() => edit(true)}>
+            <button ref={keyButton} onClick={() => edit(true)}>
               <I n={3} z={10} />
               Add key
             </button>
@@ -1842,8 +1886,17 @@ function Models() {
       </Heading>
       <Box>
         {api ? (
-          <Row name="API key">
+          <Row
+            name="API key"
+            onKeyDown={(e) => {
+              if (e.key === "Escape") {
+                edit(false);
+                typed(false);
+              }
+            }}
+          >
             <input
+              autoFocus
               aria-label="API key"
               autoComplete="off"
               type={reveal ? "text" : "password"}
@@ -1907,6 +1960,7 @@ function Billing() {
       "",
     ]),
     [runs, pick] = state(1);
+  const cancelButton = useReturnFocus(confirm);
   const plans = useRef(null),
     notify = useContext(Message);
   const amounts = [49, 69, 89].map((n) => Math.round(n * (year ? 0.8 : 1)));
@@ -2218,24 +2272,46 @@ function Billing() {
           </div>
         ))}
       </div>
-      <Row
-        name={confirm ? "Cancel your subscription?" : ""}
-        sub={
-          confirm
-            ? "You keep Pro until Dec 6, 2026, then the workspace moves to Free."
-            : ""
-        }
-      >
-        {confirm && (
-          <button autoFocus onClick={() => cancel(false)}>
-            Keep plan
-          </button>
-        )}
-        <button className="pfCancel" onClick={() => cancel(!confirm)}>
-          {" "}
+      <Row name="">
+        <button
+          ref={cancelButton}
+          className="pfCancel"
+          aria-expanded={confirm}
+          onClick={() => cancel(!confirm)}
+        >
           <I n={17} z={10} />
           Cancel subscription
         </button>
+        {confirm && (
+          <div
+            role="dialog"
+            aria-label="Cancel your subscription?"
+            className="pfActions"
+            onKeyDown={(e) => {
+              if (e.key === "Escape") cancel(false);
+            }}
+          >
+            <div>
+              <b>Cancel your subscription?</b>
+              <div>
+                You keep Pro until Dec 6, 2026, then the workspace moves to
+                Free.
+              </div>
+            </div>
+            <button autoFocus onClick={() => cancel(false)}>
+              Keep plan
+            </button>
+            <button
+              className="secDanger"
+              onClick={() => {
+                cancel(false);
+                notify("Subscription canceled");
+              }}
+            >
+              Cancel subscription
+            </button>
+          </div>
+        )}
       </Row>
     </>
   );
