@@ -12062,6 +12062,7 @@ function useSizeMotion(inner, index, live) {
     };
   }, [inner, index, live]);
 }
+import { Recall } from "./recall";
 import { MergeQueue } from "./merge-queue";
 import { Analytics } from "./analytics";
 function Frame({ index, clean, big }) {
@@ -12196,6 +12197,7 @@ const compactIds = [
 import { AgentsFirst } from "./agents-first";
 export function Preview({ i, clean = true }) {
   if(i>=20&&i<=26)return <AgentsFirst i={i}/>;
+  if (i === 124) return <Recall/>;
   if (i === 123) return <MemoryMap />;
   if ([120,121,126].includes(i)) return <Analytics i={i}/>;
   if (i === 41) return <DevLoop />;
@@ -17474,26 +17476,6 @@ function Feed({ i }) {
           ))}
         </Grid>
         {rail(jobs, 5)}
-      </Box>
-    );
-  if (i === 124)
-    return (
-      <Box>
-        <Head a="Memory">
-          <Switch defaultChecked />
-        </Head>
-        <Tabs labels="All|Personal|Work|Projects" v={v} set={S} />
-        {rows.map((a, j) =>
-          v && j % 3 !== v - 1 ? null : (
-            <V key={a} s={{ gap: 3 }}>
-              <small>{a}</small>
-              <span contentEditable suppressContentEditableWarning>
-                {jobs[j]} with a concise, friendly tone.
-              </span>
-            </V>
-          ),
-        )}
-        {create}
       </Box>
     );
   if (i === 128)

@@ -1,0 +1,273 @@
+.xu .recFrame {
+  height: 570px;
+  margin: auto;
+  width: 400px;
+}
+.xu .recCard {
+  position: relative;
+  width: 400px;
+  font: 400 13px/20px Inter;
+  letter-spacing: 0;
+  box-shadow:
+    0 0 0 1px #8882,
+    0 1px 2px #0001;
+  border-radius: 11px;
+  color: var(--ink);
+  background: var(--card);
+  overflow: hidden;
+}
+.recCard
+  :is(
+    header,
+    .recTools,
+    .recMeta,
+    footer,
+    .recCreate > div,
+    [role="radiogroup"],
+    button
+  ) {
+  display: flex;
+  align-items: center;
+}
+.xu .recCard button {
+  font: inherit;
+  line-height: 18px;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  height: 28px;
+  padding: 0 10px;
+  color: #666;
+  cursor: pointer;
+  gap: 7px;
+  justify-content: center;
+  white-space: nowrap;
+  transition: background 0.09s;
+}
+.xu .recCard button:hover {
+  background: #8881;
+}
+.recCard header {
+  height: 46px;
+  padding: 6px 10px 0 16px;
+  font-size: 15px;
+  font-weight: 500;
+  gap: 8px;
+}
+.xu .recCard small {
+  background: #8882;
+  padding: 0 6px;
+  font: 500 11px/18px Inter;
+  border-radius: 5px;
+  color: #555;
+}
+.xu .recCard header button {
+  margin-left: auto;
+  font: 400 13px/20px Inter;
+  width: 126.33px;
+  padding: 0 6px;
+}
+.recCard header i {
+  width: 26px;
+  height: 16px;
+  background: #aaa;
+  border-radius: 5px;
+  display: block;
+  position: relative;
+}
+.recCard header i:after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  background: white;
+  border-radius: 3px;
+  transition: translate 0.2s;
+}
+.recCard header [aria-checked="true"] i {
+  background: #4485ff;
+}
+.recCard header [aria-checked="true"] i:after {
+  translate: 10px 0;
+}
+.recOff {
+  height: 58px;
+  padding: 4px 16px;
+  color: #777;
+}
+.recTools {
+  height: 47px;
+  justify-content: space-between;
+  padding: 0 10px 6px 13px;
+  border-bottom: 1px solid #8882;
+}
+.recCard [role="radiogroup"] {
+  height: 34px;
+  padding: 3px;
+  gap: 4px;
+  flex: 1;
+}
+.xu .recCard [role="radio"] {
+  box-shadow: inset 0 0 0 1px #8881;
+  font-weight: 500;
+}
+.recCard [role="radio"] span {
+  font-size: 12px;
+  color: #888;
+  font-weight: 400;
+}
+.xu .recCard [aria-checked="true"][role="radio"] {
+  background: #8882;
+  color: var(--ink);
+}
+.recTools [role="radio"]:nth-child(1) {
+  width: 49.55px;
+}
+.recTools [role="radio"]:nth-child(2) {
+  width: 109.13px;
+}
+.recTools [role="radio"]:nth-child(3) {
+  width: 66.53px;
+}
+.recTools [role="radio"]:nth-child(4) {
+  width: 84.48px;
+}
+.xu .recTools > button {
+  width: 28px;
+  padding: 0;
+  color: #888;
+  font-size: 17px;
+}
+.recTools > button[aria-label="Search memories"] span {
+  transform: rotate(-45deg);
+}
+.xu .recTools input {
+  margin-left: 33px;
+  width: 312px;
+  border: none;
+  outline: 0;
+  height: 28px;
+  font: inherit;
+}
+.recList {
+  height: 300px;
+  overflow: auto;
+  scrollbar-width: none;
+  padding: 2px 6px 8px;
+}
+.recList h5 {
+  margin: 0;
+  padding: 13px 10px 5px;
+  color: #888;
+  font: 500 10px/14px Inter;
+  letter-spacing: 0.05em;
+}
+.recEntry {
+  padding: 8px 10px 9px;
+  position: relative;
+  border-radius: 8px;
+  animation: recIn 0.26s;
+}
+@keyframes recIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+.recEntry:is(:hover, :focus-within, .writing) {
+  background: #8881;
+}
+.recMeta {
+  position: relative;
+  font-size: 12px;
+  line-height: 20px;
+  color: #888;
+  gap: 5px;
+  height: 20px;
+  white-space: nowrap;
+}
+.xu .recMeta small {
+  background: #ffb60020;
+  color: #906000;
+}
+.recActions {
+  position: absolute;
+  display: flex;
+  gap: 2px;
+  opacity: 0;
+  right: -6px;
+  top: -2px;
+}
+.recEntry:is(:hover, :focus-within) .recActions {
+  opacity: 1;
+}
+.xu .recActions button {
+  width: 28px;
+  padding: 0;
+  font-size: 15px;
+}
+.recCreate {
+  border-block: 1px solid #8882;
+  height: 46px;
+  padding: 6px;
+  position: relative;
+}
+.xu .recCreate > button {
+  width: 100%;
+  height: 32px;
+  justify-content: flex-start;
+}
+.recCreate.creating {
+  height: 80px;
+  padding: 12px 10px 5px 16px;
+}
+.recCreate > div {
+  margin: 7px 0 0 -3px;
+  gap: 4px;
+}
+.xu .recCreate [role="radio"] {
+  font-size: 12px;
+  padding: 0 8px;
+}
+.recCard footer {
+  height: 43px;
+  color: #888;
+  padding: 0 16px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.xu .recCard textarea {
+  display: block;
+  width: 100%;
+  height: 20px;
+  padding: 0;
+  font: 400 13px/20px Inter;
+  color: inherit;
+  background: transparent;
+  border: none;
+  outline: 0;
+  resize: none;
+}
+.recCard .writing .recMeta {
+  margin-top: 5px;
+  height: 28px;
+}
+.xu .recMeta button:first-of-type,
+.xu .recCard footer button {
+  margin-left: auto;
+}
+.xu .recCard .recSave {
+  color: var(--card);
+  background: var(--ink);
+  font-size: 13px;
+}
+.xu .recCard .recSave:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.recTools {
+  gap: 5px;
+}
