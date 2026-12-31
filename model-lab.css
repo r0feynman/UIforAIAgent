@@ -1,0 +1,926 @@
+.modelLab {
+  font: 400 13px/18px Inter;
+  color: var(--ink);
+  letter-spacing: 0;
+}
+.modelLab button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  color: inherit;
+  border-radius: 6px;
+  padding: 0;
+  transition: background 0.14s;
+}
+.modelLab button:hover {
+  background: #8881;
+}
+.modelLab button:is(:disabled, [aria-disabled="true"]) {
+  opacity: 0.4;
+  cursor: default;
+}
+.mlCard,
+.mlPick,
+.mlMenu {
+  margin: auto;
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 1px #8882,
+    0 1px 2px #0001;
+  background: var(--card);
+  padding: 16px;
+  position: relative;
+}
+.modelLab
+  :is(
+    header,
+    footer,
+    .mlSegments,
+    .mlPolicy,
+    .mlFallback,
+    .mlTable > div,
+    .mlMenu section > div
+  ) {
+  display: flex;
+  align-items: center;
+}
+.modelLab :is(em, small) {
+  color: #888;
+  font: 400 12px/16px Inter;
+}
+.modelLab small {
+  display: block;
+}
+.modelLab header {
+  gap: 10px;
+  font-weight: 500;
+}
+.mlSegments {
+  margin-left: auto;
+  gap: 2px;
+  color: #666;
+}
+.mlSegments button {
+  height: 26px;
+  white-space: nowrap;
+}
+.mlSegments button:is([aria-checked="true"], [aria-pressed="true"]) {
+  color: var(--ink);
+  background: #8882;
+}
+.mlSr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+.mlFit {
+  height: 302px;
+  width: 520px;
+}
+.mlFit > header {
+  height: 32px;
+}
+.modelLab b {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  box-shadow:
+    0 0 0 1px #8881,
+    0 1px 2px #0001;
+  border-radius: 6px;
+  font-weight: 500;
+  color: #6359ff;
+}
+.mlFit > header b {
+  width: 30px;
+  height: 30px;
+  color: inherit;
+}
+.mlFit .mlSegments {
+  background: #8881;
+  border-radius: 8px;
+  padding: 2px;
+  font-size: 12px;
+}
+.mlFit .mlSegments button {
+  height: 24px;
+}
+.mlFit .mlSegments button[aria-checked="true"] {
+  background: var(--card);
+  box-shadow: 0 1px 2px #0001;
+}
+.mlFit section {
+  margin: 28px 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 28px;
+}
+.mlFit section header {
+  gap: 7px;
+  animation: mlIn 0.48s;
+}
+.mlFit section span {
+  margin-left: auto;
+}
+.mlFit section i {
+  width: 14px;
+  height: 8px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--tone) 0 2px,
+    transparent 2px 4px
+  );
+  clip-path: polygon(0 75%, 100% 0, 100% 100%, 0 100%);
+}
+.mlTrack {
+  height: 6px;
+  border-radius: 5px;
+  background: #8881;
+  margin-top: 8px;
+  position: relative;
+}
+.mlTrack > div {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--tone);
+  transition: width 0.48s ease;
+}
+.mlTrack:after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  left: 62.5%;
+  border-left: 1px dashed #aaa;
+  right: 0;
+  background: #ffffff77;
+}
+.mlCard footer {
+  height: 38px;
+  background: #8881;
+  border-radius: 8px;
+  padding: 0 12px;
+}
+.mlFit footer em,
+.mlRouter header small {
+  margin-left: auto;
+}
+.xu[data-motion="129"] .modelLab {
+  height: 470px;
+}
+.mlPick {
+  width: 360px;
+  height: 86px;
+  padding: 15px 14px;
+  color: #aaa;
+  border-radius: 11px;
+}
+.mlPick > button {
+  height: 28px;
+  min-width: 120.55px;
+  color: var(--ink);
+  background: #8881;
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  font-weight: 500;
+}
+.mlPick > button i:after {
+  content: "⌃";
+  color: #888;
+}
+.mlPick:after {
+  content: "↑";
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--card);
+  width: 28px;
+  height: 28px;
+}
+.mlPick b {
+  height: 19px;
+  width: 19px;
+  font-size: 10px;
+  color: inherit;
+  background: var(--card);
+}
+.mlMenu {
+  position: absolute;
+  top: 82px;
+  left: 10px;
+  width: 320px;
+  padding: 4px;
+  color: var(--ink);
+  animation: mlIn 0.32s;
+  box-shadow:
+    0 0 0 1px #8882,
+    0 10px 22px #0001;
+}
+@keyframes mlIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+.mlMenu header {
+  height: 28px;
+  padding: 0 8px;
+  font: 500 10px Inter;
+  color: #888;
+}
+.mlMenu header span,
+.mlMenu [role="option"] span {
+  margin-left: auto;
+}
+.mlMenu [role="option"] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+  height: 48px;
+  padding: 0 8px;
+  cursor: pointer;
+  border-radius: 7px;
+}
+.mlMenu [role="option"]:hover,
+.mlMenu [role="listbox"]:focus .selected {
+  background: #8881;
+}
+.mlMenu [role="option"] i:after {
+  content: " ✓";
+  color: #418bff;
+}
+.mlMenu [role="option"] span {
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+  color: #888;
+}
+.mlMenu u {
+  width: 40px;
+  height: 4px;
+  background: linear-gradient(to right, #bbb calc(var(--v) * 20%), #8882 0);
+  mask: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px);
+}
+.mlMenu [aria-selected="true"] u {
+  background: linear-gradient(to right, #408aff calc(var(--v) * 20%), #8882 0);
+}
+.mlMenu section {
+  margin: 4px 0 0;
+  padding: 4px 0;
+  border-block: 1px solid #8882;
+}
+.mlMenu section > button,
+.mlMenu section > div {
+  height: 32px;
+  width: 100%;
+  padding: 0 8px;
+  justify-content: flex-start;
+}
+.mlMenu section > div {
+  height: 30px;
+  font-size: 12px;
+}
+.mlMenu .mlSegments {
+  gap: 4px;
+}
+.mlMenu .mlSegments button {
+  height: 22px;
+}
+.mlMenu section > button i,
+.mlFallback button[role="switch"] {
+  margin-left: auto;
+  width: 26px;
+  height: 16px;
+  border-radius: 5px;
+  background: #8883;
+  position: relative;
+}
+.mlMenu section > button[aria-checked="true"] i,
+.mlFallback button[aria-checked="true"] {
+  background: #1073fc;
+}
+.mlMenu section > button i:after,
+.mlFallback button[role="switch"] i {
+  content: "";
+  width: 12px;
+  height: 12px;
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  background: white;
+  border-radius: 3px;
+  transition: left 0.18s;
+}
+.mlMenu section > button[aria-checked="true"] i:after,
+.mlFallback button[aria-checked="true"] i {
+  left: calc(100% - 14px);
+}
+.mlMenu footer {
+  height: 32px;
+  color: #777;
+  font-size: 12px;
+  padding: 0 8px;
+}
+.mlRouter {
+  width: 480px;
+  height: 554px;
+  padding: 16px 18px;
+}
+.mlRouter header {
+  height: 24px;
+}
+.mlRouter header small {
+  background: #8881;
+  padding: 4px 10px;
+  border-radius: 5px;
+}
+.mlRouter header small:before,
+.mlRouter footer:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+  background: #2dba75;
+  margin-right: 8px;
+}
+.mlPolicy {
+  margin-top: 14px;
+  height: 56px;
+  align-items: flex-start;
+  font-size: 12px;
+  color: #888;
+}
+.mlPolicy .mlSegments {
+  font-size: 13px;
+}
+.mlPolicy strong {
+  font-size: 22px;
+  color: var(--ink);
+  line-height: 36px;
+}
+.mlRoutes {
+  height: 168px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+.mlRoutes > div > div {
+  line-height: 30px;
+}
+.mlRouter i {
+  font-size: 15px;
+  font-style: normal;
+  display: inline-block;
+  margin-right: 8px;
+}
+.mlTable {
+  margin-top: 12px;
+}
+.mlTable > div {
+  height: 32px;
+  font-size: 12px;
+}
+.mlTable > div:first-child {
+  font-size: 11px;
+  height: 26px;
+  color: #888;
+}
+.mlTable > div strong {
+  margin-right: auto;
+  color: var(--ink);
+  font-size: 13px;
+}
+.mlTable span {
+  width: 48px;
+  text-align: right;
+}
+.mlTable span:last-child {
+  width: 62px;
+}
+.mlTable u {
+  width: 28px;
+  height: 4px;
+  border-radius: 4px;
+  margin-left: auto;
+  background: #8882;
+  margin-right: 10px;
+}
+.mlTable u i {
+  width: auto;
+  height: 4px;
+  display: block;
+  border-radius: 4px;
+  transition: width 0.38s;
+}
+.mlFallback {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 58px;
+  height: 42px;
+  background: #8881;
+  border-radius: 10px;
+  gap: 10px;
+  padding: 0 10px;
+}
+.mlFallback button[role="switch"] {
+  width: 28px;
+  margin: 0;
+  border-radius: 16px;
+}
+.mlFallback button[role="switch"] i {
+  border-radius: 50%;
+}
+.mlFallback > div {
+  position: relative;
+  margin-left: 16px;
+}
+.mlFallback > div:first-of-type {
+  margin-left: auto;
+}
+.mlFallback > div > button {
+  height: 26px;
+  font-size: 12px;
+  background: var(--card);
+  box-shadow: 0 0 0 1px #8881;
+  gap: 0;
+}
+.mlFallback > div > button:after {
+  content: "⌄";
+  margin-left: 8px;
+  color: #999;
+}
+.mlFallback [role="menu"] {
+  position: absolute;
+  bottom: 32px;
+  background: var(--card);
+  border-radius: 10px;
+  padding: 5px;
+  width: 220px;
+  right: 0;
+  box-shadow:
+    0 0 0 1px #8882,
+    0 5px 22px #0002;
+}
+.mlFallback [role="menu"] button {
+  width: 100%;
+  height: 32px;
+  font-size: 12px;
+  padding: 0 6px;
+}
+.mlFallback [role="menu"] span {
+  margin-left: auto;
+}
+.mlRouter footer {
+  position: absolute;
+  bottom: 14px;
+  width: 444px;
+  background: none;
+  font-size: 12px;
+  color: #888;
+  padding: 0;
+  height: 30px;
+}
+.mlRouter footer button {
+  height: 30px;
+  padding: 0 12px;
+  margin-left: auto;
+  font-size: 13px;
+}
+.mlRouter footer button:last-child {
+  width: 107px;
+  color: var(--card);
+  background: var(--ink);
+}
+.mlRouter footer button + button {
+  margin-left: 5px;
+}
+.modelLab .mlPolicy {
+  align-items: flex-start;
+}
+.mlPolicy > div:first-child {
+  width: 234px;
+}
+.modelLab .mlRouter footer button {
+  white-space: nowrap;
+  padding: 0 8px;
+}
+.modelLab .mlPolicy strong {
+  display: inline;
+}
+.mlMenu section > button:before {
+  content: "◉";
+  margin-right: 4px;
+  color: #999;
+}
+.mlUsage {
+  width: 560px;
+  height: 433px;
+  padding: 18px 20px;
+}
+.mlUsage header {
+  font-weight: 400;
+  gap: 8px;
+}
+.mlUsage header em {
+  background: #22b56215;
+  border-radius: 6px;
+  color: #069451;
+  padding: 3px 5px;
+}
+.mlChart {
+  position: absolute;
+  left: 64px;
+  top: 74px;
+  width: 476px;
+  height: 200px;
+}
+.mlChart > div {
+  position: absolute;
+  width: 100%;
+  border-top: 1px solid #8882;
+}
+.mlChart > div > span {
+  position: absolute;
+  right: calc(100% + 10px);
+  top: -10px;
+  color: #888;
+  font-size: 12px;
+}
+.mlChart section {
+  width: 476px;
+  height: 200px;
+  position: absolute;
+  display: flex;
+  gap: 12px;
+  padding: 0 8px;
+}
+.mlChart section button {
+  width: 106px;
+  height: 200px;
+  align-items: flex-end;
+  background: none !important;
+}
+.mlChart section button > div {
+  width: 64px;
+  position: relative;
+  border-radius: 5px 5px 0 0;
+  display: flex;
+  flex-direction: column-reverse;
+  animation: mlGrow 0.76s both;
+  transform-origin: bottom;
+}
+@keyframes mlGrow {
+  from {
+    transform: scaleY(0.05);
+  }
+}
+.mlChart button > div > div {
+  border-top: 2px solid var(--card);
+}
+.mlChart button span {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  width: 100%;
+  left: 0;
+  color: #888;
+  font-size: 12px;
+}
+.mlChart nav {
+  display: flex;
+  position: absolute;
+  top: 210px;
+  left: 2px;
+  width: 472px;
+  font-size: 12px;
+  color: #666;
+}
+.mlChart nav span {
+  flex: 1;
+  text-align: center;
+}
+.mlChart aside {
+  position: absolute;
+  width: 224px;
+  top: 20px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--card);
+  box-shadow:
+    0 0 0 1px #8882,
+    0 5px 24px #0002;
+  pointer-events: none;
+  font-size: 12px;
+}
+.mlChart aside div {
+  display: flex;
+  margin-top: 7px;
+  align-items: center;
+}
+.mlChart aside span {
+  margin-left: auto;
+}
+.mlChart aside b {
+  box-shadow: none;
+  background: none;
+  width: 50px;
+  justify-content: end;
+  color: inherit;
+}
+.mlUsage > section {
+  position: absolute;
+  bottom: 18px;
+  border-top: 1px solid #8882;
+  padding: 12px 8px 0;
+  width: 536px;
+  left: 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 32px;
+  color: #666;
+}
+.mlUsage > section > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mlUsage > section > div:first-child {
+  grid-column: 1/-1;
+  color: #888;
+  font-size: 12px;
+}
+.mlUsage > section i {
+  background: var(--tone);
+  height: 12px;
+  width: 12px;
+  display: block;
+  border-radius: 4px;
+}
+.mlUsage > section u {
+  margin-left: auto;
+  height: 4px;
+  width: 56px;
+  background: #8882;
+}
+.mlUsage > section u i {
+  height: 4px;
+  transition: width 0.3s;
+}
+.mlUsage > section span {
+  width: 32px;
+  text-align: right;
+  color: var(--ink);
+}
+.mlPull {
+  width: 520px;
+  height: 338px;
+}
+.mlPull header {
+  height: 32px;
+}
+.mlPull header b {
+  width: 30px;
+  height: 30px;
+  font-size: 20px;
+}
+.mlPull header span {
+  margin-left: auto;
+  font-size: 12px;
+  border-radius: 7px;
+  background: #8881;
+  line-height: 24px;
+  padding: 0 10px;
+}
+.mlPull section {
+  margin-top: 20px;
+}
+.mlPull section > div {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  gap: 8px;
+}
+.mlPull section > div:before {
+  content: "▱";
+  color: #888;
+}
+.mlPull section small {
+  background: #8881;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+.mlPull section u {
+  height: 6px;
+  border-radius: 6px;
+  width: 152px;
+  margin-left: auto;
+  background: #8881;
+}
+.mlPull section u i {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+  background: #5cbcff;
+  transition: width 0.26s;
+}
+.mlPull section em {
+  width: 94px;
+  text-align: right;
+}
+.mlPull section > div:after {
+  content: "";
+  width: 16px;
+}
+.mlPull section > .mlDone:after {
+  content: "✓";
+  color: #12a451;
+}
+.mlPull section .mlDone i {
+  background: #5dc989;
+}
+.mlPull footer {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  width: 488px;
+  height: 42px;
+  gap: 16px;
+}
+.mlPull footer em,
+.mlPull footer button {
+  margin-left: auto;
+}
+.mlPull footer button {
+  width: 64px;
+  height: 30px;
+  background: var(--ink);
+  color: var(--card);
+  margin-right: -6px;
+}
+.xu[data-motion="127"] {
+  width: 894px !important;
+}
+.mlCascade {
+  width: 772px;
+  height: 446px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  margin: auto;
+}
+.mlCascade svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.mlCascade > section {
+  width: 447px;
+  display: grid;
+  gap: 22px;
+  align-self: flex-start;
+}
+.mlCascade > section > .mlCard {
+  width: 447px;
+  height: 112px;
+  padding: 12px 12px 6px;
+}
+.mlCascade header b {
+  width: 28px;
+  height: 28px;
+  color: var(--tone, #60b4ff);
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+.mlCascade header em {
+  margin-left: auto;
+  font-size: 11px;
+  background: #8881;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.mlCascade header em + em {
+  margin-left: -6px;
+}
+.mlCascade header strong {
+  width: 44px;
+  text-align: right;
+  font-size: 15px;
+}
+.mlCascade .mlInvoice {
+  width: 277px;
+  height: 200px;
+  margin: 0;
+  padding: 12px;
+  animation: mlIn 0.24s;
+  transform: translateY(-33px);
+}
+.mlInvoice section,
+.mlSquares {
+  border-radius: 8px;
+  background: #8881;
+  padding: 10px;
+  margin: 10px -6px 0;
+}
+.mlInvoice section {
+  height: 96px;
+  font-size: 12px;
+}
+.mlInvoice section em {
+  display: block;
+  margin-top: 7px;
+  color: #777;
+}
+.mlInvoice footer {
+  margin: 8px -6px;
+  height: 34px;
+  background: none;
+  border: 1px solid #8882;
+  font: 11px monospace;
+}
+.mlInvoice footer span {
+  margin-left: auto;
+  color: #1689fc;
+}
+.mlSquares {
+  display: flex;
+  gap: 2px;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  height: 52px;
+  padding: 8px 10px;
+}
+.mlSquares i {
+  width: 7px;
+  height: 7px;
+  background: var(--tone);
+  animation: mlIn 0.24s;
+}
+.mlKpis {
+  display: flex;
+  gap: 8px;
+  margin-top: -3px;
+}
+.mlKpis .mlCard {
+  flex: 1;
+  padding: 8px 12px;
+  font-size: 15px;
+  border-radius: 7px;
+}
+.mlKpis small {
+  margin-bottom: 3px;
+  font-size: 11px;
+}
+.modelLab .mlRouter .mlPolicy {
+  align-items: flex-start;
+}
+.mlPull header span {
+  padding: 0 10px 0 26px;
+  position: relative;
+}
+.mlPull header span:before {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  top: 7px;
+  left: 10px;
+  border: 1px solid #2086ff40;
+  border-right-color: #2086ff;
+  border-radius: 50%;
+  animation: mlTurn 0.75s linear infinite;
+}
+@keyframes mlTurn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.mlKpis .mlCard {
+  height: 56px;
+  white-space: nowrap;
+}
+.mlKpis .mlCard:last-child {
+  color: #00a34a;
+}
+.mlInvoice header,
+.mlCascade > section header {
+  height: 32px;
+}
+.mlCascade .mlSquares {
+  margin-top: 10px;
+}

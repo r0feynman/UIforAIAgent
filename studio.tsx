@@ -12064,6 +12064,7 @@ function useSizeMotion(inner, index, live) {
     };
   }, [inner, index, live]);
 }
+import { ModelLab } from "./model-lab";
 import { Outreach } from "./outreach";
 import { Recall } from "./recall";
 import { MergeQueue } from "./merge-queue";
@@ -12209,6 +12210,7 @@ export function Preview({ i, clean = true }) {
   if(i===76)return <CaseModel/>;
   if(i===80)return <Reviewers/>;
   if(i>=20&&i<=26)return <AgentsFirst i={i}/>;
+  if (i>=127 && i<=132) return <ModelLab i={i}/>;
   if (i === 122) return <Outreach Face={Face}/>;
   if (i === 124) return <Recall/>;
   if (i === 123) return <MemoryMap />;

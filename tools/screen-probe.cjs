@@ -49,7 +49,7 @@ async function probe(browser, id, steps, remote, folder) {
         el.getByRole(role, { name, exact: typeof name === "string" }).first(),
       btn = (n) => by("button", n);
     await el
-      .locator("button,[role=group],[role=status]")
+      .locator("button,[role=group],[role=status],:scope > *")
       .first()
       .waitFor({ state: "attached" });
     await el.evaluate(async (e) => {
