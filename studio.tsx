@@ -23653,7 +23653,7 @@ function DeskBody({ i, v, S }) {
     </V>
   );
 }
-import { Workload } from "./operations";
+import { Workload, Executions } from "./operations";
 function Screen({ i }) {
   const [theme, Theme] = state(0),
     [right, U] = state(true),
@@ -23723,12 +23723,13 @@ function Screen({ i }) {
         />
       </R>
     );
-  if (i === 223 && page === i) {
+  if ([204, 223].includes(i) && page === i) {
+    const Body = i === 204 ? Executions : Workload;
     return (
       <R c={"xdesktop opShell sharedShell layout" + i + (theme === 2 ? " insideDark" : theme === 1 ? " insideLight" : "")}
         onKeyDown={e => { if (e.key === "Escape") e.stopPropagation(); }}>
         <WorkspaceRail i={i} page={page} narrow={narrow} N={N} theme={theme} Theme={Theme} P={P} />
-        <Workload G={G} Separator={TeamSeparator} />
+        <Body G={G} Separator={TeamSeparator} />
       </R>
     );
   }

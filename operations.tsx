@@ -466,3 +466,562 @@ export function Workload({ G, Separator }) {
     </>
   );
 }
+
+// Start offsets are seconds on the demo clock, relative to the first frame.
+const runTypes = [
+  [
+    "Triage agent",
+    "Claude Haiku",
+    "Read ticket",
+    "Classify",
+    "Route",
+    2,
+    2100,
+    0.01,
+  ],
+  [
+    "Research agent",
+    "Claude Sonnet",
+    "Plan search",
+    "Call tools",
+    "Summarize",
+    5,
+    8600,
+    0.07,
+  ],
+  [
+    "Billing agent",
+    "GPT-4.1",
+    "Check policy",
+    "Approve refund",
+    "Issue refund",
+    6,
+    4300,
+    0.05,
+  ],
+  [
+    "Writer agent",
+    "Claude Sonnet",
+    "Gather context",
+    "Draft reply",
+    "Tone check",
+    9,
+    38200,
+    0.42,
+  ],
+  [
+    "QA reviewer",
+    "Gemini Flash",
+    "Check facts",
+    "Score reply",
+    "Send",
+    4,
+    9900,
+    0.04,
+  ],
+] as const;
+const testTickets = [
+  "Invoice copy",
+  "Change address",
+  "Damaged item",
+  "Where is my parcel?",
+];
+function execution(
+  id: string,
+  title: string,
+  type: number,
+  start: number,
+  trigger: string,
+  parent = "",
+  duration: number = runTypes[type][5],
+  appear = start,
+) {
+  return { id, title, type, start, trigger, parent, duration, appear };
+}
+const initialRuns = [
+  execution("digest", "Weekly support digest", 3, -7.8, "Schedule"),
+  execution("ticket", "Ticket #4821 · Refund request", 0, -2.8, "Webhook"),
+  execution("order", "Look up order #1043", 1, -0.8, "Handoff", "ticket"),
+  execution("review", "Review digest", 4, 1.2, "Handoff", "digest", 4, 0),
+  execution("parcel", "Ticket #4822 · Parcel missing", 0, 2.1, "Webhook"),
+  execution("refund", "Refund $240 · order #1043", 2, 3.7, "Handoff", "order"),
+  execution("carrier", "Carrier tracking #4822", 1, 4.3, "Handoff", "parcel"),
+  execution("pricing", "Competitor pricing scan", 1, 11.2, "Schedule", "", 15),
+];
+const labelClock = (n: number) => new Date(n).toTimeString().slice(0, 8);
+const compactTokens = (n: number) =>
+  n >= 1000 ? (n / 1000).toFixed(1) + "k" : String(n);
+function useDemoClock() {
+  const [now, advance] = useState(0),
+    [live, setLive] = useState(true);
+  useEffect(() => {
+    if (!live) return;
+    let prev = performance.now();
+    const timer = setInterval(() => {
+      const t = performance.now();
+      const dt = Math.min(1, (t - prev) * 0.0014);
+      prev = t;
+      advance((n) => n + dt);
+    }, 90);
+    return () => clearInterval(timer);
+  }, [live]);
+  return { now, live, setLive };
+}
+export function Executions({ G, Separator }) {
+  const panel = usePanel(true),
+    { now, live, setLive } = useDemoClock();
+  const [epoch] = useState(Date.now);
+  const [active, pick] = useState("order"),
+    [manual, add] = useState([]),
+    [retry, restart] = useState<number | null>(null);
+  const [answer, respond] = useState(null),
+    [auto, follow] = useState(true);
+  const [toast, say] = useState("");
+  const list = useRef(null);
+  useEffect(() => {
+    if (!toast) return;
+    const id = setTimeout(() => say(""), 2300);
+    return () => clearTimeout(id);
+  }, [toast]);
+  const decision = answer || (now >= 13.4 ? { time: 13.4, yes: true } : null);
+  const waiting = !decision && now >= 5.75;
+  const runs = [...initialRuns];
+  if (retry !== null)
+    runs.push(
+      execution(
+        "retry",
+        "Retry · Carrier tracking #4822",
+        1,
+        retry,
+        "Manual · retry",
+      ),
+    );
+  const tickets = [...manual];
+  const generated = Math.max(0, Math.floor((now - 5.8) / 3.8));
+  const skipped = Math.max(0, generated - 18);
+  for (let n = skipped; n < generated; n++) tickets.push(9.6 + n * 3.8);
+  tickets
+    .sort((a, b) => a - b)
+    .forEach((t, index) => {
+      const k =
+        index + Math.min(skipped, Math.max(0, Math.floor((t - 5.8) / 3.8)));
+      const name = testTickets[k % 4],
+        tag = "#" + (4826 + k),
+        id = "sample" + k;
+      runs.push(
+        execution(
+          id,
+          "Ticket " + tag + " · " + name,
+          0,
+          t,
+          manual.includes(t) ? "Manual" : "Webhook",
+        ),
+      );
+      runs.push(
+        execution(
+          id + "reply",
+          "Reply · " + name.toLowerCase() + " " + tag,
+          3,
+          t + 2,
+          "Handoff",
+          id,
+          4,
+        ),
+      );
+      runs.push(
+        execution(
+          id + "review",
+          "Review reply " + tag,
+          4,
+          t + 6,
+          "Handoff",
+          id + "reply",
+        ),
+      );
+    });
+  const refundNext = decision ? decision.time + 3 : 10.2;
+  runs.push(
+    execution(
+      "next",
+      "Reply · refund #4821",
+      3,
+      refundNext,
+      "Handoff",
+      "refund",
+      5,
+      Math.min(refundNext, 10),
+    ),
+  );
+  runs.push(
+    execution(
+      "next-review",
+      "Review reply #4821",
+      4,
+      refundNext + 5,
+      "Handoff",
+      "next",
+      4,
+      refundNext - 3,
+    ),
+  );
+  runs.push(
+    execution(
+      "ship",
+      "Reply · parcel #4822",
+      3,
+      retry === null ? 14 : retry + 5,
+      "Handoff",
+      retry === null ? "carrier" : "retry",
+      5,
+      13.5,
+    ),
+  );
+  const rows = runs
+    .filter((r) => now >= r.appear)
+    .sort((a, b) => a.start - b.start);
+  const selected = auto
+    ? now < 1.2
+      ? "order"
+      : now < 3.7
+        ? "review"
+        : "refund"
+    : active;
+  function choose(id, open = true) {
+    pick(id);
+    follow(false);
+    panel.show(open);
+  }
+  function info(r) {
+    const isRefund = r.id === "refund",
+      abandoned = isRefund && decision && !decision.yes;
+    const time = now - r.start;
+    const blocked =
+      (r.id === "next" && (!decision || !decision.yes)) ||
+      (r.id === "ship" && retry === null);
+    const duration =
+      isRefund && decision
+        ? decision.time - r.start + (decision.yes ? 3 : 0)
+        : r.duration;
+    const progress = bounded(
+      isRefund
+        ? decision
+          ? 0.4 + (now - decision.time) / 5
+          : Math.min(0.4, time / 5)
+        : time / duration,
+      0,
+      1,
+    );
+    const finished = time >= duration;
+    const state = blocked
+      ? "Blocked"
+      : abandoned
+        ? "Canceled"
+        : time < 0
+          ? "Queued"
+          : isRefund && waiting
+            ? "Needs you"
+            : finished
+              ? r.id === "carrier"
+                ? "Failed"
+                : "Done"
+              : "Running";
+    const percent = Math.min(99, Math.floor(progress * 100));
+    const display =
+      state === "Done"
+        ? Math.round(duration) + "s"
+        : state === "Running"
+          ? percent + "%"
+          : state === "Queued"
+            ? time > -0.5
+              ? "now"
+              : "in " + Math.round(-time) + "s"
+            : state.toLowerCase();
+    const started = labelClock(epoch + 1000 * r.start);
+    const future = state === "Queued" || blocked;
+    return {
+      progress,
+      duration,
+      time,
+      state,
+      display,
+      future,
+      started,
+      description:
+        r.title +
+        " – " +
+        runTypes[r.type][0] +
+        ", " +
+        state +
+        (state === "Running" ? " " + display : "") +
+        ", " +
+        (future ? "starts " : "started ") +
+        started,
+    };
+  }
+  function runNow() {
+    const k = tickets.length + skipped;
+    add((a) => [...a, now]);
+    choose("sample" + k);
+    say("Started a run with the last test ticket");
+  }
+  const item = rows.find((r) => r.id === selected) ?? rows[0];
+  const data = info(item);
+  const types = runTypes[item.type];
+  const steps =
+    data.state === "Failed"
+      ? 2
+      : data.state === "Canceled"
+        ? 1
+        : Math.floor(data.progress * 3);
+  const cost = types[7] * data.progress,
+    tokens = Math.round(
+      types[6] * (data.future ? 0 : Math.max(0.15, data.progress)),
+    );
+  const badge = (
+    <span className="runTag" data-status={data.state}>
+      {data.state}
+    </span>
+  );
+  const clock = epoch + now * 1000;
+  const start = Math.floor(clock / 10000) * 10000;
+  const handoffs = rows.filter(
+    (r) => r.parent === item.id || r.id === item.parent,
+  );
+  const action = data.state === "Failed" || data.state === "Needs you";
+  useLayoutEffect(() => {
+    if (!auto)
+      list.current
+        ?.querySelector("[aria-pressed=true]")
+        ?.scrollIntoView({ block: "nearest" });
+  }, [selected, auto]);
+  return (
+    <>
+      <div className="opMain runView">
+        <header>
+          Support Ops
+          <button
+            className="opLive"
+            aria-label={live ? "Live" : "Paused"}
+            aria-pressed={live}
+            onClick={() => setLive(!live)}
+          >
+            {live ? <i /> : <span aria-hidden>Ⅱ</span>}
+            {live ? "Live" : "Paused"}
+          </button>
+          <button className="opLaunch" aria-label="Run now" onClick={runNow}>
+            <span aria-hidden>▷</span>Run now
+          </button>
+          {!panel.open && (
+            <button
+              ref={panel.toggle}
+              className="opToggle"
+              aria-label="Open run"
+              onClick={() => panel.show(true)}
+            >
+              <G n={22} z={15} />
+            </button>
+          )}
+        </header>
+        <div className="runTimeline">
+          <div className="runTicks">
+            {Array.from({ length: 8 }, (_, k) => (
+              <span
+                key={k}
+                style={{
+                  left:
+                    "calc(60% + " +
+                    ((start - clock) / 1000 + (k - 4) * 10) * 7.25 +
+                    "px)",
+                }}
+              >
+                {labelClock(start + (k - 4) * 10000)}
+              </span>
+            ))}
+          </div>
+          <div className="runList" ref={list}>
+            {rows.map((r, j) => {
+              const d = info(r);
+              return (
+                <button
+                  key={r.id}
+                  aria-label={d.description}
+                  aria-pressed={r.id === selected}
+                  onKeyDown={(e) => move(e, j)}
+                  onClick={() =>
+                    choose(r.id, !(panel.open && r.id === selected))
+                  }
+                >
+                  <span>
+                    <Mark id={r.type} />
+                    {r.title}
+                  </span>
+                  <div className="runTrack">
+                    <div
+                      style={{
+                        left: "calc(60% + " + (r.start - now) * 7.25 + "px)",
+                        color: colors[r.type],
+                      }}
+                      data-status={d.state}
+                    >
+                      <i
+                        style={{
+                          width: Math.max(
+                            3,
+                            (d.state === "Needs you" ? d.time : d.duration) *
+                              7.25,
+                          ),
+                        }}
+                      >
+                        <b style={{ width: d.progress * 100 + "%" }} />
+                      </i>
+                      <span>{d.display}</span>
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
+            <div className="clockLine" />
+          </div>
+        </div>
+        <span className="opSr" role="status">
+          {waiting ? "1 run waiting on you" : ""}
+        </span>
+        {toast && (
+          <div className="runToast" role="status">
+            {toast}
+          </div>
+        )}
+      </div>
+      <Panel
+        G={G}
+        Separator={Separator}
+        panel={panel}
+        tab={item.title}
+        kind="run"
+        initial={360}
+        max={520}
+      >
+        <div className="runDetail">
+          <div className="runIntro">
+            <Mark id={item.type} />
+            <div>
+              <strong>{item.title}</strong>
+              {types[0]} · {types[1]}
+            </div>
+            {badge}
+          </div>
+          <dl>
+            {[
+              [
+                data.future ? "Starts" : "Started",
+                data.started,
+                data.future
+                  ? data.display
+                  : data.time < 0.5
+                    ? "now"
+                    : Math.round(data.time) + "s ago",
+              ],
+              [
+                "Took",
+                data.future
+                  ? "–"
+                  : Math.round(
+                      data.state === "Needs you" ? data.time : data.duration,
+                    ) +
+                    "s" +
+                    (["Running", "Needs you"].includes(data.state)
+                      ? " so far"
+                      : ""),
+              ],
+              ["Trigger", item.trigger],
+              [
+                "Cost",
+                data.future
+                  ? "$0"
+                  : cost < 0.01
+                    ? "<$0.01"
+                    : "$" + cost.toFixed(2),
+                compactTokens(tokens) + " tokens",
+              ],
+            ].map(([k, v, h]) => (
+              <React.Fragment key={k}>
+                <dt>{k}</dt>
+                <dd>
+                  {v} <span>{h}</span>
+                </dd>
+              </React.Fragment>
+            ))}
+          </dl>
+          {action && (
+            <div className="runDecision" data-fail={data.state === "Failed"}>
+              {data.state === "Failed" ? (
+                <>
+                  DHL tracking API answered 504 Gateway Timeout – gave up after
+                  3 tries
+                  <div>
+                    <button
+                      onClick={() => {
+                        restart(now);
+                        choose("retry");
+                      }}
+                    >
+                      Retry
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <>
+                  The refund is $240 – over the $200 an agent may give on its
+                  own.
+                  <div>
+                    {[false, true].map((yes) => (
+                      <button
+                        key={String(yes)}
+                        onClick={() => {
+                          respond({ yes, time: now });
+                          choose("refund");
+                        }}
+                      >
+                        {yes ? "Approve" : "Reject"}
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
+          )}
+          <h4>Steps  {steps}/3</h4>
+          {types.slice(2, 5).map((s, k) => (
+            <div
+              className="runStep"
+              key={k}
+              data-future={k > steps || data.future}
+            >
+              <i />
+              {s}
+              {k === steps &&
+                !data.future &&
+                data.state !== "Canceled" &&
+                badge}
+            </div>
+          ))}
+          {handoffs.length > 0 && (
+            <>
+              <h4>Handoffs</h4>
+              {handoffs.map((r) => (
+                <button
+                  className="runLink"
+                  key={r.id}
+                  onClick={() => choose(r.id)}
+                >
+                  <Mark id={r.type} />
+                  {r.title}
+                </button>
+              ))}
+            </>
+          )}
+        </div>
+      </Panel>
+    </>
+  );
+}

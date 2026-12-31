@@ -488,3 +488,351 @@
     box-shadow: 0 0 0 3px #0090ff15;
   }
 }
+.xu .opShell.layout204 {
+  & .runView header .opLive {
+    margin-left: auto;
+    justify-content: center;
+    color: var(--opMute);
+    width: 50px;
+    font-size: 11px;
+    font-weight: 400;
+  }
+  & .runView .opLive i {
+    width: 5px;
+    height: 5px;
+    background: #00aa47;
+    border-radius: 50%;
+    animation: opPing 1800ms infinite;
+  }
+  & .runView header .opLive[aria-pressed="false"] {
+    width: 72px;
+    color: var(--ink);
+    background: var(--opSoft);
+  }
+  & .runView .opLaunch {
+    box-shadow:
+      0 0 0 1px var(--opLine),
+      0 2px 3px #0001;
+    width: 84px;
+    justify-content: center;
+    animation: opIn 480ms both;
+  }
+  & .opLaunch span {
+    color: var(--opMute);
+    animation: opIn 520ms both;
+  }
+  & .runView header .opToggle {
+    margin-left: 2px;
+  }
+  & .runTimeline {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    margin: 0 18px 18px;
+    --names: 44%;
+    font-size: 11.74px;
+  }
+  & .runTicks {
+    position: relative;
+    margin-left: var(--names);
+    height: 28px;
+    overflow: hidden;
+    color: color-mix(in srgb, var(--ink) 33%, transparent);
+    font-size: 10px;
+  }
+  & .runTicks span {
+    position: absolute;
+    bottom: 1px;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+  & .runList {
+    overflow: auto;
+    max-height: calc(100% - 28px);
+    scrollbar-width: none;
+    position: relative;
+    padding-bottom: 1px;
+  }
+  & .runList button {
+    display: grid;
+    grid-template-columns: var(--names) 1fr;
+    height: 28.89px;
+    padding: 0;
+    gap: 0;
+    width: 100%;
+  }
+  & .runList button > span {
+    display: flex;
+    align-items: center;
+    padding-left: 10px;
+    gap: 9px;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  & .runList button > span .opMark,
+  .runIntro .opMark {
+    box-shadow:
+      0 0 0 1px #0001,
+      0 1px 4px #0002;
+    border-radius: 4px;
+    padding: 4px;
+    box-sizing: content-box;
+    background: var(--card);
+  }
+  & .runList button > span .opMark {
+    scale: 0.8;
+  }
+  & .runList .opMark i {
+    animation: opPing 1200ms infinite alternate;
+  }
+  & .runTrack {
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    background: repeating-linear-gradient(
+      to right,
+      var(--opSoft),
+      var(--opSoft) 1px,
+      transparent 1px,
+      transparent 72.5px
+    );
+  }
+  & .runTrack > div {
+    position: absolute;
+    top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 13px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  & .runTrack i {
+    display: block;
+    position: relative;
+    height: 12px;
+    border-radius: 3px;
+    background: color-mix(in srgb, currentColor 11%, transparent);
+    border: 1px solid color-mix(in srgb, currentColor 26%, transparent);
+    overflow: hidden;
+  }
+  & .runTrack span {
+    color: var(--opMute);
+  }
+  & .runTrack [data-status="Running"] i {
+    animation: opPing 1100ms infinite alternate;
+  }
+  & .runTrack [data-status="Running"] span {
+    color: var(--opBlue);
+  }
+  & .runTrack [data-status="Running"] b {
+    display: block;
+    height: 100%;
+    background: linear-gradient(to right, transparent, currentColor);
+    opacity: 0.19;
+    animation: opSweep 1500ms infinite;
+  }
+  & .runTrack [data-status="Needs you"] span {
+    color: #ca6800;
+  }
+  & .runTrack [data-status="Failed"] span {
+    color: #dc3636;
+  }
+  & .clockLine {
+    width: 1px;
+    background: #008fffaa;
+    position: absolute;
+    left: 77.6%;
+    top: 0;
+    bottom: 0;
+    pointer-events: none;
+  }
+  & .clockLine:before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: -2px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #008fff;
+    animation: opPing 900ms infinite alternate;
+  }
+  & .runToast {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--ink);
+    color: var(--card);
+    border-radius: 9px;
+    padding: 8px 12px;
+  }
+  & .runDetail {
+    padding: 7px;
+    width: 100%;
+    font-size: 11.74px;
+  }
+  & .runIntro {
+    display: flex;
+    align-items: center;
+    height: 35px;
+    gap: 9px;
+    font-size: 10.8px;
+    color: var(--opMute);
+  }
+  & .runIntro strong {
+    font-size: 11.74px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    display: block;
+  }
+  & .runIntro > div {
+    min-width: 0;
+    flex: 1;
+  }
+  & .runTag {
+    display: inline-block;
+    border-radius: 5px;
+    padding: 1.5px 6px;
+    color: var(--opMute);
+    background: var(--opSoft);
+    font-size: 10.8px;
+    white-space: nowrap;
+    margin-left: auto;
+  }
+  & .runTag[data-status="Running"] {
+    color: #0086fe;
+    background: #008fff1b;
+  }
+  & .runTag[data-status="Needs you"] {
+    color: #b85600;
+    background: #ff950025;
+  }
+  & .runTag[data-status="Failed"] {
+    color: #cf1414;
+    background: #f002;
+  }
+  & .runDetail dl {
+    display: grid;
+    grid-template-columns: 68px 1fr;
+    grid-auto-rows: 25px;
+    align-items: center;
+    margin: 19px 0 0;
+  }
+  & .runDetail dd {
+    margin: 0;
+  }
+  & .runDetail dt,
+  & .runDetail dd span {
+    color: var(--opMute);
+  }
+  & .runDetail dd span {
+    margin-left: 4px;
+    font-size: 10.8px;
+  }
+  & .runDetail h4 {
+    margin: 20px 0 8px;
+    font-size: 10.8px;
+  }
+  & .runStep {
+    height: 22.6px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding-left: 5px;
+  }
+  & .runStep[data-future="true"] {
+    color: var(--opMute);
+  }
+  & .runStep i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--opMute);
+  }
+  & .runStep:has(.runTag) i {
+    background: var(--opBlue);
+  }
+  & .runStep .runTag {
+    background: none;
+    padding: 0;
+  }
+  & .runDetail .runLink {
+    height: 27px;
+    width: calc(100% + 12px);
+    margin-left: -6px;
+  }
+  & .runLink:before {
+    content: "‹";
+    color: var(--opMute);
+  }
+  & .runDecision {
+    height: 86px;
+    margin-top: 20px;
+    padding: 9px;
+    background: #ff95001c;
+    color: #b65100;
+    border: 1px solid #ff950029;
+    border-radius: 10px;
+  }
+  & .runDecision[data-fail="true"] {
+    background: #f001;
+    color: #c22;
+    border-color: #f002;
+  }
+  & .runDecision > div {
+    display: flex;
+    gap: 5px;
+    justify-content: end;
+    margin-top: 7px;
+  }
+  & .runDecision button {
+    background: var(--card);
+    color: var(--ink);
+    height: 23.5px;
+    width: 52px;
+    justify-content: center;
+    box-shadow: 0 1px 2px #0002;
+    font-size: 11px;
+    border-radius: 6px;
+  }
+  & .runDecision button:last-child {
+    background: var(--ink);
+    color: var(--card);
+    width: 80px;
+  }
+  & .runDecision button:hover {
+    opacity: 0.8;
+  }
+}
+@keyframes opPing {
+  50% {
+    opacity: 0.7;
+  }
+}
+@keyframes opIn {
+  from {
+    opacity: 0;
+    translate: 0 2px;
+  }
+}
+@keyframes opSweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+.xu .opShell.layout204 .runDetail h4 {
+  margin-top: 23px;
+}
+.xu .opShell.layout204 .runDecision {
+  padding-top: 12px;
+}
+.xu .opShell.layout204 .runTrack [data-status="Needs you"] i {
+  color: #ff9a00;
+}
+.xu .opShell.layout204 .runDecision[data-fail="true"] button:last-child {width:63px}
