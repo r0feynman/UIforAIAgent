@@ -14647,7 +14647,16 @@ function ToolEditor({ item, current, flat }) {
     [styleLabel, StyleLabel] = state("Text");
   const sheet = item.type === 3,
     title = item.title || toolPages[item.type];
-  const [history, Stack] = state(() => [item.rows || sheetData()]),
+  const [history, Stack] = state(() => {
+    const data = item.sheetRows || item.rows;
+    if (!data) return [sheetData()];
+    if (typeof data[0]?.[0] === "object") return [data];
+    // CSV examples provide values, while the editor stores text, format and emphasis.
+    return [Array.from({length:Math.max(data.length,9)}, (_,row) =>
+      Array.from({length:Math.max(10,data[0].length)}, (_,column) => ({
+        ...blankCell(), text:String(data[row]?.[column] ?? ""), bold:row===0,
+      })))];
+  }),
     [step, Step] = state(0),
     [at, At] = state([1, 0]),
     [address, Address] = state("A2"),
@@ -23659,6 +23668,7 @@ function DeskBody({ i, v, S }) {
     </V>
   );
 }
+import { Inbox } from "./inbox";
 import { Tasks } from "./tasks";
 import { Memory } from "./memory-tasks";
 import { Workload, Executions, Activity } from "./operations";
@@ -23774,11 +23784,12 @@ function Screen({ i }) {
       <AgentControls id={i} G={G} Resize={ResizeHandle} visit={n=>document.querySelector(".detail .acShell")?window.dispatchEvent(new CustomEvent("gallery:navigate",{detail:n})):P(n)}/>
     </R>
   }
-  if (i===219 && page===i) {
+  if ([219,244].includes(i) && page===i) {
+    const View = i === 219 ? Tasks : Inbox;
     return <R c={"xdesktop wtLayout sharedShell cwLayout arLayout layout236 opShell taskShell layout" + i + (theme===2?" insideDark":theme===1?" insideLight":"")}
       onKeyDown={e=>{if(e.key==="Escape")e.stopPropagation()}}>
       <WorkspaceRail i={i} page={page} narrow={narrow} N={N} theme={theme} Theme={Theme} P={P}/>
-      <Tasks G={G} ToolStart={ToolStart} ToolEditor={ToolEditor} ResizeHandle={ResizeHandle}/>
+      <View G={G} ToolStart={ToolStart} ToolEditor={ToolEditor} ResizeHandle={ResizeHandle}/>
     </R>
   }
   if ([198, 204, 210, 223].includes(i) && page === i) {

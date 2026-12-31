@@ -53,6 +53,7 @@ function TaskCard({ task: t, go, inbox }) {
             aria-label={"Decide in Inbox: " + t.request}
             onClick={() => {
               visit(244);
+              history.replaceState({ ...history.state, task: t.title }, "");
             }}
           >
             Decide
@@ -110,6 +111,15 @@ function TaskCard({ task: t, go, inbox }) {
         <>
           <h4>Artifacts  {t.files.length}</h4>
           <FileChips items={t.files} go={go} />
+        </>
+      )}
+      {inbox && t.decided && (
+        <>
+          <h4>Decided</h4>
+          <button onClick={inbox} className="taskDecided opBorder">
+            {t.decided[0]}
+            <p>{t.decided[1]}</p>
+          </button>
         </>
       )}
       {!inbox && t.decided && (
@@ -353,10 +363,10 @@ function Artifact({ file, ToolEditor, go, current }) {
           flat
           current={current}
           item={{
-            toolbarLabel: "Formatting",
+            toolbarLabel: Array.isArray(content) ? "Sheet" : "Formatting",
             title: file,
             type: Array.isArray(content) ? 3 : 1,
-            rows: Array.isArray(content) ? content : undefined,
+            sheetRows: Array.isArray(content) ? content : undefined,
             content: Array.isArray(content) ? undefined : content,
           }}
         />
@@ -439,7 +449,9 @@ export function TaskDock({
     }
   }
   const size = (width * 1300) / 1440 - 4;
-  const suggested = ["staging", "benchmarks.csv", "migration-plan.md"];
+  const suggested = inbox
+    ? ["staging", "rollout-plan.md", "canary-metrics.csv"]
+    : ["staging", "benchmarks.csv", "migration-plan.md"];
   return (
     <div
       className="cwDock wtDock"
@@ -513,7 +525,11 @@ export function TaskDock({
                   suggestions: suggested.map((n, i) => [
                     "",
                     n,
-                    ["Ingest pipeline", "Benchmark suite", "API migration"][i],
+                    inbox
+                      ? "Ingest pipeline"
+                      : ["Ingest pipeline", "Benchmark suite", "API migration"][
+                          i
+                        ],
                   ]),
                 }}
                 change={(v) =>

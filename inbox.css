@@ -1,0 +1,371 @@
+.xu .opShell.layout244 {
+  & .ibMain {
+    display: grid;
+    grid-template-columns: 289px 1fr;
+    grid-template-rows: 44px minmax(0, 1fr);
+  }
+  & .ibMain header {
+    grid-column: 1;
+    padding-right: 11px;
+  }
+  & .ibMain header [role="tablist"] {
+    margin-left: auto;
+  }
+  & .ibList {
+    grid-area: 2/1;
+    padding: 5px 7.5px;
+    overflow: auto;
+  }
+  & .ibList [role="option"] {
+    height: 50.56px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 11px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+  & .ibList [role="option"]:is([aria-selected="true"], :hover) {
+    background: var(--opSoft);
+  }
+  & .ibList [role="option"] > div {
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  & .ibList i,
+  .ibBy {
+    color: #0090ff;
+    font-style: normal;
+  }
+  & .ibList p,
+  .ibBy {
+    color: var(--opMute);
+    font-size: 10.83px;
+  }
+  & .ibList b {
+    width: 5px;
+    height: 5px;
+    background: #008bff;
+    border-radius: 50%;
+    margin-top: 6px;
+  }
+  & .ibBody {
+    grid-area: 1/2/3/3;
+    min-width: 0;
+    overflow: auto;
+    scrollbar-width: none;
+  }
+  & .ibContent {
+    max-width: 480px;
+    padding: 88px 36px 36px;
+    margin: auto;
+  }
+  & .ibBy {
+    height: 16.25px;
+  }
+  & h2 {
+    color: var(--ink);
+    font: 500 21.67px/28.89px Inter;
+    letter-spacing: -0.025em;
+    margin: 7.22px 0 25px;
+    max-width: 295px;
+    text-wrap: balance;
+  }
+  & h2:focus {
+    outline: 0;
+  }
+  & .ibContent > p {
+    font: 400 12.64px/19.86px Inter;
+    color: color-mix(in srgb, var(--ink) 65%, transparent);
+    margin: -14px 0 28.9px;
+  }
+  & .ibChoices {
+    display: grid;
+    padding: 3.6px;
+    gap: 1.8px;
+  }
+  & .ibChoices button {
+    height: 54.17px;
+    align-items: flex-start;
+    padding: 9px 11px;
+    gap: 10px;
+    line-height: 18px;
+  }
+  & .ibChoices button[aria-checked="true"] {
+    height: auto;
+    min-height: 54.17px;
+    background: var(--opSoft);
+  }
+  & .ibChoices button > div > div {
+    font-size: 10.83px;
+    color: var(--opMute);
+    height: 15.8px;
+  }
+  & .ibChoices button p {
+    color: var(--opMute);
+    margin: 1px 0 7px;
+  }
+  & .ibChoices small {
+    margin-left: 7px;
+    color: #008bff;
+    background: #0090ff16;
+  }
+  & [role="radio"] b {
+    display: inline-grid;
+    place-items: center;
+    font: 10px Inter;
+    box-shadow: 0 0 0 1px var(--opLine);
+    border-radius: 4px;
+    width: 18px;
+    height: 18px;
+    flex: none;
+    color: var(--opMute);
+  }
+  & [aria-checked="true"] b {
+    background: var(--ink);
+    color: var(--card);
+  }
+  & .ibActions,
+  .ibTones {
+    display: flex;
+    align-items: center;
+    gap: 7.2px;
+    margin-top: 14.45px;
+    justify-content: flex-end;
+  }
+  & .ibActions button,
+  .ibTones button,
+  .ibReopen {
+    font: 500 11.74px Inter;
+    justify-content: center;
+    height: 25.3px;
+    padding: 0 9px;
+    border-radius: 5px;
+  }
+  & .ibActions button:last-child {
+    background: var(--ink);
+    color: var(--card);
+  }
+  & .ibActions button[aria-disabled="true"] {
+    opacity: 0.4;
+  }
+  & .ibActions input,
+  .ibContent textarea {
+    border: none;
+    border-radius: 7px;
+    box-shadow:
+      0 0 0 1px var(--opLine),
+      0 1px 2px #0001;
+    background: none;
+    color: var(--ink);
+    font: inherit;
+  }
+  & .ibActions input {
+    flex: 1;
+    min-width: 0;
+    height: 28.9px;
+    padding: 0 11px;
+  }
+  & .ibContent textarea {
+    display: block;
+    width: 100%;
+    resize: none;
+    height: 79.44px;
+    padding: 10px;
+  }
+  & .ibTones {
+    flex-wrap: wrap;
+    gap: 5.42px;
+    justify-content: flex-start;
+    margin-top: 10.83px;
+  }
+  & .ibTones button {
+    box-shadow: 0 0 0 1px var(--opLine);
+    font-weight: 400;
+  }
+  & .ibTones + .ibActions {
+    margin-top: 11px;
+  }
+  & .ibVariants {
+    margin: -5.42px;
+    display: flex;
+    gap: 5.42px;
+  }
+  & .ibVariants button {
+    display: block;
+    flex: 1;
+    min-width: 0;
+    padding: 5.42px;
+    height: 108px;
+  }
+  & .ibVariants button[aria-checked="true"] {
+    box-shadow: inset 0 0 0 2px #0090ff;
+  }
+  & .ibVariants button > div {
+    display: inline-block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: calc(100% - 24px);
+    margin-left: 5px;
+    vertical-align: middle;
+  }
+  & .ibVariants svg {
+    width: 100%;
+    fill: #ddd;
+    color: #ccc;
+    box-shadow: 0 0 0 1px var(--opLine);
+    border-radius: 6px;
+    display: block;
+    height: 70px;
+    margin-bottom: 7px;
+  }
+  & .ibContent dl {
+    display: grid;
+    grid-template-columns: 65px 1fr;
+    margin: 0;
+    padding: 14px;
+    row-gap: 10px;
+    font-size: 11.74px;
+  }
+  & .ibContent dt {
+    color: var(--opMute);
+  }
+  & .ibContent dd {
+    margin: 0;
+  }
+  & .ibAnswer {
+    padding: 11px 14px;
+    font-size: 10.83px;
+    color: var(--opMute);
+    line-height: 18px;
+  }
+  & .ibAnswer div:first-child {
+    font: 500 11.74px/18px Inter;
+    color: var(--ink);
+  }
+  & .ibAnswer span {
+    float: right;
+    color: var(--opMute);
+    font-size: 10.83px;
+  }
+  & .ibAnswer p {
+    margin: 6px 0;
+    padding-left: 18px;
+  }
+  & .ibSince {
+    margin: 14px 0;
+    color: var(--opMute);
+    font-size: 10.83px;
+  }
+  & .ibSince p {
+    margin-top: 6px;
+    color: var(--ink);
+    font-size: 11.74px;
+  }
+  & .ibSince .arFiles {
+    margin-top: 9px;
+    display: flex;
+    gap: 5px;
+  }
+  & .ibSince .arFiles button {
+    background: var(--opSoft);
+    font-size: 10.83px;
+    height: 23.45px;
+    padding: 0 9px;
+  }
+  & .ibReopen {
+    width: 79px;
+    margin-top: 14px;
+  }
+  & .ibSince + .ibReopen {
+    margin-top: 0;
+  }
+  & .taskCard .taskDecided {
+    width: calc(100% + 18px);
+    height: 47px;
+    display: block;
+    background: var(--card);
+    font: inherit;
+    text-align: left;
+  }
+  & .taskCard .taskDecided:hover {
+    background: var(--opSoft);
+  }
+  & .wtStrip[data-count="3"] .wtSlot {
+    flex: 1 1 141px;
+  }
+  & .wtStrip[data-count="3"] .wtSlot:has([aria-label$=".md"]) {
+    flex-basis: 141px;
+  }
+}
+.xu .opShell.layout244 .ibMain {
+  & header {
+    gap: 10px;
+  }
+  & header > span {
+    margin-left: -3px;
+  }
+  & header div[role="tablist"] {
+    margin-left: auto;
+  }
+  & .ibChoices small {
+    display: inline-block;
+    line-height: 15px;
+  }
+  & .ibActions {
+    gap: 5.5px;
+  }
+  & .ibActions button {
+    padding: 0 8.6px;
+  }
+  & .ibContent dl {
+    row-gap: 16px;
+    padding-block: 18px;
+  }
+  & .ibTones + .ibActions {
+    margin-top: 16px;
+  }
+  & .ibContent[data-type="Pick one"] .ibAnswer {
+    padding-block: 14.5px;
+  }
+  & .ibContent[data-type="Decision"] h2 + .ibChoices {
+    margin-top: 31px;
+  }
+  & .ibAnswer + .ibReopen {
+    margin-top: 20px;
+  }
+}
+.xu .opShell.layout244 .cwDock {
+  & .taskCard button.taskDecided {
+    margin-top: 11px;
+  }
+  & .wtStrip[data-count="3"] .wtSlot:has([role="tab"]) {
+    flex: 1 1 141px;
+  }
+}
+.xu .opShell.layout244 .ibMain {
+  & header {
+    position: relative;
+    width: 100%;
+  }
+  & header [role="tablist"] {
+    position: absolute;
+    right: 9px;
+  }
+  & .ibActions button {
+    padding: 0 9.4px;
+  }
+  & .ibActions {
+    gap: 6.3px;
+  }
+  & .ibActions input {
+    margin-right: 2px;
+  }
+}
+.xu .opShell.layout244 .cwDock .wtStrip[data-count="3"] .wtSlot:first-child {
+  flex-basis: 132px;
+}

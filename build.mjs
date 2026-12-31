@@ -54,6 +54,7 @@ write(
     read("operations.css", "utf8") +
     read("memory-tasks.css", "utf8") +
     read("tasks.css", "utf8") +
+    read("inbox.css", "utf8") +
     read("onboarding.css", "utf8") +
     read("review.css", "utf8") +
     read("team-flows.css", "utf8") +

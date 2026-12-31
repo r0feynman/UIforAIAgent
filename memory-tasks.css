@@ -1,4 +1,4 @@
-.xu .opShell:is(.layout210, .layout219) {
+.xu .opShell:is(.layout210, .layout219, .layout244) {
   & .treeMain {
     & header {
       gap: 10px;
@@ -419,7 +419,7 @@
 .xu .opShell.layout210 .treeEmpty button {
   translate: 0 8px;
 }
-.xu .opShell:is(.layout210, .layout219) .opToggle {
+.xu .opShell:is(.layout210, .layout219, .layout244) .opToggle {
   position: relative;
   &:is(:hover,:focus-visible)::after {
     content: attr(aria-label);
