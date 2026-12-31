@@ -13419,122 +13419,7 @@ function Pages({ i }) {
     </V>
   );
 }
-function Welcome({ i }) {
-  const [s, S] = state([251, 248, 250, 249].indexOf(i)),
-    [site, U] = state(""),
-    [brand, A] = state("Acme"),
-    [t, T] = state(1),
-    [l, L] = state(0);
-  return (
-    <Grid s={{ height: 813, alignItems: "center" }}>
-      <V s={{ width: 392, margin: "auto", gap: 18 }} key={s} c="appear">
-        <small style={{ textAlign: "center" }}>STEP {s + 1}　/　4</small>
-        <b className="h" style={{ textAlign: "center" }}>
-          {
-            [
-              "What’s your company’s website?",
-              "What’s your company called?",
-              "How should your assistant sound?",
-              "Your assistant is ready",
-            ][s]
-          }
-        </b>
-        {s < 2 ? (
-          <>
-            <small>
-              Use your company {s ? "name" : "website"} to personalize your
-              assistant.
-            </small>
-            <R
-              s={{
-                padding: 5,
-                boxShadow: "-20px 10px 50px #70c3ff55,25px 8px 46px #fa76c641",
-                borderRadius: 12,
-                border: hair,
-              }}
-            >
-              <input
-                className="grow"
-                style={{ border: 0 }}
-                placeholder="example.com"
-                value={s ? brand : site}
-                onChange={(e) => (s ? A : U)(e.target.value)}
-                onKeyDown={(e) => e.key === "Enter" && S(s + 1)}
-              />
-              <B dark act={() => S(s + 1)}>
-                →
-              </B>
-            </R>
-          </>
-        ) : s === 2 ? (
-          <>
-            <b>Name</b>
-            <input defaultValue={brand + " assistant"} />
-            <small>Tone</small>
-            <Tabs labels="Friendly|Neutral|Formal" v={t} set={T} />
-            <small>Reply length</small>
-            <Tabs labels="Short|Balanced|Detailed" v={l} set={L} />
-            <Head a="Escalate to a human">
-              <Switch defaultChecked />
-            </Head>
-            <input defaultValue="support@example.com" />
-          </>
-        ) : (
-          map("Learned from|Name|Tone|Reply length", (a, j) => (
-            <R key={a} c="hr">
-              <small>{a}</small>
-              {space}
-              {
-                [
-                  site || "example.com",
-                  brand,
-                  ["Friendly", "Balanced", "Formal"][t],
-                  ["Short", "Standard", "Long"][l],
-                ][j]
-              }
-              <B c="flat" act={() => S(Math.min(j, 2))}>
-                Edit
-              </B>
-            </R>
-          ))
-        )}
-        {s > 1 && (
-          <B dark act={() => S((s + 1) % 4)}>
-            {s === 3 ? "Open dashboard" : "Continue →"}
-          </B>
-        )}
-        {s > 0 && (
-          <B c="flat" act={() => S(s - 1)}>
-            ← Back
-          </B>
-        )}
-      </V>
-      <R
-        s={{
-          height: "90%",
-          opacity: 0.18,
-          filter: "blur(1.4px)",
-          pointerEvents: "none",
-        }}
-        aria-hidden="true"
-        inert
-      >
-        <Sidebar />
-        <V c="grow">
-          <Numbers labels="Conversations|Leads" values="1,432|324" />
-          <Box>
-            <b>{brand} assistant</b>
-            {jobs.slice(0, 5).map((s) => (
-              <small key={s}>{s}</small>
-            ))}
-          </Box>
-          <MiniBars h={155} color={muted} />
-          <Bar v={62} />
-        </V>
-      </R>
-    </Grid>
-  );
-}
+import { Welcome } from "./onboarding";
 
 function DevLoop() {
   const names = ["Plan", "Build", "QA", "Review", "Security"];
@@ -23667,7 +23552,7 @@ function Screen({ i }) {
     198, 200, 201, 202, 204, 205, 208, 210, 212, 213, 214, 215, 216, 217, 219,
     222, 225, 244,
   ].includes(page);
-  if (i >= 248 && i <= 251) return <Welcome i={i} />;
+  if (i >= 248 && i <= 251) return <Welcome key={i} i={i} />;
   if (i === 243 && page === i)
     return (
       <R c="xdesktop layout243 wtLayout" onKeyDown={(e) => {

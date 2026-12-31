@@ -1,0 +1,696 @@
+.xu .obFrame {
+  --faint: #0000000c;
+  --border: #00000010;
+  --quiet: #0007;
+  --soft: #f9f9f9;
+  background: white;
+  color: #202020;
+  position: relative;
+  overflow: hidden;
+  width: 1440px;
+  height: 900px;
+  transform: scale(0.902777778);
+  transform-origin: top left;
+  font:
+    400 13px/16px Inter,
+    sans-serif;
+  letter-spacing: normal;
+  & button,
+  & a {
+    color: inherit;
+    border: none;
+    background: none;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: none;
+    transition:
+      background-color 160ms,
+      color 160ms,
+      opacity 160ms;
+  }
+  & button:hover:not(:disabled) {
+    background: #00000009;
+  }
+  & button:disabled {
+    opacity: 0.42;
+    cursor: default;
+  }
+  & button:focus-visible,
+  & a:focus-visible {
+    outline: 2px solid #91afff;
+    outline-offset: 2px;
+  }
+  & input:not([type]) {
+    background: none;
+    border: 0;
+    outline: none;
+    width: 100%;
+    color: inherit;
+    font:
+      400 13px/16px Inter,
+      sans-serif;
+    padding: 0;
+    height: 100%;
+  }
+  & input::placeholder {
+    color: #0005;
+  }
+  & input:disabled {
+    opacity: 0.4;
+  }
+  & i {
+    display: inline-grid;
+    place-items: center;
+    background: #232323;
+    color: #fff;
+    width: 14px;
+    height: 14px;
+    font: 500 10px/1 Inter;
+    border-radius: 3px;
+  }
+  & em {
+    color: #2767fc;
+    font: 600 16px/1 Inter;
+    margin-right: 9px;
+  }
+  & .obHeader {
+    display: flex;
+    height: 56px;
+    align-items: center;
+    padding: 0 20px 0 24px;
+    gap: 12px;
+  }
+  & .obHeader div {
+    margin-left: auto;
+    color: var(--quiet);
+    font-size: 12px;
+  }
+  & .obHeader span {
+    color: #000a;
+  }
+  & .obHeader button,
+  & .obEntry button:first-of-type,
+  & .obEntries > div {
+    box-shadow:
+      0 0 0 1px #0001,
+      0 2px 6px #0001;
+    border-radius: 6px;
+    height: 28px;
+  }
+  & .obHeader button:first-of-type {
+    margin-left: 4px;
+  }
+  & .obHeader button[aria-label="Back"] {
+    width: 68.7px;
+  }
+  & .obHeader button[aria-label="Log out"] {
+    width: 84.8px;
+  }
+  & .obFooter {
+    position: absolute;
+    bottom: 16px;
+    left: 24px;
+    display: flex;
+    gap: 16px;
+    color: var(--quiet);
+    font-size: 12px;
+  }
+  & a:hover {
+    text-decoration: underline;
+  }
+  & .obForm {
+    position: absolute;
+    left: 140px;
+    width: 440px;
+    text-align: center;
+  }
+  & .obSteps {
+    margin: auto;
+    display: flex;
+    width: 76px;
+    gap: 4px;
+    height: 3px;
+  }
+  & .obSteps div {
+    width: 16px;
+    border-radius: 5px;
+    background: var(--faint);
+  }
+  & .obSteps div[data-active="true"] {
+    background: #222;
+  }
+  & .obTitle {
+    font-size: 24px;
+    font-weight: 485;
+    line-height: 30px;
+    margin: 20px 0 8px;
+    letter-spacing: -0.15px;
+  }
+  & .obSubtitle {
+    color: #000a;
+    line-height: 20px;
+  }
+  & .obEntry {
+    position: relative;
+    isolation: isolate;
+    background: white;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 44px;
+    margin-top: 28px;
+    padding: 0 8px 0 14px;
+    border-radius: 11px;
+    box-shadow:
+      0 0 0 1px #0001,
+      0 2px 5px #0001;
+  }
+  & .obEntry:before {
+    content: "";
+    position: absolute;
+    inset: -25px -29px;
+    z-index: -2;
+    background: linear-gradient(90deg, #b5e2ff, #eedaff, #ffd4e5);
+    border-radius: 44px;
+    filter: blur(23px);
+    opacity: 0.5;
+    animation: obDrift 9s ease-in-out infinite;
+  }
+  & .obEntry:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    z-index: -1;
+    background: white;
+  }
+  & .obEntry input:not([type]) {
+    flex: 1;
+    min-width: 0;
+  }
+  & .obEntry button {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    font-size: 16px;
+  }
+  & .obEntry button:last-of-type,
+  & .obNext {
+    background: #202020;
+    color: #fff;
+  }
+  & .obEntry button:last-of-type:hover:not(:disabled),
+  & .obNext:hover:not(:disabled) {
+    background: #3a3a3a;
+  }
+  & .obEntries {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 11px;
+    position: relative;
+  }
+  & .obEntries > div {
+    background: white;
+    padding: 0 5px 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    height: 26px;
+    font-weight: 470;
+    animation: obAppear 360ms ease-out;
+  }
+  & .obEntries button {
+    color: #0006;
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+  }
+  & .obNote,
+  & .obError {
+    font-size: 12px;
+    color: var(--quiet);
+    margin-top: 12px;
+    position: relative;
+  }
+  & .obError {
+    color: #c3453d;
+  }
+  & .obVoice {
+    margin-top: 32px;
+    text-align: left;
+    font-weight: 500;
+  }
+  & .obVoice > label,
+  & .obVoice > div {
+    height: 80px;
+    display: block;
+    position: relative;
+  }
+  & .obVoice > label {
+    height: 82px;
+  }
+  & .obVoice label div,
+  & .obField {
+    width: 100%;
+    margin-top: 8px;
+    height: 36px;
+    border-radius: 8px;
+    box-shadow:
+      0 0 0 1px #0001,
+      0 2px 5px #0001;
+    padding: 0 12px;
+  }
+  & .obVoice label div:focus-within,
+  & .obField:focus-within {
+    box-shadow: 0 0 0 2px #0002;
+  }
+  & [role="radiogroup"] {
+    display: flex;
+    gap: 2px;
+    padding: 2px;
+    margin-top: 8px;
+    background: #f0f0f0;
+    border-radius: 8px;
+    height: 34px;
+  }
+  & [role="radio"] {
+    flex: 1;
+    border-radius: 6px;
+    color: #000a;
+  }
+  & [role="radio"][aria-checked="true"] {
+    background: #fff;
+    box-shadow:
+      0 1px 3px #0001,
+      0 0 0 1px #0001;
+    color: #222;
+    transition: background 200ms;
+  }
+  & .obVoice .obNote {
+    margin: 0;
+    font-weight: 400;
+  }
+  & .obField {
+    margin-top: 8px;
+  }
+  & [role="switch"] {
+    width: 32px;
+    height: 20px;
+    border-radius: 20px;
+    background: #ddd;
+    position: absolute;
+    right: 0;
+    top: 4px;
+  }
+  & [role="switch"][aria-checked="true"] {
+    background: #202020;
+  }
+  & [role="switch"] span {
+    display: block;
+    width: 16px;
+    height: 16px;
+    border-radius: 100%;
+    background: white;
+    margin: 2px;
+    box-shadow: 0 1px 2px #0002;
+    transition: transform 380ms ease;
+  }
+  & [role="switch"][aria-checked="true"] span {
+    transform: translateX(12px);
+  }
+  & .obVoice .obNext {
+    margin-top: 18px;
+  }
+  & .obNext {
+    width: 100%;
+    height: 36px;
+    font-weight: 500;
+    border-radius: 8px;
+    margin-top: 20px;
+  }
+  & .obSummary {
+    text-align: left;
+    margin-top: 26px;
+  }
+  & .obSummary > div {
+    height: 40px;
+    display: flex;
+    align-items: center;
+    font-weight: 470;
+  }
+  & .obSummary span {
+    width: 124px;
+    color: var(--quiet);
+    font-weight: 400;
+  }
+  & .obSummary button:not(.obNext) {
+    margin-left: auto;
+    width: 39.6px;
+    height: 26px;
+    border-radius: 5px;
+    color: #0007;
+  }
+  & .obPreview {
+    position: absolute;
+    left: 727px;
+    top: 56px;
+    bottom: 48px;
+    width: 713px;
+    overflow: hidden;
+    mask-image: linear-gradient(transparent, #000 3%, #000 67%, transparent);
+  }
+  & .obDesk[data-landing="true"] {
+    animation: obLand 1100ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  & .obDesk[data-site="true"] {
+    & .obStats:first-of-type,
+    & .obIntro,
+    & .obIntro + .obGroup {
+      visibility: hidden;
+    }
+    & .obColumns {
+      position: relative;
+    }
+    & .obColumns:before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      top: 0;
+      background: var(--faint);
+    }
+  }
+  & .obDesk {
+    position: absolute;
+    top: 23px;
+    width: 970px;
+    display: flex;
+    background: #f8f8f8;
+    border-radius: 14px;
+    padding-top: 8px;
+    transition: transform 1100ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  & aside {
+    width: 232px;
+    padding: 12px 17px;
+  }
+  & aside section {
+    margin-top: 24px;
+  }
+  & article {
+    background: #fff;
+    border-radius: 12px;
+    width: 738px;
+    padding: 0 16px 180px;
+    box-shadow: 0 0 0 1px #0001;
+    color: #222;
+  }
+  & b {
+    display: block;
+    width: 70px;
+    height: 8px;
+    border-radius: 4px;
+    background: #0000000d;
+  }
+  & aside b:first-child {
+    width: 30px;
+    height: 6px;
+    margin-bottom: 12px;
+  }
+  & aside b:not(:first-child) {
+    margin: 0 0 13px 20px;
+  }
+  & aside b:not(:first-child):before {
+    content: "";
+    display: block;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background: #0000000d;
+    transform: translateX(-20px);
+  }
+  & .obOverview {
+    height: 48px;
+    line-height: 48px;
+    color: #000a;
+  }
+  & .obLinks,
+  & .obStats {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    border-top: 1px solid var(--faint);
+    height: 48px;
+  }
+  & .obLinks > div,
+  & .obStats > div,
+  & .obIntro,
+  & .obColumns,
+  & .obKnowledge,
+  & .obChat {
+    border: 1px solid var(--faint);
+    border-radius: 12px;
+    padding: 15px;
+  }
+  & .obLinks > div {
+    width: 120px;
+    padding: 6px;
+    font-size: 12px;
+  }
+  & .obStats {
+    height: 120px;
+    color: #0009;
+    font-size: 12px;
+  }
+  & .obStats > div {
+    width: 266px;
+    height: 83px;
+  }
+  & .obStats strong {
+    display: block;
+    font-weight: 500;
+    font-size: 18px;
+    color: #222;
+    margin-top: 10px;
+  }
+  & .obStats b + b {
+    width: 46px;
+    height: 16px;
+    margin-top: 12px;
+  }
+  & .obGroup {
+    font-weight: 500;
+    height: 52px;
+    padding-top: 8px;
+  }
+  & .obGroup b {
+    margin-top: 7px;
+    width: 248px;
+  }
+  & .obIntro {
+    height: 185px;
+    padding: 20px 15px;
+  }
+  & .obIntro span,
+  & mark {
+    font-size: 11px;
+    border-radius: 4px;
+    background: #f1f1f1;
+    color: #555;
+    margin-left: 6px;
+    padding: 2px 6px;
+  }
+  & .obIntro .live {
+    background: #e5f6ef;
+    color: #228a54;
+  }
+  & mark {
+    background: #e5f3ff;
+    color: #0085ff;
+  }
+  & .obIntro p,
+  & .obChat p {
+    font-size: 13px;
+    background: #fafafa;
+    border-radius: 12px;
+    line-height: 20px;
+    padding: 11px 15px;
+    width: 422px;
+    margin: 15px 0;
+    animation: obAppear 420ms ease;
+  }
+  & .obIntro > div:last-child,
+  & .obChat > div:last-child {
+    font-size: 12px;
+    color: #0008;
+  }
+  & .obColumns {
+    display: flex;
+    width: 100%;
+    align-items: flex-end;
+    gap: 6px;
+    padding-left: 54px;
+    height: 263px;
+    background: repeating-linear-gradient(white 0 45px, #f3f3f3 45px 46px);
+  }
+  & .obColumns div {
+    border-radius: 4px 4px 0 0;
+    background: #f1f1f1;
+    width: 21px;
+    transform-origin: bottom;
+    animation: obBar 800ms both;
+  }
+  & .obKnowledge {
+    padding: 0;
+    height: 240px;
+    overflow: hidden;
+  }
+  & .obKnowledge > div {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 40px 200px 120px 1fr;
+    height: 34px;
+    border-bottom: 1px solid var(--faint);
+    padding-left: 16px;
+  }
+  & .obKnowledge > div:first-child {
+    background: var(--soft);
+  }
+  & .obKnowledge b:first-child {
+    width: 12px;
+  }
+  & .obKnowledge b:nth-child(3) {
+    width: 38px;
+  }
+  & .obChat {
+    height: 254px;
+    padding: 26px 16px;
+    line-height: 19px;
+  }
+  & .obChat span {
+    display: inline-block;
+    padding: 10px 13px;
+    border: 1px solid var(--faint);
+    border-radius: 12px;
+  }
+  & .obChat > div:nth-child(2) {
+    margin: 10px 26px 0;
+    font-size: 12px;
+    color: #000a;
+  }
+  & .obChat p {
+    width: 378px;
+    margin: 4px 0 12px 26px;
+  }
+  & .obChat > div:last-child {
+    margin-left: 26px;
+  }
+}
+@keyframes obAppear {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+@keyframes obBar {
+  from {
+    transform: scaleY(0.1);
+    opacity: 0;
+  }
+}
+@keyframes obDrift {
+  50% {
+    transform: translateX(15px);
+    opacity: 0.35;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xu .obFrame *,
+  .xu .obFrame *:before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@keyframes obLand {
+  from {
+    translate: 0 615px;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+.xu .obFrame {
+  & .obKnowledge {
+    margin-bottom: 18px;
+  }
+  & .obDesk[data-landing="true"] .obKnowledge {
+    margin-bottom: 0;
+  }
+  & .obChat {
+    padding-top: 15px;
+  }
+  & .obChat p {
+    position: relative;
+  }
+  & .obChat p:before {
+    content: "⠿";
+    position: absolute;
+    left: -25px;
+    color: #2473fb;
+  }
+  & .obStats:last-child {
+    height: 230px;
+  }
+  & .obStats:last-child > div {
+    height: 184px;
+    width: 400px;
+  }
+  & .obEntries > div {
+    animation-fill-mode: both;
+  }
+  & .obKnowledge i,
+  & .obIntro em {
+    animation: obAppear 420ms both;
+  }
+  & .obIntro p {
+    animation: obAppear 520ms both;
+  }
+  & .obIntro .live:before,
+  & .obKnowledge mark:before {
+    display: inline-block;
+    content: "";
+    width: 4px;
+    height: 4px;
+    background: currentColor;
+    border-radius: 50%;
+    margin-right: 4px;
+    animation: obPulse 1400ms ease-in-out infinite;
+  }
+  & .obIntro .live:before {
+    animation-duration: 1600ms;
+  }
+  & .obIntro > div:first-child {
+    animation: obArrive 600ms both;
+  }
+}
+@keyframes obPulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+@keyframes obArrive {
+  from {
+    transform: translateY(5px);
+    opacity: 0.2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xu .obFrame *::before {
+    animation: none !important;
+  }
+}
