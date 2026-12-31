@@ -34722,3 +34722,33 @@ main.wrap > footer {
   white-space:nowrap;
   text-overflow:ellipsis;
 }
+
+/* The details panel stays inside the preview when instructions expand. */
+.xu .layout225 .teamSlot {grid-template-rows:minmax(0,1fr); min-height:0}
+.xu .layout225 .teamClip {min-height:0}
+.xu .layout225 .teamPanel .teamToolbar {padding:0 6px}
+.xu .layout225 .teamTab {position:relative;align-items:center}
+.xu .layout225 .teamToolbar .teamTab button[role=tab] {padding:0 28px 0 10px;min-width:80px;justify-content:start}
+.xu .layout225 .teamToolbar .teamTab button[tabindex="-1"] {position:absolute;right:4.5px;width:14.45px;min-height:14.45px;height:14.45px;padding:0}
+.xu .layout225 .teamDetails .teamNotes {padding:13px 9px 10px 9px;line-height:1.6}
+.xu .layout225 .teamDetails .teamNotes:has(button[aria-expanded=true]) {padding-bottom:12px}
+.xu .layout225 .teamDetails .teamNotes button[aria-expanded=true] {margin-top:20px}
+.xu .layout225 .teamDetails section header button {margin-right:-6px}
+.xu .layout225 .teamDetails .teamNotes:not(:has(button)) {padding:16px 10px 13px}
+.xu .layout225 .teamDetails > header .teamSolid {min-width:86px}
+.xu .layout225 .teamCards {width:min(650px,calc(100% - 30px))}
+.xu .layout225:has(.teamCollapsed) .teamMain .teamToolbar [role=radiogroup] {margin-right:7px}
+.xu .layout225 .teamVeil .teamForm header button {width:25px;height:25px;margin-right:-6px;transform:translateY(-7px)}
+.xu .layout225 .teamVeil .teamModels button {padding-inline:9.7px}
+.xu .layout225 .teamVeil .teamForm footer {gap:7px;margin-right:-3px}
+.xu .layout225 .teamVeil .teamForm footer button {width:60px}
+.xu .layout225 .teamVeil .teamForm footer button[type=submit] {width:97.5px}
+.xu .layout225 .teamDetails > header button.teamSolid.iconMessage {
+  width:25px; min-width:25px; padding:0; gap:0; font-size:0;
+}
+.xu .layout225 .teamDetails .teamNotes.longNotes {padding-bottom:31px}
+.xu .layout225 .teamOnline {animation:teamPulse 2s ease-in-out infinite}
+@keyframes teamPulse {
+  0%,100% {box-shadow:0 0 0 1.8px rgb(30 138 79 / 22%)}
+  50% {box-shadow:0 0 0 3.6px rgb(30 138 79 / 8%)}
+}

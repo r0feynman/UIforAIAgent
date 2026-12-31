@@ -1232,6 +1232,7 @@ function TeamCreate({ dismiss, save, next }) {
           <input
             autoFocus
             placeholder="e.g. Scout"
+            onKeyDown={(e) => { if (e.key === "Enter") e.preventDefault(); }}
             value={name}
             onChange={(e) => rename(e.target.value)}
           />
@@ -1397,7 +1398,7 @@ function TeamPanel({
             <div>{p.job}</div>
           </div>
           {space}
-          <button className="teamSolid" onClick={() => visit(220)}>
+          <button className={"teamSolid" + (width < 360 ? " iconMessage" : "")} aria-label="Message" onClick={() => visit(220)}>
             <G n={5} z={13} />
             Message
           </button>
@@ -1463,7 +1464,7 @@ function TeamPanel({
         )}
         <section>
           Instructions
-          <div className="teamNotes">
+          <div className={"teamNotes" + ([2, 5].includes(p.id) ? " longNotes" : "")}>
             <div className={p.id === 0 && !all ? "teamShort" : ""}>
               {p.notes}
             </div>
@@ -1707,7 +1708,7 @@ function AgentWorkspace({ rail, visit }) {
             ))}
           </div>
           {space}
-          <div role="radiogroup">
+          <div role="radiogroup" aria-label="View">
             <i style={{ transform: "translateX(" + view * 27 + "px)" }} />
             {["Grid", "List"].map((s, j) => (
               <button
@@ -1748,7 +1749,7 @@ function AgentWorkspace({ rail, visit }) {
               >
                 <button
                   className={"teamCard state" + p.status}
-                  aria-current={open && p.id === selected ? "true" : undefined}
+                  aria-current={p.id === selected ? "true" : undefined}
                   aria-label={p.name + ", " + p.job + ". " + status(p)}
                   onClick={() => choose(p.id)}
                   onKeyDown={(e) => {
