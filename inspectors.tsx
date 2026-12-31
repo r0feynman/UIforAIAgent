@@ -5,6 +5,18 @@ import React, {
   useRef,
 } from "react";
 const unit = 1300 / 1440;
+function boundedMove(e, n, i, act, keys) {
+  const j = {
+    Home: 0,
+    End: n - 1,
+    [keys[0]]: Math.max(i - 1, 0),
+    [keys[1]]: Math.min(n - 1, i + 1),
+  }[e.key];
+  if (j != null) {
+    e.preventDefault();
+    act(j);
+  }
+}
 function move(e, n, i, act) {
   const j = {
     Home: 0,
@@ -283,10 +295,16 @@ export function StepInspector({ ResizeHandle }) {
               ref={(el) => (refs.current[j] = el)}
               onClick={() => choose(j)}
               onKeyDown={(e) =>
-                move(e, 5, j, (k) => {
-                  choose(k);
-                  refs.current[k].focus();
-                })
+                boundedMove(
+                  e,
+                  5,
+                  j,
+                  (k) => {
+                    choose(k);
+                    refs.current[k].focus();
+                  },
+                  ["ArrowLeft", "ArrowRight"],
+                )
               }
             >
               <i>{["◴", "▤", "⁙", "‹›", "▤"][j]}</i>
@@ -343,10 +361,16 @@ export function StepInspector({ ResizeHandle }) {
                   onClick={() => row(j)}
                   ref={(el) => (options.current[j] = el)}
                   onKeyDown={(e) =>
-                    move(e, n, j, (k) => {
-                      row(k);
-                      options.current[k].focus();
-                    })
+                    boundedMove(
+                      e,
+                      n,
+                      j,
+                      (k) => {
+                        row(k);
+                        options.current[k].focus();
+                      },
+                      ["ArrowUp", "ArrowDown"],
+                    )
                   }
                 >
                   {tab !== 0 && <b>{j + 2}</b>}
@@ -964,6 +988,18 @@ export function Investigation({ ResizeHandle, G }) {
                           (v && k !== 3 ? ", " + v : "")
                         }
                         aria-expanded={open && step === k}
+                        onKeyDown={(e) => {
+                          const nodes = Array.from(
+                            e.currentTarget.parentElement.children,
+                          );
+                          boundedMove(
+                            e,
+                            nodes.length,
+                            nodes.indexOf(e.currentTarget),
+                            (j) => nodes[j].focus(),
+                            ["ArrowUp", "ArrowDown"],
+                          );
+                        }}
                         onClick={(e) => {
                           origin.current = e.currentTarget;
                           select(k);
@@ -1405,7 +1441,7 @@ function Connect({ connected, set, close }) {
               selected != null ? "ixOpt" + selected : undefined
             }
             onKeyDown={(e) => {
-              if (ids.length)
+              if (ids.length && ["ArrowUp", "ArrowDown"].includes(e.key))
                 move(e, ids.length, ids.indexOf(selected), (n) => {
                   C(ids[n]);
                   document
