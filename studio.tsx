@@ -5128,6 +5128,7 @@ function ReportFlow({ restartChat }) {
     [shown, Show] = state(-1),
     [tab, Tab] = state(0),
     [zoom, Zoom] = state(1),
+    [fit, Fit] = state(1),
     [xy, XY] = state([0, 0]),
     [choice, Choose] = state({}),
     [text, T] = state(""),
@@ -5137,6 +5138,14 @@ function ReportFlow({ restartChat }) {
     drag = useRef(null),
     chat = useRef(null),
     buttons = useRef(null);
+  useLayoutEffect(() => {
+    const board = track.current;
+    const resize = () => Fit(Math.max(0.3, Math.min(1, (board.clientWidth - 88) / 830)));
+    resize();
+    const observer = new ResizeObserver(resize);
+    observer.observe(board);
+    return () => observer.disconnect();
+  }, []);
   const times = [
     340,
     625,
@@ -5529,7 +5538,7 @@ function ReportFlow({ restartChat }) {
           className="rfGraph"
           style={{
             transform:
-              "translate(" + xy[0] + "px," + xy[1] + "px) scale(" + zoom + ")",
+              "translate(" + xy[0] + "px," + xy[1] + "px) scale(" + zoom * fit + ")",
             transition: dragging ? "none" : undefined,
           }}
         >

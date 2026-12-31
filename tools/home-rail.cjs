@@ -95,6 +95,13 @@ async function run(b, id, pub) {
         })
         .filter((x) => x[1] < 170 && x[3] > 0 && x[4] > 0);
     });
+    if (id === 226) out.graph = await root.evaluate((n) => {
+      const b=n.getBoundingClientRect();
+      return [...n.querySelectorAll('[role=listitem]')].map(e=>{
+        const r=e.getBoundingClientRect();
+        return [r.x-b.x,r.y-b.y,r.width,r.height].map(x=>+x.toFixed(2));
+      });
+    });
     for (let n of [
       "Q3 Campaign",
       "Q3 Campaign",
@@ -134,6 +141,7 @@ async function run(b, id, pub) {
             tabs: [...el.querySelectorAll("[role=tab]")]
               .filter(
                 (e) =>
+                  e.getBoundingClientRect().width > 0 &&
                   e.getBoundingClientRect().left <
                   el.getBoundingClientRect().right,
               )

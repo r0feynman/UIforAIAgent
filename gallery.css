@@ -35439,3 +35439,5 @@ main.wrap > footer {
  & .insAnalysis progress{width:100px;height:5px;accent-color:var(--blue);margin-right:4px}
 }
 @keyframes insDrift {from{transform:translate3d(0,0,0)}to{transform:translate3d(40%,-24%,0)}}
+
+.xu :is(.layout226,.layout227,.layout228,.layout229,.layout230) [aria-label="Pinned"] .costMember .xbtn:first-child {padding-left:6px}
