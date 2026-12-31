@@ -12213,6 +12213,7 @@ export function Preview({ i, clean = true }) {
   if(i===73)return <Breakdown/>;
   if(i===74)return <CacheFlow/>;
   if(i===76)return <CaseModel/>;
+  if(i===80)return <Reviewers/>;
   if(i>=20&&i<=26)return <AgentsFirst i={i}/>;
   if (i>=127 && i<=132) return <ModelLab i={i}/>;
   if (i === 122) return <Outreach Face={Face}/>;
