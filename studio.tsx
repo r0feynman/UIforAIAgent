@@ -3222,7 +3222,7 @@ function AtlasMachine() {
   ];
   useEffect(() => {
     let timer;
-    const started = performance.now() - 510;
+    const started = performance.now() - 180;
     function update() {
       const elapsed = (performance.now() - started) % times[18];
       const next = times.findIndex((v) => v > elapsed);
@@ -12068,7 +12068,7 @@ function Frame({ index, clean, big }) {
   const base = index>=97&&index<=104?894:index>=89&&index<=94?894:[81,83,85,86,87].includes(index)?894:[73,74,76,80].includes(index)?894:index===69 ? 636 : index===70 ? 656 : index===72 ? 796 : index===66 ? 456 : rail ? 760 : index>=20&&index<=30 ? 894 : [
     32, 33, 34, 35, 36, 39, 40, 43, 45, 46, 47, 49, 50, 51,
     0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 15, 18, 19, 31, 37, 38, 41, 42, 44, 48,
-    52, 53, 54, 59, 60, 65, 67, 68, 71, 75, 77, 78, 79, 82, 84, 88, 96, 116,
+    52, 53, 54, 55, 56, 57, 59, 60, 65, 67, 68, 71, 75, 77, 78, 79, 82, 84, 88, 96, 116,
     121, 123, 128, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 150, 151, 155, 162, 163, 166, 167, 168,
     171, 173, 175,
   ].includes(index)
@@ -12190,6 +12190,7 @@ const compactIds = [
 import { AgentsFirst } from "./agents-first";
 import { Breakdown,CacheFlow,CaseModel,Reviewers } from "./examples/card-flows";
 import { AgentFinder } from "./agents-finder";
+import { AgentPacing } from "./agents-pacing";
 import { AgentWork } from "./agents-work";
 import { AgentMap, Observation } from "./agents-map";
 import { AgentsLanes } from "./agents-lanes";
@@ -12217,6 +12218,7 @@ export function Preview({ i, clean = true }) {
   if(i===85)return <WebAssistant/>;
   if(i===83)return <CommitTrail/>;
   if(i===81)return <CommandPalette Brand={Brand}/>;
+  if(i>=55&&i<=57)return <AgentPacing i={i} Brand={Brand}/>;
   if([47,49,50,51].includes(i))return <AgentWork i={i} Brand={Brand}/>;
   if(i===45)return <Observation/>;
   if(i===43||i===46)return <AgentMap i={i}/>;
@@ -38499,7 +38501,7 @@ function TicketRouter() {
           performance.now() - events[stage] + (pending !== null ? 1370 : 0);
       resuming.current = false;
     }
-    if (clock.current === null) clock.current = performance.now() - 590;
+    if (clock.current === null) clock.current = performance.now() - 260;
     let timer;
     function run() {
       if (stage === 11) {
@@ -38650,7 +38652,7 @@ function TicketRouter() {
   );
   const brand = (s, m, c) => (
     <div className="rtHead">
-      <i style={{ color: c }}>{m.includes("@") ? "✉" : "⠿"}</i>
+      <i style={{ color: c }} data-mark={m.includes("@") ? "✉" : "⠿"}/>
       <div>
         <strong>{s}</strong>
         <small>{m}</small>
@@ -38730,6 +38732,8 @@ function TicketRouter() {
         </g>
       </svg>
       <div className="rtHuman">Human {waiting.length || ""}</div>
+      <div className="apInbox" role="group" aria-label="Support inbox">
+      <div className="apIncoming" role="group" aria-label="Incoming">
       {!ready ? (
         <div
           key={"incoming-" + curr}
@@ -38752,6 +38756,7 @@ function TicketRouter() {
       ) : (
         <div className="rtEmpty">Waiting for the next request</div>
       )}
+      </div>
       <div
         className="rtCard rtDispatcher"
         data-busy={routing || curr > 0}
@@ -38774,13 +38779,13 @@ function TicketRouter() {
         </section>
         <small>↳　{tickets[routing ? curr : curr ? prev : 4][0]}</small>
       </div>
-      <div className="rtAgents">
+      <div className="rtAgents" role="list" aria-label="Agents">
         {names.slice(0, 3).map((s, j) => {
           const active = working === j,
             items = queue(j),
             status = active ? tickets[prev][5] : "Waiting for work";
           return (
-            <div key={s} style={{ "--agent": colors[j] }}>
+            <div role="listitem" key={s} style={{ "--agent": colors[j] }}>
               <div
                 className="rtCard rtTeam"
                 {...attrs(
@@ -38798,7 +38803,7 @@ function TicketRouter() {
               >
                 {brand(s, models[j], colors[j])}
                 {label(
-                  active ? "Working" : "◌",
+                  active ? "Working" : "",
                   active ? colors[j] : "#696969",
                 )}
                 <p>{status}</p>
@@ -38807,10 +38812,10 @@ function TicketRouter() {
                     Math.min(100, items.length * 20 + (j === 1 ? 15 : 0)),
                     colors[j],
                   )}
-                  {items.length} in queue
+                  {items.length + Number(j===1) + Number(active)} in queue
                 </section>
                 <small>
-                  ↳　{items.length ? tickets[items[0]][0] : "Nothing yet"}
+                  {items.length ? tickets[items[0]][0] : "Nothing yet"}
                 </small>
               </div>
               <div className="rtQueue">
@@ -38852,6 +38857,7 @@ function TicketRouter() {
           );
         })}
       </div>
+      </div>
       {selected && (
         <div
           key={"popup-" + open}
@@ -38871,7 +38877,7 @@ function TicketRouter() {
             ×
           </button>
           <p>{selected[2]}</p>
-          <div>
+          <div role="group" aria-label="Scores">
             {candidates.map((j) => {
               const score = addressed ? selected[3][j] : 0,
                 sent = addressed && group(open) === j;
@@ -41352,7 +41358,7 @@ function SequenceTimeline() {
       0, 635, 1535, 2335, 2685, 3485, 4285, 5185, 6085, 6985, 7885, 8885, 9785,
       10785, 11685, 12585, 17205,
     ];
-    if (started.current === null) started.current = performance.now() - 930;
+    if (started.current === null) started.current = performance.now() - 410;
     let id;
     function advance() {
       if (n !== 15) {

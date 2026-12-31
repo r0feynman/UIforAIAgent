@@ -53,6 +53,7 @@ write(
     read("agents-lanes.css", "utf8") +
     read("agents-map.css", "utf8") +
     read("agents-work.css", "utf8") +
+    read("agents-pacing.css", "utf8") +
     read("examples/review-cards.css", "utf8") +
     read("examples/decision-demos.css", "utf8") +
     read("examples/context-widgets.css", "utf8") +

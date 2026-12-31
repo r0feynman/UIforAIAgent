@@ -1,0 +1,494 @@
+.xu .rtDemo .apInbox {
+  position: absolute;
+  left: 66px;
+  top: 87px;
+  width: 760px;
+  height: 620px;
+}
+.xu .apInbox .apIncoming {
+  position: absolute;
+  left: 268px;
+  top: 0;
+  width: 224px;
+  height: 96px;
+}
+.xu .apIncoming .rtCard.rtIncoming,
+.xu .apIncoming .rtEmpty {
+  inset: 0 auto auto 0;
+}
+.xu .apInbox .rtCard.rtDispatcher {
+  left: 268px;
+  top: 136px;
+}
+.xu .apInbox .rtAgents {
+  left: 0;
+  top: 291px;
+}
+.xu .apInbox .rtQueue {
+  height: 204px;
+}
+.xu .anStage:has(.apPrice) {
+  position: relative;
+}
+.xu .apSteer {
+  width: 460px;
+  transform: translateY(-18px);
+  font-size: 14px;
+  & > header {
+    height: 67px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 0;
+    border-bottom: 1px solid #eee;
+    padding: 0 13px 0 17px;
+    color: #888;
+    font-size: 13px;
+  }
+  & header i {
+    color: #3288ff;
+    font-size: 16px;
+    font-style: normal;
+  }
+  & header b {
+    display: block;
+    color: #111;
+    font-weight: 500;
+    font-size: 14px;
+  }
+  & header span {
+    margin-left: auto;
+    color: #666;
+  }
+  & header span:before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: #398aff;
+    border-radius: 50%;
+    margin-right: 7px;
+    box-shadow: 0 0 0 4px #e5efff;
+  }
+  & header button,
+  & footer button {
+    width: 31px;
+    height: 31px;
+    border-radius: 8px;
+    box-shadow:
+      0 0 0 1px #0001,
+      0 1px 3px #0001;
+  }
+  & .apSteps {
+    padding: 11px 16px 13px;
+  }
+  & .apSteps > div {
+    display: flex;
+    gap: 13px;
+    height: 33px;
+    align-items: center;
+    color: #999;
+  }
+  & .apSteps time {
+    margin-left: auto;
+    color: #bbb;
+    font-size: 13px;
+  }
+  & .apSteps i {
+    position: relative;
+    display: grid;
+    place-items: center;
+    border: 1px dashed #bbb;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+  }
+  & .apSteps div:not(:last-child) i:after {
+    content: "";
+    position: absolute;
+    top: 17px;
+    height: 9px;
+    width: 1px;
+    background: #ddd;
+  }
+  & [data-progress="done"] i {
+    background: #3988ff;
+    border-color: transparent;
+  }
+  & [data-progress="done"] i:before {
+    content: "✓";
+    font-size: 10px;
+    line-height: 12px;
+    color: white;
+  }
+  & [data-progress="done"] span {
+    color: #666;
+  }
+  & [data-progress="running"] i {
+    border: 2px solid #e3ebfd;
+    border-top-color: #3788ff;
+    animation: apSpin 1s linear infinite;
+  }
+  & [data-progress="running"] i:after {
+    display: none;
+  }
+  & [data-progress="running"] span {
+    color: #222;
+    font-weight: 500;
+  }
+  & .apSteps p {
+    margin: 2px 0 5px 28px;
+    font-size: 12px;
+    color: #555;
+  }
+  & .apSteps small {
+    display: inline-block;
+    color: #3891ea;
+    margin-left: 8px;
+  }
+  & .apWait {
+    padding: 8px 15px;
+    border-top: 1px solid #eee;
+    font-size: 11px;
+    color: #888;
+  }
+  & .apWait div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #333;
+  }
+  & .apWait span {
+    margin-right: auto;
+  }
+  & .apWait button {
+    padding: 4px 8px;
+    background: #f5f5f5;
+  }
+  & footer {
+    display: block;
+    padding: 11px 14px;
+    border-top: 1px solid #eee;
+    height: 89px;
+    font-size: 13px;
+    color: #999;
+  }
+  & footer div {
+    background: #f7f7f7;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 40px;
+    border-radius: 9px;
+    padding: 0 4px 0 12px;
+    margin: 0 0 8px;
+  }
+  & textarea {
+    width: 376px;
+    height: 22px;
+    resize: none;
+    font:
+      14px/22px Inter,
+      sans-serif;
+    background: none;
+    color: #111;
+    border: none;
+    padding: 0;
+    outline: none;
+  }
+  & footer button {
+    color: white;
+    background: #222;
+    font-size: 17px;
+  }
+  & footer button:disabled {
+    opacity: 0.2;
+  }
+  & kbd {
+    font: 12px Inter;
+    color: #aaa;
+    padding: 2px 3px;
+    box-shadow: 0 0 0 1px #0001;
+    border-radius: 4px;
+  }
+  & .apLive {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+}
+@keyframes apSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.xu .anStage .apPrice {
+  position: absolute;
+  left: 267px;
+  width: 360px;
+  border-radius: 17px;
+  box-shadow:
+    0 0 0 1px #0001,
+    0 6px 12px -8px #0002;
+  & > header {
+    height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 12px;
+    border: none;
+  }
+  & > header > button:first-child {
+    height: 24px;
+    justify-content: start;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  & > header > button:first-child i {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    font-style: normal;
+    color: #3073ff;
+    background: #e6edff;
+    border-radius: 6px;
+  }
+  &[data-fold="true"] > header > button:first-child {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 79px;
+    display: flex;
+    align-items: start;
+    padding: 12px;
+  }
+  &[data-fold="true"] > header > button:first-child span {
+    position: absolute;
+    left: 14px;
+    top: 44px;
+    color: #777;
+  }
+  & > header > div {
+    height: 16px;
+    font-size: 12px;
+    color: #999;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  & > header > div i {
+    width: 64px;
+    display: block;
+    height: 6px;
+    border-radius: 6px;
+    background: #eee;
+  }
+  & > header > div b {
+    display: block;
+    background: #4386ff;
+    height: 6px;
+    border-radius: 6px;
+  }
+  & > header > button:nth-child(2),
+  & > header > button:nth-child(3) {
+    position: absolute;
+    right: 8px;
+    top: 10px;
+    width: 28px;
+    height: 28px;
+    color: #666;
+  }
+  & aside {
+    position: absolute;
+    right: 8px;
+    top: 44px;
+    padding: 4px;
+    width: 168px;
+    height: 98px;
+    background: white;
+    box-shadow:
+      0 0 0 1px #0001,
+      0 8px 18px #0002;
+    z-index: 5;
+    border-radius: 11px;
+  }
+  & aside button {
+    height: 30px;
+    width: 160px;
+    justify-content: start;
+    padding: 0 8px;
+  }
+  & aside button:focus {
+    background: #eee;
+    outline: none;
+  }
+  & .apLanes {
+    position: relative;
+    padding: 26px 9px 8px;
+    height: 131px;
+  }
+  & .apLanes > button {
+    width: 26px;
+    height: 26px;
+    display: flex;
+    margin-bottom: 8px;
+  }
+  & .apLanes .awPixel {
+    transform: scale(0.75);
+  }
+  & .apTrack {
+    position: absolute;
+    left: 41px;
+    top: 2px;
+    width: 317px;
+    height: 122px;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, black 90%, transparent);
+  }
+  & .apTrack > div {
+    height: 122px;
+    position: relative;
+    transition: transform 0.1s linear;
+  }
+  & .apTrack span {
+    position: absolute;
+    top: 0;
+    height: 122px;
+    border-left: 1px solid #f0f0f0;
+    padding-left: 5px;
+    font-size: 10px;
+    color: #999;
+  }
+  & .apTrack section {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: #f4f4f7;
+    color: #a4a4a4;
+    white-space: nowrap;
+    border-radius: 6px;
+    height: 22px;
+    padding-left: 6px;
+    font-size: 12px;
+  }
+  & .apTrack section i {
+    position: absolute;
+    inset: 0 auto 0 0;
+    background: #4d9bff22;
+    border-right: 1px solid #72b5ff;
+    border-radius: 5px;
+  }
+  & .apTrack em {
+    position: absolute;
+    top: 15px;
+    width: 2px;
+    height: 109px;
+    background: #3890ff55;
+  }
+  & .apTrack em:before {
+    content: "";
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    top: 0;
+    left: -2px;
+    border-radius: 50%;
+    background: #1688ff;
+  }
+  & footer {
+    display: grid;
+    grid-template-rows: repeat(2, 26px);
+    grid-auto-flow: column;
+    grid-template-columns: 183px 144px;
+    margin: 7px 14px;
+    color: #666;
+  }
+  & footer div {
+    display: flex;
+    align-items: center;
+  }
+  & footer b {
+    margin-left: auto;
+    width: 116px;
+    font-weight: 400;
+    color: #242424;
+  }
+  & footer div:nth-child(n + 3) b {
+    width: 79px;
+  }
+  & .apTodo {
+    height: 131px;
+    padding: 2px 21px 0;
+  }
+  & .apTodo div {
+    height: 30px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    color: #999;
+    opacity: 0.55;
+  }
+  & .apTodo [data-state="active"],
+  & .apTodo [data-state="done"] {
+    opacity: 1;
+    color: #222;
+  }
+  & .apTodo i {
+    width: 9px;
+    height: 9px;
+    position: relative;
+    border: 1px solid #358dff;
+    border-radius: 50%;
+    margin-left: 2px;
+  }
+  & .apTodo div:not(:last-child) i:after {
+    content: "";
+    background: #8bc3ff;
+    width: 2px;
+    height: 22px;
+    position: absolute;
+    top: 8px;
+    left: 3px;
+  }
+  & .apTodo [data-state="active"] i,
+  & .apTodo [data-state="done"] i {
+    background: #378cff;
+    box-shadow: 0 0 0 2px #d3e6ff;
+  }
+  & .apTodo svg,
+  & .apTodo em {
+    margin-left: auto;
+  }
+  & .apModels {
+    position: absolute;
+    bottom: 14px;
+    left: 14px;
+    display: flex;
+    gap: 6px;
+  }
+  & .apModels span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    background: #f2f2f2;
+    padding: 4px 8px;
+    border-radius: 20px;
+  }
+}
+
+.xu .rtHead i[data-mark]::before {
+  content: attr(data-mark);
+}
+.xu .rtTeam > .rtBadge:empty::before {
+  content: "◌";
+}
+.xu .rtTeam > small::before {
+  content: "↳　";
+}
