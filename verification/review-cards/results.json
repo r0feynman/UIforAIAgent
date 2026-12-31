@@ -1,0 +1,870 @@
+{
+  "65": {
+    "url": "https://www.affectui.com/components/ai-answer",
+    "when": "2026-12-31T08:42:52.192Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      780
+    ],
+    "pixelDifference": 3.54,
+    "controls": 13,
+    "maxDelta": 0.5,
+    "observations": 10,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "sources": 4,
+      "citations": 5,
+      "tooltip": 1,
+      "good": "true",
+      "bad": "true",
+      "why": true,
+      "thanks": true,
+      "following": true,
+      "stopped": true,
+      "restarted": true
+    },
+    "geometry": [
+      [
+        "Sources",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Notion 1 Offsite plan – shortlist and budget",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Notion 1 Offsite plan – shortlist and budget",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Slack 2 #team-offsite – who can make which dates",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Slack 2 #team-offsite – who can make which dates",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Wikipedia 3 Alfama – the oldest district of Lisbon",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Wikipedia 3 Alfama – the oldest district of Lisbon",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "+3 more",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Stop",
+        0,
+        0.5,
+        0.41,
+        0
+      ],
+      [
+        "Not accurate",
+        0,
+        0,
+        -0.06,
+        0
+      ],
+      [
+        "Wrong source",
+        -0.06,
+        0,
+        -0.16,
+        0
+      ],
+      [
+        "Too long",
+        -0.22,
+        0,
+        0.34,
+        0
+      ],
+      [
+        "Out of date",
+        0.12,
+        0,
+        -0.28,
+        0
+      ]
+    ]
+  },
+  "66": {
+    "url": "https://www.affectui.com/components/approval-card",
+    "when": "2026-12-31T08:44:01.295Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      500
+    ],
+    "pixelDifference": 4.62,
+    "controls": 6,
+    "maxDelta": 1.86,
+    "observations": 8,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "initial": false,
+      "checked": true,
+      "approval": "Approved:Sendcampaignemail",
+      "always": true,
+      "replay": true,
+      "reset": false,
+      "denied": "Denied:Sendcampaignemail",
+      "meta": "Approved:Sendcampaignemail"
+    },
+    "geometry": [
+      [
+        "Send campaign email October product update · Newsletter Medium risk M J S A Mia, Jonas, Sara, Alex +",
+        0,
+        -0.3,
+        0,
+        0
+      ],
+      [
+        "Always allow this action",
+        0,
+        0.08,
+        0.02,
+        -0.12
+      ],
+      [
+        "",
+        0,
+        -0.06,
+        -1.86,
+        0
+      ],
+      [
+        "Deny Esc",
+        0.04,
+        0.02,
+        -0.05,
+        0
+      ],
+      [
+        "Approve ⌘↵",
+        0,
+        0.02,
+        0,
+        0
+      ],
+      [
+        "",
+        1,
+        -0.29,
+        0,
+        0
+      ]
+    ]
+  },
+  "67": {
+    "url": "https://www.affectui.com/components/approval-gates",
+    "when": "2026-12-31T08:44:01.296Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      720
+    ],
+    "pixelDifference": 6.82,
+    "controls": 13,
+    "maxDelta": 0.02,
+    "observations": 10,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "less": true,
+      "steps": "Steps before this",
+      "editor": "What should change",
+      "empty": true,
+      "cancel": "Ask for changes",
+      "edit": true,
+      "back": true,
+      "changed": true,
+      "remaining": true,
+      "rejected": true
+    },
+    "geometry": [
+      [
+        "2 requests waiting – 1 of 2",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Email 1,284 trial users",
+        0,
+        0,
+        0,
+        -0.01
+      ],
+      [
+        "Changes",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Full context",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Steps before this",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Ask for changes",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Reject",
+        0.02,
+        0,
+        0,
+        0
+      ],
+      [
+        "Approve",
+        0.02,
+        0,
+        -0.02,
+        0
+      ],
+      [
+        "Previous request",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Next request",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Run the database migration Coder Approved · 6m ago",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "{ \"migration\": \"2026_11_05_add_seat_prices\", \"database\": \"prod-eu-1\", \"dry_run\": false }",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "68": {
+    "url": "https://www.affectui.com/components/autonomy-dial",
+    "when": "2026-12-31T08:44:02.672Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      740
+    ],
+    "pixelDifference": 3.23,
+    "controls": 10,
+    "maxDelta": 1.31,
+    "observations": 12,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "full": "true",
+      "focus ArrowRight1": "Full auto",
+      "focus Home2": "Full auto",
+      "focus ArrowLeft3": "If risky",
+      "focus ArrowUp4": "Always ask",
+      "focus ArrowDown5": "If risky",
+      "focus ArrowRight6": "Full auto",
+      "lock": "document",
+      "pinned": "true",
+      "unlock": "document",
+      "ask": true,
+      "safe": true
+    },
+    "geometry": [
+      [
+        "Autonomy",
+        -0.27,
+        -0.41,
+        0.53,
+        0.09
+      ],
+      [
+        "Always ask",
+        -0.27,
+        -0.41,
+        -0.07,
+        0.09
+      ],
+      [
+        "If risky",
+        0.03,
+        -0.41,
+        -0.08,
+        0.09
+      ],
+      [
+        "Full auto",
+        0.33,
+        -0.41,
+        -0.06,
+        0.09
+      ],
+      [
+        "Always ask before: Read files and docs",
+        0.34,
+        -0.4,
+        -0.23,
+        -0.23
+      ],
+      [
+        "Always ask before: Draft emails",
+        0.34,
+        -0.54,
+        -0.23,
+        -0.23
+      ],
+      [
+        "Always ask before: Update CRM records",
+        0.34,
+        -0.89,
+        -0.23,
+        -0.23
+      ],
+      [
+        "Always ask before: Send emails",
+        0.34,
+        -1.03,
+        -0.23,
+        -0.23
+      ],
+      [
+        "Always ask before: Delete files",
+        0.34,
+        -1.17,
+        -0.23,
+        -0.23
+      ],
+      [
+        "Spend money: always asks – unlock",
+        0.34,
+        -1.31,
+        -0.23,
+        -0.23
+      ]
+    ]
+  },
+  "69": {
+    "url": "https://www.affectui.com/components/away-summary",
+    "when": "2026-12-31T08:44:03.157Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      720
+    ],
+    "pixelDifference": 4.9,
+    "controls": 12,
+    "maxDelta": 1,
+    "observations": 13,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "ingest": "Open: Ingest pipeline",
+      "answered": true,
+      "first": "Ingestpipeline:done.1needsyou",
+      "tab": "Decide: Weekly report",
+      "close": "You were away 2h 14m · 8 upd",
+      "reopen": "Decide: Weekly report",
+      "report": true,
+      "retry": true,
+      "done": "Billingsync:done.Nothingneedsyou",
+      "more": "Open: Evalkit docs",
+      "load": "Open: Load test",
+      "less": true,
+      "got": "You were away 2h 14m · 8 upd"
+    },
+    "geometry": [
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "You were away 2h 14m · 8 updates , 2 need you",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Decide: Ingest pipeline",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Decide: Weekly report",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Retry: Billing sync",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Open: Auth refactor",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Open: Usage page",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Open: Evalkit docs",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Open: Load test",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Open: Flaky tests",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Show 3 more",
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        "Got it",
+        0,
+        1,
+        0,
+        0
+      ]
+    ]
+  },
+  "70": {
+    "url": "https://www.affectui.com/components/belief-trail",
+    "when": "2026-12-31T08:44:03.205Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      520
+    ],
+    "pixelDifference": 2.76,
+    "controls": 5,
+    "maxDelta": 0.04,
+    "observations": 15,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "SOC 2 claim pressed": "true",
+      "SOC 2 claim reset": "WaitingforsourcesWaitingforsources",
+      "SOC 2 claim reading": "Reading2/6Reading2/6",
+      "SOC 2 claim conclusion": "No·91%No·91%",
+      "SOC 2 claim verdict": true,
+      "Launch date pressed": "true",
+      "Launch date reset": "WaitingforsourcesWaitingforsources",
+      "Launch date reading": "Reading2/6Reading2/6",
+      "Launch date conclusion": "Undecided·52%Undecided·52%",
+      "Launch date verdict": true,
+      "AI Act pressed": "true",
+      "AI Act reset": "WaitingforsourcesWaitingforsources",
+      "AI Act reading": "Reading2/6Reading2/6",
+      "AI Act conclusion": "Yes·88%Yes·88%",
+      "AI Act verdict": true
+    },
+    "geometry": [
+      [
+        "Research",
+        0.02,
+        0,
+        -0.03,
+        0
+      ],
+      [
+        "AI Act",
+        0.02,
+        0,
+        -0.02,
+        0
+      ],
+      [
+        "SOC 2 claim",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Launch date",
+        0,
+        0,
+        -0.04,
+        0
+      ],
+      [
+        "Waiting for sources Waiting for sources",
+        0.03,
+        0,
+        -0.03,
+        0
+      ]
+    ]
+  },
+  "71": {
+    "url": "https://www.affectui.com/components/billing-schedule",
+    "when": "2026-12-31T08:44:04.334Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      520
+    ],
+    "pixelDifference": 6.68,
+    "controls": 19,
+    "maxDelta": 1.59,
+    "observations": 11,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "phase": "Phase 2",
+      "discount": true,
+      "minimum": true,
+      "product": "Platform licence $1,200.00 ·",
+      "added": true,
+      "invoice": true,
+      "total": true,
+      "rows": 5,
+      "arrears": true,
+      "removed": false,
+      "date": true
+    },
+    "geometry": [
+      [
+        "Phase name",
+        -0.39,
+        0.15,
+        0.17,
+        0.41
+      ],
+      [
+        "1 Jan 2026",
+        0.3,
+        -0.14,
+        0.11,
+        0.45
+      ],
+      [
+        "Milestone",
+        -0.39,
+        -0.14,
+        0.11,
+        0.45
+      ],
+      [
+        "Billing lines",
+        0.41,
+        0.2,
+        -0.8,
+        -1.37
+      ],
+      [
+        "NAME REPEATS PRICE",
+        0.41,
+        -0.8,
+        -0.8,
+        -0.03
+      ],
+      [
+        "NAME",
+        0.3,
+        0.33,
+        0,
+        -1.28
+      ],
+      [
+        "REPEATS",
+        0.29,
+        0.33,
+        -0.01,
+        -1.28
+      ],
+      [
+        "PRICE",
+        0.25,
+        0.33,
+        0,
+        -1.28
+      ],
+      [
+        "Set-up fee Once $ / once Billed in advance",
+        0.41,
+        -0.83,
+        -0.8,
+        0
+      ],
+      [
+        "Set-up fee",
+        0.3,
+        0.47,
+        0,
+        -1.59
+      ],
+      [
+        "Once",
+        0.29,
+        -0.28,
+        -0.01,
+        -0.09
+      ],
+      [
+        "Set-up fee repeats: Once",
+        0.25,
+        -0.28,
+        0.42,
+        0.09
+      ],
+      [
+        "$ / once Billed in advance",
+        0.25,
+        -1,
+        0,
+        1.33
+      ],
+      [
+        "Set-up fee price",
+        0.19,
+        -0.15,
+        -0.33,
+        0.09
+      ],
+      [
+        "Remove Set-up fee",
+        -0.36,
+        0,
+        -0.23,
+        -0.23
+      ],
+      [
+        "Set-up fee billed: in advance",
+        0.44,
+        -0.08,
+        0.39,
+        0.41
+      ],
+      [
+        "Add product",
+        0.3,
+        0.03,
+        -0.44,
+        -0.23
+      ],
+      [
+        "Add discount",
+        -0.03,
+        0.03,
+        -0.14,
+        -0.23
+      ],
+      [
+        "Add minimum",
+        0.2,
+        0.03,
+        -0.48,
+        -0.23
+      ]
+    ]
+  },
+  "72": {
+    "url": "https://www.affectui.com/components/blocked-on-you",
+    "when": "2026-12-31T08:44:04.835Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      520
+    ],
+    "pixelDifference": 7.7,
+    "controls": 6,
+    "maxDelta": 0.9,
+    "observations": 17,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "question": true,
+      "focus": "Approve",
+      "later": false,
+      "answered": false,
+      "approved": 1,
+      "Pick sources": true,
+      "Pick sources read": true,
+      "Pick sources closed": "false",
+      "Merge PR": true,
+      "Merge PR read": true,
+      "Merge PR closed": "false",
+      "Approve prod": true,
+      "Approve prod read": true,
+      "Approve prod closed": "false",
+      "Refund": true,
+      "Refund read": true,
+      "Refund closed": "false"
+    },
+    "geometry": [
+      [
+        "1 waiting 2h 2m lost",
+        0.01,
+        0,
+        -0.01,
+        0
+      ],
+      [
+        "Research agent waited on you 23m: Pick sources",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Research agent waits on you 9m: Review brief",
+        0,
+        0,
+        0.9,
+        0
+      ],
+      [
+        "Code agent waited on you 9m: Merge PR #482",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Deploy agent waited on you 1h 7m: Approve prod deploy",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Support agent waited on you 14m: Refund $240",
+        0,
+        0.5,
+        0,
+        0
+      ]
+    ]
+  }
+}

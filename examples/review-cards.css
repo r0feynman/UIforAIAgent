@@ -1,0 +1,767 @@
+.xu .rc {
+  position: relative;
+  font:
+    400 13px/1.44 Inter,
+    sans-serif;
+  letter-spacing: 0;
+  color: var(--ink);
+  margin: auto;
+  --edge: 0 0 0 1px #8882;
+  --quiet: color-mix(in srgb, var(--ink) 52%, var(--card));
+  & section {
+    position: relative;
+    background: var(--card);
+    border-radius: 14px;
+    box-shadow: var(--edge);
+  }
+  & button {
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    border-radius: 7px;
+    padding: 0;
+    color: inherit;
+    cursor: pointer;
+    font: 500 12px/1.35 Inter;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background 0.14s;
+  }
+  & button:hover {
+    background: var(--hover);
+  }
+  & button:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+  & b {
+    font-weight: 500;
+    color: var(--ink);
+  }
+  & small {
+    font: 400 12px/1.4 Inter;
+    color: var(--quiet);
+  }
+  & .rcHidden {
+    position: absolute;
+    pointer-events: none;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  & i {
+    font-style: normal;
+    display: inline-grid;
+    place-items: center;
+  }
+  & i:empty {
+    background: radial-gradient(currentColor 40%, transparent 42%) 0 0/33.33%
+      33.33%;
+    width: 15px;
+    height: 15px;
+    color: var(--lane, #ad5bff);
+  }
+  & footer,
+  & header {
+    display: flex;
+    align-items: center;
+  }
+  & button i:empty {
+    width: 14px;
+    height: 14px;
+    border: 2px solid #aaa8;
+    border-top-color: currentColor;
+    background: none;
+    border-radius: 50%;
+    animation: rcSpin 0.7s linear infinite;
+  }
+}
+@keyframes rcSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.xu .rcMail {
+  width: 420px;
+  height: 298px;
+  top: 8px;
+  & header {
+    height: 36px;
+    margin: 0 38px 14px 36px;
+    padding-left: 13px;
+    background: #8881;
+    border-radius: 6px 18px 18px;
+    font-size: 14px;
+  }
+  & header i:empty {
+    position: absolute;
+    left: 0;
+    top: 3px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--card);
+  }
+  & header i:before {
+    content: "✦";
+    font-size: 11px;
+  }
+  & section {
+    height: 247.7px;
+    padding: 16px;
+    transition:
+      height 0.52s,
+      padding 0.52s;
+    outline: none;
+    overflow: hidden;
+  }
+  & section > div,
+  & article > div {
+    display: flex;
+    align-items: center;
+  }
+  & section > div {
+    height: 55px;
+    gap: 12px;
+    border-bottom: 1px solid #8882;
+    align-items: start;
+  }
+  & section > div i:empty {
+    background: none;
+    box-shadow: var(--edge);
+    color: var(--ink);
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+  }
+  & section > div i:after {
+    content: "✉";
+    font-size: 15px;
+  }
+  & section > div b {
+    font-size: 14px;
+  }
+  & section > div span {
+    margin-left: auto;
+    color: #ab7300;
+    background: #ffb3001c;
+    font: 500 12px/22px Inter;
+    border-radius: 5px;
+    padding: 0 7px;
+  }
+  & small {
+    font-size: 13px;
+  }
+  & article {
+    height: 113px;
+    padding: 14px 0;
+    border-bottom: 1px solid #8882;
+  }
+  & article > div {
+    height: 25px;
+  }
+  & article > div:first-child {
+    margin-bottom: 10px;
+  }
+  & article > div i {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    margin-right: -6px;
+    box-shadow: 0 0 0 1px var(--card);
+    font: 500 11px Inter;
+    color: #333;
+  }
+  & article > div i:last-of-type {
+    margin-right: 10px;
+  }
+  & article > div:first-child small {
+    margin-left: 7px;
+  }
+  & article > div:not(:first-child) small {
+    width: 62px;
+  }
+  & footer {
+    gap: 4px;
+    margin-top: 14px;
+  }
+  & footer label {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    cursor: pointer;
+    margin-right: auto;
+    color: var(--quiet);
+    width: 168.5px;
+    white-space: nowrap;
+  }
+  & input {
+    margin: 0;
+    appearance: none;
+    cursor: pointer;
+    accent-color: var(--ink);
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    border: 1px solid #8885;
+  }
+  & input:checked {
+    appearance: auto;
+  }
+  & footer button {
+    width: 89px;
+    height: 34px;
+    gap: 8px;
+    border-radius: 10px;
+    font-size: 13px;
+  }
+  & footer button:last-child {
+    width: 111.8px;
+    background: var(--ink);
+    color: var(--card);
+  }
+  & kbd {
+    font: 500 11px/20px Inter;
+    opacity: 0.72;
+    border-radius: 5px;
+    background: #8883;
+    padding: 0 5px;
+  }
+  & section.resolved {
+    height: 48px;
+    padding: 13px;
+  }
+  & section.resolved > div {
+    border: none;
+    align-items: center;
+    height: 22px;
+    gap: 10px;
+  }
+  & section.resolved > div span {
+    background: none;
+    color: var(--quiet);
+    padding: 0;
+    font-size: 13px;
+  }
+  & section.resolved > div i {
+    background: #22b66019;
+    color: #00a646;
+    border-radius: 50%;
+    box-shadow: none;
+    width: 22px;
+    height: 22px;
+  }
+  & section.resolved > div i:after {
+    content: "✓";
+    font-size: 13px;
+  }
+  & section.resolved > div i.denied:after {
+    content: "×";
+    color: #f44;
+  }
+  & .rcHidden {
+    bottom: 0;
+    left: 0;
+  }
+  & > button {
+    margin: 12px auto;
+    color: var(--quiet);
+    width: 66px;
+    height: 28px;
+  }
+}
+.xu .rcAway {
+  width: 600px;
+  & > div:first-child {
+    display: grid;
+    place-items: center;
+    margin-left: auto;
+    border-radius: 16px;
+    width: 400px;
+    height: 36px;
+    background: #8882;
+  }
+  & > header {
+    height: 48px;
+    gap: 14px;
+    padding-left: 2px;
+  }
+  & .rcStack {
+    position: relative;
+    transition: height 0.32s;
+  }
+  & .rcHidden {
+    top: 0;
+    left: 0;
+  }
+  & .rcAwayLink {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: opacity 0.25s;
+  }
+  & .rcAwayLink:before,
+  & .rcAwayLink:after {
+    content: "";
+    flex: 1;
+    border-bottom: 1px solid #8883;
+  }
+  & .rcAwayLink button {
+    height: 28px;
+    width: 247.72px;
+    color: var(--quiet);
+  }
+  & section {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    transition: opacity 0.2s;
+  }
+  & section header {
+    height: 40px;
+    gap: 14px;
+    color: var(--quiet);
+    padding: 2px 14px 0;
+    border-bottom: 1px solid #8882;
+  }
+  & section header span {
+    margin-right: auto;
+  }
+  & section header small:before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: #ecac00;
+    border-radius: 50%;
+    margin-right: 6px;
+  }
+  & section header small:nth-last-child(2):before {
+    background: #ff443c;
+  }
+  & section header small:last-child:before {
+    background: #1593ff;
+  }
+  & article {
+    overflow: hidden;
+    margin: 4px;
+    transition: height 0.32s;
+  }
+  & article > div {
+    display: flex;
+    align-items: center;
+    height: 48px;
+    border-radius: 9px;
+    padding: 0 8px 0 11px;
+    gap: 11px;
+  }
+  & article > div:hover,
+  & article .rcSelected {
+    background: #8881;
+  }
+  & article > div > i:empty {
+    align-self: flex-start;
+    position: relative;
+    top: 11px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #108dff;
+    color: white;
+    font: 700 9px Inter;
+  }
+  & article > div > i:empty:after {
+    content: "✓";
+  }
+  & article .rcDecide > i:empty {
+    background: radial-gradient(#ffb000 32%, transparent 38%);
+    border: 1.5px solid #ffb000;
+  }
+  & article .rcDecide > i:empty:after {
+    content: "";
+  }
+  & article .rcRetry > i:empty {
+    background: #ff493c;
+  }
+  & article .rcRetry > i:empty:after {
+    content: "!";
+  }
+  & article button {
+    width: 56px;
+    height: 26px;
+    margin-left: auto;
+  }
+  & .rcDecide button {
+    width: 60.13px;
+    box-shadow: var(--edge);
+  }
+  & section footer {
+    height: 39px;
+    justify-content: space-between;
+    padding: 0 6px;
+    border-top: 1px solid #8882;
+    color: var(--muted);
+  }
+  & section footer button:first-child {
+    width: 107.27px;
+    height: 28px;
+  }
+  & section footer button:first-child:after {
+    content: "⌄";
+  }
+  & section footer button:last-child {
+    width: 68.61px;
+    height: 28px;
+  }
+  & section footer button:last-child:before {
+    content: "✓";
+  }
+  & > footer {
+    height: 48px;
+    background: var(--card);
+    margin-top: 16px;
+    padding: 0 10px 0 14px;
+    border-radius: 15px;
+    box-shadow: var(--sh);
+    color: var(--quiet);
+  }
+  & > footer i:empty {
+    margin-left: auto;
+    width: 28px;
+    height: 28px;
+    color: var(--card);
+    background: #8887;
+    border-radius: 50%;
+  }
+  & > footer i:after {
+    content: "↑";
+  }
+}
+.xu .rcBelief {
+  width: 620px;
+  & [role="group"] {
+    display: flex;
+    width: 255px;
+    padding: 2px;
+    gap: 2px;
+    height: 28px;
+    margin: 0 auto 20px;
+    border-radius: 8px;
+    background: #8881;
+    color: var(--quiet);
+  }
+  & [aria-pressed="true"] {
+    color: var(--ink);
+    background: var(--card);
+    box-shadow: var(--sh);
+  }
+  & section {
+    height: 332px;
+    padding: 14px 16px;
+  }
+  & header {
+    height: 20px;
+    gap: 8px;
+    color: var(--quiet);
+  }
+  & [role="status"] {
+    margin-left: auto;
+    font-size: 12px;
+    min-width: 127.5px;
+    line-height: 20px;
+    text-align: right;
+  }
+  & [role="status"]:not(.final):before {
+    content: "○";
+    margin-right: 7px;
+  }
+  & svg {
+    position: absolute;
+    left: 16px;
+    top: 68px;
+  }
+  & .rcScale {
+    display: flex;
+    width: 108px;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--quiet);
+    margin: 15px 2px 3px;
+  }
+  & .rcRead {
+    height: 36px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-left: 126px;
+    color: var(--quiet);
+  }
+  & .rcRead i:empty {
+    color: #4785ff;
+  }
+  & .rcRead b {
+    padding: 2px 7px;
+    background: #8881;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 400;
+    animation: secReveal 0.24s;
+  }
+  & .final {
+    color: #168aff;
+    background: #168aff17;
+    border-radius: 5px;
+    padding: 0 7px;
+  }
+  & code {
+    margin-left: auto;
+    padding-right: 6px;
+  }
+  & .rcRead em {
+    height: 7px;
+    border-radius: 6px;
+    background: linear-gradient(100deg, #8882 30%, #8881, #8882 70%);
+    background-size: 200% 100%;
+    animation: rcRead 1.4s linear infinite;
+  }
+}
+@keyframes rcRead {
+  to {
+    background-position: -200% 0;
+  }
+}
+.xu .rcBlocked {
+  width: 760px;
+  height: 334px;
+  & section {
+    height: 262px;
+    padding: 14px 16px;
+  }
+  & header {
+    height: 20px;
+    gap: 8px;
+  }
+  & [role="status"] {
+    width: 148.53px;
+    line-height: 20px;
+    text-align: right;
+    color: var(--quiet);
+    font-size: 12px;
+    margin-left: auto;
+  }
+  & em {
+    font: 500 12px/20px Inter;
+    color: #f20879;
+    border-radius: 6px;
+    background: #ff007612;
+    padding: 3px 7px;
+    margin-right: 6px;
+  }
+  & .rcTimes {
+    height: 39px;
+    position: relative;
+    border-bottom: 1px solid #8882;
+    text-align: right;
+    color: var(--quiet);
+    padding-top: 16px;
+    font-size: 11px;
+  }
+  & .rcTimes span {
+    position: absolute;
+    transform: translateX(-50%);
+  }
+  & .rcTimes span:after {
+    position: absolute;
+    content: "";
+    height: 175px;
+    left: 50%;
+    top: 16px;
+    border-left: 1px dashed #8882;
+  }
+  & .rcNow {
+    position: absolute;
+    z-index: 2;
+    top: 48px;
+    height: 200px;
+    border-left: 1px solid #35326977;
+    pointer-events: none;
+  }
+  & .rcNow small {
+    position: absolute;
+    background: #2b285b;
+    color: white;
+    border-radius: 5px;
+    padding: 0 6px;
+    transform: translate(-50%, 0);
+    font-size: 11px;
+  }
+  & article {
+    height: 44px;
+    border-bottom: 1px solid #8882;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  & article > small {
+    margin-left: auto;
+  }
+  & article > div {
+    position: absolute;
+    left: 150px;
+    width: 520px;
+    height: 44px;
+  }
+  & article > div > span,
+  & article > div > button {
+    position: absolute;
+    top: 9px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    padding: 0 7px;
+    font-size: 12.5px;
+    border-radius: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  & article > div > span {
+    border: 1px solid color-mix(in srgb, var(--lane) 22%, transparent);
+    background: color-mix(in srgb, var(--lane) 8%, transparent);
+    text-overflow: ellipsis;
+    display: block;
+    line-height: 24px;
+  }
+  & article > div > button {
+    color: #f20675;
+    border: 1px solid #ff188833;
+    background: repeating-linear-gradient(
+      -45deg,
+      #fb10880a 0 4px,
+      #fb108836 4px 5px
+    );
+    gap: 6px;
+  }
+  & article > div > button span {
+    margin-right: auto;
+  }
+  & article > div > button:hover,
+  & article > div > button[aria-expanded="true"] {
+    border-color: #fd238c;
+  }
+  & .rcInfo {
+    position: absolute;
+    z-index: 6;
+    background: var(--card);
+    width: 280px;
+    border-radius: 12px;
+    box-shadow:
+      var(--edge),
+      0 6px 15px #0001;
+    padding: 12px;
+    animation: secReveal 0.15s;
+  }
+  & .rcInfo header {
+    margin-bottom: 9px;
+  }
+  & .rcInfo em {
+    margin-left: auto;
+  }
+  & .rcInfo > div {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid #8882;
+    padding: 9px 0;
+    margin-top: 9px;
+    font-size: 12px;
+  }
+  & .rcInfo footer {
+    justify-content: end;
+    gap: 6px;
+  }
+  & .rcInfo footer button {
+    padding: 0 10px;
+    height: 28px;
+    box-shadow: var(--edge);
+  }
+  & .rcInfo footer button:last-child {
+    background: var(--ink);
+    color: var(--card);
+  }
+}
+.xu.xclassic .rc section {
+  border-radius: 8px;
+  box-shadow:
+    0 1px 4px #0002,
+    0 0 0 1px #8883;
+}
+@media (prefers-reduced-motion: reduce) {
+  .xu .rc * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.xu .rcMail footer button {
+  flex: none;
+}
+.xu .rcMail footer label {
+  min-width: 0;
+}
+.xu .laSources > span > a {
+  height: 77px;
+  padding: 8px 10px;
+  box-shadow:
+    0 0 0 1px #0001,
+    0 1px 2px #0001;
+  border-radius: 8px;
+  animation: laEntry 0.46s var(--laEase) both;
+}
+.xu .laReasons[data-open="false"] {
+  pointer-events: none;
+}
+.xu .autonomyStage {
+  padding-top: 14px;
+}
+.xu .autonomyMode {
+  margin: 0 17px 20px;
+  border-bottom: none;
+  padding: 0;
+  position: relative;
+}
+.xu .autonomyMode:after {
+  content: "";
+  height: 1px;
+  background: var(--line);
+  position: absolute;
+  top: 46px;
+  left: -17px;
+  right: -17px;
+}
+.xu .bsDesk .bsColumns,
+.xu .bsDesk .bsLine {
+  grid-template-columns: 183.83px 135.89px auto;
+  gap: 12.95px;
+}
+.xu .bsDesk .bsColumns > div:last-child {
+  margin-right: 0;
+  text-align: right;
+  padding-right: 34px;
+}
+.xu .gtFold[data-show="false"] ol {
+  transform: translateY(-10px);
+}
+.xu .bsDesk .bsColumns > div:last-child,
+.xu .bsDesk .bsLine > .bsPrice {
+  width: 233.27px;
+}
+.xu .bsDesk .bsLine > .bsPrice > .bsCost,
+.xu .bsDesk .bsLine > .bsPrice > .bsPicker {
+  position: relative;
+  left: -5px;
+}

@@ -2183,15 +2183,13 @@ function LisbonAnswer() {
         >
           <div className="laMain" ref={content}>
             <h3>{title}</h3>
-            <div className="laSources">
+            <div className="laSources" role="list" aria-label="Sources">
               {[0, 1, 2].map((id) => (
-                <AnswerSource
-                  key={id}
-                  id={id}
+                <span role="listitem" key={id}><AnswerSource id={id}
                   highlight={!!popup?.ids.includes(id)}
-                />
+                /></span>
               ))}
-              <div>
+              <div role="listitem">
                 <b>+3</b>
                 <span>more</span>
               </div>
@@ -3805,7 +3803,7 @@ function Autonomy() {
             <path d="M14 3.2 15 2Q18 1 18 5L14 8Z" fill="#ffb600" />
           </svg>
         ) : (
-          <Brand n={[3, 4, 15, 4, 14, 12][k]} z={17} />
+          <Brand n={[3, 4, 15, 4, 14, 12][k]} z={17} decorative />
         )}
         {name}
         {k >= 2 && (
@@ -3860,7 +3858,7 @@ function Autonomy() {
     );
   };
   return (
-    <div className="autonomyStage">
+    <div className="autonomyStage" onKeyDown={e=>{if(e.key==="Escape")e.stopPropagation()}}>
       <div
         className="autonomyBox"
         ref={panel}
@@ -11693,12 +11691,13 @@ const appNames = icons.map((i) => i[0]);
 function G({ n = 0, z = 16 }) {
   return <HugeiconsIcon icon={glyphs[n]} size={z} strokeWidth={1.65} />;
 }
-function Brand({ n = 0, z = 18 }) {
+function Brand({ n = 0, z = 18,decorative=false }) {
   const [label, d, c] = icons[n % icons.length];
   return (
     <svg
-      role="img"
-      aria-label={label}
+      role={decorative?undefined:"img"}
+      aria-hidden={decorative||undefined}
+      aria-label={decorative?undefined:label}
       width={z}
       height={z}
       viewBox="0 0 24 24"
@@ -12207,6 +12206,10 @@ export function Preview({ i, clean = true }) {
   if (i === 44) return <Monitor />;
   if (i === 96) return <Decisions />;
   if (i === 65) return <LisbonAnswer />;
+  if(i===66)return <CampaignApproval/>;
+  if(i===69)return <AwaySummary/>;
+  if(i===70)return <BeliefTrail/>;
+  if(i===72)return <BlockedOnYou/>;
   if (i === 67) return <ApprovalGates />;
   if (i === 68) return <Autonomy />;
   if (i === 116) return <Edits />;
@@ -18646,7 +18649,7 @@ function GatePayload({
       <div>{"};"}</div>
     </div>
   ) : (
-    <pre className="gtPayload" tabIndex={tabIndex}>
+    <pre className="gtPayload" tabIndex={tabIndex ?? -1}>
       {approvalItems[id].body}
     </pre>
   );
@@ -18928,7 +18931,7 @@ function ApprovalGates() {
                 <div className="gtLabel">BEFORE THIS</div>
                 <ol
                   aria-label="Steps before this"
-                  tabIndex={expanded ? 0 : undefined}
+                  tabIndex={expanded ? 0 : -1}
                 >
                   {card.before.map((x) => (
                     <li key={x}>{x}</li>
@@ -23254,6 +23257,7 @@ import { Settings } from "./settings";
 import { BrandRegions, PromptExplorer } from "./insights";
 import { Revenue, SalesCRM } from "./revenue-crm";
 import { AgentHQ,Usage,ModelUsage as AgentModelUsage } from "./agent-dashboards";
+import { CampaignApproval,AwaySummary,BeliefTrail,BlockedOnYou } from "./examples/review-cards";
 import { Office } from "./office";
 import { Planning } from "./agent-planning";
 import { AgentControls } from "./agent-controls";
@@ -40048,7 +40052,7 @@ function BillingSchedule() {
     update((items) => items.map((r) => (r.id === id ? { ...r, ...v } : r)));
   const height = rows.length * 66.61 + extras.length * 51.83 || 52;
   return (
-    <div className="isDesk bsDesk">
+    <div className="isDesk bsDesk" onKeyDown={e=>{if(e.key==="Escape")e.stopPropagation()}}>
       <div className="bsPaper">
         <div className="bsHeading">
           <div>Create a billing schedule</div>
@@ -40079,16 +40083,17 @@ function BillingSchedule() {
             </div>
           </div>
         </div>
-        <div className="bsColumns">
-          <div>NAME</div>
-          <div>REPEATS</div>
-          <div>PRICE</div>
+        <div role="table" aria-label="Billing lines">
+        <div className="bsColumns" role="row">
+          <div role="columnheader">NAME</div>
+          <div role="columnheader">REPEATS</div>
+          <div role="columnheader">PRICE</div>
         </div>
         <div className="bsRows" style={{ height }}>
           {rows.map((r) => (
-            <div className="bsLine" key={r.id}>
-              <div>{r.name}</div>
-              <div className="bsRepeat">
+            <div className="bsLine" role="row" key={r.id}>
+              <div role="cell">{r.name}</div>
+              <div className="bsRepeat" role="cell">
                 <BillPicker
                   kind="repeat"
                   label={r.name + " repeats: " + billPeriods[r.freq]}
@@ -40097,7 +40102,7 @@ function BillingSchedule() {
                   pick={(freq) => patch(r.id, { freq })}
                 />
               </div>
-              <span className="bsPrice">
+              <span role="cell" className="bsPrice">
                 <span className="bsCost">
                   $
                   <BillAmount
@@ -40134,13 +40139,13 @@ function BillingSchedule() {
             const pct = kind === "discount",
               name = pct ? "Discount" : "Minimum commitment";
             return (
-              <div className="bsLine bsExtra" key={kind}>
-                <div>
+              <div className="bsLine bsExtra" role="row" key={kind}>
+                <div role="cell">
                   <BillIcon type={kind} />
                   {name}
                 </div>
-                <span>{pct ? "Whole phase" : "Per phase"}</span>
-                <span className="bsPrice">
+                <span role="cell">{pct ? "Whole phase" : "Per phase"}</span>
+                <span role="cell" className="bsPrice">
                   <span className="bsCost">
                     {!pct && "$"}
                     <BillAmount
@@ -40175,7 +40180,7 @@ function BillingSchedule() {
             <div className="bsNone">No products yet – add one below.</div>
           )}
         </div>
-        <div className="bsTools">
+        </div><div className="bsTools">
           <BillPicker
             kind="product"
             current={-1}
