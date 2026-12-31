@@ -12838,7 +12838,7 @@ main.wrap > footer {
 .layout236 .homeReply ol {
   padding: 0 18px;
 }
-.xu :is(.layout226,.layout227,.layout228,.layout229,.layout230,.layout236) .xnav {
+.xu :is(.layout226,.layout227,.layout228,.layout229,.layout230,.layout236) .xnav:where(:not(:has([aria-label="Expand sidebar"]))) {
   gap: 0 !important;
   padding: 8px !important;
 }
@@ -12908,7 +12908,7 @@ main.wrap > footer {
   height: 36px !important;
   min-height: 36px !important;
 }
-.xu :is(.layout226,.layout227,.layout228,.layout229,.layout230,.layout236) .workspaceAccount .xnav {
+.xu :is(.layout226,.layout227,.layout228,.layout229,.layout230,.layout236) .workspaceAccount .xnav:where(:not(:has([aria-label="Expand sidebar"]))) {
   background: #f8f8f8 !important;
   border: none;
   padding: 0 8px 0 0 !important;
