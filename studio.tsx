@@ -23323,6 +23323,7 @@ function Conversation({ i }) {
 import { Settings } from "./settings";
 import { BrandRegions, PromptExplorer } from "./insights";
 import { Revenue, SalesCRM } from "./revenue-crm";
+import { AgentHQ,Usage,ModelUsage as AgentModelUsage } from "./agent-dashboards";
 function Config({ i }) {
   if (i === 263) return <SecuritySettings />;
   return <Settings key={i} i={i} G={G} />;
@@ -23337,6 +23338,9 @@ function DeskBody({ i, v, S }) {
   if (i === 252) return <Setup />;
   if (i === 238) return <BrandRegions G={G}/>;
   if (i === 253) return <PromptExplorer G={G}/>;
+  if (i === 207) return <AgentHQ G={G}/>;
+  if (i === 199) return <AgentModelUsage G={G}/>;
+  if (i === 222) return <Usage G={G} Resize={ResizeHandle}/>;
   if (i === 231) return <Revenue G={G}/>;
   if (i === 239) return <SalesCRM G={G}/>;
   if ([242, 243, 245, 247, 252, 254].includes(i))
@@ -23669,7 +23673,7 @@ function Screen({ i }) {
     );
   const panel = [
     198, 200, 201, 202, 204, 205, 208, 210, 212, 213, 214, 215, 216, 217, 219,
-    222, 225, 244,
+    225, 244,
   ].includes(page);
   if (i >= 248 && i <= 251) return <Welcome key={i} i={i} />;
   if (i === 243 && page === i)
@@ -23828,7 +23832,7 @@ function Screen({ i }) {
         {(page !== i ||
           (!settings &&
             page !== 265 &&
-            ![231,238,239,253].includes(page) &&
+            ![199,207,222,231,238,239,253].includes(page) &&
             page !== 236 &&
             page !== 237 &&
             !(i >= 226 && i <= 230))) && (
@@ -23865,7 +23869,7 @@ function Screen({ i }) {
           c="xcontent"
           s={{
             padding:
-              chat || [231,238,239,253,265].includes(page)
+              chat || [199,207,222,231,238,239,253,265].includes(page)
                 ? 0
                 : panel
                   ? "16px 22px"

@@ -1,0 +1,1354 @@
+{
+  "199": {
+    "url": "https://www.affectui.com/screens/agent-analytics",
+    "when": "2026-12-31T07:52:07.413Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      558.75
+    ],
+    "pixelDifference": 15.15,
+    "controls": 75,
+    "maxDelta": 2.1,
+    "observations": 41,
+    "changedLabels": [],
+    "checks": {
+      "project options": 3,
+      "project action": true,
+      "project": true,
+      "Last 7d": [
+        "Sonnet 5.5 by Anthropic: 6,240 runs, 21.4M tokens, $642, 96.2% succeeded, last used 2 mins ago",
+        "Opus 5.5 by Anthropic: 1,880 runs, 14.2M tokens, $1.1k, 94.8% succeeded, last used 4 mins ago",
+        "GPT-6 by OpenAI: 2,310 runs, 7.1M tokens, $213, 93.1% succeeded, last used 13 mins ago",
+        "Gemini 3.8 Pro by Google: 1,420 runs, 4.3M tokens, $99, 91.7% succeeded, last used 21 mins ago",
+        "Haiku 5.5 by Anthropic: 410 runs, 1M tokens, $4.10, 98.5% succeeded, last used 1 hour ago",
+        "DeepSeek V4 by DeepSeek: 120 runs, 300k tokens, $0.90, 87.5% succeeded, last used Yesterday"
+      ],
+      "Last 7d ArrowRight": "Nov19Sonnet5.53.9MOpus5.51.4MGPT-61.1MGemini3.8Pro610.5kHaiku5.5151.9kDeepSeekV442.3k",
+      "Last 7d Home": "Nov19Sonnet5.53.9MOpus5.51.4MGPT-61.1MGemini3.8Pro610.5kHaiku5.5151.9kDeepSeekV442.3k",
+      "Last 7d End": "TodaySonnet5.53MOpus5.52.1MGPT-61.2MGemini3.8Pro625.2kHaiku5.5167.4kDeepSeekV449.9k",
+      "Last 7d Escape": "TodaySonnet5.53MOpus5.52.1MGPT-61.2MGemini3.8Pro625.2kHaiku5.5167.4kDeepSeekV449.9k",
+      "Last 14d": [
+        "Sonnet 5.5 by Anthropic: 12,480 runs, 42.8M tokens, $1.3k, 96.2% succeeded, last used 2 mins ago",
+        "Opus 5.5 by Anthropic: 3,760 runs, 28.4M tokens, $2.1k, 94.8% succeeded, last used 4 mins ago",
+        "GPT-6 by OpenAI: 4,620 runs, 14.2M tokens, $426, 93.1% succeeded, last used 13 mins ago",
+        "Gemini 3.8 Pro by Google: 2,840 runs, 8.6M tokens, $198, 91.7% succeeded, last used 21 mins ago",
+        "Haiku 5.5 by Anthropic: 820 runs, 2M tokens, $8.20, 98.5% succeeded, last used 1 hour ago",
+        "DeepSeek V4 by DeepSeek: 240 runs, 600k tokens, $1.80, 87.5% succeeded, last used Yesterday"
+      ],
+      "Last 14d ArrowRight": "Nov12Sonnet5.53.9MOpus5.51.4MGPT-61.1MGemini3.8Pro610.5kHaiku5.5151.9kDeepSeekV442.3k",
+      "Last 14d Home": "Nov12Sonnet5.53.9MOpus5.51.4MGPT-61.1MGemini3.8Pro610.5kHaiku5.5151.9kDeepSeekV442.3k",
+      "Last 14d End": "TodaySonnet5.53.3MOpus5.52MGPT-6813kGemini3.8Pro597.5kHaiku5.546.8kDeepSeekV418.6k",
+      "Last 14d Escape": "TodaySonnet5.53.3MOpus5.52MGPT-6813kGemini3.8Pro597.5kHaiku5.546.8kDeepSeekV418.6k",
+      "Last 30d": [
+        "Sonnet 5.5 by Anthropic: 26,743 runs, 91.7M tokens, $2.8k, 96.2% succeeded, last used 2 mins ago",
+        "Opus 5.5 by Anthropic: 8,057 runs, 60.9M tokens, $4.6k, 94.8% succeeded, last used 4 mins ago",
+        "GPT-6 by OpenAI: 9,900 runs, 30.4M tokens, $913, 93.1% succeeded, last used 13 mins ago",
+        "Gemini 3.8 Pro by Google: 6,086 runs, 18.4M tokens, $424, 91.7% succeeded, last used 21 mins ago",
+        "Haiku 5.5 by Anthropic: 1,757 runs, 4.3M tokens, $18, 98.5% succeeded, last used 1 hour ago",
+        "DeepSeek V4 by DeepSeek: 514 runs, 1.3M tokens, $3.86, 87.5% succeeded, last used Yesterday"
+      ],
+      "Last 30d ArrowRight": "Oct27Sonnet5.53.9MOpus5.51.4MGPT-61.1MGemini3.8Pro610.5kHaiku5.5151.9kDeepSeekV442.3k",
+      "Last 30d Home": "Oct27Sonnet5.53.9MOpus5.51.4MGPT-61.1MGemini3.8Pro610.5kHaiku5.5151.9kDeepSeekV442.3k",
+      "Last 30d End": "TodaySonnet5.53.2MOpus5.51.3MGPT-61.2MGemini3.8Pro705.5kHaiku5.5149.9kDeepSeekV442.8k",
+      "Last 30d Escape": "TodaySonnet5.53.2MOpus5.51.3MGPT-61.2MGemini3.8Pro705.5kHaiku5.5149.9kDeepSeekV442.8k",
+      "Custom": [
+        "Sonnet 5.5 by Anthropic: 18,720 runs, 64.2M tokens, $1.9k, 96.2% succeeded, last used 2 mins ago",
+        "Opus 5.5 by Anthropic: 5,640 runs, 42.6M tokens, $3.2k, 94.8% succeeded, last used 4 mins ago",
+        "GPT-6 by OpenAI: 6,930 runs, 21.3M tokens, $639, 93.1% succeeded, last used 13 mins ago",
+        "Gemini 3.8 Pro by Google: 4,260 runs, 12.9M tokens, $297, 91.7% succeeded, last used 21 mins ago",
+        "Haiku 5.5 by Anthropic: 1,230 runs, 3M tokens, $12, 98.5% succeeded, last used 1 hour ago",
+        "DeepSeek V4 by DeepSeek: 360 runs, 900k tokens, $2.70, 87.5% succeeded, last used Yesterday"
+      ],
+      "Custom ArrowRight": "Nov5Sonnet5.53.9MOpus5.51.4MGPT-61.1MGemini3.8Pro610.5kHaiku5.5151.9kDeepSeekV442.3k",
+      "Custom Home": "Nov5Sonnet5.53.9MOpus5.51.4MGPT-61.1MGemini3.8Pro610.5kHaiku5.5151.9kDeepSeekV442.3k",
+      "Custom End": "TodaySonnet5.53.7MOpus5.51.5MGPT-6787.1kGemini3.8Pro481.4kHaiku5.5112.2kDeepSeekV442k",
+      "Custom Escape": "TodaySonnet5.53.7MOpus5.51.5MGPT-6787.1kGemini3.8Pro481.4kHaiku5.5112.2kDeepSeekV442k",
+      "hide Sonnet 5.5": [
+        "false",
+        "true",
+        "true",
+        "true",
+        "true",
+        "true"
+      ],
+      "hide Opus 5.5": [
+        "false",
+        "false",
+        "true",
+        "true",
+        "true",
+        "true"
+      ],
+      "hide GPT-6": [
+        "false",
+        "false",
+        "false",
+        "true",
+        "true",
+        "true"
+      ],
+      "hide Gemini 3.8 Pro": [
+        "false",
+        "false",
+        "false",
+        "false",
+        "true",
+        "true"
+      ],
+      "hide Haiku 5.5": [
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "true"
+      ],
+      "hide DeepSeek V4": [
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false"
+      ],
+      "all hidden": true,
+      "solo": [
+        "false",
+        "true",
+        "false",
+        "false",
+        "false",
+        "false"
+      ],
+      "all": [
+        "true",
+        "true",
+        "true",
+        "true",
+        "true",
+        "true"
+      ],
+      "tab Overview": "true",
+      "tab Agents": "true",
+      "tab Runs": "true",
+      "tab Tools": "true",
+      "tab Models": "true",
+      "Settings": true,
+      "Runs": true,
+      "View all": true,
+      "Export": true
+    },
+    "geometry": [
+      [
+        "Support Copilot",
+        -1.22,
+        -0.12,
+        0.35,
+        -0.19
+      ],
+      [
+        "Support Copilot analytics",
+        -0.82,
+        0.64,
+        2.1,
+        -0.07
+      ],
+      [
+        "Overview",
+        -0.82,
+        0.64,
+        -0.32,
+        -0.07
+      ],
+      [
+        "Agents",
+        -1.17,
+        0.64,
+        0,
+        -0.07
+      ],
+      [
+        "Models",
+        -1.21,
+        0.64,
+        -0.15,
+        -0.07
+      ],
+      [
+        "Runs",
+        -1.41,
+        0.64,
+        0.26,
+        -0.07
+      ],
+      [
+        "Tools",
+        -1.19,
+        0.64,
+        -0.54,
+        -0.07
+      ],
+      [
+        "Settings",
+        -0.67,
+        -1.37,
+        0.26,
+        -0.19
+      ],
+      [
+        "Period",
+        -0.82,
+        1.63,
+        0.66,
+        -0.19
+      ],
+      [
+        "Last 7d",
+        -0.82,
+        1.63,
+        -0.11,
+        -0.19
+      ],
+      [
+        "Last 14d",
+        -0.81,
+        1.63,
+        -0.12,
+        -0.19
+      ],
+      [
+        "Last 30d",
+        -0.79,
+        1.63,
+        0.37,
+        -0.19
+      ],
+      [
+        "Custom",
+        -0.29,
+        1.63,
+        0.13,
+        -0.19
+      ],
+      [
+        "Export",
+        -1.02,
+        1.63,
+        0.2,
+        -0.19
+      ],
+      [
+        "Runs",
+        -0.29,
+        1.63,
+        -0.12,
+        -0.19
+      ],
+      [
+        "View all",
+        -0.31,
+        1.63,
+        0.34,
+        -0.19
+      ],
+      [
+        "Show models",
+        -0.82,
+        0.45,
+        0.41,
+        0.21
+      ],
+      [
+        "Sonnet 5.5",
+        -1.39,
+        0.43,
+        -0.38,
+        0.23
+      ],
+      [
+        "Opus 5.5",
+        -0.97,
+        0.43,
+        -0.33,
+        0.23
+      ],
+      [
+        "GPT-6",
+        -0.5,
+        0.43,
+        0.16,
+        0.23
+      ],
+      [
+        "Gemini 3.8 Pro",
+        0.46,
+        0.43,
+        -0.58,
+        0.23
+      ],
+      [
+        "Haiku 5.5",
+        0.7,
+        0.43,
+        -0.38,
+        0.23
+      ],
+      [
+        "DeepSeek V4",
+        1.12,
+        0.43,
+        0.94,
+        0.23
+      ],
+      [
+        "Tokens by model, per day – use the arrow keys to read the values",
+        -0.66,
+        1.19,
+        0.55,
+        0.16
+      ],
+      [
+        "Nov 19 Sonnet 5.5 3.9M Opus 5.5 1.4M GPT-6 1.1M Gemini 3.8 Pro 610.5k Haiku 5.5 151.9k DeepSeek V4 4",
+        -1.1,
+        1.35,
+        -0.98,
+        1.05
+      ],
+      [
+        "Models",
+        -0.82,
+        1.15,
+        0.41,
+        -0.24
+      ],
+      [
+        "Model Runs Tokens Cost Success Last used",
+        -1.39,
+        0.32,
+        1.55,
+        0.07
+      ],
+      [
+        "Model",
+        -1.55,
+        0.28,
+        0.52,
+        0.16
+      ],
+      [
+        "Runs",
+        -1.06,
+        0.28,
+        0.38,
+        0.16
+      ],
+      [
+        "Tokens",
+        -0.72,
+        0.28,
+        0.37,
+        0.16
+      ],
+      [
+        "Cost",
+        -0.39,
+        0.28,
+        0.25,
+        0.16
+      ],
+      [
+        "Success",
+        -0.19,
+        0.28,
+        0.25,
+        0.16
+      ],
+      [
+        "Last used",
+        0.02,
+        0.28,
+        0.3,
+        0.16
+      ],
+      [
+        "Sonnet 5.5 by Anthropic: 6,240 runs, 21.4M tokens, $642, 96.2% succeeded, last used 2 mins ago",
+        -1.39,
+        0.39,
+        1.55,
+        -0.03
+      ],
+      [
+        "Sonnet 5.5 Anthropic",
+        -1.55,
+        0.3,
+        0.52,
+        0.16
+      ],
+      [
+        "6.2k +520",
+        -1.06,
+        0.61,
+        0.38,
+        -0.46
+      ],
+      [
+        "21.4M +1.9M",
+        -0.72,
+        0.61,
+        0.37,
+        -0.46
+      ],
+      [
+        "$642",
+        -0.39,
+        0.3,
+        0.25,
+        0.16
+      ],
+      [
+        "96.2%",
+        -0.19,
+        0.3,
+        0.25,
+        0.16
+      ],
+      [
+        "2 mins ago",
+        0.02,
+        0.3,
+        0.3,
+        0.16
+      ],
+      [
+        "Opus 5.5 by Anthropic: 1,880 runs, 14.2M tokens, $1.1k, 94.8% succeeded, last used 4 mins ago",
+        -1.39,
+        0.36,
+        1.55,
+        -0.03
+      ],
+      [
+        "Opus 5.5 Anthropic",
+        -1.55,
+        0.28,
+        0.52,
+        0.16
+      ],
+      [
+        "1.9k +210",
+        -1.06,
+        0.59,
+        0.38,
+        -0.46
+      ],
+      [
+        "14.2M +1.1M",
+        -0.72,
+        0.59,
+        0.37,
+        -0.46
+      ],
+      [
+        "$1.1k",
+        -0.39,
+        0.28,
+        0.25,
+        0.16
+      ],
+      [
+        "94.8%",
+        -0.19,
+        0.28,
+        0.25,
+        0.16
+      ],
+      [
+        "4 mins ago",
+        0.02,
+        0.28,
+        0.3,
+        0.16
+      ],
+      [
+        "GPT-6 by OpenAI: 2,310 runs, 7.1M tokens, $213, 93.1% succeeded, last used 13 mins ago",
+        -1.39,
+        0.35,
+        1.55,
+        -0.03
+      ],
+      [
+        "GPT-6 OpenAI",
+        -1.55,
+        0.26,
+        0.52,
+        0.16
+      ],
+      [
+        "2.3k −140",
+        -1.06,
+        0.57,
+        0.38,
+        -0.46
+      ],
+      [
+        "7.1M −400k",
+        -0.72,
+        0.57,
+        0.37,
+        -0.46
+      ],
+      [
+        "$213",
+        -0.39,
+        0.26,
+        0.25,
+        0.16
+      ],
+      [
+        "93.1%",
+        -0.19,
+        0.26,
+        0.25,
+        0.16
+      ],
+      [
+        "13 mins ago",
+        0.02,
+        0.26,
+        0.3,
+        0.16
+      ],
+      [
+        "Gemini 3.8 Pro by Google: 1,420 runs, 4.3M tokens, $99, 91.7% succeeded, last used 21 mins ago",
+        -1.39,
+        0.32,
+        1.55,
+        -0.03
+      ],
+      [
+        "Gemini 3.8 Pro Google",
+        -1.55,
+        0.23,
+        0.52,
+        0.16
+      ],
+      [
+        "1.4k +90",
+        -1.06,
+        0.54,
+        0.38,
+        -0.46
+      ],
+      [
+        "4.3M +300k",
+        -0.72,
+        0.54,
+        0.37,
+        -0.46
+      ],
+      [
+        "$99",
+        -0.39,
+        0.23,
+        0.25,
+        0.16
+      ],
+      [
+        "91.7%",
+        -0.19,
+        0.23,
+        0.25,
+        0.16
+      ],
+      [
+        "21 mins ago",
+        0.02,
+        0.23,
+        0.3,
+        0.16
+      ],
+      [
+        "Haiku 5.5 by Anthropic: 410 runs, 1M tokens, $4.10, 98.5% succeeded, last used 1 hour ago",
+        -1.39,
+        0.29,
+        1.55,
+        -0.03
+      ],
+      [
+        "Haiku 5.5 Anthropic",
+        -1.55,
+        0.21,
+        0.52,
+        0.16
+      ],
+      [
+        "410 +60",
+        -1.06,
+        0.52,
+        0.38,
+        -0.46
+      ],
+      [
+        "1M +100k",
+        -0.72,
+        0.52,
+        0.37,
+        -0.46
+      ],
+      [
+        "$4.10",
+        -0.39,
+        0.21,
+        0.25,
+        0.16
+      ],
+      [
+        "98.5%",
+        -0.19,
+        0.21,
+        0.25,
+        0.16
+      ],
+      [
+        "1 hour ago",
+        0.02,
+        0.21,
+        0.3,
+        0.16
+      ],
+      [
+        "DeepSeek V4 by DeepSeek: 120 runs, 300k tokens, $0.90, 87.5% succeeded, last used Yesterday",
+        -1.39,
+        0.27,
+        1.55,
+        -0.03
+      ],
+      [
+        "DeepSeek V4 DeepSeek",
+        -1.55,
+        0.19,
+        0.52,
+        0.16
+      ],
+      [
+        "120 −30",
+        -1.06,
+        0.5,
+        0.38,
+        -0.46
+      ],
+      [
+        "300k −100k",
+        -0.72,
+        0.5,
+        0.37,
+        -0.46
+      ],
+      [
+        "$0.90",
+        -0.39,
+        0.19,
+        0.25,
+        0.16
+      ],
+      [
+        "87.5%",
+        -0.19,
+        0.19,
+        0.25,
+        0.16
+      ],
+      [
+        "Yesterday",
+        0.02,
+        0.19,
+        0.3,
+        0.16
+      ]
+    ]
+  },
+  "207": {
+    "url": "https://www.affectui.com/screens/agent-hq",
+    "when": "2026-12-31T07:52:07.417Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      558.75
+    ],
+    "pixelDifference": 12.55,
+    "controls": 41,
+    "maxDelta": 1.15,
+    "observations": 41,
+    "changedLabels": [
+      [
+        "Atlas: hands work to 3 agents, 135 updates",
+        "Atlas: hands work to 3 agents, 134 updates"
+      ],
+      [
+        "Codex: idle, 43 updates",
+        "Codex: idle, 42 updates"
+      ],
+      [
+        "Kenny: idle, 36 updates",
+        "Kenny: working, 36 updates"
+      ],
+      [
+        "Remy: idle, 27 updates",
+        "Remy: working, 27 updates"
+      ],
+      [
+        "Pull requests: 83, latest #600",
+        "Pull requests: 82, latest #600"
+      ],
+      [
+        "Production: 110",
+        "Production: 109"
+      ],
+      [
+        "Codex: Opened a PR for the invite flow, in Onboarding, 1 h ago",
+        "Kenny: Triaged 12 new tickets, in Onboarding, 1 h ago"
+      ],
+      [
+        "Kenny: Triaged 12 new tickets, in Onboarding, 1 h ago",
+        "Codex: Opened a PR for the invite flow, in Onboarding, 1 h ago"
+      ],
+      [
+        "Codex: Opened a PR for the invite flow, in Onboarding, 1 h ago",
+        "Kenny: Read through 3 new sign-ups, in Onboarding, 1 h ago"
+      ]
+    ],
+    "checks": {
+      "new": true,
+      "Updates per hour – use the arrow keys to read the values": [
+        "0%",
+        "100%",
+        "0%"
+      ],
+      "Agents at work, every 20 minutes – use the arrow keys to read the values": [
+        "0%",
+        "100%",
+        "0%"
+      ],
+      "Shipped per hour – use the arrow keys to read the values": [
+        "0%",
+        "100%",
+        "0%"
+      ],
+      "Sign-offs asked per hour – use the arrow keys to read the values": [
+        "0%",
+        "100%",
+        "0%"
+      ],
+      "agents": [
+        "Claude Code",
+        "Codex",
+        "Kenny",
+        "Keith",
+        "Remy",
+        "Ivy"
+      ],
+      "ArrowDown": "Claude Code",
+      "End": "Ivy",
+      "Home": "Agents 6",
+      "filter": [
+        true,
+        0
+      ],
+      "reopen": "Clear all",
+      "clear agents": 1,
+      "empty": true,
+      "reset": "",
+      "update": "Open in Figma",
+      "restore": "Keith: Wrote the Card guidelines, in Design system, 9 min ago",
+      "Atlas": [
+        "Close",
+        true
+      ],
+      "Nova": [
+        "Close",
+        true
+      ],
+      "Claude Code": [
+        "Pause agent",
+        true
+      ],
+      "pause": "Resume",
+      "resume": "Pause agent",
+      "Codex": [
+        "Pause agent",
+        true
+      ],
+      "Kenny": [
+        "Pause agent",
+        true
+      ],
+      "Keith": [
+        "Pause agent",
+        true
+      ],
+      "Remy": [
+        "Pause agent",
+        true
+      ],
+      "Ivy": [
+        "Pause agent",
+        true
+      ],
+      "Support inbox": [
+        "Open in Intercom",
+        true
+      ],
+      "billing-api": [
+        "Decline",
+        true
+      ],
+      "approve": true,
+      "Onboarding": [
+        "Open in Linear",
+        true
+      ],
+      "Design system": [
+        "Open in Figma",
+        true
+      ],
+      "Website": [
+        "Close",
+        true
+      ],
+      "Replies": [
+        "Close",
+        true
+      ],
+      "Pull requests": [
+        "Close",
+        true
+      ],
+      "Tickets": [
+        "Close",
+        true
+      ],
+      "Docs": [
+        "Close",
+        true
+      ],
+      "Test runs": [
+        "Close",
+        true
+      ],
+      "Production": [
+        "Close",
+        true
+      ],
+      "Customers": [
+        "Close",
+        true
+      ],
+      "Backlog": [
+        "Close",
+        true
+      ],
+      "Help center": [
+        "Close",
+        true
+      ]
+    },
+    "geometry": [
+      [
+        "New agent",
+        -1.11,
+        0.58,
+        -0.29,
+        -0.19
+      ],
+      [
+        "Updates per hour – use the arrow keys to read the values",
+        -0.78,
+        0.69,
+        -0.02,
+        0.01
+      ],
+      [
+        "Agents at work, every 20 minutes – use the arrow keys to read the values",
+        -0.69,
+        0.69,
+        -0.02,
+        0.01
+      ],
+      [
+        "Shipped per hour – use the arrow keys to read the values",
+        -0.6,
+        0.69,
+        -0.02,
+        0.01
+      ],
+      [
+        "Sign-offs asked per hour – use the arrow keys to read the values",
+        -0.5,
+        0.69,
+        -0.02,
+        0.01
+      ],
+      [
+        "Search updates",
+        -0.45,
+        0.48,
+        -0.21,
+        -0.19
+      ],
+      [
+        "Agents",
+        -0.71,
+        0.48,
+        -0.11,
+        -0.19
+      ],
+      [
+        "Atlas: hands work to 3 agents, 134 updates",
+        -0.31,
+        0.55,
+        -0.31,
+        0
+      ],
+      [
+        "Nova: hands work to 3 agents, 72 updates",
+        -0.6,
+        0.55,
+        -0.31,
+        0
+      ],
+      [
+        "Claude Code: idle, 56 updates",
+        0.14,
+        0.59,
+        -0.23,
+        0
+      ],
+      [
+        "Codex: idle, 42 updates",
+        -0.11,
+        0.59,
+        -0.23,
+        0
+      ],
+      [
+        "Kenny: working, 36 updates",
+        -0.37,
+        0.59,
+        -0.23,
+        0
+      ],
+      [
+        "Keith: idle, 23 updates",
+        -0.62,
+        0.59,
+        -0.23,
+        0
+      ],
+      [
+        "Remy: working, 27 updates",
+        -0.89,
+        0.59,
+        -0.24,
+        0
+      ],
+      [
+        "Ivy: idle, 22 updates",
+        -1.15,
+        0.59,
+        -0.24,
+        0
+      ],
+      [
+        "Support inbox, last update: Answered 14 billing tickets",
+        0.15,
+        0.62,
+        -0.29,
+        -0.01
+      ],
+      [
+        "billing-api, last update: Wrote the Stripe v2 migration",
+        -0.17,
+        0.62,
+        -0.29,
+        -0.01
+      ],
+      [
+        "Onboarding, last update: Filed ENG-212 from 3 tickets",
+        -0.47,
+        0.62,
+        -0.29,
+        -0.01
+      ],
+      [
+        "Design system, last update: Wrote the Card guidelines",
+        -0.78,
+        0.62,
+        -0.29,
+        -0.01
+      ],
+      [
+        "Website, last update: Updated the pricing page copy",
+        -1.09,
+        0.62,
+        -0.29,
+        -0.01
+      ],
+      [
+        "Replies: 38, latest #4812",
+        0.15,
+        0.77,
+        -0.29,
+        0
+      ],
+      [
+        "Pull requests: 82, latest #600",
+        -0.17,
+        0.77,
+        -0.29,
+        0
+      ],
+      [
+        "Tickets: 21, latest ENG-212",
+        -0.47,
+        0.77,
+        -0.29,
+        0
+      ],
+      [
+        "Docs: 23, latest Card",
+        -0.78,
+        0.77,
+        -0.29,
+        0
+      ],
+      [
+        "Test runs: 27, latest Run 1288",
+        -1.09,
+        0.77,
+        -0.29,
+        0
+      ],
+      [
+        "Production: 109",
+        -0.04,
+        0.79,
+        -0.31,
+        0
+      ],
+      [
+        "Customers: 38",
+        -0.31,
+        0.79,
+        -0.31,
+        0
+      ],
+      [
+        "Backlog: 21",
+        -0.6,
+        0.79,
+        -0.31,
+        0
+      ],
+      [
+        "Help center: 23",
+        -0.88,
+        0.79,
+        -0.31,
+        0
+      ],
+      [
+        "Keith: Wrote the Card guidelines, in Design system, 9 min ago",
+        -0.4,
+        0.39,
+        -0.43,
+        -0.01
+      ],
+      [
+        "Ivy: Updated the pricing page copy, in Website, 14 min ago",
+        -0.4,
+        -0.25,
+        -0.43,
+        0.61
+      ],
+      [
+        "Claude Code: Wrote the Stripe v2 migration, in billing-api, 21 min ago",
+        -0.4,
+        -0.26,
+        -0.43,
+        0.61
+      ],
+      [
+        "Remy: Ran the checkout tests – all green, in Website, 30 min ago",
+        -0.4,
+        -0.27,
+        -0.43,
+        0.61
+      ],
+      [
+        "Kenny: Filed ENG-212 from 3 tickets, in Onboarding, 38 min ago",
+        -0.4,
+        -0.29,
+        -0.43,
+        0.61
+      ],
+      [
+        "Codex: Opened PR #598 – retry failed webhooks, in billing-api, 52 min ago",
+        -0.4,
+        -0.3,
+        -0.43,
+        0.61
+      ],
+      [
+        "Claude Code: Answered 14 billing tickets, in Support inbox, 1 h ago",
+        -0.4,
+        -0.31,
+        -0.43,
+        0.61
+      ],
+      [
+        "Keith: Documented the new Button tokens, in Design system, 1 h ago",
+        -0.4,
+        -0.32,
+        -0.43,
+        0.61
+      ],
+      [
+        "Kenny: Triaged 12 new tickets, in Onboarding, 1 h ago",
+        -0.4,
+        -0.33,
+        -0.43,
+        0.61
+      ],
+      [
+        "Codex: Opened a PR for the invite flow, in Onboarding, 1 h ago",
+        -0.4,
+        -0.34,
+        -0.43,
+        0.61
+      ],
+      [
+        "Codex: Opened a PR for the invite flow, in Onboarding, 1 h ago",
+        -0.4,
+        -0.36,
+        -0.43,
+        0.61
+      ],
+      [
+        "Kenny: Read through 3 new sign-ups, in Onboarding, 1 h ago",
+        -0.4,
+        -0.37,
+        -0.43,
+        0.61
+      ]
+    ]
+  },
+  "222": {
+    "url": "https://www.affectui.com/screens/agent-usage",
+    "when": "2026-12-31T07:52:07.418Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      558.75
+    ],
+    "pixelDifference": 7.54,
+    "controls": 18,
+    "maxDelta": 2.81,
+    "observations": 21,
+    "changedLabels": [],
+    "checks": {
+      "ArrowLeft": "396",
+      "Shift+ArrowRight": "348",
+      "Home": "300",
+      "End": "520",
+      "reset": "380",
+      "tab close": "Open details",
+      "reopen": true,
+      "escape": true,
+      "Projects": "true",
+      "Northwind": [
+        true,
+        true,
+        true
+      ],
+      "Platform": [
+        true,
+        true,
+        true
+      ],
+      "Evalkit": [
+        true,
+        true,
+        true
+      ],
+      "Internal": [
+        true,
+        true,
+        true
+      ],
+      "Models": "true",
+      "Claude Opus 5.5": [
+        true,
+        true,
+        true
+      ],
+      "Claude Sonnet 5.5": [
+        true,
+        true,
+        true
+      ],
+      "Claude Haiku 5.5": [
+        true,
+        true,
+        true
+      ],
+      "Embeddings": [
+        true,
+        true,
+        true
+      ],
+      "close": true,
+      "open": true,
+      "live spend": true
+    },
+    "geometry": [
+      [
+        "Spend this month, day by day: €270.40 by Nov 19, budget €500, €427 by Nov 30 at this pace",
+        -0.21,
+        0.39,
+        -0.96,
+        -0.46
+      ],
+      [
+        "Where it went",
+        -1.72,
+        -0.76,
+        0.81,
+        0.5
+      ],
+      [
+        "Projects",
+        -1.58,
+        -0.62,
+        -0.21,
+        0.23
+      ],
+      [
+        "Models",
+        -1.66,
+        -0.62,
+        0.61,
+        0.23
+      ],
+      [
+        "Northwind €118.40 € 1 1 8 . 4 0 44% ↑23% Platform €82.10 € 8 2 . 1 0 30% ↓7% Evalkit €46.30 € 4 6 . ",
+        -0.46,
+        -0.07,
+        -0.46,
+        0.44
+      ],
+      [
+        "Northwind: €118.40, 44%, up 23% vs last month",
+        -0.19,
+        0.2,
+        -0.99,
+        -0.03
+      ],
+      [
+        "Platform: €82.10, 30%, down 7% vs last month",
+        -0.19,
+        0.18,
+        -0.99,
+        -0.03
+      ],
+      [
+        "Evalkit: €46.30, 17%, up 102% vs last month",
+        -0.19,
+        0.15,
+        -0.99,
+        -0.03
+      ],
+      [
+        "Internal: €23.60, 9%, down 22% vs last month",
+        -0.19,
+        0.13,
+        -0.99,
+        -0.03
+      ],
+      [
+        "Open: Competitor scan cost €18.40 yesterday",
+        -0.85,
+        -0.07,
+        -0.88,
+        -0.19
+      ],
+      [
+        "Open: Evalkit is up 102% on October",
+        -0.85,
+        -0.11,
+        -0.88,
+        -0.19
+      ],
+      [
+        "Open: Northwind has used 85% of its €140",
+        -0.85,
+        -0.14,
+        -0.88,
+        -0.19
+      ],
+      [
+        "Resize details",
+        1.25,
+        1.22,
+        -0.57,
+        -2.45
+      ],
+      [
+        "Details",
+        1.3,
+        0.8,
+        0.81,
+        0.07
+      ],
+      [
+        "Northwind",
+        1.43,
+        0.92,
+        0.54,
+        -0.19
+      ],
+      [
+        "Close Northwind",
+        0.57,
+        0.64,
+        0.39,
+        0.39
+      ],
+      [
+        "Close details",
+        -1.5,
+        0.92,
+        -0.19,
+        -0.19
+      ],
+      [
+        "Northwind €118.40 € 1 1 8 . 4 0 44% of November ↑23% vs last month Day by day Nov 1 – Nov 19 · €118.",
+        0.59,
+        0.76,
+        -2.81,
+        -2.29
+      ]
+    ]
+  }
+}

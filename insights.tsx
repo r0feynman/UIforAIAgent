@@ -283,7 +283,7 @@ export function Popup({
         <div role="menu">
           {items.map((label, j) => (
             <button
-              role={selected ? "menuitemradio" : "menuitem"}
+              role={selected?.[j] !== undefined ? "menuitemradio" : "menuitem"}
               aria-checked={selected ? selected[j] : undefined}
               tabIndex={j === idx ? 0 : -1}
               key={j}

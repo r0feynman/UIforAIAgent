@@ -1,0 +1,1018 @@
+.xu .xdesktop .agUsage {
+  height: 100%;
+  display: flex;
+  gap: 7px;
+  padding: 8px 9px 8px 0;
+  background: color-mix(in srgb, var(--card), var(--ink) 3%);
+  color: var(--muted);
+  font-size: 11.5px;
+  & .agSpendMain,
+  & aside {
+    height: 100%;
+    border-radius: 10px;
+    box-shadow: 0 0 0 1px #8881;
+    background: var(--card);
+    display: flex;
+    flex-direction: column;
+  }
+  & .agSpendMain {
+    min-width: 0;
+    flex: 1;
+  }
+  & aside {
+    position: relative;
+    flex: none;
+    background: color-mix(in srgb, var(--card), var(--ink) 1%);
+  }
+  & .insBar {
+    height: 44px;
+    padding: 0 17px;
+    flex: none;
+    color: var(--muted);
+  }
+  & .insBar > b:first-child {
+    font-size: 12px;
+    color: var(--ink);
+    margin-right: 0;
+  }
+  & .insBar > button {
+    margin-left: auto;
+    width: 25px;
+  }
+  & .agSpendScroll {
+    flex: 1;
+    overflow: auto;
+    scrollbar-width: none;
+    padding-top: 20px;
+  }
+  & .agSpendScroll > div {
+    margin: auto;
+    width: min(606px, 95%);
+    padding-bottom: 26px;
+  }
+  & .agUsageCard {
+    box-shadow: 0 0 0 1px #8882;
+    border-radius: 10px;
+  }
+  & .agSummary {
+    padding: 13px 14px 0;
+    height: 100px;
+  }
+  & .agSummary > div,
+  & .agUsageDetails > div:first-of-type {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  & strong {
+    font-weight: 500;
+    color: var(--ink);
+    font-size: 25px;
+    line-height: 40px;
+    animation: secSectionIn 0.26s both;
+  }
+  & .agSummary span {
+    border-radius: 6px;
+    background: #1785ff16;
+    color: var(--blue);
+    padding: 2px 8px;
+    font-size: 10px;
+  }
+  & .agSpendChart {
+    height: 151px;
+    margin: 0 13px;
+    position: relative;
+    font-size: 10px;
+  }
+  & .agSpendChart > span {
+    position: absolute;
+    top: 7px;
+    right: 0;
+  }
+  & .agSpendChart > div {
+    display: flex;
+    justify-content: space-between;
+  }
+  & .agKpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 13px;
+    border-top: 1px solid #8881;
+    height: 59px;
+  }
+  & .agKpis div {
+    padding: 9px 14px;
+  }
+  & .agKpis div + div {
+    border-left: 1px solid #8881;
+  }
+  & .agKpis b {
+    display: block;
+    font-size: 13px;
+    line-height: 22px;
+    color: var(--ink);
+  }
+  & .agUsageHeading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 25px 0 8px;
+    height: 25px;
+  }
+  & .agUsageHeading [role="tablist"] {
+    padding: 2px;
+    background: #8881;
+    border-radius: 7px;
+  }
+  & .agUsageHeading button {
+    height: 22px;
+    font-size: 11px;
+  }
+  & .agUsageHeading button[aria-selected="true"] {
+    background: var(--card);
+    box-shadow: var(--sh);
+    color: var(--ink);
+  }
+  & .agCostList {
+    padding: 4px;
+  }
+  & .agCostList button {
+    height: 39.7px;
+    padding: 0 8px;
+    gap: 10px;
+    justify-content: flex-start;
+    width: 100%;
+    color: var(--ink);
+  }
+  & .agCostList button[aria-pressed="true"] {
+    background: var(--hover);
+  }
+  & i {
+    display: inline-block;
+    background: var(--accent);
+    border-radius: 2px;
+    width: 7px;
+    height: 7px;
+  }
+  & .agCostList button > span {
+    width: 78px;
+    text-align: right;
+  }
+  & .agCostList button > span:nth-of-type(3) {
+    width: 32px;
+    color: var(--muted);
+  }
+  & .agCostList button > span:nth-of-type(4) {
+    width: 48px;
+  }
+  & .agCostList button > .agBand {
+    margin-left: auto;
+    width: 36%;
+    height: 5px;
+    border-radius: 8px;
+    background: #8882;
+  }
+  & .agBand > span {
+    display: block;
+    background: var(--accent);
+    height: 100%;
+    border-radius: 8px;
+    transform-origin: left;
+    animation: agBudgetGrow 0.7s ease both;
+  }
+  & .agCostList + .agUsageHeading {
+    margin-top: 19px;
+    margin-bottom: 4px;
+  }
+  & .agUsageTip {
+    display: flex;
+    align-items: center;
+    height: 50.5px;
+    gap: 14px;
+    padding: 0 12px 0 19px;
+    color: var(--ink);
+  }
+  & small {
+    font-size: 10.7px;
+    color: var(--muted);
+    display: block;
+  }
+  & .agUsageTip button {
+    width: 47px;
+  }
+  & .agUsageTip > span {
+    margin-left: auto;
+    color: #c86e09;
+    background: #f7821418;
+    border-radius: 5px;
+    padding: 1px 6px;
+  }
+  & aside .insBar {
+    padding: 0 6px;
+  }
+  & aside [role="tablist"] {
+    padding: 2px;
+  }
+  & aside [role="tab"] {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 6px;
+    height: 25px;
+    border-radius: 5px;
+    background: var(--card);
+    box-shadow: var(--sh);
+    color: var(--ink);
+  }
+  & aside [role="tab"] button {
+    height: 15px;
+    width: 15px;
+    margin-left: 10px;
+    color: var(--muted);
+  }
+  & .agUsageDetails {
+    background: var(--card);
+    padding: 4px 4px;
+    box-shadow:
+      0 0 0 14px var(--card),
+      0 0 0 15px #8882;
+    margin: 14px;
+    flex: 1;
+  }
+  & .agUsageDetails > b {
+    font-size: 13px;
+    color: var(--ink);
+    display: flex;
+    gap: 9px;
+    align-items: center;
+  }
+  & .agUsageDetails strong {
+    font-size: 20px;
+    line-height: 35px;
+  }
+  & .agUsageDetails > small {
+    color: #c86e09;
+  }
+  & .agUsageDetails > small + div,
+  & .agUsageDetails > .agDayBars + div + div {
+    margin-top: 23px;
+  }
+  & .agDayBars {
+    display: flex;
+    gap: 2px;
+    align-items: flex-end;
+    height: 72px;
+    background: linear-gradient(90deg, #8882 50%, transparent 50%) bottom/10px
+      2px repeat-x;
+    margin-bottom: 7px;
+  }
+  & .agDayBars span {
+    border-radius: 2px;
+    width: 8px;
+    background: var(--accent);
+    opacity: 0.75;
+  }
+  & .agUsageDetails .agUsageCard {
+    margin: 7px -7px;
+  }
+  & .agTopCost {
+    padding: 0 10px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--ink);
+  }
+  & .agArea {
+    animation: agBudgetFade 0.9s 0.3s both;
+  }
+  & .agForecast {
+    animation: agBudgetFade 0.6s 0.9s both;
+  }
+  & .agSpendCurve {
+    stroke-dasharray: 1;
+    animation: agBudgetDraw 1.1s ease both;
+  }
+  & .agPulse {
+    animation: agBudgetFade 2.2s 1.1s infinite alternate;
+  }
+}
+@keyframes agBudgetGrow {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes agBudgetDraw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes agBudgetFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.xu .agUsage .agAmount {
+  display: inline-flex;
+  position: relative;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+.xu .agUsage .agAmount > span:first-child {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+.xu .agUsage .agAmount > span[aria-hidden] {
+  display: flex;
+}
+.xu .agUsage .agAmount > span[aria-hidden] > span {
+  display: inline-block;
+  animation: agRoll 0.35s both;
+}
+@keyframes agRoll {
+  from {
+    opacity: 0;
+    transform: translateY(80%);
+  }
+}
+.xu .xdesktop .agModels {
+  padding: 25px 33px 30px 24px;
+  font-size: 11.5px;
+  & .insPopup {
+    margin-left: -6px;
+  }
+  & .insPopup > button {
+    box-shadow: none;
+    font-size: 13.5px;
+    font-weight: 500;
+  }
+  & [role="menu"] {
+    left: 0;
+    right: auto;
+    width: 190px;
+  }
+  & [role="menu"] small {
+    font-size: 11px;
+    color: var(--muted);
+  }
+  & .agModelNav {
+    height: 41px;
+    border-bottom: 1px solid #8882;
+    color: var(--muted);
+  }
+  & .agModelNav [role="tablist"] {
+    flex: 1;
+    gap: 18px;
+    height: 36px;
+    margin-top: 6px;
+  }
+  & [role="tab"] {
+    height: 36px;
+    border-radius: 0;
+  }
+  & [role="tab"][aria-selected="true"] {
+    border-bottom: 1.5px solid currentColor;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  & .agModelNav > button {
+    width: 79px;
+  }
+  & .agRanges {
+    height: 57px;
+  }
+  & .agRanges > button {
+    width: 74px;
+  }
+  & .agRanges > button:last-child {
+    width: 64px;
+  }
+  & .agModelStats {
+    display: grid;
+    gap: 7px;
+    grid-template-columns: repeat(4, 1fr);
+    height: 60px;
+    color: var(--muted);
+  }
+  & .agModelStats > div,
+  & section {
+    box-shadow: var(--sh);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  & .agModelStats > div > svg {
+    float: right;
+  }
+  & .agModelStats > div > div {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  & .agModelStats b,
+  & .agTokens b {
+    line-height: 26px;
+    font-size: 13.5px;
+    color: var(--ink);
+  }
+  & section {
+    padding: 0;
+    margin-top: 15px;
+  }
+  & .agTokens {
+    height: 52px;
+    padding: 14px 12px 0 14px;
+  }
+  & .agTokens button {
+    float: right;
+    width: 80px;
+  }
+  & .agLegend {
+    height: 31px;
+    display: flex;
+    padding: 0 10px;
+    gap: 12px;
+    align-items: end;
+  }
+  & .agLegend button {
+    height: 22px;
+    color: var(--sec-mid, var(--muted));
+    font-size: 11px;
+  }
+  & .agLegend button[aria-pressed="false"] {
+    opacity: 0.45;
+    text-decoration: line-through;
+  }
+  & .agLegend i,
+  & .agModelPlot [role="status"] i {
+    display: block;
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+  }
+  & .agNoModels {
+    height: 286px;
+    display: grid;
+    text-align: center;
+    align-content: center;
+    gap: 6px;
+  }
+  & .agModelPlot {
+    position: relative;
+    height: 286px;
+    margin-left: 41px;
+    margin-right: 14px;
+    padding-top: 8px;
+    padding-bottom: 25px;
+    font-size: 10px;
+    color: var(--muted);
+  }
+  & .agModelPlot [role="group"] {
+    position: relative;
+    height: 253px;
+    background: linear-gradient(#8881 1px, transparent 1px) 0 0/100% 50%;
+    border-bottom: 1px solid #8881;
+  }
+  & .agModelPlot svg {
+    display: block;
+    animation: agDraw 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  & .agMarker {
+    position: absolute;
+    inset-block: 0;
+    width: 1px;
+    background: #8883;
+  }
+  & .agModelPlot [role="status"] {
+    position: absolute;
+    top: -7px;
+    background: var(--card);
+    padding: 10px 12px;
+    border-radius: 8px;
+    width: 162px;
+    box-shadow: 0 2px 17px #0002;
+    pointer-events: none;
+    z-index: 2;
+    font-size: 11px;
+    color: var(--ink);
+  }
+  & .agModelPlot [role="status"] div {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 3px;
+  }
+  & .agModelPlot [role="status"] b:last-child {
+    margin-left: auto;
+  }
+  & .agYAxis {
+    position: absolute;
+    top: 1px;
+    bottom: 18px;
+    right: calc(100% + 9px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: right;
+  }
+  & .agXAxis {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 7px;
+  }
+  & [role="table"] {
+    font-size: 11px;
+    padding: 6px 10px 10px;
+  }
+  & [role="row"] {
+    display: grid;
+    grid-template-columns: 280fr 200fr 200fr 74fr 74fr 107fr;
+    gap: 18px;
+    padding: 0 7px;
+    height: 39.7px;
+    align-items: center;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  & [role="row"]:hover:not(:first-child) {
+    background: var(--hover);
+  }
+  & [role="row"]:first-child {
+    height: 29px;
+    cursor: default;
+  }
+  & [role="row"] > div {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    line-height: 17px;
+    white-space: nowrap;
+  }
+  & [role="row"] > div:is(:nth-child(4), :nth-child(5)) {
+    justify-content: end;
+  }
+  & [role="row"] > div:first-child {
+    gap: 7px;
+  }
+  & [role="cell"]:first-child > span,
+  & [role="columnheader"],
+  & [role="cell"]:last-child {
+    color: var(--muted);
+  }
+  & [role="cell"] > i {
+    flex: 1;
+    display: block;
+    border-radius: 6px;
+    height: 5px;
+    background: #8881;
+    margin-left: 7px;
+  }
+  & [role="cell"] > i > i {
+    height: 100%;
+    display: block;
+    border-radius: 5px;
+    opacity: 0.7;
+  }
+}
+@keyframes agDraw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+.xu .xdesktop .xcontent:has(> .agModels) {
+  margin-bottom: 9px;
+}
+.xu .xdesktop .agHQ {
+  padding: 0 30px 25px 21px;
+  & > .insBar:first-child {
+    height: 59px;
+    margin: 0 -10px 0 -4px;
+  }
+  & > .insBar:first-child > button {
+    width: 96px;
+    color: var(--card);
+    background: var(--ink);
+  }
+  & .agHQStats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  & .agHQStats > div {
+    position: relative;
+    height: 75px;
+    color: var(--muted);
+    box-shadow: 0 0 0 1px #8882;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 11px;
+  }
+  & .agHQStats > div > span {
+    float: right;
+    background: #1894ff18;
+    color: #1894ff;
+    font-size: 10px;
+    border-radius: 5px;
+    padding: 2px 6px;
+    font-weight: 500;
+  }
+  & .agHQStats > div:last-child > span {
+    background: #8881;
+    color: var(--muted);
+  }
+  & strong {
+    position: absolute;
+    bottom: 11px;
+    left: 14px;
+    color: var(--ink);
+    font-size: 17px;
+    font-weight: 500;
+    animation: secReveal 0.24s;
+  }
+  & .agHQStats [role="group"] {
+    position: absolute;
+    right: 14px;
+    bottom: 13px;
+    width: 101.5px;
+    height: 21.7px;
+  }
+  & .agHQStats svg,
+  .agNetwork > svg {
+    height: 100%;
+    width: 100%;
+    display: block;
+  }
+  & .agHQStats [role="group"] > span {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: #1598ff;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+  }
+  & .agHQSearch {
+    height: 26px;
+    margin: 25px 0 8px;
+    color: var(--muted);
+  }
+  & label {
+    height: 26px;
+    width: 199px;
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 0 0 1px #8882;
+    border-radius: 5px;
+  }
+  & label:focus-within {
+    box-shadow: 0 0 0 1px #1598ff;
+  }
+  & input {
+    height: 25px;
+    min-width: 0;
+    flex: 1;
+    box-shadow: none;
+    border: 0;
+    background: none;
+    padding: 0;
+    outline: none;
+    color: var(--ink);
+    font: inherit;
+  }
+  & .agHQSearch > div {
+    position: relative;
+  }
+  & .agHQSearch [aria-label="Agents"].insOutline {
+    width: 93px;
+  }
+  & [aria-label="Clear agents"] {
+    position: absolute;
+    right: 3px;
+    top: 0;
+    width: 15px;
+  }
+  & [role="dialog"] {
+    position: absolute;
+    top: 34px;
+    right: 0;
+    width: 436px;
+    background: var(--card);
+    color: var(--ink);
+    box-shadow: 0 0 0 1px #8882;
+    border-radius: 14px;
+    z-index: 7;
+    font-size: 19px;
+    padding: 0 20px 12px;
+    animation: secReveal 0.2s;
+  }
+  & [role="dialog"] .insBar {
+    height: 70px;
+    border-bottom: 1px solid #8882;
+  }
+  & [role="dialog"] button {
+    height: 46px;
+    width: 100%;
+    justify-content: start;
+    gap: 12px;
+  }
+  & [role="dialog"] button:disabled {
+    opacity: 0.28;
+  }
+  & [role="dialog"] .insBar button {
+    width: auto;
+  }
+  & [role="dialog"] > button {
+    margin-top: 6px;
+    font-weight: 500;
+  }
+  & [role="checkbox"] {
+    padding-left: 32px;
+  }
+  & [role="checkbox"] span {
+    width: 20px;
+    height: 20px;
+    box-shadow: 0 0 0 1px #8884;
+    border-radius: 4px;
+    display: grid;
+    place-content: center;
+  }
+  & [role="checkbox"] i {
+    width: 11px;
+    height: 11px;
+    border-radius: 4px;
+  }
+  & .agNetwork {
+    position: relative;
+    height: 611px;
+    border-radius: 12px;
+    background:
+      radial-gradient(#8882 0.8px, transparent 1.3px) 0 0/14px 14px,
+      color-mix(in srgb, var(--card), var(--ink) 2.45%);
+  }
+  & .agPoint {
+    position: absolute;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 8px;
+    height: 32.5px;
+    padding: 0 9px;
+    box-shadow:
+      0 1px 2px #0002,
+      0 0 0 1px #8881;
+    background: var(--card);
+    cursor: pointer;
+    font-size: 10.5px;
+    white-space: nowrap;
+    transition:
+      box-shadow 0.2s,
+      left 0.35s;
+  }
+  & .agPoint:hover,
+  & .agPoint:focus-visible {
+    box-shadow:
+      0 3px 10px #0001,
+      0 0 0 1px #1695ff;
+    outline: 0;
+  }
+  & .agPoint > svg {
+    flex: none;
+  }
+  & .agPoint small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    animation: secReveal 0.32s;
+  }
+  & .agPoint1 i {
+    height: 5px;
+    width: 5px;
+    border-radius: 100%;
+    margin-left: auto;
+    background: #ccc;
+  }
+  & .agPoint1 i[data-busy="true"] {
+    background: #3ccd81;
+    box-shadow: 0 0 0 3px #3ccd8122;
+    animation: agFlash 1.7s infinite alternate;
+  }
+  & .agPoint3 em {
+    width: 14px;
+    height: 10px;
+    flex: none;
+    background: #64bcff;
+    border-top: 2px solid #389fea;
+  }
+  & .agPoint2 {
+    display: block;
+    height: 132.7px;
+    padding: 6px;
+  }
+  & .agPoint2 > div {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  & .agPoint2 > div:first-child {
+    padding: 0 4px;
+    height: 35px;
+    line-height: 1.1;
+  }
+  & .agPoint2 > div:first-child > span {
+    background: #1196ff;
+    color: white;
+    width: 14px;
+    text-align: center;
+    border-radius: 3px;
+  }
+  & .agPoint2 > div:nth-child(2) {
+    display: block;
+    padding: 5px 7px;
+    height: 46px;
+    border-radius: 4px;
+    background: #8881;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    animation: secReveal 0.24s;
+  }
+  & .agPoint2 > div:nth-child(3) {
+    height: 22px;
+    gap: 2px;
+    padding: 0 4px;
+  }
+  & .agPoint2 i {
+    height: 9px;
+    flex: 1;
+    border-radius: 1.5px;
+    opacity: 0.7;
+  }
+  & .agPoint2 > div:last-child {
+    padding: 0 3px;
+    gap: 2px;
+  }
+  & .agPoint2 > div:last-child svg {
+    width: 11px;
+  }
+  & .agPoint2 > div:last-child small {
+    margin-left: auto;
+  }
+  & small {
+    font-weight: 400;
+    font-size: 0.93em;
+    display: block;
+    color: var(--muted);
+  }
+  & .agReadout {
+    position: absolute;
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  & .agLatest {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 55px;
+    color: var(--muted);
+  }
+  & .agLatest b {
+    color: var(--ink);
+  }
+  & .agUpdate {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    height: 36.1px;
+    border-bottom: 1px solid #8882;
+    justify-content: start;
+  }
+  & .agUpdate span {
+    margin-left: auto;
+    color: var(--muted);
+  }
+  & .agUpdate code {
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: var(--muted);
+    background: #8881;
+    font-size: 10px;
+  }
+  & .agUpdate > small {
+    text-align: right;
+    width: 41px;
+  }
+  &.agOverlay {
+    position: absolute;
+    inset: 0;
+    z-index: 66;
+    padding: 0;
+  }
+  & .agShade {
+    position: absolute;
+    inset: 0;
+    background: #0002;
+    display: grid;
+    place-items: center;
+    z-index: 9;
+  }
+  & .agDetails {
+    background: var(--card);
+    border-radius: 13px;
+    padding: 14px 18px 13px;
+    box-shadow: 0 10px 36px #0002;
+    width: 541px;
+    animation: secReveal 0.22s;
+  }
+  & .agDetails > [aria-label="Close"] {
+    float: right;
+    color: var(--muted);
+    width: 18px;
+    font-size: 16px;
+  }
+  & .agDetails > b {
+    line-height: 1.8;
+    font-size: 12.5px;
+  }
+  & .agDetails > .agLatest {
+    height: 37px;
+    font-size: 11px;
+  }
+  & .agDetails > .agUpdate {
+    height: 46px;
+  }
+  & .agDetails > .agUpdate code {
+    margin-left: auto;
+  }
+  & .agFigures {
+    border-radius: 10px;
+    background: #8881;
+    margin: 14px 0 7px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 8px 12px;
+  }
+  & .agFigures b {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 21px;
+  }
+  & .agDetails footer {
+    display: flex;
+    justify-content: end;
+    margin-top: 17px;
+  }
+  & footer > * {
+    padding: 0 9px;
+    color: inherit;
+  }
+}
+@keyframes agFlash {
+  to {
+    opacity: 0.5;
+  }
+}
+.xu .xdesktop .agHQ {
+  & .agAsk,
+  & .agPoint2 > .agAsk {
+    background: #f453431d;
+    color: var(--ink);
+  }
+  & .agAsk small {
+    color: #db3f2e;
+    font-weight: 500;
+  }
+  & .agDetails > .agAsk {
+    margin-top: 12px;
+    border-radius: 9px;
+    padding: 10px 12px;
+  }
+  & .agPoint2 aside {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px;
+    color: #e64626;
+  }
+  & .agDetails footer {
+    gap: 8px;
+  }
+  & footer button:nth-child(2) {
+    background: var(--ink);
+    color: var(--card);
+  }
+}
