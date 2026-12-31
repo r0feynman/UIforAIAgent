@@ -1,7 +1,7 @@
 {
   "238": {
     "url": "https://www.affectui.com/screens/brand-regions",
-    "when": "2026-12-31T07:24:15.255Z",
+    "when": "2026-12-31T07:32:01.124Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,
@@ -577,7 +577,7 @@
   },
   "253": {
     "url": "https://www.affectui.com/screens/prompt-explorer",
-    "when": "2026-12-31T07:24:15.273Z",
+    "when": "2026-12-31T07:32:01.125Z",
     "browser": "149.0.7827.55",
     "viewport": {
       "width": 1440,
@@ -587,7 +587,7 @@
       894,
       558.75
     ],
-    "pixelDifference": 20.37,
+    "pixelDifference": 20.69,
     "controls": 23,
     "maxDelta": 1.37,
     "observations": 27,
