@@ -1,0 +1,797 @@
+{
+  "list": {
+    "url": "https://www.affectui.com/screens/inbox",
+    "browser": "149.0.7827.55",
+    "publicTime": "2026-12-31T08:09:03.115Z",
+    "localTime": "2026-12-31T08:22:14.967Z",
+    "tooltipCount": 0,
+    "elements": 310,
+    "steps": [
+      {
+        "event": "initial",
+        "focus": "",
+        "selected": [
+          "Open",
+          "Decision: Which queue should the ingest service use?. Ingest pipeline, 4 minutes ago",
+          "1 Kafka Recommended A durable log – replay is built in + Pro: Replays any day after a bad deploy + Pro: Takes the bursts with room to spare – Con: One more cluster t",
+          "Ingest pipeline"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 2.37
+      },
+      {
+        "event": "option1",
+        "focus": "Pick one: Which empty state for the dashboard?. Client dashboard, 18 minutes ago, unread",
+        "selected": [
+          "Open",
+          "Pick one: Which empty state for the dashboard?. Client dashboard, 18 minutes ago, unread",
+          "Client dashboard"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 3
+      },
+      {
+        "event": "item1",
+        "focus": "Pick one: Which empty state for the dashboard?. Client dashboard, 18 minutes ago",
+        "selected": [
+          "Open",
+          "Pick one: Which empty state for the dashboard?. Client dashboard, 18 minutes ago",
+          "Client dashboard"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 3
+      },
+      {
+        "event": "option2",
+        "focus": "Approval: Send the weekly update to Northwind?. Weekly update, 42 minutes ago, unread",
+        "selected": [
+          "Open",
+          "Approval: Send the weekly update to Northwind?. Weekly update, 42 minutes ago, unread",
+          "Weekly update"
+        ],
+        "width": "380",
+        "elements": 21,
+        "max": 2.78
+      },
+      {
+        "event": "item2",
+        "focus": "Approval: Send the weekly update to Northwind?. Weekly update, 42 minutes ago",
+        "selected": [
+          "Open",
+          "Approval: Send the weekly update to Northwind?. Weekly update, 42 minutes ago",
+          "Weekly update"
+        ],
+        "width": "380",
+        "elements": 21,
+        "max": 2.78
+      },
+      {
+        "event": "option3",
+        "focus": "Question: What tone should the launch post have?. Launch post, 1 hour ago",
+        "selected": [
+          "Open",
+          "Question: What tone should the launch post have?. Launch post, 1 hour ago",
+          "Launch post"
+        ],
+        "width": "380",
+        "elements": 24,
+        "max": 2.95
+      },
+      {
+        "event": "item3",
+        "focus": "Question: What tone should the launch post have?. Launch post, 1 hour ago",
+        "selected": [
+          "Open",
+          "Question: What tone should the launch post have?. Launch post, 1 hour ago",
+          "Launch post"
+        ],
+        "width": "380",
+        "elements": 24,
+        "max": 2.95
+      },
+      {
+        "event": "option4",
+        "focus": "Decision: Keep the old API until March or drop it now?. API migration, 3 hours ago",
+        "selected": [
+          "Open",
+          "Decision: Keep the old API until March or drop it now?. API migration, 3 hours ago",
+          "API migration"
+        ],
+        "width": "380",
+        "elements": 24,
+        "max": 2.16
+      },
+      {
+        "event": "item4",
+        "focus": "Decision: Keep the old API until March or drop it now?. API migration, 3 hours ago",
+        "selected": [
+          "Open",
+          "Decision: Keep the old API until March or drop it now?. API migration, 3 hours ago",
+          "API migration"
+        ],
+        "width": "380",
+        "elements": 24,
+        "max": 2.16
+      },
+      {
+        "event": "done",
+        "focus": "Done",
+        "selected": [
+          "Done",
+          "Decision: Which model should summarise support tickets?. Support triage, answered yesterday",
+          "Support triage"
+        ],
+        "width": "380",
+        "elements": 18,
+        "max": 2.18
+      },
+      {
+        "event": "history",
+        "focus": "Done",
+        "selected": [
+          "Done",
+          "Decision: Which model should summarise support tickets?. Support triage, answered yesterday",
+          "Support triage"
+        ],
+        "width": "380",
+        "elements": 18,
+        "max": 2.18
+      },
+      {
+        "event": "done0",
+        "focus": "Decision: Which model should summarise support tickets?. Support triage, answered yesterday",
+        "selected": [
+          "Done",
+          "Decision: Which model should summarise support tickets?. Support triage, answered yesterday",
+          "Support triage"
+        ],
+        "width": "380",
+        "elements": 18,
+        "max": 2.18
+      },
+      {
+        "event": "done1",
+        "focus": "Approval: Merge the auth refactor before the demo?. Auth refactor, answered yesterday",
+        "selected": [
+          "Done",
+          "Approval: Merge the auth refactor before the demo?. Auth refactor, answered yesterday",
+          "Auth refactor"
+        ],
+        "width": "380",
+        "elements": 17,
+        "max": 2.19
+      },
+      {
+        "event": "done2",
+        "focus": "Pick one: Which chart for the usage page?. Client dashboard, answered 2 days ago",
+        "selected": [
+          "Done",
+          "Pick one: Which chart for the usage page?. Client dashboard, answered 2 days ago",
+          "Client dashboard"
+        ],
+        "width": "380",
+        "elements": 20,
+        "max": 3
+      }
+    ]
+  },
+  "radio": {
+    "url": "https://www.affectui.com/screens/inbox",
+    "browser": "149.0.7827.55",
+    "publicTime": "2026-12-31T08:15:20.433Z",
+    "localTime": "2026-12-31T08:22:14.967Z",
+    "tooltipCount": 0,
+    "elements": 214,
+    "steps": [
+      {
+        "event": "initial",
+        "focus": "",
+        "selected": [
+          "Open",
+          "Decision: Which queue should the ingest service use?. Ingest pipeline, 4 minutes ago",
+          "1 Kafka Recommended A durable log – replay is built in + Pro: Replays any day after a bad deploy + Pro: Takes the bursts with room to spare – Con: One more cluster t",
+          "Ingest pipeline"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 2.37
+      },
+      {
+        "event": "sqs",
+        "focus": "2 SQS Managed, nothing to operate + Pro: No servers, pay per message + Pro: Retries and dead letters built in – Con: No ",
+        "selected": [
+          "Open",
+          "Decision: Which queue should the ingest service use?. Ingest pipeline, 4 minutes ago",
+          "2 SQS Managed, nothing to operate + Pro: No servers, pay per message + Pro: Retries and dead letters built in – Con: No replay – a message is gone once read – Con: O",
+          "Ingest pipeline"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 2.37
+      },
+      {
+        "event": "ArrowDown",
+        "focus": "3 Postgres queue Use the database you already have + Pro: Nothing new to deploy + Pro: Jobs and data in one transaction ",
+        "selected": [
+          "Open",
+          "Decision: Which queue should the ingest service use?. Ingest pipeline, 4 minutes ago",
+          "3 Postgres queue Use the database you already have + Pro: Nothing new to deploy + Pro: Jobs and data in one transaction – Con: Won't keep up with the bursts – Con: R",
+          "Ingest pipeline"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 2.37
+      },
+      {
+        "event": "1",
+        "focus": "3 Postgres queue Use the database you already have + Pro: Nothing new to deploy + Pro: Jobs and data in one transaction ",
+        "selected": [
+          "Open",
+          "Decision: Which queue should the ingest service use?. Ingest pipeline, 4 minutes ago",
+          "1 Kafka Recommended A durable log – replay is built in + Pro: Replays any day after a bad deploy + Pro: Takes the bursts with room to spare – Con: One more cluster t",
+          "Ingest pipeline"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 2.37
+      },
+      {
+        "event": "Send",
+        "focus": "Which queue should the ingest service use?",
+        "selected": [
+          "Open",
+          "Decision: Which queue should the ingest service use?. Ingest pipeline, 4 minutes ago",
+          "Ingest pipeline"
+        ],
+        "width": "380",
+        "elements": 20,
+        "max": 2.37
+      },
+      {
+        "event": "sent",
+        "focus": "Which queue should the ingest service use?",
+        "selected": [
+          "Open",
+          "Decision: Which queue should the ingest service use?. Ingest pipeline, 4 minutes ago",
+          "Ingest pipeline"
+        ],
+        "width": "380",
+        "elements": 20,
+        "max": 2.37
+      },
+      {
+        "event": "next",
+        "focus": "Which empty state for the dashboard?",
+        "selected": [
+          "Open",
+          "Pick one: Which empty state for the dashboard?. Client dashboard, 18 minutes ago",
+          "Client dashboard"
+        ],
+        "width": "380",
+        "elements": 26,
+        "max": 3
+      },
+      {
+        "event": "Later",
+        "focus": "Send the weekly update to Northwind?",
+        "selected": [
+          "Open",
+          "Approval: Send the weekly update to Northwind?. Weekly update, 42 minutes ago, unread",
+          "Weekly update"
+        ],
+        "width": "380",
+        "elements": 20,
+        "max": 2.78
+      },
+      {
+        "event": "later",
+        "focus": "Send the weekly update to Northwind?",
+        "selected": [
+          "Open",
+          "Approval: Send the weekly update to Northwind?. Weekly update, 42 minutes ago",
+          "Weekly update"
+        ],
+        "width": "380",
+        "elements": 20,
+        "max": 2.78
+      }
+    ]
+  },
+  "keys": {
+    "url": "https://www.affectui.com/screens/inbox",
+    "browser": "149.0.7827.55",
+    "publicTime": "2026-12-31T08:09:03.114Z",
+    "localTime": "2026-12-31T08:22:14.950Z",
+    "tooltipCount": 0,
+    "elements": 247,
+    "steps": [
+      {
+        "event": "initial",
+        "focus": "",
+        "selected": [
+          "Open",
+          "Decision: Which queue should the ingest service use?. Ingest pipeline, 4 minutes ago",
+          "1 Kafka Recommended A durable log – replay is built in + Pro: Replays any day after a bad deploy + Pro: Takes the bursts with room to spare – Con: One more cluster t",
+          "Ingest pipeline"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 2.37
+      },
+      {
+        "event": "read",
+        "focus": "Decision: Which queue should the ingest service use?. Ingest pipeline, 4 minutes ago",
+        "selected": [
+          "Open",
+          "Decision: Which queue should the ingest service use?. Ingest pipeline, 4 minutes ago",
+          "1 Kafka Recommended A durable log – replay is built in + Pro: Replays any day after a bad deploy + Pro: Takes the bursts with room to spare – Con: One more cluster t",
+          "Ingest pipeline"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 2.37
+      },
+      {
+        "event": "ArrowDown",
+        "focus": "Pick one: Which empty state for the dashboard?. Client dashboard, 18 minutes ago, unread",
+        "selected": [
+          "Open",
+          "Pick one: Which empty state for the dashboard?. Client dashboard, 18 minutes ago, unread",
+          "Client dashboard"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 3
+      },
+      {
+        "event": "ArrowDown",
+        "focus": "Approval: Send the weekly update to Northwind?. Weekly update, 42 minutes ago, unread",
+        "selected": [
+          "Open",
+          "Approval: Send the weekly update to Northwind?. Weekly update, 42 minutes ago, unread",
+          "Weekly update"
+        ],
+        "width": "380",
+        "elements": 21,
+        "max": 2.78
+      },
+      {
+        "event": "End",
+        "focus": "Decision: Keep the old API until March or drop it now?. API migration, 3 hours ago",
+        "selected": [
+          "Open",
+          "Decision: Keep the old API until March or drop it now?. API migration, 3 hours ago",
+          "API migration"
+        ],
+        "width": "380",
+        "elements": 24,
+        "max": 2.16
+      },
+      {
+        "event": "Home",
+        "focus": "Decision: Which queue should the ingest service use?. Ingest pipeline, 4 minutes ago",
+        "selected": [
+          "Open",
+          "Decision: Which queue should the ingest service use?. Ingest pipeline, 4 minutes ago",
+          "1 Kafka Recommended A durable log – replay is built in + Pro: Replays any day after a bad deploy + Pro: Takes the bursts with room to spare – Con: One more cluster t",
+          "Ingest pipeline"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 2.37
+      },
+      {
+        "event": "2",
+        "focus": "Decision: Which queue should the ingest service use?. Ingest pipeline, 4 minutes ago",
+        "selected": [
+          "Open",
+          "Decision: Which queue should the ingest service use?. Ingest pipeline, 4 minutes ago",
+          "2 SQS Managed, nothing to operate + Pro: No servers, pay per message + Pro: Retries and dead letters built in – Con: No replay – a message is gone once read – Con: O",
+          "Ingest pipeline"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 2.37
+      },
+      {
+        "event": "3",
+        "focus": "Decision: Which queue should the ingest service use?. Ingest pipeline, 4 minutes ago",
+        "selected": [
+          "Open",
+          "Decision: Which queue should the ingest service use?. Ingest pipeline, 4 minutes ago",
+          "3 Postgres queue Use the database you already have + Pro: Nothing new to deploy + Pro: Jobs and data in one transaction – Con: Won't keep up with the bursts – Con: R",
+          "Ingest pipeline"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 2.37
+      },
+      {
+        "event": "Enter",
+        "focus": "Which queue should the ingest service use?",
+        "selected": [
+          "Open",
+          "Decision: Which queue should the ingest service use?. Ingest pipeline, 4 minutes ago",
+          "Ingest pipeline"
+        ],
+        "width": "380",
+        "elements": 20,
+        "max": 2.37
+      },
+      {
+        "event": "end",
+        "focus": "Which queue should the ingest service use?",
+        "selected": [
+          "Open",
+          "Decision: Which queue should the ingest service use?. Ingest pipeline, 4 minutes ago",
+          "Ingest pipeline"
+        ],
+        "width": "380",
+        "elements": 20,
+        "max": 2.37
+      }
+    ]
+  },
+  "custom": {
+    "url": "https://www.affectui.com/screens/inbox",
+    "browser": "149.0.7827.55",
+    "publicTime": "2026-12-31T08:09:03.114Z",
+    "localTime": "2026-12-31T08:22:14.958Z",
+    "tooltipCount": 0,
+    "elements": 134,
+    "steps": [
+      {
+        "event": "initial",
+        "focus": "",
+        "selected": [
+          "Open",
+          "Decision: Which queue should the ingest service use?. Ingest pipeline, 4 minutes ago",
+          "1 Kafka Recommended A durable log – replay is built in + Pro: Replays any day after a bad deploy + Pro: Takes the bursts with room to spare – Con: One more cluster t",
+          "Ingest pipeline"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 2.37
+      },
+      {
+        "event": "custom",
+        "focus": "Tell it something else",
+        "selected": [
+          "Open",
+          "Decision: Which queue should the ingest service use?. Ingest pipeline, 4 minutes ago",
+          "1 Kafka Recommended A durable log – replay is built in + Pro: Replays any day after a bad deploy + Pro: Takes the bursts with room to spare – Con: One more cluster t",
+          "Ingest pipeline"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 2.37
+      },
+      {
+        "event": "Enter",
+        "focus": "Which queue should the ingest service use?",
+        "selected": [
+          "Open",
+          "Decision: Which queue should the ingest service use?. Ingest pipeline, 4 minutes ago",
+          "Ingest pipeline"
+        ],
+        "width": "380",
+        "elements": 20,
+        "max": 2.37
+      },
+      {
+        "event": "sent",
+        "focus": "Which queue should the ingest service use?",
+        "selected": [
+          "Open",
+          "Decision: Which queue should the ingest service use?. Ingest pipeline, 4 minutes ago",
+          "Ingest pipeline"
+        ],
+        "width": "380",
+        "elements": 20,
+        "max": 2.37
+      },
+      {
+        "event": "done",
+        "focus": "Done",
+        "selected": [
+          "Done",
+          "Decision: Which queue should the ingest service use?. Ingest pipeline, answered just now",
+          "Ingest pipeline"
+        ],
+        "width": "380",
+        "elements": 20,
+        "max": 2.37
+      },
+      {
+        "event": "history",
+        "focus": "Done",
+        "selected": [
+          "Done",
+          "Decision: Which queue should the ingest service use?. Ingest pipeline, answered just now",
+          "Ingest pipeline"
+        ],
+        "width": "380",
+        "elements": 20,
+        "max": 2.37
+      }
+    ]
+  },
+  "reopen": {
+    "url": "https://www.affectui.com/screens/inbox",
+    "browser": "149.0.7827.55",
+    "publicTime": "2026-12-31T08:15:20.433Z",
+    "localTime": "2026-12-31T08:22:14.965Z",
+    "tooltipCount": 0,
+    "elements": 149,
+    "steps": [
+      {
+        "event": "initial",
+        "focus": "",
+        "selected": [
+          "Open",
+          "Decision: Which queue should the ingest service use?. Ingest pipeline, 4 minutes ago",
+          "1 Kafka Recommended A durable log – replay is built in + Pro: Replays any day after a bad deploy + Pro: Takes the bursts with room to spare – Con: One more cluster t",
+          "Ingest pipeline"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 2.37
+      },
+      {
+        "event": "Later",
+        "focus": "Which empty state for the dashboard?",
+        "selected": [
+          "Open",
+          "Pick one: Which empty state for the dashboard?. Client dashboard, 18 minutes ago, unread",
+          "Client dashboard"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 3
+      },
+      {
+        "event": "deferred",
+        "focus": "Which empty state for the dashboard?",
+        "selected": [
+          "Open",
+          "Pick one: Which empty state for the dashboard?. Client dashboard, 18 minutes ago",
+          "Client dashboard"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 3
+      },
+      {
+        "event": "done",
+        "focus": "Done",
+        "selected": [
+          "Done",
+          "Decision: Which model should summarise support tickets?. Support triage, answered yesterday",
+          "Support triage"
+        ],
+        "width": "380",
+        "elements": 18,
+        "max": 2.18
+      },
+      {
+        "event": "Reopen",
+        "focus": "Which model should summarise support tickets?",
+        "selected": [
+          "Open",
+          "Decision: Which model should summarise support tickets?. Support triage, yesterday",
+          "Support triage"
+        ],
+        "width": "380",
+        "elements": 25,
+        "max": 2.18
+      },
+      {
+        "event": "reopened",
+        "focus": "Which model should summarise support tickets?",
+        "selected": [
+          "Open",
+          "Decision: Which model should summarise support tickets?. Support triage, yesterday",
+          "Support triage"
+        ],
+        "width": "380",
+        "elements": 25,
+        "max": 2.18
+      }
+    ]
+  },
+  "approve": {
+    "url": "https://www.affectui.com/screens/inbox",
+    "browser": "149.0.7827.55",
+    "publicTime": "2026-12-31T08:15:20.431Z",
+    "localTime": "2026-12-31T08:22:14.947Z",
+    "tooltipCount": 0,
+    "elements": 150,
+    "steps": [
+      {
+        "event": "initial",
+        "focus": "",
+        "selected": [
+          "Open",
+          "Decision: Which queue should the ingest service use?. Ingest pipeline, 4 minutes ago",
+          "1 Kafka Recommended A durable log – replay is built in + Pro: Replays any day after a bad deploy + Pro: Takes the bursts with room to spare – Con: One more cluster t",
+          "Ingest pipeline"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 2.37
+      },
+      {
+        "event": "approval",
+        "focus": "Approval: Send the weekly update to Northwind?. Weekly update, 42 minutes ago, unread",
+        "selected": [
+          "Open",
+          "Approval: Send the weekly update to Northwind?. Weekly update, 42 minutes ago, unread",
+          "Weekly update"
+        ],
+        "width": "380",
+        "elements": 21,
+        "max": 2.78
+      },
+      {
+        "event": "Approve",
+        "focus": "Send the weekly update to Northwind?",
+        "selected": [
+          "Open",
+          "Approval: Send the weekly update to Northwind?. Weekly update, 42 minutes ago",
+          "Weekly update"
+        ],
+        "width": "380",
+        "elements": 17,
+        "max": 2.78
+      },
+      {
+        "event": "next",
+        "focus": "What tone should the launch post have?",
+        "selected": [
+          "Open",
+          "Question: What tone should the launch post have?. Launch post, 1 hour ago",
+          "Launch post"
+        ],
+        "width": "380",
+        "elements": 23,
+        "max": 2.95
+      },
+      {
+        "event": "Calm and factual",
+        "focus": "Your answer",
+        "selected": [
+          "Open",
+          "Question: What tone should the launch post have?. Launch post, 1 hour ago",
+          "Calm and factual",
+          "Launch post"
+        ],
+        "width": "380",
+        "elements": 23,
+        "max": 2.95
+      },
+      {
+        "event": "Send",
+        "focus": "What tone should the launch post have?",
+        "selected": [
+          "Open",
+          "Question: What tone should the launch post have?. Launch post, 1 hour ago",
+          "Launch post"
+        ],
+        "width": "380",
+        "elements": 17,
+        "max": 2.95
+      },
+      {
+        "event": "next2",
+        "focus": "Keep the old API until March or drop it now?",
+        "selected": [
+          "Open",
+          "Decision: Keep the old API until March or drop it now?. API migration, 3 hours ago",
+          "API migration"
+        ],
+        "width": "380",
+        "elements": 22,
+        "max": 2.16
+      }
+    ]
+  },
+  "decline": {
+    "url": "https://www.affectui.com/screens/inbox",
+    "browser": "149.0.7827.55",
+    "publicTime": "2026-12-31T08:15:20.432Z",
+    "localTime": "2026-12-31T08:22:14.961Z",
+    "tooltipCount": 0,
+    "elements": 159,
+    "steps": [
+      {
+        "event": "initial",
+        "focus": "",
+        "selected": [
+          "Open",
+          "Decision: Which queue should the ingest service use?. Ingest pipeline, 4 minutes ago",
+          "1 Kafka Recommended A durable log – replay is built in + Pro: Replays any day after a bad deploy + Pro: Takes the bursts with room to spare – Con: One more cluster t",
+          "Ingest pipeline"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 2.37
+      },
+      {
+        "event": "pick",
+        "focus": "Pick one: Which empty state for the dashboard?. Client dashboard, 18 minutes ago, unread",
+        "selected": [
+          "Open",
+          "Pick one: Which empty state for the dashboard?. Client dashboard, 18 minutes ago, unread",
+          "Client dashboard"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 3
+      },
+      {
+        "event": "choice",
+        "focus": "2 Setup checklist",
+        "selected": [
+          "Open",
+          "Pick one: Which empty state for the dashboard?. Client dashboard, 18 minutes ago",
+          "2 Setup checklist",
+          "Client dashboard"
+        ],
+        "width": "380",
+        "elements": 27,
+        "max": 3
+      },
+      {
+        "event": "Send",
+        "focus": "Which empty state for the dashboard?",
+        "selected": [
+          "Open",
+          "Pick one: Which empty state for the dashboard?. Client dashboard, 18 minutes ago",
+          "Client dashboard"
+        ],
+        "width": "380",
+        "elements": 20,
+        "max": 3
+      },
+      {
+        "event": "approval",
+        "focus": "Send the weekly update to Northwind?",
+        "selected": [
+          "Open",
+          "Approval: Send the weekly update to Northwind?. Weekly update, 42 minutes ago",
+          "Weekly update"
+        ],
+        "width": "380",
+        "elements": 20,
+        "max": 2.78
+      },
+      {
+        "event": "Decline",
+        "focus": "Send the weekly update to Northwind?",
+        "selected": [
+          "Open",
+          "Approval: Send the weekly update to Northwind?. Weekly update, 42 minutes ago",
+          "Weekly update"
+        ],
+        "width": "380",
+        "elements": 16,
+        "max": 2.78
+      },
+      {
+        "event": "result",
+        "focus": "What tone should the launch post have?",
+        "selected": [
+          "Open",
+          "Question: What tone should the launch post have?. Launch post, 1 hour ago",
+          "Launch post"
+        ],
+        "width": "380",
+        "elements": 22,
+        "max": 2.95
+      }
+    ]
+  }
+}
