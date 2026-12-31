@@ -396,10 +396,14 @@ async function run(browser) {
     await expectFocus(btn("Share"));
     assert.equal(await root.getByRole("menu").count(), 0);
     await press("Tab");
-    await expectFocus(btn("Upload files"));
+    // Subscribe before the focus check so Chromium arms file interception
+    // before Enter dispatches a synchronous click on the hidden input.
     const [chooser] = await Promise.all([
       p.waitForEvent("filechooser"),
-      press("Enter"),
+      (async () => {
+        await expectFocus(btn("Upload files"));
+        await press("Enter");
+      })(),
     ]);
     assert.ok(chooser.isMultiple());
     await chooser.setFiles([]);

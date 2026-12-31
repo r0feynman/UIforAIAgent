@@ -2535,22 +2535,15 @@ function Art({ i }) {
   if ([190, 192, 194, 195].includes(i)) a = <Mist i={i} />;
   if (i === 193)
     a = (
-      <V c="center">
-        <b
-          key={val}
-          style={{
-            fontSize: 47,
-            lineHeight: 1.04,
-            letterSpacing: "-.052em",
-            textAlign: "center",
-          }}
-        >
-          Interfaces people
-          <br />
-          actually <span className="xrain">feel.</span>
-        </b>
-        <B act={() => set(val + 1)}>Replay</B>
-      </V>
+      <div className="wordDemo">
+        <h2>
+          Interfaces people<br />
+          actually <span key={val} className="wordReveal">
+            <span>feel.</span><span aria-hidden="true">feel.</span>
+          </span>
+        </h2>
+        <button type="button" onClick={() => set(v => v + 1)}>Replay</button>
+      </div>
     );
   if (i === 196)
     a = (
@@ -12099,7 +12092,7 @@ function Frame({ index, clean, big }) {
                   : 0.72;
       const scale = rail
         ? Math.min(0.72, Math.max(1, x - 32) / base)
-        : index === 95 && big ? 1 : Math.min(
+        : (index === 95 || index === 193) && big ? 1 : Math.min(
         (x * ratio) / base,
         big ? (art ? 1.4 : 1) : 1,
         big || art || screen || !content
@@ -35919,7 +35912,10 @@ function BlockRail({ i }) {
         C(!closed);
       }}
     >
-      <G n={10} />
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true">
+        <rect x="1.5" y="2" width="13" height="12" rx="3" />
+        <path d="M6 2v12" />
+      </svg>
     </B>
   );
   const action = (name, icon) => (
@@ -36344,7 +36340,7 @@ function BlockRail({ i }) {
       </V>
       <V
         c="grow railCanvas"
-        s={{ padding: i===12?32:28, paddingLeft: closed ? 60 : i===12?32:28, gap: 6, minWidth: 0, marginBlock:i===12?0:8 }}
+        s={{ padding: i===12?32:28, paddingTop:i===12?30:26, paddingLeft: closed ? 60 : i===12?32:28, gap: 6, minWidth: 0, marginBlock:i===12?0:8 }}
       >
         <small>{section}</small>
         <b className="big">
@@ -36353,7 +36349,7 @@ function BlockRail({ i }) {
             : active}
         </b>
         <V key={active} c="railLines">
-          {[355, 326, 340, 230, 0, 335, 294, 347, 186].map((w, j) => (
+          {[375, 343, 358, 244, 0, 354, 310, 334, 196].map((w, j) => (
             <div
               key={j}
               style={{

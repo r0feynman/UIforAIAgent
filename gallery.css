@@ -1164,18 +1164,6 @@ main.wrap > footer {
   box-shadow: 0 8px 24px #3c4ae922;
   transition: transform 0.18s ease-out;
 }
-.xrain {
-  background: linear-gradient(100deg, #fa2681, #8c42fc, #35acff, #fa2681);
-  background-clip: text;
-  background-size: 250% 100%;
-  color: transparent;
-  animation: rainx 3.5s linear infinite;
-}
-@keyframes rainx {
-  to {
-    background-position: 250% 0;
-  }
-}
 .xglass {
   width: 266px;
   height: 170px;
@@ -29010,19 +28998,6 @@ main.wrap > footer {
     translate: 0 4px;
   }
 }
-.xu .xrain {
-  animation:
-    rainx 8s linear infinite,
-    showWord 1.1s ease both;
-}
-@keyframes showWord {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0);
-  }
-}
 .xu .xcursor {
   animation-duration: 9s;
 }
@@ -32884,5 +32859,160 @@ main.wrap > footer {
   .xu .rangePicker button {
     animation: none;
     transition: none;
+  }
+}
+
+/* Sidebar block canvases share a 760 × 800 design grid. */
+.xu .railBlock {
+  --ink: #202020; --line: #eaeaea; --muted: #888; --soft:#f8f8f8;
+  color: var(--ink);
+  border: 0;
+  background: white;
+  box-shadow: inset 0 0 0 1px #0001;
+  mask-image: linear-gradient(90deg,#000 60%, transparent);
+}
+.xu .railBlock .railDock { border: 0; border-radius:12px; box-shadow: inset 0 0 0 1px #0001; }
+.xu .railBlock .railCanvas {background:white; border-radius:14px}
+.xu .railBlock .railCanvas .big {font-weight:500;letter-spacing:-.5px;line-height:26px}
+.xu .railBlock .railCanvas .railLines {gap:12px;margin-top:20px;mask:none}
+.xu .railBlock .railCanvas .railLines div {opacity:.7!important}
+.xu .railBlock .railDock .xbtn {height:32px;min-height:0;font-weight:400; gap:9px}
+.xu .railBlock .railDock .xbtn.sel {background:#0000000d;border-color:transparent;box-shadow:none}
+.xu .railBlock .railDock .xbtn.flat:hover {background:#00000009}
+.xu .railBlock .railTop {height:32px;gap:4px;flex-shrink:0}
+.xu .railBlock .railTop .xbtn:has(.railBrand) {flex:1;justify-content:flex-start;max-width:109px}
+.xu .railBlock .railTop .xbtn:not(:has(.railBrand)), .xu .railBlock .railAccount .xbtn {width:28px;height:28px;padding:0;color:#888}
+.xu .railBlock .railBrand {width:24px;height:24px}
+.xu .railBlock .railPrimary {margin-top:12px;flex-shrink:0}
+.xu .railBlock .railPrimary .xbtn:only-child {justify-content:flex-start}
+.xu .railBlock .railPrimary .xbtn.solid {background:#202020}
+.xu .railBlock .railPrimary .xbtn:nth-child(2) {width:32px;padding:0}
+.xu .railBlock .railHeading .xbtn {height:24px;width:24px;padding:0;color:#888;margin-right:2px}
+.xu .railBlock .railHeading .xbtn[aria-expanded] {width:auto;padding-inline:8px;height:28px}
+.xu .railBlock .railAccount {height:58px;flex-shrink:0;padding-inline:4px;gap:9px}
+.xu .railBlock .railAccount b {font-weight:500}
+.xu .railBlock .railDock [data-folded] {padding-bottom:8px}
+.xu .railBlock .railItem > svg {color:#888}
+.xu .railBlock .agentRow {position:relative;height:76px;padding:0;margin-bottom:7px;border:0;box-shadow:0 1px 2px #0002}
+.xu .railBlock .agentRow .railItem {position:absolute;inset:0;height:100%;padding:0 12px 36px;border:0;background:transparent}
+.xu .railBlock .agentRow .railSwitch {position:absolute;right:12px;top:12px}
+.xu .railBlock .agentRow .agentBottom {position:absolute;bottom:6px;left:6px;right:6px;gap:6px}
+.xu .railBlock .railSwitch {width:28px;height:16px}
+.xu .railBlock .railSwitch input {pointer-events:none}
+.xu .railBlock .railSwitch i:before {width:12px;height:12px}
+.xu .railBlock .railBox {padding:10px;flex-shrink:0;margin-bottom:6px}
+.xu .railBlock .railBox progress {appearance:none}
+.xu .railBlock .railBox progress::-webkit-progress-bar {background:#eee;border-radius:6px}
+.xu .railBlock .railBox progress::-webkit-progress-value {background:#079aff;border-radius:6px}
+.xu:is([data-motion="4"],[data-motion="17"]) .railBlock {background:#f8f8f8}
+.xu:is([data-motion="4"],[data-motion="17"]) .railBlock .railCanvas {box-shadow:0 0 0 1px #0001}
+.xu[data-motion="4"] .railBlock .railTop .xbtn:has(.railBrand) {max-width:none}
+.xu[data-motion="4"] .railBlock .railTop > span {display:none}
+.xu[data-motion="12"] .railBlock .railTop .xbtn:has(.railBrand) {flex:none;width:119px;max-width:none}
+.xu[data-motion="1"] .railBlock .railAccount {height:52px}
+.xu[data-motion="1"] .railBlock .railDock [data-folded] {padding-bottom:4px}
+.xu[data-motion="1"] .railBlock .agentRow .railItem.sel {background:transparent}
+.xu[data-motion="14"] .railBlock .railHeading:has([aria-expanded]) {gap:0}
+.xu[data-motion="14"] .railBlock .railBox > .xr .xbtn {width:103px;justify-content:flex-start}
+.xu[data-motion="14"] .railBlock .railDock [data-folded] {padding-bottom:12px}
+.xu[data-motion="14"] .railBlock .railAccount {position:relative}
+.xu[data-motion="14"] .railBlock .railAccount .xbtn {position:absolute;inset:0;width:100%;height:100%;justify-content:flex-end;padding:8px}
+.xu[data-motion="17"] .railBlock .railFold .railFold > div {padding-left:0}
+.xu[data-motion="17"] .railBlock .railFold .railFold .railItem {padding-left:25px}
+.xu[data-motion="4"] .railBlock .railBox {height:78px;justify-content:space-between}
+.xu[data-motion="4"] .railBlock .railBox .xbtn {height:20px;padding:0}
+.xu[data-motion="4"] .railBlock .railAccount {border:0;height:48px;padding:0}
+.xu[data-motion="12"] .railBlock .railDock {border-radius:0}
+.xu[data-motion="12"] .railBlock .railTop {gap:2px}
+.xu[data-motion="12"] .railBlock [role=tablist] {margin-top:14px;gap:4px}
+.xu[data-motion="12"] .railBlock [role=tab].sel {background:white;box-shadow:0 1px 2px #0001}
+.xu[data-motion="12"] .railBlock .railScroll > :last-child .railItem {height:34px}
+.xu[data-motion="12"] .railBlock .railDock [title^="GPU"] {height:40px;margin-bottom:8px}
+.xu[data-motion="12"] .railBlock .railAccount {margin-top:8px;height:50px}
+.xu[data-motion="14"] .railBlock .railPrimary .xbtn {height:36px}
+.xu[data-motion="14"] .railBlock .railPrimary .xbtn:nth-child(2) {width:36px}
+.xu[data-motion="14"] .railBlock .railHeading .xbtn[aria-expanded] {width:100%;height:32px;justify-content:space-between;background:#eee;margin-right:0}
+.xu[data-motion="14"] .railBlock .railScroll > :nth-child(2) .railFold > div {gap:0;padding-left:20px}
+.xu[data-motion="14"] .railBlock .railScroll > :nth-child(2) .railItem {height:30px}
+.xu[data-motion="14"] .railBlock .railBox {height:84px;padding:3px;margin-bottom:8px}
+.xu[data-motion="14"] .railBlock .railBox > .xbtn {height:40px}
+.xu[data-motion="14"] .railBlock .railAccount {height:48px;border:0}
+.xu[data-motion="17"] .railBlock .railDock {background:white}
+.xu[data-motion="17"] .railBlock .railBox {height:80px;background:#f8f8f8;justify-content:space-between}
+.xu[data-motion="17"] .railBlock .railAccount {height:56px;border:1px solid #eee;border-radius:12px}
+.xu[data-motion="17"] .railBlock .railScroll .railItem + button,
+.xu[data-motion="14"] .railBlock .railScroll .railItem + button {position:absolute;right:4px;width:24px;height:24px;padding:0}
+.xu .railBlock .railFold > div > .xr {position:relative}
+
+/* #193. Keep the glyph advance fixed while the colored layer is revealed. */
+.xart.xbig .xu[data-motion="193"] { width:100% !important; }
+.xart.xbig .xu .art193.xscene { width:100%; height:520px; }
+.xu .xscene.art193 { background:#fafafa; color:#171717; }
+.dark .xu .xscene.art193 { background:var(--card); color:var(--ink); }
+.art193 .wordDemo {
+  width:calc(100% - 90px);
+  display:grid;
+  justify-items:center;
+  gap:28px;
+  text-align:center;
+}
+.art193 .wordDemo h2 {
+  font:600 clamp(34px,6vw,56px)/1.08 Inter,sans-serif;
+  max-width:12em;
+  width:100%;
+  letter-spacing:-.035em;
+  margin:0;
+}
+.art193 .wordReveal { display:inline-block; position:relative; }
+.art193 .wordReveal > :first-child {
+  animation: wordFade 240ms ease 900ms both;
+}
+.art193 .wordReveal > :last-child {
+  color:transparent;
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(closest-side,#ff5fae,transparent) -20% 30%/70% 170% no-repeat,
+    radial-gradient(closest-side,#7c5cff,transparent) 120% 70%/80% 190% no-repeat,
+    radial-gradient(closest-side,#dd0674,transparent) 50% -40%/60% 160% no-repeat,
+    linear-gradient(100deg,#dd0674 10%,#5e3ee0 90%);
+  background-clip:text;
+  animation: wordWipe 1100ms cubic-bezier(.65,0,.25,1) both, wordFlow 8s ease-in-out infinite;
+}
+@keyframes wordFade { to { color:transparent } }
+@keyframes wordWipe {
+  from { clip-path:inset(-14px 100% -14px -14px) }
+  to { clip-path:inset(-14px) }
+}
+@keyframes wordFlow {
+  25% { background-position:40% 110%,60% -10%,110% 60%,0 0 }
+  50% { background-position:120% 40%,-20% 40%,40% 140%,0 0 }
+  75% { background-position:60% -30%,30% 120%,-10% 30%,0 0 }
+}
+.art193 .wordDemo button {
+  border:0;
+  border-radius:9px;
+  background:var(--card);
+  box-shadow:0 0 0 1px #e5e5e5;
+  padding:0 12px;
+  height:30px;
+  font:500 12.5px/1 Inter,sans-serif;
+  letter-spacing:normal;
+}
+.art193 .wordDemo button:hover { background:#fafafa; }
+.dark .art193 .wordDemo button:hover { background:var(--hover); }
+@media (max-width:640px) {
+  .detail .stage.custom:has(.art193), .xart.xbig .xu .art193.xscene { min-height:400px; height:400px; }
+  .art193 .wordDemo { width:calc(100% - 32px); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .art193 .wordReveal > :first-child { animation:none; color:transparent; }
+  .art193 .wordReveal > :last-child { animation:none; }
+}
+@media (min-width:1216px) {
+  /* Recover excess vertical whitespace without clipping expanded panels. */
+  .xbig .xu .clientStage { margin-bottom:22px; }
+  .xcomp.xbig .xu:is([data-motion="22"],[data-motion="81"],[data-motion="85"],[data-motion="94"],[data-motion="110"],[data-motion="117"],[data-motion="143"]) {
+    padding-block:0;
   }
 }
