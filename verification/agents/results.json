@@ -1,0 +1,428 @@
+{
+  "browser": "149.0.7827.55",
+  "viewport": [
+    1440,
+    900
+  ],
+  "publicTime": "2026-12-31T07:27:25.707Z",
+  "localTime": "2026-12-31T07:27:25.719Z",
+  "count": 908,
+  "effects": [
+    [
+      "ui-as-rise/420",
+      "ui-agn-pixel/1200",
+      "ui-agn-breathe/2000",
+      "ui-agn-bar/520"
+    ],
+    [
+      "teamRise/420",
+      "teamLit/1200",
+      "teamPulse/2000",
+      "teamGrow/520"
+    ]
+  ],
+  "steps": [
+    {
+      "name": "initial",
+      "rows": 23,
+      "focus": null,
+      "dialog": false,
+      "max": 2.31,
+      "gaps": []
+    },
+    {
+      "name": "Working",
+      "rows": 20,
+      "focus": "Working 3",
+      "dialog": false,
+      "max": 2.31,
+      "gaps": []
+    },
+    {
+      "name": "Idle",
+      "rows": 19,
+      "focus": "Idle 2",
+      "dialog": false,
+      "max": 2.31,
+      "gaps": []
+    },
+    {
+      "name": "Paused",
+      "rows": 18,
+      "focus": "Paused 1",
+      "dialog": false,
+      "max": 2.31,
+      "gaps": []
+    },
+    {
+      "name": "All agents",
+      "rows": 23,
+      "focus": "All agents 6",
+      "dialog": false,
+      "max": 2.31,
+      "gaps": []
+    },
+    {
+      "name": "ArrowRight",
+      "rows": 20,
+      "focus": "Working 3",
+      "dialog": false,
+      "max": 2.31,
+      "gaps": []
+    },
+    {
+      "name": "ArrowLeft",
+      "rows": 23,
+      "focus": "All agents 6",
+      "dialog": false,
+      "max": 2.31,
+      "gaps": []
+    },
+    {
+      "name": "List",
+      "rows": 23,
+      "focus": "List",
+      "dialog": false,
+      "max": 2.31,
+      "gaps": []
+    },
+    {
+      "name": "Grid",
+      "rows": 23,
+      "focus": "Grid",
+      "dialog": false,
+      "max": 2.31,
+      "gaps": []
+    },
+    {
+      "name": "Reviewer",
+      "rows": 22,
+      "focus": "Reviewer",
+      "dialog": false,
+      "max": 3,
+      "gaps": []
+    },
+    {
+      "name": "Writer",
+      "rows": 22,
+      "focus": "Writer",
+      "dialog": false,
+      "max": 2.5,
+      "gaps": []
+    },
+    {
+      "name": "Ops",
+      "rows": 22,
+      "focus": "Ops",
+      "dialog": false,
+      "max": 2.96,
+      "gaps": []
+    },
+    {
+      "name": "Researcher",
+      "rows": 22,
+      "focus": "Researcher",
+      "dialog": false,
+      "max": 2.73,
+      "gaps": []
+    },
+    {
+      "name": "Support",
+      "rows": 22,
+      "focus": "Support",
+      "dialog": false,
+      "max": 2.31,
+      "gaps": []
+    },
+    {
+      "name": "Builder",
+      "rows": 23,
+      "focus": "Builder",
+      "dialog": false,
+      "max": 2.31,
+      "gaps": []
+    },
+    {
+      "name": "Show all",
+      "rows": 23,
+      "focus": "Show less",
+      "dialog": false,
+      "max": 2.31,
+      "gaps": []
+    },
+    {
+      "name": "Pause",
+      "rows": 23,
+      "focus": "Resume",
+      "dialog": false,
+      "max": 2.36,
+      "gaps": []
+    },
+    {
+      "name": "Resume",
+      "rows": 23,
+      "focus": "Pause",
+      "dialog": false,
+      "max": 2.36,
+      "gaps": []
+    },
+    {
+      "name": "resizeRight",
+      "rows": 23,
+      "focus": "Resize agent",
+      "dialog": false,
+      "max": 2.36,
+      "gaps": []
+    },
+    {
+      "name": "Home",
+      "rows": 23,
+      "focus": "Resize agent",
+      "dialog": false,
+      "max": 14.54,
+      "gaps": [
+        {
+          "row": 20,
+          "button": "Show less",
+          "delta": 14.54,
+          "publicBox": [
+            729.48,
+            407,
+            43.18,
+            13.66
+          ],
+          "localBox": [
+            729.76,
+            392.46,
+            43.43,
+            13.75
+          ]
+        },
+        {
+          "row": 21,
+          "button": "Skills",
+          "delta": 14.04,
+          "publicBox": [
+            844.12,
+            443.63,
+            34.36,
+            13.66
+          ],
+          "localBox": [
+            844.4,
+            429.59,
+            35.16,
+            13.75
+          ]
+        },
+        {
+          "row": 22,
+          "button": "Permissions",
+          "delta": 12.01,
+          "publicBox": [
+            819.55,
+            508.2,
+            58.93,
+            13.66
+          ],
+          "localBox": [
+            818.32,
+            496.19,
+            61.24,
+            13.75
+          ]
+        }
+      ]
+    },
+    {
+      "name": "End",
+      "rows": 23,
+      "focus": "Resize agent",
+      "dialog": false,
+      "max": 2.82,
+      "gaps": []
+    },
+    {
+      "name": "reset",
+      "rows": 23,
+      "focus": "Resize agent",
+      "dialog": false,
+      "max": 2.36,
+      "gaps": []
+    },
+    {
+      "name": "drag",
+      "rows": 23,
+      "focus": "Resize agent",
+      "dialog": false,
+      "max": 12.82,
+      "gaps": [
+        {
+          "row": 20,
+          "button": "Show less",
+          "delta": 10.29,
+          "publicBox": [
+            713.96,
+            382.17,
+            43.18,
+            13.66
+          ],
+          "localBox": [
+            714.24,
+            392.46,
+            43.43,
+            13.75
+          ]
+        },
+        {
+          "row": 21,
+          "button": "Skills",
+          "delta": 10.79,
+          "publicBox": [
+            844.12,
+            418.8,
+            34.36,
+            13.66
+          ],
+          "localBox": [
+            844.4,
+            429.59,
+            35.16,
+            13.75
+          ]
+        },
+        {
+          "row": 22,
+          "button": "Permissions",
+          "delta": 12.82,
+          "publicBox": [
+            819.55,
+            483.37,
+            58.93,
+            13.66
+          ],
+          "localBox": [
+            818.32,
+            496.19,
+            61.24,
+            13.75
+          ]
+        }
+      ]
+    },
+    {
+      "name": "resetAfterDrag",
+      "rows": 23,
+      "focus": "Resize agent",
+      "dialog": false,
+      "max": 2.36,
+      "gaps": []
+    },
+    {
+      "name": "Close agent",
+      "rows": 15,
+      "focus": null,
+      "dialog": false,
+      "max": 3.05,
+      "gaps": [
+        {
+          "row": 8,
+          "button": "New agent",
+          "delta": 3.05,
+          "publicBox": [
+            788.57,
+            11.8,
+            67.55,
+            17.38
+          ],
+          "localBox": [
+            791.62,
+            12.03,
+            67.31,
+            17.19
+          ]
+        }
+      ]
+    },
+    {
+      "name": "open",
+      "rows": 23,
+      "focus": null,
+      "dialog": false,
+      "max": 2.36,
+      "gaps": []
+    },
+    {
+      "name": "New agent",
+      "rows": 42,
+      "focus": "e.g. Scout",
+      "dialog": true,
+      "max": 2.36,
+      "gaps": []
+    },
+    {
+      "name": "Escape",
+      "rows": 23,
+      "focus": "New agent",
+      "dialog": false,
+      "max": 2.36,
+      "gaps": []
+    },
+    {
+      "name": "reopen",
+      "rows": 42,
+      "focus": "e.g. Scout",
+      "dialog": true,
+      "max": 2.36,
+      "gaps": []
+    },
+    {
+      "name": "name",
+      "rows": 42,
+      "focus": "e.g. Scout",
+      "dialog": true,
+      "max": 2.36,
+      "gaps": []
+    },
+    {
+      "name": "job",
+      "rows": 42,
+      "focus": "e.g. Finds leads that look like our best customers",
+      "dialog": true,
+      "max": 2.36,
+      "gaps": []
+    },
+    {
+      "name": "Enter",
+      "rows": 42,
+      "focus": "e.g. Scout",
+      "dialog": true,
+      "max": 2.36,
+      "gaps": []
+    },
+    {
+      "name": "choice0",
+      "rows": 42,
+      "focus": "Grok 5",
+      "dialog": true,
+      "max": 2.36,
+      "gaps": []
+    },
+    {
+      "name": "choice1",
+      "rows": 42,
+      "focus": "#e8b000",
+      "dialog": true,
+      "max": 2.36,
+      "gaps": []
+    },
+    {
+      "name": "Create agent",
+      "rows": 21,
+      "focus": null,
+      "dialog": false,
+      "max": 1.64,
+      "gaps": []
+    }
+  ]
+}

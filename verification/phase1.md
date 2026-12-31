@@ -58,3 +58,5 @@ PNG 및 상세 기록은 artifacts/followup/에 생긴다. 검토한 결과는 `
 [9ab4009 온보딩](onboarding/README.md)과 [6c07b84 Assistant Home](assistant-home/README.md)의 본문·입력·메뉴·진행 상태를 재검했다. [온보딩 독립 검수](onboarding/audit.md) 및 [Assistant Home 독립 검수](home-audit.md)에 따라 #236, #248~251을 B로 변경했다. 화면 11/69개, 전체 17/266개가 B 이상이며 249개가 미달 또는 미검증이다.
 
 [설정 9개](settings/README.md)의 141개 동작 관찰값, 178개 위치, 36개 효과와 메뉴 81개를 확인했다. 18bdaf7의 검사 결과와 [독립 검수](settings/audit.md) 및 [보안 화면 검수](settings/security-audit.md)에 따라 #256~264를 B로 변경했다. 화면 20/69개, 전체 26/266개가 B 이상이다. 240개가 미달 또는 미검증이다.
+
+[에이전트 목록 검수](agents/audit.md)에서 #225의 신규 생성, 카드 선택, 상태 변경, 패널 크기와 키보드 동작을 재검했다. 1a6c0a5에서 [35시점과 요소 908개](agents/results.json)를 비교했다. 기본 화면의 최대 위치·크기 차이는 2.31px이고 네 가지 효과의 지속 시간은 일치했다. 폭을 바꾸면 줄바꿈 차이가 남아 B로 기록했다. 화면 21/69개, 전체 27/266개가 B 이상이다. 239개가 미달 또는 미검증이다.
