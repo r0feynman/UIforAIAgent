@@ -175,7 +175,7 @@ const trends = [
     { name: "rank tracker", num: "27.5k", up: false, delta: "1.1k" },
   ],
 ];
-function Group({
+export function Group({
   name,
   values,
   index,
@@ -219,7 +219,14 @@ function Group({
     </div>
   );
 }
-function Popup({ name, items, selected = null, action, width, children }) {
+export function Popup({
+  name,
+  items,
+  selected = null,
+  action,
+  width,
+  children,
+}) {
   const [idx, focus] = useState(-1),
     open = idx >= 0,
     wrap = useRef(null),
@@ -294,7 +301,7 @@ function Popup({ name, items, selected = null, action, width, children }) {
     </div>
   );
 }
-function useNotice() {
+export function useNotice() {
   const [msg, notify] = useState(null);
   useEffect(() => {
     const t = setTimeout(() => notify(null), 2300);
@@ -661,14 +668,19 @@ export function PromptExplorer({ G }) {
     [active, select] = useState(-1),
     [open, show] = useState(false),
     [analysis, result] = useState([]),
-    field = useRef(null),
+    [line, currentLine] = useState(0),
     id = useId();
   const [notify, status] = useNotice(),
-    query = input.toLowerCase().trim();
+    linesOfInput = input.split("\n"),
+    query = (linesOfInput[line] ?? "").toLowerCase().trim();
+  const complete = (term) =>
+    analyse(
+      linesOfInput
+        .map((value, index) => (index === line ? term : value))
+        .join("\n"),
+    );
   const matches = (
-    !mode && !bulk && query
-      ? searchData.filter((x) => x.name.includes(query))
-      : []
+    !mode && query ? searchData.filter((x) => x.name.includes(query)) : []
   )
     .sort(
       (a, b) =>
@@ -702,9 +714,14 @@ export function PromptExplorer({ G }) {
       e.stopPropagation();
       return;
     }
-    if (e.key === "Enter" && !e.shiftKey && (!bulk || e.ctrlKey || e.metaKey)) {
+    if (
+      e.key === "Enter" &&
+      !e.shiftKey &&
+      (!bulk || visible || e.ctrlKey || e.metaKey)
+    ) {
       e.preventDefault();
-      analyse(visible && active >= 0 ? matches[active].name : input);
+      if (visible && active >= 0) complete(matches[active].name);
+      else analyse(input);
       return;
     }
     if ((e.key === "ArrowDown" || e.key === "ArrowUp") && matches.length) {
@@ -744,7 +761,13 @@ export function PromptExplorer({ G }) {
               : "A prompt or keyword"}
         </span>
         <textarea
-          ref={field}
+          onSelect={(e) =>
+            currentLine(
+              e.currentTarget.value
+                .slice(0, e.currentTarget.selectionStart)
+                .split("\n").length - 1,
+            )
+          }
           role="combobox"
           aria-labelledby={id + "label"}
           aria-controls={visible ? id : undefined}
@@ -762,11 +785,18 @@ export function PromptExplorer({ G }) {
           value={input}
           onChange={(e) => {
             write(e.target.value);
+            currentLine(
+              e.target.value.slice(0, e.target.selectionStart).split("\n")
+                .length - 1,
+            );
             select(0);
             show(true);
           }}
           onKeyDown={keys}
-          onFocus={() => {show(true);select(0)}}
+          onFocus={() => {
+            show(true);
+            select(0);
+          }}
           onBlur={() => {
             show(false);
             select(-1);
@@ -822,7 +852,7 @@ export function PromptExplorer({ G }) {
                 aria-selected={active === j}
                 onMouseEnter={() => select(j)}
                 onMouseDown={(e) => e.preventDefault()}
-                onClick={() => analyse(m.name)}
+                onClick={() => complete(m.name)}
               >
                 <span>{m.name}</span>
                 <span>{m.num}</span>
