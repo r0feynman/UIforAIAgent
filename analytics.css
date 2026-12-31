@@ -1,0 +1,359 @@
+.xu .anCard {
+  margin: auto;
+  position: relative;
+  background: var(--card);
+  border-radius: 11px;
+  box-shadow:
+    0 0 0 1px #8882,
+    0 1px 2px #0001;
+  font: 400 12px/16px Inter;
+  color: var(--ink);
+  padding: 16px;
+  letter-spacing: 0;
+}
+.xu .anCard > div:first-child {
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 500;
+  gap: 10px;
+}
+.anPlot {
+  position: absolute;
+  color: #888;
+  font-size: 11px;
+  line-height: 14px;
+}
+.anPlot:focus-visible,
+.anRange:focus-visible {
+  outline: 2px solid #498cfd;
+  outline-offset: 2px;
+  border-radius: 5px;
+}
+.anGrid {
+  position: absolute;
+  width: 100%;
+  border-top: 1px solid #8882;
+}
+.anGrid span {
+  position: absolute;
+  right: calc(100% + 10px);
+  top: -8px;
+}
+.anAxis {
+  display: flex;
+  position: absolute;
+  top: calc(100% + 10px);
+  width: 100%;
+  justify-content: space-between;
+  white-space: nowrap;
+}
+.anRevenue {
+  width: 440px;
+  height: 293px;
+}
+.anRevenue .anTotal {
+  font: 500 24px/30px Inter;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 9px;
+}
+.anTotal span,
+.anMeter .anLive {
+  font: 500 12px/20px Inter;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: #00bb5810;
+  color: #00984a;
+}
+.anRevenue .anPlot {
+  top: 96px;
+  left: 46px;
+  width: 378px;
+  height: 124px;
+}
+.xu .anRevenue svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.anRevenue polyline {
+  stroke-dasharray: 1;
+  animation: anDraw 1100ms ease both;
+}
+@keyframes anDraw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+.anRevenue footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  border-top: 1px solid #8882;
+  padding: 10px 16px;
+  color: #888;
+}
+.xu .anTip {
+  position: absolute;
+  top: -8px;
+  z-index: 2;
+  width: 157px;
+  border-radius: 10px;
+  padding: 8px 10px;
+  background: var(--card);
+  box-shadow:
+    0 0 0 1px #8882,
+    0 4px 15px #0001;
+  font: 400 12px/20px Inter;
+  color: var(--ink);
+  pointer-events: none;
+  transition: opacity 0.14s;
+}
+.anTip > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.anTip > div:first-child {
+  font-weight: 500;
+  border-bottom: 1px solid #8883;
+  padding-bottom: 3px;
+  margin-bottom: 4px;
+}
+.anTip span,
+.anTip u {
+  margin-left: auto;
+}
+.anTip i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+.anMeter {
+  width: 520px;
+  height: 298px;
+}
+.anMeter .anLive {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #ff3188;
+  background: #ff32881a;
+  font-weight: 400;
+}
+.anLive:before {
+  content: "";
+  border: 1.5px solid #ff318832;
+  border-bottom-color: currentColor;
+  border-radius: 50%;
+  width: 9px;
+  height: 9px;
+  animation: anSpin 0.9s linear infinite;
+}
+@keyframes anSpin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.anMetrics {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #666;
+  margin-top: 12px;
+}
+.anMetrics strong {
+  font: 500 15px/20px Inter;
+  color: var(--ink);
+  margin-right: 14px;
+}
+.anMeter .anPlot {
+  top: 92px;
+  left: 52px;
+  width: 452px;
+  height: 168px;
+}
+.anMeter .anGrid {
+  border-top: 1px dashed #8884;
+}
+.anMeter .anGrid span {
+  right: calc(100% + 12px);
+}
+.anMeter .anAxis {
+  padding: 0 80px;
+}
+.anBar,
+.anRange > span {
+  position: absolute;
+  bottom: 0;
+  width: 11px;
+  border-radius: 3px;
+  transition:
+    height 0.6s,
+    opacity 0.15s;
+  transform-origin: bottom;
+  animation: anRise 900ms both;
+}
+@keyframes anRise {
+  from {
+    transform: scaleY(0);
+  }
+}
+.xu .anMeter .anTip {
+  width: 212px;
+  height: 136px;
+  top: 16px;
+  background: #1d1d1d;
+  color: #ccc;
+  font: 400 11px/19px Inter;
+}
+.anMeter .anTip span {
+  margin-left: 4px;
+  color: white;
+  font-weight: 500;
+}
+.anMeter .anTip em {
+  font-style: normal;
+  color: #aaa;
+}
+.anMeter u {
+  border-radius: 4px;
+  width: 36px;
+  height: 4px;
+  background: #fff2;
+}
+.anMeter u i {
+  height: 4px;
+  background: #dfdcf0;
+}
+.anMeter b {
+  text-align: center;
+  width: 14px;
+}
+.xu .anLatency {
+  width: 498px;
+  height: 200px;
+  background: #8881;
+  padding: 0;
+  color: #888;
+}
+.xu .anLatency > div:first-child {
+  height: 49px;
+  padding: 0 11px 0 13px;
+  color: var(--ink);
+  font-size: 14px;
+}
+.anLatency button,
+.anLatency b,
+.anLatency section > div:first-child > span {
+  border: none;
+  border-radius: 7px;
+  background: var(--card);
+  box-shadow:
+    0 1px 2px #0001,
+    0 0 0 1px #8881;
+  height: 28px;
+  padding: 0 9px;
+  font: inherit;
+}
+.anLatency b {
+  color: #ff3288;
+  display: grid;
+  width: 28px;
+  place-items: center;
+  padding: 0;
+}
+.anLatency button {
+  width: 71px;
+  cursor: pointer;
+  margin-left: auto;
+  color: inherit;
+  transition: background-color 0.15s;
+}
+.anLatency button:hover {
+  background: #8881;
+}
+.anLatency button:active {
+  transform: scale(0.96);
+}
+.anLatency button span {
+  color: #aaa;
+  margin-left: 2px;
+}
+.anLatency section {
+  display: flex;
+  width: 496px;
+  height: 150px;
+  margin: auto;
+  background: var(--card);
+  box-shadow: 0 1px 3px #0001;
+  border-radius: 11px;
+}
+.anLatency section > div:first-child {
+  width: 198px;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+  padding-left: 18px;
+}
+.anLatency strong {
+  font: 500 18px/26px Inter;
+  color: var(--ink);
+  margin: 10px 0 1px;
+}
+.anLatency section > div:first-child > span {
+  height: 22px;
+  line-height: 22px;
+  font-size: 11px;
+  color: var(--ink);
+}
+.anLatency em {
+  font-style: normal;
+  color: #ff3288;
+}
+.anRange {
+  position: relative;
+  width: 298px;
+  border-left: 1px solid #8881;
+}
+.anRange:before {
+  position: absolute;
+  content: "";
+  top: 51px;
+  height: 1px;
+  background: #ff328852;
+  left: 15px;
+  right: 14px;
+}
+.anRange > span {
+  width: 6px;
+  bottom: auto;
+  animation-duration: 520ms;
+  cursor: crosshair;
+}
+.anRange small {
+  position: absolute;
+  bottom: 15px;
+  font: 400 11px/14px Inter;
+}
+.xu .anRange .anTip {
+  width: 116px;
+  top: 2px;
+  line-height: 18px;
+}
+.anRange .anTip > div:first-child {
+  white-space: nowrap;
+  border: none;
+  margin: 0;
+  padding: 0;
+  font-weight: 400;
+}

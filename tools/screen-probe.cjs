@@ -48,7 +48,10 @@ async function probe(browser, id, steps, remote, folder) {
       by = (role, name) =>
         el.getByRole(role, { name, exact: typeof name === "string" }).first(),
       btn = (n) => by("button", n);
-    await el.locator("button").first().waitFor({ state: "attached" });
+    await el
+      .locator("button,[role=group],[role=status]")
+      .first()
+      .waitFor({ state: "attached" });
     await el.evaluate(async (e) => {
       await document.fonts.ready;
       e.scrollIntoView({ block: "center", behavior: "instant" });
