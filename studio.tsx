@@ -23324,6 +23324,7 @@ import { Settings } from "./settings";
 import { BrandRegions, PromptExplorer } from "./insights";
 import { Revenue, SalesCRM } from "./revenue-crm";
 import { AgentHQ,Usage,ModelUsage as AgentModelUsage } from "./agent-dashboards";
+import { AgentControls } from "./agent-controls";
 function Config({ i }) {
   if (i === 263) return <SecuritySettings />;
   return <Settings key={i} i={i} G={G} />;
@@ -23749,6 +23750,12 @@ function Screen({ i }) {
         />
       </R>
     );
+  if ([205,212,217].includes(i) && page===i){
+    return <R c={"xdesktop acShell sharedShell layout"+i+(theme===2?" insideDark":theme===1?" insideLight":"")} onKeyDown={e=>{if(e.key==="Escape")e.stopPropagation()}}>
+      <WorkspaceRail i={i} page={page} narrow={narrow} N={N} theme={theme} Theme={Theme} P={P}/>
+      <AgentControls id={i} G={G} Resize={ResizeHandle} visit={n=>document.querySelector(".detail .acShell")?window.dispatchEvent(new CustomEvent("gallery:navigate",{detail:n})):P(n)}/>
+    </R>
+  }
   if ([198, 204, 223].includes(i) && page === i) {
     const Body = i === 198 ? Activity : i === 204 ? Executions : Workload;
     return (

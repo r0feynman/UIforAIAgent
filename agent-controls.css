@@ -1,0 +1,943 @@
+.xu .xdesktop.acShell {
+  position: relative;
+  gap: 0;
+}
+.xu .xdesktop .acPane {
+  flex: 1;
+  min-width: 0;
+  & .agSpendMain {
+    overflow: hidden;
+    position: relative;
+  }
+  & .agSpendMain > .insBar > b {
+    margin-right: auto;
+  }
+  & .agSpendMain > .insBar > button {
+    margin: 0;
+  }
+  & .agSpendMain > .insBar > button.insOutline {
+    width: 85px;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  & .agSpendMain > .insBar > label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 8px;
+    width: 198px;
+    height: 25px;
+    border-radius: 5px;
+    background: #8881;
+  }
+  & .agSpendMain > .insBar input {
+    font: inherit;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    min-width: 0;
+    flex: 1;
+    padding: 0;
+    outline: none;
+  }
+  & .acLive {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    pointer-events: none;
+  }
+  & b {
+    color: var(--ink);
+  }
+  & small {
+    color: var(--muted);
+    display: block;
+    font-size: 10.5px;
+  }
+  & .acScroll {
+    flex: 1;
+    overflow: auto;
+    scrollbar-width: none;
+    min-height: 0;
+  }
+  & .acBody {
+    flex: 1;
+    background: var(--card);
+    box-shadow: 0 0 0 1px #8882;
+    border-radius: 10px;
+    overflow: auto;
+    scrollbar-width: none;
+    padding: 13px 13px;
+    min-height: 0;
+    color: var(--ink);
+  }
+  & [role="tabpanel"] {
+    min-height: 100%;
+    font-size: 11.5px;
+    animation: secReveal 0.2s;
+  }
+  & .acBrand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+  & .acBrand b {
+    font-size: 13.5px;
+  }
+  & .acBrand small {
+    font-size: 11px;
+    margin-top: 2px;
+  }
+  & .acLogo,
+  & .acGlyph {
+    display: inline-grid;
+    place-items: center;
+    border-radius: 5px;
+    box-shadow: 0 0 0 1px #8881;
+    flex: none;
+    font-weight: 700;
+  }
+  & .logo2 {
+    background: #202020;
+  }
+  & .logo4 {
+    background: #635aff;
+    color: white;
+    font-size: 1.5em;
+  }
+  & [role="tab"] .logo4 {
+    font-size: 11px;
+  }
+  & .acCard {
+    border-radius: 9px;
+    box-shadow:
+      0 0 0 1px #8882,
+      0 2px 3px #8881;
+    background: var(--card);
+    color: var(--ink);
+  }
+  & h4 {
+    font:
+      500 11px/16px Inter,
+      sans-serif;
+    margin: 22px 0 9px;
+    color: var(--muted);
+  }
+  & h4 small {
+    font-weight: 400;
+    margin-top: 2px;
+  }
+  & .acPerms {
+    width: min(570px, 93%);
+    margin: auto;
+    padding: 20px 0 26px;
+  }
+  & .acPerms h4:first-of-type {
+    margin-top: 18px;
+  }
+  & .acModes {
+    padding: 5px;
+    height: 155px;
+  }
+  & .acModes [role="radiogroup"] {
+    height: 90px;
+    padding: 3px;
+    background: #8881;
+    border-radius: 8px;
+  }
+  & .acModes [role="radio"] {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 10px;
+    align-items: start;
+    text-align: left;
+    white-space: normal;
+    gap: 7px;
+  }
+  & .acModes [role="radio"] svg {
+    flex: none;
+  }
+  & .acModes [role="radio"] small {
+    margin-top: 3px;
+    font-weight: 400;
+  }
+  & .acModes [role="radio"][aria-checked="true"] {
+    background: var(--card);
+    box-shadow: var(--sh);
+  }
+  & .acModes > div + div {
+    margin: 15px 8px;
+    color: var(--muted);
+  }
+  & .acScore {
+    display: flex;
+    gap: 2px;
+    width: 32px;
+    margin-left: auto;
+  }
+  & .acScore.top {
+    margin: 9px 0;
+    width: 100%;
+    height: 4px;
+  }
+  & .acScore i {
+    background: #1996ff;
+    height: 4px;
+    border-radius: 2px;
+  }
+  & .acScore i:nth-child(2) {
+    background: #fbb200;
+  }
+  & .acScore i:nth-child(3) {
+    background: #ccc;
+  }
+  & .acAppList {
+    padding: 4px;
+  }
+  & .acAppList button,
+  .acRed > div {
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    width: 100%;
+    height: 46.8px;
+    gap: 10px;
+    text-align: left;
+    padding: 0 8px;
+    border-bottom: 1px solid #8881;
+  }
+  & .acAppList button > small {
+    white-space: nowrap;
+    font-size: 10px;
+  }
+  & .acRed {
+    padding: 4px;
+  }
+  & .acBody > .acBrand {
+    padding: 5px 4px;
+  }
+  & .acBody > div > section > header {
+    margin: 15px 3px 6px;
+    color: var(--muted);
+    height: 30px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  & .acPolicy {
+    border-bottom: 1px solid #8881;
+    min-height: 47px;
+    padding: 6px 5px 6px 11px;
+  }
+  & .acPolicy > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 34px;
+  }
+  & .acPolicy .acMoney {
+    font-size: 10.5px;
+    min-height: 21px;
+    color: var(--muted);
+    padding-left: 22px;
+    gap: 5px;
+  }
+  & .acMoney > div {
+    height: 22px;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    box-shadow: 0 0 0 1px #8883;
+    border-radius: 5px;
+    padding: 0 7px 0 12px;
+  }
+  & .acMoney input {
+    width: 24px;
+    text-align: right;
+    font: inherit;
+    color: var(--ink);
+    height: 17px;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+    background: none;
+  }
+  & .insPopup {
+    margin-left: auto;
+  }
+  & .insPopup > button.insOutline {
+    color: var(--muted);
+    box-shadow: none;
+    font-size: 11px;
+  }
+  & .insPopup [role="menu"] {
+    min-width: 276px;
+    left: auto;
+    right: 0;
+    top: calc(100% + 3px);
+  }
+  & .acRed .insPopup [role="menu"] {
+    top: auto;
+    bottom: 100%;
+  }
+  & .insPopup [role="menu"] button {
+    white-space: normal;
+  }
+  & .acDot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #1495ff;
+  }
+  & .acDot.c1 {
+    background: #eba400;
+  }
+  & .acDot.c2 {
+    background: #ccc;
+  }
+  & .acDot.c3 {
+    background: linear-gradient(90deg, #1495ff 50%, #fabb00 50%);
+  }
+  & .acHistory {
+    padding: 8px 10px;
+    border-bottom: 1px solid #8881;
+  }
+  & .acHistory > span {
+    float: right;
+    background: #8881;
+    color: var(--muted);
+    padding: 2px 5px;
+    font-size: 9px;
+  }
+  & .acScroll > [role="tablist"] {
+    margin: 13px 15px 0;
+    padding: 0 15px;
+    gap: 3px;
+    height: 32px;
+  }
+  & .acScroll [aria-selected="true"] {
+    color: var(--ink);
+    background: #8882;
+    font-weight: 500;
+  }
+  & .acGrid {
+    margin: 14px 30px 25px;
+  }
+  & .acGrid header {
+    display: flex;
+    gap: 8px;
+    color: var(--ink);
+    height: 18px;
+    align-items: center;
+    font-weight: 500;
+  }
+  & .acCards {
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  & .acCards > div {
+    position: relative;
+  }
+  & .acCards > div > button:first-child {
+    height: 106px;
+    width: 100%;
+    box-shadow: 0 0 0 1px #8882;
+    display: flex;
+    flex-direction: column;
+    border-radius: 10px;
+    padding: 11px 12px;
+    align-items: start;
+    white-space: normal;
+    text-align: left;
+  }
+  & .acCards b {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+  }
+  & .acCards small {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    margin-top: auto;
+  }
+  & .acCards small span {
+    background: #8881;
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-right: auto;
+  }
+  & .acCards .acOff {
+    opacity: 0.48;
+  }
+  & .acCards > div > button + button {
+    position: absolute;
+    right: 10px;
+    top: 11px;
+    width: 21px;
+    height: 21px;
+  }
+  & .acCards > div > button[role="switch"] {
+    height: 14.5px;
+    top: 14.5px;
+    right: 11px;
+    width: 23.5px;
+    background: #ccc;
+    border-radius: 10px;
+  }
+  & .acCards [role="switch"] i {
+    display: block;
+    position: absolute;
+    left: 2px;
+    width: 11px;
+    height: 11px;
+    background: white;
+    border-radius: 100%;
+    transition: transform 0.2s;
+  }
+  & .acCards [role="switch"][aria-checked="true"] {
+    background: #1496ff;
+  }
+  & .acCards [role="switch"][aria-checked="true"] i {
+    transform: translateX(9px);
+  }
+  & .acEmpty {
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    padding: 65px;
+  }
+  & .acSkillInfo {
+    padding: 7px;
+    color: var(--muted);
+  }
+  & .acSkillInfo > .acBrand {
+    margin-bottom: 14px;
+  }
+  & .acActions {
+    display: flex;
+    gap: 6px;
+    margin: 13px 0;
+  }
+  & .acActions button {
+    width: 80px;
+  }
+  & .acActions button:first-child {
+    width: 74px;
+    color: var(--ink);
+  }
+  & .acActions button i {
+    height: 6px;
+    width: 6px;
+    background: #1596ff;
+    border-radius: 50%;
+  }
+  & .acSkillInfo h4 span,
+  .acAxis span,
+  .acPast small,
+  .acNeeds button {
+    float: right;
+  }
+  & .acBars {
+    display: flex;
+    height: 67px;
+    align-items: end;
+    justify-content: space-between;
+    padding-right: 4px;
+    background: repeating-linear-gradient(
+      0deg,
+      #8881 0 1px,
+      transparent 1px 33px
+    );
+  }
+  & .acBars small {
+    line-height: 32px;
+    margin-bottom: -16px;
+  }
+  & .acBars i {
+    width: 8px;
+    border-radius: 3px 3px 0 0;
+    animation: secReveal 0.36s;
+  }
+  & .acAxis {
+    font-size: 10px;
+    margin: 6px 4px 0 23px;
+  }
+  & .acSkillBox {
+    padding: 7px 13px;
+    border-radius: 9px;
+    background: #8881;
+  }
+  & .acSkillBox div {
+    line-height: 25px;
+    min-height: 25px;
+  }
+  & .acSkillBox i {
+    display: inline-grid;
+    place-content: center;
+    font:
+      10px Inter,
+      sans-serif;
+    width: 16px;
+    height: 16px;
+    background: var(--card);
+    border-radius: 50%;
+    margin-right: 7px;
+  }
+  & .acNeeds button {
+    width: 86px;
+    height: 22px;
+  }
+  & .acNeeds span {
+    display: inline-block;
+    box-shadow: 0 0 0 1px #8882;
+    padding: 3px 6px;
+    border-radius: 4px;
+    font-size: 10.5px;
+  }
+  & .acPast {
+    height: 26px;
+  }
+  & .agSpendMain > .insBar > button.acLiveBtn {
+    width: 50px;
+  }
+  & .acLiveBtn i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #0aa753;
+    box-shadow: 0 0 0 4px #00bf551c;
+  }
+  & .acRules {
+    padding: 7px 18px;
+  }
+  & .acRules > div:first-child {
+    padding: 0 9px;
+  }
+  & .acRules > div:first-child > button {
+    float: right;
+    height: 18px;
+    width: 72px;
+    background: #ff98001a;
+    color: #dc7300;
+    font-size: 10px;
+  }
+  & .acMeter {
+    display: flex;
+    gap: 2px;
+    margin: 10px 9px;
+    height: 5px;
+  }
+  & .acMeter i,
+  .acLegend i {
+    background: #8883;
+    display: block;
+    border-radius: 2px;
+  }
+  & .acMeter i:nth-child(2),
+  .acLegend span:nth-child(2) i {
+    background: #8886;
+  }
+  & .acMeter i:nth-child(3),
+  .acLegend span:nth-child(3) i {
+    background: #999;
+  }
+  & .acMeter i:nth-child(4),
+  .acLegend span:nth-child(4) i {
+    background: #ffae00;
+  }
+  & .acMeter i:nth-child(5),
+  .acLegend span:nth-child(5) i {
+    background: #f43;
+  }
+  & .acLegend {
+    margin: 0 9px;
+    display: flex;
+    gap: 15px;
+    font-size: 10.5px;
+  }
+  & .acLegend span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  & .acLegend i {
+    width: 6px;
+    height: 6px;
+  }
+  & .acRules .acColumns {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 39% 13% 24% 14% 10%;
+    padding: 0 9px;
+    gap: 0;
+    width: calc(100% - 51px);
+    text-align: left;
+  }
+  & .acRules header {
+    margin-top: 17px;
+    height: 30px;
+    font-size: 10px;
+  }
+  & .acRule {
+    height: 50.6px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #8881;
+    border-radius: 9px;
+  }
+  & .acRule.chosen {
+    background: #8881;
+  }
+  & .acRule .acColumns {
+    height: 100%;
+  }
+  & .acColumns > div {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  & .acColumns > div:first-child > div {
+    min-width: 0;
+    padding-right: 9px;
+  }
+  & .acColumns svg {
+    flex: none;
+  }
+  & .acColumns small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--muted);
+  }
+  & .acColumns > div:nth-child(2) {
+    gap: 1px;
+  }
+  & .acDots {
+    background: repeating-linear-gradient(
+      90deg,
+      #8881 0 calc(25% - 1px),
+      #8883 calc(25% - 1px) 25%
+    );
+    height: 15px;
+    position: relative;
+  }
+  & .acDots i {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    transition: left 1s linear;
+  }
+  & .acColumns > span:nth-child(4) {
+    text-align: right;
+    padding-right: 15px;
+  }
+  & .acTag {
+    justify-self: start;
+    font-size: 10px;
+    padding: 1px 6px;
+    background: #8881;
+    border-radius: 5px;
+  }
+  & .acTag.Block {
+    color: #f43;
+    background: #f431;
+  }
+  & .acTag.Ask {
+    color: #d86b00;
+    background: #fa01;
+  }
+  & .acSwitch {
+    position: relative;
+    display: block;
+    width: 23px;
+    height: 17px;
+    margin-left: auto;
+    margin-right: 13px;
+  }
+  & .acSwitch input {
+    position: absolute;
+    inset: -6px;
+    appearance: none;
+    cursor: pointer;
+    margin: 0;
+    width: 35px;
+    height: 29px;
+    box-shadow: none;
+    background: none;
+    border: 0;
+  }
+  & .acSwitch i {
+    pointer-events: none;
+    display: block;
+    background: #ccc;
+    border-radius: 12px;
+    width: 23px;
+    height: 15px;
+    padding: 2px;
+  }
+  & .acSwitch i:after {
+    content: "";
+    display: block;
+    background: var(--card);
+    height: 11px;
+    width: 11px;
+    border-radius: 50%;
+    transition: transform 0.15s;
+  }
+  & .acSwitch input:checked + i {
+    background: var(--ink);
+  }
+  & .acSwitch input:checked + i:after {
+    transform: translateX(8px);
+  }
+  & .acRuleInfo {
+    padding: 7px;
+  }
+  & .acRuleInfo .acBrand {
+    align-items: start;
+    height: 67px;
+  }
+  & .acRuleInfo .acBrand > b,
+  .acRuleInfo .acBrand b {
+    font-size: 12px;
+  }
+  & .acRuleInfo .acBrand > div {
+    width: 175px;
+  }
+  & .acRuleInfo .acBrand .acSwitch {
+    margin-right: 0;
+  }
+  & .acDefs > div {
+    min-height: 25px;
+    display: grid;
+    grid-template-columns: 58px auto;
+  }
+  & .acDefs code {
+    background: #8881;
+    padding: 3px 5px;
+    border-radius: 4px;
+    font-size: 10.5px;
+  }
+  & .acRuleInfo [role="radiogroup"] {
+    margin-top: 14px;
+  }
+  & .acRuleInfo [role="radio"] {
+    flex: 1;
+  }
+  & .acRefund {
+    padding: 10px;
+    height: 106px;
+    background: #ffa20022;
+    border-radius: 8px;
+    margin-top: 20px;
+  }
+  & .acRefund > small {
+    color: #df7600;
+    margin-bottom: 7px;
+  }
+  & .acRefund footer {
+    display: flex;
+    justify-content: end;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  & .acRefund button {
+    background: var(--card);
+    width: 52px;
+    height: 23.5px;
+  }
+  & .acRefund button + button {
+    background: var(--ink);
+    color: var(--card);
+    width: 80px;
+  }
+  & .acExample {
+    margin: 21px 0 9px;
+    height: 17px;
+    color: var(--muted);
+    font-size: 11px;
+  }
+  & .acExample button {
+    float: right;
+    height: 17px;
+    width: 86px;
+  }
+  & .acRuleInfo textarea {
+    width: 100%;
+    min-height: 51px;
+    background: none;
+    border: 1px solid #8884;
+    padding: 8px;
+    border-radius: 8px;
+    box-shadow: none;
+    font: inherit;
+    color: inherit;
+  }
+  & .acCatch {
+    padding-left: 20px;
+    margin: 14px 0;
+    position: relative;
+  }
+  & .acCatch:before {
+    content: "⠿";
+    position: absolute;
+    left: 2px;
+    color: #0ba;
+  }
+  & .acCatch small {
+    float: right;
+    color: #099244;
+  }
+  & .acCatch span {
+    color: var(--muted);
+    font-size: 10px;
+  }
+}
+.xu .acShell .acShade {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  display: grid;
+  place-items: center;
+  background: #0003;
+  color: var(--ink);
+  font:
+    12px/1.45 Inter,
+    sans-serif;
+  & [role="dialog"] {
+    width: 432px;
+    background: var(--card);
+    padding: 18px;
+    border-radius: 13px;
+    box-shadow: 0 12px 42px #0002;
+    animation: secReveal 0.22s;
+  }
+  & header,
+  & footer,
+  & button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  & footer {
+    justify-content: end;
+    margin-top: 15px;
+  }
+  & header b {
+    margin-right: auto;
+  }
+  & .acChoice {
+    display: flex;
+    width: 100%;
+    padding: 10px;
+    text-align: left;
+    justify-content: start;
+    margin-top: 6px;
+    background: none;
+    border: 0;
+  }
+  & small {
+    display: block;
+    color: var(--muted);
+  }
+  & label {
+    display: block;
+    margin-top: 14px;
+  }
+  & input,
+  & textarea {
+    width: 100%;
+    padding: 10px;
+    display: block;
+    border-radius: 8px;
+    border: 1px solid #8884;
+    font: inherit;
+    margin: 6px 0 12px;
+  }
+  & .acFile {
+    padding: 22px;
+    text-align: center;
+    border: 1px dashed #8886;
+  }
+  & [role="radiogroup"] {
+    display: flex;
+    gap: 4px;
+  }
+}
+.xu .xdesktop .acPane {
+  & .agSpendMain > .insBar {
+    padding-right: 9px;
+  }
+  & .agSpendMain > .insBar > label {
+    width: 201px;
+  }
+  & .agSpendMain > .insBar input {
+    height: 25px;
+  }
+  & .acLive {
+    min-width: 1px;
+    padding: 0;
+  }
+  & .acSwitch {
+    cursor: pointer;
+  }
+  & .acSwitch input {
+    opacity: 0;
+  }
+  & .acSwitch:focus-within i {
+    outline: 2px solid var(--blue);
+  }
+  & .acExample button {
+    margin-right: -4px;
+  }
+  & .acRefund footer {
+    margin-top: 12px;
+  }
+  & .acRed > div {
+    height: 43.35px;
+    padding-right: 2px;
+  }
+  & .acBody > div > section > header {
+    margin-top: 17px;
+    margin-right: 0;
+  }
+  & .acPolicy {
+    padding-right: 1px;
+  }
+  & .acBody > .acBrand {
+    padding-top: 6px;
+  }
+  & .acSkillInfo h4 {
+    margin-top: 27px;
+  }
+  & .acSkillBox {
+    padding: 9px 13px;
+  }
+  & .acNeeds button {
+    margin-right: -6px;
+  }
+  & .logo4:before {
+    content: "S";
+  }
+}
+.xu .xdesktop .acPane {
+  & .acPolicy .acMoney {
+    margin-top: -5px;
+  }
+  & .acSkillInfo h4 {
+    margin-top: 25px;
+  }
+  & .acPast {
+    height: 29px;
+  }
+}

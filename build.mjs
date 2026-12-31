@@ -46,6 +46,7 @@ write(
     ') format("woff2");font-weight:100 900}' +
     read("gallery.css", "utf8") +
     read("agent-dashboards.css", "utf8") +
+    read("agent-controls.css", "utf8") +
     read("chat-workspace.css", "utf8") +
     read("agent-runs.css", "utf8") +
     read("inspectors.css", "utf8") +
