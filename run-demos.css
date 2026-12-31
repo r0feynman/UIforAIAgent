@@ -1,0 +1,479 @@
+.runDemo {
+  font: 400 13px/18px Inter;
+  color: var(--ink);
+  letter-spacing: 0;
+  --rdLine: #82828226;
+  --rdDim: #919191;
+  --rdBlue: #2678ff;
+}
+.runDemo :where(section) {
+  margin: auto;
+}
+.runDemo button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.runDemo button:hover {
+  background: #8881;
+}
+.runDemo b {
+  font-weight: 500;
+  color: var(--ink);
+}
+.runDemo small {
+  display: block;
+  color: var(--rdDim);
+  font-size: 12px;
+  line-height: 18px;
+}
+.runDemo em {
+  font: 500 11px/16px Inter;
+  padding: 0 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #388aff1e;
+  color: #146ce3;
+  border-radius: 5px;
+}
+.rdBox,
+.rdMark {
+  border-radius: 16px;
+  box-shadow:
+    0 0 0 1px #8882,
+    0 1px 3px #0001;
+  background: var(--card);
+}
+.rdLaunch {
+  width: 380px;
+  overflow: hidden;
+}
+.rdLaunch header {
+  height: 60px;
+  padding: 13px 14px 0;
+  border-bottom: 1px solid var(--rdLine);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.rdLaunch header em {
+  line-height: 20px;
+}
+.rdLaunch footer {
+  height: 55px;
+  border-top: 1px solid var(--rdLine);
+  padding: 0 12px 0 14px;
+  display: grid;
+  grid-template-columns: 64px 80px 1fr 85.44px;
+  align-items: center;
+  font-size: 12px;
+}
+.rdLaunch footer small {
+  font-size: 11px;
+}
+.rdLaunch footer button {
+  height: 28px;
+  box-shadow: 0 0 0 1px var(--rdLine);
+  font-size: 13px;
+  font-weight: 500;
+}
+.rdAgents {
+  height: 336px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding: 4px 6px;
+}
+.rdAgents button {
+  height: 48px;
+  width: 100%;
+  padding: 0 8px;
+  justify-content: flex-start;
+  gap: 10px;
+  text-align: left;
+}
+.rdMark {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+.rdBranch {
+  padding: 0 0 6px 34px;
+  animation: rdIn 0.25s ease-out;
+}
+.rdBranch > div {
+  display: flex;
+  align-items: center;
+  height: 30px;
+  gap: 8px;
+  padding-right: 10px;
+  position: relative;
+}
+.rdBranch > div:before {
+  content: "";
+  position: absolute;
+  left: -15px;
+  top: -10px;
+  width: 11px;
+  height: 25px;
+  border: solid #8883;
+  border-width: 0 0 1px 1px;
+  border-bottom-left-radius: 8px;
+}
+.rdBranch > div:not(:last-child):after {
+  content: "";
+  position: absolute;
+  left: -15px;
+  top: 0;
+  height: 32px;
+  border-left: 1px solid #8883;
+}
+.rdBranch .rdMark {
+  width: 20px;
+  height: 20px;
+}
+.rdBranch i {
+  margin-left: auto;
+}
+.rdTick {
+  color: #777;
+  font-style: normal;
+  font-size: 12px;
+}
+.rdSpin {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid #8883;
+  border-bottom-color: var(--rdBlue);
+  animation: rdRotate 0.8s linear infinite;
+}
+@keyframes rdRotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes rdIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+.rdRace {
+  width: 720px;
+  color: var(--rdDim);
+}
+.rdRace header {
+  height: 36px;
+  display: flex;
+  align-items: start;
+}
+.rdRacer {
+  height: 62px;
+  display: grid;
+  grid-template-columns: 29px 282px 243px 95px;
+  align-items: center;
+  gap: 14px;
+  padding: 0 11px;
+  position: relative;
+  border-radius: 10px;
+  transition: opacity 0.3s;
+}
+.rdRacer + .rdRacer {
+  margin-top: 8px;
+}
+.rdRacer .rdMark {
+  width: 29px;
+  height: 29px;
+  border-radius: 8px;
+}
+.rdRacer :is(span, b) {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rdRacer b {
+  flex-shrink: 0;
+}
+.rdTrack {
+  background: #8881;
+  border-radius: 6px;
+  height: 8px;
+}
+.rdTrack div {
+  height: 8px;
+  border-radius: 3px;
+  transition: width 0.08s;
+}
+.rdRacer.dim:not(:hover, :focus-within) {
+  opacity: 0.48;
+}
+.rdRacer.chosen {
+  background: #38bc6606;
+  box-shadow: 0 0 0 1px #38bc6640;
+}
+.rdRacer em {
+  background: #38bc661c;
+  color: #20834c;
+  margin-right: 4px;
+}
+.rdRacer button {
+  position: absolute;
+  bottom: 9px;
+  right: 10px;
+  font-size: 12px;
+  width: 83px;
+  height: 24px;
+  background: var(--card);
+  box-shadow: 0 0 0 1px #8882;
+  color: var(--ink);
+  opacity: 0;
+}
+.rdRacer:is(:hover, :focus-within) button {
+  opacity: 1;
+  background: var(--card);
+}
+.rdRacer.chosen button {
+  opacity: 1;
+  color: #169247;
+  width: 62px;
+  box-shadow: none;
+}
+.rdNetwork {
+  width: 756px;
+  padding: 1px 1px 4px;
+}
+.rdNetwork header {
+  display: flex;
+  align-items: center;
+  padding: 6px 13px 0 18px;
+  height: 49px;
+  gap: 2px;
+}
+.rdNetwork header button {
+  width: 28px;
+  height: 28px;
+  color: #888;
+}
+.rdNet {
+  position: relative;
+  height: 309px;
+}
+.rdDot {
+  position: absolute;
+  width: 82px;
+  color: #777;
+  text-align: center;
+  font-size: 10px;
+  line-height: 15px;
+}
+.rdDot span {
+  display: block;
+  border: 1px solid #8882;
+  border-radius: 99px;
+  width: 24px;
+  height: 24px;
+  margin: 0 auto 5px;
+  line-height: 22px;
+  color: var(--ink);
+  font-size: 14px;
+}
+.rdNet .rdNode {
+  width: 146px;
+  height: 79.81px;
+  display: block;
+  position: absolute;
+  text-align: left;
+  padding: 10px 11px;
+  border-radius: 11px;
+  background: var(--card);
+  font-size: 12px;
+}
+.rdNode div,
+.rdPopup > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--rdDim);
+  font-size: 10px;
+}
+.rdNode b {
+  display: block;
+  margin: 4px 0;
+  font-size: 12px;
+}
+.rdNet strong {
+  width: 19px;
+  height: 19px;
+  border-radius: 5px;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+}
+.rdNet .rdPopup {
+  position: absolute;
+  width: 280px;
+  padding: 12px;
+  z-index: 2;
+  box-shadow:
+    0 10px 22px #0002,
+    0 0 0 1px #8882;
+  font-size: 12px;
+  line-height: 16px;
+  animation: rdIn 0.22s;
+}
+.rdPopup article {
+  background: #8881;
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  padding: 9px;
+  row-gap: 10px;
+  margin-top: 10px;
+  border-radius: 7px;
+}
+.rdPopup article span {
+  color: var(--rdDim);
+}
+.rdPopup b {
+  font-size: 13px;
+}
+.rdPopup strong {
+  width: 30px;
+  margin-right: 4px;
+}
+.rdPopup button {
+  background: var(--ink);
+  color: var(--card);
+  height: 28px;
+  width: 47px;
+  margin: 10px 0 0 auto;
+  font-size: 13px;
+}
+.rdNet .rdPopup button:hover {
+  background: var(--ink);
+  opacity: 0.8;
+}
+.rdPlan {
+  width: 756px;
+  padding-bottom: 1px;
+  border-radius: 12px;
+}
+.rdPlan header {
+  display: flex;
+  align-items: center;
+  height: 46px;
+  padding: 0 15px;
+  color: var(--rdDim);
+}
+.rdPlan header em {
+  font-size: 12px;
+  width: 92px;
+  justify-content: center;
+  height: 22px;
+}
+.rdChart {
+  position: relative;
+  height: 298px;
+  border-top: 1px solid var(--rdLine);
+}
+.rdGrid {
+  position: absolute;
+  top: 0;
+  bottom: 39px;
+  border-left: 1px solid #8882;
+  padding: 5px;
+  color: var(--rdDim);
+  font-size: 12px;
+}
+.rdAxis {
+  height: 30px;
+  line-height: 30px;
+  color: var(--rdDim);
+  font-size: 10px;
+  padding-left: 16px;
+  border-bottom: 1px solid var(--rdLine);
+}
+.rdBar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-left: 18px;
+  height: 32px;
+  transition: opacity 0.18s;
+}
+.rdBar > i,
+.rdBar small {
+  position: absolute;
+  border-radius: 4px;
+  height: 14px;
+  line-height: 14px;
+}
+.rdBar small {
+  white-space: nowrap;
+  color: inherit;
+  background: var(--card);
+  z-index: 1;
+}
+.rdBar em {
+  font-size: 11px;
+  padding: 0 4px;
+}
+.rdNow,
+.rdDeadline {
+  position: absolute;
+  top: 30px;
+  height: 233px;
+  border-left: 1px dashed #8888;
+  pointer-events: none;
+}
+.rdNow {
+  border-left: 1px solid #498aff88;
+  height: 228px;
+}
+.rdNow:before {
+  content: "";
+  display: block;
+  width: 5px;
+  height: 5px;
+  background: #498aff;
+  border-radius: 50%;
+  margin: -3px;
+}
+.rdDeadline em {
+  position: absolute;
+  top: 236px;
+  white-space: nowrap;
+  line-height: 20px;
+  font-size: 12px;
+  background: #8882;
+  color: #777;
+}
+.rdPlan footer {
+  margin-top: 4px;
+  border-top: 1px solid var(--rdLine);
+  padding: 10px 16px;
+  color: var(--rdDim);
+  font-size: 12px;
+}
+.xu .runDemo {
+  font-weight: 400;
+}
+.rdRacer:is(.chosen, :hover, :focus-within) small:has(+ button) {
+  visibility: hidden;
+}
+.rdPlan header {
+  gap: 8px;
+}
+.detail .stage:has(.runDemo) {
+  background: color-mix(in srgb, var(--card), var(--ink) 2%);
+}
