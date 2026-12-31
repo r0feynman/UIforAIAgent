@@ -1,0 +1,3833 @@
+{
+  "141": {
+    "time": "2026-12-31T09:41:53.460Z",
+    "doc": "https://www.affectui.com/components/rate-limit-planner",
+    "browser": "149.0.7827.55",
+    "pixel": 11.74,
+    "controls": [
+      [
+        "Spread out",
+        "Spread out",
+        [
+          705.66,
+          100,
+          105.34,
+          28
+        ],
+        [
+          705.67,
+          100,
+          105.33,
+          28
+        ],
+        0.01
+      ],
+      [
+        "Scheduled runs",
+        "Scheduled runs",
+        [
+          67,
+          332,
+          744,
+          170
+        ],
+        [
+          67,
+          332,
+          744,
+          170
+        ],
+        0
+      ],
+      [
+        "Inbox triage",
+        "Inbox triage",
+        [
+          308.66,
+          341,
+          110.36,
+          16
+        ],
+        [
+          308.66,
+          341,
+          110.36,
+          16
+        ],
+        0
+      ],
+      [
+        "Lead research",
+        "Lead research",
+        [
+          379.06,
+          375,
+          138.89,
+          16
+        ],
+        [
+          379.06,
+          375,
+          138.89,
+          16
+        ],
+        0
+      ],
+      [
+        "Remove Lead research",
+        "Remove Lead research",
+        [
+          767,
+          373,
+          20,
+          20
+        ],
+        [
+          767,
+          373,
+          20,
+          20
+        ],
+        0
+      ],
+      [
+        "Edit Lead research",
+        "Edit Lead research",
+        [
+          791,
+          373,
+          20,
+          20
+        ],
+        [
+          791,
+          373,
+          20,
+          20
+        ],
+        0
+      ],
+      [
+        "Report writer",
+        "Report writer",
+        [
+          479.91,
+          409,
+          148.41,
+          16
+        ],
+        [
+          479.91,
+          409,
+          148.41,
+          16
+        ],
+        0
+      ],
+      [
+        "Remove Report writer",
+        "Remove Report writer",
+        [
+          767,
+          407,
+          20,
+          20
+        ],
+        [
+          767,
+          407,
+          20,
+          20
+        ],
+        0
+      ],
+      [
+        "Edit Report writer",
+        "Edit Report writer",
+        [
+          791,
+          407,
+          20,
+          20
+        ],
+        [
+          791,
+          407,
+          20,
+          20
+        ],
+        0
+      ],
+      [
+        "Code review",
+        "Code review",
+        [
+          548.41,
+          443,
+          91.33,
+          16
+        ],
+        [
+          548.41,
+          443,
+          91.33,
+          16
+        ],
+        0
+      ],
+      [
+        "Remove Code review",
+        "Remove Code review",
+        [
+          767,
+          441,
+          20,
+          20
+        ],
+        [
+          767,
+          441,
+          20,
+          20
+        ],
+        0
+      ],
+      [
+        "Edit Code review",
+        "Edit Code review",
+        [
+          791,
+          441,
+          20,
+          20
+        ],
+        [
+          791,
+          441,
+          20,
+          20
+        ],
+        0
+      ],
+      [
+        "Add run",
+        "Add run",
+        [
+          77,
+          473,
+          80.94,
+          24
+        ],
+        [
+          77,
+          473,
+          80.94,
+          24
+        ],
+        0
+      ]
+    ],
+    "paths": [
+      {
+        "dir": "probe",
+        "time": [
+          "2026-12-31T09:29:22.738Z",
+          "2026-12-31T09:41:55.213Z"
+        ],
+        "states": [
+          {
+            "label": "initial",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [
+              [
+                "120",
+                "305",
+                "570",
+                "750"
+              ],
+              null,
+              0
+            ],
+            "local": [
+              [
+                "120",
+                "305",
+                "570",
+                "750"
+              ],
+              null,
+              0
+            ],
+            "live": [
+              [
+                "41M tokens",
+                "Under limit",
+                "Peak 90k · 12:04"
+              ],
+              [
+                "40M tokens",
+                "Under limit",
+                "Peak 90k · 12:04"
+              ]
+            ]
+          },
+          {
+            "label": "Spread out",
+            "focus": [
+              "Spread out",
+              "Spread out"
+            ],
+            "ref": [
+              [
+                "120",
+                "435",
+                "750",
+                "930"
+              ],
+              null,
+              0
+            ],
+            "local": [
+              [
+                "120",
+                "435",
+                "750",
+                "930"
+              ],
+              null,
+              0
+            ],
+            "live": [
+              [
+                "40M tokens",
+                "Under limit",
+                "Peak 84k · 14:15"
+              ],
+              [
+                "40M tokens",
+                "Under limit",
+                "Peak 85k · 14:15"
+              ]
+            ]
+          },
+          {
+            "label": "spread",
+            "focus": [
+              "Spread out",
+              "Spread out"
+            ],
+            "ref": [
+              [
+                "120",
+                "435",
+                "750",
+                "930"
+              ],
+              null,
+              0
+            ],
+            "local": [
+              [
+                "120",
+                "435",
+                "750",
+                "930"
+              ],
+              null,
+              0
+            ],
+            "live": [
+              [
+                "40M tokens",
+                "Under limit",
+                "Peak 84k · 14:15"
+              ],
+              [
+                "40M tokens",
+                "Under limit",
+                "Peak 85k · 14:15"
+              ]
+            ]
+          },
+          {
+            "label": "ArrowRight",
+            "focus": [
+              "Code review",
+              "Code review"
+            ],
+            "ref": [
+              [
+                "120",
+                "435",
+                "750",
+                "945"
+              ],
+              null,
+              0
+            ],
+            "local": [
+              [
+                "120",
+                "435",
+                "750",
+                "945"
+              ],
+              null,
+              0
+            ],
+            "live": [
+              [
+                "40M tokens",
+                "Under limit",
+                "Peak 84k · 14:15"
+              ],
+              [
+                "40M tokens",
+                "Under limit",
+                "Peak 85k · 14:15"
+              ]
+            ]
+          },
+          {
+            "label": "Shift+ArrowLeft",
+            "focus": [
+              "Code review",
+              "Code review"
+            ],
+            "ref": [
+              [
+                "120",
+                "435",
+                "750",
+                "885"
+              ],
+              null,
+              0
+            ],
+            "local": [
+              [
+                "120",
+                "435",
+                "750",
+                "885"
+              ],
+              null,
+              0
+            ],
+            "live": [
+              [
+                "40M tokens",
+                "Under limit",
+                "Peak 84k · 14:15"
+              ],
+              [
+                "40M tokens",
+                "Under limit",
+                "Peak 85k · 14:15"
+              ]
+            ]
+          },
+          {
+            "label": "edit",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [
+              [
+                "120",
+                "435",
+                "750",
+                "885"
+              ],
+              null,
+              5
+            ],
+            "local": [
+              [
+                "120",
+                "435",
+                "750",
+                "885"
+              ],
+              null,
+              5
+            ],
+            "live": [
+              [
+                "40M tokens",
+                "Under limit",
+                "Peak 84k · 14:15",
+                "Peak k / min Climbs for min Halves every min Done Add run Today runs 12% above plan – at this pace the peak reaches 78% of the limit at 14:15"
+              ],
+              [
+                "40M tokens",
+                "Under limit",
+                "Peak 85k · 14:15"
+              ]
+            ]
+          },
+          {
+            "label": "editor",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [
+              [
+                "120",
+                "435",
+                "750",
+                "885"
+              ],
+              null,
+              5
+            ],
+            "local": [
+              [
+                "120",
+                "435",
+                "750",
+                "885"
+              ],
+              null,
+              5
+            ],
+            "live": [
+              [
+                "40M tokens",
+                "Under limit",
+                "Peak 84k · 14:15",
+                "Peak k / min Climbs for min Halves every min Done Add run Today runs 12% above plan – at this pace the peak reaches 78% of the limit at 14:15"
+              ],
+              [
+                "40M tokens",
+                "Under limit",
+                "Peak 85k · 14:15"
+              ]
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": [
+              "Edit Code review",
+              "Edit Code review"
+            ],
+            "ref": [
+              [
+                "120",
+                "435",
+                "750",
+                "885"
+              ],
+              null,
+              0
+            ],
+            "local": [
+              [
+                "120",
+                "435",
+                "750",
+                "885"
+              ],
+              null,
+              0
+            ],
+            "live": [
+              [
+                "40M tokens",
+                "Under limit",
+                "Peak 84k · 14:15"
+              ],
+              [
+                "40M tokens",
+                "Under limit",
+                "Peak 85k · 14:15"
+              ]
+            ]
+          },
+          {
+            "label": "Enter",
+            "focus": [
+              "Report writer",
+              "Report writer"
+            ],
+            "ref": [
+              [
+                "120",
+                "750",
+                "885"
+              ],
+              null,
+              0
+            ],
+            "local": [
+              [
+                "120",
+                "750",
+                "885"
+              ],
+              null,
+              0
+            ],
+            "live": [
+              [
+                "25M tokens",
+                "Under limit",
+                "Peak 77k · 21:14"
+              ],
+              [
+                "26M tokens",
+                "Under limit",
+                "Peak 77k · 21:14"
+              ]
+            ]
+          },
+          {
+            "label": "Add run",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [
+              [
+                "120",
+                "750",
+                "885",
+                "270"
+              ],
+              null,
+              5
+            ],
+            "local": [
+              [
+                "120",
+                "750",
+                "885",
+                "270"
+              ],
+              null,
+              5
+            ],
+            "live": [
+              [
+                "32M tokens",
+                "Under limit",
+                "Peak 77k · 21:14",
+                "Peak k / min Climbs for min Halves every min Done Add run Today runs 12% above plan – at this pace the peak reaches 72% of the limit at 21:14"
+              ],
+              [
+                "33M tokens",
+                "Under limit",
+                "Peak 77k · 21:14"
+              ]
+            ]
+          },
+          {
+            "label": "add",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [
+              [
+                "120",
+                "750",
+                "885",
+                "270"
+              ],
+              null,
+              5
+            ],
+            "local": [
+              [
+                "120",
+                "750",
+                "885",
+                "270"
+              ],
+              null,
+              5
+            ],
+            "live": [
+              [
+                "32M tokens",
+                "Under limit",
+                "Peak 77k · 21:14",
+                "Peak k / min Climbs for min Halves every min Done Add run Today runs 12% above plan – at this pace the peak reaches 72% of the limit at 21:14"
+              ],
+              [
+                "33M tokens",
+                "Under limit",
+                "Peak 77k · 21:14"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "dir": "details",
+        "time": [
+          "2026-12-31T09:38:36.423Z",
+          "2026-12-31T09:41:55.214Z"
+        ],
+        "states": [
+          {
+            "label": "initial",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [
+              [
+                "120",
+                "300",
+                "570",
+                "750"
+              ],
+              null,
+              0
+            ],
+            "local": [
+              [
+                "120",
+                "305",
+                "570",
+                "750"
+              ],
+              null,
+              0
+            ],
+            "live": [
+              [
+                "41M tokens",
+                "Under limit",
+                "Peak 91k · 11:59"
+              ],
+              [
+                "40M tokens",
+                "Under limit",
+                "Peak 90k · 12:04"
+              ]
+            ]
+          },
+          {
+            "label": "Home",
+            "focus": [
+              "Lead research",
+              "Lead research"
+            ],
+            "ref": [
+              [
+                "120",
+                "270",
+                "570",
+                "750"
+              ],
+              null,
+              0
+            ],
+            "local": [
+              [
+                "120",
+                "270",
+                "570",
+                "750"
+              ],
+              null,
+              0
+            ],
+            "live": [
+              [
+                "41M tokens",
+                "Under limit",
+                "Peak 94k · 11:29"
+              ],
+              [
+                "40M tokens",
+                "Under limit",
+                "Peak 93k · 11:29"
+              ]
+            ]
+          },
+          {
+            "label": "End",
+            "focus": [
+              "Lead research",
+              "Lead research"
+            ],
+            "ref": [
+              [
+                "120",
+                "1380",
+                "570",
+                "750"
+              ],
+              null,
+              0
+            ],
+            "local": [
+              [
+                "120",
+                "1380",
+                "570",
+                "750"
+              ],
+              null,
+              0
+            ],
+            "live": [
+              [
+                "28M tokens",
+                "Under limit",
+                "Peak 82k · 05:59"
+              ],
+              [
+                "29M tokens",
+                "Under limit",
+                "Peak 83k · 05:59"
+              ]
+            ]
+          },
+          {
+            "label": "ArrowLeft",
+            "focus": [
+              "Lead research",
+              "Lead research"
+            ],
+            "ref": [
+              [
+                "120",
+                "1365",
+                "570",
+                "750"
+              ],
+              null,
+              0
+            ],
+            "local": [
+              [
+                "120",
+                "1365",
+                "570",
+                "750"
+              ],
+              null,
+              0
+            ],
+            "live": [
+              [
+                "29M tokens",
+                "Under limit",
+                "Peak 82k · 05:45"
+              ],
+              [
+                "30M tokens",
+                "Under limit",
+                "Peak 83k · 05:45"
+              ]
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": [
+              "Lead research",
+              "Lead research"
+            ],
+            "ref": [
+              [
+                "120",
+                "1365",
+                "570",
+                "750"
+              ],
+              null,
+              0
+            ],
+            "local": [
+              [
+                "120",
+                "1365",
+                "570",
+                "750"
+              ],
+              null,
+              0
+            ],
+            "live": [
+              [
+                "29M tokens",
+                "Under limit",
+                "Peak 82k · 05:45"
+              ],
+              [
+                "30M tokens",
+                "Under limit",
+                "Peak 83k · 05:45"
+              ]
+            ]
+          },
+          {
+            "label": "Enter",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [
+              [
+                "120",
+                "1365",
+                "570",
+                "750"
+              ],
+              [
+                "Lead research",
+                "04:45",
+                "82",
+                "60",
+                "90"
+              ],
+              5
+            ],
+            "local": [
+              [
+                "120",
+                "1365",
+                "570",
+                "750"
+              ],
+              [
+                "Lead research",
+                "04:45",
+                "82",
+                "60",
+                "90"
+              ],
+              5
+            ],
+            "live": [
+              [
+                "29M tokens",
+                "Under limit",
+                "Peak 82k · 05:45",
+                "Peak k / min Climbs for min Halves every min Done Report writer 15:30"
+              ],
+              [
+                "30M tokens",
+                "Under limit",
+                "Peak 83k · 05:45"
+              ]
+            ]
+          },
+          {
+            "label": "Done",
+            "focus": [
+              "Edit Lead research",
+              "Edit Lead research"
+            ],
+            "ref": [
+              [
+                "120",
+                "1365",
+                "570",
+                "750"
+              ],
+              null,
+              0
+            ],
+            "local": [
+              [
+                "120",
+                "1365",
+                "570",
+                "750"
+              ],
+              null,
+              0
+            ],
+            "live": [
+              [
+                "29M tokens",
+                "Under limit",
+                "Peak 82k · 05:45"
+              ],
+              [
+                "30M tokens",
+                "Under limit",
+                "Peak 83k · 05:45"
+              ]
+            ]
+          },
+          {
+            "label": "Home",
+            "focus": [
+              "Report writer",
+              "Report writer"
+            ],
+            "ref": [
+              [
+                "120",
+                "1365",
+                "270",
+                "750"
+              ],
+              null,
+              0
+            ],
+            "local": [
+              [
+                "120",
+                "1365",
+                "270",
+                "750"
+              ],
+              null,
+              0
+            ],
+            "live": [
+              [
+                "29M tokens",
+                "Under limit",
+                "Peak 86k · 11:24"
+              ],
+              [
+                "31M tokens",
+                "Under limit",
+                "Peak 85k · 11:24"
+              ]
+            ]
+          },
+          {
+            "label": "End",
+            "focus": [
+              "Report writer",
+              "Report writer"
+            ],
+            "ref": [
+              [
+                "120",
+                "1365",
+                "1380",
+                "750"
+              ],
+              null,
+              0
+            ],
+            "local": [
+              [
+                "120",
+                "1365",
+                "1380",
+                "750"
+              ],
+              null,
+              0
+            ],
+            "live": [
+              [
+                "17M tokens",
+                "Over limit",
+                "Peak 155k · 05:54"
+              ],
+              [
+                "17M tokens",
+                "Over limit",
+                "Peak 151k · 05:50"
+              ]
+            ]
+          },
+          {
+            "label": "ArrowLeft",
+            "focus": [
+              "Report writer",
+              "Report writer"
+            ],
+            "ref": [
+              [
+                "120",
+                "1365",
+                "1365",
+                "750"
+              ],
+              null,
+              0
+            ],
+            "local": [
+              [
+                "120",
+                "1365",
+                "1365",
+                "750"
+              ],
+              null,
+              0
+            ],
+            "live": [
+              [
+                "18M tokens",
+                "Over limit",
+                "Peak 156k · 05:44"
+              ],
+              [
+                "18M tokens",
+                "Over limit",
+                "Peak 155k · 05:41"
+              ]
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": [
+              "Report writer",
+              "Report writer"
+            ],
+            "ref": [
+              [
+                "120",
+                "1365",
+                "1365",
+                "750"
+              ],
+              null,
+              0
+            ],
+            "local": [
+              [
+                "120",
+                "1365",
+                "1365",
+                "750"
+              ],
+              null,
+              0
+            ],
+            "live": [
+              [
+                "18M tokens",
+                "Over limit",
+                "Peak 156k · 05:44"
+              ],
+              [
+                "18M tokens",
+                "Over limit",
+                "Peak 155k · 05:41"
+              ]
+            ]
+          },
+          {
+            "label": "Enter",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [
+              [
+                "120",
+                "1365",
+                "1365",
+                "750"
+              ],
+              [
+                "Report writer",
+                "04:45",
+                "74",
+                "55",
+                "100"
+              ],
+              5
+            ],
+            "local": [
+              [
+                "120",
+                "1365",
+                "1365",
+                "750"
+              ],
+              [
+                "Report writer",
+                "04:45",
+                "74",
+                "55",
+                "100"
+              ],
+              5
+            ],
+            "live": [
+              [
+                "18M tokens",
+                "Over limit",
+                "Peak 156k · 05:44",
+                "Peak k / min Climbs for min Halves every min Done Code review 18:30"
+              ],
+              [
+                "18M tokens",
+                "Over limit",
+                "Peak 155k · 05:41"
+              ]
+            ]
+          },
+          {
+            "label": "Done",
+            "focus": [
+              "Edit Report writer",
+              "Edit Report writer"
+            ],
+            "ref": [
+              [
+                "120",
+                "1365",
+                "1365",
+                "750"
+              ],
+              null,
+              0
+            ],
+            "local": [
+              [
+                "120",
+                "1365",
+                "1365",
+                "750"
+              ],
+              null,
+              0
+            ],
+            "live": [
+              [
+                "18M tokens",
+                "Over limit",
+                "Peak 156k · 05:44"
+              ],
+              [
+                "18M tokens",
+                "Over limit",
+                "Peak 155k · 05:41"
+              ]
+            ]
+          },
+          {
+            "label": "Home",
+            "focus": [
+              "Code review",
+              "Code review"
+            ],
+            "ref": [
+              [
+                "120",
+                "1365",
+                "1365",
+                "270"
+              ],
+              null,
+              0
+            ],
+            "local": [
+              [
+                "120",
+                "1365",
+                "1365",
+                "270"
+              ],
+              null,
+              0
+            ],
+            "live": [
+              [
+                "18M tokens",
+                "Over limit",
+                "Peak 156k · 05:44"
+              ],
+              [
+                "18M tokens",
+                "Over limit",
+                "Peak 155k · 05:41"
+              ]
+            ]
+          },
+          {
+            "label": "End",
+            "focus": [
+              "Code review",
+              "Code review"
+            ],
+            "ref": [
+              [
+                "120",
+                "1365",
+                "1365",
+                "1380"
+              ],
+              null,
+              0
+            ],
+            "local": [
+              [
+                "120",
+                "1365",
+                "1365",
+                "1380"
+              ],
+              null,
+              0
+            ],
+            "live": [
+              [
+                "15M tokens",
+                "Over limit",
+                "Peak 190k · 05:43"
+              ],
+              [
+                "15M tokens",
+                "Over limit",
+                "Peak 187k · 05:40"
+              ]
+            ]
+          },
+          {
+            "label": "ArrowLeft",
+            "focus": [
+              "Code review",
+              "Code review"
+            ],
+            "ref": [
+              [
+                "120",
+                "1365",
+                "1365",
+                "1365"
+              ],
+              null,
+              0
+            ],
+            "local": [
+              [
+                "120",
+                "1365",
+                "1365",
+                "1365"
+              ],
+              null,
+              0
+            ],
+            "live": [
+              [
+                "16M tokens",
+                "Over limit",
+                "Peak 187k · 05:43"
+              ],
+              [
+                "16M tokens",
+                "Over limit",
+                "Peak 182k · 05:40"
+              ]
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": [
+              "Code review",
+              "Code review"
+            ],
+            "ref": [
+              [
+                "120",
+                "1365",
+                "1365",
+                "1365"
+              ],
+              null,
+              0
+            ],
+            "local": [
+              [
+                "120",
+                "1365",
+                "1365",
+                "1365"
+              ],
+              null,
+              0
+            ],
+            "live": [
+              [
+                "16M tokens",
+                "Over limit",
+                "Peak 187k · 05:43"
+              ],
+              [
+                "16M tokens",
+                "Over limit",
+                "Peak 182k · 05:40"
+              ]
+            ]
+          },
+          {
+            "label": "Enter",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [
+              [
+                "120",
+                "1365",
+                "1365",
+                "1365"
+              ],
+              [
+                "Code review",
+                "04:45",
+                "36",
+                "30",
+                "60"
+              ],
+              5
+            ],
+            "local": [
+              [
+                "120",
+                "1365",
+                "1365",
+                "1365"
+              ],
+              [
+                "Code review",
+                "04:45",
+                "36",
+                "30",
+                "60"
+              ],
+              5
+            ],
+            "live": [
+              [
+                "16M tokens",
+                "Over limit",
+                "Peak 187k · 05:43"
+              ],
+              [
+                "16M tokens",
+                "Over limit",
+                "Peak 182k · 05:40"
+              ]
+            ]
+          },
+          {
+            "label": "Done",
+            "focus": [
+              "Edit Code review",
+              "Edit Code review"
+            ],
+            "ref": [
+              [
+                "120",
+                "1365",
+                "1365",
+                "1365"
+              ],
+              null,
+              0
+            ],
+            "local": [
+              [
+                "120",
+                "1365",
+                "1365",
+                "1365"
+              ],
+              null,
+              0
+            ],
+            "live": [
+              [
+                "16M tokens",
+                "Over limit",
+                "Peak 187k · 05:43"
+              ],
+              [
+                "16M tokens",
+                "Over limit",
+                "Peak 182k · 05:40"
+              ]
+            ]
+          },
+          {
+            "label": "Home",
+            "focus": [
+              "Code review",
+              "Code review"
+            ],
+            "ref": [
+              [
+                "120",
+                "1365",
+                "1365",
+                "270"
+              ],
+              null,
+              0
+            ],
+            "local": [
+              [
+                "120",
+                "1365",
+                "1365",
+                "270"
+              ],
+              null,
+              0
+            ],
+            "live": [
+              [
+                "18M tokens",
+                "Over limit",
+                "Peak 156k · 05:44"
+              ],
+              [
+                "18M tokens",
+                "Over limit",
+                "Peak 155k · 05:41"
+              ]
+            ]
+          },
+          {
+            "label": "drag",
+            "focus": [
+              "Code review",
+              "Code review"
+            ],
+            "ref": [
+              [
+                "120",
+                "1365",
+                "1365",
+                "510"
+              ],
+              null,
+              0
+            ],
+            "local": [
+              [
+                "120",
+                "1365",
+                "1365",
+                "510"
+              ],
+              null,
+              0
+            ],
+            "live": [
+              [
+                "18M tokens",
+                "Over limit",
+                "Peak 156k · 05:44"
+              ],
+              [
+                "18M tokens",
+                "Over limit",
+                "Peak 155k · 05:41"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "142": {
+    "time": "2026-12-31T09:40:18.245Z",
+    "doc": "https://www.affectui.com/components/reasoning-summary",
+    "browser": "149.0.7827.55",
+    "pixel": 2.75,
+    "controls": [
+      [
+        "Search 3.3s",
+        "Search 2.7s",
+        [
+          253,
+          166,
+          388,
+          7
+        ],
+        [
+          253,
+          166,
+          388,
+          7
+        ],
+        0
+      ],
+      [
+        "Search 3.3s",
+        "Search 2.7s",
+        [
+          245,
+          185,
+          202,
+          28
+        ],
+        [
+          245,
+          185,
+          202,
+          28
+        ],
+        0
+      ],
+      [
+        "Claude Opus 5.5, Researching, 3.3s, medium effort",
+        "Claude Opus 5.5, Researching, 2.7s, medium effort",
+        [
+          245,
+          236,
+          404,
+          32
+        ],
+        [
+          245,
+          236,
+          404,
+          32
+        ],
+        0
+      ],
+      [
+        "Grok 5, Analyzing, 0.0s, high effort",
+        "Grok 5, Analyzing, 0.0s, high effort",
+        [
+          245,
+          268,
+          404,
+          32
+        ],
+        [
+          245,
+          268,
+          404,
+          32
+        ],
+        0
+      ],
+      [
+        "GPT-5.5, Solving, 0.0s, max effort",
+        "GPT-5.5, Solving, 0.0s, max effort",
+        [
+          245,
+          300,
+          404,
+          32
+        ],
+        [
+          245,
+          300,
+          404,
+          32
+        ],
+        0
+      ],
+      [
+        "Searched 24 sources",
+        "Searched 24 sources",
+        [
+          247,
+          351,
+          229.42,
+          30
+        ],
+        [
+          247,
+          351,
+          229.41,
+          30
+        ],
+        0.01
+      ],
+      [
+        "Steps",
+        "Steps",
+        [
+          619,
+          352,
+          28,
+          28
+        ],
+        [
+          619,
+          352,
+          28,
+          28
+        ],
+        0
+      ]
+    ],
+    "paths": [
+      {
+        "dir": "probe",
+        "time": [
+          "2026-12-31T09:28:45.412Z",
+          "2026-12-31T09:41:55.212Z"
+        ],
+        "states": [
+          {
+            "label": "initial",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [],
+            "local": [],
+            "live": [
+              "Reasoning 2.7s Search 2.7s Claude Opus 5.5 Researching 2.7s Grok 5 Analyzing 0.0s GPT-5.5 ",
+              "⠿ Reasoning 2.8s ⚲ Search 2.8s Claude Opus 5.5 ▮▮ Researching 2.8s ⦸ Grok 5 ▮▮ Analyzing 0"
+            ]
+          },
+          {
+            "label": "Steps",
+            "focus": [
+              "Steps",
+              "Steps"
+            ],
+            "ref": [
+              "Steps"
+            ],
+            "local": [
+              "Steps"
+            ],
+            "live": [
+              "Reasoning 3.6s Search 3.3s Analyze 0.3s Claude Opus 5.5 Researching 3.3s Grok 5 Analyzing ",
+              "⠿ Reasoning 3.9s ⚲ Search 3.3s ▥ Analyze 0.6s Claude Opus 5.5 ▮▮ Researching 3.3s ⦸ Grok 5"
+            ]
+          },
+          {
+            "label": "details",
+            "focus": [
+              "Steps",
+              "Steps"
+            ],
+            "ref": [
+              "Steps"
+            ],
+            "local": [
+              "Steps"
+            ],
+            "live": [
+              "Reasoning 3.8s Search 3.3s Analyze 0.5s Claude Opus 5.5 Researching 3.3s Grok 5 Analyzing ",
+              "⠿ Reasoning 4.0s ⚲ Search 3.3s ▥ Analyze 0.7s Claude Opus 5.5 ▮▮ Researching 3.3s ⦸ Grok 5"
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": [
+              "Steps",
+              "Steps"
+            ],
+            "ref": [],
+            "local": [],
+            "live": [
+              "Reasoning 4.5s Search 3.3s Analyze 1.2s Claude Opus 5.5 Researching 3.3s Grok 5 Analyzing ",
+              "⠿ Reasoning 4.7s ⚲ Search 3.3s ▥ Analyze 1.4s Claude Opus 5.5 ▮▮ Researching 3.3s ⦸ Grok 5"
+            ]
+          },
+          {
+            "label": "sources",
+            "focus": [
+              "Searched 24 sources",
+              "Searched 24 sources"
+            ],
+            "ref": [
+              "Searched"
+            ],
+            "local": [
+              "Searched"
+            ],
+            "live": [
+              "Reasoning 5.4s Search 3.3s Analyze 2.1s Claude Opus 5.5 Researching 3.3s Grok 5 Analyzing ",
+              "⠿ Reasoning 5.6s ⚲ Search 3.3s ▥ Analyze 2.2s ‹› Code 0.1s Claude Opus 5.5 ▮▮ Researching "
+            ]
+          },
+          {
+            "label": "files",
+            "focus": [
+              "Searched 24 sources",
+              "Searched 24 sources"
+            ],
+            "ref": [
+              "Searched"
+            ],
+            "local": [
+              "Searched"
+            ],
+            "live": [
+              "Reasoning 5.6s Search 3.3s Analyze 2.2s Code 0.1s Claude Opus 5.5 Researching 3.3s Grok 5 ",
+              "⠿ Reasoning 5.9s ⚲ Search 3.3s ▥ Analyze 2.2s ‹› Code 0.4s Claude Opus 5.5 ▮▮ Researching "
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": [
+              "Searched 24 sources",
+              "Searched 24 sources"
+            ],
+            "ref": [],
+            "local": [],
+            "live": [
+              "Reasoning 6.3s Search 3.3s Analyze 2.2s Code 0.8s Claude Opus 5.5 Researching 3.3s Grok 5 ",
+              "⠿ Reasoning 6.5s ⚲ Search 3.3s ▥ Analyze 2.2s ‹› Code 1.0s Claude Opus 5.5 ▮▮ Researching "
+            ]
+          },
+          {
+            "label": "grok",
+            "focus": [
+              "Grok 5, Analyzing, 2.2s, high effort",
+              "Grok 5, Analyzing, 2.2s, high effort"
+            ],
+            "ref": [
+              "Grok"
+            ],
+            "local": [
+              "Grok"
+            ],
+            "live": [
+              "Reasoning 7.2s Search 3.3s Analyze 2.2s Code 1.6s Test 0.1s Claude Opus 5.5 Researching 3.",
+              "⠿ Reasoning 7.4s ⚲ Search 3.3s ▥ Analyze 2.2s ‹› Code 1.6s ♙ Test 0.3s Claude Opus 5.5 ▮▮ "
+            ]
+          },
+          {
+            "label": "grokinfo",
+            "focus": [
+              "Grok 5, Analyzing, 2.2s, high effort",
+              "Grok 5, Analyzing, 2.2s, high effort"
+            ],
+            "ref": [
+              "Grok"
+            ],
+            "local": [
+              "Grok"
+            ],
+            "live": [
+              "Reasoning 7.4s Search 3.3s Analyze 2.2s Code 1.6s Test 0.3s Claude Opus 5.5 Researching 3.",
+              "⠿ Reasoning 7.6s ⚲ Search 3.3s ▥ Analyze 2.2s ‹› Code 1.6s ♙ Test 0.5s Claude Opus 5.5 ▮▮ "
+            ]
+          }
+        ]
+      },
+      {
+        "dir": "details",
+        "time": [
+          "2026-12-31T09:38:36.449Z",
+          "2026-12-31T09:41:55.236Z"
+        ],
+        "states": [
+          {
+            "label": "initial",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [],
+            "local": [],
+            "live": [
+              "Reasoning 2.8s Search 2.8s Claude Opus 5.5 Researching 2.8s Grok 5 Analyzing 0.0s GPT-5.5 ",
+              "⠿ Reasoning 2.8s ⚲ Search 2.8s Claude Opus 5.5 ▮▮ Researching 2.8s ⦸ Grok 5 ▮▮ Analyzing 0"
+            ]
+          },
+          {
+            "label": "Claude",
+            "focus": [
+              "Claude Opus 5.5, Researching, 3.3s, medium effort",
+              "Claude Opus 5.5, Researching, 3.3s, medium effort"
+            ],
+            "ref": [
+              "Claude Opus"
+            ],
+            "local": [
+              "Claude Opus"
+            ],
+            "live": [
+              "Reasoning 3.6s Search 3.3s Analyze 0.3s Claude Opus 5.5 Researching 3.3s Anthropic 2 steps",
+              "⠿ Reasoning 3.8s ⚲ Search 3.3s ▥ Analyze 0.5s Claude Opus 5.5 ▮▮ Researching 3.3s Anthropi"
+            ]
+          },
+          {
+            "label": "Claude",
+            "focus": [
+              "Claude Opus 5.5, Researching, 3.3s, medium effort",
+              "Claude Opus 5.5, Researching, 3.3s, medium effort"
+            ],
+            "ref": [
+              "Claude Opus"
+            ],
+            "local": [
+              "Claude Opus"
+            ],
+            "live": [
+              "Reasoning 3.8s Search 3.3s Analyze 0.5s Claude Opus 5.5 Researching 3.3s Anthropic 2 steps",
+              "⠿ Reasoning 4.0s ⚲ Search 3.3s ▥ Analyze 0.7s Claude Opus 5.5 ▮▮ Researching 3.3s Anthropi"
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": [
+              "Claude Opus 5.5, Researching, 3.3s, medium effort",
+              "Claude Opus 5.5, Researching, 3.3s, medium effort"
+            ],
+            "ref": [],
+            "local": [],
+            "live": [
+              "Reasoning 4.4s Search 3.3s Analyze 1.1s Claude Opus 5.5 Researching 3.3s Grok 5 Analyzing ",
+              "⠿ Reasoning 4.7s ⚲ Search 3.3s ▥ Analyze 1.4s Claude Opus 5.5 ▮▮ Researching 3.3s ⦸ Grok 5"
+            ]
+          },
+          {
+            "label": "GPT-5",
+            "focus": [
+              "GPT-5.5, Solving, 0.0s, max effort",
+              "GPT-5.5, Solving, 0.2s, max effort"
+            ],
+            "ref": [
+              "GPT-5.5"
+            ],
+            "local": [
+              "GPT-5.5"
+            ],
+            "live": [
+              "Reasoning 5.4s Search 3.3s Analyze 2.1s Claude Opus 5.5 Researching 3.3s Grok 5 Analyzing ",
+              "⠿ Reasoning 5.7s ⚲ Search 3.3s ▥ Analyze 2.2s ‹› Code 0.2s Claude Opus 5.5 ▮▮ Researching "
+            ]
+          },
+          {
+            "label": "GPT-5",
+            "focus": [
+              "GPT-5.5, Solving, 0.1s, max effort",
+              "GPT-5.5, Solving, 0.4s, max effort"
+            ],
+            "ref": [
+              "GPT-5.5"
+            ],
+            "local": [
+              "GPT-5.5"
+            ],
+            "live": [
+              "Reasoning 5.6s Search 3.3s Analyze 2.2s Code 0.1s Claude Opus 5.5 Researching 3.3s Grok 5 ",
+              "⠿ Reasoning 5.9s ⚲ Search 3.3s ▥ Analyze 2.2s ‹› Code 0.4s Claude Opus 5.5 ▮▮ Researching "
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": [
+              "GPT-5.5, Solving, 0.8s, max effort",
+              "GPT-5.5, Solving, 1.1s, max effort"
+            ],
+            "ref": [],
+            "local": [],
+            "live": [
+              "Reasoning 6.3s Search 3.3s Analyze 2.2s Code 0.8s Claude Opus 5.5 Researching 3.3s Grok 5 ",
+              "⠿ Reasoning 6.6s ⚲ Search 3.3s ▥ Analyze 2.2s ‹› Code 1.1s Claude Opus 5.5 ▮▮ Researching "
+            ]
+          },
+          {
+            "label": "Search",
+            "focus": [
+              "Search 3.3s",
+              "Search 3.3s"
+            ],
+            "ref": [
+              "Search"
+            ],
+            "local": [
+              "Search"
+            ],
+            "live": [
+              "Reasoning 7.2s Search 3.3s Analyze 2.2s Code 1.6s Test 0.1s Claude Opus 5.5 Researching 3.",
+              "⠿ Reasoning 7.5s ⚲ Search 3.3s ▥ Analyze 2.2s ‹› Code 1.6s ♙ Test 0.4s Claude Opus 5.5 ▮▮ "
+            ]
+          },
+          {
+            "label": "Search",
+            "focus": [
+              "Search 3.3s",
+              "Search 3.3s"
+            ],
+            "ref": [
+              "Search"
+            ],
+            "local": [
+              "Search"
+            ],
+            "live": [
+              "Reasoning 7.4s Search 3.3s Analyze 2.2s Code 1.6s Test 0.3s Claude Opus 5.5 Researching 3.",
+              "⠿ Reasoning 7.7s ⚲ Search 3.3s ▥ Analyze 2.2s ‹› Code 1.6s ♙ Test 0.6s Claude Opus 5.5 ▮▮ "
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": [
+              "Search 3.3s",
+              "Search 3.3s"
+            ],
+            "ref": [
+              "Search"
+            ],
+            "local": [
+              "Search"
+            ],
+            "live": [
+              "Reasoning 8.1s Search 3.3s Analyze 2.2s Code 1.6s Test 1.0s Claude Opus 5.5 Researching 3.",
+              "⠿ Reasoning 8.3s ⚲ Search 3.3s ▥ Analyze 2.2s ‹› Code 1.6s ♙ Test 1.2s Claude Opus 5.5 ▮▮ "
+            ]
+          },
+          {
+            "label": "Analyze",
+            "focus": [
+              "Analyze 2.2s",
+              "Analyze 2.2s"
+            ],
+            "ref": [
+              "Analyze"
+            ],
+            "local": [
+              "Analyze"
+            ],
+            "live": [
+              "Reasoning 9.0s Search 3.3s Analyze 2.2s Code 1.6s Test 1.9s Claude Opus 5.5 Researching 3.",
+              "⠿ Reasoning 9.3s ⚲ Search 3.3s ▥ Analyze 2.2s ‹› Code 1.6s ♙ Test 2.2s Claude Opus 5.5 ▮▮ "
+            ]
+          },
+          {
+            "label": "Analyze",
+            "focus": [
+              "Analyze 2.2s",
+              "Analyze 2.2s"
+            ],
+            "ref": [
+              "Analyze"
+            ],
+            "local": [
+              "Analyze"
+            ],
+            "live": [
+              "Reasoning 9.2s Search 3.3s Analyze 2.2s Code 1.6s Test 2.1s Claude Opus 5.5 Researching 3.",
+              "⠿ Reasoning 9.5s ⚲ Search 3.3s ▥ Analyze 2.2s ‹› Code 1.6s ♙ Test 2.4s Claude Opus 5.5 ▮▮ "
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": [
+              "Analyze 2.2s",
+              "Analyze 2.2s"
+            ],
+            "ref": [
+              "Analyze"
+            ],
+            "local": [
+              "Analyze"
+            ],
+            "live": [
+              "Reasoning 9.9s Search 3.3s Analyze 2.2s Code 1.6s Test 2.8s Claude Opus 5.5 Researching 3.",
+              "⠿ Reasoning 10.1s ⚲ Search 3.3s ▥ Analyze 2.2s ‹› Code 1.6s ♙ Test 3.0s Claude Opus 5.5 ▮▮"
+            ]
+          },
+          {
+            "label": "end",
+            "focus": [
+              "Analyze 2.2s",
+              "Analyze 2.2s"
+            ],
+            "ref": [
+              "Analyze"
+            ],
+            "local": [
+              "Analyze"
+            ],
+            "live": [
+              "Reasoned for 11s Search 3.3s Analyze 2.2s Code 1.6s Test 3.7s Claude Opus 5.5 Researching ",
+              "⠿ Reasoned for 11s ⚲ Search 3.3s ▥ Analyze 2.2s ‹› Code 1.6s ♙ Test 3.7s Claude Opus 5.5 ▮"
+            ]
+          }
+        ]
+      },
+      {
+        "dir": "auto",
+        "time": [
+          "2026-12-31T09:28:45.418Z",
+          "2026-12-31T09:41:55.213Z"
+        ],
+        "states": [
+          {
+            "label": "initial",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [],
+            "local": [],
+            "live": [
+              "Reasoning 3.2s Search 3.2s Claude Opus 5.5 Researching 3.2s Grok 5 Analyzing 0.0s GPT-5.5 ",
+              "⠿ Reasoning 2.8s ⚲ Search 2.8s Claude Opus 5.5 ▮▮ Researching 2.8s ⦸ Grok 5 ▮▮ Analyzing 0"
+            ]
+          },
+          {
+            "label": "auto0",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [],
+            "local": [],
+            "live": [
+              "Reasoning 3.8s Search 3.3s Analyze 0.5s Claude Opus 5.5 Researching 3.3s Grok 5 Analyzing ",
+              "⠿ Reasoning 3.6s ⚲ Search 3.3s ▥ Analyze 0.3s Claude Opus 5.5 ▮▮ Researching 3.3s ⦸ Grok 5"
+            ]
+          },
+          {
+            "label": "auto1",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [],
+            "local": [],
+            "live": [
+              "Reasoning 4.5s Search 3.3s Analyze 1.2s Claude Opus 5.5 Researching 3.3s Grok 5 Analyzing ",
+              "⠿ Reasoning 4.3s ⚲ Search 3.3s ▥ Analyze 1.0s Claude Opus 5.5 ▮▮ Researching 3.3s ⦸ Grok 5"
+            ]
+          },
+          {
+            "label": "auto2",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [],
+            "local": [],
+            "live": [
+              "Reasoning 5.3s Search 3.3s Analyze 2.0s Claude Opus 5.5 Researching 3.3s Grok 5 Analyzing ",
+              "⠿ Reasoning 5.1s ⚲ Search 3.3s ▥ Analyze 1.8s Claude Opus 5.5 ▮▮ Researching 3.3s ⦸ Grok 5"
+            ]
+          },
+          {
+            "label": "auto3",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [],
+            "local": [],
+            "live": [
+              "Reasoning 6.0s Search 3.3s Analyze 2.2s Code 0.5s Claude Opus 5.5 Researching 3.3s Grok 5 ",
+              "⠿ Reasoning 5.8s ⚲ Search 3.3s ▥ Analyze 2.2s ‹› Code 0.3s Claude Opus 5.5 ▮▮ Researching "
+            ]
+          },
+          {
+            "label": "auto4",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [],
+            "local": [],
+            "live": [
+              "Reasoning 6.7s Search 3.3s Analyze 2.2s Code 1.2s Claude Opus 5.5 Researching 3.3s Grok 5 ",
+              "⠿ Reasoning 6.6s ⚲ Search 3.3s ▥ Analyze 2.2s ‹› Code 1.1s Claude Opus 5.5 ▮▮ Researching "
+            ]
+          },
+          {
+            "label": "auto5",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [],
+            "local": [],
+            "live": [
+              "Reasoning 7.4s Search 3.3s Analyze 2.2s Code 1.6s Test 0.3s Claude Opus 5.5 Researching 3.",
+              "⠿ Reasoning 7.3s ⚲ Search 3.3s ▥ Analyze 2.2s ‹› Code 1.6s ♙ Test 0.2s Claude Opus 5.5 ▮▮ "
+            ]
+          },
+          {
+            "label": "auto6",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [],
+            "local": [],
+            "live": [
+              "Reasoning 8.1s Search 3.3s Analyze 2.2s Code 1.6s Test 1.0s Claude Opus 5.5 Researching 3.",
+              "⠿ Reasoning 8.0s ⚲ Search 3.3s ▥ Analyze 2.2s ‹› Code 1.6s ♙ Test 0.9s Claude Opus 5.5 ▮▮ "
+            ]
+          },
+          {
+            "label": "auto7",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [],
+            "local": [],
+            "live": [
+              "Reasoning 8.8s Search 3.3s Analyze 2.2s Code 1.6s Test 1.7s Claude Opus 5.5 Researching 3.",
+              "⠿ Reasoning 8.7s ⚲ Search 3.3s ▥ Analyze 2.2s ‹› Code 1.6s ♙ Test 1.6s Claude Opus 5.5 ▮▮ "
+            ]
+          },
+          {
+            "label": "auto8",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [],
+            "local": [],
+            "live": [
+              "Reasoning 9.6s Search 3.3s Analyze 2.2s Code 1.6s Test 2.5s Claude Opus 5.5 Researching 3.",
+              "⠿ Reasoning 9.4s ⚲ Search 3.3s ▥ Analyze 2.2s ‹› Code 1.6s ♙ Test 2.3s Claude Opus 5.5 ▮▮ "
+            ]
+          },
+          {
+            "label": "auto9",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [],
+            "local": [],
+            "live": [
+              "Reasoning 10s Search 3.3s Analyze 2.2s Code 1.6s Test 3.2s Claude Opus 5.5 Researching 3.3",
+              "⠿ Reasoning 10.2s ⚲ Search 3.3s ▥ Analyze 2.2s ‹› Code 1.6s ♙ Test 3.1s Claude Opus 5.5 ▮▮"
+            ]
+          },
+          {
+            "label": "auto10",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [],
+            "local": [],
+            "live": [
+              "Reasoned for 11s Search 3.3s Analyze 2.2s Code 1.6s Test 3.7s Claude Opus 5.5 Researching ",
+              "⠿ Reasoned for 11s ⚲ Search 3.3s ▥ Analyze 2.2s ‹› Code 1.6s ♙ Test 3.7s Claude Opus 5.5 ▮"
+            ]
+          },
+          {
+            "label": "auto11",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [],
+            "local": [],
+            "live": [
+              "Reasoned for 11s Search 3.3s Analyze 2.2s Code 1.6s Test 3.7s Claude Opus 5.5 Researching ",
+              "⠿ Reasoned for 11s ⚲ Search 3.3s ▥ Analyze 2.2s ‹› Code 1.6s ♙ Test 3.7s Claude Opus 5.5 ▮"
+            ]
+          },
+          {
+            "label": "auto12",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [],
+            "local": [],
+            "live": [
+              "Reasoned for 11s Search 3.3s Analyze 2.2s Code 1.6s Test 3.7s Claude Opus 5.5 Researching ",
+              "⠿ Reasoned for 11s ⚲ Search 3.3s ▥ Analyze 2.2s ‹› Code 1.6s ♙ Test 3.7s Claude Opus 5.5 ▮"
+            ]
+          },
+          {
+            "label": "auto13",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [],
+            "local": [],
+            "live": [
+              "Reasoned for 11s Search 3.3s Analyze 2.2s Code 1.6s Test 3.7s Claude Opus 5.5 Researching ",
+              "⠿ Reasoned for 11s ⚲ Search 3.3s ▥ Analyze 2.2s ‹› Code 1.6s ♙ Test 3.7s Claude Opus 5.5 ▮"
+            ]
+          },
+          {
+            "label": "auto14",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [],
+            "local": [],
+            "live": [
+              "Reasoned for 11s Search 3.3s Analyze 2.2s Code 1.6s Test 3.7s Claude Opus 5.5 Researching ",
+              "⠿ Reasoned for 11s ⚲ Search 3.3s ▥ Analyze 2.2s ‹› Code 1.6s ♙ Test 3.7s Claude Opus 5.5 ▮"
+            ]
+          },
+          {
+            "label": "auto15",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [],
+            "local": [],
+            "live": [
+              "Reasoned for 11s Search 3.3s Analyze 2.2s Code 1.6s Test 3.7s Claude Opus 5.5 Researching ",
+              "⠿ Reasoned for 11s ⚲ Search 3.3s ▥ Analyze 2.2s ‹› Code 1.6s ♙ Test 3.7s Claude Opus 5.5 ▮"
+            ]
+          },
+          {
+            "label": "auto16",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [],
+            "local": [],
+            "live": [
+              "Reasoned for 11s Search 3.3s Analyze 2.2s Code 1.6s Test 3.7s Claude Opus 5.5 Researching ",
+              "⠿ Reasoned for 11s ⚲ Search 3.3s ▥ Analyze 2.2s ‹› Code 1.6s ♙ Test 3.7s Claude Opus 5.5 ▮"
+            ]
+          },
+          {
+            "label": "auto17",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [],
+            "local": [],
+            "live": [
+              "Reasoning 2.1s Search 2.1s Claude Opus 5.5 Researching 2.1s Grok 5 Analyzing 0.0s GPT-5.5 ",
+              "⠿ Reasoned for 11s ⚲ Search 3.3s ▥ Analyze 2.2s ‹› Code 1.6s ♙ Test 3.7s Claude Opus 5.5 ▮"
+            ]
+          },
+          {
+            "label": "auto18",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [],
+            "local": [],
+            "live": [
+              "Reasoning 2.8s Search 2.8s Claude Opus 5.5 Researching 2.8s Grok 5 Analyzing 0.0s GPT-5.5 ",
+              "⠿ Reasoned for 11s ⚲ Search 3.3s ▥ Analyze 2.2s ‹› Code 1.6s ♙ Test 3.7s Claude Opus 5.5 ▮"
+            ]
+          },
+          {
+            "label": "auto19",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [],
+            "local": [],
+            "live": [
+              "Reasoning 3.5s Search 3.3s Analyze 0.2s Claude Opus 5.5 Researching 3.3s Grok 5 Analyzing ",
+              "⠿ Reasoning 2.5s ⚲ Search 2.5s Claude Opus 5.5 ▮▮ Researching 2.5s ⦸ Grok 5 ▮▮ Analyzing 0"
+            ]
+          },
+          {
+            "label": "auto20",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [],
+            "local": [],
+            "live": [
+              "Reasoning 4.3s Search 3.3s Analyze 1.0s Claude Opus 5.5 Researching 3.3s Grok 5 Analyzing ",
+              "⠿ Reasoning 3.2s ⚲ Search 3.2s Claude Opus 5.5 ▮▮ Researching 3.2s ⦸ Grok 5 ▮▮ Analyzing 0"
+            ]
+          },
+          {
+            "label": "auto21",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [],
+            "local": [],
+            "live": [
+              "Reasoning 5.0s Search 3.3s Analyze 1.7s Claude Opus 5.5 Researching 3.3s Grok 5 Analyzing ",
+              "⠿ Reasoning 3.9s ⚲ Search 3.3s ▥ Analyze 0.6s Claude Opus 5.5 ▮▮ Researching 3.3s ⦸ Grok 5"
+            ]
+          },
+          {
+            "label": "auto22",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [],
+            "local": [],
+            "live": [
+              "Reasoning 5.7s Search 3.3s Analyze 2.2s Code 0.2s Claude Opus 5.5 Researching 3.3s Grok 5 ",
+              "⠿ Reasoning 4.6s ⚲ Search 3.3s ▥ Analyze 1.3s Claude Opus 5.5 ▮▮ Researching 3.3s ⦸ Grok 5"
+            ]
+          },
+          {
+            "label": "auto23",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [],
+            "local": [],
+            "live": [
+              "Reasoning 6.4s Search 3.3s Analyze 2.2s Code 0.9s Claude Opus 5.5 Researching 3.3s Grok 5 ",
+              "⠿ Reasoning 5.4s ⚲ Search 3.3s ▥ Analyze 2.1s Claude Opus 5.5 ▮▮ Researching 3.3s ⦸ Grok 5"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "143": {
+    "time": "2026-12-31T09:39:50.658Z",
+    "doc": "https://www.affectui.com/components/repo-map",
+    "browser": "149.0.7827.55",
+    "pixel": 13.55,
+    "controls": [
+      [
+        "Agents",
+        "Agents",
+        [
+          87,
+          104,
+          720,
+          26
+        ],
+        [
+          87,
+          104,
+          720,
+          26
+        ],
+        0
+      ],
+      [
+        "Auth agent 1",
+        "Auth agent 0",
+        [
+          87,
+          104,
+          119.84,
+          26
+        ],
+        [
+          87,
+          104,
+          119.83,
+          26
+        ],
+        0.01
+      ],
+      [
+        "UI agent 2",
+        "UI agent 1",
+        [
+          212.84,
+          104,
+          104.95,
+          26
+        ],
+        [
+          212.83,
+          104,
+          104.94,
+          26
+        ],
+        0.01
+      ],
+      [
+        "Test agent 1",
+        "Test agent 0",
+        [
+          323.8,
+          104,
+          117.28,
+          26
+        ],
+        [
+          323.77,
+          104,
+          117.27,
+          26
+        ],
+        0.03
+      ],
+      [
+        "src/app src/components src/lib tests docs / layout.tsx 140 lines page.tsx 220 lines page.tsx 180 lin",
+        "src/app src/components src/lib tests docs / layout.tsx 140 lines page.tsx 220 lines page.tsx 180 lin",
+        [
+          87,
+          144,
+          720,
+          340
+        ],
+        [
+          87,
+          144,
+          720,
+          340
+        ],
+        0
+      ],
+      [
+        "src/app/layout.tsx, 140 lines",
+        "src/app/layout.tsx, 140 lines",
+        [
+          93.5,
+          169.5,
+          125.69,
+          53.69
+        ],
+        [
+          93.5,
+          169.5,
+          125.69,
+          53.69
+        ],
+        0
+      ],
+      [
+        "src/app/page.tsx, 220 lines",
+        "src/app/page.tsx, 220 lines",
+        [
+          93.5,
+          226.19,
+          125.69,
+          86.08
+        ],
+        [
+          93.5,
+          226.19,
+          125.69,
+          86.08
+        ],
+        0
+      ],
+      [
+        "src/app/login/page.tsx, 180 lines, UI agent editing",
+        "src/app/login/page.tsx, 180 lines",
+        [
+          222.19,
+          169.5,
+          61.34,
+          142.78
+        ],
+        [
+          222.19,
+          169.5,
+          61.33,
+          142.77
+        ],
+        0.01
+      ],
+      [
+        "src/app/settings/page.tsx, 260 lines",
+        "src/app/settings/page.tsx, 260 lines",
+        [
+          286.53,
+          169.5,
+          132.83,
+          96.73
+        ],
+        [
+          286.52,
+          169.5,
+          132.83,
+          96.72
+        ],
+        0.01
+      ],
+      [
+        "src/app/api/auth/route.ts, 120 lines",
+        "src/app/api/auth/route.ts, 120 lines",
+        [
+          286.53,
+          269.25,
+          132.83,
+          43.03
+        ],
+        [
+          286.52,
+          269.25,
+          132.83,
+          43.02
+        ],
+        0.01
+      ],
+      [
+        "src/components/LoginForm.tsx, 210 lines, changed by UI agent, +36 −14",
+        "src/components/LoginForm.tsx, 210 lines, UI agent editing",
+        [
+          93.5,
+          340.28,
+          130.02,
+          78.78
+        ],
+        [
+          93.5,
+          340.27,
+          130.02,
+          78.77
+        ],
+        0.01
+      ],
+      [
+        "src/components/Header.tsx, 150 lines",
+        "src/components/Header.tsx, 150 lines",
+        [
+          93.5,
+          422.08,
+          130.02,
+          55.42
+        ],
+        [
+          93.5,
+          422.08,
+          130.02,
+          55.41
+        ],
+        0.01
+      ],
+      [
+        "src/components/Sidebar.tsx, 190 lines",
+        "src/components/Sidebar.tsx, 190 lines",
+        [
+          226.53,
+          340.28,
+          67.2,
+          137.2
+        ],
+        [
+          226.52,
+          340.27,
+          67.19,
+          137.19
+        ],
+        0.01
+      ],
+      [
+        "src/components/Button.tsx, 90 lines",
+        "src/components/Button.tsx, 90 lines",
+        [
+          296.74,
+          340.28,
+          40.48,
+          104.22
+        ],
+        [
+          296.73,
+          340.27,
+          40.47,
+          104.22
+        ],
+        0.01
+      ],
+      [
+        "src/components/Dialog.tsx, 170 lines",
+        "src/components/Dialog.tsx, 170 lines",
+        [
+          340.23,
+          340.28,
+          79.14,
+          104.22
+        ],
+        [
+          340.22,
+          340.27,
+          79.13,
+          104.22
+        ],
+        0.01
+      ],
+      [
+        "src/components/Toast.tsx, 80 lines",
+        "src/components/Toast.tsx, 80 lines",
+        [
+          296.74,
+          447.51,
+          122.63,
+          29.98
+        ],
+        [
+          296.73,
+          447.5,
+          122.63,
+          29.97
+        ],
+        0.01
+      ],
+      [
+        "src/lib/auth.ts, 320 lines, Auth agent editing, Test agent reading",
+        "src/lib/auth.ts, 320 lines",
+        [
+          428.37,
+          169.5,
+          110.92,
+          153.89
+        ],
+        [
+          428.36,
+          169.5,
+          110.91,
+          153.88
+        ],
+        0.01
+      ],
+      [
+        "src/lib/session.ts, 240 lines",
+        "src/lib/session.ts, 240 lines",
+        [
+          542.3,
+          169.5,
+          82.44,
+          153.89
+        ],
+        [
+          542.3,
+          169.5,
+          82.44,
+          153.88
+        ],
+        0.01
+      ],
+      [
+        "src/lib/api.ts, 280 lines",
+        "src/lib/api.ts, 280 lines",
+        [
+          428.37,
+          326.4,
+          98.48,
+          151.09
+        ],
+        [
+          428.36,
+          326.39,
+          98.47,
+          151.08
+        ],
+        0.01
+      ],
+      [
+        "src/lib/db.ts, 160 lines",
+        "src/lib/db.ts, 160 lines",
+        [
+          529.87,
+          326.4,
+          94.86,
+          88.31
+        ],
+        [
+          529.86,
+          326.39,
+          94.86,
+          88.3
+        ],
+        0.01
+      ],
+      [
+        "src/lib/utils.ts, 110 lines",
+        "src/lib/utils.ts, 110 lines",
+        [
+          529.87,
+          417.72,
+          94.86,
+          59.77
+        ],
+        [
+          529.86,
+          417.72,
+          94.86,
+          59.77
+        ],
+        0.01
+      ],
+      [
+        "tests/auth.test.ts, 230 lines",
+        "tests/auth.test.ts, 230 lines",
+        [
+          633.74,
+          169.5,
+          114.28,
+          99.59
+        ],
+        [
+          633.73,
+          169.5,
+          114.27,
+          99.58
+        ],
+        0.01
+      ],
+      [
+        "tests/session.test.ts, 150 lines",
+        "tests/session.test.ts, 150 lines",
+        [
+          633.74,
+          272.11,
+          114.28,
+          63.91
+        ],
+        [
+          633.73,
+          272.11,
+          114.27,
+          63.91
+        ],
+        0.01
+      ],
+      [
+        "tests/login.spec.ts, 170 lines",
+        "tests/login.spec.ts, 170 lines",
+        [
+          751.03,
+          169.5,
+          49.47,
+          166.52
+        ],
+        [
+          751.02,
+          169.5,
+          49.47,
+          166.52
+        ],
+        0.01
+      ],
+      [
+        "docs/auth.md, 130 lines",
+        "docs/auth.md, 130 lines",
+        [
+          633.74,
+          364.03,
+          87.66,
+          65.81
+        ],
+        [
+          633.73,
+          364.02,
+          87.66,
+          65.8
+        ],
+        0.01
+      ],
+      [
+        "docs/setup.md, 90 lines",
+        "docs/setup.md, 90 lines",
+        [
+          633.74,
+          432.85,
+          87.66,
+          44.64
+        ],
+        [
+          633.73,
+          432.84,
+          87.66,
+          44.63
+        ],
+        0.01
+      ],
+      [
+        "package.json, 70 lines",
+        "package.json, 70 lines",
+        [
+          730.41,
+          364.03,
+          70.08,
+          42.28
+        ],
+        [
+          730.41,
+          364.02,
+          70.08,
+          42.27
+        ],
+        0.01
+      ],
+      [
+        "README.md, 110 lines",
+        "README.md, 110 lines",
+        [
+          730.41,
+          409.32,
+          70.08,
+          68.17
+        ],
+        [
+          730.41,
+          409.31,
+          70.08,
+          68.16
+        ],
+        0.01
+      ]
+    ],
+    "paths": [
+      {
+        "dir": "probe",
+        "time": [
+          "2026-12-31T09:28:45.420Z",
+          "2026-12-31T09:41:55.215Z"
+        ],
+        "states": [
+          {
+            "label": "initial",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [
+              "",
+              []
+            ],
+            "local": [
+              "",
+              []
+            ],
+            "live": [
+              "acme/web feat/token-refresh 3 of 23 files changed Auth agent 1 UI agent 2 T",
+              "▱ acme/web ⑂ feat/token-refresh 1 of 23 files changed ⠿ Auth agent 0 ⠿ UI a"
+            ]
+          },
+          {
+            "label": "Auth",
+            "focus": [
+              "Auth agent 2",
+              "Auth agent 1"
+            ],
+            "ref": [
+              "Auth agent",
+              []
+            ],
+            "local": [
+              "Auth agent",
+              []
+            ],
+            "live": [
+              "acme/web feat/token-refresh 6 of 23 files changed Auth agent 2 UI agent 3 T",
+              "▱ acme/web ⑂ feat/token-refresh 3 of 23 files changed ⠿ Auth agent 1 ⠿ UI a"
+            ]
+          },
+          {
+            "label": "selected",
+            "focus": [
+              "Auth agent 2",
+              "Auth agent 1"
+            ],
+            "ref": [
+              "Auth agent",
+              []
+            ],
+            "local": [
+              "Auth agent",
+              []
+            ],
+            "live": [
+              "acme/web feat/token-refresh 6 of 23 files changed Auth agent 2 UI agent 3 T",
+              "▱ acme/web ⑂ feat/token-refresh 3 of 23 files changed ⠿ Auth agent 1 ⠿ UI a"
+            ]
+          },
+          {
+            "label": "ArrowRight",
+            "focus": [
+              "Auth agent 2",
+              "Auth agent 2"
+            ],
+            "ref": [
+              "Auth agent",
+              []
+            ],
+            "local": [
+              "Auth agent",
+              []
+            ],
+            "live": [
+              "acme/web feat/token-refresh 6 of 23 files changed Auth agent 2 UI agent 3 T",
+              "▱ acme/web ⑂ feat/token-refresh 6 of 23 files changed ⠿ Auth agent 2 ⠿ UI a"
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": [
+              "Auth agent 3",
+              "Auth agent 3"
+            ],
+            "ref": [
+              "Auth agent",
+              []
+            ],
+            "local": [
+              "Auth agent",
+              []
+            ],
+            "live": [
+              "acme/web feat/token-refresh 1 conflict 8 of 23 files changed Auth agent 3 U",
+              "▱ acme/web ⑂ feat/token-refresh 8 of 23 files changed ⠿ Auth agent 3 ⠿ UI a"
+            ]
+          },
+          {
+            "label": "UI",
+            "focus": [
+              "UI agent 4",
+              "UI agent 4"
+            ],
+            "ref": [
+              "UI agent",
+              [
+                "UI agent"
+              ]
+            ],
+            "local": [
+              "UI agent",
+              [
+                "UI agent"
+              ]
+            ],
+            "live": [
+              "acme/web feat/token-refresh 1 conflict 8 of 23 files changed Auth agent 3 U",
+              "▱ acme/web ⑂ feat/token-refresh 8 of 23 files changed ⠿ Auth agent 3 ⠿ UI a"
+            ]
+          },
+          {
+            "label": "file",
+            "focus": [
+              "src/app/layout.tsx, 140 lines",
+              "src/app/layout.tsx, 140 lines"
+            ],
+            "ref": [
+              "src/app/layout.tsx",
+              [
+                "UI agent"
+              ]
+            ],
+            "local": [
+              "src/app/layout.tsx",
+              [
+                "UI agent"
+              ]
+            ],
+            "live": [
+              "acme/web feat/token-refresh 11 of 23 files changed Auth agent 4 UI agent 5 ",
+              "▱ acme/web ⑂ feat/token-refresh 11 of 23 files changed ⠿ Auth agent 4 ⠿ UI "
+            ]
+          },
+          {
+            "label": "info",
+            "focus": [
+              "src/app/layout.tsx, 140 lines",
+              "src/app/layout.tsx, 140 lines"
+            ],
+            "ref": [
+              "src/app/layout.tsx",
+              [
+                "UI agent"
+              ]
+            ],
+            "local": [
+              "src/app/layout.tsx",
+              [
+                "UI agent"
+              ]
+            ],
+            "live": [
+              "acme/web feat/token-refresh 11 of 23 files changed Auth agent 4 UI agent 5 ",
+              "▱ acme/web ⑂ feat/token-refresh 11 of 23 files changed ⠿ Auth agent 4 ⠿ UI "
+            ]
+          }
+        ]
+      },
+      {
+        "dir": "details",
+        "time": [
+          "2026-12-31T09:38:36.443Z",
+          "2026-12-31T09:41:55.234Z"
+        ],
+        "states": [
+          {
+            "label": "initial",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [
+              "",
+              []
+            ],
+            "local": [
+              "",
+              []
+            ],
+            "live": [
+              "acme/web feat/token-refresh 3 of 23 files changed Auth agent 1 UI agent 2 T",
+              "▱ acme/web ⑂ feat/token-refresh 1 of 23 files changed ⠿ Auth agent 0 ⠿ UI a"
+            ]
+          },
+          {
+            "label": "time0",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [
+              "",
+              []
+            ],
+            "local": [
+              "",
+              []
+            ],
+            "live": [
+              [
+                "src/app/login/page.tsx, 180 lines, UI agent editing",
+                "src/lib/auth.ts, 320 lines, Auth agent editing, Test agent reading"
+              ],
+              [
+                "src/app/login/page.tsx, 180 lines, UI agent editing",
+                "src/lib/auth.ts, 320 lines, Auth agent editing, Test agent reading"
+              ]
+            ]
+          },
+          {
+            "label": "time1",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [
+              "",
+              []
+            ],
+            "local": [
+              "",
+              []
+            ],
+            "live": [
+              [
+                "src/components/Toast.tsx, 80 lines, UI agent editing",
+                "src/lib/api.ts, 280 lines, Auth agent editing",
+                "tests/auth.test.ts, 230 lines, Test agent editing"
+              ],
+              [
+                "src/app/login/page.tsx, 180 lines, UI agent editing",
+                "src/lib/auth.ts, 320 lines, Auth agent editing, Test agent reading"
+              ]
+            ]
+          },
+          {
+            "label": "time2",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [
+              "",
+              []
+            ],
+            "local": [
+              "",
+              []
+            ],
+            "live": [
+              [
+                "src/components/Toast.tsx, 80 lines, UI agent editing",
+                "src/lib/api.ts, 280 lines, Auth agent editing",
+                "tests/auth.test.ts, 230 lines, Test agent editing"
+              ],
+              [
+                "src/components/Toast.tsx, 80 lines, UI agent editing",
+                "src/lib/api.ts, 280 lines, Auth agent editing",
+                "tests/auth.test.ts, 230 lines, Test agent editing"
+              ]
+            ]
+          },
+          {
+            "label": "time3",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [
+              "",
+              []
+            ],
+            "local": [
+              "",
+              []
+            ],
+            "live": [
+              [
+                "src/lib/session.ts, 240 lines, conflict, Auth agent and UI agent editing",
+                "tests/session.test.ts, 150 lines, Test agent editing"
+              ],
+              [
+                "src/lib/session.ts, 240 lines, conflict, Auth agent and UI agent editing",
+                "tests/session.test.ts, 150 lines, Test agent editing"
+              ]
+            ]
+          },
+          {
+            "label": "time4",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [
+              "",
+              []
+            ],
+            "local": [
+              "",
+              []
+            ],
+            "live": [
+              [
+                "src/lib/session.ts, 240 lines, conflict, Auth agent and UI agent editing",
+                "tests/session.test.ts, 150 lines, Test agent editing"
+              ],
+              [
+                "src/lib/session.ts, 240 lines, conflict, Auth agent and UI agent editing",
+                "tests/session.test.ts, 150 lines, Test agent editing"
+              ]
+            ]
+          },
+          {
+            "label": "time5",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [
+              "",
+              []
+            ],
+            "local": [
+              "",
+              []
+            ],
+            "live": [
+              [
+                "src/lib/session.ts, 240 lines, conflict, Auth agent and UI agent editing",
+                "tests/session.test.ts, 150 lines, Test agent editing"
+              ],
+              [
+                "src/lib/session.ts, 240 lines, conflict, Auth agent and UI agent editing",
+                "tests/session.test.ts, 150 lines, Test agent editing"
+              ]
+            ]
+          },
+          {
+            "label": "time6",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [
+              "",
+              []
+            ],
+            "local": [
+              "",
+              []
+            ],
+            "live": [
+              [
+                "src/app/api/auth/route.ts, 120 lines, Auth agent editing",
+                "src/components/Header.tsx, 150 lines, UI agent editing",
+                "tests/login.spec.ts, 170 lines, Test agent editing"
+              ],
+              [
+                "src/app/api/auth/route.ts, 120 lines, Auth agent editing",
+                "src/components/Header.tsx, 150 lines, UI agent editing",
+                "tests/login.spec.ts, 170 lines, Test agent editing"
+              ]
+            ]
+          },
+          {
+            "label": "time7",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [
+              "",
+              []
+            ],
+            "local": [
+              "",
+              []
+            ],
+            "live": [
+              [
+                "src/app/api/auth/route.ts, 120 lines, Auth agent editing",
+                "src/components/Header.tsx, 150 lines, UI agent editing",
+                "tests/login.spec.ts, 170 lines, Test agent editing"
+              ],
+              [
+                "src/app/api/auth/route.ts, 120 lines, Auth agent editing",
+                "src/components/Header.tsx, 150 lines, UI agent editing",
+                "tests/login.spec.ts, 170 lines, Test agent editing"
+              ]
+            ]
+          },
+          {
+            "label": "time8",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [
+              "",
+              []
+            ],
+            "local": [
+              "",
+              []
+            ],
+            "live": [
+              [
+                "src/components/Dialog.tsx, 170 lines, UI agent editing"
+              ],
+              [
+                "src/app/api/auth/route.ts, 120 lines, Auth agent editing",
+                "src/components/Header.tsx, 150 lines, UI agent editing",
+                "tests/login.spec.ts, 170 lines, Test agent editing"
+              ]
+            ]
+          },
+          {
+            "label": "time9",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [
+              "",
+              []
+            ],
+            "local": [
+              "",
+              []
+            ],
+            "live": [
+              [
+                "src/components/Dialog.tsx, 170 lines, UI agent editing"
+              ],
+              [
+                "src/components/Dialog.tsx, 170 lines, UI agent editing"
+              ]
+            ]
+          },
+          {
+            "label": "time10",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [
+              "",
+              []
+            ],
+            "local": [
+              "",
+              []
+            ],
+            "live": [
+              [
+                "src/components/Dialog.tsx, 170 lines, UI agent editing"
+              ],
+              [
+                "src/components/Dialog.tsx, 170 lines, UI agent editing"
+              ]
+            ]
+          },
+          {
+            "label": "time11",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [
+              "",
+              []
+            ],
+            "local": [
+              "",
+              []
+            ],
+            "live": [
+              [
+                "src/app/settings/page.tsx, 260 lines, UI agent editing",
+                "docs/auth.md, 130 lines, Auth agent editing",
+                "package.json, 70 lines, Test agent editing"
+              ],
+              [
+                "src/app/settings/page.tsx, 260 lines, UI agent editing",
+                "docs/auth.md, 130 lines, Auth agent editing",
+                "package.json, 70 lines, Test agent editing"
+              ]
+            ]
+          },
+          {
+            "label": "time12",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [
+              "",
+              []
+            ],
+            "local": [
+              "",
+              []
+            ],
+            "live": [
+              [
+                "src/app/settings/page.tsx, 260 lines, UI agent editing",
+                "docs/auth.md, 130 lines, Auth agent editing",
+                "package.json, 70 lines, Test agent editing"
+              ],
+              [
+                "src/app/settings/page.tsx, 260 lines, UI agent editing",
+                "docs/auth.md, 130 lines, Auth agent editing",
+                "package.json, 70 lines, Test agent editing"
+              ]
+            ]
+          },
+          {
+            "label": "time13",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [
+              "",
+              []
+            ],
+            "local": [
+              "",
+              []
+            ],
+            "live": [
+              [
+                "src/lib/utils.ts, 110 lines, Auth agent editing",
+                "README.md, 110 lines, Test agent editing"
+              ],
+              [
+                "src/app/settings/page.tsx, 260 lines, UI agent editing",
+                "docs/auth.md, 130 lines, Auth agent editing",
+                "package.json, 70 lines, Test agent editing"
+              ]
+            ]
+          },
+          {
+            "label": "time14",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [
+              "",
+              []
+            ],
+            "local": [
+              "",
+              []
+            ],
+            "live": [
+              [
+                "src/lib/utils.ts, 110 lines, Auth agent editing",
+                "README.md, 110 lines, Test agent editing"
+              ],
+              [
+                "src/lib/utils.ts, 110 lines, Auth agent editing",
+                "README.md, 110 lines, Test agent editing"
+              ]
+            ]
+          },
+          {
+            "label": "time15",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [
+              "",
+              []
+            ],
+            "local": [
+              "",
+              []
+            ],
+            "live": [
+              [
+                "src/lib/utils.ts, 110 lines, Auth agent editing",
+                "README.md, 110 lines, Test agent editing"
+              ],
+              [
+                "src/lib/utils.ts, 110 lines, Auth agent editing",
+                "README.md, 110 lines, Test agent editing"
+              ]
+            ]
+          },
+          {
+            "label": "time16",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [
+              "",
+              []
+            ],
+            "local": [
+              "",
+              []
+            ],
+            "live": [
+              [
+                "src/lib/utils.ts, 110 lines, Auth agent editing",
+                "README.md, 110 lines, Test agent editing"
+              ],
+              [
+                "src/lib/utils.ts, 110 lines, Auth agent editing",
+                "README.md, 110 lines, Test agent editing"
+              ]
+            ]
+          },
+          {
+            "label": "time17",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [
+              "",
+              []
+            ],
+            "local": [
+              "",
+              []
+            ],
+            "live": [
+              [
+                "src/lib/utils.ts, 110 lines, Auth agent editing",
+                "README.md, 110 lines, Test agent editing"
+              ],
+              [
+                "src/lib/utils.ts, 110 lines, Auth agent editing",
+                "README.md, 110 lines, Test agent editing"
+              ]
+            ]
+          },
+          {
+            "label": "time18",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [
+              "",
+              []
+            ],
+            "local": [
+              "",
+              []
+            ],
+            "live": [
+              [
+                "src/lib/utils.ts, 110 lines, Auth agent editing",
+                "README.md, 110 lines, Test agent editing"
+              ],
+              [
+                "src/lib/utils.ts, 110 lines, Auth agent editing",
+                "README.md, 110 lines, Test agent editing"
+              ]
+            ]
+          },
+          {
+            "label": "time19",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [
+              "",
+              []
+            ],
+            "local": [
+              "",
+              []
+            ],
+            "live": [
+              [
+                "src/lib/utils.ts, 110 lines, Auth agent editing",
+                "README.md, 110 lines, Test agent editing"
+              ],
+              [
+                "src/lib/utils.ts, 110 lines, Auth agent editing",
+                "README.md, 110 lines, Test agent editing"
+              ]
+            ]
+          },
+          {
+            "label": "time20",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [
+              "",
+              []
+            ],
+            "local": [
+              "",
+              []
+            ],
+            "live": [
+              [
+                "src/components/LoginForm.tsx, 210 lines, UI agent editing"
+              ],
+              [
+                "src/lib/utils.ts, 110 lines, Auth agent editing",
+                "README.md, 110 lines, Test agent editing"
+              ]
+            ]
+          },
+          {
+            "label": "time21",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [
+              "",
+              []
+            ],
+            "local": [
+              "",
+              []
+            ],
+            "live": [
+              [
+                "src/components/LoginForm.tsx, 210 lines, UI agent editing"
+              ],
+              [
+                "src/components/LoginForm.tsx, 210 lines, UI agent editing"
+              ]
+            ]
+          },
+          {
+            "label": "time22",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [
+              "",
+              []
+            ],
+            "local": [
+              "",
+              []
+            ],
+            "live": [
+              [
+                "src/app/login/page.tsx, 180 lines, UI agent editing",
+                "src/lib/auth.ts, 320 lines, Auth agent editing, Test agent reading"
+              ],
+              [
+                "src/components/LoginForm.tsx, 210 lines, UI agent editing"
+              ]
+            ]
+          },
+          {
+            "label": "time23",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [
+              "",
+              []
+            ],
+            "local": [
+              "",
+              []
+            ],
+            "live": [
+              [
+                "src/app/login/page.tsx, 180 lines, UI agent editing",
+                "src/lib/auth.ts, 320 lines, Auth agent editing, Test agent reading"
+              ],
+              [
+                "src/app/login/page.tsx, 180 lines, UI agent editing",
+                "src/lib/auth.ts, 320 lines, Auth agent editing, Test agent reading"
+              ]
+            ]
+          },
+          {
+            "label": "time24",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [
+              "",
+              []
+            ],
+            "local": [
+              "",
+              []
+            ],
+            "live": [
+              [
+                "src/app/login/page.tsx, 180 lines, UI agent editing",
+                "src/lib/auth.ts, 320 lines, Auth agent editing, Test agent reading"
+              ],
+              [
+                "src/components/Toast.tsx, 80 lines, UI agent editing",
+                "src/lib/api.ts, 280 lines, Auth agent editing",
+                "tests/auth.test.ts, 230 lines, Test agent editing"
+              ]
+            ]
+          },
+          {
+            "label": "time25",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [
+              "",
+              []
+            ],
+            "local": [
+              "",
+              []
+            ],
+            "live": [
+              [
+                "src/components/Toast.tsx, 80 lines, UI agent editing",
+                "src/lib/api.ts, 280 lines, Auth agent editing",
+                "tests/auth.test.ts, 230 lines, Test agent editing"
+              ],
+              [
+                "src/components/Toast.tsx, 80 lines, UI agent editing",
+                "src/lib/api.ts, 280 lines, Auth agent editing",
+                "tests/auth.test.ts, 230 lines, Test agent editing"
+              ]
+            ]
+          },
+          {
+            "label": "time26",
+            "focus": [
+              "",
+              ""
+            ],
+            "ref": [
+              "",
+              []
+            ],
+            "local": [
+              "",
+              []
+            ],
+            "live": [
+              [
+                "src/components/Toast.tsx, 80 lines, UI agent editing",
+                "src/lib/api.ts, 280 lines, Auth agent editing",
+                "tests/auth.test.ts, 230 lines, Test agent editing"
+              ],
+              [
+                "src/lib/session.ts, 240 lines, conflict, Auth agent and UI agent editing",
+                "tests/session.test.ts, 150 lines, Test agent editing"
+              ]
+            ]
+          },
+          {
+            "label": "auth",
+            "focus": [
+              "src/lib/auth.ts, 320 lines, changed by Auth agent, +64 −12",
+              "src/lib/auth.ts, 320 lines, changed by Auth agent, +64 −12"
+            ],
+            "ref": [
+              "src/lib/auth.ts",
+              []
+            ],
+            "local": [
+              "src/lib/auth.ts",
+              []
+            ],
+            "live": [
+              "acme/web feat/token-refresh 6 of 23 files changed Auth agent 2 UI agent 3 T",
+              "▱ acme/web ⑂ feat/token-refresh 8 of 23 files changed ⠿ Auth agent 3 ⠿ UI a"
+            ]
+          },
+          {
+            "label": "ArrowRight",
+            "focus": [
+              "src/lib/session.ts, 240 lines",
+              "src/lib/session.ts, 240 lines, conflict, Auth agent and UI agent editing"
+            ],
+            "ref": [
+              "src/lib/session.ts",
+              []
+            ],
+            "local": [
+              "src/lib/session.ts",
+              []
+            ],
+            "live": [
+              "acme/web feat/token-refresh 6 of 23 files changed Auth agent 2 UI agent 3 T",
+              "▱ acme/web ⑂ feat/token-refresh 8 of 23 files changed ⠿ Auth agent 3 ⠿ UI a"
+            ]
+          },
+          {
+            "label": "Enter",
+            "focus": [
+              "src/lib/session.ts, 240 lines",
+              "src/lib/session.ts, 240 lines, conflict, Auth agent and UI agent editing"
+            ],
+            "ref": [
+              "src/lib/session.ts",
+              []
+            ],
+            "local": [
+              "src/lib/session.ts",
+              []
+            ],
+            "live": [
+              "acme/web feat/token-refresh 6 of 23 files changed Auth agent 2 UI agent 3 T",
+              "▱ acme/web ⑂ feat/token-refresh 8 of 23 files changed ⠿ Auth agent 3 ⠿ UI a"
+            ]
+          },
+          {
+            "label": "Escape",
+            "focus": [
+              "src/lib/session.ts, 240 lines",
+              "src/lib/session.ts, 240 lines, changed by Auth agent, UI agent, +49 −12"
+            ],
+            "ref": [
+              "src/lib/session.ts",
+              []
+            ],
+            "local": [
+              "src/lib/session.ts",
+              []
+            ],
+            "live": [
+              "acme/web feat/token-refresh 6 of 23 files changed Auth agent 2 UI agent 3 T",
+              "▱ acme/web ⑂ feat/token-refresh 11 of 23 files changed ⠿ Auth agent 4 ⠿ UI "
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

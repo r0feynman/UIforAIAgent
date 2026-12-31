@@ -1,0 +1,271 @@
+[
+  {
+    "id": 52,
+    "paths": 3,
+    "states": 15,
+    "controls": 13,
+    "max": 0,
+    "changedNames": 0,
+    "timing": [
+      [
+        2,
+        1,
+        "#2800",
+        "Support inbox 1 routing 2 routed",
+        "Support inbox 3 routed"
+      ],
+      [
+        2,
+        2,
+        "#3400",
+        "Support inbox 3 routed",
+        "Support inbox 1 routing 3 routed"
+      ]
+    ],
+    "differences": [],
+    "errors": []
+  },
+  {
+    "id": 53,
+    "paths": 3,
+    "states": 14,
+    "controls": 7,
+    "max": 1.61,
+    "changedNames": 0,
+    "timing": [
+      [
+        0,
+        1,
+        "Researcher",
+        1,
+        2
+      ],
+      [
+        0,
+        3,
+        "!Tab",
+        2,
+        3
+      ],
+      [
+        0,
+        4,
+        "!Escape",
+        3,
+        4
+      ],
+      [
+        2,
+        1,
+        "#2200",
+        4,
+        5
+      ],
+      [
+        2,
+        2,
+        "#3600",
+        8,
+        9
+      ]
+    ],
+    "differences": [],
+    "errors": []
+  },
+  {
+    "id": 54,
+    "paths": 3,
+    "states": 14,
+    "controls": 27,
+    "max": 0.5,
+    "changedNames": 0,
+    "timing": [
+      [
+        0,
+        3,
+        "!Tab",
+        "Running · Planning",
+        "Running · Recalling memory"
+      ],
+      [
+        1,
+        2,
+        "Close",
+        "Running · Recalling memory",
+        "Running · Planning"
+      ]
+    ],
+    "differences": [],
+    "errors": []
+  },
+  {
+    "id": 55,
+    "paths": 4,
+    "states": 24,
+    "controls": 3,
+    "max": 1.36,
+    "changedNames": 0,
+    "timing": [
+      [
+        3,
+        3,
+        "#2400",
+        [
+          "Pause the run",
+          "Queue for the next step"
+        ],
+        [
+          "Pause the run",
+          "Now",
+          "Remove “Keep the old users view for a week”",
+          "Queue for the next step"
+        ]
+      ]
+    ],
+    "differences": [],
+    "errors": []
+  },
+  {
+    "id": 56,
+    "paths": 4,
+    "states": 22,
+    "controls": 7,
+    "max": 0,
+    "changedNames": 1,
+    "timing": [
+      [
+        0,
+        0,
+        "init",
+        "0% done",
+        "1% done"
+      ],
+      [
+        1,
+        0,
+        "init",
+        "1% done",
+        "3% done"
+      ],
+      [
+        1,
+        1,
+        "Builder",
+        "4% done",
+        "5% done"
+      ],
+      [
+        1,
+        2,
+        "!ArrowRight",
+        "5% done",
+        "6% done"
+      ],
+      [
+        1,
+        3,
+        "!Tab",
+        "6% done",
+        "8% done"
+      ],
+      [
+        2,
+        0,
+        "init",
+        "1% done",
+        "2% done"
+      ],
+      [
+        3,
+        0,
+        "init",
+        "0% done",
+        "1% done"
+      ],
+      [
+        3,
+        2,
+        "#5100",
+        "27% done",
+        "28% done"
+      ],
+      [
+        3,
+        3,
+        "#5200",
+        "53% done",
+        "55% done"
+      ],
+      [
+        3,
+        5,
+        "#5600",
+        "88% done",
+        "89% done"
+      ]
+    ],
+    "differences": [],
+    "errors": []
+  },
+  {
+    "id": 57,
+    "paths": 3,
+    "states": 15,
+    "controls": 4,
+    "max": 0.28,
+    "changedNames": 0,
+    "timing": [
+      [
+        0,
+        1,
+        "More actions",
+        "4% done, 0 of 4 subtasks",
+        "5% done, 0 of 4 subtasks"
+      ],
+      [
+        1,
+        0,
+        "init",
+        "1% done, 0 of 4 subtasks",
+        "2% done, 0 of 4 subtasks"
+      ],
+      [
+        1,
+        4,
+        "Pricing Page",
+        "11% done, 0 of 4 subtasks",
+        "12% done, 0 of 4 subtasks"
+      ],
+      [
+        2,
+        0,
+        "init",
+        "1% done, 0 of 4 subtasks",
+        "2% done, 0 of 4 subtasks"
+      ],
+      [
+        2,
+        1,
+        "#3900",
+        "21% done, 0 of 4 subtasks",
+        "22% done, 0 of 4 subtasks"
+      ],
+      [
+        2,
+        2,
+        "#4500",
+        "44% done, 1 of 4 subtasks",
+        "45% done, 1 of 4 subtasks"
+      ],
+      [
+        2,
+        3,
+        "#5100",
+        "71% done, 2 of 4 subtasks",
+        "72% done, 2 of 4 subtasks"
+      ]
+    ],
+    "differences": [],
+    "errors": []
+  }
+]

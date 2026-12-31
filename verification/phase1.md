@@ -143,3 +143,8 @@ PNG 및 상세 기록은 artifacts/followup/에 생긴다. 검토한 결과는 `
 - [재정렬과 응답 생성](rank-stream/README.md) cf13321에서 11개 대상, 자동 50시점·조작 14시점과 [독립 검수](rank-stream/audit.md)를 확인했다.
 
 #144–145를 B로 변경했다. Components 95/156개, 전체 170/266개가 B 이상이다. 96개가 미달 또는 미검증이다.
+
+- [배정과 실행 진행](agents-pacing/README.md) f3cf657에서 초기 요소 61개, 조작 104시점과 [독립 검수](agents-pacing/audit.md)를 확인했다. 동적 시차 27건을 남겼다.
+- [일정과 파일 지도](planner/README.md) 23cf2f1·f871149·9385415에서 초기 48개, 120시점과 [독립 검수](planner/audit.md)를 확인했다.
+
+#52–57·141–143을 B로 변경했다. Components 104/156개, 전체 179/266개가 B 이상이다. 87개가 미달 또는 미검증이다.
