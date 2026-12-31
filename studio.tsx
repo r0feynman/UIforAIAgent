@@ -10160,6 +10160,34 @@ function Composer({
     if (!direct) el.focus({ preventScroll: true });
   }, [menu]);
   useLayoutEffect(() => {
+    if (screen !== 236 || !direct || !popup.current || !opener.current) return;
+    const panel = popup.current, trigger = opener.current;
+    // Folder and app menus retain their CSS-pixel size inside the scaled preview.
+    const place = () => {
+      const parent = panel.offsetParent;
+      if (!parent) return;
+      const box = parent.getBoundingClientRect(), anchor = trigger.getBoundingClientRect();
+      const scale = box.width / parent.offsetWidth;
+      const x = menu === "folder" ? anchor.left + 4 : anchor.right - 244;
+      const left = Math.max(12, Math.min(x, window.innerWidth - 252));
+      const below = anchor.bottom + 36;
+      const top = below + panel.offsetHeight <= window.innerHeight - 8
+        ? below : anchor.top - panel.offsetHeight - 10;
+      panel.style.left = (left - box.x) / scale + "px";
+      panel.style.top = (top - box.y) / scale + "px";
+      panel.style.scale = String(1 / scale);
+    };
+    place();
+    const observer = new ResizeObserver(place);
+    observer.observe(panel.closest(".xouter"));
+    observer.observe(trigger);
+    window.addEventListener("resize",place);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize",place);
+    };
+  }, [screen, menu, direct]);
+  useLayoutEffect(() => {
     if (!menu) return;
     let choice = popup.current?.querySelector('[data-option="' + index + '"]');
     if (!choice) return;
@@ -10271,7 +10299,7 @@ function Composer({
       />
     );
   function list(m) {
-    if (screen === 236 && m !== menu) return null;
+    if (screen === 236 && ["folder", "apps"].includes(m) && m !== menu) return null;
     if (screen === 15 && m !== menu && m !== closing) return null;
     const on = menu === m,
       roving = home && ["folder", "apps"].includes(m),
@@ -20670,7 +20698,7 @@ function AssistantLanding() {
     T("");
     Wait(true);
     next.current = setTimeout(() => {
-      Items((a) => [...a, value]);
+      Items((a) => [...a, value.trim()]);
       Shown(0);
       Phase(0);
       Expand(true);
@@ -20704,51 +20732,50 @@ function AssistantLanding() {
   const steps = [
     [
       "Reading your message",
-      "Reviewing the campaign and brand files",
-      "Ranking ideas by impact",
+      "Looking through Q3 Campaign and Brand assets",
+      "Sorting ideas by effort and impact",
     ],
     [
       "Reading your request",
-      "Checking the brand voice",
+      "Checking Brand assets for tone of voice",
       "Outlining the document",
     ],
     [
       "Reading Media-Budget and Results-Q2",
       "Matching spend to results",
-      "Preparing the breakdown",
+      "Building the table",
     ],
     [
       "Planning the research",
-      "Reviewing market and survey data",
-      "Identifying common themes",
+      "Reading Market-Study and Survey-Results",
+      "Comparing the findings",
     ],
   ];
-  const answer = [
-    "Three directions to explore",
-    "Draft outline",
-    "Channel breakdown",
-    "Research plan",
-  ];
-  const details = [
+  const replies = [
     [
-      "Start with the main customer question.",
-      "Show how the product solves it.",
-      "Invite readers to try a concrete next step.",
+      "For the next Q3 campaign, I’d try three variations using the existing brand materials.",
+      "1. Open with a customer question. Show how the linen overshirt works on a warm commute and in a cool office.",
+      "2. Use last month’s 412 orders as evidence. Pair that number with a short customer story about how they wear it.",
+      "3. Run both ideas with the same audience for a week. Compare purchases per visit before putting more money behind either version.",
+      "Would you like two draft headlines and a short test plan for the team?",
     ],
     [
-      "Summarize the purpose and audience.",
-      "Explain the recommendation and evidence.",
-      "List next steps with owners and dates.",
+      "I used the voice guide in Brand assets to plan a short campaign brief.",
+      "1. Lead with the decision the team needs to make and why it matters.",
+      "2. Summarize the campaign numbers that support the decision.",
+      "3. Assign each next step to a person and set a due date.",
+      "Should I put the first draft in the Q3 Campaign folder?",
     ],
     [
-      "Compare spend and conversion by channel.",
-      "Highlight changes from last quarter.",
-      "Flag channels with room to improve.",
+      "The Q2 comparison shows a different leader for each goal.",
+      "Organic search generated the most sales. Paid ads brought in more first-time buyers. Email returned the most per dollar.",
+      "Would a weekly chart alongside the channel table help the Q3 team?",
     ],
     [
-      "Define a question for the campaign.",
-      "Compare market data with survey responses.",
-      "Check findings against the original sources.",
+      "I found two patterns in the study and survey results.",
+      "Repeat purchases cluster in the first month. After that, the chance of a second order falls sharply.",
+      "Shoppers mentioned delivery delays three times as often as price when explaining why they left.",
+      "Would you like a summary with links to the underlying evidence?",
     ],
   ];
   return (
@@ -20759,6 +20786,10 @@ function AssistantLanding() {
         <div className="homeHistory" ref={panel}>
           {items.map((s, j) => {
             const k = mode(s),
+              reply = (options.includes(s)
+                ? replies[k]
+                : [`Here are a few directions for “${s}”:`, ...replies[k].slice(1)]
+              ).join("\n\n"),
               ratio = j === items.length - 1 ? shown : 1,
               stage = j === items.length - 1 ? phase : 3;
             return (
@@ -20786,27 +20817,18 @@ function AssistantLanding() {
                     : "Thinking " + (stage === 0 ? 0 : 1) + "s"}
                 </button>
                 <div className="homeSteps">
-                  {steps[k].slice(0, stage + 1).map((line) => (
-                    <div key={line}>{line}</div>
-                  ))}
-                  {stage === 3 && <div>Ready</div>}
+                  <div>
+                    {steps[k].slice(0, stage + 1).map((line) => (
+                      <div key={line}>{line}</div>
+                    ))}
+                    {stage === 3 && <div>Ready</div>}
+                  </div>
                 </div>
                 {stage === 3 && (
                   <div className="homeReply">
-                    <b>
-                      {answer[k].slice(
-                        0,
-                        Math.ceil(ratio * 8 * answer[k].length),
-                      )}
-                    </b>
-                    <ol>
-                      {details[k].map((l, n) => {
-                        const t = ((ratio - 0.125) * 3) / 0.875 - n;
-                        return t > 0 ? (
-                          <li key={l}>{l.slice(0, Math.ceil(l.length * t))}</li>
-                        ) : null;
-                      })}
-                    </ol>
+                    {reply.slice(0, Math.ceil(ratio * reply.length)).split("\n\n").map((part,index)=>(
+                      <p key={index}>{part}</p>
+                    ))}
                   </div>
                 )}
               </div>
@@ -42491,6 +42513,37 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
     i === 236 ? ["Section", "Project", "Copy"] : ["Section", "Project"];
   const projectSub = connect && children.includes(menu);
   const [peek, showPeek] = state("");
+  const homeActions = i === 236 && (menu === "Chat" || projectSub);
+  useLayoutEffect(() => {
+    if (!homeActions) return;
+    const host = root.current, actions = menuRef.current;
+    const anchor = host?.querySelector('.threadLine [aria-expanded=true][aria-haspopup=menu]');
+    if (!anchor || !actions) return;
+    const place = () => {
+      const box = host.getBoundingClientRect(), button = anchor.getBoundingClientRect();
+      const end = anchor.nextElementSibling?.getBoundingClientRect().right ?? button.right;
+      const scale = box.height / host.offsetHeight;
+      const below = (button.bottom - box.top) / scale + 2.7;
+      const top = below + actions.offsetHeight <= host.offsetHeight
+        ? below : (button.top - box.top) / scale - actions.offsetHeight - 2.7;
+      actions.style.left = Math.max(4, (end - box.left) / scale - actions.offsetWidth + 4.5) + "px";
+      actions.style.top = Math.max(4, top) + "px";
+      const child = actions.querySelector(".connectChild");
+      if (child) {
+        const desired = child.previousElementSibling.offsetTop - 4.5;
+        child.style.top = Math.min(desired, host.offsetHeight - child.offsetHeight - Math.max(4,top) - 4) + "px";
+      }
+    };
+    place();
+    const observer = new ResizeObserver(place);
+    observer.observe(host);
+    const rail = anchor.closest(".xnav");
+    rail?.addEventListener("scroll", place);
+    return () => {
+      observer.disconnect();
+      rail?.removeEventListener("scroll", place);
+    };
+  }, [active, homeActions, menu, peek]);
   const nested = projectSub ? menu : connect && menu === "Chat" ? peek : "";
   function previewMenu(name) {
     if (connect && menu === "Chat")
@@ -43169,6 +43222,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
             }
             c={
               "workspaceMenu appear" +
+              (homeActions ? " homeActions" : "") +
               (settingsRail
                 ? menu === "Search"
                   ? " secSearch"
@@ -43424,7 +43478,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
                       key={s}
                       role="menuitem"
                       tabIndex={analytics || i === 236 ? -1 : undefined}
-                      c="row"
+                      c={"row" + (homeActions && ["Share", "Open in new window", "Archive", "Archive chats", "Remove project", ...(projectIds.includes(active) ? ["Section"] : [])].includes(s) ? " homeRule" : "")}
                       onFocus={() => previewMenu(s)}
                       onMouseMove={() => previewMenu(s)}
                       aria-haspopup={children.includes(s) ? "menu" : undefined}
@@ -43481,7 +43535,7 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
                             aria-checked={
                               nested === "Copy" ? undefined : opt === currentSub
                             }
-                            c="row"
+                            c={homeActions && opt === "No project" ? "row homeRule" : "row"}
                             act={() => changeSub(opt)}
                           >
                             {opt}

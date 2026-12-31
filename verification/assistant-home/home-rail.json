@@ -1,0 +1,1486 @@
+{
+  "date": "2026-12-31T07:12:32.082Z",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "149.0.7827.55",
+  "reference": {
+    "errors": [],
+    "events": [
+      [
+        "Q3 Campaign",
+        {
+          "focus": "Q3 Campaign",
+          "opts": [],
+          "project": "false",
+          "tabs": []
+        }
+      ],
+      [
+        "Q3 Campaign",
+        {
+          "focus": "Q3 Campaign",
+          "opts": [],
+          "project": "true",
+          "tabs": []
+        }
+      ],
+      [
+        "Options for Q3 Campaign",
+        {
+          "focus": "Pin",
+          "opts": [
+            "Pin",
+            "Rename",
+            "Section",
+            "Open project page",
+            "Archive chats",
+            "Remove project"
+          ],
+          "project": "true",
+          "tabs": []
+        }
+      ],
+      [
+        "Escape",
+        {
+          "focus": "Options for Q3 Campaign",
+          "opts": [],
+          "project": "true",
+          "tabs": []
+        }
+      ],
+      [
+        "Options for Q3 launch messaging",
+        {
+          "focus": "Rename ⌥⌘R",
+          "opts": [
+            "Rename ⌥⌘R",
+            "Unpin ⌥⌘P",
+            "Mark as unread ⇧⌘U",
+            "Project",
+            "Section",
+            "Share",
+            "Copy",
+            "Open in new window",
+            "Archive ⇧⌘A"
+          ],
+          "project": "true",
+          "tabs": []
+        }
+      ],
+      [
+        "Escape",
+        {
+          "focus": "Options for Q3 launch messaging",
+          "opts": [],
+          "project": "true",
+          "tabs": []
+        }
+      ],
+      [
+        "Open workspace",
+        {
+          "focus": null,
+          "opts": [],
+          "project": "true",
+          "tabs": [
+            "New tab"
+          ]
+        }
+      ],
+      [
+        "Close workspace",
+        {
+          "focus": null,
+          "opts": [],
+          "project": "true",
+          "tabs": []
+        }
+      ]
+    ],
+    "initial": [
+      [
+        "Open sidebar",
+        10.55,
+        11.8,
+        17.38,
+        17.38,
+        false
+      ],
+      [
+        "affectui",
+        6.21,
+        5.59,
+        66.22,
+        18.63,
+        true
+      ],
+      [
+        "Collapse sidebar",
+        146.52,
+        6.21,
+        17.38,
+        17.38,
+        true
+      ],
+      [
+        "Search… ⌘K",
+        6.21,
+        31.04,
+        157.69,
+        18.63,
+        true
+      ],
+      [
+        "New chat",
+        6.21,
+        57.12,
+        157.69,
+        18.63,
+        true
+      ],
+      [
+        "Folders",
+        6.21,
+        75.74,
+        157.69,
+        18.63,
+        true
+      ],
+      [
+        "Integrations",
+        6.21,
+        94.37,
+        157.69,
+        18.63,
+        true
+      ],
+      [
+        "Q3 launch messaging",
+        6.21,
+        135.34,
+        157.69,
+        18.63,
+        true
+      ],
+      [
+        "Options for Q3 launch messaging",
+        130.38,
+        137.2,
+        14.9,
+        14.9,
+        true
+      ],
+      [
+        "Unpin Q3 launch messaging",
+        146.52,
+        137.2,
+        14.9,
+        14.9,
+        true
+      ],
+      [
+        "Q3 Campaign",
+        6.21,
+        176.32,
+        157.69,
+        18.63,
+        true
+      ],
+      [
+        "Options for Q3 Campaign",
+        130.38,
+        178.18,
+        14.9,
+        14.9,
+        true
+      ],
+      [
+        "Pin Q3 Campaign",
+        146.52,
+        178.18,
+        14.9,
+        14.9,
+        true
+      ],
+      [
+        "Ad hooks for the linen overshirt",
+        6.21,
+        194.94,
+        157.69,
+        18.63,
+        true
+      ],
+      [
+        "Options for Ad hooks for the linen overshirt",
+        130.38,
+        196.8,
+        14.9,
+        14.9,
+        true
+      ],
+      [
+        "Pin Ad hooks for the linen overshirt",
+        146.52,
+        196.8,
+        14.9,
+        14.9,
+        true
+      ],
+      [
+        "Q3 budget split by channel",
+        6.21,
+        213.57,
+        157.69,
+        18.63,
+        true
+      ],
+      [
+        "Options for Q3 budget split by channel",
+        130.38,
+        215.43,
+        14.9,
+        14.9,
+        true
+      ],
+      [
+        "Pin Q3 budget split by channel",
+        146.52,
+        215.43,
+        14.9,
+        14.9,
+        true
+      ],
+      [
+        "Brand assets",
+        6.21,
+        232.19,
+        157.69,
+        18.63,
+        true
+      ],
+      [
+        "Options for Brand assets",
+        130.38,
+        234.05,
+        14.9,
+        14.9,
+        true
+      ],
+      [
+        "Pin Brand assets",
+        146.52,
+        234.05,
+        14.9,
+        14.9,
+        true
+      ],
+      [
+        "Hiring",
+        6.21,
+        250.82,
+        157.69,
+        18.63,
+        true
+      ],
+      [
+        "Options for Hiring",
+        130.38,
+        252.68,
+        14.9,
+        14.9,
+        true
+      ],
+      [
+        "Pin Hiring",
+        146.52,
+        252.68,
+        14.9,
+        14.9,
+        true
+      ],
+      [
+        "Research",
+        6.21,
+        269.44,
+        157.69,
+        18.63,
+        true
+      ],
+      [
+        "Options for Research",
+        130.38,
+        271.3,
+        14.9,
+        14.9,
+        true
+      ],
+      [
+        "Pin Research",
+        146.52,
+        271.3,
+        14.9,
+        14.9,
+        true
+      ],
+      [
+        "Onboarding email draft",
+        6.21,
+        310.42,
+        157.69,
+        18.63,
+        true
+      ],
+      [
+        "Options for Onboarding email draft",
+        130.38,
+        312.28,
+        14.9,
+        14.9,
+        true
+      ],
+      [
+        "Pin Onboarding email draft",
+        146.52,
+        312.28,
+        14.9,
+        14.9,
+        true
+      ],
+      [
+        "August content calendar",
+        6.21,
+        329.04,
+        157.69,
+        18.62,
+        true
+      ],
+      [
+        "Options for August content calendar",
+        130.38,
+        330.9,
+        14.9,
+        14.9,
+        true
+      ],
+      [
+        "Pin August content calendar",
+        146.52,
+        330.9,
+        14.9,
+        14.9,
+        true
+      ],
+      [
+        "Dismiss",
+        147.76,
+        427.13,
+        11.18,
+        11.18,
+        true
+      ],
+      [
+        "Full changelog",
+        6.21,
+        458.17,
+        157.69,
+        21.11,
+        true
+      ],
+      [
+        "Getting started 13% done · Great start!",
+        6.21,
+        484.25,
+        157.69,
+        43.46,
+        true
+      ],
+      [
+        "AM Alex Morgan",
+        6.21,
+        532.67,
+        157.69,
+        21.11,
+        true
+      ]
+    ],
+    "menus": [
+      [
+        "Q3 Campaign",
+        "Section",
+        [
+          [
+            "Pin",
+            22.35,
+            198.04,
+            139.07,
+            19.87
+          ],
+          [
+            "Rename",
+            22.35,
+            218.52,
+            139.07,
+            19.87
+          ],
+          [
+            "Section",
+            22.35,
+            245.22,
+            139.07,
+            19.87
+          ],
+          [
+            "Pinned",
+            166.38,
+            245.22,
+            106.78,
+            19.87
+          ],
+          [
+            "Projects",
+            166.38,
+            265.71,
+            106.78,
+            19.87
+          ],
+          [
+            "Open project page",
+            22.35,
+            265.71,
+            139.07,
+            19.87
+          ],
+          [
+            "Archive chats",
+            22.35,
+            292.4,
+            139.07,
+            19.87
+          ],
+          [
+            "Remove project",
+            22.35,
+            319.1,
+            139.07,
+            19.87
+          ]
+        ]
+      ],
+      [
+        "Q3 launch messaging",
+        "Section",
+        [
+          [
+            "Rename ⌥⌘R",
+            22.35,
+            157.06,
+            139.07,
+            19.87
+          ],
+          [
+            "Unpin ⌥⌘P",
+            22.35,
+            177.55,
+            139.07,
+            19.87
+          ],
+          [
+            "Mark as unread ⇧⌘U",
+            22.35,
+            198.04,
+            139.07,
+            19.87
+          ],
+          [
+            "Project",
+            22.35,
+            218.52,
+            139.07,
+            19.87
+          ],
+          [
+            "Section",
+            22.35,
+            239.01,
+            139.07,
+            19.87
+          ],
+          [
+            "Pinned",
+            166.38,
+            239.01,
+            106.78,
+            19.87
+          ],
+          [
+            "Chats",
+            166.38,
+            259.5,
+            106.78,
+            19.87
+          ],
+          [
+            "Share",
+            22.35,
+            265.71,
+            139.07,
+            19.87
+          ],
+          [
+            "Copy",
+            22.35,
+            286.19,
+            139.07,
+            19.87
+          ],
+          [
+            "Open in new window",
+            22.35,
+            312.89,
+            139.07,
+            19.87
+          ],
+          [
+            "Archive ⇧⌘A",
+            22.35,
+            339.59,
+            139.07,
+            19.87
+          ]
+        ]
+      ],
+      [
+        "Q3 launch messaging",
+        "Project",
+        [
+          [
+            "Rename ⌥⌘R",
+            22.35,
+            157.06,
+            139.07,
+            19.87
+          ],
+          [
+            "Unpin ⌥⌘P",
+            22.35,
+            177.55,
+            139.07,
+            19.87
+          ],
+          [
+            "Mark as unread ⇧⌘U",
+            22.35,
+            198.04,
+            139.07,
+            19.87
+          ],
+          [
+            "Project",
+            22.35,
+            218.52,
+            139.07,
+            19.87
+          ],
+          [
+            "Q3 Campaign",
+            166.38,
+            218.52,
+            106.78,
+            19.87
+          ],
+          [
+            "Brand assets",
+            166.38,
+            239.01,
+            106.78,
+            19.87
+          ],
+          [
+            "Hiring",
+            166.38,
+            259.5,
+            106.78,
+            19.87
+          ],
+          [
+            "Research",
+            166.38,
+            279.99,
+            106.78,
+            19.87
+          ],
+          [
+            "No project",
+            166.38,
+            306.68,
+            106.78,
+            19.87
+          ],
+          [
+            "Section",
+            22.35,
+            239.01,
+            139.07,
+            19.87
+          ],
+          [
+            "Share",
+            22.35,
+            265.71,
+            139.07,
+            19.87
+          ],
+          [
+            "Copy",
+            22.35,
+            286.19,
+            139.07,
+            19.87
+          ],
+          [
+            "Open in new window",
+            22.35,
+            312.89,
+            139.07,
+            19.87
+          ],
+          [
+            "Archive ⇧⌘A",
+            22.35,
+            339.59,
+            139.07,
+            19.87
+          ]
+        ]
+      ],
+      [
+        "Q3 launch messaging",
+        "Copy",
+        [
+          [
+            "Rename ⌥⌘R",
+            22.35,
+            157.06,
+            139.07,
+            19.87
+          ],
+          [
+            "Unpin ⌥⌘P",
+            22.35,
+            177.55,
+            139.07,
+            19.87
+          ],
+          [
+            "Mark as unread ⇧⌘U",
+            22.35,
+            198.04,
+            139.07,
+            19.87
+          ],
+          [
+            "Project",
+            22.35,
+            218.52,
+            139.07,
+            19.87
+          ],
+          [
+            "Section",
+            22.35,
+            239.01,
+            139.07,
+            19.87
+          ],
+          [
+            "Share",
+            22.35,
+            265.71,
+            139.07,
+            19.87
+          ],
+          [
+            "Copy",
+            22.35,
+            286.19,
+            139.07,
+            19.87
+          ],
+          [
+            "Copy link",
+            166.38,
+            286.19,
+            106.78,
+            19.87
+          ],
+          [
+            "Copy as Markdown",
+            166.38,
+            306.68,
+            106.78,
+            19.87
+          ],
+          [
+            "Copy chat ID",
+            166.38,
+            327.17,
+            106.78,
+            19.87
+          ],
+          [
+            "Open in new window",
+            22.35,
+            312.89,
+            139.07,
+            19.87
+          ],
+          [
+            "Archive ⇧⌘A",
+            22.35,
+            339.59,
+            139.07,
+            19.87
+          ]
+        ]
+      ]
+    ]
+  },
+  "local": {
+    "errors": [],
+    "events": [
+      [
+        "Q3 Campaign",
+        {
+          "focus": "Q3 Campaign",
+          "opts": [],
+          "project": "false",
+          "tabs": []
+        }
+      ],
+      [
+        "Q3 Campaign",
+        {
+          "focus": "Q3 Campaign",
+          "opts": [],
+          "project": "true",
+          "tabs": []
+        }
+      ],
+      [
+        "Options for Q3 Campaign",
+        {
+          "focus": "Pin",
+          "opts": [
+            "Pin",
+            "Rename",
+            "Section",
+            "Open project page",
+            "Archive chats",
+            "Remove project"
+          ],
+          "project": "true",
+          "tabs": []
+        }
+      ],
+      [
+        "Escape",
+        {
+          "focus": "Options for Q3 Campaign",
+          "opts": [],
+          "project": "true",
+          "tabs": []
+        }
+      ],
+      [
+        "Options for Q3 launch messaging",
+        {
+          "focus": "Rename ⌥⌘R",
+          "opts": [
+            "Rename ⌥⌘R",
+            "Unpin ⌥⌘P",
+            "Mark as unread ⇧⌘U",
+            "Project",
+            "Section",
+            "Share",
+            "Copy",
+            "Open in new window",
+            "Archive ⇧⌘A"
+          ],
+          "project": "true",
+          "tabs": []
+        }
+      ],
+      [
+        "Escape",
+        {
+          "focus": "Options for Q3 launch messaging",
+          "opts": [],
+          "project": "true",
+          "tabs": []
+        }
+      ],
+      [
+        "Open workspace",
+        {
+          "focus": null,
+          "opts": [],
+          "project": "true",
+          "tabs": [
+            "New tab"
+          ]
+        }
+      ],
+      [
+        "Close workspace",
+        {
+          "focus": null,
+          "opts": [],
+          "project": "true",
+          "tabs": []
+        }
+      ]
+    ],
+    "initial": [
+      [
+        "affectui",
+        5.5,
+        5.5,
+        66.02,
+        18.57,
+        true
+      ],
+      [
+        "Collapse sidebar",
+        146.85,
+        6.19,
+        17.19,
+        17.19,
+        true
+      ],
+      [
+        "Search… ⌘K",
+        5.5,
+        30.26,
+        158.55,
+        18.57,
+        true
+      ],
+      [
+        "New chat",
+        5.5,
+        56.39,
+        158.55,
+        18.57,
+        true
+      ],
+      [
+        "Folders",
+        5.5,
+        74.96,
+        158.55,
+        18.57,
+        true
+      ],
+      [
+        "Integrations",
+        5.5,
+        93.53,
+        158.55,
+        18.57,
+        true
+      ],
+      [
+        "Q3 launch messaging",
+        5.5,
+        134.44,
+        158.55,
+        18.57,
+        true
+      ],
+      [
+        "Options for Q3 launch messaging",
+        130.59,
+        136.29,
+        14.89,
+        14.89,
+        true
+      ],
+      [
+        "Unpin Q3 launch messaging",
+        146.68,
+        136.29,
+        14.89,
+        14.89,
+        true
+      ],
+      [
+        "Q3 Campaign",
+        5.5,
+        175.36,
+        158.55,
+        18.57,
+        true
+      ],
+      [
+        "Options for Q3 Campaign",
+        130.59,
+        177.21,
+        14.89,
+        14.89,
+        true
+      ],
+      [
+        "Pin Q3 Campaign",
+        146.68,
+        177.21,
+        14.89,
+        14.89,
+        true
+      ],
+      [
+        "Ad hooks for the linen overshirt",
+        5.5,
+        193.93,
+        158.55,
+        18.57,
+        true
+      ],
+      [
+        "Options for Ad hooks for the linen overshirt",
+        130.59,
+        195.78,
+        14.89,
+        14.89,
+        true
+      ],
+      [
+        "Pin Ad hooks for the linen overshirt",
+        146.68,
+        195.78,
+        14.89,
+        14.89,
+        true
+      ],
+      [
+        "Q3 budget split by channel",
+        5.5,
+        212.5,
+        158.55,
+        18.57,
+        true
+      ],
+      [
+        "Options for Q3 budget split by channel",
+        130.59,
+        214.35,
+        14.89,
+        14.89,
+        true
+      ],
+      [
+        "Pin Q3 budget split by channel",
+        146.68,
+        214.35,
+        14.89,
+        14.89,
+        true
+      ],
+      [
+        "Brand assets",
+        5.5,
+        231.06,
+        158.55,
+        18.57,
+        true
+      ],
+      [
+        "Options for Brand assets",
+        130.59,
+        232.91,
+        14.89,
+        14.89,
+        true
+      ],
+      [
+        "Pin Brand assets",
+        146.68,
+        232.91,
+        14.89,
+        14.89,
+        true
+      ],
+      [
+        "Hiring",
+        5.5,
+        249.63,
+        158.55,
+        18.57,
+        true
+      ],
+      [
+        "Options for Hiring",
+        130.59,
+        251.48,
+        14.89,
+        14.89,
+        true
+      ],
+      [
+        "Pin Hiring",
+        146.68,
+        251.48,
+        14.89,
+        14.89,
+        true
+      ],
+      [
+        "Research",
+        5.5,
+        268.2,
+        158.55,
+        18.57,
+        true
+      ],
+      [
+        "Options for Research",
+        130.59,
+        270.05,
+        14.89,
+        14.89,
+        true
+      ],
+      [
+        "Pin Research",
+        146.68,
+        270.05,
+        14.89,
+        14.89,
+        true
+      ],
+      [
+        "Onboarding email draft",
+        5.5,
+        309.12,
+        158.55,
+        18.57,
+        true
+      ],
+      [
+        "Options for Onboarding email draft",
+        130.59,
+        310.97,
+        14.89,
+        14.89,
+        true
+      ],
+      [
+        "Pin Onboarding email draft",
+        146.68,
+        310.97,
+        14.89,
+        14.89,
+        true
+      ],
+      [
+        "August content calendar",
+        5.5,
+        327.69,
+        158.55,
+        18.57,
+        true
+      ],
+      [
+        "Options for August content calendar",
+        130.59,
+        329.53,
+        14.89,
+        14.89,
+        true
+      ],
+      [
+        "Pin August content calendar",
+        146.68,
+        329.53,
+        14.89,
+        14.89,
+        true
+      ],
+      [
+        "Dismiss",
+        148.92,
+        425.34,
+        11,
+        11,
+        true
+      ],
+      [
+        "Full changelog",
+        5.5,
+        456.97,
+        158.55,
+        20.63,
+        true
+      ],
+      [
+        "Getting started 13% done · Great start!",
+        5.5,
+        483.1,
+        158.55,
+        43.32,
+        true
+      ],
+      [
+        "AM Alex Morgan",
+        5.5,
+        532.62,
+        158.55,
+        20.63,
+        true
+      ]
+    ],
+    "menus": [
+      [
+        "Q3 Campaign",
+        "Section",
+        [
+          [
+            "Pin",
+            22.76,
+            197.16,
+            139.09,
+            19.86
+          ],
+          [
+            "Rename",
+            22.76,
+            217.63,
+            139.09,
+            19.86
+          ],
+          [
+            "Section",
+            22.76,
+            244.3,
+            139.09,
+            19.86
+          ],
+          [
+            "Pinned",
+            168.03,
+            244.27,
+            106.76,
+            19.86
+          ],
+          [
+            "Projects",
+            168.03,
+            264.74,
+            106.76,
+            19.86
+          ],
+          [
+            "Open project page",
+            22.76,
+            264.77,
+            139.09,
+            19.86
+          ],
+          [
+            "Archive chats",
+            22.76,
+            291.44,
+            139.09,
+            19.86
+          ],
+          [
+            "Remove project",
+            22.76,
+            318.11,
+            139.09,
+            19.86
+          ]
+        ]
+      ],
+      [
+        "Q3 launch messaging",
+        "Section",
+        [
+          [
+            "Rename ⌥⌘R",
+            22.76,
+            156.22,
+            139.09,
+            19.86
+          ],
+          [
+            "Unpin ⌥⌘P",
+            22.76,
+            176.69,
+            139.09,
+            19.86
+          ],
+          [
+            "Mark as unread ⇧⌘U",
+            22.76,
+            197.16,
+            139.09,
+            19.86
+          ],
+          [
+            "Project",
+            22.76,
+            217.63,
+            139.09,
+            19.86
+          ],
+          [
+            "Section",
+            22.76,
+            238.1,
+            139.09,
+            19.86
+          ],
+          [
+            "Pinned",
+            168.03,
+            238.4,
+            106.76,
+            19.86
+          ],
+          [
+            "Chats",
+            168.03,
+            258.87,
+            106.76,
+            19.86
+          ],
+          [
+            "Share",
+            22.76,
+            264.77,
+            139.09,
+            19.86
+          ],
+          [
+            "Copy",
+            22.76,
+            285.24,
+            139.09,
+            19.86
+          ],
+          [
+            "Open in new window",
+            22.76,
+            311.91,
+            139.09,
+            19.86
+          ],
+          [
+            "Archive ⇧⌘A",
+            22.76,
+            338.58,
+            139.09,
+            19.86
+          ]
+        ]
+      ],
+      [
+        "Q3 launch messaging",
+        "Project",
+        [
+          [
+            "Rename ⌥⌘R",
+            22.76,
+            156.22,
+            139.09,
+            19.86
+          ],
+          [
+            "Unpin ⌥⌘P",
+            22.76,
+            176.69,
+            139.09,
+            19.86
+          ],
+          [
+            "Mark as unread ⇧⌘U",
+            22.76,
+            197.16,
+            139.09,
+            19.86
+          ],
+          [
+            "Project",
+            22.76,
+            217.63,
+            139.09,
+            19.86
+          ],
+          [
+            "Q3 Campaign",
+            168.03,
+            217.77,
+            106.76,
+            19.86
+          ],
+          [
+            "Brand assets",
+            168.03,
+            238.24,
+            106.76,
+            19.86
+          ],
+          [
+            "Hiring",
+            168.03,
+            258.71,
+            106.76,
+            19.86
+          ],
+          [
+            "Research",
+            168.03,
+            279.18,
+            106.76,
+            19.86
+          ],
+          [
+            "No project",
+            168.03,
+            305.85,
+            106.76,
+            19.86
+          ],
+          [
+            "Section",
+            22.76,
+            238.1,
+            139.09,
+            19.86
+          ],
+          [
+            "Share",
+            22.76,
+            264.77,
+            139.09,
+            19.86
+          ],
+          [
+            "Copy",
+            22.76,
+            285.24,
+            139.09,
+            19.86
+          ],
+          [
+            "Open in new window",
+            22.76,
+            311.91,
+            139.09,
+            19.86
+          ],
+          [
+            "Archive ⇧⌘A",
+            22.76,
+            338.58,
+            139.09,
+            19.86
+          ]
+        ]
+      ],
+      [
+        "Q3 launch messaging",
+        "Copy",
+        [
+          [
+            "Rename ⌥⌘R",
+            22.76,
+            156.22,
+            139.09,
+            19.86
+          ],
+          [
+            "Unpin ⌥⌘P",
+            22.76,
+            176.69,
+            139.09,
+            19.86
+          ],
+          [
+            "Mark as unread ⇧⌘U",
+            22.76,
+            197.16,
+            139.09,
+            19.86
+          ],
+          [
+            "Project",
+            22.76,
+            217.63,
+            139.09,
+            19.86
+          ],
+          [
+            "Section",
+            22.76,
+            238.1,
+            139.09,
+            19.86
+          ],
+          [
+            "Share",
+            22.76,
+            264.77,
+            139.09,
+            19.86
+          ],
+          [
+            "Copy",
+            22.76,
+            285.24,
+            139.09,
+            19.86
+          ],
+          [
+            "Copy link",
+            168.03,
+            285.17,
+            106.76,
+            19.86
+          ],
+          [
+            "Copy as Markdown",
+            168.03,
+            305.64,
+            106.76,
+            19.86
+          ],
+          [
+            "Copy chat ID",
+            168.03,
+            326.11,
+            106.76,
+            19.86
+          ],
+          [
+            "Open in new window",
+            22.76,
+            311.91,
+            139.09,
+            19.86
+          ],
+          [
+            "Archive ⇧⌘A",
+            22.76,
+            338.58,
+            139.09,
+            19.86
+          ]
+        ]
+      ]
+    ]
+  }
+}

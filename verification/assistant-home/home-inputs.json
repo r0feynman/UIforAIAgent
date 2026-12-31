@@ -1,0 +1,2009 @@
+{
+  "doc": "https://www.affectui.com/screens/assistant-home",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "149.0.7827.55",
+  "date": "2026-12-31T07:09:33.283Z",
+  "reference": {
+    "errors": [],
+    "menus": [
+      {
+        "name": "Add",
+        "states": [
+          {
+            "focus": "Add to the chat",
+            "active": "Files and folders",
+            "items": [
+              "Files and folders",
+              "Attach Claude",
+              "Work in a folder Choose a folder for this chat",
+              "Goal Set a goal to keep working toward",
+              "Plan mode Turn on plan mode",
+              "Record a skill",
+              "Draw Sketch a drawing",
+              "Documents Create and edit documents",
+              "PDF Read, create and verify PDFs"
+            ],
+            "box": [
+              320.35,
+              12.42,
+              417.2,
+              211.08
+            ]
+          },
+          {
+            "focus": "Add to the chat",
+            "active": "PDF Read, create and verify PDFs",
+            "items": [
+              "Files and folders",
+              "Attach Claude",
+              "Work in a folder Choose a folder for this chat",
+              "Goal Set a goal to keep working toward",
+              "Plan mode Turn on plan mode",
+              "Record a skill",
+              "Draw Sketch a drawing",
+              "Documents Create and edit documents",
+              "PDF Read, create and verify PDFs"
+            ],
+            "box": [
+              320.35,
+              12.42,
+              417.2,
+              211.08
+            ]
+          },
+          {
+            "focus": "Add to the chat",
+            "active": "Files and folders",
+            "items": [
+              "Files and folders",
+              "Attach Claude",
+              "Work in a folder Choose a folder for this chat",
+              "Goal Set a goal to keep working toward",
+              "Plan mode Turn on plan mode",
+              "Record a skill",
+              "Draw Sketch a drawing",
+              "Documents Create and edit documents",
+              "PDF Read, create and verify PDFs"
+            ],
+            "box": [
+              320.35,
+              12.42,
+              417.2,
+              211.08
+            ]
+          },
+          {
+            "focus": "Add to the chat",
+            "active": "Attach Claude",
+            "items": [
+              "Files and folders",
+              "Attach Claude",
+              "Work in a folder Choose a folder for this chat",
+              "Goal Set a goal to keep working toward",
+              "Plan mode Turn on plan mode",
+              "Record a skill",
+              "Draw Sketch a drawing",
+              "Documents Create and edit documents",
+              "PDF Read, create and verify PDFs"
+            ],
+            "box": [
+              320.35,
+              12.42,
+              417.2,
+              211.08
+            ]
+          },
+          {
+            "focus": "Add",
+            "active": "",
+            "items": [],
+            "box": null
+          }
+        ]
+      },
+      {
+        "name": "Request approval",
+        "states": [
+          {
+            "focus": "How should actions be approved?",
+            "active": "Request approval Always ask before editing outside files",
+            "items": [
+              "Request approval Always ask before editing outside files",
+              "Approve for me Only ask for potentially unsafe actions",
+              "Full access Unrestricted access to the internet and all "
+            ],
+            "box": [
+              346.42,
+              158.93,
+              290.55,
+              110.51
+            ]
+          },
+          {
+            "focus": "How should actions be approved?",
+            "active": "Full access Unrestricted access to the internet and all ",
+            "items": [
+              "Request approval Always ask before editing outside files",
+              "Approve for me Only ask for potentially unsafe actions",
+              "Full access Unrestricted access to the internet and all "
+            ],
+            "box": [
+              346.42,
+              158.93,
+              290.55,
+              110.51
+            ]
+          },
+          {
+            "focus": "How should actions be approved?",
+            "active": "Request approval Always ask before editing outside files",
+            "items": [
+              "Request approval Always ask before editing outside files",
+              "Approve for me Only ask for potentially unsafe actions",
+              "Full access Unrestricted access to the internet and all "
+            ],
+            "box": [
+              346.42,
+              158.93,
+              290.55,
+              110.51
+            ]
+          },
+          {
+            "focus": "How should actions be approved?",
+            "active": "Approve for me Only ask for potentially unsafe actions",
+            "items": [
+              "Request approval Always ask before editing outside files",
+              "Approve for me Only ask for potentially unsafe actions",
+              "Full access Unrestricted access to the internet and all "
+            ],
+            "box": [
+              346.42,
+              158.93,
+              290.55,
+              110.51
+            ]
+          },
+          {
+            "focus": "Request approval",
+            "active": "",
+            "items": [],
+            "box": null
+          }
+        ]
+      },
+      {
+        "name": "Auto",
+        "states": [
+          {
+            "focus": "Select a model",
+            "active": "Auto",
+            "items": [
+              "Auto",
+              "Claude Fable 5.1",
+              "Claude Opus 5.5",
+              "Claude Sonnet 5.5",
+              "Claude Haiku 5.5",
+              "GPT-5",
+              "GPT-5 mini"
+            ],
+            "box": [
+              528.95,
+              125.41,
+              161.42,
+              144.03
+            ]
+          },
+          {
+            "focus": "Select a model",
+            "active": "GPT-5 mini",
+            "items": [
+              "Auto",
+              "Claude Fable 5.1",
+              "Claude Opus 5.5",
+              "Claude Sonnet 5.5",
+              "Claude Haiku 5.5",
+              "GPT-5",
+              "GPT-5 mini"
+            ],
+            "box": [
+              528.95,
+              125.41,
+              161.42,
+              144.03
+            ]
+          },
+          {
+            "focus": "Select a model",
+            "active": "Auto",
+            "items": [
+              "Auto",
+              "Claude Fable 5.1",
+              "Claude Opus 5.5",
+              "Claude Sonnet 5.5",
+              "Claude Haiku 5.5",
+              "GPT-5",
+              "GPT-5 mini"
+            ],
+            "box": [
+              528.95,
+              125.41,
+              161.42,
+              144.03
+            ]
+          },
+          {
+            "focus": "Select a model",
+            "active": "Claude Fable 5.1",
+            "items": [
+              "Auto",
+              "Claude Fable 5.1",
+              "Claude Opus 5.5",
+              "Claude Sonnet 5.5",
+              "Claude Haiku 5.5",
+              "GPT-5",
+              "GPT-5 mini"
+            ],
+            "box": [
+              528.95,
+              125.41,
+              161.42,
+              144.03
+            ]
+          },
+          {
+            "focus": "Auto",
+            "active": "",
+            "items": [],
+            "box": null
+          }
+        ]
+      },
+      {
+        "name": "Work in a folder",
+        "states": [
+          {
+            "focus": "Q3 Campaign",
+            "active": "",
+            "items": [
+              "Q3 Campaign",
+              "Brand assets",
+              "Hiring",
+              "Research"
+            ],
+            "box": [
+              328,
+              349,
+              240,
+              131
+            ]
+          },
+          {
+            "focus": "Research",
+            "active": "",
+            "items": [
+              "Q3 Campaign",
+              "Brand assets",
+              "Hiring",
+              "Research"
+            ],
+            "box": [
+              328,
+              349,
+              240,
+              131
+            ]
+          },
+          {
+            "focus": "Q3 Campaign",
+            "active": "",
+            "items": [
+              "Q3 Campaign",
+              "Brand assets",
+              "Hiring",
+              "Research"
+            ],
+            "box": [
+              328,
+              349,
+              240,
+              131
+            ]
+          },
+          {
+            "focus": "Brand assets",
+            "active": "",
+            "items": [
+              "Q3 Campaign",
+              "Brand assets",
+              "Hiring",
+              "Research"
+            ],
+            "box": [
+              328,
+              349,
+              240,
+              131
+            ]
+          },
+          {
+            "focus": "Work in a folder",
+            "active": "",
+            "items": [],
+            "box": null
+          }
+        ]
+      },
+      {
+        "name": "Connect apps",
+        "states": [
+          {
+            "focus": "Gmail",
+            "active": "",
+            "items": [
+              "Gmail",
+              "Slack",
+              "ClickUp"
+            ],
+            "box": [
+              489,
+              349,
+              240,
+              98
+            ]
+          },
+          {
+            "focus": "ClickUp",
+            "active": "",
+            "items": [
+              "Gmail",
+              "Slack",
+              "ClickUp"
+            ],
+            "box": [
+              489,
+              349,
+              240,
+              98
+            ]
+          },
+          {
+            "focus": "Gmail",
+            "active": "",
+            "items": [
+              "Gmail",
+              "Slack",
+              "ClickUp"
+            ],
+            "box": [
+              489,
+              349,
+              240,
+              98
+            ]
+          },
+          {
+            "focus": "Slack",
+            "active": "",
+            "items": [
+              "Gmail",
+              "Slack",
+              "ClickUp"
+            ],
+            "box": [
+              489,
+              349,
+              240,
+              98
+            ]
+          },
+          {
+            "focus": "Connect apps",
+            "active": "",
+            "items": [],
+            "box": null
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "name": "Company knowledge",
+        "stages": [
+          {
+            "progress": "Thinking 0s",
+            "expanded": "true",
+            "lines": [
+              "Reading your message"
+            ],
+            "bodyLength": 75
+          },
+          {
+            "progress": "Thinking 1s",
+            "expanded": "true",
+            "lines": [
+              "Reading your message",
+              "Looking through Q3 Campaign and Brand assets"
+            ],
+            "bodyLength": 120
+          },
+          {
+            "progress": "Worked for 2s",
+            "expanded": "false",
+            "lines": [
+              "Reading your message",
+              "Looking through Q3 Campaign and Brand assets",
+              "Sorting ideas by effort and impact",
+              "Ready"
+            ],
+            "bodyLength": 226
+          },
+          {
+            "progress": "Worked for 2s",
+            "expanded": "false",
+            "lines": [
+              "Reading your message",
+              "Looking through Q3 Campaign and Brand assets",
+              "Sorting ideas by effort and impact",
+              "Ready"
+            ],
+            "bodyLength": 647
+          }
+        ],
+        "toggled": [
+          "true",
+          "false"
+        ]
+      },
+      {
+        "name": "Create document",
+        "stages": [
+          {
+            "progress": "Thinking 0s",
+            "expanded": "true",
+            "lines": [
+              "Reading your request"
+            ],
+            "bodyLength": 73
+          },
+          {
+            "progress": "Thinking 1s",
+            "expanded": "true",
+            "lines": [
+              "Reading your request",
+              "Checking Brand assets for tone of voice"
+            ],
+            "bodyLength": 113
+          },
+          {
+            "progress": "Worked for 2s",
+            "expanded": "false",
+            "lines": [
+              "Reading your request",
+              "Checking Brand assets for tone of voice",
+              "Outlining the document",
+              "Ready"
+            ],
+            "bodyLength": 196
+          },
+          {
+            "progress": "Worked for 2s",
+            "expanded": "false",
+            "lines": [
+              "Reading your request",
+              "Checking Brand assets for tone of voice",
+              "Outlining the document",
+              "Ready"
+            ],
+            "bodyLength": 478
+          }
+        ],
+        "toggled": [
+          "true",
+          "false"
+        ]
+      },
+      {
+        "name": "Create presentation",
+        "stages": [
+          {
+            "progress": "Thinking 0s",
+            "expanded": "true",
+            "lines": [
+              "Reading your message"
+            ],
+            "bodyLength": 77
+          },
+          {
+            "progress": "Thinking 1s",
+            "expanded": "true",
+            "lines": [
+              "Reading your message",
+              "Looking through Q3 Campaign and Brand assets"
+            ],
+            "bodyLength": 122
+          },
+          {
+            "progress": "Worked for 2s",
+            "expanded": "false",
+            "lines": [
+              "Reading your message",
+              "Looking through Q3 Campaign and Brand assets",
+              "Sorting ideas by effort and impact",
+              "Ready"
+            ],
+            "bodyLength": 230
+          },
+          {
+            "progress": "Worked for 2s",
+            "expanded": "false",
+            "lines": [
+              "Reading your message",
+              "Looking through Q3 Campaign and Brand assets",
+              "Sorting ideas by effort and impact",
+              "Ready"
+            ],
+            "bodyLength": 651
+          }
+        ],
+        "toggled": [
+          "true",
+          "false"
+        ]
+      },
+      {
+        "name": "Create table",
+        "stages": [
+          {
+            "progress": "Thinking 0s",
+            "expanded": "true",
+            "lines": [
+              "Reading Media-Budget and Results-Q2"
+            ],
+            "bodyLength": 85
+          },
+          {
+            "progress": "Thinking 1s",
+            "expanded": "true",
+            "lines": [
+              "Reading Media-Budget and Results-Q2",
+              "Matching spend to results"
+            ],
+            "bodyLength": 111
+          },
+          {
+            "progress": "Worked for 2s",
+            "expanded": "false",
+            "lines": [
+              "Reading Media-Budget and Results-Q2",
+              "Matching spend to results",
+              "Building the table",
+              "Ready"
+            ],
+            "bodyLength": 202
+          },
+          {
+            "progress": "Worked for 2s",
+            "expanded": "false",
+            "lines": [
+              "Reading Media-Budget and Results-Q2",
+              "Matching spend to results",
+              "Building the table",
+              "Ready"
+            ],
+            "bodyLength": 396
+          }
+        ],
+        "toggled": [
+          "true",
+          "false"
+        ]
+      },
+      {
+        "name": "Generate image",
+        "stages": [
+          {
+            "progress": "Thinking 0s",
+            "expanded": "true",
+            "lines": [
+              "Reading your message"
+            ],
+            "bodyLength": 72
+          },
+          {
+            "progress": "Thinking 1s",
+            "expanded": "true",
+            "lines": [
+              "Reading your message",
+              "Looking through Q3 Campaign and Brand assets"
+            ],
+            "bodyLength": 117
+          },
+          {
+            "progress": "Worked for 2s",
+            "expanded": "false",
+            "lines": [
+              "Reading your message",
+              "Looking through Q3 Campaign and Brand assets",
+              "Sorting ideas by effort and impact",
+              "Ready"
+            ],
+            "bodyLength": 220
+          },
+          {
+            "progress": "Worked for 2s",
+            "expanded": "false",
+            "lines": [
+              "Reading your message",
+              "Looking through Q3 Campaign and Brand assets",
+              "Sorting ideas by effort and impact",
+              "Ready"
+            ],
+            "bodyLength": 641
+          }
+        ],
+        "toggled": [
+          "true",
+          "false"
+        ]
+      },
+      {
+        "name": "Deep research",
+        "stages": [
+          {
+            "progress": "Thinking 0s",
+            "expanded": "true",
+            "lines": [
+              "Planning the research"
+            ],
+            "bodyLength": 72
+          },
+          {
+            "progress": "Thinking 1s",
+            "expanded": "true",
+            "lines": [
+              "Planning the research",
+              "Reading Market-Study and Survey-Results"
+            ],
+            "bodyLength": 112
+          },
+          {
+            "progress": "Worked for 2s",
+            "expanded": "false",
+            "lines": [
+              "Planning the research",
+              "Reading Market-Study and Survey-Results",
+              "Comparing the findings",
+              "Ready"
+            ],
+            "bodyLength": 206
+          },
+          {
+            "progress": "Worked for 2s",
+            "expanded": "false",
+            "lines": [
+              "Planning the research",
+              "Reading Market-Study and Survey-Results",
+              "Comparing the findings",
+              "Ready"
+            ],
+            "bodyLength": 437
+          }
+        ],
+        "toggled": [
+          "true",
+          "false"
+        ]
+      },
+      {
+        "name": "Visualize data",
+        "stages": [
+          {
+            "progress": "Thinking 0s",
+            "expanded": "true",
+            "lines": [
+              "Reading Media-Budget and Results-Q2"
+            ],
+            "bodyLength": 87
+          },
+          {
+            "progress": "Thinking 1s",
+            "expanded": "true",
+            "lines": [
+              "Reading Media-Budget and Results-Q2",
+              "Matching spend to results"
+            ],
+            "bodyLength": 113
+          },
+          {
+            "progress": "Worked for 2s",
+            "expanded": "false",
+            "lines": [
+              "Reading Media-Budget and Results-Q2",
+              "Matching spend to results",
+              "Building the table",
+              "Ready"
+            ],
+            "bodyLength": 235
+          },
+          {
+            "progress": "Worked for 2s",
+            "expanded": "false",
+            "lines": [
+              "Reading Media-Budget and Results-Q2",
+              "Matching spend to results",
+              "Building the table",
+              "Ready"
+            ],
+            "bodyLength": 398
+          }
+        ],
+        "toggled": [
+          "true",
+          "false"
+        ]
+      }
+    ],
+    "initial": [
+      {
+        "name": "Open workspace",
+        "box": [
+          866.06,
+          11.8,
+          17.38,
+          17.38
+        ],
+        "hit": true
+      },
+      {
+        "name": "Good afternoon! What's next on your list?",
+        "box": [
+          365.54,
+          187.49,
+          326.81,
+          21.11
+        ],
+        "hit": true
+      },
+      {
+        "name": "Message",
+        "box": [
+          329.04,
+          235.92,
+          399.82,
+          24.83
+        ],
+        "hit": true
+      },
+      {
+        "name": "Add",
+        "box": [
+          326.56,
+          269.44,
+          17.38,
+          17.38
+        ],
+        "hit": true
+      },
+      {
+        "name": "Request approval",
+        "box": [
+          346.42,
+          269.44,
+          91.19,
+          17.38
+        ],
+        "hit": true
+      },
+      {
+        "name": "Auto",
+        "box": [
+          651.52,
+          269.44,
+          38.85,
+          17.38
+        ],
+        "hit": true
+      },
+      {
+        "name": "Voice input",
+        "box": [
+          692.85,
+          269.44,
+          17.38,
+          17.38
+        ],
+        "hit": true
+      },
+      {
+        "name": "Send message",
+        "box": [
+          713.96,
+          269.44,
+          17.38,
+          17.38
+        ],
+        "hit": true
+      },
+      {
+        "name": "Discard recording",
+        "box": [
+          691.61,
+          273.17,
+          17.38,
+          17.38
+        ],
+        "hit": false
+      },
+      {
+        "name": "Use recording",
+        "box": [
+          713.96,
+          273.17,
+          17.38,
+          17.38
+        ],
+        "hit": false
+      },
+      {
+        "name": "Work in a folder",
+        "box": [
+          324.08,
+          296.45,
+          79.85,
+          16.14
+        ],
+        "hit": true
+      },
+      {
+        "name": "Connect apps",
+        "box": [
+          635.69,
+          296.45,
+          96.89,
+          16.14
+        ],
+        "hit": true
+      },
+      {
+        "name": "Company knowledge",
+        "box": [
+          341.74,
+          327.18,
+          102.31,
+          19.87
+        ],
+        "hit": true
+      },
+      {
+        "name": "Create document",
+        "box": [
+          449.02,
+          327.18,
+          88.87,
+          19.87
+        ],
+        "hit": true
+      },
+      {
+        "name": "Create presentation",
+        "box": [
+          542.85,
+          327.18,
+          97.5,
+          19.87
+        ],
+        "hit": true
+      },
+      {
+        "name": "Create table",
+        "box": [
+          645.32,
+          327.18,
+          70.83,
+          19.87
+        ],
+        "hit": true
+      },
+      {
+        "name": "Generate image",
+        "box": [
+          403.86,
+          351.39,
+          83.8,
+          19.87
+        ],
+        "hit": true
+      },
+      {
+        "name": "Deep research",
+        "box": [
+          492.63,
+          351.39,
+          79.56,
+          19.87
+        ],
+        "hit": true
+      },
+      {
+        "name": "Visualize data",
+        "box": [
+          577.16,
+          351.39,
+          76.86,
+          19.87
+        ],
+        "hit": true
+      }
+    ],
+    "responsive": [
+      {
+        "name": "Work in a folder",
+        "size": {
+          "width": 1024,
+          "height": 768
+        },
+        "box": [
+          258,
+          281,
+          240,
+          131
+        ],
+        "hits": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "name": "Connect apps",
+        "size": {
+          "width": 1024,
+          "height": 768
+        },
+        "box": [
+          331,
+          281,
+          240,
+          98
+        ],
+        "hits": [
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "name": "Work in a folder",
+        "size": {
+          "width": 390,
+          "height": 844
+        },
+        "box": [
+          122,
+          161,
+          240,
+          131
+        ],
+        "hits": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "name": "Connect apps",
+        "size": {
+          "width": 390,
+          "height": 844
+        },
+        "box": [
+          49,
+          161,
+          240,
+          98
+        ],
+        "hits": [
+          true,
+          true,
+          true
+        ]
+      }
+    ]
+  },
+  "local": {
+    "errors": [],
+    "menus": [
+      {
+        "name": "Add",
+        "states": [
+          {
+            "focus": "Add to the chat",
+            "active": "Files and folders",
+            "items": [
+              "Files and folders",
+              "Attach Claude",
+              "Work in a folder Choose a folder for this chat",
+              "Goal Set a goal to keep working toward",
+              "Plan mode Turn on plan mode",
+              "Record a skill",
+              "Draw Sketch a drawing",
+              "Documents Create and edit documents",
+              "PDF Read, create and verify PDFs"
+            ],
+            "box": [
+              319.96,
+              14.61,
+              418.12,
+              211.12
+            ]
+          },
+          {
+            "focus": "Add to the chat",
+            "active": "PDF Read, create and verify PDFs",
+            "items": [
+              "Files and folders",
+              "Attach Claude",
+              "Work in a folder Choose a folder for this chat",
+              "Goal Set a goal to keep working toward",
+              "Plan mode Turn on plan mode",
+              "Record a skill",
+              "Draw Sketch a drawing",
+              "Documents Create and edit documents",
+              "PDF Read, create and verify PDFs"
+            ],
+            "box": [
+              319.96,
+              14.61,
+              418.12,
+              211.12
+            ]
+          },
+          {
+            "focus": "Add to the chat",
+            "active": "Files and folders",
+            "items": [
+              "Files and folders",
+              "Attach Claude",
+              "Work in a folder Choose a folder for this chat",
+              "Goal Set a goal to keep working toward",
+              "Plan mode Turn on plan mode",
+              "Record a skill",
+              "Draw Sketch a drawing",
+              "Documents Create and edit documents",
+              "PDF Read, create and verify PDFs"
+            ],
+            "box": [
+              319.96,
+              14.61,
+              418.12,
+              211.12
+            ]
+          },
+          {
+            "focus": "Add to the chat",
+            "active": "Attach Claude",
+            "items": [
+              "Files and folders",
+              "Attach Claude",
+              "Work in a folder Choose a folder for this chat",
+              "Goal Set a goal to keep working toward",
+              "Plan mode Turn on plan mode",
+              "Record a skill",
+              "Draw Sketch a drawing",
+              "Documents Create and edit documents",
+              "PDF Read, create and verify PDFs"
+            ],
+            "box": [
+              319.96,
+              14.61,
+              418.12,
+              211.12
+            ]
+          },
+          {
+            "focus": "Add",
+            "active": "",
+            "items": [],
+            "box": null
+          }
+        ]
+      },
+      {
+        "name": "Request approval",
+        "states": [
+          {
+            "focus": "How should actions be approved?",
+            "active": "Request approval Always ask before editing outside files",
+            "items": [
+              "Request approval Always ask before editing outside files",
+              "Approve for me Only ask for potentially unsafe actions",
+              "Full access Unrestricted access to the internet and all "
+            ],
+            "box": [
+              346.3,
+              159.25,
+              290.89,
+              109.81
+            ]
+          },
+          {
+            "focus": "How should actions be approved?",
+            "active": "Full access Unrestricted access to the internet and all ",
+            "items": [
+              "Request approval Always ask before editing outside files",
+              "Approve for me Only ask for potentially unsafe actions",
+              "Full access Unrestricted access to the internet and all "
+            ],
+            "box": [
+              346.3,
+              159.25,
+              290.89,
+              109.81
+            ]
+          },
+          {
+            "focus": "How should actions be approved?",
+            "active": "Request approval Always ask before editing outside files",
+            "items": [
+              "Request approval Always ask before editing outside files",
+              "Approve for me Only ask for potentially unsafe actions",
+              "Full access Unrestricted access to the internet and all "
+            ],
+            "box": [
+              346.3,
+              159.25,
+              290.89,
+              109.81
+            ]
+          },
+          {
+            "focus": "How should actions be approved?",
+            "active": "Approve for me Only ask for potentially unsafe actions",
+            "items": [
+              "Request approval Always ask before editing outside files",
+              "Approve for me Only ask for potentially unsafe actions",
+              "Full access Unrestricted access to the internet and all "
+            ],
+            "box": [
+              346.3,
+              159.25,
+              290.89,
+              109.81
+            ]
+          },
+          {
+            "focus": "Request approval",
+            "active": "",
+            "items": [],
+            "box": null
+          }
+        ]
+      },
+      {
+        "name": "Auto",
+        "states": [
+          {
+            "focus": "Select a model",
+            "active": "Auto",
+            "items": [
+              "Auto",
+              "Claude Fable 5.1",
+              "Claude Opus 5.5",
+              "Claude Sonnet 5.5",
+              "Claude Haiku 5.5",
+              "GPT-5",
+              "GPT-5 mini"
+            ],
+            "box": [
+              529.02,
+              126.02,
+              161.61,
+              143.04
+            ]
+          },
+          {
+            "focus": "Select a model",
+            "active": "GPT-5 mini",
+            "items": [
+              "Auto",
+              "Claude Fable 5.1",
+              "Claude Opus 5.5",
+              "Claude Sonnet 5.5",
+              "Claude Haiku 5.5",
+              "GPT-5",
+              "GPT-5 mini"
+            ],
+            "box": [
+              529.02,
+              126.02,
+              161.61,
+              143.04
+            ]
+          },
+          {
+            "focus": "Select a model",
+            "active": "Auto",
+            "items": [
+              "Auto",
+              "Claude Fable 5.1",
+              "Claude Opus 5.5",
+              "Claude Sonnet 5.5",
+              "Claude Haiku 5.5",
+              "GPT-5",
+              "GPT-5 mini"
+            ],
+            "box": [
+              529.02,
+              126.02,
+              161.61,
+              143.04
+            ]
+          },
+          {
+            "focus": "Select a model",
+            "active": "Claude Fable 5.1",
+            "items": [
+              "Auto",
+              "Claude Fable 5.1",
+              "Claude Opus 5.5",
+              "Claude Sonnet 5.5",
+              "Claude Haiku 5.5",
+              "GPT-5",
+              "GPT-5 mini"
+            ],
+            "box": [
+              529.02,
+              126.02,
+              161.61,
+              143.04
+            ]
+          },
+          {
+            "focus": "Auto",
+            "active": "",
+            "items": [],
+            "box": null
+          }
+        ]
+      },
+      {
+        "name": "Work in a folder",
+        "states": [
+          {
+            "focus": "Q3 Campaign",
+            "active": "",
+            "items": [
+              "Q3 Campaign",
+              "Brand assets",
+              "Hiring",
+              "Research"
+            ],
+            "box": [
+              328.08,
+              347.35,
+              240,
+              131
+            ]
+          },
+          {
+            "focus": "Research",
+            "active": "",
+            "items": [
+              "Q3 Campaign",
+              "Brand assets",
+              "Hiring",
+              "Research"
+            ],
+            "box": [
+              328.08,
+              347.35,
+              240,
+              131
+            ]
+          },
+          {
+            "focus": "Q3 Campaign",
+            "active": "",
+            "items": [
+              "Q3 Campaign",
+              "Brand assets",
+              "Hiring",
+              "Research"
+            ],
+            "box": [
+              328.08,
+              347.35,
+              240,
+              131
+            ]
+          },
+          {
+            "focus": "Brand assets",
+            "active": "",
+            "items": [
+              "Q3 Campaign",
+              "Brand assets",
+              "Hiring",
+              "Research"
+            ],
+            "box": [
+              328.08,
+              347.35,
+              240,
+              131
+            ]
+          },
+          {
+            "focus": "Work in a folder",
+            "active": "",
+            "items": [],
+            "box": null
+          }
+        ]
+      },
+      {
+        "name": "Connect apps",
+        "states": [
+          {
+            "focus": "Gmail",
+            "active": "",
+            "items": [
+              "Gmail",
+              "Slack",
+              "ClickUp"
+            ],
+            "box": [
+              489.95,
+              347.35,
+              240,
+              98
+            ]
+          },
+          {
+            "focus": "ClickUp",
+            "active": "",
+            "items": [
+              "Gmail",
+              "Slack",
+              "ClickUp"
+            ],
+            "box": [
+              489.95,
+              347.35,
+              240,
+              98
+            ]
+          },
+          {
+            "focus": "Gmail",
+            "active": "",
+            "items": [
+              "Gmail",
+              "Slack",
+              "ClickUp"
+            ],
+            "box": [
+              489.95,
+              347.35,
+              240,
+              98
+            ]
+          },
+          {
+            "focus": "Slack",
+            "active": "",
+            "items": [
+              "Gmail",
+              "Slack",
+              "ClickUp"
+            ],
+            "box": [
+              489.95,
+              347.35,
+              240,
+              98
+            ]
+          },
+          {
+            "focus": "Connect apps",
+            "active": "",
+            "items": [],
+            "box": null
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "name": "Company knowledge",
+        "stages": [
+          {
+            "progress": "Thinking 0s",
+            "expanded": "true",
+            "lines": [
+              "Reading your message"
+            ],
+            "bodyLength": 73
+          },
+          {
+            "progress": "Thinking 1s",
+            "expanded": "true",
+            "lines": [
+              "Reading your message",
+              "Looking through Q3 Campaign and Brand assets"
+            ],
+            "bodyLength": 118
+          },
+          {
+            "progress": "Worked for 2s",
+            "expanded": "false",
+            "lines": [
+              "Reading your message",
+              "Looking through Q3 Campaign and Brand assets",
+              "Sorting ideas by effort and impact",
+              "Ready"
+            ],
+            "bodyLength": 209
+          },
+          {
+            "progress": "Worked for 2s",
+            "expanded": "false",
+            "lines": [
+              "Reading your message",
+              "Looking through Q3 Campaign and Brand assets",
+              "Sorting ideas by effort and impact",
+              "Ready"
+            ],
+            "bodyLength": 677
+          }
+        ],
+        "toggled": [
+          "true",
+          "false"
+        ]
+      },
+      {
+        "name": "Create document",
+        "stages": [
+          {
+            "progress": "Thinking 0s",
+            "expanded": "true",
+            "lines": [
+              "Reading your request"
+            ],
+            "bodyLength": 71
+          },
+          {
+            "progress": "Thinking 1s",
+            "expanded": "true",
+            "lines": [
+              "Reading your request",
+              "Checking Brand assets for tone of voice"
+            ],
+            "bodyLength": 111
+          },
+          {
+            "progress": "Worked for 2s",
+            "expanded": "false",
+            "lines": [
+              "Reading your request",
+              "Checking Brand assets for tone of voice",
+              "Outlining the document",
+              "Ready"
+            ],
+            "bodyLength": 182
+          },
+          {
+            "progress": "Worked for 2s",
+            "expanded": "false",
+            "lines": [
+              "Reading your request",
+              "Checking Brand assets for tone of voice",
+              "Outlining the document",
+              "Ready"
+            ],
+            "bodyLength": 462
+          }
+        ],
+        "toggled": [
+          "true",
+          "false"
+        ]
+      },
+      {
+        "name": "Create presentation",
+        "stages": [
+          {
+            "progress": "Thinking 0s",
+            "expanded": "true",
+            "lines": [
+              "Reading your message"
+            ],
+            "bodyLength": 75
+          },
+          {
+            "progress": "Thinking 1s",
+            "expanded": "true",
+            "lines": [
+              "Reading your message",
+              "Looking through Q3 Campaign and Brand assets"
+            ],
+            "bodyLength": 120
+          },
+          {
+            "progress": "Worked for 2s",
+            "expanded": "false",
+            "lines": [
+              "Reading your message",
+              "Looking through Q3 Campaign and Brand assets",
+              "Sorting ideas by effort and impact",
+              "Ready"
+            ],
+            "bodyLength": 205
+          },
+          {
+            "progress": "Worked for 2s",
+            "expanded": "false",
+            "lines": [
+              "Reading your message",
+              "Looking through Q3 Campaign and Brand assets",
+              "Sorting ideas by effort and impact",
+              "Ready"
+            ],
+            "bodyLength": 679
+          }
+        ],
+        "toggled": [
+          "true",
+          "false"
+        ]
+      },
+      {
+        "name": "Create table",
+        "stages": [
+          {
+            "progress": "Thinking 0s",
+            "expanded": "true",
+            "lines": [
+              "Reading Media-Budget and Results-Q2"
+            ],
+            "bodyLength": 83
+          },
+          {
+            "progress": "Thinking 1s",
+            "expanded": "true",
+            "lines": [
+              "Reading Media-Budget and Results-Q2",
+              "Matching spend to results"
+            ],
+            "bodyLength": 109
+          },
+          {
+            "progress": "Worked for 2s",
+            "expanded": "false",
+            "lines": [
+              "Reading Media-Budget and Results-Q2",
+              "Matching spend to results",
+              "Building the table",
+              "Ready"
+            ],
+            "bodyLength": 168
+          },
+          {
+            "progress": "Worked for 2s",
+            "expanded": "false",
+            "lines": [
+              "Reading Media-Budget and Results-Q2",
+              "Matching spend to results",
+              "Building the table",
+              "Ready"
+            ],
+            "bodyLength": 386
+          }
+        ],
+        "toggled": [
+          "true",
+          "false"
+        ]
+      },
+      {
+        "name": "Generate image",
+        "stages": [
+          {
+            "progress": "Thinking 0s",
+            "expanded": "true",
+            "lines": [
+              "Reading your message"
+            ],
+            "bodyLength": 70
+          },
+          {
+            "progress": "Thinking 1s",
+            "expanded": "true",
+            "lines": [
+              "Reading your message",
+              "Looking through Q3 Campaign and Brand assets"
+            ],
+            "bodyLength": 115
+          },
+          {
+            "progress": "Worked for 2s",
+            "expanded": "false",
+            "lines": [
+              "Reading your message",
+              "Looking through Q3 Campaign and Brand assets",
+              "Sorting ideas by effort and impact",
+              "Ready"
+            ],
+            "bodyLength": 200
+          },
+          {
+            "progress": "Worked for 2s",
+            "expanded": "false",
+            "lines": [
+              "Reading your message",
+              "Looking through Q3 Campaign and Brand assets",
+              "Sorting ideas by effort and impact",
+              "Ready"
+            ],
+            "bodyLength": 674
+          }
+        ],
+        "toggled": [
+          "true",
+          "false"
+        ]
+      },
+      {
+        "name": "Deep research",
+        "stages": [
+          {
+            "progress": "Thinking 0s",
+            "expanded": "true",
+            "lines": [
+              "Planning the research"
+            ],
+            "bodyLength": 70
+          },
+          {
+            "progress": "Thinking 1s",
+            "expanded": "true",
+            "lines": [
+              "Planning the research",
+              "Reading Market-Study and Survey-Results"
+            ],
+            "bodyLength": 110
+          },
+          {
+            "progress": "Worked for 2s",
+            "expanded": "false",
+            "lines": [
+              "Planning the research",
+              "Reading Market-Study and Survey-Results",
+              "Comparing the findings",
+              "Ready"
+            ],
+            "bodyLength": 181
+          },
+          {
+            "progress": "Worked for 2s",
+            "expanded": "false",
+            "lines": [
+              "Planning the research",
+              "Reading Market-Study and Survey-Results",
+              "Comparing the findings",
+              "Ready"
+            ],
+            "bodyLength": 461
+          }
+        ],
+        "toggled": [
+          "true",
+          "false"
+        ]
+      },
+      {
+        "name": "Visualize data",
+        "stages": [
+          {
+            "progress": "Thinking 0s",
+            "expanded": "true",
+            "lines": [
+              "Reading Media-Budget and Results-Q2"
+            ],
+            "bodyLength": 85
+          },
+          {
+            "progress": "Thinking 1s",
+            "expanded": "true",
+            "lines": [
+              "Reading Media-Budget and Results-Q2",
+              "Matching spend to results"
+            ],
+            "bodyLength": 111
+          },
+          {
+            "progress": "Worked for 2s",
+            "expanded": "false",
+            "lines": [
+              "Reading Media-Budget and Results-Q2",
+              "Matching spend to results",
+              "Building the table",
+              "Ready"
+            ],
+            "bodyLength": 170
+          },
+          {
+            "progress": "Worked for 2s",
+            "expanded": "false",
+            "lines": [
+              "Reading Media-Budget and Results-Q2",
+              "Matching spend to results",
+              "Building the table",
+              "Ready"
+            ],
+            "bodyLength": 388
+          }
+        ],
+        "toggled": [
+          "true",
+          "false"
+        ]
+      }
+    ],
+    "initial": [
+      {
+        "name": "Open workspace",
+        "box": [
+          865.8,
+          11.69,
+          17.19,
+          17.19
+        ],
+        "hit": true
+      },
+      {
+        "name": "Good afternoon! What's next on your list?",
+        "box": [
+          365.55,
+          188.6,
+          326.93,
+          21.32
+        ],
+        "hit": true
+      },
+      {
+        "name": "Message",
+        "box": [
+          328.9,
+          237.43,
+          400.24,
+          24.76
+        ],
+        "hit": true
+      },
+      {
+        "name": "Add",
+        "box": [
+          327.52,
+          269.06,
+          17.19,
+          17.19
+        ],
+        "hit": true
+      },
+      {
+        "name": "Request approval",
+        "box": [
+          347.19,
+          269.06,
+          92.03,
+          17.19
+        ],
+        "hit": true
+      },
+      {
+        "name": "Auto",
+        "box": [
+          652.71,
+          269.06,
+          38.48,
+          17.19
+        ],
+        "hit": true
+      },
+      {
+        "name": "Voice input",
+        "box": [
+          693.66,
+          269.06,
+          17.19,
+          17.19
+        ],
+        "hit": true
+      },
+      {
+        "name": "Send message",
+        "box": [
+          713.32,
+          269.06,
+          17.19,
+          17.19
+        ],
+        "hit": true
+      },
+      {
+        "name": "Work in a folder",
+        "box": [
+          324.09,
+          295.54,
+          79.04,
+          15.82
+        ],
+        "hit": true
+      },
+      {
+        "name": "Connect apps",
+        "box": [
+          636.85,
+          295.54,
+          97.1,
+          15.82
+        ],
+        "hit": true
+      },
+      {
+        "name": "Company knowledge",
+        "box": [
+          343.06,
+          325.45,
+          102.34,
+          19.94
+        ],
+        "hit": true
+      },
+      {
+        "name": "Create document",
+        "box": [
+          450.21,
+          325.45,
+          88.31,
+          19.94
+        ],
+        "hit": true
+      },
+      {
+        "name": "Create presentation",
+        "box": [
+          543.34,
+          325.45,
+          97.32,
+          19.94
+        ],
+        "hit": true
+      },
+      {
+        "name": "Create table",
+        "box": [
+          645.47,
+          325.45,
+          69.5,
+          19.94
+        ],
+        "hit": true
+      },
+      {
+        "name": "Generate image",
+        "box": [
+          405.49,
+          350.21,
+          83.03,
+          19.94
+        ],
+        "hit": true
+      },
+      {
+        "name": "Deep research",
+        "box": [
+          493.33,
+          350.21,
+          78.6,
+          19.94
+        ],
+        "hit": true
+      },
+      {
+        "name": "Visualize data",
+        "box": [
+          576.75,
+          350.21,
+          75.79,
+          19.94
+        ],
+        "hit": true
+      }
+    ],
+    "responsive": [
+      {
+        "name": "Work in a folder",
+        "size": {
+          "width": 1024,
+          "height": 768
+        },
+        "box": [
+          258.48,
+          280.48,
+          240,
+          131
+        ],
+        "hits": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "name": "Connect apps",
+        "size": {
+          "width": 1024,
+          "height": 768
+        },
+        "box": [
+          332.32,
+          280.48,
+          240,
+          98
+        ],
+        "hits": [
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "name": "Work in a folder",
+        "size": {
+          "width": 390,
+          "height": 844
+        },
+        "box": [
+          122,
+          160.68,
+          240,
+          131
+        ],
+        "hits": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "name": "Connect apps",
+        "size": {
+          "width": 390,
+          "height": 844
+        },
+        "box": [
+          49.91,
+          160.68,
+          240,
+          98
+        ],
+        "hits": [
+          true,
+          true,
+          true
+        ]
+      }
+    ]
+  }
+}
