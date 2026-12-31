@@ -1,0 +1,1045 @@
+{
+  "213": {
+    "url": "https://www.affectui.com/screens/agent-releases",
+    "when": "2026-12-31T08:16:03.675Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      558.75
+    ],
+    "pixelDifference": 9.35,
+    "controls": 18,
+    "maxDelta": 2.45,
+    "observations": 24,
+    "changedLabels": [],
+    "checks": {
+      "ArrowLeft": "396",
+      "Shift+ArrowRight": "348",
+      "Home": "300",
+      "End": "560",
+      "default": "380",
+      "delete": "Open release",
+      "open": true,
+      "focus ArrowDown": [
+        "v14 – Clearer refund wording, and a person takes over after two failed answers. Live, by Leo Park, 2d ago",
+        "true"
+      ],
+      "focus End": [
+        "v10 – First release – triage and answers from the help center. Retired, by Sam Rivera, 21d ago",
+        "true"
+      ],
+      "focus Home": [
+        "v15 – Shorter answers, a newer model and an order lookup before every answer. Paused · 5 %, by Maya Chen, 3h ago",
+        "true"
+      ],
+      "focus ArrowUp": [
+        "v15 – Shorter answers, a newer model and an order lookup before every answer. Paused · 5 %, by Maya Chen, 3h ago",
+        "true"
+      ],
+      "v14": [
+        true,
+        true,
+        true
+      ],
+      "v13": [
+        true,
+        true,
+        true
+      ],
+      "v12": [
+        true,
+        true,
+        false
+      ],
+      "v11": [
+        true,
+        true,
+        false
+      ],
+      "v10": [
+        true,
+        false,
+        false
+      ],
+      "v15": [
+        true,
+        true,
+        true
+      ],
+      "new": true,
+      "Resume": [
+        "v15 – Shorter answers, a newer model and an order lookup before every answer. Rolling out · 5 %, by Maya Chen, 3h ago",
+        "v14 – Clearer refund wording, and a person takes over after two failed answers. Live, by Leo Park, 2d ago"
+      ],
+      "Promote to 25 %": [
+        "v15 – Shorter answers, a newer model and an order lookup before every answer. Rolling out · 25 %, by Maya Chen, 3h ago",
+        "v14 – Clearer refund wording, and a person takes over after two failed answers. Live, by Leo Park, 2d ago"
+      ],
+      "Promote to 50 %": [
+        "v15 – Shorter answers, a newer model and an order lookup before every answer. Rolling out · 50 %, by Maya Chen, 3h ago",
+        "v14 – Clearer refund wording, and a person takes over after two failed answers. Live, by Leo Park, 2d ago"
+      ],
+      "Promote to 100 %": [
+        "v15 – Shorter answers, a newer model and an order lookup before every answer. Rolling out · all, by Maya Chen, 3h ago",
+        "v14 – Clearer refund wording, and a person takes over after two failed answers. Live, by Leo Park, 2d ago"
+      ],
+      "Finish": [
+        "v15 – Shorter answers, a newer model and an order lookup before every answer. Live, by Maya Chen, 3h ago",
+        "v14 – Clearer refund wording, and a person takes over after two failed answers. Retired, by Leo Park, 2d ago"
+      ],
+      "rollback": [
+        true,
+        true
+      ]
+    },
+    "geometry": [
+      [
+        "New release",
+        0.24,
+        0.92,
+        -0.41,
+        -0.19
+      ],
+      [
+        "Pause",
+        -1.03,
+        1.25,
+        -0.37,
+        -0.19
+      ],
+      [
+        "Roll back",
+        -1.01,
+        1.25,
+        -0.04,
+        -0.19
+      ],
+      [
+        "Promote to 25 %",
+        -0.65,
+        1.25,
+        0.24,
+        -0.19
+      ],
+      [
+        "5 % of the runs on v15",
+        -0.97,
+        0.57,
+        0.56,
+        0.07
+      ],
+      [
+        "v15 – Shorter answers, a newer model and an order lookup before every answer. Rolling out · 5 %, by ",
+        -0.66,
+        -0.65,
+        -0.04,
+        0
+      ],
+      [
+        "v14 – Clearer refund wording, and a person takes over after two failed answers. Live, by Leo Park, 2",
+        -0.66,
+        -0.65,
+        -0.04,
+        0
+      ],
+      [
+        "v13 – Lower temperature for steadier answers. Rolled back, by Maya Chen, 5d ago",
+        -0.66,
+        -0.65,
+        -0.04,
+        0
+      ],
+      [
+        "v12 – Answers in German, French and Spanish. Retired, by Sam Rivera, 9d ago",
+        -0.66,
+        -0.66,
+        -0.04,
+        0
+      ],
+      [
+        "v11 – Order status straight from the shop. Retired, by Leo Park, 14d ago",
+        -0.66,
+        -0.66,
+        -0.04,
+        0
+      ],
+      [
+        "v10 – First release – triage and answers from the help center. Retired, by Sam Rivera, 21d ago",
+        -0.66,
+        -0.66,
+        -0.04,
+        0
+      ],
+      [
+        "",
+        0.06,
+        0.6,
+        0.07,
+        0.07
+      ],
+      [
+        "Resize release",
+        1.25,
+        1.22,
+        -0.57,
+        -2.45
+      ],
+      [
+        "Release",
+        1.3,
+        0.8,
+        0.37,
+        0.07
+      ],
+      [
+        "Release v15",
+        1.43,
+        0.92,
+        0.1,
+        -0.19
+      ],
+      [
+        "Close Release v15",
+        0.13,
+        0.64,
+        0.39,
+        0.39
+      ],
+      [
+        "Close release",
+        -1.5,
+        0.92,
+        -0.19,
+        -0.19
+      ],
+      [
+        "Shorter answers, a newer model and an order lookup before every answer Rolling out · 5 % Maya Chen ·",
+        -0.1,
+        0.07,
+        -1.44,
+        -0.92
+      ]
+    ]
+  },
+  "216": {
+    "url": "https://www.affectui.com/screens/agent-schedules",
+    "when": "2026-12-31T08:16:03.696Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      558.75
+    ],
+    "pixelDifference": 7.88,
+    "controls": 32,
+    "maxDelta": 2.45,
+    "observations": 27,
+    "changedLabels": [],
+    "checks": {
+      "ArrowLeft": "396",
+      "Shift+ArrowRight": "348",
+      "Home": "300",
+      "End": "520",
+      "default": "380",
+      "delete": "Open schedule",
+      "open": true,
+      "rows": [
+        "Competitor scan, Every Thursday at 16:45, next Today 16:45, last run Done",
+        "Inbox triage, Every 2 hours, 8:00 – 20:00, next Today 18:00, last run Done",
+        "Northwind numbers, Every weekday at 7:45, next Tomorrow 07:45, last run Done",
+        "Invoice reminders, On the 1st of every month, next Tomorrow 09:00, last run Failed",
+        "Weekly update, Every Friday at 16:00, next Tomorrow 16:00, last run Needs you",
+        "Standup notes, Every weekday at 16:30, next Tomorrow 16:30, last run Done",
+        "Nightly evals, Every night at 2:00, Paused, last run Done"
+      ],
+      "markers": [
+        "Inbox triage, 14:00, Done",
+        "Inbox triage, 16:00, Done",
+        "Standup notes, 16:30, Done",
+        "Competitor scan, 16:45, in a moment",
+        "Inbox triage, 18:00, in 1 h",
+        "Inbox triage, 20:00, in 3 h"
+      ],
+      "Inbox triage": [
+        "Run now",
+        "Pause",
+        "Skip: Today 18:00",
+        "Skip: Today 20:00",
+        "Skip: Tomorrow 08:00",
+        "Skip: Tomorrow 10:00",
+        "Skip: Tomorrow 12:00"
+      ],
+      "Standup notes": [
+        "Run now",
+        "Pause",
+        "Skip: Tomorrow 16:30",
+        "Skip: Mon 16:30",
+        "Skip: Tue 16:30",
+        "Skip: Wed 16:30"
+      ],
+      "Northwind numbers": [
+        "Run now",
+        "Pause",
+        "Skip: Tomorrow 07:45",
+        "Skip: Mon 07:45",
+        "Skip: Tue 07:45",
+        "Skip: Wed 07:45"
+      ],
+      "Invoice reminders": [
+        "Run now",
+        "Pause",
+        "Skip: Tomorrow 09:00"
+      ],
+      "Weekly update": [
+        "Run now",
+        "Pause",
+        "Skip: Tomorrow 16:00",
+        "Skip: Jan 8 16:00"
+      ],
+      "Nightly evals": [
+        "Run now",
+        "Resume"
+      ],
+      "Competitor scan": [
+        "Run now",
+        "Pause",
+        "Skip: Today 16:45",
+        "Skip: Jan 7 16:45"
+      ],
+      "pause": [
+        "Inbox triage, Every 2 hours, 8:00 – 20:00, next Today 18:00, last run Done",
+        "Northwind numbers, Every weekday at 7:45, next Tomorrow 07:45, last run Done",
+        "Invoice reminders, On the 1st of every month, next Tomorrow 09:00, last run Failed",
+        "Weekly update, Every Friday at 16:00, next Tomorrow 16:00, last run Needs you",
+        "Standup notes, Every weekday at 16:30, next Tomorrow 16:30, last run Done",
+        "Competitor scan, Every Thursday at 16:45, Paused, last run Done",
+        "Nightly evals, Every night at 2:00, Paused, last run Done"
+      ],
+      "resume": [
+        "Competitor scan, Every Thursday at 16:45, next Today 16:45, last run Done",
+        "Inbox triage, Every 2 hours, 8:00 – 20:00, next Today 18:00, last run Done",
+        "Northwind numbers, Every weekday at 7:45, next Tomorrow 07:45, last run Done",
+        "Invoice reminders, On the 1st of every month, next Tomorrow 09:00, last run Failed",
+        "Weekly update, Every Friday at 16:00, next Tomorrow 16:00, last run Needs you",
+        "Standup notes, Every weekday at 16:30, next Tomorrow 16:30, last run Done",
+        "Nightly evals, Every night at 2:00, Paused, last run Done"
+      ],
+      "skip": [
+        "Inbox triage, Every 2 hours, 8:00 – 20:00, next Today 18:00, last run Done",
+        "Northwind numbers, Every weekday at 7:45, next Tomorrow 07:45, last run Done",
+        "Invoice reminders, On the 1st of every month, next Tomorrow 09:00, last run Failed",
+        "Weekly update, Every Friday at 16:00, next Tomorrow 16:00, last run Needs you",
+        "Standup notes, Every weekday at 16:30, next Tomorrow 16:30, last run Done",
+        "Competitor scan, Every Thursday at 16:45, next Jan 7 16:45, last run Done",
+        "Nightly evals, Every night at 2:00, Paused, last run Done"
+      ],
+      "restore": [
+        "Competitor scan, Every Thursday at 16:45, next Today 16:45, last run Done",
+        "Inbox triage, Every 2 hours, 8:00 – 20:00, next Today 18:00, last run Done",
+        "Northwind numbers, Every weekday at 7:45, next Tomorrow 07:45, last run Done",
+        "Invoice reminders, On the 1st of every month, next Tomorrow 09:00, last run Failed",
+        "Weekly update, Every Friday at 16:00, next Tomorrow 16:00, last run Needs you",
+        "Standup notes, Every weekday at 16:30, next Tomorrow 16:30, last run Done",
+        "Nightly evals, Every night at 2:00, Paused, last run Done"
+      ],
+      "focus ArrowDown": "Northwind numbers, Every weekday at 7:45, next Tomorrow 07:45, last run Done",
+      "focus End": "Northwind numbers, Every weekday at 7:45, next Tomorrow 07:45, last run Done",
+      "focus Home": "Northwind numbers, Every weekday at 7:45, next Tomorrow 07:45, last run Done",
+      "focus ArrowUp": "Inbox triage, Every 2 hours, 8:00 – 20:00, next Today 18:00, last run Done",
+      "focus Tab": "Inbox triage: Pause",
+      "night": [
+        "Competitor scan, Every Thursday at 16:45, next Today 16:45, last run Done",
+        "Inbox triage, Every 2 hours, 8:00 – 20:00, next Today 18:00, last run Done",
+        "Nightly evals, Every night at 2:00, next Tomorrow 02:00, last run Done",
+        "Northwind numbers, Every weekday at 7:45, next Tomorrow 07:45, last run Done",
+        "Invoice reminders, On the 1st of every month, next Tomorrow 09:00, last run Failed",
+        "Weekly update, Every Friday at 16:00, next Tomorrow 16:00, last run Needs you",
+        "Standup notes, Every weekday at 16:30, next Tomorrow 16:30, last run Done"
+      ],
+      "run": [
+        "Running now",
+        true
+      ]
+    },
+    "geometry": [
+      [
+        "Inbox triage, 14:00, Done",
+        -0.7,
+        0.21,
+        -0.04,
+        -0.04
+      ],
+      [
+        "Inbox triage, 16:00, Done",
+        -0.69,
+        0.21,
+        -0.04,
+        -0.04
+      ],
+      [
+        "Standup notes, 16:30, Done",
+        -0.68,
+        0.21,
+        -0.04,
+        -0.04
+      ],
+      [
+        "Competitor scan, 17:16, in a moment",
+        -0.68,
+        0.21,
+        -0.04,
+        -0.04
+      ],
+      [
+        "Inbox triage, 18:00, in 44 min",
+        -0.67,
+        0.21,
+        -0.04,
+        -0.04
+      ],
+      [
+        "Inbox triage, 20:00, in 3 h",
+        -0.66,
+        0.21,
+        -0.04,
+        -0.04
+      ],
+      [
+        "Next: Competitor scan · 17:16, in a moment",
+        -0.72,
+        0.25,
+        0.07,
+        -0.04
+      ],
+      [
+        "Competitor scan, Every Thursday at 17:16, next Today 17:16, last run Done",
+        -0.4,
+        0.12,
+        -0.34,
+        0.05
+      ],
+      [
+        "Competitor scan: Pause",
+        -0.9,
+        0.24,
+        -0.06,
+        -0.18
+      ],
+      [
+        "Inbox triage, Every 2 hours, 8:00 – 20:00, next Today 18:00, last run Done",
+        -0.4,
+        0.09,
+        -0.34,
+        0.06
+      ],
+      [
+        "Inbox triage: Pause",
+        -0.9,
+        0.21,
+        -0.06,
+        -0.18
+      ],
+      [
+        "Northwind numbers, Every weekday at 7:45, next Tomorrow 07:45, last run Done",
+        -0.4,
+        0.07,
+        -0.34,
+        0.05
+      ],
+      [
+        "Northwind numbers: Pause",
+        -0.9,
+        0.18,
+        -0.06,
+        -0.17
+      ],
+      [
+        "Invoice reminders, On the 1st of every month, next Tomorrow 09:00, last run Failed",
+        -0.4,
+        0.05,
+        -0.34,
+        0.06
+      ],
+      [
+        "Invoice reminders: Pause",
+        -0.9,
+        0.16,
+        -0.06,
+        -0.18
+      ],
+      [
+        "Weekly update, Every Friday at 16:00, next Tomorrow 16:00, last run Needs you",
+        -0.4,
+        0.02,
+        -0.34,
+        0.05
+      ],
+      [
+        "Weekly update: Pause",
+        -0.9,
+        0.14,
+        -0.06,
+        -0.17
+      ],
+      [
+        "Standup notes, Every weekday at 16:30, next Tomorrow 16:30, last run Done",
+        -0.4,
+        -0.01,
+        -0.34,
+        0.05
+      ],
+      [
+        "Standup notes: Pause",
+        -0.9,
+        0.11,
+        -0.06,
+        -0.17
+      ],
+      [
+        "Nightly evals, Every night at 2:00, Paused, last run Done",
+        -0.4,
+        -0.02,
+        -0.34,
+        0.05
+      ],
+      [
+        "Nightly evals: Resume",
+        -0.9,
+        0.09,
+        -0.06,
+        -0.17
+      ],
+      [
+        "",
+        0.68,
+        1.22,
+        0.07,
+        0.07
+      ],
+      [
+        "Resize schedule",
+        1.25,
+        1.22,
+        -0.57,
+        -2.45
+      ],
+      [
+        "Schedule",
+        1.3,
+        0.8,
+        0.39,
+        0.07
+      ],
+      [
+        "Competitor scan",
+        1.43,
+        0.92,
+        0.11,
+        -0.19
+      ],
+      [
+        "Close Competitor scan",
+        0.14,
+        0.64,
+        0.39,
+        0.39
+      ],
+      [
+        "Close schedule",
+        -1.5,
+        0.92,
+        -0.19,
+        -0.19
+      ],
+      [
+        "Competitor scan Every Thursday at 17:16 · Northwind Run now Pause €3.10 per run What it does Check t",
+        -0.1,
+        0.07,
+        -1.44,
+        -0.92
+      ],
+      [
+        "Run now",
+        -0.52,
+        -1.64,
+        0.11,
+        -0.19
+      ],
+      [
+        "Pause",
+        -0.56,
+        -1.64,
+        0.18,
+        -0.19
+      ],
+      [
+        "Skip: Today 17:16",
+        -1.66,
+        0.01,
+        0.27,
+        0.02
+      ],
+      [
+        "Skip: Jan 7 17:16",
+        -1.66,
+        -0.06,
+        0.27,
+        0.02
+      ]
+    ]
+  },
+  "224": {
+    "url": "https://www.affectui.com/screens/agents-roadmap",
+    "when": "2026-12-31T08:16:03.696Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      558.75
+    ],
+    "pixelDifference": 8,
+    "controls": 43,
+    "maxDelta": 1.57,
+    "observations": 37,
+    "changedLabels": [],
+    "checks": {
+      "row ArrowDown": [
+        "Tag 18,000 support tickets, Done, 100% done, Triage, target May 29",
+        [
+          "Tag 18,000 support tickets progress"
+        ]
+      ],
+      "row ArrowRight": [
+        "Tag 18,000 support tickets, Done, 100% done, Triage, target May 29",
+        [
+          "Tag 18,000 support tickets progress"
+        ]
+      ],
+      "row Enter": [
+        "Tag 18,000 support tickets, Done, 100% done, Triage, target May 29",
+        []
+      ],
+      "row Escape": [
+        "Tag 18,000 support tickets, Done, 100% done, Triage, target May 29",
+        []
+      ],
+      "row End": [
+        "Draft the Q3 roadmap, On track, 0% done, Planner, target Jul 2",
+        []
+      ],
+      "row ArrowUp": [
+        "Summer emails to 48,000 contacts, On track, 0% done, Writer, target Jun 26",
+        []
+      ],
+      "row Home": [
+        "Clean up 38 sales sheets, Done, 100% done, Analyst, target May 27",
+        []
+      ],
+      "row 0": [
+        "AnalystDone100%done·412duplicaterowsgoneNowDoneTargetMay27"
+      ],
+      "row 1": [
+        "TriageDone100%done·18,000of18,000ticketsNowDone–14newtagssuggestedTargetMay29"
+      ],
+      "row 2": [
+        "BillingDone100%done·6,840invoicesNowDonetwodayslate–112neededasecondlookTargetJun2FinishedJun4·2dayslate"
+      ],
+      "row 3": [
+        "LibrarianDone100%done·2,310threads,640pagesNowDoneTargetJun4"
+      ],
+      "row 4": [
+        "AnalystDone100%done·Reportsentto4peopleNowDone–3accountsflaggedTargetJun5FinishedJun4"
+      ],
+      "row 5": [
+        "MigratorAtrisk78%done·1,002of1,284reposNowRepo1,003–fixing2failingtestsTargetJun10ProjectedJun16·6dayslate"
+      ],
+      "row 6": [
+        "IndexerAtrisk12%done·1.4Mof11.8MitemsNowThrottledto2,000itemsaminutebytheAPITargetJun12ProjectedJun13·1daylate"
+      ],
+      "row 7": [
+        "WriterOntrack64%done·4of6languagesNowJapanese–212of340pagesTargetJun15"
+      ],
+      "row 8": [
+        "ReviewerNeedsyou55%done·187of340pullrequestsNowPausedat3dependencyupgradesTargetJun113dependencyupgradesneedyourapproval"
+      ],
+      "row 9": [
+        "CuratorOntrack30%done·1,260of4,200contactsNowMergingduplicates–AcmeCorp,14recordsTargetJun12"
+      ],
+      "row 10": [
+        "SupportOntrack40%done·412questionssofarNow4waiting–answeringtheoldestTargetJul3"
+      ],
+      "row 11": [
+        "AnalystOntrack40%done·Day12of30NowSentat08:00–nextonetomorrowTargetJul3"
+      ],
+      "row 12": [
+        "GuardOntrack0%done·48servicesNowStartsafterthesecurityreviewTargetJun15"
+      ],
+      "row 13": [
+        "WriterOntrack0%done·StartswhendocsandreviewaredoneNowQueuedTargetJun18"
+      ],
+      "row 14": [
+        "MigratorOntrack0%done·2,600branchesNowQueuedTargetJun19"
+      ],
+      "row 15": [
+        "LibrarianOntrack0%done·860componentsNowQueuedTargetJun19"
+      ],
+      "row 16": [
+        "WriterOntrack0%done·1,240pagesNowQueuedTargetJun30"
+      ],
+      "row 17": [
+        "GuardOntrack0%done·86controlsNowQueuedTargetJul1"
+      ],
+      "row 18": [
+        "AnalystOntrack0%done·Startswhenthequarter'sdataisinNowQueuedTargetJun26"
+      ],
+      "row 19": [
+        "WriterOntrack0%done·3emails,48,000contactsNowQueuedTargetJun26"
+      ],
+      "row 20": [
+        "PlannerOntrack0%done·StartswiththeQ2analysisNowQueuedTargetJul2"
+      ],
+      "filters": [
+        "On track",
+        "At risk",
+        "Needs you",
+        "Done",
+        "Analyst",
+        "Triage",
+        "Billing",
+        "Librarian",
+        "Migrator",
+        "Indexer",
+        "Writer",
+        "Reviewer",
+        "Curator",
+        "Support",
+        "Guard",
+        "Planner"
+      ],
+      "filter ArrowDown": "On track",
+      "filter Enter": "On track",
+      "filter End": "Planner",
+      "filter Home": "State 4 1 filter",
+      "remove": true,
+      "risks": [
+        "Migrate 1,284 repos to Node 22, At risk, 78% done, Migrator, target Jun 10, 6 days late",
+        "Backfill 11.8M product embeddings, At risk, 12% done, Indexer, target Jun 12, 1 day late"
+      ],
+      "empty": true,
+      "restored": 21
+    },
+    "geometry": [
+      [
+        "Filter",
+        -0.45,
+        -1.03,
+        0.04,
+        -0.19
+      ],
+      [
+        "Clean up 38 sales sheets",
+        -1.02,
+        0.04,
+        0.14,
+        -0.04
+      ],
+      [
+        "Clean up 38 sales sheets, Done, 100% done, Analyst, target May 27",
+        -1,
+        0.05,
+        -0.02,
+        0.01
+      ],
+      [
+        "Tag 18,000 support tickets",
+        -1.03,
+        0.06,
+        -0.12,
+        -0.04
+      ],
+      [
+        "Tag 18,000 support tickets, Done, 100% done, Triage, target May 29",
+        -1.02,
+        0.07,
+        -0.02,
+        -0.01
+      ],
+      [
+        "Import 6,840 invoices into Stripe",
+        -1.03,
+        0.07,
+        -0.08,
+        -0.04
+      ],
+      [
+        "Import 6,840 invoices into Stripe, Done, 100% done, Billing, target Jun 2, 2 days late",
+        -1.01,
+        0.09,
+        -0.01,
+        0
+      ],
+      [
+        "Sync 2,310 Slack threads into the wiki",
+        -1.02,
+        0.06,
+        -0.06,
+        -0.04
+      ],
+      [
+        "Sync 2,310 Slack threads into the wiki, Done, 100% done, Librarian, target Jun 4",
+        -1.01,
+        0.11,
+        -0.02,
+        0
+      ],
+      [
+        "Churn analysis for May",
+        -1.02,
+        0.03,
+        -0.11,
+        -0.04
+      ],
+      [
+        "Churn analysis for May, Done, 100% done, Analyst, target Jun 5",
+        -1.01,
+        0.12,
+        -0.02,
+        0
+      ],
+      [
+        "Migrate 1,284 repos to Node 22",
+        -1.02,
+        -0.08,
+        -0.1,
+        -0.04
+      ],
+      [
+        "Migrate 1,284 repos to Node 22, At risk, 78% done, Migrator, target Jun 10, 6 days late",
+        -1.01,
+        0.14,
+        -0.01,
+        0
+      ],
+      [
+        "Backfill 11.8M product embeddings",
+        -1.01,
+        -0.36,
+        0.16,
+        -0.04
+      ],
+      [
+        "Backfill 11.8M product embeddings, At risk, 12% done, Indexer, target Jun 12, 1 day late",
+        -1.01,
+        0.16,
+        -0.02,
+        0
+      ],
+      [
+        "Translate the docs into 6 languages",
+        -1.02,
+        -0.94,
+        -0.09,
+        -0.04
+      ],
+      [
+        "Translate the docs into 6 languages, On track, 64% done, Writer, target Jun 15",
+        -1,
+        0.18,
+        -0.01,
+        0.01
+      ],
+      [
+        "Security review of 340 pull requests",
+        -1.02,
+        -1.57,
+        -0.22,
+        -0.04
+      ],
+      [
+        "Security review of 340 pull requests, Needs you, 55% done, Reviewer, target Jun 11",
+        -1.01,
+        0.2,
+        -0.02,
+        0
+      ],
+      [
+        "Clean up 4,200 HubSpot contacts",
+        -1.01,
+        -1.56,
+        -0.28,
+        -0.04
+      ],
+      [
+        "Clean up 4,200 HubSpot contacts, On track, 30% done, Curator, target Jun 12",
+        -1.01,
+        0.22,
+        -0.02,
+        -0.01
+      ],
+      [
+        "Answer questions in #help",
+        -1.02,
+        -1.54,
+        0.01,
+        -0.04
+      ],
+      [
+        "Answer questions in #help, On track, 40% done, Support, target Jul 3",
+        -1,
+        0.23,
+        0.01,
+        0
+      ],
+      [
+        "Daily KPI report for the leadership team",
+        -1.02,
+        -1.52,
+        -0.13,
+        -0.04
+      ],
+      [
+        "Daily KPI report for the leadership team, On track, 40% done, Analyst, target Jul 3",
+        -1,
+        0.26,
+        0.01,
+        0
+      ],
+      [
+        "Rotate API keys for 48 services",
+        -1.01,
+        -1.5,
+        0.24,
+        -0.04
+      ],
+      [
+        "Rotate API keys for 48 services, On track, 0% done, Guard, target Jun 15",
+        -0.99,
+        0.28,
+        -0.02,
+        0
+      ],
+      [
+        "Write the v4 release notes",
+        -1,
+        -1.48,
+        -0.21,
+        -0.04
+      ],
+      [
+        "Write the v4 release notes, On track, 0% done, Writer, target Jun 18",
+        -0.99,
+        0.3,
+        -0.02,
+        0
+      ],
+      [
+        "Archive 2,600 stale GitHub branches",
+        -1,
+        -1.46,
+        0.05,
+        -0.04
+      ],
+      [
+        "Archive 2,600 stale GitHub branches, On track, 0% done, Migrator, target Jun 19",
+        -0.99,
+        0.32,
+        -0.02,
+        0
+      ],
+      [
+        "Rename 860 Figma components",
+        -1,
+        -1.45,
+        -0.28,
+        -0.04
+      ],
+      [
+        "Rename 860 Figma components, On track, 0% done, Librarian, target Jun 19",
+        -0.99,
+        0.34,
+        -0.02,
+        0.01
+      ],
+      [
+        "Move the docs to the new site",
+        -1,
+        -1.43,
+        0.32,
+        -0.04
+      ],
+      [
+        "Move the docs to the new site, On track, 0% done, Writer, target Jun 30",
+        -1,
+        0.35,
+        -0.01,
+        -0.01
+      ],
+      [
+        "Collect SOC 2 evidence",
+        -1,
+        -1.4,
+        -0.15,
+        -0.04
+      ],
+      [
+        "Collect SOC 2 evidence, On track, 0% done, Guard, target Jul 1",
+        -1,
+        0.37,
+        -0.02,
+        0.01
+      ],
+      [
+        "Churn analysis for Q2",
+        -1,
+        -1.38,
+        -0.27,
+        -0.04
+      ],
+      [
+        "Churn analysis for Q2, On track, 0% done, Analyst, target Jun 26",
+        -1,
+        0.39,
+        -0.02,
+        -0.01
+      ],
+      [
+        "Summer emails to 48,000 contacts",
+        -1.01,
+        -1.36,
+        -0.03,
+        -0.04
+      ],
+      [
+        "Summer emails to 48,000 contacts, On track, 0% done, Writer, target Jun 26",
+        -0.99,
+        0.41,
+        -0.02,
+        0.01
+      ],
+      [
+        "Draft the Q3 roadmap",
+        -1,
+        -1.34,
+        0.14,
+        -0.04
+      ],
+      [
+        "Draft the Q3 roadmap, On track, 0% done, Planner, target Jul 2",
+        -0.99,
+        0.43,
+        -0.02,
+        0
+      ]
+    ]
+  }
+}

@@ -28,7 +28,7 @@ function AppIcon({ j, size = 26 }) {
     </span>
   );
 }
-function Pane({
+export function Pane({
   kind,
   G,
   Resize,
@@ -41,7 +41,13 @@ function Pane({
   visible,
   show,
 }) {
-  const initial = { rule: 360, app: 400, skill: 380 }[kind],
+  const initial = {
+      rule: 360,
+      app: 400,
+      skill: 380,
+      schedule: 380,
+      release: 380,
+    }[kind],
     [width, resize] = useState(initial),
     opener = useRef(null);
   const back = () => {
@@ -58,7 +64,15 @@ function Pane({
       <div className="agSpendMain">
         <div className="insBar">
           <b>
-            {{ rule: "Guardrails", app: "Permissions", skill: "Skills" }[kind]}
+            {
+              {
+                rule: "Guardrails",
+                app: "Permissions",
+                skill: "Skills",
+                release: "Releases",
+                schedule: "Schedules",
+              }[kind]
+            }
           </b>
           {tools}
           {!visible && (
@@ -82,7 +96,7 @@ function Pane({
             label={kind}
             side={-1}
             lo={kind === "app" ? 320 : 300}
-            hi={kind === "app" ? 540 : 520}
+            hi={kind === "release" ? 560 : kind === "app" ? 540 : 520}
             home={initial}
             workspace
             size={width}

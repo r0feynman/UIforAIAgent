@@ -1,0 +1,689 @@
+.xu .xdesktop .acrelease {
+  & .agSpendMain > .insBar > button.insOutline {
+    width: 105px;
+  }
+  & .apRelease {
+    padding: 7px 17px;
+  }
+  & .apRoll {
+    height: 131px;
+    padding: 14px;
+  }
+  & .apRoll > div:first-child {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 35px;
+  }
+  & .apRoll > div:first-child > div {
+    margin-right: auto;
+  }
+  & .apRoll button {
+    width: 70px;
+  }
+  & .apRoll button.insOutline {
+    width: 87px;
+  }
+  & .apRoll button:last-child {
+    width: 130px;
+    background: var(--ink);
+    color: var(--card);
+  }
+  & .apTimeline {
+    margin: 11px 0 12px;
+    position: relative;
+    height: 29px;
+  }
+  & .apTimeline > div {
+    background: #8882;
+    height: 11px;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  & .apTimeline i {
+    height: 100%;
+    background: linear-gradient(90deg, #008fff0a, #008fff55);
+    border-right: 2px solid #008fff;
+    display: block;
+    transition: width 0.58s;
+  }
+  & .apTimeline span {
+    position: absolute;
+    font-size: 10px;
+    top: 15px;
+    transform: translateX(-50%);
+  }
+  & .apTimeline span:last-child {
+    transform: translateX(-100%);
+  }
+  & .apMetrics {
+    margin-top: 21px;
+  }
+  & .apMetrics > div {
+    height: 36px;
+    display: grid;
+    grid-template-columns: 1fr 90px 90px 94px 88px;
+    align-items: center;
+    text-align: right;
+    padding: 0 9px;
+    border-radius: 6px;
+  }
+  & .apMetrics > div:first-child {
+    height: 29px;
+    font-size: 10px;
+  }
+  & .apMetrics > div:nth-child(odd):not(:first-child) {
+    background: #8881;
+  }
+  & .apMetrics span:first-child {
+    color: var(--ink);
+    text-align: left;
+  }
+  & .apMetrics em:not(:empty) {
+    font: 500 10px Inter;
+    background: #0a81;
+    color: #009350;
+    padding: 3px 6px;
+    border-radius: 5px;
+  }
+  & .apMetrics > div:nth-child(6) em {
+    background: #f431;
+    color: #fa472f;
+  }
+  & .apRelease h4 {
+    margin: 23px 8px 5px;
+  }
+  & button.apReleaseRow {
+    width: 100%;
+    height: 43.33px;
+    gap: 8px;
+    display: grid;
+    grid-template-columns: 30px 1fr 92px 116px 60px;
+    text-align: left;
+    padding: 0 9px;
+    border-bottom: 1px solid #8881;
+  }
+  & .apReleaseRow code {
+    box-shadow: 0 0 0 1px #8882;
+    text-align: center;
+    color: var(--ink);
+    border-radius: 4px;
+  }
+  & .apReleaseRow span:nth-child(2) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--ink);
+  }
+  & .apReleaseRow span:last-child {
+    text-align: right;
+  }
+  & .apTag {
+    font-size: 10px;
+    background: #8881;
+    border-radius: 5px;
+    padding: 2px 6px;
+    justify-self: start;
+  }
+  & .apTag[data-type="Rolling"] {
+    background: #008aff18;
+    color: #008aff;
+  }
+  & .apTag[data-type="Live"],
+  & .plus {
+    background: #00af6917;
+    color: #099356;
+  }
+  & .apTag[data-type="Rolled"],
+  & .minus {
+    background: #ff432115;
+    color: #f43;
+  }
+  & .apRelInfo {
+    padding: 7px;
+    color: var(--muted);
+  }
+  & .apRelInfo > b {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  & .apRelInfo > div {
+    margin-top: 8px;
+  }
+  & .apRelInfo section {
+    background: #8881;
+    padding: 6px;
+    border-radius: 10px;
+  }
+  & .apRelInfo section > div {
+    padding: 5px 10px;
+    color: var(--ink);
+  }
+  & .apRelInfo section > div > span,
+  & .apRelInfo h4 span {
+    float: right;
+    color: var(--muted);
+  }
+  & .apRelInfo section i {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: #8882;
+    border-radius: 100%;
+    margin-right: 12px;
+  }
+  & .apRelInfo i.done {
+    background: #1499ff;
+  }
+  & .apRelInfo section svg {
+    float: left;
+    margin-right: 10px;
+  }
+  & .apRelInfo .acCard {
+    background: var(--card);
+  }
+  & .apRelInfo .minus {
+    text-decoration: line-through;
+  }
+}
+.xu .xdesktop .apRoad {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  height: calc(100% - 16px);
+  margin: 8px 9px 8px 0;
+  background: var(--card);
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  & > .insBar {
+    height: 61px;
+    flex: none;
+    padding: 0 24px;
+    border-bottom: 1px solid #8881;
+  }
+  & > .insBar > b {
+    font-size: 13.5px;
+  }
+  & .insBar > div {
+    position: relative;
+  }
+  & .insOutline {
+    color: var(--muted);
+    width: 82px;
+  }
+  & [aria-label="Clear filter"] {
+    position: absolute;
+    right: 2px;
+    top: 0;
+    width: 18px;
+    background: var(--card);
+  }
+  & [role="dialog"] {
+    position: absolute;
+    right: 0;
+    top: 34px;
+    z-index: 9;
+    width: 436px;
+    max-height: 730px;
+    background: var(--card);
+    border-radius: 15px;
+    padding: 0 20px 14px;
+    box-shadow: 0 0 0 1px #8882;
+    font-size: 19px;
+    overflow: auto;
+    scrollbar-width: none;
+    animation: secReveal 0.19s;
+  }
+  & [role="dialog"] .insBar {
+    height: 70px;
+    border-bottom: 1px solid #8882;
+  }
+  & [role="dialog"] button {
+    width: 100%;
+    justify-content: start;
+    gap: 12px;
+    height: 46px;
+  }
+  & [role="dialog"] button:disabled,
+  & [role="dialog"] button span {
+    opacity: 0.28;
+  }
+  & [role="dialog"] .insBar button {
+    width: auto;
+  }
+  & [role="dialog"] section > button {
+    margin-top: 5px;
+    font-weight: 500;
+  }
+  & [role="checkbox"] {
+    padding-left: 32px;
+  }
+  & [role="checkbox"] i {
+    height: 20px;
+    width: 20px;
+    border-radius: 4px;
+    box-shadow: 0 0 0 1px #8884;
+    display: grid;
+    place-content: center;
+  }
+  & [role="checkbox"] i + i {
+    width: 11px;
+    height: 11px;
+  }
+  & .apRoadViewport {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+  }
+  & .apRoadScroll {
+    height: 100%;
+    overflow: auto;
+    scrollbar-width: none;
+  }
+  & .apCanvas {
+    position: relative;
+    width: 1250px;
+    padding-top: 70px;
+    padding-bottom: 18px;
+    background: repeating-linear-gradient(
+        90deg,
+        transparent 0px 28px,
+        #8881 28px 28.89px
+      )
+      19px 0;
+  }
+  & .apCalendar {
+    display: flex;
+    position: sticky;
+    top: 0;
+    margin: -70px 0 0 7px;
+    background: var(--card);
+    z-index: 3;
+    height: 70px;
+  }
+  & .apCalendar span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    width: 28.89px;
+    position: relative;
+    font-size: 9.5px;
+    padding-top: 10px;
+    color: var(--muted);
+  }
+  & .apCalendar span em {
+    position: absolute;
+    top: 16px;
+    font: inherit;
+  }
+  & .apCalendar b {
+    background: #2f2851;
+    color: white;
+    white-space: nowrap;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+  & .apToday {
+    position: absolute;
+    left: 455px;
+    top: 51px;
+    bottom: 0;
+    width: 1px;
+    background: #b9adff;
+  }
+  & .apLinks {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  & .apTask {
+    position: relative;
+    height: 56px;
+    width: max-content;
+    transition: opacity 0.25s;
+  }
+  & .apLabel {
+    position: absolute;
+    left: 3.6px;
+    top: 1.8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 18px;
+    cursor: pointer;
+    white-space: nowrap;
+    font-size: 10.9px;
+    z-index: 1;
+  }
+  & .apLabel svg {
+    flex: none;
+  }
+  & .apLabel span {
+    border-radius: 100%;
+    display: grid;
+    place-items: center;
+    width: 14px;
+    height: 14px;
+  }
+  & .apTask > button {
+    position: relative;
+    height: 48.75px;
+    background: transparent;
+    padding: 24px 3.5px 4px;
+    display: block;
+    cursor: pointer;
+  }
+  & .apTask > button:before {
+    position: absolute;
+    content: "";
+    inset: 24px 3.5px 4px;
+    background: var(--card);
+    box-shadow: inset 0 0 0 0.5px #8882;
+  }
+  & .apTask > button i {
+    display: block;
+    height: 100%;
+    position: relative;
+    background: repeating-linear-gradient(
+      -45deg,
+      #fbfaff 0 4px,
+      #e7e2fd 4px 5px
+    );
+    border: 1px solid #dad3ff;
+    border-radius: 2px;
+  }
+  & .apTask > button em {
+    position: absolute;
+    right: 3px;
+    top: 24px;
+    bottom: 4px;
+    width: 21%;
+    background: #ff007808;
+    border: 1px dashed #ff558877;
+  }
+  & .apTip {
+    position: absolute;
+    z-index: 5;
+    width: 245px;
+    border-radius: 10px;
+    padding: 12px;
+    background: #242426;
+    color: white;
+    font-size: 10.5px;
+    animation: secReveal 0.17s;
+    box-shadow: 0 5px 22px #0003;
+    pointer-events: none;
+  }
+  & .apTip span {
+    float: right;
+    color: #ddd;
+  }
+  & .apTip div {
+    margin-top: 5px;
+    color: #bbb;
+  }
+  & .apTip div:first-of-type {
+    padding-bottom: 8px;
+    border-bottom: 1px solid #8882;
+  }
+  & .apNothing {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: auto;
+    color: var(--muted);
+  }
+}
+.xu .xdesktop .acschedule {
+  & .agSpendMain > .insBar b {
+    margin-right: 0;
+  }
+  & .apTotal {
+    color: var(--muted);
+    margin-right: auto;
+  }
+  & .apSchedules {
+    margin: 20px auto;
+    width: min(642px, 94%);
+    padding-bottom: 16px;
+  }
+  & .apSchedules h4 {
+    margin: 0 0 7px;
+  }
+  & .apScheduleChart {
+    height: 201px;
+    padding: 13px 14px;
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 25px;
+  }
+  & .apScheduleChart > span {
+    float: right;
+  }
+  & .apGraph {
+    margin-top: 29px;
+    height: 112px;
+    position: relative;
+  }
+  & .apGraph svg {
+    width: 100%;
+    height: 85px;
+    border-bottom: 1px solid #8881;
+  }
+  & .apGraph button {
+    position: absolute;
+    top: 0;
+    transform: translateX(-50%);
+    height: 18px;
+    width: 18px;
+    border-radius: 50%;
+  }
+  & .apGraph button i {
+    width: 6px;
+    height: 6px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+  }
+  & .apGraph button i[data-past="true"] {
+    background: currentColor;
+    border-radius: 0;
+  }
+  & .apGraph button:after {
+    content: "";
+    position: absolute;
+    top: 13px;
+    height: 72px;
+    border-right: 1px dashed currentColor;
+    opacity: 0.32;
+  }
+  & .apGraph small {
+    position: absolute;
+    bottom: 5px;
+    transform: translateX(-50%);
+    font-size: 10px;
+  }
+  & .apScheduleChart [role="status"] {
+    height: 18px;
+    color: var(--ink);
+  }
+  & .apJobRow {
+    display: flex;
+    height: 39.7px;
+    align-items: center;
+    border-radius: 8px;
+    gap: 7px;
+    margin: 0 -9px;
+    padding-right: 9px;
+  }
+  & .apJobRow.chosen,
+  & .apJobRow:hover {
+    background: #8881;
+  }
+  & .apJobRow > button:first-child {
+    flex: 1;
+    min-width: 0;
+    height: 38px;
+    justify-content: start;
+    padding-left: 10px;
+    gap: 8px;
+  }
+  & .apJobRow > button:first-child > small {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-right: auto;
+  }
+  & .apJobRow [role="switch"] {
+    flex: none;
+    width: 27px;
+    height: 16px;
+    border-radius: 10px;
+    background: #ddd;
+  }
+  & .apJobRow [role="switch"] i {
+    position: absolute;
+    left: 1.5px;
+    width: 13px;
+    height: 13px;
+    border-radius: 100%;
+    background: white;
+    transition: transform 0.17s;
+  }
+  & .apJobRow [role="switch"] {
+    position: relative;
+  }
+  & .apJobRow [role="switch"][aria-checked="true"] {
+    background: #1598ff;
+  }
+  & .apJobRow [role="switch"][aria-checked="true"] i {
+    transform: translateX(11px);
+  }
+  & .apJobRow > button:first-child i,
+  .apJob b i {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+    flex: none;
+  }
+  & .apJobRow > button > span:first-of-type {
+    width: 156px;
+    text-align: right;
+    color: var(--ink);
+  }
+  & .apJobRow > button > span:first-of-type small {
+    display: inline;
+  }
+  & .apJobRow > button > span:last-child {
+    width: 55px;
+    text-align: right;
+  }
+  & [data-result] {
+    padding: 2px 6px;
+    background: #8881;
+    color: var(--muted);
+    border-radius: 4px;
+    font-size: 10px;
+  }
+  & [data-result="Failed"] {
+    background: #f431;
+    color: #f43;
+  }
+  & [data-result="Needs you"] {
+    background: #fa02;
+    color: #ce7400;
+  }
+  & .apJob {
+    padding: 3px;
+    color: var(--muted);
+  }
+  & .apJob b {
+    font-size: 13px;
+  }
+  & .apJob b i {
+    margin-right: 10px;
+  }
+  & .apJob > div:first-child small {
+    padding-left: 17px;
+    margin-top: 2px;
+  }
+  & .apJobActions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 12px;
+  }
+  & .apJobActions button:first-child {
+    width: 83px;
+    color: var(--card);
+    background: var(--ink);
+  }
+  & .apJobActions button + button {
+    width: 69px;
+  }
+  & .apJobActions small {
+    margin-left: auto;
+  }
+  & .apJob h4 {
+    margin: 18px 0 7px;
+  }
+  & .apJob .acCard {
+    margin: 0 -6px;
+  }
+  & .apJob .acCard > div {
+    display: flex;
+    gap: 8px;
+    height: 36px;
+    align-items: center;
+    padding: 0 10px;
+    border-bottom: 1px solid #8881;
+  }
+  & .apJob .acCard button {
+    height: 23.5px;
+    min-width: 37px;
+    margin-left: auto;
+    color: var(--muted);
+    font-size: 10.5px;
+  }
+  & .apJob .apPast > div {
+    height: 46px;
+  }
+  & .apPast span {
+    margin-left: auto;
+  }
+}
+.xu .xdesktop .acschedule {
+  & aside [role="tab"] {
+    max-width: 141px;
+  }
+  & aside [role="tab"] button {
+    margin-left: 3px;
+  }
+  & .apJob h4 {
+    margin: 23px 0 8px;
+  }
+  & .apScheduleChart {
+    margin-bottom: 22px;
+  }
+}
+.xu .xdesktop .apRoad {
+  & .apChips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 0;
+  }
+  & .apChips button {
+    width: auto;
+    height: 34px;
+    padding: 3px 8px;
+    background: #8882;
+  }
+  & [role="checkbox"][aria-checked="true"] {
+    background: none;
+  }
+}

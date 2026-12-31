@@ -23324,6 +23324,7 @@ import { Settings } from "./settings";
 import { BrandRegions, PromptExplorer } from "./insights";
 import { Revenue, SalesCRM } from "./revenue-crm";
 import { AgentHQ,Usage,ModelUsage as AgentModelUsage } from "./agent-dashboards";
+import { Planning } from "./agent-planning";
 import { AgentControls } from "./agent-controls";
 function Config({ i }) {
   if (i === 263) return <SecuritySettings />;
@@ -23752,6 +23753,12 @@ function Screen({ i }) {
         />
       </R>
     );
+  if ([213,216,224].includes(i) && page===i){
+    return <R c={"xdesktop acShell sharedShell layout"+i+(theme===2?" insideDark":theme===1?" insideLight":"")} onKeyDown={e=>{if(e.key==="Escape")e.stopPropagation()}}>
+      <WorkspaceRail i={i} page={page} narrow={narrow} N={N} theme={theme} Theme={Theme} P={P}/>
+      <Planning id={i} G={G} Resize={ResizeHandle}/>
+    </R>
+  }
   if ([205,212,217].includes(i) && page===i){
     return <R c={"xdesktop acShell sharedShell layout"+i+(theme===2?" insideDark":theme===1?" insideLight":"")} onKeyDown={e=>{if(e.key==="Escape")e.stopPropagation()}}>
       <WorkspaceRail i={i} page={page} narrow={narrow} N={N} theme={theme} Theme={Theme} P={P}/>
