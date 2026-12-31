@@ -1,0 +1,543 @@
+{
+  "workspace": {
+    "url": "https://www.affectui.com/screens/onboarding",
+    "browser": "149.0.7827.55",
+    "publicTime": "2026-12-31T08:22:45.605Z",
+    "localTime": "2026-12-31T08:27:42.400Z",
+    "tooltipCount": 0,
+    "elements": 133,
+    "steps": [
+      {
+        "event": "initial",
+        "focus": "",
+        "selected": [],
+        "width": null,
+        "elements": 14,
+        "max": 1.28
+      },
+      {
+        "event": "Back",
+        "focus": "Set up your workspace",
+        "selected": [
+          "2–10"
+        ],
+        "width": null,
+        "elements": 15,
+        "max": 0.95
+      },
+      {
+        "event": "workspace",
+        "focus": "Set up your workspace",
+        "selected": [
+          "2–10"
+        ],
+        "width": null,
+        "elements": 15,
+        "max": 0.95
+      },
+      {
+        "event": "empty",
+        "focus": "e.g. Acme",
+        "selected": [
+          "2–10"
+        ],
+        "width": null,
+        "elements": 15,
+        "max": 0.95
+      },
+      {
+        "event": "changed",
+        "focus": "e.g. Acme",
+        "selected": [
+          "2–10"
+        ],
+        "width": null,
+        "elements": 15,
+        "max": 0.95
+      },
+      {
+        "event": "slug",
+        "focus": "acme",
+        "selected": [
+          "2–10"
+        ],
+        "width": null,
+        "elements": 15,
+        "max": 0.95
+      },
+      {
+        "event": "size",
+        "focus": "11–50",
+        "selected": [
+          "11–50"
+        ],
+        "width": null,
+        "elements": 15,
+        "max": 0.95
+      },
+      {
+        "event": "ArrowRight",
+        "focus": "51–200",
+        "selected": [
+          "51–200"
+        ],
+        "width": null,
+        "elements": 15,
+        "max": 0.95
+      },
+      {
+        "event": "Continue",
+        "focus": "Connect your tools",
+        "selected": [],
+        "width": null,
+        "elements": 14,
+        "max": 1.28
+      }
+    ]
+  },
+  "connections": {
+    "url": "https://www.affectui.com/screens/onboarding",
+    "browser": "149.0.7827.55",
+    "publicTime": "2026-12-31T08:22:45.607Z",
+    "localTime": "2026-12-31T08:27:42.401Z",
+    "tooltipCount": 0,
+    "elements": 179,
+    "steps": [
+      {
+        "event": "initial",
+        "checked": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "focus": "",
+        "selected": [],
+        "width": null,
+        "elements": 14,
+        "max": 1.28
+      },
+      {
+        "event": "Slack",
+        "checked": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "focus": "Connect Slack",
+        "selected": [],
+        "width": null,
+        "elements": 14,
+        "max": 1.28
+      },
+      {
+        "event": "Notion",
+        "checked": [
+          false,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "focus": "Connect Notion",
+        "selected": [],
+        "width": null,
+        "elements": 14,
+        "max": 1.28
+      },
+      {
+        "event": "Google Drive",
+        "checked": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "focus": "Connect Google Drive",
+        "selected": [],
+        "width": null,
+        "elements": 14,
+        "max": 1.28
+      },
+      {
+        "event": "HubSpot",
+        "checked": [
+          false,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "focus": "Connect HubSpot",
+        "selected": [],
+        "width": null,
+        "elements": 14,
+        "max": 1.28
+      },
+      {
+        "event": "Linear",
+        "checked": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "focus": "Connect Linear",
+        "selected": [],
+        "width": null,
+        "elements": 14,
+        "max": 1.28
+      },
+      {
+        "event": "Google Calendar",
+        "checked": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "focus": "Connect Google Calendar",
+        "selected": [],
+        "width": null,
+        "elements": 14,
+        "max": 1.28
+      },
+      {
+        "event": "Continue",
+        "focus": "Invite your team",
+        "selected": [],
+        "width": null,
+        "elements": 12,
+        "max": 0.95
+      },
+      {
+        "event": "team",
+        "focus": "Invite your team",
+        "selected": [],
+        "width": null,
+        "elements": 12,
+        "max": 0.95
+      },
+      {
+        "event": "Member",
+        "focus": "Member",
+        "selected": [
+          "Member",
+          "Member"
+        ],
+        "width": null,
+        "elements": 15,
+        "max": 1.07
+      },
+      {
+        "event": "roles",
+        "focus": "Member",
+        "selected": [
+          "Member",
+          "Member"
+        ],
+        "width": null,
+        "elements": 15,
+        "max": 1.07
+      },
+      {
+        "event": "ArrowDown",
+        "focus": "Admin",
+        "selected": [
+          "Member",
+          "Member"
+        ],
+        "width": null,
+        "elements": 15,
+        "max": 1.07
+      },
+      {
+        "event": "Enter",
+        "focus": "Admin",
+        "selected": [],
+        "width": null,
+        "elements": 12,
+        "max": 0.95
+      }
+    ]
+  },
+  "invite": {
+    "url": "https://www.affectui.com/screens/onboarding",
+    "browser": "149.0.7827.55",
+    "publicTime": "2026-12-31T08:22:45.606Z",
+    "localTime": "2026-12-31T08:27:42.403Z",
+    "tooltipCount": 0,
+    "elements": 143,
+    "steps": [
+      {
+        "event": "initial",
+        "focus": "",
+        "selected": [],
+        "width": null,
+        "elements": 14,
+        "max": 1.28
+      },
+      {
+        "event": "Skip for now",
+        "focus": "Invite your team",
+        "selected": [],
+        "width": null,
+        "elements": 12,
+        "max": 0.95
+      },
+      {
+        "event": "remove",
+        "focus": "Email addresses",
+        "selected": [],
+        "width": null,
+        "elements": 11,
+        "max": 0.95
+      },
+      {
+        "event": "Enter",
+        "focus": "Email addresses",
+        "selected": [],
+        "width": null,
+        "elements": 11,
+        "max": 0.95
+      },
+      {
+        "event": "invalid",
+        "focus": "Email addresses",
+        "selected": [],
+        "width": null,
+        "elements": 11,
+        "max": 0.95
+      },
+      {
+        "event": "Enter",
+        "focus": "Email addresses",
+        "selected": [],
+        "width": null,
+        "elements": 13,
+        "max": 1.77
+      },
+      {
+        "event": "emails",
+        "focus": "Email addresses",
+        "selected": [],
+        "width": null,
+        "elements": 13,
+        "max": 1.77
+      },
+      {
+        "event": "Send invites",
+        "focus": "Create your first agent",
+        "selected": [
+          "Weekly report Pulls numbers and updates from your tools into a short Monday summary. Every Monday"
+        ],
+        "width": null,
+        "elements": 12,
+        "max": 2.1
+      },
+      {
+        "event": "agent",
+        "focus": "Create your first agent",
+        "selected": [
+          "Weekly report Pulls numbers and updates from your tools into a short Monday summary. Every Monday"
+        ],
+        "width": null,
+        "elements": 12,
+        "max": 2.1
+      },
+      {
+        "event": "support",
+        "focus": "Support triage Sorts incoming requests, drafts replies and flags anything urgent. On new tickets",
+        "selected": [
+          "Support triage Sorts incoming requests, drafts replies and flags anything urgent. On new tickets"
+        ],
+        "width": null,
+        "elements": 12,
+        "max": 2.1
+      },
+      {
+        "event": "Create agent",
+        "focus": "Creating agent",
+        "selected": [
+          "Support triage Sorts incoming requests, drafts replies and flags anything urgent. On new tickets"
+        ],
+        "width": null,
+        "elements": 12,
+        "max": 2.31
+      },
+      {
+        "event": "finish",
+        "focus": "Acme is ready",
+        "selected": [],
+        "width": null,
+        "elements": 10,
+        "max": 1.08
+      }
+    ]
+  },
+  "create": {
+    "url": "https://www.affectui.com/screens/onboarding",
+    "browser": "149.0.7827.55",
+    "publicTime": "2026-12-31T08:22:45.605Z",
+    "localTime": "2026-12-31T08:27:42.401Z",
+    "tooltipCount": 0,
+    "elements": 100,
+    "steps": [
+      {
+        "event": "initial",
+        "focus": "",
+        "selected": [],
+        "width": null,
+        "elements": 14,
+        "max": 1.28
+      },
+      {
+        "event": "help",
+        "focus": "Need a hand? Book a free 15-minute setup call",
+        "selected": [],
+        "width": null,
+        "elements": 14,
+        "max": 1.28
+      },
+      {
+        "event": "Escape",
+        "focus": "Need a hand? Book a free 15-minute setup call",
+        "selected": [],
+        "width": null,
+        "elements": 14,
+        "max": 1.28
+      },
+      {
+        "event": "agent",
+        "focus": "Create your first agent",
+        "selected": [
+          "Weekly report Pulls numbers and updates from your tools into a short Monday summary. Every Monday"
+        ],
+        "width": null,
+        "elements": 12,
+        "max": 2.1
+      },
+      {
+        "event": "lead",
+        "focus": "Lead research Researches new sign-ups and adds company notes to your CRM. On new leads",
+        "selected": [
+          "Lead research Researches new sign-ups and adds company notes to your CRM. On new leads"
+        ],
+        "width": null,
+        "elements": 12,
+        "max": 2.1
+      },
+      {
+        "event": "ArrowRight",
+        "focus": "Support triage Sorts incoming requests, drafts replies and flags anything urgent. On new tickets",
+        "selected": [
+          "Support triage Sorts incoming requests, drafts replies and flags anything urgent. On new tickets"
+        ],
+        "width": null,
+        "elements": 12,
+        "max": 2.1
+      },
+      {
+        "event": "Create agent",
+        "focus": "Creating agent",
+        "selected": [
+          "Support triage Sorts incoming requests, drafts replies and flags anything urgent. On new tickets"
+        ],
+        "width": null,
+        "elements": 12,
+        "max": 2.31
+      },
+      {
+        "event": "end",
+        "focus": "Acme is ready",
+        "selected": [],
+        "width": null,
+        "elements": 10,
+        "max": 1.08
+      }
+    ]
+  },
+  "skip": {
+    "url": "https://www.affectui.com/screens/onboarding",
+    "browser": "149.0.7827.55",
+    "publicTime": "2026-12-31T08:22:45.605Z",
+    "localTime": "2026-12-31T08:27:42.403Z",
+    "tooltipCount": 0,
+    "elements": 87,
+    "steps": [
+      {
+        "event": "initial",
+        "focus": "",
+        "selected": [],
+        "width": null,
+        "elements": 14,
+        "max": 1.28
+      },
+      {
+        "event": "workspace",
+        "focus": "Set up your workspace",
+        "selected": [
+          "2–10"
+        ],
+        "width": null,
+        "elements": 15,
+        "max": 0.95
+      },
+      {
+        "event": "Skip for now",
+        "focus": "Connect your tools",
+        "selected": [],
+        "width": null,
+        "elements": 14,
+        "max": 1.28
+      },
+      {
+        "event": "Skip for now",
+        "focus": "Invite your team",
+        "selected": [],
+        "width": null,
+        "elements": 12,
+        "max": 0.95
+      },
+      {
+        "event": "Skip for now",
+        "focus": "Create your first agent",
+        "selected": [
+          "Weekly report Pulls numbers and updates from your tools into a short Monday summary. Every Monday"
+        ],
+        "width": null,
+        "elements": 12,
+        "max": 2.1
+      },
+      {
+        "event": "Skip for now",
+        "focus": "Acme is ready",
+        "selected": [],
+        "width": null,
+        "elements": 10,
+        "max": 1.08
+      },
+      {
+        "event": "finish",
+        "focus": "Acme is ready",
+        "selected": [],
+        "width": null,
+        "elements": 10,
+        "max": 1.08
+      }
+    ]
+  }
+}
