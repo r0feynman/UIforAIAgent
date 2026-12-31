@@ -1,0 +1,6056 @@
+[
+ {
+  "key": "accounts-database",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Research agent",
+   "Accounts",
+   "People",
+   "Investors",
+   "Launches",
+   "Lists",
+   "Dashboards",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "affectui",
+   "Filter",
+   "Company",
+   "Signal",
+   "People",
+   "Found",
+   "Fit",
+   "1 Bluepeak Canada New funding 214 +18% in 90 days 2h ago 92",
+   "2 Lumen Health United Kingdom Hiring surge 486 +31% in 90 days 5h ago 86",
+   "3 Orbit Freight Netherlands New market 1,240 +7% in 90 days 9h ago 71",
+   "4 Fernway Germany Product launch 96 +22% in 90 days 14h ago 88",
+   "5 Quanta Retail United States Team growth 3,120 +12% in 90 days 20h ago 64",
+   "6 Halcyon AI France New funding 58 +64% in 90 days 1d ago 95",
+   "7 Kestrel Pay Singapore New leadership 730 +4% in 90 days 1d ago 58",
+   "8 Mosaic Learning Australia Hiring surge 342 +27% in 90 days 1d ago 77",
+   "9 Tidepool Portugal Product launch 41 +15% in 90 days 2d ago 81",
+   "10 Ardent Robotics Japan New market 1,890 +9% in 90 days 2d ago 69",
+   "11 Corvid Security Israel Team growth 412 +19% in 90 days 3d ago 74",
+   "12 Sundial Energy Spain New leadership 1,105 -3% in 90 days 4d ago 42",
+   "Resize account",
+   "Account",
+   "Close account"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "agent-activity",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Thread",
+   "Inbox",
+   "Coordination",
+   "Tasks",
+   "Memory",
+   "Skills",
+   "Schedules",
+   "Activity",
+   "Usage",
+   "Permissions",
+   "Settings",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "Toggle tools",
+   "BUTTON",
+   "All",
+   "Search…",
+   "↶ Undo",
+   "↶ Undo",
+   "↶ Undo",
+   "↶ Undo",
+   "↶ Undo",
+   "↶ Undo",
+   "↶ Undo",
+   "↶ Undo",
+   "↶ Undo",
+   "↶ Undo",
+   "Resize details",
+   "Close details",
+   "Save changes"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "agent-activity-log",
+  "tab": [],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-analytics",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Overview",
+   "Agents",
+   "Model usage",
+   "Runs",
+   "Tools",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "BUTTON",
+   "Week",
+   "Tokens by model"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "agent-board",
+  "tab": [
+   "Pause",
+   "Launch",
+   "Pricing",
+   "Docs",
+   "Sales",
+   "Research Outline the release Working… 2.2 s",
+   "Development Check accessibility Working… 3.2 s",
+   "Review Launch the new pricing page Working… 4.2 s",
+   "Write Compare five competitors Working… 5.2 s",
+   "Tasks",
+   "Brief",
+   "Copy",
+   "Design",
+   "Publish"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-branches",
+  "tab": [],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-chat",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "New chat",
+   "Folders",
+   "Integrations",
+   "Q3 launch messaging",
+   "Unpin Q3 launch messaging",
+   "Options for Q3 launch messaging",
+   "Q3 Campaign",
+   "Pin Q3 Campaign",
+   "Options for Q3 Campaign",
+   "Follow-up after sales calls",
+   "Pin Follow-up after sales calls",
+   "Options for Follow-up after sales calls",
+   "Ad hooks for the linen overshirt",
+   "Pin Ad hooks for the linen overshirt",
+   "Options for Ad hooks for the linen overshirt",
+   "Q3 budget split by channel",
+   "Pin Q3 budget split by channel",
+   "Options for Q3 budget split by channel",
+   "Brand assets",
+   "Pin Brand assets",
+   "Options for Brand assets",
+   "Hiring",
+   "Pin Hiring",
+   "Options for Hiring",
+   "Research",
+   "Pin Research",
+   "Options for Research",
+   "August content calendar",
+   "Pin August content calendar",
+   "Options for August content calendar",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "Toggle tools",
+   "BUTTON",
+   "View sources",
+   "Open report",
+   "Next steps",
+   "Message",
+   "Add",
+   "Request approval",
+   "Auto",
+   "Voice input",
+   "Resize details",
+   "Close details",
+   "Brief",
+   "INPUT",
+   "INPUT",
+   "INPUT",
+   "INPUT",
+   "INPUT",
+   "INPUT",
+   "INPUT",
+   "INPUT",
+   "Save changes"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "Options for Q3 launch messaging",
+    null
+   ],
+   [
+    "Options for Q3 Campaign",
+    null
+   ],
+   [
+    "Options for Follow-up after sales calls",
+    null
+   ],
+   [
+    "Options for Ad hooks for the linen overshirt",
+    null
+   ],
+   [
+    "Options for Q3 budget split by channel",
+    null
+   ],
+   [
+    "Options for Brand assets",
+    null
+   ],
+   [
+    "Options for Hiring",
+    null
+   ],
+   [
+    "Options for Research",
+    null
+   ],
+   [
+    "Options for August content calendar",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ],
+   [
+    "Add",
+    null
+   ],
+   [
+    "Request approval",
+    null
+   ],
+   [
+    "Auto",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "agent-chat-progress",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "New chat",
+   "Folders",
+   "Integrations",
+   "Q3 launch messaging",
+   "Unpin Q3 launch messaging",
+   "Options for Q3 launch messaging",
+   "Q3 Campaign",
+   "Pin Q3 Campaign",
+   "Options for Q3 Campaign",
+   "Follow-up after sales calls",
+   "Pin Follow-up after sales calls",
+   "Options for Follow-up after sales calls",
+   "Ad hooks for the linen overshirt",
+   "Pin Ad hooks for the linen overshirt",
+   "Options for Ad hooks for the linen overshirt",
+   "Q3 budget split by channel",
+   "Pin Q3 budget split by channel",
+   "Options for Q3 budget split by channel",
+   "Brand assets",
+   "Pin Brand assets",
+   "Options for Brand assets",
+   "Hiring",
+   "Pin Hiring",
+   "Options for Hiring",
+   "Research",
+   "Pin Research",
+   "Options for Research",
+   "August content calendar",
+   "Pin August content calendar",
+   "Options for August content calendar",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "Toggle tools",
+   "BUTTON",
+   "View sources",
+   "Open report",
+   "Next steps",
+   "Message",
+   "Add",
+   "Request approval",
+   "Auto",
+   "Voice input",
+   "Resize details",
+   "Close details",
+   "INPUT",
+   "INPUT",
+   "INPUT",
+   "INPUT",
+   "Save changes"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "Options for Q3 launch messaging",
+    null
+   ],
+   [
+    "Options for Q3 Campaign",
+    null
+   ],
+   [
+    "Options for Follow-up after sales calls",
+    null
+   ],
+   [
+    "Options for Ad hooks for the linen overshirt",
+    null
+   ],
+   [
+    "Options for Q3 budget split by channel",
+    null
+   ],
+   [
+    "Options for Brand assets",
+    null
+   ],
+   [
+    "Options for Hiring",
+    null
+   ],
+   [
+    "Options for Research",
+    null
+   ],
+   [
+    "Options for August content calendar",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ],
+   [
+    "Add",
+    null
+   ],
+   [
+    "Request approval",
+    null
+   ],
+   [
+    "Auto",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "agent-chat-rail",
+  "tab": [
+   "affectui",
+   "Chats",
+   "Tasks",
+   "Runs",
+   "Folders",
+   "Integrations",
+   "Notifications",
+   "Settings",
+   "Alex Morgan",
+   "All projects",
+   "Search",
+   "New chat",
+   "Tone of voice, in five rules",
+   "Options for Tone of voice, in five rules",
+   "Unpin Tone of voice, in five rules",
+   "Summer collection",
+   "Options for Summer collection",
+   "Pin Summer collection",
+   "Best fabric for a summer overshirt",
+   "Options for Best fabric for a summer overshirt",
+   "Pin Best fabric for a summer overshirt",
+   "Colour names for the linen line",
+   "Options for Colour names for the linen line",
+   "Pin Colour names for the linen line",
+   "Size chart for relaxed fits",
+   "Options for Size chart for relaxed fits",
+   "Pin Size chart for relaxed fits",
+   "Brand",
+   "Options for Brand",
+   "Pin Brand",
+   "Hiring",
+   "Options for Hiring",
+   "Pin Hiring",
+   "Research",
+   "Options for Research",
+   "Pin Research",
+   "Packing list for Lisbon",
+   "Options for Packing list for Lisbon",
+   "Pin Packing list for Lisbon",
+   "Reply to the agency",
+   "Options for Reply to the agency",
+   "Pin Reply to the agency",
+   "Resize sidebar",
+   "Toggle tools",
+   "BUTTON",
+   "View sources",
+   "Open report",
+   "Next steps",
+   "Message",
+   "Add",
+   "Request approval",
+   "Auto",
+   "Voice input",
+   "Resize details",
+   "Close details",
+   "INPUT"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Alex Morgan",
+    null
+   ],
+   [
+    "All projects",
+    null
+   ],
+   [
+    "Search",
+    null
+   ],
+   [
+    "Options for Tone of voice, in five rules",
+    null
+   ],
+   [
+    "Options for Summer collection",
+    null
+   ],
+   [
+    "Options for Best fabric for a summer overshirt",
+    null
+   ],
+   [
+    "Options for Colour names for the linen line",
+    null
+   ],
+   [
+    "Options for Size chart for relaxed fits",
+    null
+   ],
+   [
+    "Options for Brand",
+    null
+   ],
+   [
+    "Options for Hiring",
+    null
+   ],
+   [
+    "Options for Research",
+    null
+   ],
+   [
+    "Options for Packing list for Lisbon",
+    null
+   ],
+   [
+    "Options for Reply to the agency",
+    null
+   ],
+   [
+    "Add",
+    null
+   ],
+   [
+    "Request approval",
+    null
+   ],
+   [
+    "Auto",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "agent-checkpoints",
+  "tab": [
+   "Restore"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-consensus",
+  "tab": [
+   "Pause",
+   "Architect Vote 1",
+   "Cost agent Vote 2",
+   "Security agent Vote 3",
+   "Data agent Vote 4",
+   "Ops agent Vote 5",
+   "ClickHouse 1 votes Working… 2.2 s",
+   "Postgres + Timescale 2 votes Working… 3.2 s",
+   "BigQuery 3 votes Working… 4.2 s"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-coordination",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Thread",
+   "Inbox",
+   "Coordination",
+   "Tasks",
+   "Memory",
+   "Skills",
+   "Schedules",
+   "Activity",
+   "Usage",
+   "Permissions",
+   "Settings",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "BUTTON",
+   "Search tasks",
+   "Filter by label",
+   "Compact cards",
+   "Board",
+   "New goal",
+   "Launch the new pricing page Review the latest changes with the team. Website NW-41",
+   "Write the first draft Review the latest changes with the team. Website NW-46",
+   "Compare five competitors Review the latest changes with the team. Website NW-51",
+   "Add task to Builder",
+   "Compare five competitors Review the latest changes with the team. Billing NW-42",
+   "Update the hero section Review the latest changes with the team. Billing NW-47",
+   "Add task to Reviewer",
+   "Build the page Review the latest changes with the team. Mobile NW-43",
+   "Outline the release Review the latest changes with the team. Mobile NW-48",
+   "Add task to Writer",
+   "Review the changes Review the latest changes with the team. Bug NW-44",
+   "Check accessibility Review the latest changes with the team. Bug NW-49",
+   "Add task to Ops",
+   "Analyze pricing trends Review the latest changes with the team. Feature NW-45",
+   "Launch the new pricing page Review the latest changes with the team. Feature NW-50",
+   "Add task to Researcher"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "agent-crew",
+  "tab": [],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-cursors",
+  "tab": [
+   "Our new plans make the workspace easier to scale. Compare features and choose the option t"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-executions",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Overview",
+   "Agents",
+   "Executions",
+   "Runs",
+   "Workload",
+   "Guardrails",
+   "Workflows",
+   "Tools",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "Toggle tools",
+   "BUTTON",
+   "Resize details",
+   "Close details",
+   "Save changes"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "agent-finder",
+  "tab": [
+   "Search"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-findings",
+  "tab": [
+   "Pause"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-flame-graph",
+  "tab": [
+   "BUTTON"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-fleet",
+  "tab": [
+   "Pause",
+   "Launch team Review the changes Working… 2.2 s",
+   "Backend team Analyze pricing trends Working… 3.2 s",
+   "Support team Write the first draft Working… 4.2 s",
+   "Marketing Update the hero section Working… 5.2 s",
+   "Design Outline the release Working… 2.2 s",
+   "Coding Check accessibility Working… 3.2 s",
+   "Research Launch the new pricing page Working… 4.2 s",
+   "Testing Compare five competitors Working… 5.2 s"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-gallery",
+  "tab": [
+   "Agents, 4 of 7 – use the arrow keys to switch",
+   "Previous agent",
+   "Next agent"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-graph",
+  "tab": [
+   "Orchestrator, agent, working: Splitting the launch into four jobs. 1 call in the last minute",
+   "Researcher, agent, idle: Waiting for a job. 0 calls in the last minute",
+   "Analyst, agent, idle: Waiting for a job. 0 calls in the last minute",
+   "Coder, agent, idle: Waiting for a job. 0 calls in the last minute",
+   "Writer, agent, idle: Waiting for a job. 0 calls in the last minute",
+   "Web search, tool. 0 calls in the last minute",
+   "Notion, tool. 0 calls in the last minute",
+   "HubSpot, tool. 0 calls in the last minute",
+   "Database, tool. 0 calls in the last minute",
+   "GitHub, tool. 0 calls in the last minute",
+   "Slack, tool. 0 calls in the last minute",
+   "You, you: Asked for the pricing launch. 1 call in the last minute"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-group",
+  "tab": [
+   "Pricing launch 3 agents"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-guardrails",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Overview",
+   "Agents",
+   "Executions",
+   "Runs",
+   "Workload",
+   "Guardrails",
+   "Workflows",
+   "Tools",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "Toggle tools",
+   "BUTTON",
+   "INPUT",
+   "INPUT",
+   "INPUT",
+   "INPUT",
+   "INPUT",
+   "INPUT",
+   "INPUT",
+   "INPUT",
+   "Resize details",
+   "Close details",
+   "Approve",
+   "Save changes"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "agent-handoff",
+  "tab": [],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-handoffs",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Overview",
+   "Agents",
+   "Executions",
+   "Runs",
+   "Workload",
+   "Guardrails",
+   "Workflows",
+   "Tools",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "BUTTON"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "agent-health-card",
+  "tab": [
+   "Agent health 98.6% success"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-hq",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Overview",
+   "Agents",
+   "Executions",
+   "Runs",
+   "Workload",
+   "Guardrails",
+   "Workflows",
+   "Tools",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "BUTTON"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "agent-inbox",
+  "tab": [
+   "Board",
+   "Reject",
+   "Approve"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-inbox-board",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Thread",
+   "Inbox",
+   "Coordination",
+   "Tasks",
+   "Memory",
+   "Skills",
+   "Schedules",
+   "Activity",
+   "Usage",
+   "Permissions",
+   "Settings",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "Toggle tools",
+   "BUTTON",
+   "All tasks",
+   "Filter by label",
+   "Compact cards",
+   "Board",
+   "New task",
+   "Launch the new pricing page Review the latest changes with the team. Website NW-41",
+   "Review the changes Review the latest changes with the team. Bug NW-44",
+   "Update the hero section Review the latest changes with the team. Billing NW-47",
+   "Launch the new pricing page Review the latest changes with the team. Feature NW-50",
+   "Add task to Needs you",
+   "Compare five competitors Review the latest changes with the team. Billing NW-42",
+   "Analyze pricing trends Review the latest changes with the team. Feature NW-45",
+   "Outline the release Review the latest changes with the team. Mobile NW-48",
+   "Compare five competitors Review the latest changes with the team. Website NW-51",
+   "Add task to Running",
+   "Build the page Review the latest changes with the team. Mobile NW-43",
+   "Write the first draft Review the latest changes with the team. Website NW-46",
+   "Check accessibility Review the latest changes with the team. Bug NW-49",
+   "Add task to Done",
+   "Resize details",
+   "Close details",
+   "Save changes"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "agent-incident-card",
+  "tab": [
+   "Checkout failures 12 errors"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-investigation",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Overview",
+   "Agents",
+   "Executions",
+   "Runs",
+   "Workload",
+   "Guardrails",
+   "Workflows",
+   "Tools",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "BUTTON"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "agent-island",
+  "tab": [
+   "Agent Lumen: Thinking about the logout bug. Show details"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-issue-stack",
+  "tab": [
+   "Stack",
+   "Cycle",
+   "Issues the agents found",
+   "Previous issue",
+   "Next issue"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-lanes",
+  "tab": [
+   "BUTTON"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-ledger",
+  "tab": [
+   "Undo"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-loop",
+  "tab": [
+   "Plan, step 1 of 5: Running, Opus 5.5. Reading the issue and the checkout code. 18s, 4.3K tokens. Tools: Linear – the issue, Notion – the spec",
+   "Build, step 2 of 5: Queued, GPT-5.1 Codex. Tools: GitHub – the repo, Vercel – preview deploys",
+   "QA, step 3 of 5: Queued, Gemini 3 Pro. Tools: Chrome – browser checks, Vercel – the preview",
+   "Review, step 4 of 5: Queued, Sonnet 5.5. Tools: GitHub – the pull request",
+   "Security, step 5 of 5: Queued, Haiku 5.5. Tools: Sentry – recent errors, GitHub – Dependabot",
+   "checks failed: QA back to Build, never",
+   "changes requested: Review back to Build, never",
+   "vulnerability: Security back to Build, never",
+   "Checkout · 375px, from QA, pending",
+   "Checkout · 1440px, from QA, pending",
+   "Coupon applied, from QA, pending",
+   "Build log, from Build, pending",
+   "Security scan, from Security, pending"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-mailroom",
+  "tab": [
+   "Pricing for 40 seats? now",
+   "Export crashes on large files 6m",
+   "Can we pause instead of cancel? 5m",
+   "Need a VAT invoice for Q1 Invoices",
+   "Refunds Charged twice for March",
+   "Bug triage CSV import drops rows",
+   "Charged twice for March Lena Park Refunds 1m",
+   "Invoice shows wrong address #billing-ops Invoices 20m",
+   "Refund for a cancelled seat Mia Lindqvist Refunds 1h",
+   "CSV import drops rows ENG-2171 Bug triage 12m",
+   "SSO login loops back Kai Fischer Account access 40m",
+   "Demo for our team? Helio Labs New leads 35m"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-memory",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Thread",
+   "Inbox",
+   "Coordination",
+   "Tasks",
+   "Memory",
+   "Skills",
+   "Schedules",
+   "Activity",
+   "Usage",
+   "Permissions",
+   "Settings",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "Toggle tools",
+   "BUTTON",
+   "All",
+   "Search…",
+   "Resize details",
+   "Close details",
+   "Save changes"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "agent-metro-map",
+  "tab": [
+   "● Researcher",
+   "● Coder",
+   "● Reviewer",
+   "● Analyst"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-mode",
+  "tab": [],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-monitor",
+  "tab": [
+   "Fold away",
+   "Pause",
+   "Cancel",
+   "Log"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-observability-stack",
+  "tab": [],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-ops-sidebar",
+  "tab": [
+   "affectUI",
+   "Close sidebar",
+   "Find an agent /",
+   "Agents 8",
+   "Runs",
+   "Approvals 2",
+   "Schedules 5",
+   "Filter agents",
+   "Lead qualifier",
+   "Lead qualifier on",
+   "Invoice logger",
+   "Invoice logger on",
+   "225 runs in the last 24 hours, 1 with retries. Arrow keys read each hour",
+   "Settings"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-orchestration",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Overview",
+   "Agents",
+   "Executions",
+   "Runs",
+   "Workload",
+   "Guardrails",
+   "Workflows",
+   "Tools",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "BUTTON",
+   "Orchestrator Launch the new pricing page Researcher Compare five competitors Compare five "
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "agent-org-chart",
+  "tab": [
+   "Collapse Lena Hartmann",
+   "Collapse Jonas Weber",
+   "Collapse Maya Chen"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-overlap-map",
+  "tab": [
+   "Pause",
+   "Lena",
+   "Alex",
+   "Jon",
+   "Emil",
+   "Sam",
+   "Same file",
+   "Same class",
+   "Conflict",
+   "Same line",
+   "Same folder",
+   "New file",
+   "Same field",
+   "Maya",
+   "Lars",
+   "Theo",
+   "Noah"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-overview",
+  "tab": [
+   "Open",
+   "Tool calls: 1,770 calls over 14 days – arrow keys show each day and tool",
+   "Open",
+   "Working: 24h 28m, 54%",
+   "Tool calls: 6h 12m, 14%",
+   "Waiting on you: 10h 41m, 24%",
+   "Idle: 3h 39m, 8%",
+   "Open",
+   "Tokens per run, 26 runs, 1 over the limit – arrow keys show each one",
+   "Open",
+   "Latency by hour, 16 hours – arrow keys show each one",
+   "Open",
+   "Open",
+   "Move the window, 09:00 to 10:00",
+   "Start",
+   "End"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-permissions",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Thread",
+   "Inbox",
+   "Coordination",
+   "Tasks",
+   "Memory",
+   "Skills",
+   "Schedules",
+   "Activity",
+   "Usage",
+   "Permissions",
+   "Settings",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "Toggle tools",
+   "BUTTON",
+   "Ask first Always allow Block",
+   "Ask first Always allow Block",
+   "Ask first Always allow Block",
+   "Ask first Always allow Block",
+   "Ask first Always allow Block",
+   "Ask first Always allow Block",
+   "Ask first Always allow Block",
+   "Ask first Always allow Block",
+   "Resize details",
+   "Close details",
+   "INPUT",
+   "INPUT",
+   "INPUT",
+   "INPUT",
+   "Save changes"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "agent-plan",
+  "tab": [
+   "1 Pull Q3 revenue and ARR Monthly revenue, ARR and net retention stripe.query",
+   "Remove step 1: Pull Q3 revenue and ARR",
+   "2 Summarize product launches Shipped projects and adoption linear.search",
+   "Remove step 2: Summarize product launches",
+   "3 Build the KPI slides Six charts in the board template slides.create",
+   "Remove step 3: Build the KPI slides",
+   "4 Draft the board memo One page, wins, risks and asks docs.write",
+   "Remove step 4: Draft the board memo",
+   "5 Send the draft to Maya for review gmail.draft",
+   "Remove step 5: Send the draft to Maya for review",
+   "Add a step at the end",
+   "Cancel",
+   "Run plan"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-queue",
+  "tab": [
+   "Pause"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-recap",
+  "tab": [
+   "Today"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-releases",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Overview",
+   "Agents",
+   "Executions",
+   "Runs",
+   "Workload",
+   "Guardrails",
+   "Workflows",
+   "Tools",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "Toggle tools",
+   "BUTTON",
+   "10%",
+   "Resize details",
+   "Close details",
+   "Save changes"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "agent-roadmap",
+  "tab": [
+   "BUTTON"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-router",
+  "tab": [
+   "Refund for order #4821, from maria@northwind.io: New"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-run",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Overview",
+   "Agents",
+   "Executions",
+   "Runs",
+   "Workload",
+   "Guardrails",
+   "Workflows",
+   "Tools",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "Toggle tools",
+   "BUTTON",
+   "INPUT",
+   "INPUT",
+   "INPUT",
+   "INPUT",
+   "INPUT",
+   "Resize details",
+   "Close details",
+   "INPUT",
+   "INPUT",
+   "INPUT",
+   "INPUT",
+   "TEXTAREA",
+   "Approve"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "agent-run-detail",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Thread",
+   "Inbox 2",
+   "Agents",
+   "Tasks",
+   "Memory",
+   "Skills",
+   "Schedules",
+   "Activity",
+   "Usage",
+   "Permissions",
+   "Settings",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "Toggle tools",
+   "BUTTON",
+   "Resize details",
+   "Close details",
+   "Save changes"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "agent-schedules",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Thread",
+   "Inbox",
+   "Coordination",
+   "Tasks",
+   "Memory",
+   "Skills",
+   "Schedules",
+   "Activity",
+   "Usage",
+   "Permissions",
+   "Settings",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "Toggle tools",
+   "BUTTON",
+   "INPUT",
+   "INPUT",
+   "INPUT",
+   "INPUT",
+   "INPUT",
+   "INPUT",
+   "INPUT",
+   "Resize details",
+   "Close details",
+   "Save changes"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "agent-sequence",
+  "tab": [
+   "You",
+   "Lead",
+   "Researcher",
+   "Coder",
+   "GitHub",
+   "Vercel",
+   "You to Lead: Fix the checkout crash, 0:00"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-skills",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Thread",
+   "Inbox",
+   "Coordination",
+   "Tasks",
+   "Memory",
+   "Skills",
+   "Schedules",
+   "Activity",
+   "Usage",
+   "Permissions",
+   "Settings",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "Toggle tools",
+   "BUTTON",
+   "Search skills",
+   "New skill",
+   "All",
+   "Brand voice",
+   "Weekly report",
+   "Write a post",
+   "Sales digest",
+   "Triage",
+   "Translate",
+   "Proofread",
+   "PR review",
+   "Analyze",
+   "Schedule",
+   "Invoices",
+   "Follow up",
+   "Resize details",
+   "Close details",
+   "Save changes"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "agent-state-machine",
+  "tab": [
+   "Planning – current state, entered 1 time, 2s",
+   "Recalling memory, not reached yet",
+   "Calling tool, not reached yet",
+   "Waiting for you, not reached yet",
+   "Delegating, not reached yet",
+   "Reading results, not reached yet",
+   "Running tests, not reached yet",
+   "Fixing error, not reached yet",
+   "Writing answer, not reached yet",
+   "Done, not reached yet",
+   "recall: Planning to Recalling memory, never",
+   "found notes: Recalling memory to Planning, never",
+   "needs data: Planning to Calling tool, never",
+   "timeout, retry: Calling tool to Calling tool, never",
+   "tool result: Calling tool to Reading results, never",
+   "not enough: Reading results to Planning, never",
+   "needs approval: Planning to Waiting for you, never",
+   "approved: Waiting for you to Calling tool, never",
+   "too big alone: Planning to Delegating, never",
+   "Scout reported: Delegating to Reading results, never",
+   "code changed: Reading results to Running tests, never",
+   "failing: Running tests to Fixing error, never",
+   "patched: Fixing error to Running tests, never",
+   "all green: Running tests to Writing answer, never",
+   "has the answer: Reading results to Writing answer, never",
+   "sent: Writing answer to Done, never"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-steering",
+  "tab": [
+   "Pause",
+   "Steer the agent…",
+   "＋"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-step-inspector",
+  "tab": [
+   "Expand sidebar",
+   "Search",
+   "BUTTON",
+   "BUTTON",
+   "BUTTON",
+   "BUTTON",
+   "BUTTON",
+   "AM",
+   "BUTTON",
+   "Search…",
+   "Launch the new pricing page",
+   "Compare five competitors",
+   "Build the page",
+   "Review the changes",
+   "Analyze pricing trends",
+   "Write the first draft",
+   "Update the hero section",
+   "Outline the release",
+   "Check accessibility",
+   "Ask about this step…"
+  ],
+  "menuTrials": [
+   [
+    "Search",
+    null
+   ],
+   [
+    "AM",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "agent-swimlane-card",
+  "tab": [
+   "Prepare launch 3 agents · Running",
+   "BUTTON"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-task-card",
+  "tab": [
+   "Pricing page 2 of 4 steps",
+   "Pause",
+   "Claude",
+   "GitHub",
+   "Gemini"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-task-log",
+  "tab": [
+   "In progress 2 tasks",
+   "Add a task",
+   "＋"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-task-queue",
+  "tab": [
+   "Show all"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-tasks",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Thread",
+   "Inbox",
+   "Coordination",
+   "Tasks",
+   "Memory",
+   "Skills",
+   "Schedules",
+   "Activity",
+   "Usage",
+   "Permissions",
+   "Settings",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "Toggle tools",
+   "BUTTON",
+   "All",
+   "Search…",
+   "INPUT",
+   "INPUT",
+   "INPUT",
+   "INPUT",
+   "INPUT",
+   "INPUT",
+   "INPUT",
+   "INPUT",
+   "INPUT",
+   "INPUT",
+   "INPUT",
+   "INPUT",
+   "Resize details",
+   "Close details",
+   "Save changes"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "agent-thread",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Thread",
+   "Inbox 5",
+   "Tasks",
+   "Memory",
+   "Settings",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "BUTTON",
+   "View sources",
+   "Open report",
+   "Next steps",
+   "Message",
+   "Add",
+   "Request approval",
+   "Voice input"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ],
+   [
+    "Add",
+    null
+   ],
+   [
+    "Request approval",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "agent-time-split",
+  "tab": [
+   "Open",
+   "Working: 24h 28m, 54%",
+   "Tool calls: 6h 12m, 14%",
+   "Waiting on you: 10h 41m, 24%",
+   "Idle: 3h 39m, 8%"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-timing",
+  "tab": [
+   "BUTTON"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-tool-calls",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Overview",
+   "Agents",
+   "Executions",
+   "Runs",
+   "Workload",
+   "Guardrails",
+   "Workflows",
+   "Tools",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "BUTTON",
+   "Orchestrator Launch the new pricing page Claude Google GitHub Gemini Linear Meta Notion Gm"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "agent-trail",
+  "tab": [],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-tree",
+  "tab": [
+   "Collapse Orchestrator",
+   "Collapse Researcher"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-usage",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Thread",
+   "Inbox 5",
+   "Tasks",
+   "Memory",
+   "Schedules",
+   "Activity",
+   "Usage",
+   "Permissions",
+   "Settings",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "Toggle tools",
+   "BUTTON",
+   "Resize details",
+   "Close details",
+   "Save changes"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "agent-workbench",
+  "tab": [
+   "Pause",
+   "Alex Morgan Compare five competitors Working… 2.2 s",
+   "Assistant Build the page Working… 3.2 s",
+   "Integrations Review the changes Working… 4.2 s",
+   "Gmail Analyze pricing trends Working… 2.2 s",
+   "Google Drive Write the first draft Working… 3.2 s",
+   "Calendar Update the hero section Working… 4.2 s"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "agent-workload",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Overview",
+   "Agents",
+   "Executions",
+   "Workload",
+   "Guardrails",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "BUTTON"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "agents",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Thread",
+   "Inbox 2",
+   "Agents",
+   "Tasks",
+   "Memory",
+   "Skills",
+   "Schedules",
+   "Activity",
+   "Usage",
+   "Permissions",
+   "Settings",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "All agents 6",
+   "Grid",
+   "New agent",
+   "Builder, Writes and ships code. Running the migration on staging",
+   "Reviewer, Reviews pull requests. Writing comments on PR #482",
+   "Writer, Drafts posts, emails and notes. Drafting the release highlights",
+   "Ops, Keeps data and tools tidy. Idle",
+   "Researcher, Reads widely, writes cited briefs. Idle",
+   "Support, Answers customer questions. Paused",
+   "Resize agent",
+   "Builder",
+   "Close agent",
+   "Message",
+   "Pause",
+   "Show all",
+   "Skills",
+   "Permissions"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ],
+   [
+    "New agent",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "agents-roadmap",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Overview",
+   "Agents",
+   "Roadmap",
+   "Executions",
+   "Workflows",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "BUTTON"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "ai-answer",
+  "tab": [
+   "Notion 1 Offsite plan – shortlist and budget",
+   "Slack 2 #team-offsite – who can make which dates",
+   "Wikipedia 3 Alfama – the oldest district of Lisbon",
+   "Stop"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "ai-chat-agents",
+  "tab": [
+   "Expand sidebar",
+   "Search",
+   "New chat",
+   "Folders",
+   "Integrations",
+   "Q3 Campaign",
+   "Brand assets",
+   "Hiring",
+   "Research",
+   "AM",
+   "History",
+   "New chat",
+   "Message",
+   "Add",
+   "Request approval",
+   "Auto",
+   "Voice input",
+   "Orchestrator, Plans and hands out, Idle",
+   "Zoom out",
+   "Zoom in",
+   "Fit to view",
+   "Run again"
+  ],
+  "menuTrials": [
+   [
+    "Search",
+    null
+   ],
+   [
+    "AM",
+    null
+   ],
+   [
+    "Add",
+    null
+   ],
+   [
+    "Request approval",
+    null
+   ],
+   [
+    "Auto",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "ai-chat-connection",
+  "tab": [
+   "Expand sidebar",
+   "Search",
+   "New chat",
+   "Folders",
+   "Integrations",
+   "BUTTON",
+   "BUTTON",
+   "BUTTON",
+   "BUTTON",
+   "AM",
+   "History",
+   "New chat",
+   "Message",
+   "Add",
+   "Request approval",
+   "Auto",
+   "Voice input",
+   "Resize the chat",
+   "Test connection"
+  ],
+  "menuTrials": [
+   [
+    "Search",
+    null
+   ],
+   [
+    "AM",
+    null
+   ],
+   [
+    "Add",
+    null
+   ],
+   [
+    "Request approval",
+    null
+   ],
+   [
+    "Auto",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "ai-chat-revenue",
+  "tab": [
+   "Expand sidebar",
+   "Search",
+   "New chat",
+   "Folders",
+   "Integrations",
+   "BUTTON",
+   "BUTTON",
+   "BUTTON",
+   "BUTTON",
+   "AM",
+   "Weekly revenue · Q3 2026 against Q3 2025 · back to school in W35 – use the arrow keys to read the values",
+   "Copy answer",
+   "Download chart",
+   "Good answer",
+   "Try again",
+   "Split it by region",
+   "Forecast Q4",
+   "Why did week 35 jump?",
+   "Message",
+   "Add",
+   "Request approval",
+   "Auto",
+   "Voice input"
+  ],
+  "menuTrials": [
+   [
+    "Search",
+    null
+   ],
+   [
+    "Options for Q3 Campaign",
+    "changed"
+   ],
+   [
+    "Options for Q3 revenue review",
+    "changed"
+   ],
+   [
+    "Options for Ad hooks for the linen overshirt",
+    "changed"
+   ],
+   [
+    "Options for Q3 budget split by channel",
+    "changed"
+   ],
+   [
+    "Options for Brand assets",
+    "changed"
+   ],
+   [
+    "Options for Hiring",
+    "changed"
+   ],
+   [
+    "Options for Research",
+    "changed"
+   ],
+   [
+    "AM",
+    null
+   ],
+   [
+    "Add",
+    null
+   ],
+   [
+    "Request approval",
+    null
+   ],
+   [
+    "Auto",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "ai-chat-spend",
+  "tab": [
+   "Expand sidebar",
+   "Search",
+   "New chat",
+   "Folders",
+   "Integrations",
+   "BUTTON",
+   "BUTTON",
+   "BUTTON",
+   "BUTTON",
+   "AM",
+   "Anthropic: $37,300",
+   "Copy answer",
+   "Download chart",
+   "Good answer",
+   "Try again",
+   "Where can we save?",
+   "Show the trend",
+   "Which team spends most?",
+   "Message",
+   "Add",
+   "Request approval",
+   "Auto",
+   "Voice input"
+  ],
+  "menuTrials": [
+   [
+    "Search",
+    null
+   ],
+   [
+    "Options for Q3 Campaign",
+    "changed"
+   ],
+   [
+    "Options for Ad hooks for the linen overshirt",
+    "changed"
+   ],
+   [
+    "Options for Q3 budget split by channel",
+    "changed"
+   ],
+   [
+    "Options for Brand assets",
+    "changed"
+   ],
+   [
+    "Options for Hiring",
+    "changed"
+   ],
+   [
+    "Options for Research",
+    "changed"
+   ],
+   [
+    "AM",
+    null
+   ],
+   [
+    "Add",
+    null
+   ],
+   [
+    "Request approval",
+    null
+   ],
+   [
+    "Auto",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "ai-chat-workflow",
+  "tab": [
+   "Expand sidebar",
+   "Search",
+   "New chat",
+   "Folders",
+   "Integrations",
+   "Q3 Campaign",
+   "Brand assets",
+   "Hiring",
+   "Research",
+   "AM",
+   "Resize the chat",
+   "Message",
+   "Add",
+   "Request approval",
+   "Auto",
+   "Voice input",
+   "Test workflow"
+  ],
+  "menuTrials": [
+   [
+    "Search",
+    null
+   ],
+   [
+    "AM",
+    null
+   ],
+   [
+    "Add",
+    null
+   ],
+   [
+    "Request approval",
+    null
+   ],
+   [
+    "Auto",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "analytics",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Overview",
+   "Inbox",
+   "Files",
+   "Mail",
+   "Calendar",
+   "Decisions",
+   "Analytics",
+   "Settings",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "BUTTON",
+   "Week",
+   "Sessions over time"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "app-directory",
+  "tab": [
+   "Learn more",
+   "Search apps",
+   "Filter",
+   "Essentials 8",
+   "All apps 22",
+   "Analytics 2",
+   "Automation 2",
+   "Billing 2",
+   "Communication 4",
+   "CRM 2",
+   "Design 1",
+   "Development 2",
+   "Docs 2",
+   "Product 3",
+   "Scheduling 3",
+   "Storage 3",
+   "Disconnect Slack",
+   "Connect Notion",
+   "Connect Linear",
+   "Connect Figma",
+   "Connect GitHub",
+   "Connect Stripe",
+   "Connect Zapier",
+   "Connect HubSpot",
+   "View all"
+  ],
+  "menuTrials": [
+   [
+    "Filter",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "app-shell",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "New chat",
+   "Folders",
+   "Integrations",
+   "Q3 Campaign",
+   "Brand assets",
+   "Hiring",
+   "Research",
+   "Dismiss",
+   "Full changelog",
+   "Getting started 13% done · Great start!",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "Resize workspace",
+   "New tab",
+   "New tab",
+   "Close workspace",
+   "Search or enter URL",
+   "Terminal ⌃`",
+   "More for Terminal",
+   "Browser ⌘⇧B",
+   "More for Browser",
+   "Notes ⌘⇧N",
+   "More for Notes",
+   "A GEO: Generative Engine Optimization arxiv.org",
+   "N Design tokens – naming guide notion.so",
+   "L Q3 launch checklist linear.app",
+   "S Q3 launch budget sheets.google.com"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "app-shell-flat",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "New chat",
+   "Share",
+   "More",
+   "Search… ⌘K",
+   "New chat",
+   "Folders",
+   "Integrations",
+   "Q3 Campaign",
+   "Brand assets",
+   "Hiring",
+   "Research",
+   "Dismiss",
+   "Full changelog",
+   "Getting started 13% done · Great start!",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "Resize workspace",
+   "New tab",
+   "New tab",
+   "Close workspace",
+   "Search or enter URL",
+   "Terminal ⌃`",
+   "More for Terminal",
+   "Browser ⌘⇧B",
+   "More for Browser",
+   "Notes ⌘⇧N",
+   "More for Notes",
+   "A GEO: Generative Engine Optimization arxiv.org",
+   "N Design tokens – naming guide notion.so",
+   "L Q3 launch checklist linear.app",
+   "S Q3 launch budget sheets.google.com"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "app-shell-floating",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "New chat",
+   "Folders",
+   "Integrations",
+   "Q3 Campaign",
+   "Brand assets",
+   "Hiring",
+   "Research",
+   "Dismiss",
+   "Full changelog",
+   "Getting started 13% done · Great start!",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "Resize workspace",
+   "New tab",
+   "New tab",
+   "Close workspace",
+   "Search or enter URL",
+   "Terminal ⌃`",
+   "More for Terminal",
+   "Browser ⌘⇧B",
+   "More for Browser",
+   "Notes ⌘⇧N",
+   "More for Notes",
+   "A GEO: Generative Engine Optimization arxiv.org",
+   "N Design tokens – naming guide notion.so",
+   "L Q3 launch checklist linear.app",
+   "S Q3 launch budget sheets.google.com"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "app-shell-island",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "New chat",
+   "Folders",
+   "Integrations",
+   "Q3 Campaign",
+   "Brand assets",
+   "Hiring",
+   "Research",
+   "Dismiss",
+   "Full changelog",
+   "Getting started 13% done · Great start!",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "Resize workspace",
+   "New tab",
+   "New tab",
+   "Close workspace",
+   "Search or enter URL",
+   "Terminal ⌃`",
+   "More for Terminal",
+   "Browser ⌘⇧B",
+   "More for Browser",
+   "Notes ⌘⇧N",
+   "More for Notes",
+   "A GEO: Generative Engine Optimization arxiv.org",
+   "N Design tokens – naming guide notion.so",
+   "L Q3 launch checklist linear.app",
+   "S Q3 launch budget sheets.google.com"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "approval-card",
+  "tab": [
+   "INPUT",
+   "Deny",
+   "Approve"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "approval-gates",
+  "tab": [
+   "Changes",
+   "Full context",
+   "Ask for changes",
+   "Reject",
+   "Approve",
+   "Previous request",
+   "Next request",
+   "Run the database migration Coder Approved · 6m ago",
+   "{ \"migration\": \"2026_11_05_add_seat_prices\", \"database\": \"prod-eu-1\", \"dry_run\": false }"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "apricot-gradient",
+  "tab": [],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "assistant-home",
+  "tab": [
+   "Open workspace",
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "New chat",
+   "Folders",
+   "Integrations",
+   "Q3 launch messaging",
+   "Options for Q3 launch messaging",
+   "Q3 Campaign",
+   "Options for Q3 Campaign",
+   "Ad hooks for the linen overshirt",
+   "Options for Ad hooks for the linen overshirt",
+   "Q3 budget split by channel",
+   "Options for Q3 budget split by channel",
+   "Brand assets",
+   "Options for Brand assets",
+   "Hiring",
+   "Options for Hiring",
+   "Research",
+   "Options for Research",
+   "Onboarding email draft",
+   "Options for Onboarding email draft",
+   "August content calendar",
+   "Options for August content calendar",
+   "Dismiss",
+   "Full changelog",
+   "Getting started 13% done · Great start!",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "Message",
+   "Add",
+   "Request approval",
+   "Auto",
+   "Voice input",
+   "Work in a folder",
+   "Connect apps",
+   "Company knowledge",
+   "Create document",
+   "Create presentation",
+   "Create table",
+   "Generate image",
+   "Deep research",
+   "Visualize data"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "Options for Q3 launch messaging",
+    null
+   ],
+   [
+    "Options for Q3 Campaign",
+    null
+   ],
+   [
+    "Options for Ad hooks for the linen overshirt",
+    null
+   ],
+   [
+    "Options for Q3 budget split by channel",
+    null
+   ],
+   [
+    "Options for Brand assets",
+    null
+   ],
+   [
+    "Options for Hiring",
+    null
+   ],
+   [
+    "Options for Research",
+    null
+   ],
+   [
+    "Options for Onboarding email draft",
+    null
+   ],
+   [
+    "Options for August content calendar",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ],
+   [
+    "Add",
+    null
+   ],
+   [
+    "Request approval",
+    null
+   ],
+   [
+    "Auto",
+    null
+   ],
+   [
+    "Work in a folder",
+    null
+   ],
+   [
+    "Connect apps",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "assistant-overview",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "New chat",
+   "Folders",
+   "Integrations",
+   "Q3 launch messaging",
+   "Unpin Q3 launch messaging",
+   "Options for Q3 launch messaging",
+   "Q3 Campaign",
+   "Pin Q3 Campaign",
+   "Options for Q3 Campaign",
+   "Follow-up after sales calls",
+   "Pin Follow-up after sales calls",
+   "Options for Follow-up after sales calls",
+   "Ad hooks for the linen overshirt",
+   "Pin Ad hooks for the linen overshirt",
+   "Options for Ad hooks for the linen overshirt",
+   "Q3 budget split by channel",
+   "Pin Q3 budget split by channel",
+   "Options for Q3 budget split by channel",
+   "Brand assets",
+   "Pin Brand assets",
+   "Options for Brand assets",
+   "Hiring",
+   "Pin Hiring",
+   "Options for Hiring",
+   "Research",
+   "Pin Research",
+   "Options for Research",
+   "August content calendar",
+   "Pin August content calendar",
+   "Options for August content calendar",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "Message",
+   "Add",
+   "Request approval",
+   "Auto",
+   "Voice input",
+   "Work in a folder",
+   "Connect apps"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "Options for Q3 launch messaging",
+    null
+   ],
+   [
+    "Options for Q3 Campaign",
+    null
+   ],
+   [
+    "Options for Follow-up after sales calls",
+    null
+   ],
+   [
+    "Options for Ad hooks for the linen overshirt",
+    null
+   ],
+   [
+    "Options for Q3 budget split by channel",
+    null
+   ],
+   [
+    "Options for Brand assets",
+    null
+   ],
+   [
+    "Options for Hiring",
+    null
+   ],
+   [
+    "Options for Research",
+    null
+   ],
+   [
+    "Options for August content calendar",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ],
+   [
+    "Add",
+    null
+   ],
+   [
+    "Request approval",
+    null
+   ],
+   [
+    "Auto",
+    null
+   ],
+   [
+    "Work in a folder",
+    null
+   ],
+   [
+    "Connect apps",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "automation-sidebar",
+  "tab": [
+   "affectUI, Pro. Switch workspace",
+   "Close sidebar",
+   "New workflow",
+   "Search",
+   "Home",
+   "Workflows 12",
+   "Runs, running now, 2",
+   "Connections 9",
+   "Templates",
+   "Add workflow",
+   "New lead to HubSpot. Last runs: 6 succeeded, 1 failed, 1 running",
+   "Triage support emails. Last runs: 7 succeeded, 1 running",
+   "Stripe refunds to Slack. Last runs: 7 succeeded, 1 skipped",
+   "Weekly digest to Notion. Last runs: 5 succeeded, 2 failed, 1 skipped",
+   "Invoice sync. paused",
+   "Upgrade",
+   "Settings"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "autonomy-dial",
+  "tab": [
+   "If risky",
+   "Always ask before: Read files and docs",
+   "Always ask before: Draft emails",
+   "Always ask before: Update CRM records",
+   "Always ask before: Send emails",
+   "Always ask before: Delete files",
+   "Spend money: always asks – unlock"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "away-summary",
+  "tab": [
+   "Decide",
+   "Decide",
+   "Open",
+   "Open",
+   "Open"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "belief-trail",
+  "tab": [
+   "Evidence"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "billing-schedule",
+  "tab": [
+   "Phase name",
+   "1 Jan 2026",
+   "Milestone",
+   "Set-up fee repeats: Once",
+   "Set-up fee price",
+   "Remove Set-up fee",
+   "Set-up fee billed: in advance",
+   "Add product",
+   "Add discount",
+   "Add minimum"
+  ],
+  "menuTrials": [
+   [
+    "1 Jan 2026",
+    null
+   ],
+   [
+    "Milestone",
+    null
+   ],
+   [
+    "Set-up fee repeats: Once",
+    null
+   ],
+   [
+    "Set-up fee billed: in advance",
+    null
+   ],
+   [
+    "Add product",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "blocked-on-you",
+  "tab": [
+   "BUTTON"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "blur-crossfade",
+  "tab": [
+   "Publish",
+   "Next"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "brand-regions",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Overview",
+   "Inbox",
+   "Files",
+   "Mail",
+   "Calendar",
+   "Decisions",
+   "Analytics",
+   "Settings",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "BUTTON",
+   "Search…",
+   "All",
+   "BUTTON",
+   "North America South America Europe Africa Asia Oceania"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "breakdown-chart",
+  "tab": [
+   "Task count Owner",
+   "Status Owner",
+   "Priority Owner"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "cache-flow",
+  "tab": [
+   "Pause",
+   "Browser",
+   "Webhook",
+   "API",
+   "Read",
+   "Miss",
+   "Write",
+   "Refresh",
+   "Retry",
+   "Check",
+   "Tools",
+   "Hit",
+   "Cached",
+   "Stale",
+   "Evict",
+   "New",
+   "Answered",
+   "Error"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "calendar",
+  "tab": [
+   "Day",
+   "Week",
+   "Month",
+   "Year",
+   "Previous week",
+   "Next week",
+   "Join",
+   "Join",
+   "Join",
+   "Join",
+   "Join",
+   "Join",
+   "Join",
+   "Join",
+   "Join",
+   "Join",
+   "Join"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "case-model",
+  "tab": [
+   "Review",
+   "Follow up",
+   "Resolve"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "chat-composer",
+  "tab": [
+   "Message",
+   "Add",
+   "Request approval",
+   "Auto",
+   "Voice input",
+   "Work in a folder",
+   "Connect apps"
+  ],
+  "menuTrials": [
+   [
+    "Add",
+    null
+   ],
+   [
+    "Request approval",
+    null
+   ],
+   [
+    "Auto",
+    null
+   ],
+   [
+    "Work in a folder",
+    null
+   ],
+   [
+    "Connect apps",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "cited-answer",
+  "tab": [
+   "Source 1: Tokenwise – Prompt caching, explained: what gets stored and for how long",
+   "Source 1: Tokenwise – Prompt caching, explained: what gets stored and for how long",
+   "Source 2: Latency Notes – Designing cache-friendly prompts",
+   "Source 1: Tokenwise – Prompt caching, explained: what gets stored and for how long",
+   "Source 3: Inference Weekly – Semantic caching for LLM apps in production",
+   "Source 3: Inference Weekly – Semantic caching for LLM apps in production",
+   "Source 1: Tokenwise – Prompt caching, explained: what gets stored and for how long",
+   "Source 2: Latency Notes – Designing cache-friendly prompts",
+   "Source 3: Inference Weekly – Semantic caching for LLM apps in production",
+   "Follow up"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "client-context",
+  "tab": [
+   "Sync now",
+   "Switch client",
+   "MRR €48.2k",
+   "Cash €612k",
+   "Gross margin 64.1%",
+   "Net burn €36.0k",
+   "Context",
+   "Search context",
+   "All",
+   "New context",
+   "Attach a file",
+   "Monthly P&L",
+   "Monthly P&L",
+   "Cash runway"
+  ],
+  "menuTrials": [
+   [
+    "Switch client",
+    null
+   ],
+   [
+    "All",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "collaboration-stream",
+  "tab": [
+   "Everyone",
+   "Writer to Researcher, 14:04: writing…",
+   "Message the agents",
+   "Name an agent"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "combobox",
+  "tab": [
+   "Choose reviewers…",
+   "Close list",
+   "Lena Hartmann Orchestrator",
+   "Jonas Weber Researcher",
+   "Maya Chen Coder",
+   "Theo Klein Reviewer",
+   "Noah Patel Analyst",
+   "Aria Lee Writer",
+   "Sara Okafor Designer",
+   "Leo Martins Planner",
+   "Elif Yilmaz Scout",
+   "Daniel Kim Orchestrator",
+   "Lucas Moreau Researcher"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "command-menu",
+  "tab": [
+   "Type a command or search…",
+   "Close list",
+   "Write an email ⌘ 1",
+   "Ask assistant ⌘ 2",
+   "Create a task ⌘ 3",
+   "Add contact to CRM ⌘ 4",
+   "Schedule a meeting ⌘ 5",
+   "Post an update ⌘ 6",
+   "Save as page ⌘ 7",
+   "New document ⌘ 8",
+   "Invite teammates ⌘ 9",
+   "Upload files ⌘ 10",
+   "Switch to dark mode ⌘ 11",
+   "Home ⌘ 12",
+   "Inbox ⌘ 13",
+   "Reports ⌘ 14",
+   "Settings ⌘ 15",
+   "Help & feedback ⌘ 16"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "comments-panel",
+  "tab": [
+   "Close comments",
+   "All",
+   "Questions",
+   "Edits 2",
+   "Sort comments",
+   "Resolve comment",
+   "Run edit",
+   "Resolve comment",
+   "Resolve comment",
+   "Resolve comment",
+   "Run edit",
+   "Resolve comment",
+   "Add a comment"
+  ],
+  "menuTrials": [
+   [
+    "Sort comments",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "commit-trail",
+  "tab": [],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "compact-breakdown",
+  "tab": [
+   "7d",
+   "Direct $2,922 35%",
+   "Organic search $2,370 29%",
+   "Referrals $1,358 16%",
+   "Social $1,018 12%",
+   "Email $570 7%"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "computer-use",
+  "tab": [
+   "example.com",
+   "→",
+   "Take over"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "confidence-gate",
+  "tab": [
+   "Confidence threshold"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "conflict-radar",
+  "tab": [
+   "Files",
+   "Claude",
+   "Codex",
+   "Writer",
+   "Design",
+   "main.ts",
+   "BUTTON",
+   "BUTTON",
+   "━━",
+   "BUTTON",
+   "theme.css",
+   "BUTTON",
+   "━━",
+   "BUTTON",
+   "BUTTON",
+   "app.tsx",
+   "━━",
+   "BUTTON",
+   "BUTTON",
+   "BUTTON",
+   "settings",
+   "BUTTON",
+   "BUTTON",
+   "BUTTON",
+   "━━",
+   "api.ts",
+   "BUTTON",
+   "BUTTON",
+   "━━",
+   "BUTTON"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "context-compaction",
+  "tab": [
+   "Tool definitions, 14 tools, 9.8K tokens",
+   "Compact now"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "context-map",
+  "tab": [
+   "All"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "context-relay",
+  "tab": [
+   "Transfer context →"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "context-window",
+  "tab": [
+   "Show other"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "cost-waterfall",
+  "tab": [
+   "BUTTON"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "critical-path",
+  "tab": [
+   "BUTTON"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "crm",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Home",
+   "Companies 284",
+   "Contacts",
+   "Deals",
+   "Reports",
+   "New business",
+   "Renewals",
+   "Partnerships",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "BUTTON",
+   "Search…",
+   "All",
+   "BUTTON"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "data-table",
+  "tab": [
+   "Search rows",
+   "Sort ↑",
+   "INPUT",
+   "GitHub",
+   "Design",
+   "github.com",
+   "Jan 2, 2026",
+   "INPUT",
+   "Linear",
+   "Product",
+   "linear.com",
+   "Jan 3, 2026",
+   "INPUT",
+   "Notion",
+   "Engineering",
+   "notion.com",
+   "Jan 4, 2026",
+   "INPUT",
+   "Gmail",
+   "Design",
+   "gmail.com",
+   "Jan 5, 2026",
+   "INPUT",
+   "Figma",
+   "Product",
+   "figma.com",
+   "Jan 6, 2026",
+   "INPUT",
+   "Google",
+   "Engineering",
+   "google.com",
+   "Jan 7, 2026",
+   "INPUT",
+   "Gemini",
+   "Design",
+   "gemini.com",
+   "Jan 8, 2026"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "date-range-picker",
+  "tab": [
+   "Dec 2 – Dec 31, 2026",
+   "Today",
+   "Yesterday",
+   "Last 7 days",
+   "Last 30 days",
+   "Last 90 days",
+   "This month",
+   "Last month",
+   "This quarter",
+   "Year to date",
+   "Previous month",
+   "Next month",
+   "Thursday, December 31, 2026",
+   "Off",
+   "Previous period",
+   "Previous year",
+   "Cancel",
+   "Apply"
+  ],
+  "menuTrials": [
+   [
+    "Dec 2 – Dec 31, 2026",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "decision-card",
+  "tab": [
+   "Previous decision",
+   "Next decision",
+   "Later",
+   "1 Kafka A durable log – a day of events to replay after a bad deploy Recommended",
+   "Something else: Which queue should the ingest service use?",
+   "Message",
+   "Add",
+   "Request approval",
+   "Auto",
+   "Voice input"
+  ],
+  "menuTrials": [
+   [
+    "Add",
+    null
+   ],
+   [
+    "Request approval",
+    null
+   ],
+   [
+    "Auto",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "decision-loop",
+  "tab": [
+   "Pause",
+   "Incoming event Outline the release Working… 2.2 s",
+   "Triage agent Check accessibility Working… 2.2 s Orchestrator 0% Researcher 23% Coder 46% R",
+   "Refund Launch the new pricing page",
+   "Reject Compare five competitors",
+   "Send email Build the page",
+   "Review Review the changes"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "decision-pipeline",
+  "tab": [
+   "Pause",
+   "Message Check accessibility Working… 2.2 s",
+   "Extract Launch the new pricing page Working… 3.2 s",
+   "Classify Compare five competitors Working… 4.2 s",
+   "Filter Build the page Working… 2.2 s",
+   "Route Review the changes Working… 3.2 s",
+   "Respond Analyze pricing trends Working… 4.2 s"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "decision-table",
+  "tab": [
+   "Any",
+   "First",
+   "All"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "decision-tree",
+  "tab": [
+   "Pause",
+   "Choose rollout Compare five competitors Working… 2.2 s",
+   "Canary Build the page Working… 2.2 s",
+   "All users Review the changes Working… 3.2 s",
+   "Pause Analyze pricing trends Working… 4.2 s",
+   "5% cohort Write the first draft",
+   "25% cohort Update the hero section",
+   "Check logs Outline the release",
+   "Notify team Check accessibility",
+   "Review SLA Launch the new pricing page"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "decisions",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Overview",
+   "Inbox",
+   "Files",
+   "Mail",
+   "Calendar",
+   "Decisions",
+   "Analytics",
+   "Settings",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "BUTTON",
+   "Search…",
+   "Launch the new pricing page",
+   "Compare five competitors",
+   "Build the page",
+   "Review the changes",
+   "Analyze pricing trends",
+   "Write the first draft",
+   "Update the hero section",
+   "Outline the release",
+   "Check accessibility",
+   "Add a comment",
+   "Cancel",
+   "Send email"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "deep-research-progress",
+  "tab": [
+   "Pause",
+   "Claude",
+   "GitHub",
+   "Linear",
+   "Notion",
+   "Gmail",
+   "Figma",
+   "Google",
+   "Gemini"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "delegate-board",
+  "tab": [
+   "INPUT",
+   "Compare five competitors",
+   "Build the page",
+   "Review the changes",
+   "Analyze pricing trends",
+   "Write the first draft",
+   "Update the hero section"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "diff-timeline",
+  "tab": [],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "dropzone",
+  "tab": [],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "evals",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Overview",
+   "Inbox",
+   "Files",
+   "Mail",
+   "Calendar",
+   "Decisions",
+   "Analytics",
+   "Settings",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "BUTTON",
+   "Week",
+   "Run eval"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "experiment-card",
+  "tab": [
+   "Checkout conversion A / B · +12%"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "extraction-review",
+  "tab": [
+   "INPUT",
+   "INPUT",
+   "INPUT",
+   "INPUT",
+   "INPUT",
+   "INPUT",
+   "Approve"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "fallback-chain",
+  "tab": [
+   "Pause",
+   "Request Check accessibility Working… 2.2 s",
+   "GPT mini Launch the new pricing page",
+   "Claude Compare five competitors",
+   "Gemini Flash Build the page",
+   "Llama Review the changes",
+   "Response Analyze pricing trends Working… 2.2 s"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "fan-out-grid",
+  "tab": [
+   "Day"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "feedback-memory",
+  "tab": [
+   "Pause",
+   "Use title case Compare five competitors",
+   "Avoid acronyms Build the page",
+   "Short paragraphs Review the changes",
+   "Clear subject Analyze pricing trends",
+   "Limit to 200 words Write the first draft",
+   "Copy guidelines Update the hero section Working… 2.2 s",
+   "Editorial memory Outline the release Working… 3.2 s",
+   "Document length Check accessibility Working… 4.2 s"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "files",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "New chat",
+   "Folders",
+   "Integrations",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "BUTTON",
+   "＋ New",
+   "Search…",
+   "All",
+   "BUTTON",
+   "Acme Studio 2",
+   "Marketing 3",
+   "Finance 4",
+   "Product research 5"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "flow-builder",
+  "tab": [
+   "Run test",
+   "New signup Build the page Working… 2.2 s",
+   "Research company Review the changes Working… 2.2 s",
+   "Company size Analyze pricing trends Working… 2.2 s",
+   "Send email Write the first draft Working… 2.2 s",
+   "＋ Add step"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "folder",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "New chat",
+   "Folders",
+   "Integrations",
+   "Q3 Campaign",
+   "Brand assets",
+   "Hiring",
+   "Research",
+   "Dismiss",
+   "Full changelog",
+   "Getting started 13% done · Great start!",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "Files",
+   "Files",
+   "More",
+   "Share",
+   "Upload files",
+   "DOC Campaign-Brief Document · 2 hours ago",
+   "PDF Launch-Plan PDF · Yesterday",
+   "XLS Media-Budget Spreadsheet · Yesterday",
+   "DOC Ad-Copy Document · 3 days ago",
+   "XLS Results-Q2 Spreadsheet · Last week"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "glass-folder",
+  "tab": [],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "glow-keyboard",
+  "tab": [],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "gradient-floor",
+  "tab": [],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "gradient-text",
+  "tab": [
+   "Replay"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "guardrail-funnel",
+  "tab": [
+   "1h",
+   "Allow once"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "handoff-relay",
+  "tab": [
+   "Pause"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "handoff-request",
+  "tab": [
+   "Take over"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "handoff-swimlanes",
+  "tab": [],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "inbox",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Thread",
+   "Inbox 5",
+   "Tasks",
+   "Memory",
+   "Settings",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "Toggle tools",
+   "BUTTON",
+   "Search…",
+   "Launch the new pricing page",
+   "Compare five competitors",
+   "Build the page",
+   "Review the changes",
+   "Analyze pricing trends",
+   "Write the first draft",
+   "Update the hero section",
+   "Outline the release",
+   "Check accessibility",
+   "Redis Fast, managed cache",
+   "SQS Durable queue",
+   "Postgres Use the existing database",
+   "Add a comment",
+   "Cancel",
+   "Confirm",
+   "Resize details",
+   "Close details",
+   "Save changes"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "inference-trace",
+  "tab": [
+   "BUTTON"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "inline-diff",
+  "tab": [
+   "Suggestion 1 of 4: remove “we are very excited to announce that”. Press Y to accept, N to reject",
+   "Suggestion 2 of 4: replace “available” with “live”. Press Y to accept, N to reject",
+   "Suggestion 3 of 4: replace “a lot faster than before” with “twice as fast”. Press Y to accept, N to reject",
+   "Suggestion 4 of 4: replace “with just a single” with “in one”. Press Y to accept, N to reject",
+   "Previous suggestion",
+   "Next suggestion",
+   "Reject all",
+   "Accept all"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "inspect-agent-card",
+  "tab": [],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "inspect-composer",
+  "tab": [],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "integration-flow",
+  "tab": [],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "integration-picker",
+  "tab": [
+   "Search integrations",
+   "Close list",
+   "Claude Connect",
+   "GitHub Connect",
+   "Linear Connect",
+   "Notion Connect",
+   "Gmail Connect",
+   "Figma Connect",
+   "Google Connect",
+   "Gemini Connect",
+   "Meta Connect",
+   "Connect"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "integration-settings",
+  "tab": [
+   "INPUT",
+   "INPUT",
+   "shop.example.com",
+   "Europe / Berlin Asia / Seoul",
+   "Reset",
+   "Save changes"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "integrations",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "New chat",
+   "Folders",
+   "Integrations",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "BUTTON",
+   "Request",
+   "Search integrations",
+   "All",
+   "Disconnect Slack",
+   "Connect Notion",
+   "Connect Linear",
+   "Connect Figma",
+   "Connect GitHub",
+   "Connect Stripe",
+   "Connect Zapier",
+   "Connect HubSpot",
+   "Connect Zoom",
+   "Connect Discord",
+   "Connect Calendly",
+   "Connect Google Calendar",
+   "Connect Make",
+   "Connect Mixpanel",
+   "Connect Google Analytics",
+   "Connect Airtable",
+   "Connect Miro",
+   "Connect Asana",
+   "Connect Google Drive",
+   "Connect Dropbox",
+   "Connect Intercom",
+   "Connect GitLab"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "invoice-credit",
+  "tab": [
+   "Invoice",
+   "PDF",
+   "Credit invoice",
+   "Pay online"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "iris-gradient",
+  "tab": [],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "judge-bracket",
+  "tab": [
+   "Pause",
+   "Draft A",
+   "Draft B",
+   "Draft C",
+   "Draft D",
+   "Draft E",
+   "Draft F",
+   "Draft G",
+   "Draft H",
+   "Draft A",
+   "Draft C",
+   "Draft F",
+   "Draft H",
+   "Draft C",
+   "Draft F",
+   "Winner"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "kanban",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Overview",
+   "Inbox",
+   "Files",
+   "Mail",
+   "Calendar",
+   "Decisions",
+   "Analytics",
+   "Settings",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "BUTTON",
+   "Search tasks",
+   "Filter by label",
+   "Compact cards",
+   "Board",
+   "New task",
+   "Launch the new pricing page Review the latest changes with the team. Website NW-41",
+   "Analyze pricing trends Review the latest changes with the team. Feature NW-45",
+   "Check accessibility Review the latest changes with the team. Bug NW-49",
+   "Add task to No priority",
+   "Compare five competitors Review the latest changes with the team. Billing NW-42",
+   "Write the first draft Review the latest changes with the team. Website NW-46",
+   "Launch the new pricing page Review the latest changes with the team. Feature NW-50",
+   "Add task to Low priority",
+   "Build the page Review the latest changes with the team. Mobile NW-43",
+   "Update the hero section Review the latest changes with the team. Billing NW-47",
+   "Compare five competitors Review the latest changes with the team. Website NW-51",
+   "Add task to Medium priority",
+   "Review the changes Review the latest changes with the team. Bug NW-44",
+   "Outline the release Review the latest changes with the team. Mobile NW-48",
+   "Add task to High priority"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "kpi-board",
+  "tab": [
+   "Date range",
+   "Total revenue, by day – use the arrow keys to read the values",
+   "Emails sent, by day – use the arrow keys to read the values",
+   "Refunds, by day – use the arrow keys to read the values",
+   "Segment",
+   "Sales overview, This period against Last period – use the arrow keys to read the values",
+   "Set up",
+   "Licenses sold, by day – use the arrow keys to read the values",
+   "See full analytics"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "kpi-chart",
+  "tab": [
+   "7d"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "lagoon-gradient",
+  "tab": [],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "latency-range",
+  "tab": [
+   "Open",
+   "Latency by hour, 16 hours – arrow keys show each one"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "live-session",
+  "tab": [
+   "Everyone",
+   "Writer to Researcher, 14:04: writing…",
+   "Message the agents",
+   "Name an agent"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "mail-compose",
+  "tab": [
+   "Hello Lena, here is the updated",
+   "Rewrite",
+   "Send"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "mail-inbox",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Overview",
+   "Inbox",
+   "Files",
+   "Mail",
+   "Calendar",
+   "Decisions",
+   "Analytics",
+   "Settings",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "BUTTON",
+   "Search…",
+   "All",
+   "BUTTON"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "memory-graph",
+  "tab": [
+   "Assistant, Personal assistant – 4 memories. Add files or tools",
+   "Redesign ships Dec 4, from kickoff-notes.docx",
+   "Vercel, Deploy, Previews"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "memory-panel",
+  "tab": [
+   "INPUT",
+   "All",
+   "Launch the new pricing page with a concise, friendly tone.",
+   "Compare five competitors with a concise, friendly tone.",
+   "Build the page with a concise, friendly tone.",
+   "Review the changes with a concise, friendly tone.",
+   "Add a task",
+   "＋"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "merge-queue",
+  "tab": [
+   "BUTTON"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "metering-chart",
+  "tab": [],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "metrics-dashboard",
+  "tab": [
+   "Month",
+   "Export",
+   "Revenue: $293,528, up 8.7% ",
+   "Line chart",
+   "INPUT",
+   "Revenue over the last 30 days – use the arrow keys to read the values"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "mission-control",
+  "tab": [
+   "All 7",
+   "Launch lead Opus 5.5 Running Launch the new pricing page by Friday 1 needs you $2.15 · 26m",
+   "Release GPT-6 Sol Needs you Merge the checkout fix $0.34 · 14m 01s Answer",
+   "Merge the checkout fix All 212 tests are green – merge to main? Waiting for you · 14m 00s",
+   "Refund $240 to Acme Corp Stripe declined the refund – the card on file expired Failed",
+   "Rotate the API keys Rotate the Stripe keys in production now? Waiting for you · 11m 00s"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "mission-timeline",
+  "tab": [
+   "All 7",
+   "Launch lead: Plan the launch – Done, took 7m",
+   "Launch lead: Coordinate the team – Running, 18m",
+   "Researcher: Competitor pricing – Done, took 15m",
+   "Writer: Draft plan copy – Running, 18m",
+   "Release: Merge the checkout fix – Needs you, 14m",
+   "Support lead: Answer 38 tickets – Running, 29m",
+   "Billing: Refund Acme Corp – Failed, 4m",
+   "Ops: Sync CRM – Done, took 5m",
+   "Ops: Rotate API keys – Needs you, 11m",
+   "Merge the checkout fix All 212 tests are green – merge to main? Waiting for you · 14m 00s",
+   "Refund $240 to Acme Corp Stripe declined the refund – the card on file expired Failed",
+   "Rotate the API keys Rotate the Stripe keys in production now? Waiting for you · 11m 00s"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "model-cascade",
+  "tab": [
+   "Pause",
+   "Customer request Compare five competitors Working… 2.2 s",
+   "Fast model Build the page Working… 2.2 s",
+   "Large model Review the changes Working… 3.2 s",
+   "Human review Analyze pricing trends Working… 4.2 s"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "model-fit",
+  "tab": [
+   "Q4"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "model-menu",
+  "tab": [
+   "DeepSeek",
+   "GPT",
+   "Claude Opus",
+   "Gemini",
+   "Mistral Large",
+   "Llama",
+   "Qwen"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "model-picker",
+  "tab": [
+   "Model: Sonnet 4.5"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "model-pull",
+  "tab": [
+   "Pause"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "model-router",
+  "tab": [
+   "Pause",
+   "Balanced",
+   "DIV",
+   "Claude Opus",
+   "GPT",
+   "Gemini Flash",
+   "Grok"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "model-usage",
+  "tab": [
+   "Tokens",
+   "Cost",
+   "Requests",
+   "Anthropic: 4.06M"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "multi-agent-run",
+  "tab": [
+   "Pause"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "onboarding",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Overview",
+   "Inbox",
+   "Files",
+   "Mail",
+   "Calendar",
+   "Decisions",
+   "Analytics",
+   "Settings",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "BUTTON",
+   "✓ Create workspace",
+   "2 Connect your tools",
+   "3 Invite team",
+   "4 Start a project",
+   "5 Watch tutorial",
+   "Connect Slack",
+   "Connect Notion",
+   "Connect Google Drive",
+   "Connect HubSpot",
+   "Connect Linear",
+   "Connect Google Calendar",
+   "Back",
+   "Skip for now",
+   "Continue"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "onboarding-brand",
+  "tab": [
+   "example.com",
+   "→",
+   "← Back"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "onboarding-ready",
+  "tab": [
+   "Edit",
+   "Edit",
+   "Edit",
+   "Edit",
+   "Open dashboard",
+   "← Back"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "onboarding-tone",
+  "tab": [
+   "INPUT",
+   "Neutral",
+   "Short",
+   "INPUT",
+   "INPUT",
+   "Continue →",
+   "← Back"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "onboarding-website",
+  "tab": [
+   "example.com",
+   "→"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "outreach-branches",
+  "tab": [],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "parallel-attempts",
+  "tab": [
+   "Pause"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "permission-request",
+  "tab": [
+   "src/checkout/cart.ts +12 −4 tests/checkout.spec.ts +31 −2 Deploys to production after the ",
+   "Just once",
+   "Deny Esc",
+   "Allow once ↵"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "petri-net",
+  "tab": [
+   "Pause",
+   "Plan Compare five competitors",
+   "Research Build the page",
+   "Draft Review the changes",
+   "Review Analyze pricing trends",
+   "Merge Write the first draft Working… 2.2 s",
+   "Retry Update the hero section Working… 3.2 s",
+   "Delivery Outline the release Working… 2.2 s",
+   "Done Check accessibility Working… 2.2 s"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "plan-vs-actual",
+  "tab": [
+   "BUTTON",
+   "Shift start"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "platform-sidebar",
+  "tab": [
+   "affectUI",
+   "Notifications, 3 unread",
+   "Search",
+   "Close sidebar",
+   "Home",
+   "Models 12",
+   "Knowledge bases 6",
+   "Deployments 1",
+   "Agents 4",
+   "Usage & billing",
+   "New environment",
+   "Production v2.4 Live",
+   "Staging Deploying",
+   "Private cloud",
+   "Sandbox",
+   "GPU hours Dec 62%",
+   "Documentation",
+   "Support",
+   "Account menu"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "pricing-plans",
+  "tab": [
+   "Yearly −20%",
+   "Start free trial",
+   "Hide details",
+   "Start free trial",
+   "Hide details",
+   "Start free trial",
+   "Hide details"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "progress-pill",
+  "tab": [],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "project-card",
+  "tab": [
+   "Onboarding flow 2 of 4 done"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "project-flow",
+  "tab": [],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "prompt-explorer",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Overview",
+   "Answer Engine Insights",
+   "My Website",
+   "Conversations",
+   "Actions",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "BUTTON",
+   "Search prompts and topics",
+   "Explore ↗"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "prompt-history",
+  "tab": [
+   "Draft a launch email",
+   "Make it shorter",
+   "Add a line about the free tier"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "prompt-library",
+  "tab": [
+   "Pause",
+   "Search prompts",
+   "Summarize",
+   "Write release notes",
+   "Explain an error",
+   "Draft email",
+   "Add instructions…",
+   "Use prompt"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "pull-requests",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Overview",
+   "Inbox",
+   "Files",
+   "Mail",
+   "Calendar",
+   "Decisions",
+   "Analytics",
+   "Settings",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "BUTTON",
+   "Search…",
+   "All",
+   "BUTTON"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "rate-limit-planner",
+  "tab": [
+   "Spread out"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "reasoning-summary",
+  "tab": [
+   "Time"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "repo-map",
+  "tab": [
+   "All"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "rerank-list",
+  "tab": [
+   "Pause",
+   "API keys › Creating a key, Docs: similarity 0.86"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "research-sidebar",
+  "tab": [
+   "Close sidebar",
+   "Start a brief ⌘ N",
+   "Search",
+   "Sources 126",
+   "Projects",
+   "New project",
+   "Alerts 2",
+   "Urban mobility",
+   "Interview notes 12",
+   "Evidence board 27",
+   "Survey results 4",
+   "Ask this project ⌘ J",
+   "All research",
+   "Bike lanes and local shops 8m",
+   "Congestion charge, year one 2h",
+   "Night bus demand 1d",
+   "Parking fees and footfall 3d",
+   "School streets pilot 1w",
+   "126 sources",
+   "Scout 2",
+   "INPUT",
+   "Nora Lind Policy lab"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "response-stream",
+  "tab": [
+   "Stop Esc"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "revenue-chat",
+  "tab": [
+   "Weekly revenue · Q3 2026 against Q3 2025 · back to school in W35 – use the arrow keys to read the values",
+   "Copy answer",
+   "Download chart",
+   "Good answer",
+   "Try again",
+   "Split it by region",
+   "Forecast Q4",
+   "Why did week 35 jump?",
+   "Message",
+   "Add",
+   "Request approval",
+   "Auto",
+   "Voice input"
+  ],
+  "menuTrials": [
+   [
+    "Add",
+    null
+   ],
+   [
+    "Request approval",
+    null
+   ],
+   [
+    "Auto",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "review-center",
+  "tab": [
+   "Pause",
+   "Compare five competitors",
+   "Build the page",
+   "Review the changes",
+   "Analyze pricing trends",
+   "Write the first draft",
+   "Update the hero section",
+   "Add instructions…",
+   "Skip",
+   "Approve"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "rewind-branches",
+  "tab": [
+   "Rewind",
+   "Plan",
+   "Read files",
+   "Update",
+   "Rebuild",
+   "Test"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "root-cause-tree",
+  "tab": [
+   "Collapse Checkout failed",
+   "Collapse Payments API"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "run-controls",
+  "tab": [
+   "Stop",
+   "Add a packing list",
+   "Message",
+   "Add",
+   "Request approval",
+   "Auto",
+   "Voice input"
+  ],
+  "menuTrials": [
+   [
+    "Add",
+    null
+   ],
+   [
+    "Request approval",
+    null
+   ],
+   [
+    "Auto",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "run-inspector",
+  "tab": [],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "run-transit",
+  "tab": [
+   "Open"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "run-window",
+  "tab": [
+   "Open",
+   "Move the window, 09:00 to 10:00",
+   "Start",
+   "End"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "running-now",
+  "tab": [
+   "● 3 running 2 need you ⌄",
+   "Decide",
+   "Decide",
+   "Open",
+   "Open",
+   "Open"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "schedule",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Overview",
+   "Inbox",
+   "Files",
+   "Mail",
+   "Calendar",
+   "Decisions",
+   "Analytics",
+   "Settings",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "BUTTON"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "scheduled-runs",
+  "tab": [],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "screen-reveal",
+  "tab": [
+   "Usage"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    "no focus"
+   ],
+   [
+    "Search… ⌘K",
+    "no focus"
+   ],
+   [
+    "AM Alex Morgan",
+    "no focus"
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "self-review-loop",
+  "tab": [
+   "Writer"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "settings-general",
+  "tab": [
+   "Back to app",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Profile",
+   "Preferences",
+   "Notifications",
+   "Privacy",
+   "General",
+   "Members",
+   "Models",
+   "Security",
+   "Billing",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "Change icon",
+   "INPUT",
+   "INPUT",
+   "TEXTAREA",
+   "Delete workspace",
+   "Save changes"
+  ],
+  "menuTrials": [
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "settings-members",
+  "tab": [
+   "Back to app",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Profile",
+   "Preferences",
+   "Notifications",
+   "Privacy",
+   "General",
+   "Members",
+   "Models",
+   "Security",
+   "Billing",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "Invite members",
+   "Members",
+   "Search name or email",
+   "Select all",
+   "Select Alex Morgan",
+   "Role of Alex Morgan",
+   "Plan of Alex Morgan",
+   "More for Alex Morgan",
+   "Select Jonas Weber",
+   "Role of Jonas Weber",
+   "Plan of Jonas Weber",
+   "More for Jonas Weber",
+   "Select Mara Klein",
+   "Role of Mara Klein",
+   "Plan of Mara Klein",
+   "More for Mara Klein",
+   "Select Lea Braun",
+   "Role of Lea Braun",
+   "Plan of Lea Braun",
+   "More for Lea Braun",
+   "Select Tom Fischer",
+   "Role of Tom Fischer",
+   "Plan of Tom Fischer",
+   "More for Tom Fischer",
+   "Select sam@acme.com",
+   "Role of sam@acme.com",
+   "Plan of sam@acme.com",
+   "More for sam@acme.com",
+   "Save changes"
+  ],
+  "menuTrials": [
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ],
+   [
+    "Role of Alex Morgan",
+    null
+   ],
+   [
+    "Plan of Alex Morgan",
+    null
+   ],
+   [
+    "More for Alex Morgan",
+    null
+   ],
+   [
+    "Role of Jonas Weber",
+    null
+   ],
+   [
+    "Plan of Jonas Weber",
+    null
+   ],
+   [
+    "More for Jonas Weber",
+    null
+   ],
+   [
+    "Role of Mara Klein",
+    null
+   ],
+   [
+    "Plan of Mara Klein",
+    null
+   ],
+   [
+    "More for Mara Klein",
+    null
+   ],
+   [
+    "Role of Lea Braun",
+    null
+   ],
+   [
+    "Plan of Lea Braun",
+    null
+   ],
+   [
+    "More for Lea Braun",
+    null
+   ],
+   [
+    "Role of Tom Fischer",
+    null
+   ],
+   [
+    "Plan of Tom Fischer",
+    null
+   ],
+   [
+    "More for Tom Fischer",
+    null
+   ],
+   [
+    "Role of sam@acme.com",
+    null
+   ],
+   [
+    "Plan of sam@acme.com",
+    null
+   ],
+   [
+    "More for sam@acme.com",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "settings-models",
+  "tab": [
+   "Back to app",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Profile",
+   "Preferences",
+   "Notifications",
+   "Privacy",
+   "General",
+   "Members",
+   "Models",
+   "Security",
+   "Billing",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "Custom model",
+   "Default chat model",
+   "Default image model",
+   "All",
+   "Search models",
+   "Who can use Claude Opus 5.5",
+   "Claude Opus 5.5",
+   "Who can use Claude Sonnet 5.5",
+   "Claude Sonnet 5.5",
+   "Who can use Claude Haiku 5.5",
+   "Claude Haiku 5.5",
+   "Who can use GPT-6",
+   "GPT-6",
+   "Who can use Gemini 3 Pro",
+   "Gemini 3 Pro",
+   "Who can use GPT Image 2",
+   "GPT Image 2",
+   "Save changes"
+  ],
+  "menuTrials": [
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ],
+   [
+    "Custom model",
+    null
+   ],
+   [
+    "Default chat model",
+    null
+   ],
+   [
+    "Default image model",
+    null
+   ],
+   [
+    "Who can use Claude Opus 5.5",
+    null
+   ],
+   [
+    "Who can use Claude Sonnet 5.5",
+    null
+   ],
+   [
+    "Who can use Claude Haiku 5.5",
+    null
+   ],
+   [
+    "Who can use GPT-6",
+    null
+   ],
+   [
+    "Who can use Gemini 3 Pro",
+    null
+   ],
+   [
+    "Who can use GPT Image 2",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "settings-notifications",
+  "tab": [
+   "Back to app",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Profile",
+   "Preferences",
+   "Notifications",
+   "Privacy",
+   "General",
+   "Members",
+   "Models",
+   "Security",
+   "Billing",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "Daily digest",
+   "Weekly usage report",
+   "Digest time",
+   "Where to send Mentions",
+   "Where to send Replies",
+   "Where to send Approvals",
+   "Where to send Finished runs",
+   "Where to send Failed runs",
+   "Where to send Shared documents",
+   "Save changes"
+  ],
+  "menuTrials": [
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ],
+   [
+    "Digest time",
+    null
+   ],
+   [
+    "Where to send Mentions",
+    null
+   ],
+   [
+    "Where to send Replies",
+    null
+   ],
+   [
+    "Where to send Approvals",
+    null
+   ],
+   [
+    "Where to send Finished runs",
+    null
+   ],
+   [
+    "Where to send Failed runs",
+    null
+   ],
+   [
+    "Where to send Shared documents",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "settings-preferences",
+  "tab": [
+   "Back to app",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Profile",
+   "Preferences",
+   "Notifications",
+   "Privacy",
+   "General",
+   "Members",
+   "Models",
+   "Security",
+   "Billing",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "Default model",
+   "Image model",
+   "Language",
+   "System",
+   "Find app actions",
+   "Web search",
+   "Image generation",
+   "Memory",
+   "Use my instructions",
+   "What should the model know?",
+   "More room",
+   "Save changes"
+  ],
+  "menuTrials": [
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ],
+   [
+    "Default model",
+    null
+   ],
+   [
+    "Image model",
+    null
+   ],
+   [
+    "Language",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "settings-privacy",
+  "tab": [
+   "Back to app",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Profile",
+   "Preferences",
+   "Notifications",
+   "Privacy",
+   "General",
+   "Members",
+   "Models",
+   "Security",
+   "Billing",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "Ad measurement",
+   "Product analytics",
+   "Improve models with my data",
+   "Subscribe",
+   "Manage cookies",
+   "Sign out others",
+   "Sign out Safari on iPhone",
+   "Sign out Desktop app",
+   "Save changes"
+  ],
+  "menuTrials": [
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "settings-profile",
+  "tab": [
+   "Back to app",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Profile",
+   "Preferences",
+   "Notifications",
+   "Privacy",
+   "General",
+   "Members",
+   "Models",
+   "Security",
+   "Billing",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "Full name",
+   "Email",
+   "Role",
+   "Timezone",
+   "Start week on",
+   "Personal context",
+   "Change email",
+   "Save changes"
+  ],
+  "menuTrials": [
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ],
+   [
+    "Role",
+    null
+   ],
+   [
+    "Timezone",
+    null
+   ],
+   [
+    "Start week on",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "settings-security",
+  "tab": [
+   "Back to app",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Profile",
+   "Preferences",
+   "Notifications",
+   "Privacy",
+   "General",
+   "Members",
+   "Models",
+   "Security",
+   "Billing",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "Add domain",
+   "Remove acme.com",
+   "Verify",
+   "Remove acme.io",
+   "Join by domain",
+   "Require single sign-on (SAML)",
+   "Two-step verification",
+   "Session length",
+   "Audience URI",
+   "Copy",
+   "ACS URL",
+   "Copy",
+   "https://idp.example.com/metadata",
+   "Add range",
+   "Add range",
+   "Sign out everyone"
+  ],
+  "menuTrials": [
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ],
+   [
+    "Session length",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "settings-subscription",
+  "tab": [
+   "Back to app",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Profile",
+   "Preferences",
+   "Notifications",
+   "Privacy",
+   "General",
+   "Members",
+   "Models",
+   "Security",
+   "Billing",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "Monthly",
+   "Current plan",
+   "Upgrade",
+   "Manage",
+   "Manage",
+   "Save changes"
+  ],
+  "menuTrials": [
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "setup-guide",
+  "tab": [
+   "Edit",
+   "Minimize setup guide",
+   "Close setup guide",
+   "Set up your workspace",
+   "Choose a workspace name",
+   "Set up billing",
+   "Verify your account"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "source-map",
+  "tab": [
+   "INPUT",
+   "INPUT",
+   "INPUT",
+   "INPUT",
+   "INPUT"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "stat-card",
+  "tab": [],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "stepper-form",
+  "tab": [
+   "Alex Morgan",
+   "acme.app",
+   "Back",
+   "Continue"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "support-sidebar",
+  "tab": [
+   "Search",
+   "Close sidebar",
+   "Inbox 12",
+   "Assigned to me 5",
+   "Mentions, unread",
+   "Agent drafts 6",
+   "Views",
+   "All conversations",
+   "Hide All conversations",
+   "Open 24",
+   "Snoozed 8",
+   "Waiting on customer 5",
+   "Channels",
+   "Email, unread",
+   "Slack Connect 3",
+   "HubSpot tickets 7",
+   "Team",
+   "Mara Quinn, online",
+   "Theo Berg, away",
+   "Lena Vogt, offline",
+   "First reply, 4m median. 41 on time, 3 at risk, 1 breached",
+   "Settings"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "taint-flow",
+  "tab": [
+   "BUTTON",
+   "Web page",
+   "Agent",
+   "Memory",
+   "Tool call",
+   "Reply"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "task-board",
+  "tab": [
+   "Add to favorites",
+   "Search tasks",
+   "Filter by label",
+   "Compact cards",
+   "NW-214 Add the launch banner to the marketing site",
+   "NW-209 Currency rounding in annual invoices",
+   "NW-197 Follow up with the beta customers about pricing",
+   "Add task to Todo",
+   "NW-221 Review the onboarding copy for the new plans",
+   "NW-205 Add usage limits to the plan comparison table",
+   "NW-188 Push notification opt-in on iOS",
+   "Add task to In review",
+   "NW-230 Export guide for the help center",
+   "NW-201 Proration when teams add seats mid-month",
+   "NW-176 Offline mode for the task list",
+   "Add task to In progress",
+   "NW-160 Dark mode for the dashboard",
+   "NW-171 Fix crash when uploading large avatars",
+   "Add task to Done"
+  ],
+  "menuTrials": [
+   [
+    "Filter by label",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "thinking-state",
+  "tab": [
+   "Alfama · Airbnb",
+   "Lisbon guide",
+   "Hotels in Baixa",
+   "Travel notes"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "threat-model",
+  "tab": [
+   "Pause",
+   "Customer Check accessibility Working… 2.2 s",
+   "Frontend Launch the new pricing page Working… 2.2 s",
+   "Agent Compare five competitors Working… 3.2 s",
+   "Context Build the page Working… 4.2 s",
+   "Tools Review the changes Working… 2.2 s",
+   "Logs Analyze pricing trends Working… 3.2 s",
+   "External API Write the first draft Working… 4.2 s"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "tilt-card",
+  "tab": [],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "toaster",
+  "tab": [
+   "Save draft",
+   "Delete file",
+   "Upload report",
+   "Sync"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "token-budget",
+  "tab": [
+   "Open",
+   "Tokens per run, 26 runs, 1 over the limit – arrow keys show each one"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "token-flow",
+  "tab": [
+   "Pause",
+   "System prompt 1204 tokens",
+   "File search 2408 tokens",
+   "Web results 3612 tokens",
+   "History 4816 tokens",
+   "Tool output 6020 tokens",
+   "User input 7224 tokens",
+   "Claude Sonnet 1204 tokens",
+   "GPT 2408 tokens",
+   "Gemini 3612 tokens",
+   "Answer 1204 tokens",
+   "Cached 2408 tokens",
+   "Context 3612 tokens"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "token-forecast",
+  "tab": [
+   "Baseline"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "tool-access-map",
+  "tab": [
+   "Coder",
+   "GitHub, used, 2 calls – open its calls",
+   "Terminal, failed, 1 call – open its calls",
+   "Stripe, used, 1 call – open its calls",
+   "Figma, used, 1 call – open its calls",
+   "Database, used, 1 call – open its calls",
+   "Web search, not used yet, 0 calls – open its calls"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "tool-activity",
+  "tab": [
+   "Open",
+   "Research agent activity: 1,770 calls over 14 days – arrow keys show each day and tool"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "tool-call-lens",
+  "tab": [
+   "7d",
+   "3062 tool calls last 7 days, p95 317 ms, 14 errors; marked Fri 03:00 to Fri 18:00: 354 calls, p95 573 ms. Esc clears the window",
+   "Window start",
+   "Window end",
+   "Clear the window",
+   "OK 260 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9",
+   "Slow 89 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9",
+   "Error 5 0 1 2 3 4 5 6 7 8 9"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "tool-calls-network",
+  "tab": [
+   "BUTTON"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "trace-waterfall",
+  "tab": [
+   "BUTTON"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "trend-chart",
+  "tab": [
+   "Line",
+   "Area",
+   "Bar",
+   "7D",
+   "30D",
+   "AI spend per day – use the arrow keys to read the values",
+   "Tokens per day – use the arrow keys to read the values",
+   "Requests per day – use the arrow keys to read the values",
+   "Cost per 1k requests per day – use the arrow keys to read the values"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "usage-meter",
+  "tab": [
+   "7d",
+   "Upgrade"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "voice-capture",
+  "tab": [
+   "Done ↵",
+   "Cancel Esc"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "voice-orb",
+  "tab": [
+   "Tap to speak",
+   "Idle"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "voice-session",
+  "tab": [
+   "Call settings",
+   "Endpoint: 175 ms, 28% of the wait",
+   "Transcribe: 70 ms, 11% of the wait",
+   "Model: 220 ms, 35% of the wait",
+   "Voice: 115 ms, 18% of the wait",
+   "Network: 45 ms, 7% of the wait",
+   "Pause",
+   "Barge in"
+  ],
+  "menuTrials": [
+   [
+    "Call settings",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "workflow-builder",
+  "tab": [
+   "affectui",
+   "Collapse sidebar",
+   "Search… ⌘K",
+   "Workflows",
+   "Runs",
+   "Templates",
+   "Integrations",
+   "Variables",
+   "Data tables",
+   "Knowledge",
+   "Settings",
+   "AM Alex Morgan",
+   "Resize sidebar",
+   "A affectui TEAM",
+   "Customer onboarding",
+   "Main PRODUCTION",
+   "Publish",
+   "Close nodes",
+   "New signup",
+   "New signup, Trigger, Ready",
+   "Add node",
+   "Select",
+   "Comment",
+   "Fit to view",
+   "Zoom out",
+   "Zoom 94%, reset to 100%",
+   "Zoom in",
+   "Run workflow"
+  ],
+  "menuTrials": [
+   [
+    "affectui",
+    null
+   ],
+   [
+    "Search… ⌘K",
+    null
+   ],
+   [
+    "AM Alex Morgan",
+    null
+   ],
+   [
+    "A affectui TEAM",
+    null
+   ],
+   [
+    "Customer onboarding",
+    null
+   ],
+   [
+    "Main PRODUCTION",
+    null
+   ],
+   [
+    "Add node after Document upload",
+    null
+   ],
+   [
+    "Add node after Notify team",
+    null
+   ],
+   [
+    "Add node after Create record",
+    null
+   ]
+  ],
+  "errors": []
+ },
+ {
+  "key": "workflow-monitor",
+  "tab": [
+   "Take over",
+   "Run Company name, setup/company – Running, 09:41:00 to now"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "workflow-run-timeline",
+  "tab": [
+   "BUTTON"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "world-map",
+  "tab": [
+   "North America South America Europe Africa Asia Oceania"
+  ],
+  "menuTrials": [],
+  "errors": []
+ },
+ {
+  "key": "writing-assistant",
+  "tab": [
+   "Polish my email",
+   "Make it shorter",
+   "Fix the tone",
+   "Draft a reply",
+   "Message",
+   "Dictate"
+  ],
+  "menuTrials": [],
+  "errors": []
+ }
+]

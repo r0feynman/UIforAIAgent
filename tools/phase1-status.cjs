@@ -1,3 +1,5 @@
+const fs = require("node:fs");
+const path = require("node:path");
 const assert = require("node:assert/strict");
 const catalog = require("../catalog.json");
 const rows = require("../verification/phase1.json");
@@ -27,6 +29,29 @@ for (const [i, row] of rows.entries()) {
       evidence.trim() && remaining.trim() && /^[a-f0-9]{7,40}$/.test(commit),
       "Missing evidence, remaining differences or tested commit #" + i,
     );
+  }
+  if (row.checkedAt) {
+    const doc = JSON.parse(
+      fs.readFileSync(path.resolve(__dirname, "..", evidence), "utf8"),
+    );
+    assert(
+      doc.id === i && doc.key === key && doc.url === catalog[i].doc,
+      "Evidence mismatch #" + i,
+    );
+    assert(
+      doc.commit === commit && doc.time === row.checkedAt,
+      "Stale evidence #" + i,
+    );
+    assert(
+      Number.isFinite(doc.pixelDifference) && doc.public && doc.local,
+      "Incomplete evidence #" + i,
+    );
+    for (const item of row.reports || []) {
+      assert(
+        fs.existsSync(path.resolve(__dirname, "..", item)),
+        "Missing report " + item,
+      );
+    }
   }
   counts[cat][grade]++;
   counts.total[grade]++;

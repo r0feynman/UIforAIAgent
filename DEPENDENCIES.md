@@ -15,7 +15,7 @@ npm run check:browser
 
 - Git은 복제와 커밋·푸시에 필요하다. GitHub 인증에는 Git 자격 증명 도우미나 선택적으로 GitHub CLI를 사용한다. WSL은 선택 사항이다.
 - 기준 환경은 `.nvmrc`의 Node.js 22.20.0과 npm 10.9.3이다. `npm ci`는 현재 폴더의 의존성을 잠금 파일에 맞춰 새로 설치한다. 개발 패키지를 생략하면 빌더가 빠진다. 선택 패키지를 생략하면 Rolldown의 플랫폼별 네이티브 모듈이 빠질 수 있다.
-- `check:deps`는 직접 패키지 12개의 설치 버전, 소스의 모듈 참조, Pro 목록과 266개 계획의 키를 대조한다. 아이콘·지도 데이터를 메모리에서 다시 생성해 `assets.ts`와 비교하고 과거 관찰 자료 533개를 복원·검증한 뒤 갤러리와 #235 검증표를 빌드한다. 브라우저 설치 전에도 실행할 수 있다.
+- `check:deps`는 직접 패키지 13개의 설치 버전, 소스의 모듈 참조, Pro 목록과 266개 계획의 키를 대조한다. 아이콘·지도 데이터를 메모리에서 다시 생성해 `assets.ts`와 비교하고 과거 관찰 자료 533개를 복원·검증한 뒤 갤러리와 #235 검증표를 빌드한다. 브라우저 설치 전에도 실행할 수 있다.
 - `check:browser`는 외부 HTTP 요청을 차단한 상태로 빌드된 #235와 Inter 글꼴이 로드되는지 확인한다. 브라우저가 없으면 위 설치 명령을 쓰거나 아래처럼 Chrome을 지정한다. Playwright 패키지와 브라우저 바이너리는 따로 설치한다.
 - 설치에는 npm 레지스트리와 브라우저 다운로드 서버에 대한 접속이 필요하다. 로컬 갤러리는 서버나 API 키 없이 실행한다. 공개 원본 비교와 외부 링크, GitHub 동기화에는 네트워크가 필요하다.
 
@@ -27,6 +27,7 @@ npm run check:browser
 | UI 아이콘 | @hugeicons/core-free-icons 4.5.2, @hugeicons/react 1.1.11 | 갤러리와 개별 예시 |
 | 글꼴 | @fontsource-variable/inter 6.0.1 | build.mjs에서 Latin WOFF2를 HTML에 포함 |
 | 아이콘·지도 생성 | simple-icons 16.42.0, world-atlas 2.0.2, topojson-client 3.1.0 | assets.cjs. `node assets.cjs`는 assets.ts를 덮어쓴다 |
+| PNG 비교 | pngjs 7.0.0 | tools/compare-pro.cjs |
 | TSX 번들링·파싱 | rolldown 1.1.5 | build.mjs, tools/check-deps.mjs |
 | 브라우저 검사 | playwright 1.61.1 | 로컬 검사 스크립트와 tools/repro-b3.cjs |
 | 관찰 자료 압축 해제 | fflate 0.8.2 | tools/restore-inputs.mjs |

@@ -103,6 +103,11 @@ export function Review({ index }) {
           검증 근거 ↗
         </a>
       )}
+      {row.reports?.map((report, j) => (
+        <a key={report} href={report} target="_blank" rel="noopener">
+          추가 검사 {j + 1} ↗
+        </a>
+      ))}
     </section>
   );
 }
