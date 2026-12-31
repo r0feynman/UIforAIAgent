@@ -1,0 +1,2101 @@
+{
+  "256": {
+    "url": "https://www.affectui.com/screens/settings-general",
+    "when": "2026-12-31T07:15:48.080Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      558.75
+    ],
+    "pixelDifference": 5.63,
+    "controls": 6,
+    "maxDelta": 2.85,
+    "observations": 9,
+    "animations": 2,
+    "checks": {
+      "workspace name": "Acme Lab",
+      "context": "Product design",
+      "More room expanded": true,
+      "More room": false,
+      "Less room expanded": false,
+      "Less room": false,
+      "confirm disabled": true,
+      "confirm enabled": true,
+      "cancel": 1
+    },
+    "effects": {
+      "More room": [
+        [
+          300
+        ],
+        [
+          320
+        ]
+      ],
+      "Less room": [
+        [
+          300
+        ],
+        [
+          320
+        ]
+      ]
+    },
+    "geometry": [
+      [
+        "Upload",
+        -0.28,
+        -2.83,
+        -0.23,
+        0.23
+      ],
+      [
+        "Workspace name",
+        -0.03,
+        -1.97,
+        -0.46,
+        0.07
+      ],
+      [
+        "Workspace URL",
+        -2.85,
+        -1.53,
+        0.56,
+        0.07
+      ],
+      [
+        "Company context",
+        -0.16,
+        -1.94,
+        -0.23,
+        0.02
+      ],
+      [
+        "More room",
+        -0.34,
+        -1.68,
+        -0.32,
+        -1.01
+      ],
+      [
+        "Delete workspace",
+        0.29,
+        -2.6,
+        -0.79,
+        0.63
+      ]
+    ]
+  },
+  "257": {
+    "url": "https://www.affectui.com/screens/settings-members",
+    "when": "2026-12-31T07:15:48.087Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      558.75
+    ],
+    "pixelDifference": 5.45,
+    "controls": 33,
+    "maxDelta": 1.96,
+    "observations": 12,
+    "animations": 0,
+    "checks": {
+      "search": 2,
+      "filter": 2,
+      "Role of Jonas Weber": [
+        "Admin",
+        "Member",
+        "Viewer"
+      ],
+      "Plan of Jonas Weber": [
+        "Business",
+        "Pro",
+        "Free"
+      ],
+      "More for Jonas Weber": [
+        "Remove from workspace"
+      ],
+      "More for sam@acme.com": [
+        "Resend invite",
+        "Cancel invite"
+      ],
+      "role via keyboard": "Member",
+      "invite": true,
+      "selected": 1,
+      "teams": 1,
+      "added": 1,
+      "delete": [
+        "Delete team"
+      ]
+    },
+    "effects": {},
+    "geometry": [
+      [
+        "Learn more",
+        0.2,
+        -1.96,
+        0.17,
+        0.39
+      ],
+      [
+        "Members",
+        -0.05,
+        -0.86,
+        0.77,
+        -0.19
+      ],
+      [
+        "Teams",
+        -0.12,
+        -0.86,
+        0.53,
+        -0.19
+      ],
+      [
+        "Usage & limits",
+        0.37,
+        -0.76,
+        0.66,
+        -0.37
+      ],
+      [
+        "Search name or email",
+        -0.11,
+        -1,
+        -0.25,
+        -0.88
+      ],
+      [
+        "Role",
+        -0.66,
+        -1.35,
+        -0.19,
+        -0.19
+      ],
+      [
+        "Export",
+        -1.56,
+        -1.55,
+        -0.25,
+        0.23
+      ],
+      [
+        "Invite members",
+        -0.73,
+        -1.57,
+        0.23,
+        0.23
+      ],
+      [
+        "Select all",
+        -0.2,
+        -1.5,
+        -0.19,
+        0.07
+      ],
+      [
+        "Select Alex Morgan",
+        -0.2,
+        -1.22,
+        -0.19,
+        0.07
+      ],
+      [
+        "Role of Alex Morgan",
+        -0.23,
+        -0.74,
+        0.1,
+        -0.88
+      ],
+      [
+        "Plan of Alex Morgan",
+        -0.78,
+        -1.29,
+        0.12,
+        0.23
+      ],
+      [
+        "More for Alex Morgan",
+        -0.14,
+        -0.74,
+        -0.19,
+        -0.88
+      ],
+      [
+        "Select Jonas Weber",
+        -0.2,
+        -1.25,
+        -0.19,
+        0.07
+      ],
+      [
+        "Role of Jonas Weber",
+        -0.23,
+        -0.77,
+        0.1,
+        -0.88
+      ],
+      [
+        "Plan of Jonas Weber",
+        -0.78,
+        -1.33,
+        0.12,
+        0.23
+      ],
+      [
+        "More for Jonas Weber",
+        -0.14,
+        -0.77,
+        -0.19,
+        -0.88
+      ],
+      [
+        "Select Mara Klein",
+        -0.2,
+        -1.29,
+        -0.19,
+        0.07
+      ],
+      [
+        "Role of Mara Klein",
+        -0.23,
+        -0.81,
+        0.22,
+        -0.88
+      ],
+      [
+        "Plan of Mara Klein",
+        -0.78,
+        -1.36,
+        -0.39,
+        0.23
+      ],
+      [
+        "More for Mara Klein",
+        -0.14,
+        -0.81,
+        -0.19,
+        -0.88
+      ],
+      [
+        "Select Lea Braun",
+        -0.2,
+        -1.33,
+        -0.19,
+        0.07
+      ],
+      [
+        "Role of Lea Braun",
+        -0.23,
+        -0.85,
+        0.22,
+        -0.88
+      ],
+      [
+        "Plan of Lea Braun",
+        -0.78,
+        -1.4,
+        -0.39,
+        0.23
+      ],
+      [
+        "More for Lea Braun",
+        -0.14,
+        -0.85,
+        -0.19,
+        -0.88
+      ],
+      [
+        "Select Tom Fischer",
+        -0.2,
+        -1.36,
+        -0.19,
+        0.07
+      ],
+      [
+        "Role of Tom Fischer",
+        -0.23,
+        -0.88,
+        0.19,
+        -0.88
+      ],
+      [
+        "Plan of Tom Fischer",
+        -0.78,
+        -1.45,
+        0.07,
+        0.23
+      ],
+      [
+        "More for Tom Fischer",
+        -0.14,
+        -0.88,
+        -0.19,
+        -0.88
+      ],
+      [
+        "Select sam@acme.com",
+        -0.2,
+        -1.4,
+        -0.19,
+        0.07
+      ],
+      [
+        "Role of sam@acme.com",
+        -0.23,
+        -0.92,
+        0.22,
+        -0.88
+      ],
+      [
+        "Plan of sam@acme.com",
+        -0.78,
+        -1.48,
+        -0.39,
+        0.23
+      ],
+      [
+        "More for sam@acme.com",
+        -0.14,
+        -0.92,
+        -0.19,
+        -0.88
+      ]
+    ]
+  },
+  "258": {
+    "url": "https://www.affectui.com/screens/settings-models",
+    "when": "2026-12-31T07:15:48.087Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      558.75
+    ],
+    "pixelDifference": 5.93,
+    "controls": 38,
+    "maxDelta": 2.83,
+    "observations": 18,
+    "animations": 4,
+    "checks": {
+      "initial collapsed": "false",
+      "expanded": "true",
+      "Default chat model": [
+        "Auto",
+        "Claude Opus 5.5",
+        "Claude Sonnet 5.5",
+        "Claude Haiku 5.5",
+        "GPT-6",
+        "GPT-6 mini",
+        "Gemini 3 Pro"
+      ],
+      "Default chat model selected": "Claude Opus 5.5",
+      "Default image model": [
+        "GPT Image 2"
+      ],
+      "Default image model selected": "GPT Image 2",
+      "Who can use Claude Opus 5.5": [
+        "Everyone",
+        "Admins only",
+        "Engineering",
+        "Design",
+        "Sales"
+      ],
+      "Who can use Claude Opus 5.5 selected": "Engineering",
+      "Claude Sonnet 5.5 before": true,
+      "Claude Sonnet 5.5 after": false,
+      "Image": 2,
+      "Chat": 10,
+      "All": 12,
+      "query": 2,
+      "search opens": "true",
+      "empty": 1,
+      "form": true,
+      "key form": true
+    },
+    "effects": {
+      "Default chat model": [
+        [
+          200,
+          280
+        ],
+        [
+          200,
+          280
+        ]
+      ],
+      "Default image model": [
+        [
+          200,
+          280
+        ],
+        [
+          200,
+          280
+        ]
+      ],
+      "Who can use Claude Opus 5.5": [
+        [
+          200,
+          280
+        ],
+        [
+          200,
+          280
+        ]
+      ],
+      "Claude Sonnet 5.5": [
+        [
+          200,
+          260
+        ],
+        [
+          200,
+          260
+        ]
+      ]
+    },
+    "geometry": [
+      [
+        "Default chat model",
+        -0.12,
+        -1.89,
+        -0.39,
+        0.07
+      ],
+      [
+        "Default image model",
+        -0.12,
+        -2.83,
+        -0.39,
+        0.07
+      ],
+      [
+        "All",
+        -0.03,
+        -0.11,
+        -0.74,
+        0.65
+      ],
+      [
+        "Chat",
+        -0.76,
+        -0.11,
+        -0.34,
+        0.65
+      ],
+      [
+        "Image",
+        -1.09,
+        -0.11,
+        -0.07,
+        0.65
+      ],
+      [
+        "Custom",
+        -1.17,
+        -0.11,
+        -0.06,
+        0.65
+      ],
+      [
+        "Search models",
+        0.07,
+        -0.17,
+        0.21,
+        0.76
+      ],
+      [
+        "Custom model",
+        -0.57,
+        0.09,
+        0.18,
+        0.23
+      ],
+      [
+        "Anthropic 3/3 on",
+        -0.16,
+        -0.21,
+        -0.23,
+        -0.04
+      ],
+      [
+        "Who can use Claude Opus 5.5",
+        -0.14,
+        -0.3,
+        -0.29,
+        0.07
+      ],
+      [
+        "Claude Opus 5.5",
+        -0.98,
+        -0.64,
+        0.19,
+        0.76
+      ],
+      [
+        "Who can use Claude Sonnet 5.5",
+        -0.14,
+        0,
+        -0.29,
+        0.07
+      ],
+      [
+        "Claude Sonnet 5.5",
+        -0.98,
+        -0.34,
+        0.19,
+        0.76
+      ],
+      [
+        "Who can use Claude Haiku 5.5",
+        -0.14,
+        -0.04,
+        -0.29,
+        0.07
+      ],
+      [
+        "Claude Haiku 5.5",
+        -0.98,
+        -0.38,
+        0.19,
+        0.76
+      ],
+      [
+        "OpenAI 3/4 on",
+        -0.16,
+        0.18,
+        -0.23,
+        -0.04
+      ],
+      [
+        "Who can use GPT-6",
+        -0.14,
+        0.08,
+        -0.29,
+        0.07
+      ],
+      [
+        "GPT-6",
+        -0.98,
+        -0.27,
+        0.19,
+        0.76
+      ],
+      [
+        "Who can use GPT-6 mini",
+        -0.14,
+        0.39,
+        -0.29,
+        0.07
+      ],
+      [
+        "GPT-6 mini",
+        -0.98,
+        0.05,
+        0.19,
+        0.76
+      ],
+      [
+        "Who can use GPT-5.6",
+        -0.14,
+        0.35,
+        -0.29,
+        0.07
+      ],
+      [
+        "GPT-5.6",
+        -0.98,
+        0,
+        0.19,
+        0.76
+      ],
+      [
+        "Who can use GPT Image 2",
+        -0.14,
+        0.31,
+        -0.29,
+        0.07
+      ],
+      [
+        "GPT Image 2",
+        -0.98,
+        -0.04,
+        0.19,
+        0.76
+      ],
+      [
+        "Mistral 0/2 on",
+        -0.16,
+        0.68,
+        -0.23,
+        -0.04
+      ],
+      [
+        "Who can use Mistral Large 3",
+        -0.14,
+        0.58,
+        -0.29,
+        0.07
+      ],
+      [
+        "Mistral Large 3",
+        -0.98,
+        0.23,
+        0.19,
+        0.76
+      ],
+      [
+        "Who can use Mistral Medium 3",
+        -0.14,
+        0.88,
+        -0.29,
+        0.07
+      ],
+      [
+        "Mistral Medium 3",
+        -0.98,
+        0.54,
+        0.19,
+        0.76
+      ],
+      [
+        "Google 1/3 on",
+        -0.16,
+        1.21,
+        -0.23,
+        -0.04
+      ],
+      [
+        "Who can use Gemini 3 Pro",
+        -0.14,
+        1.11,
+        -0.29,
+        0.07
+      ],
+      [
+        "Gemini 3 Pro",
+        -0.98,
+        0.76,
+        0.19,
+        0.76
+      ],
+      [
+        "Who can use Gemini 3 Flash",
+        -0.14,
+        1.42,
+        -0.29,
+        0.07
+      ],
+      [
+        "Gemini 3 Flash",
+        -0.98,
+        1.08,
+        0.19,
+        0.76
+      ],
+      [
+        "Who can use Imagen 5",
+        -0.14,
+        1.38,
+        -0.29,
+        0.07
+      ],
+      [
+        "Imagen 5",
+        -0.98,
+        1.04,
+        0.19,
+        0.76
+      ],
+      [
+        "Add key",
+        -0.91,
+        0.61,
+        0.52,
+        0.23
+      ],
+      [
+        "Add key",
+        -0.54,
+        0.17,
+        0.52,
+        0.23
+      ]
+    ]
+  },
+  "259": {
+    "url": "https://www.affectui.com/screens/settings-notifications",
+    "when": "2026-12-31T07:15:49.462Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      558.75
+    ],
+    "pixelDifference": 5.4,
+    "controls": 13,
+    "maxDelta": 2.47,
+    "observations": 30,
+    "animations": 14,
+    "checks": {
+      "Digest time": [
+        "06:00",
+        "07:00",
+        "08:00",
+        "09:00",
+        "10:00"
+      ],
+      "Digest time selected": "07:00",
+      "Where to send Mentions": [
+        "Email and mobile",
+        "Email",
+        "Mobile",
+        "Inbox only"
+      ],
+      "Where to send Mentions selected": "Inbox only",
+      "Where to send Replies": [
+        "Email and mobile",
+        "Email",
+        "Mobile",
+        "Inbox only"
+      ],
+      "Where to send Replies selected": "Inbox only",
+      "Where to send Approvals": [
+        "Email and mobile",
+        "Email",
+        "Mobile",
+        "Inbox only"
+      ],
+      "Where to send Approvals selected": "Inbox only",
+      "Where to send Finished runs": [
+        "Email and mobile",
+        "Email",
+        "Mobile",
+        "Inbox only"
+      ],
+      "Where to send Finished runs selected": "Inbox only",
+      "Where to send Failed runs": [
+        "Email and mobile",
+        "Email",
+        "Mobile",
+        "Inbox only"
+      ],
+      "Where to send Failed runs selected": "Inbox only",
+      "Where to send Shared with you": [
+        "Email and mobile",
+        "Email",
+        "Mobile",
+        "Inbox only"
+      ],
+      "Where to send Shared with you selected": "Inbox only",
+      "Where to send Access requests": [
+        "Email and mobile",
+        "Email",
+        "Mobile",
+        "Inbox only"
+      ],
+      "Where to send Access requests selected": "Inbox only",
+      "Where to send Usage limits": [
+        "Email and mobile",
+        "Email",
+        "Mobile",
+        "Inbox only"
+      ],
+      "Where to send Usage limits selected": "Inbox only",
+      "bulk": [
+        "Email and mobile",
+        "Email",
+        "Mobile",
+        "Inbox only"
+      ],
+      "changed": "Email",
+      "Daily digest before": true,
+      "Daily digest after": false,
+      "Weekly usage report before": false,
+      "Weekly usage report after": true,
+      "Hold pushes at night before": false,
+      "Hold pushes at night after": true,
+      "Quiet from": [
+        "20:00",
+        "21:00",
+        "22:00",
+        "23:00",
+        "00:00"
+      ],
+      "Quiet from selected": "21:00",
+      "Quiet until": [
+        "06:00",
+        "07:00",
+        "08:00",
+        "09:00",
+        "10:00"
+      ],
+      "Quiet until selected": "09:00"
+    },
+    "effects": {
+      "Digest time": [
+        [
+          200,
+          280
+        ],
+        [
+          200,
+          280
+        ]
+      ],
+      "Where to send Mentions": [
+        [
+          200,
+          280
+        ],
+        [
+          200,
+          280
+        ]
+      ],
+      "Where to send Replies": [
+        [
+          200,
+          280
+        ],
+        [
+          200,
+          280
+        ]
+      ],
+      "Where to send Approvals": [
+        [
+          200,
+          280
+        ],
+        [
+          200,
+          280
+        ]
+      ],
+      "Where to send Finished runs": [
+        [
+          200,
+          280
+        ],
+        [
+          200,
+          280
+        ]
+      ],
+      "Where to send Failed runs": [
+        [
+          200,
+          280
+        ],
+        [
+          200,
+          280
+        ]
+      ],
+      "Where to send Shared with you": [
+        [
+          200,
+          280
+        ],
+        [
+          200,
+          280
+        ]
+      ],
+      "Where to send Access requests": [
+        [
+          200,
+          280
+        ],
+        [
+          200,
+          280
+        ]
+      ],
+      "Where to send Usage limits": [
+        [
+          200,
+          280
+        ],
+        [
+          200,
+          280
+        ]
+      ],
+      "Daily digest": [
+        [
+          200,
+          260
+        ],
+        [
+          200,
+          260
+        ]
+      ],
+      "Weekly usage report": [
+        [
+          200,
+          260
+        ],
+        [
+          200,
+          260
+        ]
+      ],
+      "Hold pushes at night": [
+        [
+          200,
+          260
+        ],
+        [
+          200,
+          260
+        ]
+      ],
+      "Quiet from": [
+        [
+          200,
+          280
+        ],
+        [
+          200,
+          280
+        ]
+      ],
+      "Quiet until": [
+        [
+          200,
+          280
+        ],
+        [
+          200,
+          280
+        ]
+      ]
+    },
+    "geometry": [
+      [
+        "Daily digest",
+        -0.98,
+        -2.47,
+        0.19,
+        0.76
+      ],
+      [
+        "Digest time",
+        0.26,
+        -1.35,
+        -0.76,
+        0.07
+      ],
+      [
+        "Weekly usage report",
+        -0.98,
+        -1.26,
+        0.19,
+        0.76
+      ],
+      [
+        "Notify on – for every type",
+        -1.56,
+        -1.13,
+        -0.61,
+        -0.88
+      ],
+      [
+        "Where to send Mentions",
+        0.11,
+        -1.32,
+        -0.61,
+        0.07
+      ],
+      [
+        "Where to send Replies",
+        0.11,
+        -1.36,
+        -0.61,
+        0.07
+      ],
+      [
+        "Where to send Approvals",
+        0.11,
+        -1.4,
+        -0.61,
+        0.07
+      ],
+      [
+        "Where to send Finished runs",
+        0.11,
+        -1.44,
+        -0.61,
+        0.07
+      ],
+      [
+        "Where to send Failed runs",
+        0.11,
+        -1.47,
+        -0.61,
+        0.07
+      ],
+      [
+        "Where to send Shared with you",
+        0.11,
+        -1.51,
+        -0.61,
+        0.07
+      ],
+      [
+        "Where to send Access requests",
+        0.11,
+        -1.55,
+        -0.61,
+        0.07
+      ],
+      [
+        "Where to send Usage limits",
+        0.11,
+        -1.58,
+        -0.61,
+        0.07
+      ],
+      [
+        "Hold pushes at night",
+        -0.98,
+        -2.37,
+        0.19,
+        0.76
+      ]
+    ]
+  },
+  "260": {
+    "url": "https://www.affectui.com/screens/settings-preferences",
+    "when": "2026-12-31T07:15:49.552Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      558.75
+    ],
+    "pixelDifference": 6.51,
+    "controls": 20,
+    "maxDelta": 2.52,
+    "observations": 13,
+    "animations": 4,
+    "checks": {
+      "Default model": [
+        "Auto",
+        "Claude Opus 5.5",
+        "Claude Sonnet 5.5",
+        "Claude Haiku 5.5",
+        "GPT-6",
+        "GPT-6 mini",
+        "Gemini 3 Pro"
+      ],
+      "Default model selected": "Claude Haiku 5.5",
+      "auto": "Auto",
+      "Language": [
+        "English",
+        "Deutsch",
+        "Français",
+        "Español"
+      ],
+      "Language selected": "Français",
+      "Find app actions on its own before": false,
+      "Find app actions on its own after": true,
+      "tool 0": "false",
+      "tool 1": "false",
+      "tool 2": "true",
+      "Use my instructions before": true,
+      "Use my instructions after": false,
+      "confirm": 1
+    },
+    "effects": {
+      "Default model": [
+        [
+          200,
+          280
+        ],
+        [
+          200,
+          280
+        ]
+      ],
+      "Language": [
+        [
+          200,
+          280
+        ],
+        [
+          200,
+          280
+        ]
+      ],
+      "Find app actions on its own": [
+        [
+          200,
+          260
+        ],
+        [
+          200,
+          260
+        ]
+      ],
+      "Use my instructions": [
+        [
+          200,
+          260
+        ],
+        [
+          200,
+          260
+        ]
+      ]
+    },
+    "geometry": [
+      [
+        "Default model",
+        -0.12,
+        -1.89,
+        -0.39,
+        0.07
+      ],
+      [
+        "Switch to Auto",
+        -1.24,
+        -1.82,
+        0.48,
+        0.23
+      ],
+      [
+        "Image model",
+        -0.12,
+        -2.19,
+        -0.39,
+        0.07
+      ],
+      [
+        "Language",
+        -0.2,
+        -1.21,
+        -0.3,
+        0.07
+      ],
+      [
+        "System",
+        -1.07,
+        -0.73,
+        0.13,
+        0.65
+      ],
+      [
+        "Light",
+        -0.26,
+        -0.73,
+        -0.03,
+        0.65
+      ],
+      [
+        "Dark",
+        0.39,
+        -0.73,
+        0.34,
+        0.65
+      ],
+      [
+        "Find app actions on its own",
+        -0.98,
+        -0.16,
+        0.19,
+        0.76
+      ],
+      [
+        "Web search Looks things up when it needs fresh facts",
+        -0.16,
+        -0.08,
+        -0.43,
+        0.34
+      ],
+      [
+        "Image generation Draws pictures when you ask for one",
+        -0.05,
+        -0.08,
+        -0.44,
+        0.34
+      ],
+      [
+        "Memory Remembers things you tell it across chats",
+        0.05,
+        -0.08,
+        -0.44,
+        0.34
+      ],
+      [
+        "Use my instructions",
+        -0.98,
+        -0.43,
+        0.19,
+        0.76
+      ],
+      [
+        "What should the model know about you to answer better?",
+        -0.46,
+        0.31,
+        -2.1,
+        0.06
+      ],
+      [
+        "More room",
+        -2.52,
+        0.59,
+        -0.32,
+        -1.01
+      ],
+      [
+        "E.g. Short and direct. Bullet points for lists. Say when you're unsure.",
+        -0.46,
+        -1.35,
+        -2.1,
+        0.06
+      ],
+      [
+        "More room",
+        -2.52,
+        -1.08,
+        -0.32,
+        -1.01
+      ],
+      [
+        "Clear all",
+        -0.53,
+        -0.48,
+        0.14,
+        0.23
+      ],
+      [
+        "Forget: Prefers answers in English, but German examples for customer-facing copy",
+        -1.69,
+        0.5,
+        1.19,
+        -2.25
+      ],
+      [
+        "Forget: Works in Figma and Linear; the team ships every second Thursday",
+        -1.69,
+        0.73,
+        1.19,
+        -2.25
+      ],
+      [
+        "Forget: Likes short bullet points over long paragraphs",
+        -1.69,
+        0.62,
+        1.19,
+        -2.25
+      ]
+    ]
+  },
+  "261": {
+    "url": "https://www.affectui.com/screens/settings-privacy",
+    "when": "2026-12-31T07:15:49.579Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      558.75
+    ],
+    "pixelDifference": 6.29,
+    "controls": 17,
+    "maxDelta": 2.93,
+    "observations": 16,
+    "animations": 5,
+    "checks": {
+      "Ad measurement before": false,
+      "Ad measurement after": true,
+      "Product analytics before": true,
+      "Product analytics after": false,
+      "Improve models with my chats before": false,
+      "Improve models with my chats after": true,
+      "Preferences cookies before": true,
+      "Preferences cookies after": false,
+      "Analytics cookies before": false,
+      "Analytics cookies after": true,
+      "subscribed": 1,
+      "signed out": 0,
+      "removed": 0,
+      "links": 1,
+      "stop": 0,
+      "confirm": 1
+    },
+    "effects": {
+      "Ad measurement": [
+        [
+          200,
+          260
+        ],
+        [
+          200,
+          260
+        ]
+      ],
+      "Product analytics": [
+        [
+          200,
+          260
+        ],
+        [
+          200,
+          260
+        ]
+      ],
+      "Improve models with my chats": [
+        [
+          200,
+          260
+        ],
+        [
+          200,
+          260
+        ]
+      ],
+      "Preferences cookies": [
+        [
+          200,
+          260
+        ],
+        [
+          200,
+          260
+        ]
+      ],
+      "Analytics cookies": [
+        [
+          200,
+          260
+        ],
+        [
+          200,
+          260
+        ]
+      ]
+    },
+    "geometry": [
+      [
+        "Privacy policy",
+        -0.52,
+        -2.93,
+        1.14,
+        0.66
+      ],
+      [
+        "Ad measurement",
+        -0.98,
+        -2.47,
+        0.19,
+        0.76
+      ],
+      [
+        "Product analytics",
+        -0.98,
+        -1.7,
+        0.19,
+        0.76
+      ],
+      [
+        "Improve models with my chats",
+        -0.98,
+        -1.26,
+        0.19,
+        0.76
+      ],
+      [
+        "Manage cookies",
+        -1.1,
+        -0.56,
+        0.59,
+        0.23
+      ],
+      [
+        "Subscribe",
+        -0.75,
+        -0.76,
+        0.24,
+        0.23
+      ],
+      [
+        "Sign out others",
+        0.07,
+        -0.61,
+        -0.46,
+        0.23
+      ],
+      [
+        "Sign out Safari on iPhone",
+        -0.65,
+        -0.07,
+        0.14,
+        0.23
+      ],
+      [
+        "Sign out Desktop app on Windows",
+        -0.65,
+        0.36,
+        0.14,
+        0.23
+      ],
+      [
+        "In the workspace 2",
+        -1.4,
+        -1.42,
+        0.89,
+        -0.04
+      ],
+      [
+        "Public links 1",
+        -0.51,
+        -1.42,
+        -0.03,
+        -0.04
+      ],
+      [
+        "Copy link to Q4 pricing review with Finance",
+        -0.75,
+        -0.7,
+        -0.79,
+        0.23
+      ],
+      [
+        "Stop sharing Q4 pricing review with Finance",
+        -1.69,
+        0.55,
+        1.19,
+        -2.25
+      ],
+      [
+        "Copy link to Onboarding checklist for new hires",
+        -0.75,
+        0.08,
+        -0.79,
+        0.23
+      ],
+      [
+        "Stop sharing Onboarding checklist for new hires",
+        -1.69,
+        1.33,
+        1.19,
+        -2.25
+      ],
+      [
+        "Export",
+        -0.94,
+        -0.11,
+        0.43,
+        0.23
+      ],
+      [
+        "Delete all chats",
+        -0.38,
+        0.46,
+        -0.13,
+        0.63
+      ]
+    ]
+  },
+  "262": {
+    "url": "https://www.affectui.com/screens/settings-profile",
+    "when": "2026-12-31T07:15:50.721Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      558.75
+    ],
+    "pixelDifference": 5.12,
+    "controls": 11,
+    "maxDelta": 2.85,
+    "observations": 9,
+    "animations": 3,
+    "checks": {
+      "Role": [
+        "Engineering",
+        "Design",
+        "Product",
+        "Marketing",
+        "Sales",
+        "Operations",
+        "Other"
+      ],
+      "Role selected": "Design",
+      "Timezone": [
+        "Europe/Vienna",
+        "Europe/London",
+        "America/New_York",
+        "America/Los_Angeles",
+        "Asia/Tokyo"
+      ],
+      "Timezone selected": "America/New_York",
+      "Start week on": [
+        "Monday",
+        "Sunday",
+        "Saturday"
+      ],
+      "Start week on selected": "Saturday",
+      "change": 1,
+      "context": "Product",
+      "password": 1
+    },
+    "effects": {
+      "Role": [
+        [
+          200
+        ],
+        [
+          200
+        ]
+      ],
+      "Timezone": [
+        [
+          200,
+          280
+        ],
+        [
+          200,
+          280
+        ]
+      ],
+      "Start week on": [
+        [
+          200,
+          280
+        ],
+        [
+          200,
+          280
+        ]
+      ]
+    },
+    "geometry": [
+      [
+        "Learn more",
+        0.01,
+        -1.96,
+        0.17,
+        0.39
+      ],
+      [
+        "Upload",
+        -0.28,
+        -2.85,
+        -0.23,
+        0.23
+      ],
+      [
+        "First name",
+        -0.07,
+        -2,
+        -0.42,
+        0.07
+      ],
+      [
+        "Last name",
+        -0.07,
+        -1.57,
+        -0.42,
+        0.07
+      ],
+      [
+        "Role",
+        -0.05,
+        -1.13,
+        -0.46,
+        0.07
+      ],
+      [
+        "Email",
+        -0.11,
+        -0.7,
+        -0.34,
+        0.07
+      ],
+      [
+        "Change",
+        -0.62,
+        -0.77,
+        0.11,
+        0.23
+      ],
+      [
+        "Timezone",
+        -0.05,
+        -1.14,
+        -0.46,
+        0.07
+      ],
+      [
+        "Start week on",
+        -0.05,
+        -0.36,
+        -0.46,
+        0.07
+      ],
+      [
+        "Personal context",
+        -0.16,
+        -0.4,
+        -0.23,
+        -0.59
+      ],
+      [
+        "Add password",
+        -0.99,
+        -2.66,
+        0.49,
+        0.23
+      ]
+    ]
+  },
+  "263": {
+    "url": "https://www.affectui.com/screens/settings-security",
+    "when": "2026-12-31T07:15:50.808Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      558.75
+    ],
+    "pixelDifference": 6.54,
+    "controls": 16,
+    "maxDelta": 2.89,
+    "observations": 24,
+    "animations": 4,
+    "checks": {
+      "Add domain focus": true,
+      "Domain invalid": true,
+      "Domain added": true,
+      "Domain removed": 0,
+      "Add domain cancel": 0,
+      "Add range focus": true,
+      "IP range invalid": true,
+      "IP range added": true,
+      "IP range removed": 0,
+      "Add range cancel": 0,
+      "verified": 2,
+      "Join by domain before": true,
+      "Join by domain after": false,
+      "Require single sign-on (SAML) before": true,
+      "Require single sign-on (SAML) after": false,
+      "Two-step verification before": false,
+      "Two-step verification after": true,
+      "Session length": [
+        "12 hours",
+        "1 day",
+        "7 days",
+        "30 days",
+        "90 days"
+      ],
+      "Session length selected": "1 day",
+      "Audience URI": "https://app.workspace.ai/saml/acme",
+      "ACS URL": "https://app.workspace.ai/saml/acme/acs",
+      "metadata": "https://example.test/metadata",
+      "confirmation": 1,
+      "cancel": 1
+    },
+    "effects": {
+      "Join by domain": [
+        [
+          200,
+          260
+        ],
+        [
+          200,
+          260
+        ]
+      ],
+      "Require single sign-on (SAML)": [
+        [
+          200,
+          260
+        ],
+        [
+          200,
+          260
+        ]
+      ],
+      "Two-step verification": [
+        [
+          200,
+          260
+        ],
+        [
+          200,
+          260
+        ]
+      ],
+      "Session length": [
+        [
+          200,
+          280
+        ],
+        [
+          200,
+          280
+        ]
+      ]
+    },
+    "geometry": [
+      [
+        "Add domain",
+        -0.44,
+        0.42,
+        0.05,
+        0.23
+      ],
+      [
+        "Remove acme.com",
+        0.37,
+        0.54,
+        -0.88,
+        -0.88
+      ],
+      [
+        "Verify",
+        0.51,
+        0.36,
+        0.02,
+        0.23
+      ],
+      [
+        "Remove acme.io",
+        0.37,
+        0.91,
+        -0.88,
+        -0.88
+      ],
+      [
+        "Join by domain",
+        -0.98,
+        -0.24,
+        0.19,
+        0.76
+      ],
+      [
+        "Require single sign-on (SAML)",
+        -0.98,
+        -0.79,
+        0.19,
+        0.76
+      ],
+      [
+        "Two-step verification",
+        -0.98,
+        -0.01,
+        0.19,
+        0.76
+      ],
+      [
+        "Session length",
+        -0.2,
+        0.76,
+        -0.3,
+        0.07
+      ],
+      [
+        "Audience URI",
+        -0.31,
+        -0.36,
+        0.3,
+        0.07
+      ],
+      [
+        "Copy",
+        -0.18,
+        -0.44,
+        -0.33,
+        0.23
+      ],
+      [
+        "ACS URL",
+        -0.31,
+        0.42,
+        0.3,
+        0.07
+      ],
+      [
+        "Copy",
+        -0.18,
+        0.34,
+        -0.33,
+        0.23
+      ],
+      [
+        "https://idp.example.com/metadata",
+        -0.03,
+        0.85,
+        -0.46,
+        0.07
+      ],
+      [
+        "Add range",
+        -0.35,
+        -0.11,
+        -0.04,
+        0.23
+      ],
+      [
+        "Add range",
+        -0.26,
+        -0.21,
+        -0.05,
+        0.23
+      ],
+      [
+        "Sign out everyone",
+        2.39,
+        -0.34,
+        -2.89,
+        0.63
+      ]
+    ]
+  },
+  "264": {
+    "url": "https://www.affectui.com/screens/settings-subscription",
+    "when": "2026-12-31T07:15:50.832Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      558.75
+    ],
+    "pixelDifference": 8.83,
+    "controls": 24,
+    "maxDelta": 2.98,
+    "observations": 10,
+    "animations": 0,
+    "checks": {
+      "details": 1,
+      "annual": "Yearly −20%",
+      "annual prices": [
+        true,
+        true,
+        true
+      ],
+      "plans": 1,
+      "tiers": [
+        "10k workflow runs / month",
+        "40k workflow runs / month",
+        "100k workflow runs / month"
+      ],
+      "$189": true,
+      "$1,190": true,
+      "input values": [
+        "billing@acme.com",
+        "Acme Inc.",
+        "Mariahilfer Straße 1, 1060 Vienna, Austria",
+        ""
+      ],
+      "editing": 1,
+      "confirm": 1
+    },
+    "effects": {},
+    "geometry": [
+      [
+        "Open docs",
+        -0.52,
+        1.75,
+        0.02,
+        -2.94
+      ],
+      [
+        "Explore plans",
+        0.11,
+        -0.41,
+        0.43,
+        0.23
+      ],
+      [
+        "Show details",
+        -0.95,
+        2.07,
+        -1.23,
+        -0.19
+      ],
+      [
+        "Add seats",
+        1.02,
+        -1.37,
+        -0.46,
+        0.23
+      ],
+      [
+        "Monthly",
+        1.51,
+        -2.98,
+        2.18,
+        0.23
+      ],
+      [
+        "Yearly −20%",
+        0.65,
+        -2.98,
+        -1.16,
+        0.23
+      ],
+      [
+        "Manage members",
+        0.37,
+        0.2,
+        0.68,
+        0.23
+      ],
+      [
+        "Upgrade to Team",
+        -0.39,
+        -0.43,
+        -0.25,
+        0.23
+      ],
+      [
+        "Upgrade to Business",
+        0.09,
+        -0.43,
+        -0.25,
+        0.23
+      ],
+      [
+        "See pricing for your own keys",
+        -1.3,
+        1.32,
+        0.17,
+        0.39
+      ],
+      [
+        "Contact sales",
+        0.22,
+        -0.24,
+        0.44,
+        0.23
+      ],
+      [
+        "Compare plans",
+        -0.35,
+        -0.63,
+        0.39,
+        -2.25
+      ],
+      [
+        "Manage workflows",
+        0.31,
+        1.55,
+        0.74,
+        0.23
+      ],
+      [
+        "Current plan",
+        -0.39,
+        2.65,
+        -0.25,
+        0.23
+      ],
+      [
+        "Workflow runs",
+        0.09,
+        2.01,
+        -0.25,
+        0.07
+      ],
+      [
+        "Upgrade",
+        0.09,
+        2.65,
+        -0.25,
+        0.23
+      ],
+      [
+        "Edit address",
+        0.37,
+        0.92,
+        -0.19,
+        -0.19
+      ],
+      [
+        "Add payment method",
+        -0.14,
+        0.92,
+        -0.19,
+        -0.19
+      ],
+      [
+        "Preview upcoming invoice",
+        -0.3,
+        0.07,
+        -0.19,
+        -0.19
+      ],
+      [
+        "Download INV-2026-0011",
+        -0.3,
+        0.18,
+        -0.19,
+        -0.19
+      ],
+      [
+        "Download INV-2026-0010",
+        -0.3,
+        0.29,
+        -0.19,
+        -0.19
+      ],
+      [
+        "Download INV-2026-0009",
+        -0.3,
+        0.41,
+        -0.19,
+        -0.19
+      ],
+      [
+        "Download INV-2026-0008",
+        -0.3,
+        0.52,
+        -0.19,
+        -0.19
+      ],
+      [
+        "Cancel subscription",
+        -0.05,
+        -1.58,
+        1.17,
+        0.23
+      ]
+    ]
+  }
+}

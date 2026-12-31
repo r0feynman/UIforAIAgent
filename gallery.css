@@ -33900,6 +33900,221 @@ main.wrap > footer {
   50% {transform:scale(1.08)}
   to {transform:scale(1)}
 }
+/* Settings content 256–264 */
+.xu .settingsLayout .prefsPage {
+  padding-top: 22px;
+  flex: none;
+  color: var(--sec-mid);
+  & .pfIntro + .secBox,
+  & .pfIntro + .pfTabs {
+    margin-top: 20px;
+  }
+  & .secTitle {
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  & .secLabel b,
+  & .secHeading strong {
+    font-weight: 500;
+  }
+  & .secHeading {
+    margin-top: 32px;
+  }
+  & .secHeading + div:has(> .pfMemo) {
+    margin-top: -10px;
+  }
+  & .pfChoice {
+    flex: none;
+  }
+  & .pfChoice button {
+    width: 100%;
+    white-space: nowrap;
+  }
+  & .pfChoice [role="option"],
+  & .pfChoices [role="menuitemradio"] {
+    align-items: center;
+    color: var(--sec-mid);
+  }
+  & .pfChoices {
+    position: absolute;
+    top: calc(100% + 5px);
+    right: 0;
+    min-width: 100%;
+    width: max-content;
+    padding: 5px;
+    border-radius: 9px;
+    box-shadow:
+      0 6px 24px #0002,
+      var(--sh);
+    background: var(--card);
+    z-index: 7;
+    animation: secReveal 0.2s both;
+  }
+  & .pfChoices [role="menuitemradio"] {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 7px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  & .pfChoices [data-current="true"] {
+    background: var(--hover);
+  }
+  & .pfAvatar {
+    display: grid;
+    place-items: center;
+    height: 32px;
+    width: 32px;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: var(--sh);
+    color: var(--sec-dark);
+  }
+  & .pfAvatar[data-profile="true"] {
+    background: #ebedff;
+    color: #4557a4;
+    border-radius: 50%;
+  }
+  & .pfAvatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  & .pfURL {
+    display: flex;
+    align-items: center;
+    width: 234px;
+    height: 30px;
+    box-shadow: var(--sh);
+    background: var(--card);
+    border-radius: 7px;
+    padding-left: 9px;
+  }
+  & .pfURL input:not([type]) {
+    width: 115px;
+    padding: 0;
+    box-shadow: none;
+  }
+  & .pfMemo {
+    position: relative;
+    margin-top: -10px;
+  }
+  & .pfMemo textarea {
+    width: 100%;
+    display: block;
+    resize: none;
+    padding: 8px 30px 8px 9px;
+    font:
+      12px/1.5 Inter,
+      sans-serif;
+    box-shadow: var(--sh);
+    transition: height 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    color: var(--sec-dark);
+  }
+  & .pfMemo textarea::placeholder {
+    color: #aaa;
+  }
+  & .pfMemo button {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    box-shadow: none;
+    padding: 0;
+    width: 23px;
+    color: var(--sec-mid);
+  }
+  & .pfCount {
+    display: flex;
+    gap: 10px;
+    margin-top: 4px;
+    font-size: 11px;
+    line-height: 1.36;
+    color: var(--sec-low);
+  }
+  & .pfCount span:last-child {
+    margin-left: auto;
+    white-space: nowrap;
+    opacity: 0.75;
+  }
+  & .pfConfirm {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  & .pfConfirm input:not([type]) {
+    width: 112px;
+    display: block;
+  }
+  & .pfNotify {
+    height: 36px;
+    padding: 0 8px 0 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  & .pfNotify .pfChoice button {
+    box-shadow: none;
+    background: none;
+    height: 24px;
+    color: var(--sec-low);
+    padding: 0 4px;
+  }
+  & .pfNotify .pfChoice svg {
+    margin: 0;
+  }
+  & .pfNotify ~ .secLine {
+    min-height: 50.5px;
+    border-top: 1px solid var(--sec-soft);
+  }
+  & .pfTabs {
+    display: flex;
+    gap: 6px;
+  }
+  & .pfTabs button {
+    height: 25px;
+    padding: 0 9px;
+    color: var(--sec-mid);
+    font:
+      12px Inter,
+      sans-serif;
+  }
+  & .pfTabs button:is([aria-checked="true"], [aria-selected="true"]) {
+    background: var(--hover);
+    color: var(--sec-dark);
+    box-shadow: none;
+  }
+  & a,
+  & .pfLink {
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    border: 0;
+    padding: 0;
+    box-shadow: none;
+    height: auto;
+  }
+  & .pfBanner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 10px;
+    color: var(--blue);
+    background: var(--tint);
+    padding: 9px 11px;
+    margin: 15px 0;
+  }
+  & .pfActions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    position: relative;
+  }
+  & .pfSpacer {
+    flex: 1;
+  }
+}
 
 /* Assistant Home keeps its folder and app menus at reading size inside a scaled screen. */
 .xu .layout236 .home269 h2 {font-size:25.85px;line-height:31px;margin-bottom:15px}
@@ -33930,6 +34145,447 @@ main.wrap > footer {
 .detail .xouter:has(.layout236 .popDirect),
 .detail .xu:has(.layout236 .popDirect),
 .detail .layout236:has(.popDirect) {overflow:visible}
+.xu .settingsLayout .prefsPage {
+  & .pfPopupWrap {
+    position: relative;
+  }
+  & .pfPopup {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 6px);
+    background: var(--card);
+    color: var(--sec-mid);
+    padding: 12px;
+    box-shadow:
+      var(--sh),
+      0 12px 26px #0002;
+    z-index: 8;
+    animation: secReveal 220ms both;
+    border-radius: 12px;
+    zoom: clamp(1, calc(1 / var(--frame-zoom)), 2);
+    width: 300px;
+  }
+  & .pfPopup[role="menu"] {
+    width: max-content;
+    padding: 5px;
+  }
+  & .pfPopup button:not(.secPrimary) {
+    background: none;
+    box-shadow: none;
+  }
+  & .pfPopup button:is(:hover, :focus-visible, [aria-checked="true"]) {
+    background: var(--hover);
+  }
+  & .pfPopup form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  & .pfPopup [role="checkbox"],
+  & .pfPopup [role="menuitem"] {
+    display: flex;
+    height: 30px;
+    width: 100%;
+    justify-content: flex-start;
+  }
+  & .pfStats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    height: 83px;
+    margin-top: 18px;
+  }
+  & .pfStats > div {
+    padding: 11px 14px;
+    font-size: 11.5px;
+  }
+  & .pfStats strong {
+    display: block;
+    font-size: 18px;
+    font-weight: 500;
+  }
+  & progress {
+    height: 4px;
+    width: 100%;
+    border: 0;
+    accent-color: var(--blue);
+  }
+  & .pfMembersTools {
+    height: 25px;
+    margin: 25px 0 11px;
+  }
+  & .pfMembersTools > label {
+    width: 216px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    box-shadow: var(--sh);
+    padding: 0 7px;
+    border-radius: 5px;
+  }
+  & .pfMembersTools > label input[type="search"] {
+    padding: 0 5px;
+    box-shadow: none;
+    width: 182px;
+    height: 24px;
+  }
+  & .pfMembersTools > label + .pfPopupWrap > button {
+    width: 78px;
+    height: 25px;
+  }
+  & .pfMembers [role="row"] {
+    display: grid;
+    grid-template-columns: 52px 305px 115px 106px 117px 40px;
+    height: 50.5px;
+    align-items: center;
+    border-top: 1px solid var(--sec-soft);
+    font-size: 11px;
+  }
+  & .pfMembers [role="row"]:first-child {
+    height: 36px;
+    border: 0;
+  }
+  & .pfMembers [role="row"] > div:first-child {
+    display: grid;
+    place-items: center;
+  }
+  & .pfMembers [role="row"] input {
+    margin: 0;
+    width: 25px;
+    height: 29px;
+  }
+  & .pfMembers b {
+    font-size: 12px;
+  }
+  & .prefsBadge {
+    display: inline-grid;
+    place-items: center;
+    width: 25px;
+    height: 25px;
+    background: #ebe5ff;
+    color: #6342a1;
+    border-radius: 50%;
+    font-size: 10px;
+  }
+  & .pfMembers [role="row"]:nth-child(3n) .prefsBadge {
+    background: #dcf8ed;
+    color: teal;
+  }
+  & .pfMembers [role="row"] button:not([role="menuitem"]) {
+    box-shadow: none;
+    color: var(--sec-mid);
+    font-size: 11px;
+    height: 24px;
+    padding: 0;
+    justify-content: flex-start;
+  }
+  & .pfMembers [role="row"] .pfPlan button:not([role="menuitem"]) {
+    background: var(--hover);
+    padding: 0 6px;
+    color: var(--blue);
+    height: 22px;
+  }
+  & .pfMembers progress {
+    width: 50px;
+  }
+  & .pfBulk {
+    display: flex;
+    padding: 12px;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 10px;
+  }
+  & .pfMembers [role="menuitemradio"] {
+    min-width: 110px;
+  }
+}
+.xu .settingsLayout .prefs257 {
+  width: min(736px, 100%);
+}
+.xu .settingsLayout .prefs262 {
+  & .pfBanner {
+    margin-top: 20px;
+    color: var(--sec-mid);
+    background: var(--sec-soft);
+  }
+  & .secLine .secField:not(.secStatic) {
+    width: 216px;
+  }
+  & .pfCount + .secBox {
+    margin-top: 20px;
+  }
+}
+.xu .settingsLayout .prefs257{
+ & .pfIntro+.pfTabs {margin-top:23px}
+ & .pfStats strong small{display:inline;color:var(--sec-low)}
+ & progress{appearance:none;background:var(--hover);border-radius:4px;overflow:hidden}
+ & progress::-webkit-progress-bar {background:var(--hover)}
+ & progress::-webkit-progress-value{background:#999}
+ & .pfStats progress::-webkit-progress-value{background:var(--blue)}
+ & .pfMembers progress[value="81"]::-webkit-progress-value{background:#fc7300}
+ & .pfMembers [role=row]>div:first-child {justify-content:start;padding-left:7px}
+ & .pfMembers [role=row] input {appearance:none;display:grid;place-items:center}
+ & .pfMembers [role=row] input:after{content:"";width:14px;height:14px;box-shadow:inset 0 0 0 1px #8886;border-radius:4px}
+ & .pfMembers [role=row] input:checked:after {background:var(--blue);box-shadow:none}
+ & .pfMembers [role=row] input:checked:after{content:"✓";color:white;display:block;text-align:center;font-size:11px}
+}
+.xu .layout236 .homeReply {padding: 0 8px}
+.xu .layout236 .homeReply p {margin: 12px 0;line-height:1.55}
+.xu .layout236 .homeThread .homeHistory button {height:30px;min-width:126px;justify-content:space-between}
+.xu .settingsLayout .prefsPage {
+  & .pfAuto,
+  & .pfTip {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--sec-soft);
+    margin: 0 12px 10px 14px;
+    height: 183px;
+    border-radius: 10px;
+    padding: 18px;
+    font-size: 11px;
+  }
+  & .pfTip {
+    height: 72px;
+    padding: 12px;
+  }
+  & .pfAuto > div:first-child {
+    width: 56%;
+  }
+  & .pfAuto > div:last-child {
+    flex: 1;
+    text-align: center;
+    line-height: 35px;
+    max-height: 156px;
+    overflow: hidden;
+    mask-image: linear-gradient(transparent, black 40%, black 60%, transparent);
+  }
+  & .pfTools {
+    display: flex;
+    gap: 8px;
+  }
+  & .pfTools button {
+    display: block;
+    width: calc((100% - 16px) / 3);
+    height: 98px;
+    text-align: left;
+    white-space: normal;
+    padding: 10px 13px;
+    line-height: 16px;
+    border-radius: 11px;
+    color: var(--sec-low);
+    font-weight: 400;
+  }
+  & .pfTools button > div {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    color: var(--sec-dark);
+  }
+  & .pfTools b {
+    display: block;
+    font-size: 12px;
+  }
+  & .pfInstructions {
+    padding: 0 14px 15px;
+  }
+  & .pfInstructions .pfMemo {
+    margin-top: 17px;
+  }
+  & .pfBanner + .secBox {
+    margin-top: 12px;
+  }
+  & .pfTabs[role="radiogroup"] button {
+    height: 19px;
+    font-size: 11px;
+  }
+}
+.xu .settingsLayout .prefs261 .pfTabs {
+  margin-bottom: 10px;
+}
+.xu .securityDemo:not(.prefsPage) {
+  padding-top: 27px;
+  & .secHeading button, & .secEmpty button, & .secStatic + button {
+    gap: 3px;
+    padding-inline: 6px;
+  }
+  & .secEmpty button { margin-top: 21px; }
+}
+.xu .layout236 .homeSteps {
+  display: grid;
+  grid-template-rows: 1fr;
+  max-height: none;
+  transition: grid-template-rows 360ms ease, opacity 260ms ease;
+}
+.xu .layout236 .homeHistory button[aria-expanded=false] + .homeSteps {
+  grid-template-rows: 0fr;
+  max-height: none;
+}
+.xu .layout236 .homeSteps > div {min-height: 0;overflow: hidden}
+.xu .layout236 .homeHistory button:after {transition: transform 260ms ease}
+.xu .layout236 .homePost {animation: homePostIn 480ms ease-out both}
+.xu .layout236 .homeHistory button {animation: homePostIn 420ms 160ms ease-out both}
+.xu .layout236 .homeSteps > div > div {animation: homePostIn 520ms ease-out both}
+.xu .layout236 .homeReply {animation: appear 360ms ease}
+@keyframes homePostIn {
+  from {opacity:0;transform:translateY(8px)}
+  to {opacity:1;transform:translateY(0)}
+}
+.xu .settingsLayout .prefs258 {
+  & .pfModels {
+    margin: 36px 0 24px;
+    height: 30px;
+  }
+  & .pfModels input[type="search"] {
+    width: 198px;
+    height: 30px;
+  }
+  & .pfTabs {
+    gap: 0;
+    background: var(--sec-soft);
+    padding: 2px;
+    border-radius: 6px;
+  }
+  & .pfTabs button {
+    padding: 0 7px;
+    box-shadow: none;
+    background: transparent;
+  }
+  & .pfTabs button[aria-checked="true"] {
+    background: var(--card);
+  }
+  & .secBox + .pfSub {margin-top:26px}
+  & .pfSub {
+    height: 29px;
+    font-size: 11px;
+    margin-top: 20px;
+    color: var(--sec-low);
+  }
+  & .pfVendor {
+    width: 100%;
+    height: 50.5px;
+    box-shadow: none;
+    justify-content: flex-start;
+    padding-inline: 15px;
+  }
+  & .pfFold .secLine {
+    min-height: 50.5px;
+  }
+  & .pfAuto {
+    margin-bottom: 10px;
+  }
+}
+.xu .settingsLayout .prefs264 {
+  width: min(736px, 100%);
+  & .pfBill,
+  & .pfPricing {
+    padding: 3px;
+    border-radius: 14px;
+    background: var(--sec-soft);
+  }
+  & .pfBill {
+    margin: 25px 0 38px;
+  }
+  & .pfBill > .secBox {
+    display: grid;
+    grid-template-columns: 55.3% 44.7%;
+    min-height: 112px;
+  }
+  & .pfBill > .secBox > div {
+    padding: 16px 18px 9px;
+  }
+  & .pfBill > .secBox > div + div {
+    border-left: 1px solid var(--sec-soft);
+  }
+  & .pfBill > .secBox button {
+    margin-top: 26px;
+  }
+  & .pfMetrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 16px 18px 9px;
+    gap: 18px;
+    height: 84px;
+  }
+  & .pfMetrics > div > div {
+    margin-top: 8px;
+  }
+  & .pfMetrics button {
+    float: right;
+    width: 21px;
+    box-shadow: none;
+    background: transparent;
+  }
+  & .pfMetrics progress {
+    width: 100%;
+    height: 4px;
+    display: block;
+    margin-top: 6px;
+    border-radius: 4px;
+    overflow: hidden;
+    appearance: none;
+  }
+  & progress::-webkit-progress-bar {
+    background: var(--hover);
+  }
+  & progress::-webkit-progress-value {
+    background: var(--blue);
+  }
+  & .pfMetrics > div:last-child progress::-webkit-progress-value {
+    background: #fb7300;
+  }
+  & .pfPricing {
+    padding: 0 14px 0;
+  }
+  & .pfPricing > .secLine {
+    min-height: 65px;
+    padding-inline: 0;
+  }
+  & .pfCurrent {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 43px;
+    background: var(--card);
+    border-radius: 10px;
+    padding: 12px;
+    box-shadow: var(--sh);
+  }
+  & .pfPair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 11px 0 19px;
+  }
+  & .pfPair .secBox {
+    margin: 0;
+    padding: 17px 18px 12px;
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+  }
+  & .pfPricing > .pfCurrent + .pfPair .secBox {
+    min-height: 351px;
+  }
+  & .pfPair strong {
+    font-size: 14px;
+  }
+  & .pfPair b {
+    font-size: 24px;
+    margin-top: 7px;
+    line-height: 1;
+  }
+  & .pfPair .secBox > button {
+    margin-top: auto;
+  }
+  & .pfPair .secBox > div {
+    font-size: 11px;
+  }
+  & .pfPricing .pfPair .secBox:last-child {
+    box-shadow: 0 0 0 1px #297fff36;
+  }
+}
 /* Align Assistant Home thread actions with the button that opened the menu. */
 .xu .layout236 .xnav .railSet .hr { height: 32.5px; }
 .xu .layout236 .xnav .threadLine.costMember {padding-left:0}
@@ -33966,4 +34622,87 @@ main.wrap > footer {
 .xu .layout236 .homeActions .homeRule {margin-top:9.03px}
 .xu .layout236 .homeActions .homeRule:before {
   position:absolute;content:"";inset:-5px -3px auto;height:1px;background:var(--line);
+}
+
+.xu .settingsLayout .prefs256 .secDanger {padding-inline:13px}
+.xu .settingsLayout .prefs262 .secField.secStatic{padding-inline:28px 9px}
+.xu .settingsLayout .prefs257 {
+ & .pfMembers [role=row] [role=cell]:nth-child(3) .pfChoice {margin-left:-7px}
+ & .pfMembers [role=row] button[aria-label^="More for"] {width:25px;justify-content:center}
+ & .pfMembersTools>label {padding-left:14px}
+ & .pfMembersTools>.pfSpacer~button,& .pfMembersTools>.pfPopupWrap:last-child>button{padding-inline:5px}
+}
+.xu .settingsLayout .prefs258{
+ & .pfFold{display:grid;grid-template-rows:1fr;transition:grid-template-rows .36s ease}
+ & .pfFold[data-closed=true]{grid-template-rows:0fr}
+ & .pfFold>div {overflow:clip;min-height:0}
+ & .pfFold[data-closed=false]>div {overflow:visible}
+ & .pfFold .pfChoice {margin-right:-6px}
+ & .pfModels label{width:198px;display:flex;align-items:center;padding-left:10px;gap:6px;box-shadow:var(--sh);border-radius:6px}
+ & .pfModels input[type=search]{width:161px;padding:0;box-shadow:none}
+ & .pfModels .pfPopupWrap>button {padding-inline:5px}
+ & .pfModels .pfPopup {zoom:1;width:628px;top:calc(100% + 14px);padding:14px;box-shadow:var(--sh)}
+ & .pfModels:has(.pfPopup) {margin-bottom:130px}
+ & .pfModels .pfPopup form{display:block}
+ & .pfModels .pfPopup form .pfActions{margin-top:10px}
+ & .pfModels .pfPopup form .pfActions input {width:auto;min-width:0;flex:1}
+ & .pfModels .pfPopup form .pfActions button {width:auto}
+ & .pfVendor > span:not(.pfSpacer) {border-radius:8px;padding:2px 6px;background:var(--sec-soft);color:var(--sec-low)}
+ & .pfKeys{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;min-height:218px;background:var(--sec-soft);border-radius:8px}
+ & .pfKeys b{margin-top:10px}
+ & .pfKeys button{margin-top:8px}
+}
+.xu .settingsLayout .prefs260 {
+ & .pfTip {padding-right:12px}
+ & .pfTip button {margin-left:auto}
+ & .pfTabs[role="radiogroup"]{gap:1px}
+ & .pfTabs[role="radiogroup"] button{padding-inline:16px}
+ & .pfTools button span:after{content:"□"}
+ & .pfTools button[aria-checked=true] span:after {content:"✓"}
+ & .pfBanner {margin-bottom:5px}
+ & .pfBanner + .secBox {margin-top:0}
+ & .secBox:last-child .secLine{min-height:50.4px}
+}
+.xu .settingsLayout .prefs261{
+ & .secLine:has(a) .secLabel>div{letter-spacing:-.028em;white-space:nowrap}
+ & .secLine:has(a) a{display:inline-flex;align-items:center;letter-spacing:normal;vertical-align:middle}
+ & .secHeading button, & button[aria-label^="Copy link"] {gap:2px;padding-inline:6px}
+ & .pfTabs {gap:0}
+ & .pfTabs button {height:18px}
+ & .pfTabs button:first-child{padding-inline:7px}
+ & .secDanger{padding-inline:13px}
+}
+.xu .settingsLayout .prefs264{
+ & >a {display:flex;align-items:center;height:21px;gap:4px}
+ & .pfBill>.secBox>div+div button {padding:0;box-shadow:none;height:25px;font-size:11px;color:var(--sec-mid);font-weight:400}
+ & .secHeading>.pfTabs{flex:none;gap:1px}
+ & .secHeading>.pfTabs button{height:22px}
+ & .pfPricing {margin-top:18px;padding-bottom:1px}
+ & .pfPricing>.secLine:not(:first-child) {padding:0 15px;background:var(--card);box-shadow:var(--sh);border-radius:10px;margin-top:5px}
+ & .pfPricing>button {margin-top:7px;padding-inline:3px;box-shadow:none;background:transparent}
+ & .pfPricing>.secHeading{margin-top:36px;margin-bottom:16px}
+ & .pfPricing>.pfPair:last-child .pfChoice{margin:7px 0}
+ & .pfPair .secBox:last-child{background:linear-gradient(160deg,var(--card) 65%,#a4cdff55,#e6d7ff88)}
+ & .pfBillingDetails {margin:10px 0 46px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+ & .pfBillingDetails .secBox {margin:0;min-height:190px;padding:7px 16px}
+ & .pfBillingDetails .secLine {padding:0;align-items:center}
+ & .pfBillingDetails .secLine>button {width:25px;height:25px;padding:0}
+ & .pfBillingDetails form .secLine {min-height:26px;padding:4px 0;border:0;align-items:baseline;justify-content:flex-start}
+ & .pfBillingDetails form .secLabel {flex:none;width:103px}
+ & .pfBillingDetails form .secLabel b{color:var(--sec-low);font-weight:400}
+ & .pfBillingDetails form .secLine input {min-width:0}
+ & .pfBillingDetails>.secBox+.secBox>.secLine+.secLine {background:var(--sec-soft);padding:0 10px;border-radius:8px}
+ & .pfCardText{margin-top:18px;padding:4px 15px}
+ & [role=table] .secLine{min-height:43.5px;display:grid;grid-template-columns:1.2fr 1fr 1fr auto 25px;padding:0 9px 0 16px}
+ & [role=table] .secLine:first-child{min-height:37px}
+ & [role=table] .secLine>button{padding:0;width:25px;height:25px;box-shadow:none}
+ & >.secLine:last-child {padding-left:0;margin-top:10px}
+ & >.secLine:last-child .secLabel:has(b:empty){display:none}
+}
+.xu .settingsLayout .prefsPage {
+  & .pfAvatar + button {gap:3px;padding-inline:6px}
+  & .pfMembers [role="row"]:not(:first-child),
+  & [aria-label="Invoices"] [role="row"]:nth-child(n+3) {animation:secSectionIn .42s linear both}
+  & .pfPair .secBox {animation:secSectionIn .32s linear both}
+  & .pfStats {animation:secSectionIn .38s linear both}
 }
