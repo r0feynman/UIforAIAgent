@@ -554,6 +554,7 @@ function Reasoning({ Brand }) {
     </section>
   );
 }
+// Approximate the separate decay curves observed for the example workloads.
 const schedule = [
   {
     name: "Inbox triage",
@@ -562,6 +563,7 @@ const schedule = [
     rise: 40,
     half: 70,
     width: 290,
+    tail: 1.145,
   },
   {
     name: "Lead research",
@@ -570,6 +572,7 @@ const schedule = [
     rise: 60,
     half: 90,
     width: 365,
+    tail: 1,
   },
   {
     name: "Report writer",
@@ -578,8 +581,17 @@ const schedule = [
     rise: 55,
     half: 100,
     width: 390,
+    tail: 1.28,
   },
-  { name: "Code review", start: 750, peak: 36, rise: 30, half: 60, width: 240 },
+  {
+    name: "Code review",
+    start: 750,
+    peak: 36,
+    rise: 30,
+    half: 60,
+    width: 240,
+    tail: 1,
+  },
 ];
 const clock = (m) =>
   [Math.floor((m + 360) / 60) % 24, Math.floor(m) % 60]
@@ -594,7 +606,7 @@ function usage(row, m) {
     : row.peak *
         (x < row.rise
           ? 0.5 - 0.5 * Math.cos((x / row.rise) * Math.PI)
-          : Math.pow(0.5, (x - row.rise) / (row.half + row.rise * 0.28)));
+          : Math.pow(0.5, (x - row.rise) / (row.half * row.tail)));
 }
 function Schedule() {
   const [jobs, set] = useState(schedule),
@@ -643,7 +655,7 @@ function Schedule() {
     excess = values.findIndex((x) => x > 120),
     last = values.findLastIndex((x) => x > 120);
   const pct = Math.round(peak / 1.2),
-    millions = Math.round((values.reduce((a, b) => a + b, 0) * 1.02) / 1000);
+    millions = Math.round((values.reduce((a, b) => a + b, 0) * 1.05) / 1000);
   const y = (v) => 131 - (100 * v) / Math.max(120, peak),
     path = (fn) =>
       Array.from(
