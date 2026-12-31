@@ -1,0 +1,50 @@
+/* Align the full chat rows and their focus targets in the split layout. */
+.xu .streamShell:not(.streamSolo) {
+  margin-top: 39px;
+  margin-left: 17px;
+  & .streamBar {
+    width: 500px;
+  }
+  & .streamFeed {
+    margin: -8px 0 0 7px;
+    padding: 22px 0 16px;
+  }
+  & .streamLine,
+  & .streamStarted {
+    margin: 0 -7px;
+    padding: 5px 7px 3px;
+    cursor: pointer;
+  }
+  & .streamStarted {
+    padding: 5px 27px 4px;
+  }
+  & .streamLine:first-child {
+    padding-top: 6px;
+    padding-bottom: 2px;
+  }
+  & .streamLine:last-child {
+    padding-bottom: 4px;
+  }
+  & .streamNote {
+    cursor: inherit;
+  }
+  & .streamEditor {
+    margin-left: 7px;
+    margin-bottom: 2px;
+  }
+}
+.xu .sdDesk .sdPanel label {
+  min-height: 23px;
+}
+.xu .sdDesk .sdPanel input {
+  top: 6px;
+}
+.xu .streamShell:not(.streamSolo) .streamFeed {
+  margin-bottom: 5px;
+}
+.xu
+  .streamShell:not(.streamSolo)
+  .streamNote:has(.streamQuote):not(:has(.streamFiles))
+  .streamQuote {
+  width: calc(100% - 5px);
+}
