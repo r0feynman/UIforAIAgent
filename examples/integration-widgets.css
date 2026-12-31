@@ -1,0 +1,813 @@
+.xu .iw {
+  position: relative;
+  margin: auto;
+  font: 400 13px/1.45 Inter;
+  letter-spacing: 0;
+  color: var(--ink);
+  --edge: #8882;
+  --tint: #8881;
+  --muted: #888;
+}
+.xu .iw button,
+.xu .iw input {
+  border: 0;
+  box-shadow: none;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border-radius: 6px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+.xu .iw button {
+  cursor: pointer;
+}
+.xu .iw button:hover {
+  background: var(--tint);
+}
+.xu .iw button:focus-visible {
+  outline: 2px solid #57a7ff;
+}
+.xu .iw button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+.xu .iw .iwCard,
+.xu .iwCard {
+  background: var(--card);
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 1px var(--edge),
+    0 1px 2px #8881;
+}
+.xu .iw small {
+  font-size: 12px;
+  color: #8b8b8b;
+}
+.xu .iw b {
+  font-weight: 500;
+}
+.xu .iw header,
+.xu .iw footer {
+  display: flex;
+  align-items: center;
+}
+.xu .iwHidden {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.xu .iwRequest {
+  width: 360px;
+  height: 116px;
+  border-radius: 16px;
+  padding: 12px;
+}
+.xu .iwRequest header {
+  height: 24px;
+}
+.xu .iwRequest b {
+  background: #318aff22;
+  color: #0872ed;
+  border-radius: 6px;
+  font: 500 12px/22px Inter;
+  padding: 0 8px;
+}
+.xu .iwRequest b:before {
+  content: "▣";
+  margin-right: 6px;
+}
+.xu .iwRequest section {
+  display: flex;
+  margin-left: auto;
+}
+.xu .iwRequest i {
+  width: 26px;
+  height: 26px;
+  margin-left: -8px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #8882;
+  background: var(--card);
+  color: #4088ff;
+  font: 13px/26px Inter;
+  text-align: center;
+}
+.xu .iwRequest i:before,
+.xu .iwTrace i:before {
+  content: attr(data-icon);
+}
+.xu .iwRequest article {
+  font: 500 15px/20px Inter;
+  margin: 14px 0 6px;
+}
+.xu .iwRequest footer {
+  gap: 10px;
+}
+.xu .iwRequest button {
+  margin-left: auto;
+  height: 28px;
+  width: 92px;
+  background: var(--ink);
+  color: var(--card);
+  border-radius: 8px;
+  font-weight: 500;
+}
+.xu .iwRequest button[aria-busy="true"] {
+  opacity: 0.7;
+}
+.xu .iwLanes {
+  width: 804px;
+  height: 418px;
+  padding: 16px 18px 0;
+  border-radius: 14px;
+}
+.xu .iwLanes > header {
+  height: 20px;
+  margin-bottom: 12px;
+}
+.xu .iwLanes > header small {
+  margin-left: auto;
+}
+.xu .iwLanes [role="status"] {
+  font: 500 12px/20px Inter;
+  text-align: center;
+  min-width: 71px;
+  padding: 0 6px;
+  color: #147cf8;
+  background: #3995ff18;
+  margin-left: 10px;
+  border-radius: 5px;
+}
+.xu .iwLanes > section {
+  height: 59.22px;
+  border-top: 1px solid #8882;
+}
+.xu .iwLanes > section button {
+  width: 110.55px;
+  height: 58.22px;
+  display: block;
+  position: relative;
+  text-align: left;
+  padding-left: 26px;
+  font-weight: 500;
+}
+.xu .iwLanes > section i:before {
+  content: "⠿";
+  position: absolute;
+  left: 4px;
+  top: 20px;
+  font: 15px Inter;
+}
+.xu .iwLanes > section small {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 78px;
+  font-weight: 400;
+}
+.xu .iwLanes svg {
+  position: absolute;
+  left: 18px;
+  top: 0;
+  pointer-events: none;
+}
+.xu .iwLanes .iwJob {
+  position: absolute;
+  border-radius: 8px;
+  box-shadow:
+    0 0 0 1px #8883,
+    0 1px 3px #8882;
+  background: var(--card);
+  font: 12px/15px Inter;
+  text-align: left;
+  padding: 0 9px;
+}
+.xu .iwLanes .iwJob.Queued {
+  color: #999;
+}
+.xu .iwLanes .iwJob:has(i) {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+.xu .iwJob i {
+  display: block;
+  background: var(--card);
+  border: 2px solid #8885;
+  border-radius: 50%;
+  width: 100%;
+  height: 100%;
+}
+.xu .iwJob:has(small) i {
+  transform: rotate(45deg);
+  border-radius: 3px;
+  border-width: 1px;
+  width: 18px;
+  height: 18px;
+}
+.xu .iwJob small {
+  position: absolute;
+  white-space: nowrap;
+  top: 30px;
+  font-size: 11px;
+  background: var(--card);
+}
+.xu .iwLanes .iwJob.Running {
+  background: linear-gradient(115deg, #5197ff33, var(--card));
+  outline: 1px solid #458bff;
+}
+.xu .iwLanes .iwJob.Waiting {
+  outline: 2px solid #e5b231;
+}
+.xu .iwLanes .iwJob.Done {
+  color: #129555;
+}
+.xu .iwLanes article {
+  width: 294px;
+  position: absolute;
+  z-index: 2;
+  padding: 12px;
+}
+.xu .iwLanes article header {
+  margin-bottom: 8px;
+}
+.xu .iwLanes article button {
+  margin-left: auto;
+  padding: 4px 9px;
+  background: #8882;
+}
+.xu .iwLanes article p {
+  font-size: 12px;
+}
+.xu .iwTrace {
+  width: 580px;
+  height: 370px;
+  padding: 16px;
+  border-radius: 14px;
+}
+.xu .iwTrace header {
+  height: 32px;
+}
+.xu .iwTrace header:before {
+  content: "∞";
+  width: 30px;
+  height: 30px;
+  color: #007aff;
+  font: 22px/30px Inter;
+  text-align: center;
+  margin-right: 10px;
+}
+.xu .iwTrace header small {
+  display: block;
+  line-height: 15px;
+  font-weight: 400;
+}
+.xu .iwTrace header aside {
+  margin-left: auto;
+  font: 500 12px/24px Inter;
+  background: #8881;
+  padding: 0 8px;
+  border-radius: 6px;
+}
+.xu .iwTrace header aside:before {
+  content: "◌";
+  color: #159fff;
+  margin-right: 8px;
+}
+.xu .iwTrace main {
+  position: relative;
+  margin: 18px 0;
+}
+.xu .iwTrace main footer {
+  padding-left: 180px;
+  gap: 82px;
+  height: 22px;
+  font: 11px Inter;
+  color: #aaa;
+}
+.xu .iwTrace section {
+  display: flex;
+  height: 34px;
+  position: relative;
+  align-items: center;
+  gap: 8px;
+  background: repeating-linear-gradient(
+      90deg,
+      transparent 0 98px,
+      #8882 98px 99px
+    )
+    180px 0/300px 100% no-repeat;
+}
+.xu .iwTrace section i {
+  width: 15px;
+  color: #888;
+  font-style: normal;
+}
+.xu .iwTrace section span:first-of-type {
+  margin-left: auto;
+  font-size: 12px;
+  color: #888;
+}
+.xu .iwTrace section u {
+  position: absolute;
+  height: 10px;
+  border-radius: 3px;
+}
+.xu .iwTrace article {
+  position: absolute;
+  top: 20px;
+  bottom: 0;
+  border-left: 1px dashed #46a9ff;
+}
+.xu .iwTrace > footer {
+  height: 42px;
+  border-radius: 8px;
+  padding: 0 18px;
+  background: #8881;
+  color: #888;
+  gap: 6px;
+}
+.xu .iwTrace > footer b {
+  color: var(--ink);
+}
+
+.xu .iwPicker {
+  width: 660px;
+  height: 444px;
+  display: grid;
+  grid-template-columns: 280.5px 1fr;
+  grid-template-rows: 48px 356px 40px;
+}
+.xu .iwPicker > header,
+.xu .iwPicker footer {
+  grid-column: 1/-1;
+  padding: 0 12px;
+  gap: 8px;
+  border-bottom: 1px solid #8882;
+}
+.xu .iwPicker > header button {
+  width: 28px;
+  height: 28px;
+  font: 20px Inter;
+  color: #888;
+  margin-left: -2px;
+}
+.xu .iwPicker > header b {
+  width: 80px;
+  background: #8882;
+  border-radius: 5px;
+  font: 500 12px/20px Inter;
+  text-align: center;
+  color: #666;
+}
+.xu .iwPicker input {
+  width: 483px;
+  height: 20px;
+  outline: none;
+  font-size: 13px;
+}
+.xu .iwPicker input::placeholder {
+  color: #bbb;
+}
+.xu .iwPicker [role="listbox"] {
+  overflow: auto;
+  scrollbar-width: none;
+  padding: 0 4px;
+  border-right: 1px solid #8882;
+}
+.xu .iwPicker [role="group"] > small {
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font: 500 10px/30px Inter;
+  margin-left: 8px;
+}
+.xu .iwPicker [role="option"] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  padding: 0 8px;
+  height: 44px;
+  border-radius: 6px;
+}
+.xu .iwPicker [role="option"]:hover,
+.xu .iwPicker [role="option"][aria-selected="true"] {
+  background: #8882;
+}
+.xu .iwPicker small {
+  display: block;
+}
+.xu .iwPicker [role="group"]:last-child {
+  padding-bottom: 0;
+}
+.xu .iwApp {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  font: 700 15px Inter;
+  box-shadow: 0 0 0 1px #8882;
+}
+.xu .iwApp:before {
+  content: attr(data-icon);
+}
+.xu .iwPicker article {
+  position: relative;
+  padding: 8px 16px;
+  color: #666;
+}
+.xu .iwBanner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  height: 104px;
+  margin: 0 -8px 14px;
+  color: #489aff;
+  border: 1px solid #8882;
+  border-radius: 8px;
+  background:
+    repeating-radial-gradient(circle, #8881 0 1px, transparent 1px 32px), #8881;
+}
+.xu .iwBanner .iwApp {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  font-size: 23px;
+}
+.xu .iwPicker article b {
+  font: 500 15px/20px Inter;
+  color: var(--ink);
+}
+.xu .iwPicker article em {
+  font: 11px Inter;
+  color: #13a24e;
+  background: #21b7670a;
+}
+.xu .iwPicker p {
+  margin: 7px 0 8px;
+  font-size: 13px;
+  line-height: 20px;
+}
+.xu .iwFeature {
+  line-height: 22px;
+}
+.xu .iwFeature:before {
+  content: "✓";
+  color: #aaa;
+  margin-right: 10px;
+}
+.xu .iwPicker article > button {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  box-shadow: 0 0 0 1px #8882;
+  color: var(--ink);
+  width: 153px;
+  height: 28px;
+  font-weight: 500;
+}
+.xu .iwPicker footer {
+  border-bottom: none;
+  border-top: 1px solid #8882;
+  font-size: 12px;
+  color: #888;
+}
+.xu .iwPicker footer span {
+  margin-left: auto;
+}
+.xu .iw button[role="switch"] {
+  width: 32px;
+  height: 18px;
+  border-radius: 6px;
+  margin-left: auto;
+  background: #8885;
+  padding: 2px;
+  justify-content: flex-start;
+}
+.xu .iw button[role="switch"]:before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: white;
+  transition: transform 0.16s;
+}
+.xu .iw button[role="switch"][aria-checked="true"] {
+  background: #418aff;
+}
+.xu .iw button[role="switch"][aria-checked="true"]:before {
+  transform: translateX(14px);
+}
+.xu .iwShop {
+  width: 560px;
+  height: 404px;
+  font: 500 14px/20px Inter;
+  transition: height 0.25s;
+}
+.xu .iwShop.dirty {
+  height: 462px;
+}
+.xu .iwShop.generated:not(.dirty) {
+  height: 426px;
+}
+.xu .iwShop.generated.dirty {
+  height: 484px;
+}
+.xu .iwShop > header {
+  height: 80px;
+  padding: 0 18px;
+  gap: 14px;
+  font-size: 17px;
+}
+.xu .iwShop .iwApp {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  font-size: 22px;
+}
+.xu .iwShop button[role="switch"],
+.xu .iwShop button[role="switch"]:before {
+  border-radius: 20px;
+}
+.xu .iwShop em {
+  background: #8881;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font: 500 12px Inter;
+  color: #777;
+}
+.xu .iwShop small {
+  display: block;
+  font: 13px/20px Inter;
+}
+.xu .iwShop section {
+  padding: 17px 18px;
+  border-top: 1px solid #8882;
+  height: 100px;
+}
+.xu .iwShop section:nth-of-type(2) {
+  height: 124px;
+}
+.xu .iwShop.generated section:first-of-type {
+  height: 122px;
+}
+.xu .iwShop section > button,
+.xu .iwShop .iwSite,
+.xu .iwKey {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 524px;
+  height: 36px;
+  padding: 0 11px;
+  margin: 8px 0 5px;
+  font: 14px Inter;
+  box-shadow: 0 0 0 1px #8882;
+  border-radius: 9px;
+}
+.xu .iwShop section:first-of-type > button {
+  background: #8881;
+  color: #666;
+}
+.xu .iwShop section > button:after {
+  content: "⚿";
+  margin-left: auto;
+  color: #888;
+}
+.xu .iwShop .iwZone:after {
+  content: "◷";
+}
+.xu .iwKey code {
+  font-size: 11px;
+}
+.xu .iwKey button {
+  padding: 0 6px;
+  height: 26px;
+}
+.xu .iwShop .iwSite span {
+  width: 52px;
+  color: #bbb;
+}
+.xu .iwSite input {
+  width: 432px;
+  height: 36px;
+  outline: none;
+}
+.xu .iwSite em {
+  margin-left: auto;
+  color: #17a363;
+  background: none;
+}
+.xu .iwShop article {
+  position: absolute;
+  bottom: 82px;
+  left: 18px;
+  padding: 10px;
+  width: 524px;
+  z-index: 4;
+}
+.xu .iwShop article input,
+.xu .iwShop article button {
+  height: 30px;
+  padding: 0 8px;
+  width: 100%;
+  justify-content: start;
+}
+.xu .iwShop [role="listbox"] {
+  max-height: 220px;
+  overflow: auto;
+}
+.xu .iwShop article .hot {
+  background: #8882;
+}
+.xu .iwShop footer {
+  position: absolute;
+  bottom: 0;
+  height: 58px;
+  width: 100%;
+  padding: 0 14px;
+  gap: 7px;
+  background: var(--card);
+  border-top: 1px solid #8882;
+  border-radius: 0 0 10px 10px;
+}
+.xu .iwShop footer[aria-hidden="true"] {
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.xu .iwShop footer button {
+  width: 76px;
+  height: 31px;
+  box-shadow: 0 0 0 1px #8882;
+  margin-left: auto;
+}
+.xu .iwShop footer button:last-child {
+  width: 63px;
+  margin-left: 0;
+  background: var(--ink);
+  color: var(--card);
+}
+
+.xu .iwBracket {
+  width: 680px;
+  height: 684px;
+}
+.xu .iwBracket > header {
+  height: 18px;
+  color: #888;
+}
+.xu .iwBracket b {
+  color: var(--ink);
+}
+.xu .iwBracket header small,
+.xu .iwChoice small {
+  margin-left: auto;
+}
+.xu .iwBracket aside {
+  height: 35px;
+  display: flex;
+  align-items: end;
+  padding-bottom: 8px;
+}
+.xu .iwBracket aside small {
+  width: 236px;
+  font: 500 10px Inter;
+  letter-spacing: 0.04em;
+}
+.xu .iwBracket aside small:last-child {
+  width: 208px;
+}
+.xu .iwBracket > section {
+  height: 384px;
+  position: relative;
+}
+.xu .iwBracket svg {
+  position: absolute;
+  pointer-events: none;
+}
+.xu .iwBracket > section button {
+  position: absolute;
+  width: 208px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+}
+.xu .iwBracket > section button:disabled {
+  opacity: 1;
+}
+.xu .iwChoice {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  height: 40px;
+  box-shadow:
+    0 0 0 1px #8882,
+    0 2px 4px #8881;
+  border-radius: 10px;
+  padding: 0 10px;
+  background: var(--card);
+  font: 500 12px Inter;
+  transition: opacity 0.25s;
+  animation: iwAppear 0.3s ease;
+}
+.xu .iwBracket [aria-pressed="true"] .iwChoice {
+  outline: 1px solid #308eff;
+}
+.xu .iwChoice i:before {
+  content: attr(data-icon);
+  font-style: normal;
+}
+.xu .iwChoice i {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  box-shadow: 0 0 0 1px #8882;
+  border-radius: 6px;
+}
+.xu .iwChoice.judging {
+  box-shadow:
+    0 0 0 1px #447cff55,
+    0 2px 6px #8882;
+}
+.xu .iwChoice.lost {
+  opacity: 0.53;
+}
+.xu .iwChoice.won {
+  color: #159356;
+}
+.xu .iwChoice.empty {
+  border: 1px dashed #8884;
+  box-shadow: none;
+  background: #8881;
+  border-radius: 7px;
+}
+.xu .iwBracket article {
+  margin-top: 18px;
+  padding: 12px 14px;
+}
+.xu .iwBracket article header {
+  height: 20px;
+  margin-bottom: 10px;
+}
+.xu .iwBracket article > div {
+  display: flex;
+  gap: 8px;
+}
+.xu .iwBracket article section {
+  background: #8881;
+  border-radius: 8px;
+  width: 322px;
+  padding: 8px 10px;
+  font: 12px/18px Inter;
+  color: #666;
+}
+.xu .iwBracket article small {
+  font-size: 11px;
+  line-height: 18px;
+  display: block;
+}
+.xu .iwBracket article em {
+  float: right;
+  font: 500 11px Inter;
+  color: #22ab6b;
+}
+.xu .iwBracket p {
+  height: 72px;
+  overflow: auto;
+  margin: 7px 0 0;
+  white-space: pre-line;
+  scrollbar-width: none;
+}
+.xu .iwBracket footer {
+  margin-top: 8px;
+  font-size: 12px;
+  gap: 16px;
+}
+.xu .iwBracket footer button {
+  white-space: nowrap;
+  background: var(--ink);
+  color: var(--card);
+  padding: 8px;
+}
+
+@keyframes iwAppear {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
