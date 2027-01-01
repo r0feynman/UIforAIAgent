@@ -1,0 +1,219 @@
+.stSequence {
+  width: 830px;
+  margin: auto;
+  height: 584px;
+  position: relative;
+}
+.stSequence header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 20px;
+}
+.stSequence header span {
+  font: 12px/20px Inter;
+  border-radius: 6px;
+  padding: 0 7px;
+  background: #12bc541a;
+  color: #0c953b;
+}
+.stSequence .risk {
+  color: #e43b35;
+}
+.stSequence header .risk,
+.stSequence p,
+.stSequence section > div:nth-child(4) b {
+  background: #fe564516;
+}
+.stSequence section {
+  margin: 16px 0 10px 28px;
+  display: grid;
+  grid-template-columns: repeat(6, 133.68px);
+  height: 28px;
+}
+.stSequence section div {
+  position: relative;
+  text-align: center;
+}
+.stSequence section b {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: max-content;
+  height: 28px;
+  padding: 0 8px;
+  font-weight: 400;
+  color: inherit;
+  border-radius: 8px;
+}
+.stSequence section i {
+  position: absolute;
+  top: 28px;
+  left: 50%;
+  width: 1px;
+  background: repeating-linear-gradient(#8883 0px 3px, transparent 3px 7px);
+}
+.stSequence button {
+  position: relative;
+  height: 40px;
+  width: 100%;
+  align-items: flex-end;
+  justify-content: start;
+  font-size: 11px;
+  color: #aaa;
+  padding: 0 11px 3px;
+  pointer-events: none;
+  cursor: default;
+}
+.stSequence button span {
+  position: absolute;
+  pointer-events: auto;
+  cursor: pointer;
+  border-radius: 5px;
+  padding: 0 6px;
+  top: 3px;
+  transform: translateX(-50%);
+  font: 12px/20px Inter;
+  white-space: nowrap;
+}
+.stSequence button span:hover {
+  outline: 1px solid currentColor;
+}
+.stSequence button i {
+  position: absolute;
+  top: 29px;
+  border-width: 1px 0 0;
+  opacity: 0.55;
+}
+.stSequence button u {
+  position: absolute;
+  width: 6px;
+  top: 29px;
+  background: currentColor;
+  opacity: 0.17;
+  border-radius: 2px;
+}
+.stSequence button strong {
+  position: absolute;
+  left: 737px;
+  background: var(--card);
+  padding: 3px 6px;
+  bottom: 0;
+  border-radius: 7px;
+  box-shadow: 0 1px 4px #0002;
+}
+.stSequence aside {
+  position: absolute;
+  width: 300px;
+  padding: 12px;
+  box-shadow: 0 3px 17px #0002;
+  pointer-events: none;
+}
+.stSequence aside header {
+  margin-bottom: 10px;
+}
+.stSequence pre,
+.stSequence p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-radius: 8px;
+  margin: 8px 0 0;
+  padding: 10px;
+  font-size: 12px;
+  color: #d53d37;
+}
+.stSequence pre {
+  background: #8881;
+  color: var(--muted);
+  font: 11.5px/17px monospace;
+  margin-bottom: 7px;
+}
+.stThinking {
+  width: 440px;
+  height: 318px;
+  margin: auto;
+}
+.stThinking > button {
+  height: 36px;
+  width: 141.13px;
+  justify-content: start;
+  gap: 10px;
+  padding-left: 10px;
+  font-size: 13px;
+}
+.stThinking i {
+  height: 12px;
+  width: 12px;
+  background: radial-gradient(#368aff 1.4px, transparent 1.6px) 0 0/4px 4px;
+  animation: thinkFlicker 1.5s ease-in-out infinite alternate;
+}
+@keyframes thinkFlicker {
+  to {
+    opacity: 0.4;
+  }
+}
+.stThinking section {
+  color: var(--muted);
+  padding: 9px 0 0 34px;
+  max-height: 370px;
+  overflow: hidden;
+  transition:
+    max-height 0.24s,
+    opacity 0.18s;
+}
+.stThinking section[data-expanded="false"] {
+  max-height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.stThinking section > div:before {
+  content: "◎";
+  margin-left: -25px;
+  width: 25px;
+  display: inline-block;
+}
+.stThinking article {
+  margin: 10px 0 0 -18px;
+  border-left: 1px solid #8883;
+  padding-left: 17px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 411px;
+}
+.stThinking a,
+.stThinking article button {
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 12px Inter;
+  gap: 6px;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--ink);
+  background: var(--card);
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px #8882;
+}
+.stThinking a:hover,
+.stThinking article button:hover {
+  background: #8882;
+}
+.stThinking p {
+  margin: 16px 0;
+  animation: thoughtIn 0.3s both;
+}
+.stThinking p:before {
+  content: "▪";
+  color: #498aff;
+  margin-left: -22px;
+  width: 22px;
+  display: inline-block;
+}
+@keyframes thoughtIn {
+  from {
+    opacity: 0.2;
+    transform: translateY(5px);
+  }
+}
