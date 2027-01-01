@@ -1,0 +1,4569 @@
+{
+  "time": "2026-12-31T10:04:16.642Z",
+  "browser": "149.0.7827.55",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "results": [
+    {
+      "id": 1,
+      "url": "https://www.affectui.com/blocks/agent-ops-sidebar",
+      "stats": {
+        "autoTiming": true,
+        "openDelta": 0.02,
+        "centerHit": [
+          true,
+          true
+        ],
+        "tab": true,
+        "reverse": true,
+        "stateDifferences": []
+      },
+      "reference": {
+        "errors": [],
+        "moves": [
+          {
+            "label": "close/Enter",
+            "state": {
+              "focus": "Open sidebar",
+              "title": [
+                "Agents",
+                "Lead qualifier"
+              ],
+              "selected": [],
+              "expanded": [
+                "false"
+              ],
+              "switches": [
+                true,
+                false
+              ]
+            },
+            "motion": [
+              [
+                "opacity",
+                120,
+                0
+              ],
+              [
+                "background-color",
+                150,
+                0
+              ],
+              [
+                "width",
+                320,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "open/Space",
+            "state": {
+              "focus": "Close sidebar",
+              "title": [
+                "Agents",
+                "Lead qualifier"
+              ],
+              "selected": [],
+              "expanded": [
+                "true"
+              ],
+              "switches": [
+                true,
+                false
+              ]
+            },
+            "motion": [
+              [
+                "opacity",
+                200,
+                80
+              ],
+              [
+                "opacity",
+                200,
+                0
+              ],
+              [
+                "box-shadow",
+                200,
+                0
+              ],
+              [
+                "padding-bottom",
+                320,
+                0
+              ],
+              [
+                "padding-left",
+                320,
+                0
+              ],
+              [
+                "padding-right",
+                320,
+                0
+              ],
+              [
+                "padding-top",
+                320,
+                0
+              ],
+              [
+                "width",
+                320,
+                0
+              ],
+              [
+                "ui-aosb-now",
+                1600,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "switch 0/Space",
+            "state": {
+              "focus": "Lead qualifier on",
+              "title": [
+                "Agents",
+                "Lead qualifier"
+              ],
+              "selected": [],
+              "expanded": [
+                "true"
+              ],
+              "switches": [
+                false,
+                false
+              ]
+            },
+            "motion": [
+              [
+                "opacity",
+                200,
+                0
+              ],
+              [
+                "background-color",
+                200,
+                0
+              ],
+              [
+                "transform",
+                220,
+                0
+              ],
+              [
+                "filter",
+                200,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "switch 0/restore",
+            "state": {
+              "focus": "Lead qualifier on",
+              "title": [
+                "Agents",
+                "Lead qualifier"
+              ],
+              "selected": [],
+              "expanded": [
+                "true"
+              ],
+              "switches": [
+                true,
+                false
+              ]
+            },
+            "motion": [
+              [
+                "opacity",
+                200,
+                0
+              ],
+              [
+                "background-color",
+                200,
+                0
+              ],
+              [
+                "transform",
+                220,
+                0
+              ],
+              [
+                "filter",
+                200,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "switch 1/Space",
+            "state": {
+              "focus": "Invoice logger on",
+              "title": [
+                "Agents",
+                "Lead qualifier"
+              ],
+              "selected": [],
+              "expanded": [
+                "true"
+              ],
+              "switches": [
+                true,
+                true
+              ]
+            },
+            "motion": [
+              [
+                "opacity",
+                200,
+                0
+              ],
+              [
+                "background-color",
+                200,
+                0
+              ],
+              [
+                "transform",
+                220,
+                0
+              ],
+              [
+                "filter",
+                200,
+                0
+              ],
+              [
+                "ui-aosb-twinkle",
+                1200,
+                0
+              ],
+              [
+                "ui-aosb-twinkle",
+                1200,
+                240
+              ],
+              [
+                "ui-aosb-twinkle",
+                1200,
+                360
+              ]
+            ]
+          },
+          {
+            "label": "switch 1/restore",
+            "state": {
+              "focus": "Invoice logger on",
+              "title": [
+                "Agents",
+                "Lead qualifier"
+              ],
+              "selected": [],
+              "expanded": [
+                "true"
+              ],
+              "switches": [
+                true,
+                false
+              ]
+            },
+            "motion": [
+              [
+                "opacity",
+                200,
+                0
+              ],
+              [
+                "background-color",
+                200,
+                0
+              ],
+              [
+                "transform",
+                220,
+                0
+              ],
+              [
+                "filter",
+                200,
+                0
+              ],
+              [
+                "ui-aosb-twinkle",
+                1200,
+                480
+              ]
+            ]
+          },
+          {
+            "label": "hover",
+            "state": {
+              "focus": "Invoice logger on",
+              "title": [
+                "Agents",
+                "Lead qualifier"
+              ],
+              "selected": [],
+              "expanded": [
+                "true"
+              ],
+              "switches": [
+                true,
+                false
+              ]
+            },
+            "motion": [
+              [
+                "background-color",
+                150,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "leave",
+            "state": {
+              "focus": "Invoice logger on",
+              "title": [
+                "Agents",
+                "Lead qualifier"
+              ],
+              "selected": [],
+              "expanded": [
+                "true"
+              ],
+              "switches": [
+                true,
+                false
+              ]
+            },
+            "motion": [
+              [
+                "background-color",
+                150,
+                0
+              ],
+              [
+                "transform",
+                600,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "select/Enter",
+            "state": {
+              "focus": "Runs",
+              "title": [
+                "Agents",
+                "Runs"
+              ],
+              "selected": [],
+              "expanded": [
+                "true"
+              ],
+              "switches": [
+                true,
+                false
+              ]
+            },
+            "motion": [
+              [
+                "background-color",
+                150,
+                0
+              ]
+            ]
+          }
+        ],
+        "automatic": [
+          [
+            "ui-aosb-now",
+            1600,
+            0
+          ]
+        ],
+        "tab": [
+          "affectUI",
+          "Close sidebar",
+          "Find an agent /",
+          "Agents 8",
+          "Runs",
+          "Approvals 2",
+          "Schedules 5",
+          "Filter agents",
+          "Lead qualifier",
+          "Lead qualifier on",
+          "Invoice logger",
+          "Invoice logger on",
+          "chart",
+          "Settings",
+          "outside"
+        ],
+        "reverse": "Settings",
+        "open": {
+          "box": [
+            187.78,
+            43.83,
+            23.03,
+            23.03
+          ],
+          "hit": true
+        },
+        "barCount": 24,
+        "hours": [
+          {
+            "j": 0,
+            "hint": "00:00–01:00\n3 runs\nNo retries",
+            "motion": [
+              [
+                "opacity",
+                160,
+                0
+              ],
+              [
+                "opacity",
+                140,
+                0
+              ],
+              [
+                "translate",
+                180,
+                0
+              ],
+              [
+                "transform",
+                600,
+                0
+              ]
+            ]
+          },
+          {
+            "j": 1,
+            "hint": "01:00–02:00\n2 runs\nNo retries",
+            "motion": [
+              [
+                "opacity",
+                160,
+                0
+              ],
+              [
+                "left",
+                180,
+                0
+              ]
+            ]
+          },
+          {
+            "j": 2,
+            "hint": "02:00–03:00\n2 runs\nNo retries",
+            "motion": [
+              [
+                "opacity",
+                160,
+                0
+              ],
+              [
+                "left",
+                180,
+                0
+              ]
+            ]
+          },
+          {
+            "j": 3,
+            "hint": "03:00–04:00\n1 run\nNo retries",
+            "motion": [
+              [
+                "opacity",
+                160,
+                0
+              ],
+              [
+                "left",
+                180,
+                0
+              ]
+            ]
+          },
+          {
+            "j": 4,
+            "hint": "04:00–05:00\n2 runs\nNo retries",
+            "motion": [
+              [
+                "opacity",
+                160,
+                0
+              ],
+              [
+                "left",
+                180,
+                0
+              ],
+              [
+                "ui-aosb-twinkle",
+                1200,
+                0
+              ]
+            ]
+          },
+          {
+            "j": 5,
+            "hint": "05:00–06:00\n4 runs\nNo retries",
+            "motion": [
+              [
+                "ui-aosb-twinkle",
+                1200,
+                240
+              ],
+              [
+                "opacity",
+                160,
+                0
+              ],
+              [
+                "left",
+                180,
+                0
+              ],
+              [
+                "ui-aosb-twinkle",
+                1200,
+                360
+              ],
+              [
+                "ui-aosb-twinkle",
+                1200,
+                480
+              ]
+            ]
+          },
+          {
+            "j": 6,
+            "hint": "06:00–07:00\n7 runs\nNo retries",
+            "motion": [
+              [
+                "opacity",
+                160,
+                0
+              ],
+              [
+                "left",
+                180,
+                0
+              ]
+            ]
+          },
+          {
+            "j": 7,
+            "hint": "07:00–08:00\n11 runs\nNo retries",
+            "motion": [
+              [
+                "opacity",
+                160,
+                0
+              ],
+              [
+                "left",
+                180,
+                0
+              ]
+            ]
+          },
+          {
+            "j": 8,
+            "hint": "08:00–09:00\n15 runs\nNo retries",
+            "motion": [
+              [
+                "opacity",
+                160,
+                0
+              ],
+              [
+                "left",
+                180,
+                0
+              ]
+            ]
+          },
+          {
+            "j": 9,
+            "hint": "09:00–10:00\n17 runs\nWith retries",
+            "motion": [
+              [
+                "opacity",
+                160,
+                0
+              ],
+              [
+                "left",
+                180,
+                0
+              ],
+              [
+                "transform",
+                600,
+                0
+              ]
+            ]
+          },
+          {
+            "j": 10,
+            "hint": "10:00–11:00\n16 runs\nNo retries",
+            "motion": [
+              [
+                "opacity",
+                160,
+                0
+              ],
+              [
+                "left",
+                180,
+                0
+              ]
+            ]
+          },
+          {
+            "j": 11,
+            "hint": "11:00–12:00\n14 runs\nNo retries",
+            "motion": [
+              [
+                "opacity",
+                160,
+                0
+              ],
+              [
+                "left",
+                180,
+                0
+              ]
+            ]
+          },
+          {
+            "j": 12,
+            "hint": "12:00–13:00\n17 runs\nNo retries",
+            "motion": [
+              [
+                "opacity",
+                160,
+                0
+              ],
+              [
+                "left",
+                180,
+                0
+              ]
+            ]
+          },
+          {
+            "j": 13,
+            "hint": "13:00–14:00\n19 runs\nNo retries",
+            "motion": [
+              [
+                "opacity",
+                160,
+                0
+              ],
+              [
+                "left",
+                180,
+                0
+              ],
+              [
+                "ui-aosb-twinkle",
+                1200,
+                0
+              ]
+            ]
+          },
+          {
+            "j": 14,
+            "hint": "14:00–15:00\n18 runs\nNo retries",
+            "motion": [
+              [
+                "ui-aosb-twinkle",
+                1200,
+                240
+              ],
+              [
+                "opacity",
+                160,
+                0
+              ],
+              [
+                "left",
+                180,
+                0
+              ],
+              [
+                "ui-aosb-twinkle",
+                1200,
+                360
+              ],
+              [
+                "ui-aosb-twinkle",
+                1200,
+                480
+              ]
+            ]
+          },
+          {
+            "j": 15,
+            "hint": "15:00–16:00\n16 runs\nNo retries",
+            "motion": [
+              [
+                "opacity",
+                160,
+                0
+              ],
+              [
+                "left",
+                180,
+                0
+              ]
+            ]
+          },
+          {
+            "j": 16,
+            "hint": "16:00–17:00\n14 runs\nNo retries",
+            "motion": [
+              [
+                "opacity",
+                160,
+                0
+              ],
+              [
+                "left",
+                180,
+                0
+              ]
+            ]
+          },
+          {
+            "j": 17,
+            "hint": "17:00–18:00\n12 runs\nNo retries",
+            "motion": [
+              [
+                "opacity",
+                160,
+                0
+              ],
+              [
+                "left",
+                180,
+                0
+              ]
+            ]
+          },
+          {
+            "j": 18,
+            "hint": "18:00–19:00\n10 runs\nNo retries",
+            "motion": [
+              [
+                "opacity",
+                160,
+                0
+              ],
+              [
+                "left",
+                180,
+                0
+              ],
+              [
+                "transform",
+                600,
+                0
+              ]
+            ]
+          },
+          {
+            "j": 19,
+            "hint": "19:00–20:00\n8 runs\nNo retries",
+            "motion": [
+              [
+                "opacity",
+                160,
+                0
+              ],
+              [
+                "left",
+                180,
+                0
+              ]
+            ]
+          },
+          {
+            "j": 20,
+            "hint": "20:00–21:00\n6 runs\nNo retries",
+            "motion": [
+              [
+                "opacity",
+                160,
+                0
+              ],
+              [
+                "left",
+                180,
+                0
+              ]
+            ]
+          },
+          {
+            "j": 21,
+            "hint": "21:00–22:00\n5 runs\nNo retries",
+            "motion": [
+              [
+                "opacity",
+                160,
+                0
+              ],
+              [
+                "left",
+                180,
+                0
+              ]
+            ]
+          },
+          {
+            "j": 22,
+            "hint": "22:00–23:00\n4 runs\nNo retries",
+            "motion": [
+              [
+                "ui-aosb-twinkle",
+                1200,
+                0
+              ],
+              [
+                "opacity",
+                160,
+                0
+              ],
+              [
+                "left",
+                180,
+                0
+              ],
+              [
+                "ui-aosb-twinkle",
+                1200,
+                240
+              ]
+            ]
+          },
+          {
+            "j": 23,
+            "hint": "23:00–00:00 · now\n6 runs\nNo retries",
+            "motion": [
+              [
+                "opacity",
+                160,
+                0
+              ],
+              [
+                "left",
+                180,
+                0
+              ],
+              [
+                "ui-aosb-twinkle",
+                1200,
+                360
+              ],
+              [
+                "ui-aosb-twinkle",
+                1200,
+                480
+              ]
+            ]
+          }
+        ],
+        "keys": [
+          [
+            "ArrowLeft",
+            "22:00–23:00\n4 runs\nNo retries"
+          ],
+          [
+            "Home",
+            "00:00–01:00\n3 runs\nNo retries"
+          ],
+          [
+            "ArrowLeft",
+            "00:00–01:00\n3 runs\nNo retries"
+          ],
+          [
+            "ArrowRight",
+            "01:00–02:00\n2 runs\nNo retries"
+          ],
+          [
+            "End",
+            "23:00–00:00 · now\n3 runs\nNo retries"
+          ],
+          [
+            "ArrowRight",
+            "23:00–00:00 · now\n3 runs\nNo retries"
+          ],
+          [
+            "Escape",
+            ""
+          ]
+        ],
+        "afterExit": ""
+      },
+      "local": {
+        "errors": [],
+        "moves": [
+          {
+            "label": "close/Enter",
+            "state": {
+              "focus": "Open sidebar",
+              "title": [
+                "Agents",
+                "Lead qualifier"
+              ],
+              "selected": [],
+              "expanded": [
+                "false"
+              ],
+              "switches": [
+                true,
+                false
+              ]
+            },
+            "motion": [
+              [
+                "opacity",
+                120,
+                0
+              ],
+              [
+                "visibility",
+                0,
+                120
+              ],
+              [
+                "width",
+                320,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "open/Space",
+            "state": {
+              "focus": "Close sidebar",
+              "title": [
+                "Agents",
+                "Lead qualifier"
+              ],
+              "selected": [],
+              "expanded": [
+                "true"
+              ],
+              "switches": [
+                true,
+                false
+              ]
+            },
+            "motion": [
+              [
+                "transform",
+                96.04439298976847,
+                0
+              ],
+              [
+                "opacity",
+                160,
+                0
+              ],
+              [
+                "width",
+                320,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "switch 0/Space",
+            "state": {
+              "focus": "Lead qualifier on",
+              "title": [
+                "Agents",
+                "Lead qualifier"
+              ],
+              "selected": [],
+              "expanded": [
+                "true"
+              ],
+              "switches": [
+                false,
+                false
+              ]
+            },
+            "motion": [
+              [
+                "background-color",
+                180,
+                0
+              ],
+              [
+                "transform",
+                180,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "switch 0/restore",
+            "state": {
+              "focus": "Lead qualifier on",
+              "title": [
+                "Agents",
+                "Lead qualifier"
+              ],
+              "selected": [],
+              "expanded": [
+                "true"
+              ],
+              "switches": [
+                true,
+                false
+              ]
+            },
+            "motion": [
+              [
+                "background-color",
+                180,
+                0
+              ],
+              [
+                "transform",
+                180,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "switch 1/Space",
+            "state": {
+              "focus": "Invoice logger on",
+              "title": [
+                "Agents",
+                "Lead qualifier"
+              ],
+              "selected": [],
+              "expanded": [
+                "true"
+              ],
+              "switches": [
+                true,
+                true
+              ]
+            },
+            "motion": [
+              [
+                "background-color",
+                180,
+                0
+              ],
+              [
+                "transform",
+                180,
+                0
+              ],
+              [
+                "railTwinkle",
+                1200,
+                80
+              ],
+              [
+                "railTwinkle",
+                1200,
+                160
+              ],
+              [
+                "railTwinkle",
+                1200,
+                240
+              ]
+            ]
+          },
+          {
+            "label": "switch 1/restore",
+            "state": {
+              "focus": "Invoice logger on",
+              "title": [
+                "Agents",
+                "Lead qualifier"
+              ],
+              "selected": [],
+              "expanded": [
+                "true"
+              ],
+              "switches": [
+                true,
+                false
+              ]
+            },
+            "motion": [
+              [
+                "background-color",
+                180,
+                0
+              ],
+              [
+                "transform",
+                180,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "hover",
+            "state": {
+              "focus": "Invoice logger on",
+              "title": [
+                "Agents",
+                "Lead qualifier"
+              ],
+              "selected": [],
+              "expanded": [
+                "true"
+              ],
+              "switches": [
+                true,
+                false
+              ]
+            },
+            "motion": [
+              [
+                "background-color",
+                150,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "leave",
+            "state": {
+              "focus": "Invoice logger on",
+              "title": [
+                "Agents",
+                "Lead qualifier"
+              ],
+              "selected": [],
+              "expanded": [
+                "true"
+              ],
+              "switches": [
+                true,
+                false
+              ]
+            },
+            "motion": [
+              [
+                "background-color",
+                150,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "select/Enter",
+            "state": {
+              "focus": "Runs",
+              "title": [
+                "Agents",
+                "Runs"
+              ],
+              "selected": [],
+              "expanded": [
+                "true"
+              ],
+              "switches": [
+                true,
+                false
+              ]
+            },
+            "motion": [
+              [
+                "background-color",
+                150,
+                0
+              ],
+              [
+                "border-bottom-color",
+                150,
+                0
+              ],
+              [
+                "border-left-color",
+                150,
+                0
+              ],
+              [
+                "border-right-color",
+                150,
+                0
+              ],
+              [
+                "border-top-color",
+                150,
+                0
+              ]
+            ]
+          }
+        ],
+        "automatic": [
+          [
+            "railCurrent",
+            1600,
+            0
+          ]
+        ],
+        "tab": [
+          "affectUI",
+          "Close sidebar",
+          "Find an agent /",
+          "Agents 8",
+          "Runs",
+          "Approvals 2",
+          "Schedules 5",
+          "Filter agents",
+          "Lead qualifier",
+          "Lead qualifier on",
+          "Invoice logger",
+          "Invoice logger on",
+          "chart",
+          "Settings",
+          "outside"
+        ],
+        "reverse": "Settings",
+        "open": {
+          "box": [
+            187.8,
+            43.84,
+            23.04,
+            23.04
+          ],
+          "hit": true
+        },
+        "barCount": 24,
+        "hours": [
+          {
+            "j": 0,
+            "hint": "00:00–01:00\n3 runs\nNo retries",
+            "motion": [
+              [
+                "left",
+                180,
+                0
+              ],
+              [
+                "opacity",
+                140,
+                0
+              ],
+              [
+                "translate",
+                180,
+                0
+              ],
+              [
+                "opacity",
+                160,
+                0
+              ],
+              [
+                "railCurrent",
+                1600,
+                0
+              ]
+            ]
+          },
+          {
+            "j": 1,
+            "hint": "01:00–02:00\n2 runs\nNo retries",
+            "motion": [
+              [
+                "left",
+                180,
+                0
+              ],
+              [
+                "opacity",
+                160,
+                0
+              ]
+            ]
+          },
+          {
+            "j": 2,
+            "hint": "02:00–03:00\n2 runs\nNo retries",
+            "motion": [
+              [
+                "left",
+                180,
+                0
+              ],
+              [
+                "opacity",
+                160,
+                0
+              ]
+            ]
+          },
+          {
+            "j": 3,
+            "hint": "03:00–04:00\n1 run\nNo retries",
+            "motion": [
+              [
+                "left",
+                180,
+                0
+              ],
+              [
+                "opacity",
+                160,
+                0
+              ]
+            ]
+          },
+          {
+            "j": 4,
+            "hint": "04:00–05:00\n2 runs\nNo retries",
+            "motion": [
+              [
+                "height",
+                600,
+                0
+              ],
+              [
+                "left",
+                180,
+                0
+              ],
+              [
+                "opacity",
+                160,
+                0
+              ]
+            ]
+          },
+          {
+            "j": 5,
+            "hint": "05:00–06:00\n4 runs\nNo retries",
+            "motion": [
+              [
+                "left",
+                180,
+                0
+              ],
+              [
+                "opacity",
+                160,
+                0
+              ]
+            ]
+          },
+          {
+            "j": 6,
+            "hint": "06:00–07:00\n7 runs\nNo retries",
+            "motion": [
+              [
+                "left",
+                180,
+                0
+              ],
+              [
+                "opacity",
+                160,
+                0
+              ]
+            ]
+          },
+          {
+            "j": 7,
+            "hint": "07:00–08:00\n11 runs\nNo retries",
+            "motion": [
+              [
+                "left",
+                180,
+                0
+              ],
+              [
+                "opacity",
+                160,
+                0
+              ]
+            ]
+          },
+          {
+            "j": 8,
+            "hint": "08:00–09:00\n15 runs\nNo retries",
+            "motion": [
+              [
+                "left",
+                180,
+                0
+              ],
+              [
+                "opacity",
+                160,
+                0
+              ]
+            ]
+          },
+          {
+            "j": 9,
+            "hint": "09:00–10:00\n17 runs\nWith retries",
+            "motion": [
+              [
+                "left",
+                180,
+                0
+              ],
+              [
+                "opacity",
+                160,
+                0
+              ]
+            ]
+          },
+          {
+            "j": 10,
+            "hint": "10:00–11:00\n16 runs\nNo retries",
+            "motion": [
+              [
+                "left",
+                180,
+                0
+              ],
+              [
+                "opacity",
+                160,
+                0
+              ]
+            ]
+          },
+          {
+            "j": 11,
+            "hint": "11:00–12:00\n14 runs\nNo retries",
+            "motion": [
+              [
+                "left",
+                180,
+                0
+              ],
+              [
+                "opacity",
+                160,
+                0
+              ]
+            ]
+          },
+          {
+            "j": 12,
+            "hint": "12:00–13:00\n17 runs\nNo retries",
+            "motion": [
+              [
+                "left",
+                180,
+                0
+              ],
+              [
+                "opacity",
+                160,
+                0
+              ],
+              [
+                "height",
+                600,
+                0
+              ]
+            ]
+          },
+          {
+            "j": 13,
+            "hint": "13:00–14:00\n19 runs\nNo retries",
+            "motion": [
+              [
+                "left",
+                180,
+                0
+              ],
+              [
+                "opacity",
+                160,
+                0
+              ]
+            ]
+          },
+          {
+            "j": 14,
+            "hint": "14:00–15:00\n18 runs\nNo retries",
+            "motion": [
+              [
+                "left",
+                180,
+                0
+              ],
+              [
+                "opacity",
+                160,
+                0
+              ]
+            ]
+          },
+          {
+            "j": 15,
+            "hint": "15:00–16:00\n16 runs\nNo retries",
+            "motion": [
+              [
+                "left",
+                180,
+                0
+              ],
+              [
+                "opacity",
+                160,
+                0
+              ]
+            ]
+          },
+          {
+            "j": 16,
+            "hint": "16:00–17:00\n14 runs\nNo retries",
+            "motion": [
+              [
+                "left",
+                180,
+                0
+              ],
+              [
+                "opacity",
+                160,
+                0
+              ]
+            ]
+          },
+          {
+            "j": 17,
+            "hint": "17:00–18:00\n12 runs\nNo retries",
+            "motion": [
+              [
+                "left",
+                180,
+                0
+              ],
+              [
+                "opacity",
+                160,
+                0
+              ]
+            ]
+          },
+          {
+            "j": 18,
+            "hint": "18:00–19:00\n10 runs\nNo retries",
+            "motion": [
+              [
+                "left",
+                180,
+                0
+              ],
+              [
+                "opacity",
+                160,
+                0
+              ]
+            ]
+          },
+          {
+            "j": 19,
+            "hint": "19:00–20:00\n8 runs\nNo retries",
+            "motion": [
+              [
+                "left",
+                180,
+                0
+              ],
+              [
+                "opacity",
+                160,
+                0
+              ]
+            ]
+          },
+          {
+            "j": 20,
+            "hint": "20:00–21:00\n6 runs\nNo retries",
+            "motion": [
+              [
+                "left",
+                180,
+                0
+              ],
+              [
+                "opacity",
+                160,
+                0
+              ],
+              [
+                "height",
+                600,
+                0
+              ]
+            ]
+          },
+          {
+            "j": 21,
+            "hint": "21:00–22:00\n5 runs\nNo retries",
+            "motion": [
+              [
+                "left",
+                180,
+                0
+              ],
+              [
+                "opacity",
+                160,
+                0
+              ]
+            ]
+          },
+          {
+            "j": 22,
+            "hint": "22:00–23:00\n4 runs\nNo retries",
+            "motion": [
+              [
+                "left",
+                180,
+                0
+              ],
+              [
+                "opacity",
+                160,
+                0
+              ]
+            ]
+          },
+          {
+            "j": 23,
+            "hint": "23:00–00:00 · now\n6 runs\nNo retries",
+            "motion": [
+              [
+                "left",
+                180,
+                0
+              ],
+              [
+                "opacity",
+                160,
+                0
+              ],
+              [
+                "railCurrent",
+                1600,
+                0
+              ]
+            ]
+          }
+        ],
+        "keys": [
+          [
+            "ArrowLeft",
+            "22:00–23:00\n4 runs\nNo retries"
+          ],
+          [
+            "Home",
+            "00:00–01:00\n3 runs\nNo retries"
+          ],
+          [
+            "ArrowLeft",
+            "00:00–01:00\n3 runs\nNo retries"
+          ],
+          [
+            "ArrowRight",
+            "01:00–02:00\n2 runs\nNo retries"
+          ],
+          [
+            "End",
+            "23:00–00:00 · now\n3 runs\nNo retries"
+          ],
+          [
+            "ArrowRight",
+            "23:00–00:00 · now\n3 runs\nNo retries"
+          ],
+          [
+            "Escape",
+            ""
+          ]
+        ],
+        "afterExit": ""
+      }
+    },
+    {
+      "id": 4,
+      "url": "https://www.affectui.com/blocks/automation-sidebar",
+      "stats": {
+        "autoTiming": true,
+        "openDelta": 0.03,
+        "centerHit": [
+          true,
+          true
+        ],
+        "tab": true,
+        "reverse": true,
+        "stateDifferences": []
+      },
+      "reference": {
+        "errors": [],
+        "moves": [
+          {
+            "label": "close/Enter",
+            "state": {
+              "focus": "Open sidebar",
+              "title": [
+                "Workflows",
+                "New lead to HubSpot"
+              ],
+              "selected": [],
+              "expanded": [
+                "false"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "opacity",
+                120,
+                0
+              ],
+              [
+                "visibility",
+                0,
+                120
+              ],
+              [
+                "height",
+                320,
+                0
+              ],
+              [
+                "opacity",
+                160,
+                0
+              ],
+              [
+                "width",
+                320,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "open/Space",
+            "state": {
+              "focus": "Close sidebar",
+              "title": [
+                "Workflows",
+                "New lead to HubSpot"
+              ],
+              "selected": [],
+              "expanded": [
+                "true"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "opacity",
+                200,
+                80
+              ],
+              [
+                "height",
+                320,
+                0
+              ],
+              [
+                "opacity",
+                160,
+                0
+              ],
+              [
+                "width",
+                320,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "hover",
+            "state": {
+              "focus": "Close sidebar",
+              "title": [
+                "Workflows",
+                "New lead to HubSpot"
+              ],
+              "selected": [],
+              "expanded": [
+                "true"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "background-color",
+                150,
+                0
+              ],
+              [
+                "color",
+                150,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "leave",
+            "state": {
+              "focus": "Close sidebar",
+              "title": [
+                "Workflows",
+                "New lead to HubSpot"
+              ],
+              "selected": [],
+              "expanded": [
+                "true"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "background-color",
+                150,
+                0
+              ],
+              [
+                "color",
+                150,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "select/Enter",
+            "state": {
+              "focus": "Home",
+              "title": [
+                "Automations",
+                "Home"
+              ],
+              "selected": [],
+              "expanded": [
+                "true"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "background-color",
+                150,
+                0
+              ],
+              [
+                "color",
+                150,
+                0
+              ]
+            ]
+          }
+        ],
+        "automatic": [
+          [
+            "ui-amsb-ping",
+            1800,
+            0
+          ],
+          [
+            "ui-amsb-breathe",
+            1200,
+            0
+          ],
+          [
+            "ui-amsb-twinkle",
+            1200,
+            80
+          ],
+          [
+            "ui-amsb-twinkle",
+            1200,
+            240
+          ],
+          [
+            "ui-amsb-twinkle",
+            1200,
+            160
+          ],
+          [
+            "ui-amsb-twinkle",
+            1200,
+            240
+          ],
+          [
+            "ui-amsb-twinkle",
+            1200,
+            320
+          ],
+          [
+            "ui-amsb-breathe",
+            1200,
+            0
+          ]
+        ],
+        "tab": [
+          "affectUI, Pro. Switch workspace",
+          "Close sidebar",
+          "New workflow",
+          "Search",
+          "Home",
+          "Workflows 12",
+          "Runs, running now, 2",
+          "Connections 9",
+          "Templates",
+          "Add workflow",
+          "New lead to HubSpot. Last runs: 6 succeeded, 1 failed, 1 running",
+          "Triage support emails. Last runs: 7 succeeded, 1 running",
+          "Stripe refunds to Slack. Last runs: 7 succeeded, 1 skipped",
+          "Weekly digest to Notion. Last runs: 5 succeeded, 2 failed, 1 skipped",
+          "Invoice sync. paused",
+          "Upgrade",
+          "Settings",
+          "outside"
+        ],
+        "reverse": "Settings",
+        "open": {
+          "box": [
+            186.34,
+            43.81,
+            20.16,
+            20.16
+          ],
+          "hit": true
+        }
+      },
+      "local": {
+        "errors": [],
+        "moves": [
+          {
+            "label": "close/Enter",
+            "state": {
+              "focus": "Open sidebar",
+              "title": [
+                "Workflows",
+                "New lead to HubSpot"
+              ],
+              "selected": [],
+              "expanded": [
+                "false"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "opacity",
+                120,
+                0
+              ],
+              [
+                "visibility",
+                0,
+                120
+              ],
+              [
+                "width",
+                320,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "open/Space",
+            "state": {
+              "focus": "Close sidebar",
+              "title": [
+                "Workflows",
+                "New lead to HubSpot"
+              ],
+              "selected": [],
+              "expanded": [
+                "true"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "opacity",
+                160,
+                0
+              ],
+              [
+                "width",
+                320,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "hover",
+            "state": {
+              "focus": "Close sidebar",
+              "title": [
+                "Workflows",
+                "New lead to HubSpot"
+              ],
+              "selected": [],
+              "expanded": [
+                "true"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "background-color",
+                150,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "leave",
+            "state": {
+              "focus": "Close sidebar",
+              "title": [
+                "Workflows",
+                "New lead to HubSpot"
+              ],
+              "selected": [],
+              "expanded": [
+                "true"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "background-color",
+                150,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "select/Enter",
+            "state": {
+              "focus": "Home",
+              "title": [
+                "Automations",
+                "Home"
+              ],
+              "selected": [],
+              "expanded": [
+                "true"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "background-color",
+                150,
+                0
+              ]
+            ]
+          }
+        ],
+        "automatic": [
+          [
+            "railPulse",
+            1800,
+            0
+          ],
+          [
+            "railBreath",
+            1200,
+            0
+          ],
+          [
+            "railTwinkle",
+            1200,
+            80
+          ],
+          [
+            "railTwinkle",
+            1200,
+            240
+          ],
+          [
+            "railTwinkle",
+            1200,
+            160
+          ],
+          [
+            "railTwinkle",
+            1200,
+            240
+          ],
+          [
+            "railTwinkle",
+            1200,
+            320
+          ],
+          [
+            "railBreath",
+            1200,
+            0
+          ]
+        ],
+        "tab": [
+          "affectUI, Pro. Switch workspace",
+          "Close sidebar",
+          "New workflow",
+          "Search",
+          "Home",
+          "Workflows 12",
+          "Runs, running now, 2",
+          "Connections 9",
+          "Templates",
+          "Add workflow",
+          "New lead to HubSpot. Last runs: 6 succeeded, 1 failed, 1 running",
+          "Triage support emails. Last runs: 7 succeeded, 1 running",
+          "Stripe refunds to Slack. Last runs: 7 succeeded, 1 skipped",
+          "Weekly digest to Notion. Last runs: 5 succeeded, 2 failed, 1 skipped",
+          "Invoice sync. paused",
+          "Upgrade",
+          "Settings",
+          "outside"
+        ],
+        "reverse": "Settings",
+        "open": {
+          "box": [
+            186.36,
+            43.84,
+            20.16,
+            20.16
+          ],
+          "hit": true
+        }
+      }
+    },
+    {
+      "id": 12,
+      "url": "https://www.affectui.com/blocks/platform-sidebar",
+      "stats": {
+        "autoTiming": true,
+        "openDelta": 0.01,
+        "centerHit": [
+          true,
+          true
+        ],
+        "tab": true,
+        "reverse": true,
+        "stateDifferences": []
+      },
+      "reference": {
+        "errors": [],
+        "moves": [
+          {
+            "label": "close/Enter",
+            "state": {
+              "focus": "Open sidebar",
+              "title": [
+                "Environments",
+                "Production"
+              ],
+              "selected": [
+                "Home"
+              ],
+              "expanded": [
+                "false"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "opacity",
+                120,
+                0
+              ],
+              [
+                "height",
+                320,
+                0
+              ],
+              [
+                "opacity",
+                160,
+                0
+              ],
+              [
+                "background-color",
+                200,
+                0
+              ],
+              [
+                "box-shadow",
+                200,
+                0
+              ],
+              [
+                "padding-left",
+                320,
+                0
+              ],
+              [
+                "padding-right",
+                320,
+                0
+              ],
+              [
+                "width",
+                320,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "open/Space",
+            "state": {
+              "focus": "Close sidebar",
+              "title": [
+                "Environments",
+                "Production"
+              ],
+              "selected": [
+                "Home"
+              ],
+              "expanded": [
+                "true"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "opacity",
+                200,
+                80
+              ],
+              [
+                "opacity",
+                200,
+                0
+              ],
+              [
+                "height",
+                320,
+                0
+              ],
+              [
+                "opacity",
+                160,
+                0
+              ],
+              [
+                "background-color",
+                200,
+                0
+              ],
+              [
+                "box-shadow",
+                200,
+                0
+              ],
+              [
+                "padding-left",
+                320,
+                0
+              ],
+              [
+                "padding-right",
+                320,
+                0
+              ],
+              [
+                "width",
+                320,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "Ask/Right",
+            "state": {
+              "focus": "Ask",
+              "title": [
+                "Ask",
+                "Production"
+              ],
+              "selected": [
+                "Ask"
+              ],
+              "expanded": [
+                "true"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "transform",
+                380,
+                0
+              ],
+              [
+                "color",
+                200,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "Home/Left",
+            "state": {
+              "focus": "Home",
+              "title": [
+                "Environments",
+                "Production"
+              ],
+              "selected": [
+                "Home"
+              ],
+              "expanded": [
+                "true"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "transform",
+                380,
+                0
+              ],
+              [
+                "color",
+                200,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "hover",
+            "state": {
+              "focus": "Home",
+              "title": [
+                "Environments",
+                "Production"
+              ],
+              "selected": [
+                "Home"
+              ],
+              "expanded": [
+                "true"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "background-color",
+                150,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "leave",
+            "state": {
+              "focus": "Home",
+              "title": [
+                "Environments",
+                "Production"
+              ],
+              "selected": [
+                "Home"
+              ],
+              "expanded": [
+                "true"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "background-color",
+                150,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "select/Enter",
+            "state": {
+              "focus": "Deployments 1",
+              "title": [
+                "Environments",
+                "Deployments"
+              ],
+              "selected": [
+                "Home"
+              ],
+              "expanded": [
+                "true"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "background-color",
+                150,
+                0
+              ]
+            ]
+          }
+        ],
+        "automatic": [
+          [
+            "ui-pfsb-ping",
+            2000,
+            0
+          ],
+          [
+            "ui-pfsb-spin",
+            800,
+            0
+          ]
+        ],
+        "tab": [
+          "affectUI",
+          "Notifications, 3 unread",
+          "Search",
+          "Close sidebar",
+          "Home",
+          "Models 12",
+          "Knowledge bases 6",
+          "Deployments 1",
+          "Agents 4",
+          "Usage & billing",
+          "New environment",
+          "Production v2.4 Live",
+          "Staging Deploying",
+          "Private cloud",
+          "Sandbox",
+          "GPU hours Dec 62%",
+          "Documentation",
+          "Support",
+          "Account menu",
+          "outside"
+        ],
+        "reverse": "Account menu",
+        "open": {
+          "box": [
+            182.03,
+            36.63,
+            23.03,
+            23.03
+          ],
+          "hit": true
+        }
+      },
+      "local": {
+        "errors": [],
+        "moves": [
+          {
+            "label": "close/Enter",
+            "state": {
+              "focus": "Open sidebar",
+              "title": [
+                "Environments",
+                "Production"
+              ],
+              "selected": [
+                "Home"
+              ],
+              "expanded": [
+                "false"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "opacity",
+                120,
+                0
+              ],
+              [
+                "visibility",
+                0,
+                120
+              ],
+              [
+                "width",
+                320,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "open/Space",
+            "state": {
+              "focus": "Close sidebar",
+              "title": [
+                "Environments",
+                "Production"
+              ],
+              "selected": [
+                "Home"
+              ],
+              "expanded": [
+                "true"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "opacity",
+                160,
+                0
+              ],
+              [
+                "width",
+                320,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "Ask/Right",
+            "state": {
+              "focus": "Ask",
+              "title": [
+                "Ask",
+                "Production"
+              ],
+              "selected": [
+                "Ask"
+              ],
+              "expanded": [
+                "true"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "color",
+                200,
+                0
+              ],
+              [
+                "transform",
+                380,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "Home/Left",
+            "state": {
+              "focus": "Home",
+              "title": [
+                "Environments",
+                "Production"
+              ],
+              "selected": [
+                "Home"
+              ],
+              "expanded": [
+                "true"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "color",
+                200,
+                0
+              ],
+              [
+                "transform",
+                380,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "hover",
+            "state": {
+              "focus": "Home",
+              "title": [
+                "Environments",
+                "Production"
+              ],
+              "selected": [
+                "Home"
+              ],
+              "expanded": [
+                "true"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "background-color",
+                150,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "leave",
+            "state": {
+              "focus": "Home",
+              "title": [
+                "Environments",
+                "Production"
+              ],
+              "selected": [
+                "Home"
+              ],
+              "expanded": [
+                "true"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "background-color",
+                150,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "select/Enter",
+            "state": {
+              "focus": "Deployments 1",
+              "title": [
+                "Environments",
+                "Deployments"
+              ],
+              "selected": [
+                "Home"
+              ],
+              "expanded": [
+                "true"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "background-color",
+                150,
+                0
+              ]
+            ]
+          }
+        ],
+        "automatic": [
+          [
+            "railPulse",
+            2000,
+            0
+          ],
+          [
+            "railSpin",
+            800,
+            0
+          ]
+        ],
+        "tab": [
+          "affectUI",
+          "Notifications, 3 unread",
+          "Search",
+          "Close sidebar",
+          "Home",
+          "Models 12",
+          "Knowledge bases 6",
+          "Deployments 1",
+          "Agents 4",
+          "Usage & billing",
+          "New environment",
+          "Production v2.4 Live",
+          "Staging Deploying",
+          "Private cloud",
+          "Sandbox",
+          "GPU hours Dec 62%",
+          "Documentation",
+          "Support",
+          "Account menu",
+          "outside"
+        ],
+        "reverse": "Account menu",
+        "open": {
+          "box": [
+            182.04,
+            36.64,
+            23.04,
+            23.04
+          ],
+          "hit": true
+        }
+      }
+    },
+    {
+      "id": 14,
+      "url": "https://www.affectui.com/blocks/research-sidebar",
+      "stats": {
+        "autoTiming": true,
+        "openDelta": 0.02,
+        "centerHit": [
+          true,
+          true
+        ],
+        "tab": true,
+        "reverse": true,
+        "stateDifferences": []
+      },
+      "reference": {
+        "errors": [],
+        "moves": [
+          {
+            "label": "close/Enter",
+            "state": {
+              "focus": "Open sidebar",
+              "title": [
+                "Urban mobility",
+                "Interview notes"
+              ],
+              "selected": [],
+              "expanded": [
+                "false",
+                "true"
+              ],
+              "switches": [
+                true
+              ]
+            },
+            "motion": [
+              [
+                "opacity",
+                120,
+                0
+              ],
+              [
+                "height",
+                320,
+                0
+              ],
+              [
+                "margin-left",
+                320,
+                0
+              ],
+              [
+                "opacity",
+                160,
+                0
+              ],
+              [
+                "width",
+                320,
+                0
+              ],
+              [
+                "opacity",
+                200,
+                0
+              ],
+              [
+                "grid-template-rows",
+                260,
+                0
+              ],
+              [
+                "background-color",
+                200,
+                0
+              ],
+              [
+                "box-shadow",
+                200,
+                0
+              ],
+              [
+                "padding-bottom",
+                320,
+                0
+              ],
+              [
+                "padding-left",
+                320,
+                0
+              ],
+              [
+                "padding-right",
+                320,
+                0
+              ],
+              [
+                "padding-top",
+                320,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "open/Space",
+            "state": {
+              "focus": "Close sidebar",
+              "title": [
+                "Urban mobility",
+                "Interview notes"
+              ],
+              "selected": [],
+              "expanded": [
+                "true",
+                "true"
+              ],
+              "switches": [
+                true
+              ]
+            },
+            "motion": [
+              [
+                "opacity",
+                200,
+                80
+              ],
+              [
+                "height",
+                320,
+                0
+              ],
+              [
+                "margin-left",
+                320,
+                0
+              ],
+              [
+                "opacity",
+                160,
+                0
+              ],
+              [
+                "width",
+                320,
+                0
+              ],
+              [
+                "opacity",
+                200,
+                0
+              ],
+              [
+                "grid-template-rows",
+                260,
+                0
+              ],
+              [
+                "background-color",
+                200,
+                0
+              ],
+              [
+                "box-shadow",
+                200,
+                0
+              ],
+              [
+                "padding-bottom",
+                320,
+                0
+              ],
+              [
+                "padding-left",
+                320,
+                0
+              ],
+              [
+                "padding-right",
+                320,
+                0
+              ],
+              [
+                "padding-top",
+                320,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "switch 0/Space",
+            "state": {
+              "focus": "research switch",
+              "title": [
+                "Urban mobility",
+                "Interview notes"
+              ],
+              "selected": [],
+              "expanded": [
+                "true",
+                "true"
+              ],
+              "switches": [
+                false
+              ]
+            },
+            "motion": [
+              [
+                "background-color",
+                200,
+                0
+              ],
+              [
+                "transform",
+                220,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "switch 0/restore",
+            "state": {
+              "focus": "research switch",
+              "title": [
+                "Urban mobility",
+                "Interview notes"
+              ],
+              "selected": [],
+              "expanded": [
+                "true",
+                "true"
+              ],
+              "switches": [
+                true
+              ]
+            },
+            "motion": [
+              [
+                "background-color",
+                200,
+                0
+              ],
+              [
+                "transform",
+                220,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "Urban mobility/Space",
+            "state": {
+              "focus": "Urban mobility",
+              "title": [
+                "Urban mobility",
+                "Interview notes"
+              ],
+              "selected": [],
+              "expanded": [
+                "true",
+                "false"
+              ],
+              "switches": [
+                true
+              ]
+            },
+            "motion": [
+              [
+                "transform",
+                240,
+                0
+              ],
+              [
+                "grid-template-rows",
+                260,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "Urban mobility/restore",
+            "state": {
+              "focus": "Urban mobility",
+              "title": [
+                "Urban mobility",
+                "Interview notes"
+              ],
+              "selected": [],
+              "expanded": [
+                "true",
+                "true"
+              ],
+              "switches": [
+                true
+              ]
+            },
+            "motion": [
+              [
+                "transform",
+                240,
+                0
+              ],
+              [
+                "grid-template-rows",
+                260,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "hover",
+            "state": {
+              "focus": "Urban mobility",
+              "title": [
+                "Urban mobility",
+                "Interview notes"
+              ],
+              "selected": [],
+              "expanded": [
+                "true",
+                "true"
+              ],
+              "switches": [
+                true
+              ]
+            },
+            "motion": [
+              [
+                "background-color",
+                150,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "leave",
+            "state": {
+              "focus": "Urban mobility",
+              "title": [
+                "Urban mobility",
+                "Interview notes"
+              ],
+              "selected": [],
+              "expanded": [
+                "true",
+                "true"
+              ],
+              "switches": [
+                true
+              ]
+            },
+            "motion": [
+              [
+                "background-color",
+                150,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "select/Enter",
+            "state": {
+              "focus": "Evidence board 27",
+              "title": [
+                "Urban mobility",
+                "Evidence board"
+              ],
+              "selected": [],
+              "expanded": [
+                "true",
+                "true"
+              ],
+              "switches": [
+                true
+              ]
+            },
+            "motion": [
+              [
+                "background-color",
+                150,
+                0
+              ]
+            ]
+          }
+        ],
+        "automatic": [],
+        "tab": [
+          "Close sidebar",
+          "Start a brief ⌘ N",
+          "Search",
+          "Sources 126",
+          "Projects",
+          "New project",
+          "Alerts 2",
+          "Urban mobility",
+          "Interview notes 12",
+          "Evidence board 27",
+          "Survey results 4",
+          "Ask this project ⌘ J",
+          "All research",
+          "Bike lanes and local shops 8m",
+          "Congestion charge, year one 2h",
+          "Night bus demand 1d",
+          "Parking fees and footfall 3d",
+          "School streets pilot 1w",
+          "126 sources",
+          "Scout 2",
+          "research switch",
+          "Nora Lind Policy lab",
+          "outside"
+        ],
+        "reverse": "Nora Lind Policy lab",
+        "open": {
+          "box": [
+            187.78,
+            43.83,
+            23.03,
+            23.03
+          ],
+          "hit": true
+        }
+      },
+      "local": {
+        "errors": [],
+        "moves": [
+          {
+            "label": "close/Enter",
+            "state": {
+              "focus": "Open sidebar",
+              "title": [
+                "Urban mobility",
+                "Interview notes"
+              ],
+              "selected": [],
+              "expanded": [
+                "false",
+                "true"
+              ],
+              "switches": [
+                true
+              ]
+            },
+            "motion": [
+              [
+                "opacity",
+                120,
+                0
+              ],
+              [
+                "visibility",
+                0,
+                120
+              ],
+              [
+                "grid-template-rows",
+                260,
+                0
+              ],
+              [
+                "width",
+                320,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "open/Space",
+            "state": {
+              "focus": "Close sidebar",
+              "title": [
+                "Urban mobility",
+                "Interview notes"
+              ],
+              "selected": [],
+              "expanded": [
+                "true",
+                "true"
+              ],
+              "switches": [
+                true
+              ]
+            },
+            "motion": [
+              [
+                "transform",
+                67.97634619230736,
+                0
+              ],
+              [
+                "opacity",
+                160,
+                0
+              ],
+              [
+                "grid-template-rows",
+                260,
+                0
+              ],
+              [
+                "width",
+                320,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "switch 0/Space",
+            "state": {
+              "focus": "research switch",
+              "title": [
+                "Urban mobility",
+                "Interview notes"
+              ],
+              "selected": [],
+              "expanded": [
+                "true",
+                "true"
+              ],
+              "switches": [
+                false
+              ]
+            },
+            "motion": [
+              [
+                "background-color",
+                180,
+                0
+              ],
+              [
+                "transform",
+                180,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "switch 0/restore",
+            "state": {
+              "focus": "research switch",
+              "title": [
+                "Urban mobility",
+                "Interview notes"
+              ],
+              "selected": [],
+              "expanded": [
+                "true",
+                "true"
+              ],
+              "switches": [
+                true
+              ]
+            },
+            "motion": [
+              [
+                "background-color",
+                180,
+                0
+              ],
+              [
+                "transform",
+                180,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "Urban mobility/Space",
+            "state": {
+              "focus": "Urban mobility",
+              "title": [
+                "Urban mobility",
+                "Interview notes"
+              ],
+              "selected": [],
+              "expanded": [
+                "true",
+                "false"
+              ],
+              "switches": [
+                true
+              ]
+            },
+            "motion": [
+              [
+                "transform",
+                240,
+                0
+              ],
+              [
+                "grid-template-rows",
+                260,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "Urban mobility/restore",
+            "state": {
+              "focus": "Urban mobility",
+              "title": [
+                "Urban mobility",
+                "Interview notes"
+              ],
+              "selected": [],
+              "expanded": [
+                "true",
+                "true"
+              ],
+              "switches": [
+                true
+              ]
+            },
+            "motion": [
+              [
+                "transform",
+                240,
+                0
+              ],
+              [
+                "grid-template-rows",
+                260,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "hover",
+            "state": {
+              "focus": "Urban mobility",
+              "title": [
+                "Urban mobility",
+                "Interview notes"
+              ],
+              "selected": [],
+              "expanded": [
+                "true",
+                "true"
+              ],
+              "switches": [
+                true
+              ]
+            },
+            "motion": [
+              [
+                "background-color",
+                150,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "leave",
+            "state": {
+              "focus": "Urban mobility",
+              "title": [
+                "Urban mobility",
+                "Interview notes"
+              ],
+              "selected": [],
+              "expanded": [
+                "true",
+                "true"
+              ],
+              "switches": [
+                true
+              ]
+            },
+            "motion": [
+              [
+                "background-color",
+                150,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "select/Enter",
+            "state": {
+              "focus": "Evidence board 27",
+              "title": [
+                "Urban mobility",
+                "Evidence board"
+              ],
+              "selected": [],
+              "expanded": [
+                "true",
+                "true"
+              ],
+              "switches": [
+                true
+              ]
+            },
+            "motion": [
+              [
+                "background-color",
+                150,
+                0
+              ]
+            ]
+          }
+        ],
+        "automatic": [],
+        "tab": [
+          "Close sidebar",
+          "Start a brief ⌘ N",
+          "Search",
+          "Sources 126",
+          "Projects",
+          "New project",
+          "Alerts 2",
+          "Urban mobility",
+          "Interview notes 12",
+          "Evidence board 27",
+          "Survey results 4",
+          "Ask this project ⌘ J",
+          "All research",
+          "Bike lanes and local shops 8m",
+          "Congestion charge, year one 2h",
+          "Night bus demand 1d",
+          "Parking fees and footfall 3d",
+          "School streets pilot 1w",
+          "126 sources",
+          "Scout 2",
+          "research switch",
+          "Nora Lind Policy lab",
+          "outside"
+        ],
+        "reverse": "Nora Lind Policy lab",
+        "open": {
+          "box": [
+            187.8,
+            43.84,
+            23.04,
+            23.04
+          ],
+          "hit": true
+        }
+      }
+    },
+    {
+      "id": 17,
+      "url": "https://www.affectui.com/blocks/support-sidebar",
+      "stats": {
+        "autoTiming": true,
+        "openDelta": 0.03,
+        "centerHit": [
+          true,
+          true
+        ],
+        "tab": true,
+        "reverse": true,
+        "stateDifferences": []
+      },
+      "reference": {
+        "errors": [],
+        "moves": [
+          {
+            "label": "close/Enter",
+            "state": {
+              "focus": "Open sidebar",
+              "title": [
+                "Support",
+                "Inbox"
+              ],
+              "selected": [],
+              "expanded": [
+                "false",
+                "true",
+                "true",
+                "true",
+                "true"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "opacity",
+                120,
+                0
+              ],
+              [
+                "transform",
+                320,
+                0
+              ],
+              [
+                "height",
+                320,
+                0
+              ],
+              [
+                "opacity",
+                160,
+                0
+              ],
+              [
+                "box-shadow",
+                200,
+                0
+              ],
+              [
+                "padding-bottom",
+                320,
+                0
+              ],
+              [
+                "padding-left",
+                320,
+                0
+              ],
+              [
+                "padding-right",
+                320,
+                0
+              ],
+              [
+                "padding-top",
+                320,
+                0
+              ],
+              [
+                "width",
+                320,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "open/Space",
+            "state": {
+              "focus": "Close sidebar",
+              "title": [
+                "Support",
+                "Inbox"
+              ],
+              "selected": [],
+              "expanded": [
+                "true",
+                "true",
+                "true",
+                "true",
+                "true"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "opacity",
+                200,
+                80
+              ],
+              [
+                "opacity",
+                200,
+                0
+              ],
+              [
+                "transform",
+                320,
+                0
+              ],
+              [
+                "height",
+                320,
+                0
+              ],
+              [
+                "opacity",
+                160,
+                0
+              ],
+              [
+                "box-shadow",
+                200,
+                0
+              ],
+              [
+                "padding-bottom",
+                320,
+                0
+              ],
+              [
+                "padding-left",
+                320,
+                0
+              ],
+              [
+                "padding-right",
+                320,
+                0
+              ],
+              [
+                "padding-top",
+                320,
+                0
+              ],
+              [
+                "width",
+                320,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "Hide All conversations/Space",
+            "state": {
+              "focus": "Show All conversations",
+              "title": [
+                "Support",
+                "Inbox"
+              ],
+              "selected": [],
+              "expanded": [
+                "true",
+                "true",
+                "false",
+                "true",
+                "true"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "transform",
+                280,
+                0
+              ],
+              [
+                "grid-template-rows",
+                300,
+                0
+              ],
+              [
+                "opacity",
+                200,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "Hide All conversations/restore",
+            "state": {
+              "focus": "Hide All conversations",
+              "title": [
+                "Support",
+                "Inbox"
+              ],
+              "selected": [],
+              "expanded": [
+                "true",
+                "true",
+                "true",
+                "true",
+                "true"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "transform",
+                280,
+                0
+              ],
+              [
+                "grid-template-rows",
+                300,
+                0
+              ],
+              [
+                "opacity",
+                200,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "Views/Space",
+            "state": {
+              "focus": "Views",
+              "title": [
+                "Support",
+                "Inbox"
+              ],
+              "selected": [],
+              "expanded": [
+                "true",
+                "false",
+                "true",
+                "true",
+                "true"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "transform",
+                280,
+                0
+              ],
+              [
+                "grid-template-rows",
+                300,
+                0
+              ],
+              [
+                "opacity",
+                200,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "Views/restore",
+            "state": {
+              "focus": "Views",
+              "title": [
+                "Support",
+                "Inbox"
+              ],
+              "selected": [],
+              "expanded": [
+                "true",
+                "true",
+                "true",
+                "true",
+                "true"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "transform",
+                280,
+                0
+              ],
+              [
+                "grid-template-rows",
+                300,
+                0
+              ],
+              [
+                "opacity",
+                200,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "Channels/Space",
+            "state": {
+              "focus": "Channels",
+              "title": [
+                "Support",
+                "Inbox"
+              ],
+              "selected": [],
+              "expanded": [
+                "true",
+                "true",
+                "true",
+                "false",
+                "true"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "transform",
+                280,
+                0
+              ],
+              [
+                "grid-template-rows",
+                300,
+                0
+              ],
+              [
+                "opacity",
+                200,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "Channels/restore",
+            "state": {
+              "focus": "Channels",
+              "title": [
+                "Support",
+                "Inbox"
+              ],
+              "selected": [],
+              "expanded": [
+                "true",
+                "true",
+                "true",
+                "true",
+                "true"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "transform",
+                280,
+                0
+              ],
+              [
+                "grid-template-rows",
+                300,
+                0
+              ],
+              [
+                "opacity",
+                200,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "Team/Space",
+            "state": {
+              "focus": "Team",
+              "title": [
+                "Support",
+                "Inbox"
+              ],
+              "selected": [],
+              "expanded": [
+                "true",
+                "true",
+                "true",
+                "true",
+                "false"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "transform",
+                280,
+                0
+              ],
+              [
+                "grid-template-rows",
+                300,
+                0
+              ],
+              [
+                "opacity",
+                200,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "Team/restore",
+            "state": {
+              "focus": "Team",
+              "title": [
+                "Support",
+                "Inbox"
+              ],
+              "selected": [],
+              "expanded": [
+                "true",
+                "true",
+                "true",
+                "true",
+                "true"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "transform",
+                280,
+                0
+              ],
+              [
+                "grid-template-rows",
+                300,
+                0
+              ],
+              [
+                "opacity",
+                200,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "hover",
+            "state": {
+              "focus": "Team",
+              "title": [
+                "Support",
+                "Inbox"
+              ],
+              "selected": [],
+              "expanded": [
+                "true",
+                "true",
+                "true",
+                "true",
+                "true"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "background-color",
+                150,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "leave",
+            "state": {
+              "focus": "Team",
+              "title": [
+                "Support",
+                "Inbox"
+              ],
+              "selected": [],
+              "expanded": [
+                "true",
+                "true",
+                "true",
+                "true",
+                "true"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "background-color",
+                150,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "select/Enter",
+            "state": {
+              "focus": "Snoozed 8",
+              "title": [
+                "Support",
+                "Snoozed"
+              ],
+              "selected": [],
+              "expanded": [
+                "true",
+                "true",
+                "true",
+                "true",
+                "true"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "background-color",
+                150,
+                0
+              ]
+            ]
+          }
+        ],
+        "automatic": [
+          [
+            "ui-spsb-twinkle",
+            1200,
+            80
+          ],
+          [
+            "ui-spsb-twinkle",
+            1200,
+            80
+          ],
+          [
+            "ui-spsb-twinkle",
+            1200,
+            160
+          ],
+          [
+            "ui-spsb-twinkle",
+            1200,
+            240
+          ],
+          [
+            "ui-spsb-twinkle",
+            1200,
+            160
+          ],
+          [
+            "ui-spsb-twinkle",
+            1200,
+            320
+          ]
+        ],
+        "tab": [
+          "Search",
+          "Close sidebar",
+          "Inbox 12",
+          "Assigned to me 5",
+          "Mentions, unread",
+          "Agent drafts 6",
+          "Views",
+          "All conversations",
+          "Hide All conversations",
+          "Open 24",
+          "Snoozed 8",
+          "Waiting on customer 5",
+          "Channels",
+          "Email, unread",
+          "Slack Connect 3",
+          "HubSpot tickets 7",
+          "Team",
+          "Mara Quinn, online",
+          "Theo Berg, away",
+          "Lena Vogt, offline",
+          "First reply, 4m median. 41 on time, 3 at risk, 1 breached",
+          "Settings",
+          "outside"
+        ],
+        "reverse": "Settings",
+        "open": {
+          "box": [
+            189.22,
+            43.81,
+            20.16,
+            20.16
+          ],
+          "hit": true
+        }
+      },
+      "local": {
+        "errors": [],
+        "moves": [
+          {
+            "label": "close/Enter",
+            "state": {
+              "focus": "Open sidebar",
+              "title": [
+                "Support",
+                "Inbox"
+              ],
+              "selected": [],
+              "expanded": [
+                "false",
+                "true",
+                "true",
+                "true",
+                "true"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "opacity",
+                120,
+                0
+              ],
+              [
+                "visibility",
+                0,
+                120
+              ],
+              [
+                "width",
+                320,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "open/Space",
+            "state": {
+              "focus": "Close sidebar",
+              "title": [
+                "Support",
+                "Inbox"
+              ],
+              "selected": [],
+              "expanded": [
+                "true",
+                "true",
+                "true",
+                "true",
+                "true"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "opacity",
+                160,
+                0
+              ],
+              [
+                "width",
+                320,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "Hide All conversations/Space",
+            "state": {
+              "focus": "Show All conversations",
+              "title": [
+                "Support",
+                "Inbox"
+              ],
+              "selected": [],
+              "expanded": [
+                "true",
+                "true",
+                "false",
+                "true",
+                "true"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "transform",
+                280,
+                0
+              ],
+              [
+                "grid-template-rows",
+                300,
+                0
+              ],
+              [
+                "opacity",
+                200,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "Hide All conversations/restore",
+            "state": {
+              "focus": "Hide All conversations",
+              "title": [
+                "Support",
+                "Inbox"
+              ],
+              "selected": [],
+              "expanded": [
+                "true",
+                "true",
+                "true",
+                "true",
+                "true"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "transform",
+                280,
+                0
+              ],
+              [
+                "grid-template-rows",
+                300,
+                0
+              ],
+              [
+                "opacity",
+                200,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "Views/Space",
+            "state": {
+              "focus": "Views",
+              "title": [
+                "Support",
+                "Inbox"
+              ],
+              "selected": [],
+              "expanded": [
+                "true",
+                "false",
+                "true",
+                "true",
+                "true"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "transform",
+                280,
+                0
+              ],
+              [
+                "grid-template-rows",
+                300,
+                0
+              ],
+              [
+                "opacity",
+                200,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "Views/restore",
+            "state": {
+              "focus": "Views",
+              "title": [
+                "Support",
+                "Inbox"
+              ],
+              "selected": [],
+              "expanded": [
+                "true",
+                "true",
+                "true",
+                "true",
+                "true"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "transform",
+                280,
+                0
+              ],
+              [
+                "grid-template-rows",
+                300,
+                0
+              ],
+              [
+                "opacity",
+                200,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "Channels/Space",
+            "state": {
+              "focus": "Channels",
+              "title": [
+                "Support",
+                "Inbox"
+              ],
+              "selected": [],
+              "expanded": [
+                "true",
+                "true",
+                "true",
+                "false",
+                "true"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "transform",
+                280,
+                0
+              ],
+              [
+                "grid-template-rows",
+                300,
+                0
+              ],
+              [
+                "opacity",
+                200,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "Channels/restore",
+            "state": {
+              "focus": "Channels",
+              "title": [
+                "Support",
+                "Inbox"
+              ],
+              "selected": [],
+              "expanded": [
+                "true",
+                "true",
+                "true",
+                "true",
+                "true"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "transform",
+                280,
+                0
+              ],
+              [
+                "grid-template-rows",
+                300,
+                0
+              ],
+              [
+                "opacity",
+                200,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "Team/Space",
+            "state": {
+              "focus": "Team",
+              "title": [
+                "Support",
+                "Inbox"
+              ],
+              "selected": [],
+              "expanded": [
+                "true",
+                "true",
+                "true",
+                "true",
+                "false"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "transform",
+                280,
+                0
+              ],
+              [
+                "grid-template-rows",
+                300,
+                0
+              ],
+              [
+                "opacity",
+                200,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "Team/restore",
+            "state": {
+              "focus": "Team",
+              "title": [
+                "Support",
+                "Inbox"
+              ],
+              "selected": [],
+              "expanded": [
+                "true",
+                "true",
+                "true",
+                "true",
+                "true"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "transform",
+                280,
+                0
+              ],
+              [
+                "grid-template-rows",
+                300,
+                0
+              ],
+              [
+                "opacity",
+                200,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "hover",
+            "state": {
+              "focus": "Team",
+              "title": [
+                "Support",
+                "Inbox"
+              ],
+              "selected": [],
+              "expanded": [
+                "true",
+                "true",
+                "true",
+                "true",
+                "true"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "background-color",
+                150,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "leave",
+            "state": {
+              "focus": "Team",
+              "title": [
+                "Support",
+                "Inbox"
+              ],
+              "selected": [],
+              "expanded": [
+                "true",
+                "true",
+                "true",
+                "true",
+                "true"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "background-color",
+                150,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "select/Enter",
+            "state": {
+              "focus": "Snoozed 8",
+              "title": [
+                "Support",
+                "Snoozed"
+              ],
+              "selected": [],
+              "expanded": [
+                "true",
+                "true",
+                "true",
+                "true",
+                "true"
+              ],
+              "switches": []
+            },
+            "motion": [
+              [
+                "background-color",
+                150,
+                0
+              ]
+            ]
+          }
+        ],
+        "automatic": [
+          [
+            "railTwinkle",
+            1200,
+            80
+          ],
+          [
+            "railTwinkle",
+            1200,
+            80
+          ],
+          [
+            "railTwinkle",
+            1200,
+            160
+          ],
+          [
+            "railTwinkle",
+            1200,
+            240
+          ],
+          [
+            "railTwinkle",
+            1200,
+            160
+          ],
+          [
+            "railTwinkle",
+            1200,
+            320
+          ]
+        ],
+        "tab": [
+          "Search",
+          "Close sidebar",
+          "Inbox 12",
+          "Assigned to me 5",
+          "Mentions, unread",
+          "Agent drafts 6",
+          "Views",
+          "All conversations",
+          "Hide All conversations",
+          "Open 24",
+          "Snoozed 8",
+          "Waiting on customer 5",
+          "Channels",
+          "Email, unread",
+          "Slack Connect 3",
+          "HubSpot tickets 7",
+          "Team",
+          "Mara Quinn, online",
+          "Theo Berg, away",
+          "Lena Vogt, offline",
+          "First reply, 4m median. 41 on time, 3 at risk, 1 breached",
+          "Settings",
+          "outside"
+        ],
+        "reverse": "Settings",
+        "open": {
+          "box": [
+            189.24,
+            43.84,
+            20.16,
+            20.16
+          ],
+          "hit": true
+        }
+      }
+    }
+  ]
+}
