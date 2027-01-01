@@ -54,3 +54,5 @@ npm run check:browser
 ## 인계 시 실행 확인
 
 2026-12-30에 같은 PC의 Windows x64(Node 22.20.0, npm 10.9.3, Chrome 159.0.8154.112)와 별도 WSL Linux x64 복제본(Node 24.12.0, npm 11.6.2, Playwright Chromium 149.0.7827.55, revision 1228)에서 확인했다. 두 환경에서 의존성 검사, 빌드, 브라우저 로드, 수식·상태·키보드 및 S1 이동 27경로가 통과했다. macOS와 다른 물리 장치에서의 실행은 확인하지 않았다.
+
+2027-01-01에는 macOS arm64의 Node.js 26.15.0, npm 11.21.3, Playwright Chromium 149.0.7827.55에서 별도 Git 아카이브로 캐시 설치와 빌드, 자료 533개 복원, [1단계 집계](verification/phase1.md)를 확인했다. 로컬에서만 생성되는 `artifacts/shell-workspace.json`은 `node tools/shell-workspace.cjs --summarize`로 기존 측정을 다시 집계할 때 사용한다. 이 파일이 없으면 `node tools/shell-workspace.cjs`로 공개판과 로컬을 새로 측정할 수 있다.

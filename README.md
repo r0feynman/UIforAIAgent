@@ -1,5 +1,7 @@
 # affectUI 로컬 데모 갤러리
 
+**2027-01-01 기준 Pro 266개가 모두 1단계 B입니다.** Screens 69개, Components 156개, Blocks 20개, Illustrations 14개, Motion 7개입니다. 2단계 정밀 승인은 0/266개입니다.
+
 [Pro 266개 검증 기록](verification/phase1.md)에서 최근 비교 범위와 미해결 사항을 확인할 수 있습니다. 빌드한 갤러리의 검증 등급 필터와 각 상세 화면에서 근거를 열 수 있습니다.
 
 ## 다른 컴퓨터에서 Codex로 재개하기
@@ -12,7 +14,7 @@
 
 [과거 원본 관찰 자료 533개](planning/planning-inputs-20261230.zip)도 일반 Git 복제에 포함됩니다. `npm ci` 후 `npm run check:deps`를 실행하면 자료를 `artifacts/planning-inputs/`에 자동으로 복원하고 검증한 뒤 갤러리를 빌드합니다.
 
-새 컴퓨터에서는 [1단계 등급표](verification/phase1.json)의 266개부터 병렬로 점검합니다. `npm run status:phase1`로 집계를 확인합니다. 2단계 정밀 승인은 별도로 관리합니다.
+`npm run status:phase1`으로 [1단계 등급표](verification/phase1.json)와 근거 파일을 대조하고, 빌드 후 `node tools/check-review.cjs`로 갤러리의 필터와 상세 링크를 확인합니다.
 
 Pro 검증을 [266개 화면별 계획](planning/README.md)에 따라 진행하고 있습니다. [#235 App Shell 중간 검사 결과](verification/app-shell/README.md)와 [검증표](verification/app-shell/ledger.csv)에서 확인한 범위와 남은 차이를 확인할 수 있습니다.
 
