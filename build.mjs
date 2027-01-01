@@ -86,6 +86,7 @@ write(
     read("review-demos.css","utf8") +
     read("rewind.css","utf8") +
     read("schedule.css","utf8") +
+    read("progress-demos.css","utf8") +
     read("planner.css","utf8") +
     read("prompt-tools.css","utf8") +
     read("run-demos.css","utf8") +

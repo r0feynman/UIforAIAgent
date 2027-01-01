@@ -12054,6 +12054,7 @@ function useSizeMotion(inner, index, live) {
     };
   }, [inner, index, live]);
 }
+import { ProgressDemos } from "./progress-demos";
 import { Schedule } from "./schedule";
 import { RewindDemos } from "./rewind";
 import { ReviewDemos } from "./review-demos";
@@ -12077,7 +12078,7 @@ function Frame({ index, clean, big }) {
     32, 33, 34, 35, 36, 39, 40, 43, 45, 46, 47, 49, 50, 51,
     0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 15, 16, 18, 19, 31, 37, 38, 41, 42, 44, 48,
     52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 67, 68, 71, 75, 77, 78, 79, 82, 84, 88, 96, 116,
-    121, 123, 128, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 155, 162, 163, 166, 167, 168,
+    121, 123, 128, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 162, 163, 166, 167, 168,
     171, 173, 175,
   ].includes(index)
     ? 894
@@ -12260,6 +12261,7 @@ export function Preview({ i, clean = true }) {
   if(i===76)return <CaseModel/>;
   if(i===80)return <Reviewers/>;
   if(i>=20&&i<=26)return <AgentsFirst i={i}/>;
+  if(i===154 || i===156)return <ProgressDemos i={i} Brand={Brand}/>;
   if (i===152 || i===153) return <Schedule i={i} Brand={Brand}/>;
   if (i>=147 && i<=149) return <RewindDemos i={i}/>;
   if (i===146) return <ReviewDemos i={i} Brand={Brand}/>;
@@ -20154,7 +20156,7 @@ function GuidePanel({ reset }: { reset: () => void }) {
         </button>
       </div>
       <div className="sgProgress">
-        <div>
+        <div role="progressbar" aria-label="Setup guide progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(count*100/6)}>
           <i style={{ transform: "scaleX(" + count / 6 + ")" }} />
         </div>
         {count}/6
