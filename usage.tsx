@@ -256,6 +256,7 @@ const plans = [
 function Wizard() {
   const [step, go] = useState(0),
     [reached, visit] = useState(0),
+    [editing, review] = useState(false),
     [name, rename] = useState(""),
     [url, address] = useState(""),
     [typed, edit] = useState(false),
@@ -331,7 +332,8 @@ function Wizard() {
       }
     }
     if (step === 1 && !add()) return;
-    navigate(step + 1);
+    navigate(editing ? 3 : step + 1);
+    review(false);
   }
   if (step === 4)
     return (
@@ -361,7 +363,7 @@ function Wizard() {
       >
         <nav>
           {steps.map((s, j) => {
-            const done = j < step,
+            const done = j < reached,
               body = (
                 <>
                   <span>{done ? "✓" : j + 1}</span>
@@ -512,20 +514,27 @@ function Wizard() {
               <button
                 type="button"
                 aria-label={"Edit " + s.toLowerCase()}
-                onClick={() => navigate(j)}
+                onClick={() => {
+                  review(true);
+                  navigate(j);
+                }}
               >
                 Edit
               </button>
             </section>
           ))}
         <footer>
-          {step > 0 && (
+          {step > 0 && !editing && (
             <button type="button" onClick={() => navigate(step - 1)}>
               Back
             </button>
           )}
           <button type="submit">
-            {step === 3 ? "Create workspace" : "Continue"}
+            {step === 3
+              ? "Create workspace"
+              : editing
+                ? "Back to review"
+                : "Continue"}
           </button>
         </footer>
         <span aria-live="polite" className="proHidden">

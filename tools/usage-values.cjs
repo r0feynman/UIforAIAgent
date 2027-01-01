@@ -35,6 +35,8 @@ probe(
       await snap("review", 180, true);
       await click("Edit workspace");
       await snap("edit", 200, true);
+      await click("Back to review");
+      await snap("updated", 200, true);
     },
   },
   "usage-values",
