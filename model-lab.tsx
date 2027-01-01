@@ -577,6 +577,7 @@ import { measures } from "./model-totals";
 const providers = ["Anthropic", "OpenAI", "Google", "xAI"];
 function Usage() {
   const [metric, measure] = useState(0),
+    [cursor, setCursor] = useState(0),
     [active, select] = useState(-1);
   const { label, summary, details } = measures[metric],
     detail = details[active];
@@ -636,12 +637,18 @@ function Usage() {
           {providers.map((name, j) => (
             <button
               onKeyDown={(e) => walk(e, j)}
+              tabIndex={cursor === j ? 0 : -1}
               aria-label={name + ": " + details[j].total}
               key={name}
               onMouseEnter={() => select(j)}
-              onFocus={() => select(j)}
+              onFocus={() => {
+                setCursor(j);
+                select(j);
+              }}
               onBlur={() => select(-1)}
-              onClick={() => select(j)}
+              onClick={(event) => {
+                if (event.detail) select(j);
+              }}
             >
               <div
                 key={metric}

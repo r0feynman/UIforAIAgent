@@ -42488,7 +42488,13 @@ function WorkspaceRail({ i, page, P, narrow, N, theme, Theme, currentFolder, sel
     const items = entries(),
       j = menu === "Search" ? command : items.indexOf(document.activeElement);
     if (!items.length) return;
-    if (sharedMenus && j >= 0 && ["Enter", " ", "ArrowRight"].includes(e.key)) {
+    // Chat actions use their own click handlers and have no aria-label.
+    if (
+      sharedMenus &&
+      (menu === "Account" || menu === "Workspace" || accountSub || teamSub) &&
+      j >= 0 &&
+      ["Enter", " ", "ArrowRight"].includes(e.key)
+    ) {
       const parent = items[j].getAttribute("aria-haspopup") === "menu";
       const select = e.key !== "ArrowRight";
       if (parent || (select && (accountSub || teamSub))) {
