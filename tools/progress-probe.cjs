@@ -15,7 +15,8 @@ const cases = {
   },
   156: async ({ click, btn, press, snap }) => {
     await btn(/^amount: 4280/).waitFor({ timeout: 10000 });
-    await click("Pause");
+    await btn("Pause").click();
+    await snap("Pause", 300);
     await click("amount", btn(/^amount:/));
     await snap("detail", 180, true);
     await press("Escape");

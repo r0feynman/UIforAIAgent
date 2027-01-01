@@ -1,0 +1,6617 @@
+{
+ "154": {
+  "layout": [
+   [
+    "Passed in 3 rounds",
+    0.08,
+    0.5,
+    -0.08,
+    0
+   ]
+  ],
+  "max": 0.5,
+  "progress-probe": [
+   [
+    {
+     "label": "initial",
+     "focus": "",
+     "phase": "Passed in 3 rounds",
+     "controls": []
+    },
+    {
+     "label": "round",
+     "focus": "",
+     "phase": "Round 1 · Reviewing",
+     "controls": []
+    }
+   ],
+   [
+    {
+     "label": "initial",
+     "focus": "",
+     "phase": "Passed in 3 rounds",
+     "controls": []
+    },
+    {
+     "label": "round",
+     "focus": "",
+     "phase": "Round 1 · Reviewing",
+     "controls": []
+    }
+   ]
+  ],
+  "progress-auto": [
+   [
+    {
+     "label": "initial",
+     "focus": "",
+     "phase": "Passed in 3 rounds",
+     "controls": []
+    },
+    {
+     "label": "sample0",
+     "focus": "",
+     "phase": "Round 1 · Writing",
+     "controls": []
+    },
+    {
+     "label": "sample1",
+     "focus": "",
+     "phase": "Round 1 · Writing",
+     "controls": []
+    },
+    {
+     "label": "sample2",
+     "focus": "",
+     "phase": "Round 1 · Reviewing",
+     "controls": []
+    },
+    {
+     "label": "sample3",
+     "focus": "",
+     "phase": "Round 1 · Reviewing",
+     "controls": []
+    },
+    {
+     "label": "sample4",
+     "focus": "",
+     "phase": "Round 1 · Revising",
+     "controls": []
+    },
+    {
+     "label": "sample5",
+     "focus": "",
+     "phase": "Round 2 · Writing",
+     "controls": []
+    },
+    {
+     "label": "sample6",
+     "focus": "",
+     "phase": "Round 2 · Writing",
+     "controls": []
+    },
+    {
+     "label": "sample7",
+     "focus": "",
+     "phase": "Round 2 · Reviewing",
+     "controls": []
+    },
+    {
+     "label": "sample8",
+     "focus": "",
+     "phase": "Round 2 · Reviewing",
+     "controls": []
+    },
+    {
+     "label": "sample9",
+     "focus": "",
+     "phase": "Round 2 · Revising",
+     "controls": []
+    },
+    {
+     "label": "sample10",
+     "focus": "",
+     "phase": "Round 3 · Writing",
+     "controls": []
+    },
+    {
+     "label": "sample11",
+     "focus": "",
+     "phase": "Round 3 · Writing",
+     "controls": []
+    },
+    {
+     "label": "sample12",
+     "focus": "",
+     "phase": "Round 3 · Reviewing",
+     "controls": []
+    },
+    {
+     "label": "sample13",
+     "focus": "",
+     "phase": "Round 3 · Reviewing",
+     "controls": []
+    },
+    {
+     "label": "sample14",
+     "focus": "",
+     "phase": "Passed in 3 rounds",
+     "controls": []
+    },
+    {
+     "label": "sample15",
+     "focus": "",
+     "phase": "Passed in 3 rounds",
+     "controls": []
+    },
+    {
+     "label": "sample16",
+     "focus": "",
+     "phase": "Passed in 3 rounds",
+     "controls": []
+    },
+    {
+     "label": "sample17",
+     "focus": "",
+     "phase": "Passed in 3 rounds",
+     "controls": []
+    },
+    {
+     "label": "sample18",
+     "focus": "",
+     "phase": "Passed in 3 rounds",
+     "controls": []
+    },
+    {
+     "label": "sample19",
+     "focus": "",
+     "phase": "Passed in 3 rounds",
+     "controls": []
+    },
+    {
+     "label": "sample20",
+     "focus": "",
+     "phase": "Passed in 3 rounds",
+     "controls": []
+    },
+    {
+     "label": "sample21",
+     "focus": "",
+     "phase": "Passed in 3 rounds",
+     "controls": []
+    },
+    {
+     "label": "sample22",
+     "focus": "",
+     "phase": "Round 1 · Writing",
+     "controls": []
+    },
+    {
+     "label": "sample23",
+     "focus": "",
+     "phase": "Round 1 · Writing",
+     "controls": []
+    }
+   ],
+   [
+    {
+     "label": "initial",
+     "focus": "",
+     "phase": "Passed in 3 rounds",
+     "controls": []
+    },
+    {
+     "label": "sample0",
+     "focus": "",
+     "phase": "Round 1 · Writing",
+     "controls": []
+    },
+    {
+     "label": "sample1",
+     "focus": "",
+     "phase": "Round 1 · Writing",
+     "controls": []
+    },
+    {
+     "label": "sample2",
+     "focus": "",
+     "phase": "Round 1 · Reviewing",
+     "controls": []
+    },
+    {
+     "label": "sample3",
+     "focus": "",
+     "phase": "Round 1 · Reviewing",
+     "controls": []
+    },
+    {
+     "label": "sample4",
+     "focus": "",
+     "phase": "Round 1 · Revising",
+     "controls": []
+    },
+    {
+     "label": "sample5",
+     "focus": "",
+     "phase": "Round 2 · Writing",
+     "controls": []
+    },
+    {
+     "label": "sample6",
+     "focus": "",
+     "phase": "Round 2 · Writing",
+     "controls": []
+    },
+    {
+     "label": "sample7",
+     "focus": "",
+     "phase": "Round 2 · Reviewing",
+     "controls": []
+    },
+    {
+     "label": "sample8",
+     "focus": "",
+     "phase": "Round 2 · Reviewing",
+     "controls": []
+    },
+    {
+     "label": "sample9",
+     "focus": "",
+     "phase": "Round 2 · Revising",
+     "controls": []
+    },
+    {
+     "label": "sample10",
+     "focus": "",
+     "phase": "Round 3 · Writing",
+     "controls": []
+    },
+    {
+     "label": "sample11",
+     "focus": "",
+     "phase": "Round 3 · Writing",
+     "controls": []
+    },
+    {
+     "label": "sample12",
+     "focus": "",
+     "phase": "Round 3 · Reviewing",
+     "controls": []
+    },
+    {
+     "label": "sample13",
+     "focus": "",
+     "phase": "Round 3 · Reviewing",
+     "controls": []
+    },
+    {
+     "label": "sample14",
+     "focus": "",
+     "phase": "Passed in 3 rounds",
+     "controls": []
+    },
+    {
+     "label": "sample15",
+     "focus": "",
+     "phase": "Passed in 3 rounds",
+     "controls": []
+    },
+    {
+     "label": "sample16",
+     "focus": "",
+     "phase": "Passed in 3 rounds",
+     "controls": []
+    },
+    {
+     "label": "sample17",
+     "focus": "",
+     "phase": "Passed in 3 rounds",
+     "controls": []
+    },
+    {
+     "label": "sample18",
+     "focus": "",
+     "phase": "Passed in 3 rounds",
+     "controls": []
+    },
+    {
+     "label": "sample19",
+     "focus": "",
+     "phase": "Passed in 3 rounds",
+     "controls": []
+    },
+    {
+     "label": "sample20",
+     "focus": "",
+     "phase": "Passed in 3 rounds",
+     "controls": []
+    },
+    {
+     "label": "sample21",
+     "focus": "",
+     "phase": "Passed in 3 rounds",
+     "controls": []
+    },
+    {
+     "label": "sample22",
+     "focus": "",
+     "phase": "Round 1 · Writing",
+     "controls": []
+    },
+    {
+     "label": "sample23",
+     "focus": "",
+     "phase": "Round 1 · Writing",
+     "controls": []
+    }
+   ]
+  ]
+ },
+ "155": {
+  "layout": [
+   [
+    "Edit",
+    0.42,
+    0,
+    -0.42,
+    0
+   ],
+   [
+    "Minimize setup guide",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "Close setup guide",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "Setup guide progress",
+    0,
+    0.5,
+    0,
+    0
+   ],
+   [
+    "Set up your workspace",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "Choose a workspace name",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "Invite your teammates to collaborate",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "Connect your calendar",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "Set up billing",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "Add a payment method",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "Choose a plan",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "Verify your account",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "Confirm your email address",
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "max": 0.5,
+  "progress-probe": [
+   [
+    {
+     "label": "initial",
+     "focus": "",
+     "controls": [
+      [
+       "Edit",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Minimize setup guide",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Close setup guide",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Setup guide progress",
+       "progressbar",
+       "17",
+       false
+      ],
+      [
+       "Set up your workspace",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Choose a workspace name",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Invite your teammates to collaborate",
+       "BUTTON",
+       "false",
+       true
+      ],
+      [
+       "Connect your calendar",
+       "BUTTON",
+       "false",
+       true
+      ],
+      [
+       "Set up billing",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Add a payment method",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Choose a plan",
+       "BUTTON",
+       "false",
+       true
+      ],
+      [
+       "Verify your account",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Confirm your email address",
+       "BUTTON",
+       "true",
+       false
+      ]
+     ]
+    },
+    {
+     "label": "workspace",
+     "focus": "Choose a workspace name",
+     "controls": [
+      [
+       "Edit",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Minimize setup guide",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Close setup guide",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Setup guide progress",
+       "progressbar",
+       "33",
+       false
+      ],
+      [
+       "Set up your workspace",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Choose a workspace name",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Invite your teammates to collaborate",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Connect your calendar",
+       "BUTTON",
+       "false",
+       true
+      ],
+      [
+       "Set up billing",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Add a payment method",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Choose a plan",
+       "BUTTON",
+       "false",
+       true
+      ],
+      [
+       "Verify your account",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Confirm your email address",
+       "BUTTON",
+       "true",
+       false
+      ]
+     ]
+    },
+    {
+     "label": "checked",
+     "focus": "Choose a workspace name",
+     "controls": [
+      [
+       "Edit",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Minimize setup guide",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Close setup guide",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Setup guide progress",
+       "progressbar",
+       "33",
+       false
+      ],
+      [
+       "Set up your workspace",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Choose a workspace name",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Invite your teammates to collaborate",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Connect your calendar",
+       "BUTTON",
+       "false",
+       true
+      ],
+      [
+       "Set up billing",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Add a payment method",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Choose a plan",
+       "BUTTON",
+       "false",
+       true
+      ],
+      [
+       "Verify your account",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Confirm your email address",
+       "BUTTON",
+       "true",
+       false
+      ]
+     ]
+    },
+    {
+     "label": "bill",
+     "focus": "Set up billing",
+     "controls": [
+      [
+       "Edit",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Minimize setup guide",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Close setup guide",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Setup guide progress",
+       "progressbar",
+       "33",
+       false
+      ],
+      [
+       "Set up your workspace",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Choose a workspace name",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Invite your teammates to collaborate",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Connect your calendar",
+       "BUTTON",
+       "false",
+       true
+      ],
+      [
+       "Set up billing",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Add a payment method",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Choose a plan",
+       "BUTTON",
+       "false",
+       true
+      ],
+      [
+       "Verify your account",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Confirm your email address",
+       "BUTTON",
+       "true",
+       false
+      ]
+     ]
+    },
+    {
+     "label": "Edit",
+     "focus": "Edit",
+     "controls": [
+      [
+       "Edit",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Minimize setup guide",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Close setup guide",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Setup guide progress",
+       "progressbar",
+       "33",
+       false
+      ],
+      [
+       "Set up your workspace",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Choose a workspace name",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Invite your teammates to collaborate",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Connect your calendar",
+       "BUTTON",
+       "false",
+       true
+      ],
+      [
+       "Set up billing",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Add a payment method",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Choose a plan",
+       "BUTTON",
+       "false",
+       true
+      ],
+      [
+       "Verify your account",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Confirm your email address",
+       "BUTTON",
+       "true",
+       false
+      ]
+     ]
+    },
+    {
+     "label": "editing",
+     "focus": "Edit",
+     "controls": [
+      [
+       "Edit",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Minimize setup guide",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Close setup guide",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Setup guide progress",
+       "progressbar",
+       "33",
+       false
+      ],
+      [
+       "Set up your workspace",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Choose a workspace name",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Invite your teammates to collaborate",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Connect your calendar",
+       "BUTTON",
+       "false",
+       true
+      ],
+      [
+       "Set up billing",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Add a payment method",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Choose a plan",
+       "BUTTON",
+       "false",
+       true
+      ],
+      [
+       "Verify your account",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Confirm your email address",
+       "BUTTON",
+       "true",
+       false
+      ]
+     ]
+    },
+    {
+     "label": "Tab",
+     "focus": "Minimize setup guide",
+     "controls": [
+      [
+       "Edit",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Minimize setup guide",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Close setup guide",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Setup guide progress",
+       "progressbar",
+       "33",
+       false
+      ],
+      [
+       "Set up your workspace",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Choose a workspace name",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Invite your teammates to collaborate",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Connect your calendar",
+       "BUTTON",
+       "false",
+       true
+      ],
+      [
+       "Set up billing",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Add a payment method",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Choose a plan",
+       "BUTTON",
+       "false",
+       true
+      ],
+      [
+       "Verify your account",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Confirm your email address",
+       "BUTTON",
+       "true",
+       false
+      ]
+     ]
+    },
+    {
+     "label": "Enter",
+     "focus": "Expand setup guide",
+     "controls": [
+      [
+       "Edit",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Expand setup guide",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Close setup guide",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Setup guide progress",
+       "progressbar",
+       "33",
+       false
+      ],
+      [
+       "Set up your workspace",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Choose a workspace name",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Invite your teammates to collaborate",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Connect your calendar",
+       "BUTTON",
+       "false",
+       true
+      ],
+      [
+       "Set up billing",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Add a payment method",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Choose a plan",
+       "BUTTON",
+       "false",
+       true
+      ],
+      [
+       "Verify your account",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Confirm your email address",
+       "BUTTON",
+       "true",
+       false
+      ]
+     ]
+    },
+    {
+     "label": "Escape",
+     "focus": "Expand setup guide",
+     "controls": [
+      [
+       "Edit",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Expand setup guide",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Close setup guide",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Setup guide progress",
+       "progressbar",
+       "33",
+       false
+      ],
+      [
+       "Set up your workspace",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Choose a workspace name",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Invite your teammates to collaborate",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Connect your calendar",
+       "BUTTON",
+       "false",
+       true
+      ],
+      [
+       "Set up billing",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Add a payment method",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Choose a plan",
+       "BUTTON",
+       "false",
+       true
+      ],
+      [
+       "Verify your account",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Confirm your email address",
+       "BUTTON",
+       "true",
+       false
+      ]
+     ]
+    },
+    {
+     "label": "after",
+     "focus": "Expand setup guide",
+     "controls": [
+      [
+       "Edit",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Expand setup guide",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Close setup guide",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Setup guide progress",
+       "progressbar",
+       "33",
+       false
+      ],
+      [
+       "Set up your workspace",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Choose a workspace name",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Invite your teammates to collaborate",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Connect your calendar",
+       "BUTTON",
+       "false",
+       true
+      ],
+      [
+       "Set up billing",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Add a payment method",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Choose a plan",
+       "BUTTON",
+       "false",
+       true
+      ],
+      [
+       "Verify your account",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Confirm your email address",
+       "BUTTON",
+       "true",
+       false
+      ]
+     ]
+    }
+   ],
+   [
+    {
+     "label": "initial",
+     "focus": "",
+     "controls": [
+      [
+       "Edit",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Minimize setup guide",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Close setup guide",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Setup guide progress",
+       "progressbar",
+       "17",
+       false
+      ],
+      [
+       "Set up your workspace",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Choose a workspace name",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Invite your teammates to collaborate",
+       "BUTTON",
+       "false",
+       true
+      ],
+      [
+       "Connect your calendar",
+       "BUTTON",
+       "false",
+       true
+      ],
+      [
+       "Set up billing",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Add a payment method",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Choose a plan",
+       "BUTTON",
+       "false",
+       true
+      ],
+      [
+       "Verify your account",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Confirm your email address",
+       "BUTTON",
+       "true",
+       false
+      ]
+     ]
+    },
+    {
+     "label": "workspace",
+     "focus": "Choose a workspace name",
+     "controls": [
+      [
+       "Edit",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Minimize setup guide",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Close setup guide",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Setup guide progress",
+       "progressbar",
+       "33",
+       false
+      ],
+      [
+       "Set up your workspace",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Choose a workspace name",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Invite your teammates to collaborate",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Connect your calendar",
+       "BUTTON",
+       "false",
+       true
+      ],
+      [
+       "Set up billing",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Add a payment method",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Choose a plan",
+       "BUTTON",
+       "false",
+       true
+      ],
+      [
+       "Verify your account",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Confirm your email address",
+       "BUTTON",
+       "true",
+       false
+      ]
+     ]
+    },
+    {
+     "label": "checked",
+     "focus": "Choose a workspace name",
+     "controls": [
+      [
+       "Edit",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Minimize setup guide",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Close setup guide",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Setup guide progress",
+       "progressbar",
+       "33",
+       false
+      ],
+      [
+       "Set up your workspace",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Choose a workspace name",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Invite your teammates to collaborate",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Connect your calendar",
+       "BUTTON",
+       "false",
+       true
+      ],
+      [
+       "Set up billing",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Add a payment method",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Choose a plan",
+       "BUTTON",
+       "false",
+       true
+      ],
+      [
+       "Verify your account",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Confirm your email address",
+       "BUTTON",
+       "true",
+       false
+      ]
+     ]
+    },
+    {
+     "label": "bill",
+     "focus": "Set up billing",
+     "controls": [
+      [
+       "Edit",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Minimize setup guide",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Close setup guide",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Setup guide progress",
+       "progressbar",
+       "33",
+       false
+      ],
+      [
+       "Set up your workspace",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Choose a workspace name",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Invite your teammates to collaborate",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Connect your calendar",
+       "BUTTON",
+       "false",
+       true
+      ],
+      [
+       "Set up billing",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Add a payment method",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Choose a plan",
+       "BUTTON",
+       "false",
+       true
+      ],
+      [
+       "Verify your account",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Confirm your email address",
+       "BUTTON",
+       "true",
+       false
+      ]
+     ]
+    },
+    {
+     "label": "Edit",
+     "focus": "Edit",
+     "controls": [
+      [
+       "Edit",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Minimize setup guide",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Close setup guide",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Setup guide progress",
+       "progressbar",
+       "33",
+       false
+      ],
+      [
+       "Set up your workspace",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Choose a workspace name",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Invite your teammates to collaborate",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Connect your calendar",
+       "BUTTON",
+       "false",
+       true
+      ],
+      [
+       "Set up billing",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Add a payment method",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Choose a plan",
+       "BUTTON",
+       "false",
+       true
+      ],
+      [
+       "Verify your account",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Confirm your email address",
+       "BUTTON",
+       "true",
+       false
+      ]
+     ]
+    },
+    {
+     "label": "editing",
+     "focus": "Edit",
+     "controls": [
+      [
+       "Edit",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Minimize setup guide",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Close setup guide",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Setup guide progress",
+       "progressbar",
+       "33",
+       false
+      ],
+      [
+       "Set up your workspace",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Choose a workspace name",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Invite your teammates to collaborate",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Connect your calendar",
+       "BUTTON",
+       "false",
+       true
+      ],
+      [
+       "Set up billing",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Add a payment method",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Choose a plan",
+       "BUTTON",
+       "false",
+       true
+      ],
+      [
+       "Verify your account",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Confirm your email address",
+       "BUTTON",
+       "true",
+       false
+      ]
+     ]
+    },
+    {
+     "label": "Tab",
+     "focus": "Minimize setup guide",
+     "controls": [
+      [
+       "Edit",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Minimize setup guide",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Close setup guide",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Setup guide progress",
+       "progressbar",
+       "33",
+       false
+      ],
+      [
+       "Set up your workspace",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Choose a workspace name",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Invite your teammates to collaborate",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Connect your calendar",
+       "BUTTON",
+       "false",
+       true
+      ],
+      [
+       "Set up billing",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Add a payment method",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Choose a plan",
+       "BUTTON",
+       "false",
+       true
+      ],
+      [
+       "Verify your account",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Confirm your email address",
+       "BUTTON",
+       "true",
+       false
+      ]
+     ]
+    },
+    {
+     "label": "Enter",
+     "focus": "Expand setup guide",
+     "controls": [
+      [
+       "Edit",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Expand setup guide",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Close setup guide",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Setup guide progress",
+       "progressbar",
+       "33",
+       false
+      ],
+      [
+       "Set up your workspace",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Choose a workspace name",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Invite your teammates to collaborate",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Connect your calendar",
+       "BUTTON",
+       "false",
+       true
+      ],
+      [
+       "Set up billing",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Add a payment method",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Choose a plan",
+       "BUTTON",
+       "false",
+       true
+      ],
+      [
+       "Verify your account",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Confirm your email address",
+       "BUTTON",
+       "true",
+       false
+      ]
+     ]
+    },
+    {
+     "label": "Escape",
+     "focus": "Expand setup guide",
+     "controls": [
+      [
+       "Edit",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Expand setup guide",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Close setup guide",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Setup guide progress",
+       "progressbar",
+       "33",
+       false
+      ],
+      [
+       "Set up your workspace",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Choose a workspace name",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Invite your teammates to collaborate",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Connect your calendar",
+       "BUTTON",
+       "false",
+       true
+      ],
+      [
+       "Set up billing",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Add a payment method",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Choose a plan",
+       "BUTTON",
+       "false",
+       true
+      ],
+      [
+       "Verify your account",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Confirm your email address",
+       "BUTTON",
+       "true",
+       false
+      ]
+     ]
+    },
+    {
+     "label": "after",
+     "focus": "Expand setup guide",
+     "controls": [
+      [
+       "Edit",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Expand setup guide",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Close setup guide",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Setup guide progress",
+       "progressbar",
+       "33",
+       false
+      ],
+      [
+       "Set up your workspace",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Choose a workspace name",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Invite your teammates to collaborate",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Connect your calendar",
+       "BUTTON",
+       "false",
+       true
+      ],
+      [
+       "Set up billing",
+       "BUTTON",
+       "true",
+       false
+      ],
+      [
+       "Add a payment method",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Choose a plan",
+       "BUTTON",
+       "false",
+       true
+      ],
+      [
+       "Verify your account",
+       "BUTTON",
+       "false",
+       false
+      ],
+      [
+       "Confirm your email address",
+       "BUTTON",
+       "true",
+       false
+      ]
+     ]
+    }
+   ]
+  ]
+ },
+ "156": {
+  "layout": [
+   [
+    "Pause",
+    0.02,
+    1,
+    0,
+    0
+   ],
+   [
+    "Previous document",
+    0.22,
+    0,
+    0,
+    0
+   ],
+   [
+    "Next document",
+    0.22,
+    0,
+    0,
+    0
+   ],
+   [
+    "vendor: Northwind Studio, from the input",
+    -0.39,
+    0,
+    -0.01,
+    0
+   ],
+   [
+    "invoice_no: reading",
+    -0.39,
+    0,
+    -0.01,
+    0
+   ],
+   [
+    "amount: reading",
+    -0.39,
+    0,
+    -0.01,
+    0
+   ],
+   [
+    "due_date: reading",
+    -0.39,
+    0,
+    -0.01,
+    0
+   ],
+   [
+    "account_last4: reading",
+    -0.39,
+    0,
+    -0.01,
+    0
+   ],
+   [
+    "vendor_id: reading",
+    -0.39,
+    0,
+    -0.01,
+    0
+   ],
+   [
+    "po_number: reading",
+    -0.39,
+    0,
+    -0.01,
+    0
+   ]
+  ],
+  "max": 1,
+  "progress-probe": [
+   [
+    {
+     "label": "initial",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "vendor: Northwind Studio, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "invoice_no: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "amount: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "due_date: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "account_last4: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "vendor_id: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "po_number: reading",
+       "BUTTON",
+       null,
+       true
+      ]
+     ]
+    },
+    {
+     "label": "Pause",
+     "focus": "Play",
+     "controls": [
+      [
+       "Play",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "vendor: Northwind Studio, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "invoice_no: INV-20418, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "amount: 4280.00, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "due_date: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "account_last4: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "vendor_id: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "po_number: reading",
+       "BUTTON",
+       null,
+       true
+      ]
+     ]
+    },
+    {
+     "label": "amount",
+     "focus": "amount: 4280.00, from the input",
+     "controls": [
+      [
+       "Play",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "vendor: Northwind Studio, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "invoice_no: INV-20418, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "amount: 4280.00, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "due_date: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "account_last4: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "vendor_id: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "po_number: reading",
+       "BUTTON",
+       null,
+       true
+      ]
+     ]
+    },
+    {
+     "label": "detail",
+     "focus": "amount: 4280.00, from the input",
+     "controls": [
+      [
+       "Play",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "vendor: Northwind Studio, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "invoice_no: INV-20418, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "amount: 4280.00, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "due_date: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "account_last4: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "vendor_id: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "po_number: reading",
+       "BUTTON",
+       null,
+       true
+      ]
+     ]
+    },
+    {
+     "label": "Escape",
+     "focus": "amount: 4280.00, from the input",
+     "controls": [
+      [
+       "Play",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "vendor: Northwind Studio, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "invoice_no: INV-20418, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "amount: 4280.00, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "due_date: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "account_last4: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "vendor_id: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "po_number: reading",
+       "BUTTON",
+       null,
+       true
+      ]
+     ]
+    },
+    {
+     "label": "Next document",
+     "focus": "Next document",
+     "controls": [
+      [
+       "Play",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "order_id: 48213, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "product: Glass lamp, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "issue: damaged, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "wants_refund: true, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "email: sam.ortega@example.com, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "order_total: 189.00, looked up in Orders",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "photo_attached: not in input",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "second",
+     "focus": "Next document",
+     "controls": [
+      [
+       "Play",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "order_id: 48213, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "product: Glass lamp, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "issue: damaged, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "wants_refund: true, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "email: sam.ortega@example.com, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "order_total: 189.00, looked up in Orders",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "photo_attached: not in input",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "Previous document",
+     "focus": "Previous document",
+     "controls": [
+      [
+       "Play",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "vendor: Northwind Studio, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "invoice_no: INV-20418, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "amount: 4280.00, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "due_date: 2026-12-15, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "account_last4: 7731, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "vendor_id: V-1182, looked up in Books",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "po_number: not in input",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "back",
+     "focus": "Previous document",
+     "controls": [
+      [
+       "Play",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "vendor: Northwind Studio, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "invoice_no: INV-20418, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "amount: 4280.00, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "due_date: 2026-12-15, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "account_last4: 7731, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "vendor_id: V-1182, looked up in Books",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "po_number: not in input",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    }
+   ],
+   [
+    {
+     "label": "initial",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "vendor: Northwind Studio, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "invoice_no: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "amount: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "due_date: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "account_last4: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "vendor_id: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "po_number: reading",
+       "BUTTON",
+       null,
+       true
+      ]
+     ]
+    },
+    {
+     "label": "Pause",
+     "focus": "Play",
+     "controls": [
+      [
+       "Play",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "vendor: Northwind Studio, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "invoice_no: INV-20418, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "amount: 4280.00, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "due_date: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "account_last4: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "vendor_id: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "po_number: reading",
+       "BUTTON",
+       null,
+       true
+      ]
+     ]
+    },
+    {
+     "label": "amount",
+     "focus": "amount: 4280.00, from the input",
+     "controls": [
+      [
+       "Play",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "vendor: Northwind Studio, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "invoice_no: INV-20418, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "amount: 4280.00, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "due_date: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "account_last4: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "vendor_id: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "po_number: reading",
+       "BUTTON",
+       null,
+       true
+      ]
+     ]
+    },
+    {
+     "label": "detail",
+     "focus": "amount: 4280.00, from the input",
+     "controls": [
+      [
+       "Play",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "vendor: Northwind Studio, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "invoice_no: INV-20418, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "amount: 4280.00, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "due_date: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "account_last4: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "vendor_id: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "po_number: reading",
+       "BUTTON",
+       null,
+       true
+      ]
+     ]
+    },
+    {
+     "label": "Escape",
+     "focus": "amount: 4280.00, from the input",
+     "controls": [
+      [
+       "Play",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "vendor: Northwind Studio, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "invoice_no: INV-20418, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "amount: 4280.00, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "due_date: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "account_last4: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "vendor_id: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "po_number: reading",
+       "BUTTON",
+       null,
+       true
+      ]
+     ]
+    },
+    {
+     "label": "Next document",
+     "focus": "Next document",
+     "controls": [
+      [
+       "Play",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "order_id: 48213, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "product: Glass lamp, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "issue: damaged, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "wants_refund: true, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "email: sam.ortega@example.com, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "order_total: 189.00, looked up in Orders",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "photo_attached: not in input",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "second",
+     "focus": "Next document",
+     "controls": [
+      [
+       "Play",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "order_id: 48213, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "product: Glass lamp, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "issue: damaged, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "wants_refund: true, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "email: sam.ortega@example.com, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "order_total: 189.00, looked up in Orders",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "photo_attached: not in input",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "Previous document",
+     "focus": "Previous document",
+     "controls": [
+      [
+       "Play",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "vendor: Northwind Studio, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "invoice_no: INV-20418, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "amount: 4280.00, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "due_date: 2026-12-15, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "account_last4: 7731, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "vendor_id: V-1182, looked up in Books",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "po_number: not in input",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "back",
+     "focus": "Previous document",
+     "controls": [
+      [
+       "Play",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "vendor: Northwind Studio, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "invoice_no: INV-20418, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "amount: 4280.00, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "due_date: 2026-12-15, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "account_last4: 7731, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "vendor_id: V-1182, looked up in Books",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "po_number: not in input",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    }
+   ]
+  ],
+  "progress-auto": [
+   [
+    {
+     "label": "initial",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "vendor: Northwind Studio, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "invoice_no: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "amount: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "due_date: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "account_last4: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "vendor_id: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "po_number: reading",
+       "BUTTON",
+       null,
+       true
+      ]
+     ]
+    },
+    {
+     "label": "sample0",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "vendor: Northwind Studio, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "invoice_no: INV-20418, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "amount: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "due_date: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "account_last4: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "vendor_id: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "po_number: reading",
+       "BUTTON",
+       null,
+       true
+      ]
+     ]
+    },
+    {
+     "label": "sample1",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "vendor: Northwind Studio, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "invoice_no: INV-20418, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "amount: 4280.00, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "due_date: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "account_last4: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "vendor_id: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "po_number: reading",
+       "BUTTON",
+       null,
+       true
+      ]
+     ]
+    },
+    {
+     "label": "sample2",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "vendor: Northwind Studio, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "invoice_no: INV-20418, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "amount: 4280.00, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "due_date: 2026-12-15, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "account_last4: 7731, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "vendor_id: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "po_number: reading",
+       "BUTTON",
+       null,
+       true
+      ]
+     ]
+    },
+    {
+     "label": "sample3",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "vendor: Northwind Studio, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "invoice_no: INV-20418, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "amount: 4280.00, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "due_date: 2026-12-15, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "account_last4: 7731, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "vendor_id: V-1182, looked up in Books",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "po_number: reading",
+       "BUTTON",
+       null,
+       true
+      ]
+     ]
+    },
+    {
+     "label": "sample4",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "vendor: Northwind Studio, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "invoice_no: INV-20418, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "amount: 4280.00, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "due_date: 2026-12-15, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "account_last4: 7731, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "vendor_id: V-1182, looked up in Books",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "po_number: not in input",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "sample5",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "vendor: Northwind Studio, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "invoice_no: INV-20418, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "amount: 4280.00, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "due_date: 2026-12-15, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "account_last4: 7731, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "vendor_id: V-1182, looked up in Books",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "po_number: not in input",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "sample6",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "vendor: Northwind Studio, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "invoice_no: INV-20418, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "amount: 4280.00, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "due_date: 2026-12-15, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "account_last4: 7731, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "vendor_id: V-1182, looked up in Books",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "po_number: not in input",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "sample7",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "vendor: Northwind Studio, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "invoice_no: INV-20418, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "amount: 4280.00, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "due_date: 2026-12-15, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "account_last4: 7731, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "vendor_id: V-1182, looked up in Books",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "po_number: not in input",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "sample8",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "order_id: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "product: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "issue: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "wants_refund: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "email: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "order_total: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "photo_attached: reading",
+       "BUTTON",
+       null,
+       true
+      ]
+     ]
+    },
+    {
+     "label": "sample9",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "order_id: 48213, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "product: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "issue: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "wants_refund: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "email: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "order_total: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "photo_attached: reading",
+       "BUTTON",
+       null,
+       true
+      ]
+     ]
+    },
+    {
+     "label": "sample10",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "order_id: 48213, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "product: Glass lamp, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "issue: damaged, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "wants_refund: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "email: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "order_total: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "photo_attached: reading",
+       "BUTTON",
+       null,
+       true
+      ]
+     ]
+    },
+    {
+     "label": "sample11",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "order_id: 48213, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "product: Glass lamp, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "issue: damaged, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "wants_refund: true, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "email: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "order_total: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "photo_attached: reading",
+       "BUTTON",
+       null,
+       true
+      ]
+     ]
+    },
+    {
+     "label": "sample12",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "order_id: 48213, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "product: Glass lamp, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "issue: damaged, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "wants_refund: true, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "email: sam.ortega@example.com, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "order_total: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "photo_attached: reading",
+       "BUTTON",
+       null,
+       true
+      ]
+     ]
+    },
+    {
+     "label": "sample13",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "order_id: 48213, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "product: Glass lamp, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "issue: damaged, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "wants_refund: true, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "email: sam.ortega@example.com, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "order_total: 189.00, looked up in Orders",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "photo_attached: reading",
+       "BUTTON",
+       null,
+       true
+      ]
+     ]
+    },
+    {
+     "label": "sample14",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "order_id: 48213, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "product: Glass lamp, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "issue: damaged, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "wants_refund: true, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "email: sam.ortega@example.com, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "order_total: 189.00, looked up in Orders",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "photo_attached: not in input",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "sample15",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "order_id: 48213, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "product: Glass lamp, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "issue: damaged, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "wants_refund: true, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "email: sam.ortega@example.com, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "order_total: 189.00, looked up in Orders",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "photo_attached: not in input",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "sample16",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "order_id: 48213, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "product: Glass lamp, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "issue: damaged, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "wants_refund: true, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "email: sam.ortega@example.com, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "order_total: 189.00, looked up in Orders",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "photo_attached: not in input",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "sample17",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "start_date: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "term_months: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "notice_days: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "fee_cap_pct: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "account_id: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "auto_renews: reading",
+       "BUTTON",
+       null,
+       true
+      ]
+     ]
+    },
+    {
+     "label": "sample18",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "start_date: 2027-01-01, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "term_months: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "notice_days: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "fee_cap_pct: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "account_id: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "auto_renews: reading",
+       "BUTTON",
+       null,
+       true
+      ]
+     ]
+    },
+    {
+     "label": "sample19",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "start_date: 2027-01-01, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "term_months: 24, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "notice_days: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "fee_cap_pct: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "account_id: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "auto_renews: reading",
+       "BUTTON",
+       null,
+       true
+      ]
+     ]
+    },
+    {
+     "label": "sample20",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "start_date: 2027-01-01, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "term_months: 24, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "notice_days: 60, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "fee_cap_pct: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "account_id: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "auto_renews: reading",
+       "BUTTON",
+       null,
+       true
+      ]
+     ]
+    },
+    {
+     "label": "sample21",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "start_date: 2027-01-01, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "term_months: 24, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "notice_days: 60, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "fee_cap_pct: 5, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "account_id: ACME-0042, looked up in CRM",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "auto_renews: reading",
+       "BUTTON",
+       null,
+       true
+      ]
+     ]
+    },
+    {
+     "label": "sample22",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "start_date: 2027-01-01, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "term_months: 24, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "notice_days: 60, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "fee_cap_pct: 5, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "account_id: ACME-0042, looked up in CRM",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "auto_renews: not in input",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "sample23",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "start_date: 2027-01-01, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "term_months: 24, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "notice_days: 60, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "fee_cap_pct: 5, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "account_id: ACME-0042, looked up in CRM",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "auto_renews: not in input",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    }
+   ],
+   [
+    {
+     "label": "initial",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "vendor: Northwind Studio, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "invoice_no: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "amount: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "due_date: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "account_last4: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "vendor_id: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "po_number: reading",
+       "BUTTON",
+       null,
+       true
+      ]
+     ]
+    },
+    {
+     "label": "sample0",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "vendor: Northwind Studio, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "invoice_no: INV-20418, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "amount: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "due_date: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "account_last4: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "vendor_id: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "po_number: reading",
+       "BUTTON",
+       null,
+       true
+      ]
+     ]
+    },
+    {
+     "label": "sample1",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "vendor: Northwind Studio, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "invoice_no: INV-20418, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "amount: 4280.00, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "due_date: 2026-12-15, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "account_last4: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "vendor_id: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "po_number: reading",
+       "BUTTON",
+       null,
+       true
+      ]
+     ]
+    },
+    {
+     "label": "sample2",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "vendor: Northwind Studio, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "invoice_no: INV-20418, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "amount: 4280.00, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "due_date: 2026-12-15, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "account_last4: 7731, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "vendor_id: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "po_number: reading",
+       "BUTTON",
+       null,
+       true
+      ]
+     ]
+    },
+    {
+     "label": "sample3",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "vendor: Northwind Studio, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "invoice_no: INV-20418, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "amount: 4280.00, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "due_date: 2026-12-15, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "account_last4: 7731, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "vendor_id: V-1182, looked up in Books",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "po_number: reading",
+       "BUTTON",
+       null,
+       true
+      ]
+     ]
+    },
+    {
+     "label": "sample4",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "vendor: Northwind Studio, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "invoice_no: INV-20418, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "amount: 4280.00, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "due_date: 2026-12-15, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "account_last4: 7731, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "vendor_id: V-1182, looked up in Books",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "po_number: not in input",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "sample5",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "vendor: Northwind Studio, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "invoice_no: INV-20418, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "amount: 4280.00, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "due_date: 2026-12-15, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "account_last4: 7731, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "vendor_id: V-1182, looked up in Books",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "po_number: not in input",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "sample6",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "vendor: Northwind Studio, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "invoice_no: INV-20418, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "amount: 4280.00, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "due_date: 2026-12-15, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "account_last4: 7731, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "vendor_id: V-1182, looked up in Books",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "po_number: not in input",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "sample7",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "order_id: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "product: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "issue: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "wants_refund: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "email: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "order_total: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "photo_attached: reading",
+       "BUTTON",
+       null,
+       true
+      ]
+     ]
+    },
+    {
+     "label": "sample8",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "order_id: 48213, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "product: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "issue: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "wants_refund: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "email: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "order_total: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "photo_attached: reading",
+       "BUTTON",
+       null,
+       true
+      ]
+     ]
+    },
+    {
+     "label": "sample9",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "order_id: 48213, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "product: Glass lamp, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "issue: damaged, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "wants_refund: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "email: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "order_total: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "photo_attached: reading",
+       "BUTTON",
+       null,
+       true
+      ]
+     ]
+    },
+    {
+     "label": "sample10",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "order_id: 48213, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "product: Glass lamp, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "issue: damaged, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "wants_refund: true, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "email: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "order_total: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "photo_attached: reading",
+       "BUTTON",
+       null,
+       true
+      ]
+     ]
+    },
+    {
+     "label": "sample11",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "order_id: 48213, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "product: Glass lamp, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "issue: damaged, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "wants_refund: true, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "email: sam.ortega@example.com, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "order_total: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "photo_attached: reading",
+       "BUTTON",
+       null,
+       true
+      ]
+     ]
+    },
+    {
+     "label": "sample12",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "order_id: 48213, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "product: Glass lamp, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "issue: damaged, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "wants_refund: true, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "email: sam.ortega@example.com, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "order_total: 189.00, looked up in Orders",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "photo_attached: reading",
+       "BUTTON",
+       null,
+       true
+      ]
+     ]
+    },
+    {
+     "label": "sample13",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "order_id: 48213, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "product: Glass lamp, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "issue: damaged, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "wants_refund: true, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "email: sam.ortega@example.com, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "order_total: 189.00, looked up in Orders",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "photo_attached: not in input",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "sample14",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "order_id: 48213, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "product: Glass lamp, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "issue: damaged, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "wants_refund: true, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "email: sam.ortega@example.com, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "order_total: 189.00, looked up in Orders",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "photo_attached: not in input",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "sample15",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "order_id: 48213, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "product: Glass lamp, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "issue: damaged, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "wants_refund: true, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "email: sam.ortega@example.com, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "order_total: 189.00, looked up in Orders",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "photo_attached: not in input",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "sample16",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "start_date: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "term_months: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "notice_days: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "fee_cap_pct: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "account_id: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "auto_renews: reading",
+       "BUTTON",
+       null,
+       true
+      ]
+     ]
+    },
+    {
+     "label": "sample17",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "start_date: 2027-01-01, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "term_months: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "notice_days: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "fee_cap_pct: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "account_id: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "auto_renews: reading",
+       "BUTTON",
+       null,
+       true
+      ]
+     ]
+    },
+    {
+     "label": "sample18",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "start_date: 2027-01-01, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "term_months: 24, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "notice_days: 60, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "fee_cap_pct: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "account_id: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "auto_renews: reading",
+       "BUTTON",
+       null,
+       true
+      ]
+     ]
+    },
+    {
+     "label": "sample19",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "start_date: 2027-01-01, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "term_months: 24, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "notice_days: 60, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "fee_cap_pct: 5, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "account_id: reading",
+       "BUTTON",
+       null,
+       true
+      ],
+      [
+       "auto_renews: reading",
+       "BUTTON",
+       null,
+       true
+      ]
+     ]
+    },
+    {
+     "label": "sample20",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "start_date: 2027-01-01, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "term_months: 24, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "notice_days: 60, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "fee_cap_pct: 5, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "account_id: ACME-0042, looked up in CRM",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "auto_renews: reading",
+       "BUTTON",
+       null,
+       true
+      ]
+     ]
+    },
+    {
+     "label": "sample21",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "start_date: 2027-01-01, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "term_months: 24, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "notice_days: 60, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "fee_cap_pct: 5, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "account_id: ACME-0042, looked up in CRM",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "auto_renews: not in input",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "sample22",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "start_date: 2027-01-01, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "term_months: 24, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "notice_days: 60, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "fee_cap_pct: 5, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "account_id: ACME-0042, looked up in CRM",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "auto_renews: not in input",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "sample23",
+     "focus": "",
+     "controls": [
+      [
+       "Pause",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Previous document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Next document",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "start_date: 2027-01-01, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "term_months: 24, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "notice_days: 60, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "fee_cap_pct: 5, from the input",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "account_id: ACME-0042, looked up in CRM",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "auto_renews: not in input",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    }
+   ]
+  ]
+ }
+}
