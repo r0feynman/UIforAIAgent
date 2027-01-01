@@ -1,0 +1,3987 @@
+{
+ "106": {
+  "layout": [
+   [
+    "Broken lamp",
+    0,
+    0.32,
+    0.23,
+    0
+   ],
+   [
+    "Invoice INV-20418",
+    0.23,
+    0.32,
+    -0.04,
+    0
+   ],
+   [
+    "Acme MSA v3",
+    0.19,
+    0.32,
+    -0.19,
+    0
+   ],
+   [
+    "order_id: 48213, from the input",
+    -0.19,
+    0.32,
+    -0.14,
+    0
+   ],
+   [
+    "product: reading",
+    -0.19,
+    0.32,
+    -0.14,
+    0
+   ],
+   [
+    "issue: reading",
+    -0.19,
+    0.32,
+    -0.14,
+    0
+   ],
+   [
+    "wants_refund: reading",
+    -0.19,
+    0.32,
+    -0.14,
+    0
+   ],
+   [
+    "email: reading",
+    -0.19,
+    0.32,
+    -0.14,
+    0
+   ],
+   [
+    "order_total: reading",
+    -0.19,
+    0.32,
+    -0.14,
+    0
+   ],
+   [
+    "customer_tier: reading",
+    -0.19,
+    0.32,
+    -0.14,
+    0
+   ],
+   [
+    "Looks right",
+    0,
+    -1.17,
+    0,
+    0
+   ],
+   [
+    "Mark as wrong",
+    0,
+    -1.17,
+    0,
+    0
+   ],
+   [
+    "Failure cases",
+    0,
+    1.09,
+    0,
+    0
+   ]
+  ],
+  "max": 1.17,
+  "frame": [
+   894,
+   520
+  ]
+ },
+ "157": {
+  "layout": [
+   [
+    "Range",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "7D",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "30D",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "Spend: $2.7k, up 16.5% vs last week",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "Spend per day – use the arrow keys to read the values",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "$435 Mar 3",
+    0,
+    -0.01,
+    -0.35,
+    0.01
+   ],
+   [
+    "Tokens: 257.7M, up 8.2% vs last week",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "Tokens per day – use the arrow keys to read the values",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "40.3M Mar 3",
+    0,
+    -0.31,
+    -0.84,
+    0.01
+   ],
+   [
+    "Avg. latency: 1.18s, down 6.1% vs last week",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "Latency per day – use the arrow keys to read the values",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "1.39s Mar 3",
+    0,
+    -0.01,
+    1.86,
+    0.01
+   ],
+   [
+    "Error rate: 0.35%, up 12.3% vs last week",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "Errors per day – use the arrow keys to read the values",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "0.35% Mar 3",
+    0,
+    0.09,
+    -0.3,
+    0.01
+   ]
+  ],
+  "max": 1.86,
+  "frame": [
+   894,
+   520
+  ],
+  "progress-probe": [
+   [
+    {
+     "label": "initial",
+     "focus": "",
+     "controls": [
+      [
+       "Range",
+       "radiogroup",
+       null,
+       false
+      ],
+      [
+       "7D",
+       "radio",
+       "true",
+       false
+      ],
+      [
+       "30D",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "Tokens: 257.7M, up 8.2% vs last week",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Error rate: 0.35%, up 12.3% vs last week",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "month",
+     "focus": "30D",
+     "controls": [
+      [
+       "Range",
+       "radiogroup",
+       null,
+       false
+      ],
+      [
+       "7D",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "30D",
+       "radio",
+       "true",
+       false
+      ],
+      [
+       "Tokens: loading",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Error rate: loading",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "long",
+     "focus": "30D",
+     "controls": [
+      [
+       "Range",
+       "radiogroup",
+       null,
+       false
+      ],
+      [
+       "7D",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "30D",
+       "radio",
+       "true",
+       false
+      ],
+      [
+       "Tokens: 1.25B, up 11.7% vs last month",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Error rate: 0.40%, unchanged vs last month",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "tokens",
+     "focus": "Tokens: 1.25B, up 11.7% vs last month",
+     "controls": [
+      [
+       "Range",
+       "radiogroup",
+       null,
+       false
+      ],
+      [
+       "7D",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "30D",
+       "radio",
+       "true",
+       false
+      ],
+      [
+       "Tokens: 1.25B, up 11.7% vs last month",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Error rate: 0.40%, unchanged vs last month",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "detail",
+     "focus": "Tokens: 1.25B, up 11.7% vs last month",
+     "controls": [
+      [
+       "Range",
+       "radiogroup",
+       null,
+       false
+      ],
+      [
+       "7D",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "30D",
+       "radio",
+       "true",
+       false
+      ],
+      [
+       "Tokens: 1.25B, up 11.7% vs last month",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Error rate: 0.40%, unchanged vs last month",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "Escape",
+     "focus": "Tokens: 1.25B, up 11.7% vs last month",
+     "controls": [
+      [
+       "Range",
+       "radiogroup",
+       null,
+       false
+      ],
+      [
+       "7D",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "30D",
+       "radio",
+       "true",
+       false
+      ],
+      [
+       "Tokens: 1.25B, up 11.7% vs last month",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Error rate: 0.40%, unchanged vs last month",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "Home",
+     "focus": "Latency per day – use the arrow keys to read the values",
+     "controls": [
+      [
+       "Range",
+       "radiogroup",
+       null,
+       false
+      ],
+      [
+       "7D",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "30D",
+       "radio",
+       "true",
+       false
+      ],
+      [
+       "Tokens: 1.25B, up 11.7% vs last month",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Error rate: 0.40%, unchanged vs last month",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "ArrowRight",
+     "focus": "Latency per day – use the arrow keys to read the values",
+     "controls": [
+      [
+       "Range",
+       "radiogroup",
+       null,
+       false
+      ],
+      [
+       "7D",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "30D",
+       "radio",
+       "true",
+       false
+      ],
+      [
+       "Tokens: 1.25B, up 11.7% vs last month",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Error rate: 0.40%, unchanged vs last month",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "End",
+     "focus": "Latency per day – use the arrow keys to read the values",
+     "controls": [
+      [
+       "Range",
+       "radiogroup",
+       null,
+       false
+      ],
+      [
+       "7D",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "30D",
+       "radio",
+       "true",
+       false
+      ],
+      [
+       "Tokens: 1.25B, up 11.7% vs last month",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Error rate: 0.40%, unchanged vs last month",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "ArrowLeft",
+     "focus": "Latency per day – use the arrow keys to read the values",
+     "controls": [
+      [
+       "Range",
+       "radiogroup",
+       null,
+       false
+      ],
+      [
+       "7D",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "30D",
+       "radio",
+       "true",
+       false
+      ],
+      [
+       "Tokens: 1.25B, up 11.7% vs last month",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Error rate: 0.40%, unchanged vs last month",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "Escape",
+     "focus": "Latency per day – use the arrow keys to read the values",
+     "controls": [
+      [
+       "Range",
+       "radiogroup",
+       null,
+       false
+      ],
+      [
+       "7D",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "30D",
+       "radio",
+       "true",
+       false
+      ],
+      [
+       "Tokens: 1.25B, up 11.7% vs last month",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Error rate: 0.40%, unchanged vs last month",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "end",
+     "focus": "Latency per day – use the arrow keys to read the values",
+     "controls": [
+      [
+       "Range",
+       "radiogroup",
+       null,
+       false
+      ],
+      [
+       "7D",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "30D",
+       "radio",
+       "true",
+       false
+      ],
+      [
+       "Tokens: 1.25B, up 11.7% vs last month",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Error rate: 0.40%, unchanged vs last month",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    }
+   ],
+   [
+    {
+     "label": "initial",
+     "focus": "",
+     "controls": [
+      [
+       "Range",
+       "radiogroup",
+       null,
+       false
+      ],
+      [
+       "7D",
+       "radio",
+       "true",
+       false
+      ],
+      [
+       "30D",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "Tokens: 257.7M, up 8.2% vs last week",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Error rate: 0.35%, up 12.3% vs last week",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "month",
+     "focus": "30D",
+     "controls": [
+      [
+       "Range",
+       "radiogroup",
+       null,
+       false
+      ],
+      [
+       "7D",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "30D",
+       "radio",
+       "true",
+       false
+      ],
+      [
+       "Tokens: loading",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Error rate: loading",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "long",
+     "focus": "30D",
+     "controls": [
+      [
+       "Range",
+       "radiogroup",
+       null,
+       false
+      ],
+      [
+       "7D",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "30D",
+       "radio",
+       "true",
+       false
+      ],
+      [
+       "Tokens: 1.25B, up 11.7% vs last month",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Error rate: 0.40%, unchanged vs last month",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "tokens",
+     "focus": "Tokens: 1.25B, up 11.7% vs last month",
+     "controls": [
+      [
+       "Range",
+       "radiogroup",
+       null,
+       false
+      ],
+      [
+       "7D",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "30D",
+       "radio",
+       "true",
+       false
+      ],
+      [
+       "Tokens: 1.25B, up 11.7% vs last month",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Error rate: 0.40%, unchanged vs last month",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "detail",
+     "focus": "Tokens: 1.25B, up 11.7% vs last month",
+     "controls": [
+      [
+       "Range",
+       "radiogroup",
+       null,
+       false
+      ],
+      [
+       "7D",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "30D",
+       "radio",
+       "true",
+       false
+      ],
+      [
+       "Tokens: 1.25B, up 11.7% vs last month",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Error rate: 0.40%, unchanged vs last month",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "Escape",
+     "focus": "Tokens: 1.25B, up 11.7% vs last month",
+     "controls": [
+      [
+       "Range",
+       "radiogroup",
+       null,
+       false
+      ],
+      [
+       "7D",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "30D",
+       "radio",
+       "true",
+       false
+      ],
+      [
+       "Tokens: 1.25B, up 11.7% vs last month",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Error rate: 0.40%, unchanged vs last month",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "Home",
+     "focus": "Latency per day – use the arrow keys to read the values",
+     "controls": [
+      [
+       "Range",
+       "radiogroup",
+       null,
+       false
+      ],
+      [
+       "7D",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "30D",
+       "radio",
+       "true",
+       false
+      ],
+      [
+       "Tokens: 1.25B, up 11.7% vs last month",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Error rate: 0.40%, unchanged vs last month",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "ArrowRight",
+     "focus": "Latency per day – use the arrow keys to read the values",
+     "controls": [
+      [
+       "Range",
+       "radiogroup",
+       null,
+       false
+      ],
+      [
+       "7D",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "30D",
+       "radio",
+       "true",
+       false
+      ],
+      [
+       "Tokens: 1.25B, up 11.7% vs last month",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Error rate: 0.40%, unchanged vs last month",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "End",
+     "focus": "Latency per day – use the arrow keys to read the values",
+     "controls": [
+      [
+       "Range",
+       "radiogroup",
+       null,
+       false
+      ],
+      [
+       "7D",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "30D",
+       "radio",
+       "true",
+       false
+      ],
+      [
+       "Tokens: 1.25B, up 11.7% vs last month",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Error rate: 0.40%, unchanged vs last month",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "ArrowLeft",
+     "focus": "Latency per day – use the arrow keys to read the values",
+     "controls": [
+      [
+       "Range",
+       "radiogroup",
+       null,
+       false
+      ],
+      [
+       "7D",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "30D",
+       "radio",
+       "true",
+       false
+      ],
+      [
+       "Tokens: 1.25B, up 11.7% vs last month",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Error rate: 0.40%, unchanged vs last month",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "Escape",
+     "focus": "Latency per day – use the arrow keys to read the values",
+     "controls": [
+      [
+       "Range",
+       "radiogroup",
+       null,
+       false
+      ],
+      [
+       "7D",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "30D",
+       "radio",
+       "true",
+       false
+      ],
+      [
+       "Tokens: 1.25B, up 11.7% vs last month",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Error rate: 0.40%, unchanged vs last month",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "end",
+     "focus": "Latency per day – use the arrow keys to read the values",
+     "controls": [
+      [
+       "Range",
+       "radiogroup",
+       null,
+       false
+      ],
+      [
+       "7D",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "30D",
+       "radio",
+       "true",
+       false
+      ],
+      [
+       "Tokens: 1.25B, up 11.7% vs last month",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Error rate: 0.40%, unchanged vs last month",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    }
+   ]
+  ],
+  "usage-values": [
+   [
+    {
+     "label": "initial",
+     "focus": "",
+     "controls": [
+      [
+       "Range",
+       "radiogroup",
+       null,
+       false
+      ],
+      [
+       "7D",
+       "radio",
+       "true",
+       false
+      ],
+      [
+       "30D",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "Tokens: 257.7M, up 8.2% vs last week",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Error rate: 0.35%, up 12.3% vs last week",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "7days",
+     "focus": "Latency per day – use the arrow keys to read the values",
+     "controls": [
+      [
+       "Range",
+       "radiogroup",
+       null,
+       false
+      ],
+      [
+       "7D",
+       "radio",
+       "true",
+       false
+      ],
+      [
+       "30D",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "Tokens: 257.7M, up 8.2% vs last week",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Error rate: 0.35%, up 12.3% vs last week",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "30days",
+     "focus": "Latency per day – use the arrow keys to read the values",
+     "controls": [
+      [
+       "Range",
+       "radiogroup",
+       null,
+       false
+      ],
+      [
+       "7D",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "30D",
+       "radio",
+       "true",
+       false
+      ],
+      [
+       "Tokens: 1.25B, up 11.7% vs last month",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Error rate: 0.40%, unchanged vs last month",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    }
+   ],
+   [
+    {
+     "label": "initial",
+     "focus": "",
+     "controls": [
+      [
+       "Range",
+       "radiogroup",
+       null,
+       false
+      ],
+      [
+       "7D",
+       "radio",
+       "true",
+       false
+      ],
+      [
+       "30D",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "Tokens: 257.7M, up 8.2% vs last week",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Error rate: 0.35%, up 12.3% vs last week",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "7days",
+     "focus": "Latency per day – use the arrow keys to read the values",
+     "controls": [
+      [
+       "Range",
+       "radiogroup",
+       null,
+       false
+      ],
+      [
+       "7D",
+       "radio",
+       "true",
+       false
+      ],
+      [
+       "30D",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "Tokens: 257.7M, up 8.2% vs last week",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Error rate: 0.35%, up 12.3% vs last week",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "30days",
+     "focus": "Latency per day – use the arrow keys to read the values",
+     "controls": [
+      [
+       "Range",
+       "radiogroup",
+       null,
+       false
+      ],
+      [
+       "7D",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "30D",
+       "radio",
+       "true",
+       false
+      ],
+      [
+       "Tokens: 1.25B, up 11.7% vs last month",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Error rate: 0.40%, unchanged vs last month",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    }
+   ]
+  ],
+  "series": {
+   "7": [
+    [
+     "$435Mar 3",
+     "40.3MMar 3",
+     "1.39sMar 3",
+     "0.35%Mar 3"
+    ],
+    [
+     "$415Mar 4",
+     "36.8MMar 4",
+     "1.25sMar 4",
+     "0.25%Mar 4"
+    ],
+    [
+     "$365Mar 5",
+     "37.5MMar 5",
+     "0.97sMar 5",
+     "0.29%Mar 5"
+    ],
+    [
+     "$403Mar 6",
+     "31.8MMar 6",
+     "1.02sMar 6",
+     "0.38%Mar 6"
+    ],
+    [
+     "$334Mar 7",
+     "31.9MMar 7",
+     "1.21sMar 7",
+     "0.35%Mar 7"
+    ],
+    [
+     "$317Mar 8",
+     "39.0MMar 8",
+     "1.12sMar 8",
+     "0.40%Mar 8"
+    ],
+    [
+     "$420Mar 9",
+     "40.4MMar 9",
+     "1.28sMar 9",
+     "0.45%Mar 9"
+    ]
+   ],
+   "30": [
+    [
+     "$435Feb 8",
+     "40.3MFeb 8",
+     "1.39sFeb 8",
+     "0.35%Feb 8"
+    ],
+    [
+     "$415Feb 9",
+     "36.8MFeb 9",
+     "1.25sFeb 9",
+     "0.25%Feb 9"
+    ],
+    [
+     "$365Feb 10",
+     "37.5MFeb 10",
+     "0.97sFeb 10",
+     "0.29%Feb 10"
+    ],
+    [
+     "$403Feb 11",
+     "31.8MFeb 11",
+     "1.02sFeb 11",
+     "0.38%Feb 11"
+    ],
+    [
+     "$334Feb 12",
+     "31.9MFeb 12",
+     "1.21sFeb 12",
+     "0.35%Feb 12"
+    ],
+    [
+     "$317Feb 13",
+     "39.0MFeb 13",
+     "1.12sFeb 13",
+     "0.40%Feb 13"
+    ],
+    [
+     "$420Feb 14",
+     "40.4MFeb 14",
+     "1.28sFeb 14",
+     "0.45%Feb 14"
+    ],
+    [
+     "$482Feb 15",
+     "44.6MFeb 15",
+     "1.31sFeb 15",
+     "0.42%Feb 15"
+    ],
+    [
+     "$508Feb 16",
+     "40.8MFeb 16",
+     "1.17sFeb 16",
+     "0.28%Feb 16"
+    ],
+    [
+     "$444Feb 17",
+     "36.6MFeb 17",
+     "0.88sFeb 17",
+     "0.32%Feb 17"
+    ],
+    [
+     "$427Feb 18",
+     "30.1MFeb 18",
+     "1.02sFeb 18",
+     "0.45%Feb 18"
+    ],
+    [
+     "$347Feb 19",
+     "33.4MFeb 19",
+     "1.35sFeb 19",
+     "0.39%Feb 19"
+    ],
+    [
+     "$340Feb 20",
+     "42.8MFeb 20",
+     "1.19sFeb 20",
+     "0.38%Feb 20"
+    ],
+    [
+     "$416Feb 21",
+     "42.6MFeb 21",
+     "1.26sFeb 21",
+     "0.44%Feb 21"
+    ],
+    [
+     "$454Feb 22",
+     "49.6MFeb 22",
+     "1.33sFeb 22",
+     "0.43%Feb 22"
+    ],
+    [
+     "$529Feb 23",
+     "50.2MFeb 23",
+     "1.16sFeb 23",
+     "0.28%Feb 23"
+    ],
+    [
+     "$508Feb 24",
+     "43.7MFeb 24",
+     "0.76sFeb 24",
+     "0.32%Feb 24"
+    ],
+    [
+     "$475Feb 25",
+     "31.7MFeb 25",
+     "0.88sFeb 25",
+     "0.50%Feb 25"
+    ],
+    [
+     "$384Feb 26",
+     "35.4MFeb 26",
+     "1.28sFeb 26",
+     "0.47%Feb 26"
+    ],
+    [
+     "$408Feb 27",
+     "46.0MFeb 27",
+     "1.14sFeb 27",
+     "0.43%Feb 27"
+    ],
+    [
+     "$495Feb 28",
+     "41.1MFeb 28",
+     "1.18sFeb 28",
+     "0.48%Feb 28"
+    ],
+    [
+     "$465Mar 1",
+     "46.6MMar 1",
+     "1.35sMar 1",
+     "0.49%Mar 1"
+    ],
+    [
+     "$528Mar 2",
+     "52.7MMar 2",
+     "1.30sMar 2",
+     "0.31%Mar 2"
+    ],
+    [
+     "$531Mar 3",
+     "49.1MMar 3",
+     "0.81sMar 3",
+     "0.30%Mar 3"
+    ],
+    [
+     "$471Mar 4",
+     "34.2MMar 4",
+     "0.84sMar 4",
+     "0.48%Mar 4"
+    ],
+    [
+     "$364Mar 5",
+     "39.3MMar 5",
+     "1.25sMar 5",
+     "0.49%Mar 5"
+    ],
+    [
+     "$428Mar 6",
+     "55.8MMar 6",
+     "1.11sMar 6",
+     "0.44%Mar 6"
+    ],
+    [
+     "$578Mar 7",
+     "48.2MMar 7",
+     "1.01sMar 7",
+     "0.48%Mar 7"
+    ],
+    [
+     "$529Mar 8",
+     "47.5MMar 8",
+     "1.16sMar 8",
+     "0.55%Mar 8"
+    ],
+    [
+     "$581Mar 9",
+     "53.6MMar 9",
+     "1.24sMar 9",
+     "0.37%Mar 9"
+    ]
+   ]
+  }
+ },
+ "158": {
+  "layout": [
+   [
+    "Name your workspace",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "Acme Inc.",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "acme",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "Continue",
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "max": 0,
+  "frame": [
+   894,
+   560
+  ],
+  "progress-probe": [
+   [
+    {
+     "label": "initial",
+     "focus": "",
+     "controls": [
+      [
+       "Acme Inc.",
+       "INPUT",
+       null,
+       false
+      ],
+      [
+       "acme",
+       "INPUT",
+       null,
+       false
+      ],
+      [
+       "Continue",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "suggest",
+     "focus": "Acme Inc.",
+     "controls": [
+      [
+       "Acme Inc.",
+       "INPUT",
+       null,
+       false
+      ],
+      [
+       "acme",
+       "INPUT",
+       null,
+       false
+      ],
+      [
+       "Continue",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "Enter",
+     "focus": "acme",
+     "controls": [
+      [
+       "Acme Inc.",
+       "INPUT",
+       null,
+       false
+      ],
+      [
+       "acme",
+       "INPUT",
+       null,
+       false
+      ],
+      [
+       "Continue",
+       "BUTTON",
+       null,
+       false
+      ]
+     ],
+     "message": "Use at least 3 characters"
+    },
+    {
+     "label": "invalid",
+     "focus": "acme",
+     "controls": [
+      [
+       "Acme Inc.",
+       "INPUT",
+       null,
+       false
+      ],
+      [
+       "acme",
+       "INPUT",
+       null,
+       false
+      ],
+      [
+       "Continue",
+       "BUTTON",
+       null,
+       false
+      ]
+     ],
+     "message": "Use at least 3 characters"
+    },
+    {
+     "label": "Continue",
+     "focus": "name@company.com",
+     "controls": [
+      [
+       "WORKSPACE (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "name@company.com",
+       "INPUT",
+       null,
+       false
+      ],
+      [
+       "Back",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Continue",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "invite",
+     "focus": "name@company.com",
+     "controls": [
+      [
+       "WORKSPACE (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "name@company.com",
+       "INPUT",
+       null,
+       false
+      ],
+      [
+       "Back",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Continue",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "Enter",
+     "focus": "Add another",
+     "controls": [
+      [
+       "WORKSPACE (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Remove a@example.com",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Add another",
+       "INPUT",
+       null,
+       false
+      ],
+      [
+       "Back",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Continue",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "Continue",
+     "focus": "Pick a plan",
+     "controls": [
+      [
+       "WORKSPACE (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "TEAM (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Plan",
+       "radiogroup",
+       null,
+       false
+      ],
+      [
+       "Free $0 Up to 3 members and 5 projects",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "Pro Popular $12 / seat Unlimited projects, guests and history",
+       "radio",
+       "true",
+       false
+      ],
+      [
+       "Business $24 / seat SSO, audit log and priority support",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "Back",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Continue",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "plan",
+     "focus": "Pick a plan",
+     "controls": [
+      [
+       "WORKSPACE (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "TEAM (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Plan",
+       "radiogroup",
+       null,
+       false
+      ],
+      [
+       "Free $0 Up to 3 members and 5 projects",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "Pro Popular $12 / seat Unlimited projects, guests and history",
+       "radio",
+       "true",
+       false
+      ],
+      [
+       "Business $24 / seat SSO, audit log and priority support",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "Back",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Continue",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "Continue",
+     "focus": "Review and create",
+     "controls": [
+      [
+       "WORKSPACE (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "TEAM (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "PLAN (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Edit workspace",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Edit teammates",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Edit plan",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Back",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Create workspace",
+       "BUTTON",
+       null,
+       false
+      ]
+     ],
+     "message": "1 invite"
+    },
+    {
+     "label": "review",
+     "focus": "Review and create",
+     "controls": [
+      [
+       "WORKSPACE (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "TEAM (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "PLAN (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Edit workspace",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Edit teammates",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Edit plan",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Back",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Create workspace",
+       "BUTTON",
+       null,
+       false
+      ]
+     ],
+     "message": "1 invite"
+    },
+    {
+     "label": "Back",
+     "focus": "Pick a plan",
+     "controls": [
+      [
+       "WORKSPACE (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "TEAM (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "4 REVIEW",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Plan",
+       "radiogroup",
+       null,
+       false
+      ],
+      [
+       "Free $0 Up to 3 members and 5 projects",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "Pro Popular $12 / seat Unlimited projects, guests and history",
+       "radio",
+       "true",
+       false
+      ],
+      [
+       "Business $24 / seat SSO, audit log and priority support",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "Back",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Continue",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "return",
+     "focus": "Pick a plan",
+     "controls": [
+      [
+       "WORKSPACE (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "TEAM (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "4 REVIEW",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Plan",
+       "radiogroup",
+       null,
+       false
+      ],
+      [
+       "Free $0 Up to 3 members and 5 projects",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "Pro Popular $12 / seat Unlimited projects, guests and history",
+       "radio",
+       "true",
+       false
+      ],
+      [
+       "Business $24 / seat SSO, audit log and priority support",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "Back",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Continue",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    }
+   ],
+   [
+    {
+     "label": "initial",
+     "focus": "",
+     "controls": [
+      [
+       "Acme Inc.",
+       "INPUT",
+       null,
+       false
+      ],
+      [
+       "acme",
+       "INPUT",
+       null,
+       false
+      ],
+      [
+       "Continue",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "suggest",
+     "focus": "Acme Inc.",
+     "controls": [
+      [
+       "Acme Inc.",
+       "INPUT",
+       null,
+       false
+      ],
+      [
+       "acme",
+       "INPUT",
+       null,
+       false
+      ],
+      [
+       "Continue",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "Enter",
+     "focus": "acme",
+     "controls": [
+      [
+       "Acme Inc.",
+       "INPUT",
+       null,
+       false
+      ],
+      [
+       "acme",
+       "INPUT",
+       null,
+       false
+      ],
+      [
+       "Continue",
+       "BUTTON",
+       null,
+       false
+      ]
+     ],
+     "message": "Use at least 3 characters"
+    },
+    {
+     "label": "invalid",
+     "focus": "acme",
+     "controls": [
+      [
+       "Acme Inc.",
+       "INPUT",
+       null,
+       false
+      ],
+      [
+       "acme",
+       "INPUT",
+       null,
+       false
+      ],
+      [
+       "Continue",
+       "BUTTON",
+       null,
+       false
+      ]
+     ],
+     "message": "Use at least 3 characters"
+    },
+    {
+     "label": "Continue",
+     "focus": "name@company.com",
+     "controls": [
+      [
+       "WORKSPACE (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "name@company.com",
+       "INPUT",
+       null,
+       false
+      ],
+      [
+       "Back",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Continue",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "invite",
+     "focus": "name@company.com",
+     "controls": [
+      [
+       "WORKSPACE (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "name@company.com",
+       "INPUT",
+       null,
+       false
+      ],
+      [
+       "Back",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Continue",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "Enter",
+     "focus": "Add another",
+     "controls": [
+      [
+       "WORKSPACE (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Remove a@example.com",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Add another",
+       "INPUT",
+       null,
+       false
+      ],
+      [
+       "Back",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Continue",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "Continue",
+     "focus": "Pick a plan",
+     "controls": [
+      [
+       "WORKSPACE (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "TEAM (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Plan",
+       "radiogroup",
+       null,
+       false
+      ],
+      [
+       "Free $0 Up to 3 members and 5 projects",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "Pro Popular $12 / seat Unlimited projects, guests and history",
+       "radio",
+       "true",
+       false
+      ],
+      [
+       "Business $24 / seat SSO, audit log and priority support",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "Back",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Continue",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "plan",
+     "focus": "Pick a plan",
+     "controls": [
+      [
+       "WORKSPACE (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "TEAM (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Plan",
+       "radiogroup",
+       null,
+       false
+      ],
+      [
+       "Free $0 Up to 3 members and 5 projects",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "Pro Popular $12 / seat Unlimited projects, guests and history",
+       "radio",
+       "true",
+       false
+      ],
+      [
+       "Business $24 / seat SSO, audit log and priority support",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "Back",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Continue",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "Continue",
+     "focus": "Review and create",
+     "controls": [
+      [
+       "WORKSPACE (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "TEAM (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "PLAN (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Edit workspace",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Edit teammates",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Edit plan",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Back",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Create workspace",
+       "BUTTON",
+       null,
+       false
+      ]
+     ],
+     "message": "1 invite"
+    },
+    {
+     "label": "review",
+     "focus": "Review and create",
+     "controls": [
+      [
+       "WORKSPACE (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "TEAM (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "PLAN (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Edit workspace",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Edit teammates",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Edit plan",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Back",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Create workspace",
+       "BUTTON",
+       null,
+       false
+      ]
+     ],
+     "message": "1 invite"
+    },
+    {
+     "label": "Back",
+     "focus": "Pick a plan",
+     "controls": [
+      [
+       "WORKSPACE (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "TEAM (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "4 REVIEW",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Plan",
+       "radiogroup",
+       null,
+       false
+      ],
+      [
+       "Free $0 Up to 3 members and 5 projects",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "Pro Popular $12 / seat Unlimited projects, guests and history",
+       "radio",
+       "true",
+       false
+      ],
+      [
+       "Business $24 / seat SSO, audit log and priority support",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "Back",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Continue",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "return",
+     "focus": "Pick a plan",
+     "controls": [
+      [
+       "WORKSPACE (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "TEAM (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "4 REVIEW",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Plan",
+       "radiogroup",
+       null,
+       false
+      ],
+      [
+       "Free $0 Up to 3 members and 5 projects",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "Pro Popular $12 / seat Unlimited projects, guests and history",
+       "radio",
+       "true",
+       false
+      ],
+      [
+       "Business $24 / seat SSO, audit log and priority support",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "Back",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Continue",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    }
+   ]
+  ],
+  "usage-values": [
+   [
+    {
+     "label": "initial",
+     "focus": "",
+     "controls": [
+      [
+       "Acme Inc.",
+       "INPUT",
+       null,
+       false
+      ],
+      [
+       "acme",
+       "INPUT",
+       null,
+       false
+      ],
+      [
+       "Continue",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "Continue",
+     "focus": "name@company.com",
+     "controls": [
+      [
+       "WORKSPACE (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "name@company.com",
+       "INPUT",
+       null,
+       false
+      ],
+      [
+       "Back",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Continue",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "empty",
+     "focus": "name@company.com",
+     "controls": [
+      [
+       "WORKSPACE (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "name@company.com",
+       "INPUT",
+       null,
+       false
+      ],
+      [
+       "Back",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Continue",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "name",
+     "focus": "name@company.com",
+     "controls": [
+      [
+       "WORKSPACE (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "name@company.com",
+       "INPUT",
+       null,
+       false
+      ],
+      [
+       "Back",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Continue",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "Continue",
+     "focus": "name@company.com",
+     "controls": [
+      [
+       "WORKSPACE (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "name@company.com",
+       "INPUT",
+       null,
+       false
+      ],
+      [
+       "Back",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Continue",
+       "BUTTON",
+       null,
+       false
+      ]
+     ],
+     "message": "That doesn't look like an email address"
+    },
+    {
+     "label": "Enter",
+     "focus": "name@company.com",
+     "controls": [
+      [
+       "WORKSPACE (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "name@company.com",
+       "INPUT",
+       null,
+       false
+      ],
+      [
+       "Back",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Continue",
+       "BUTTON",
+       null,
+       false
+      ]
+     ],
+     "message": "That doesn't look like an email address"
+    },
+    {
+     "label": "invalid",
+     "focus": "name@company.com",
+     "controls": [
+      [
+       "WORKSPACE (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "name@company.com",
+       "INPUT",
+       null,
+       false
+      ],
+      [
+       "Back",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Continue",
+       "BUTTON",
+       null,
+       false
+      ]
+     ],
+     "message": "That doesn't look like an email address"
+    },
+    {
+     "label": "Continue",
+     "focus": "Pick a plan",
+     "controls": [
+      [
+       "WORKSPACE (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "TEAM (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Plan",
+       "radiogroup",
+       null,
+       false
+      ],
+      [
+       "Free $0 Up to 3 members and 5 projects",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "Pro Popular $12 / seat Unlimited projects, guests and history",
+       "radio",
+       "true",
+       false
+      ],
+      [
+       "Business $24 / seat SSO, audit log and priority support",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "Back",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Continue",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "business",
+     "focus": "Business $24 / seat SSO, audit log and priority support",
+     "controls": [
+      [
+       "WORKSPACE (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "TEAM (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Plan",
+       "radiogroup",
+       null,
+       false
+      ],
+      [
+       "Free $0 Up to 3 members and 5 projects",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "Pro Popular $12 / seat Unlimited projects, guests and history",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "Business $24 / seat SSO, audit log and priority support",
+       "radio",
+       "true",
+       false
+      ],
+      [
+       "Back",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Continue",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "ArrowUp",
+     "focus": "Pro Popular $12 / seat Unlimited projects, guests and history",
+     "controls": [
+      [
+       "WORKSPACE (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "TEAM (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Plan",
+       "radiogroup",
+       null,
+       false
+      ],
+      [
+       "Free $0 Up to 3 members and 5 projects",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "Pro Popular $12 / seat Unlimited projects, guests and history",
+       "radio",
+       "true",
+       false
+      ],
+      [
+       "Business $24 / seat SSO, audit log and priority support",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "Back",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Continue",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "Continue",
+     "focus": "Review and create",
+     "controls": [
+      [
+       "WORKSPACE (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "TEAM (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "PLAN (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Edit workspace",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Edit teammates",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Edit plan",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Back",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Create workspace",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "review",
+     "focus": "Review and create",
+     "controls": [
+      [
+       "WORKSPACE (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "TEAM (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "PLAN (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Edit workspace",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Edit teammates",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Edit plan",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Back",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Create workspace",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "Edit workspace",
+     "focus": "Acme Inc.",
+     "controls": [
+      [
+       "TEAM (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "PLAN (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "4 REVIEW",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Acme Inc.",
+       "INPUT",
+       null,
+       false
+      ],
+      [
+       "acme",
+       "INPUT",
+       null,
+       false
+      ],
+      [
+       "Back to review",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "edit",
+     "focus": "Acme Inc.",
+     "controls": [
+      [
+       "TEAM (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "PLAN (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "4 REVIEW",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Acme Inc.",
+       "INPUT",
+       null,
+       false
+      ],
+      [
+       "acme",
+       "INPUT",
+       null,
+       false
+      ],
+      [
+       "Back to review",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "Back to review",
+     "focus": "Review and create",
+     "controls": [
+      [
+       "WORKSPACE (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "TEAM (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "PLAN (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Edit workspace",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Edit teammates",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Edit plan",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Back",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Create workspace",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "updated",
+     "focus": "Review and create",
+     "controls": [
+      [
+       "WORKSPACE (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "TEAM (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "PLAN (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Edit workspace",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Edit teammates",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Edit plan",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Back",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Create workspace",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    }
+   ],
+   [
+    {
+     "label": "initial",
+     "focus": "",
+     "controls": [
+      [
+       "Acme Inc.",
+       "INPUT",
+       null,
+       false
+      ],
+      [
+       "acme",
+       "INPUT",
+       null,
+       false
+      ],
+      [
+       "Continue",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "Continue",
+     "focus": "name@company.com",
+     "controls": [
+      [
+       "WORKSPACE (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "name@company.com",
+       "INPUT",
+       null,
+       false
+      ],
+      [
+       "Back",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Continue",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "empty",
+     "focus": "name@company.com",
+     "controls": [
+      [
+       "WORKSPACE (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "name@company.com",
+       "INPUT",
+       null,
+       false
+      ],
+      [
+       "Back",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Continue",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "name",
+     "focus": "name@company.com",
+     "controls": [
+      [
+       "WORKSPACE (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "name@company.com",
+       "INPUT",
+       null,
+       false
+      ],
+      [
+       "Back",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Continue",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "Continue",
+     "focus": "name@company.com",
+     "controls": [
+      [
+       "WORKSPACE (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "name@company.com",
+       "INPUT",
+       null,
+       false
+      ],
+      [
+       "Back",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Continue",
+       "BUTTON",
+       null,
+       false
+      ]
+     ],
+     "message": "That doesn't look like an email address"
+    },
+    {
+     "label": "Enter",
+     "focus": "name@company.com",
+     "controls": [
+      [
+       "WORKSPACE (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "name@company.com",
+       "INPUT",
+       null,
+       false
+      ],
+      [
+       "Back",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Continue",
+       "BUTTON",
+       null,
+       false
+      ]
+     ],
+     "message": "That doesn't look like an email address"
+    },
+    {
+     "label": "invalid",
+     "focus": "name@company.com",
+     "controls": [
+      [
+       "WORKSPACE (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "name@company.com",
+       "INPUT",
+       null,
+       false
+      ],
+      [
+       "Back",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Continue",
+       "BUTTON",
+       null,
+       false
+      ]
+     ],
+     "message": "That doesn't look like an email address"
+    },
+    {
+     "label": "Continue",
+     "focus": "Pick a plan",
+     "controls": [
+      [
+       "WORKSPACE (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "TEAM (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Plan",
+       "radiogroup",
+       null,
+       false
+      ],
+      [
+       "Free $0 Up to 3 members and 5 projects",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "Pro Popular $12 / seat Unlimited projects, guests and history",
+       "radio",
+       "true",
+       false
+      ],
+      [
+       "Business $24 / seat SSO, audit log and priority support",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "Back",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Continue",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "business",
+     "focus": "Business $24 / seat SSO, audit log and priority support",
+     "controls": [
+      [
+       "WORKSPACE (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "TEAM (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Plan",
+       "radiogroup",
+       null,
+       false
+      ],
+      [
+       "Free $0 Up to 3 members and 5 projects",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "Pro Popular $12 / seat Unlimited projects, guests and history",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "Business $24 / seat SSO, audit log and priority support",
+       "radio",
+       "true",
+       false
+      ],
+      [
+       "Back",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Continue",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "ArrowUp",
+     "focus": "Pro Popular $12 / seat Unlimited projects, guests and history",
+     "controls": [
+      [
+       "WORKSPACE (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "TEAM (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Plan",
+       "radiogroup",
+       null,
+       false
+      ],
+      [
+       "Free $0 Up to 3 members and 5 projects",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "Pro Popular $12 / seat Unlimited projects, guests and history",
+       "radio",
+       "true",
+       false
+      ],
+      [
+       "Business $24 / seat SSO, audit log and priority support",
+       "radio",
+       "false",
+       false
+      ],
+      [
+       "Back",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Continue",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "Continue",
+     "focus": "Review and create",
+     "controls": [
+      [
+       "WORKSPACE (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "TEAM (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "PLAN (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Edit workspace",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Edit teammates",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Edit plan",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Back",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Create workspace",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "review",
+     "focus": "Review and create",
+     "controls": [
+      [
+       "WORKSPACE (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "TEAM (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "PLAN (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Edit workspace",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Edit teammates",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Edit plan",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Back",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Create workspace",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "Edit workspace",
+     "focus": "Acme Inc.",
+     "controls": [
+      [
+       "TEAM (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "PLAN (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "4 REVIEW",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Acme Inc.",
+       "INPUT",
+       null,
+       false
+      ],
+      [
+       "acme",
+       "INPUT",
+       null,
+       false
+      ],
+      [
+       "Back to review",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "edit",
+     "focus": "Acme Inc.",
+     "controls": [
+      [
+       "TEAM (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "PLAN (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "4 REVIEW",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Acme Inc.",
+       "INPUT",
+       null,
+       false
+      ],
+      [
+       "acme",
+       "INPUT",
+       null,
+       false
+      ],
+      [
+       "Back to review",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "Back to review",
+     "focus": "Review and create",
+     "controls": [
+      [
+       "WORKSPACE (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "TEAM (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "PLAN (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Edit workspace",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Edit teammates",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Edit plan",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Back",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Create workspace",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    },
+    {
+     "label": "updated",
+     "focus": "Review and create",
+     "controls": [
+      [
+       "WORKSPACE (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "TEAM (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "PLAN (done)",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Edit workspace",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Edit teammates",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Edit plan",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Back",
+       "BUTTON",
+       null,
+       false
+      ],
+      [
+       "Create workspace",
+       "BUTTON",
+       null,
+       false
+      ]
+     ]
+    }
+   ]
+  ]
+ }
+}
