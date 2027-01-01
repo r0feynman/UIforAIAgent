@@ -1,0 +1,571 @@
+{
+  "186": {
+    "url": "https://www.affectui.com/illustrations/screen-reveal",
+    "when": "2027-01-01T10:20:26.526Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      692
+    ],
+    "pixelDifference": 6.46,
+    "initialControls": [
+      53,
+      68
+    ],
+    "controls": 8,
+    "maxDelta": 0.39,
+    "observations": 17,
+    "offstageHits": [],
+    "changedLabels": [
+      [
+        "affectui Search… ⌘K New chat Folders Integrations Pinned Q3 launch messaging Projects Q3 Campaign Ad",
+        "affectui Search… ⌘K New chat Folders Integrations Pinned Q3 launch messaging ··· ★ Projects Q3 Campa"
+      ]
+    ],
+    "checks": {
+      "zoom out": true,
+      "tabs": 5,
+      "usage": true,
+      "chart": true,
+      "Overview": "true",
+      "Overview content": true,
+      "Workflow Builder": "true",
+      "Workflow Builder content": true,
+      "Run Detail": "true",
+      "Run Detail content": true,
+      "Kanban Board": "true",
+      "Kanban Board content": true,
+      "Home12": "Usage",
+      "ArrowRight13": "Overview",
+      "End14": "Kanban Board",
+      "Home15": "Usage",
+      "Escape16": "Usage"
+    },
+    "effects": {
+      "public": {
+        "start": [
+          240,
+          420,
+          1200
+        ],
+        "intro": [
+          [
+            "tablist",
+            48,
+            160,
+            176,
+            168
+          ],
+          [
+            "tab",
+            32,
+            160,
+            176,
+            32
+          ],
+          [
+            "tab",
+            32,
+            194,
+            176,
+            32
+          ],
+          [
+            "tab",
+            32,
+            228,
+            176,
+            32
+          ],
+          [
+            "tab",
+            32,
+            262,
+            176,
+            32
+          ],
+          [
+            "tab",
+            32,
+            296,
+            176,
+            32
+          ],
+          [
+            "A",
+            32,
+            344,
+            105.61,
+            28
+          ],
+          [
+            "tabpanel",
+            361.83,
+            209.27,
+            2610.35,
+            1486.43
+          ]
+        ],
+        "settled": [
+          [
+            "tablist",
+            48,
+            160,
+            176,
+            168
+          ],
+          [
+            "tab",
+            48,
+            160,
+            176,
+            32
+          ],
+          [
+            "tab",
+            48,
+            194,
+            176,
+            32
+          ],
+          [
+            "tab",
+            48,
+            228,
+            176,
+            32
+          ],
+          [
+            "tab",
+            48,
+            262,
+            176,
+            32
+          ],
+          [
+            "tab",
+            48,
+            296,
+            176,
+            32
+          ],
+          [
+            "A",
+            48,
+            344,
+            105.61,
+            28
+          ],
+          [
+            "tabpanel",
+            265,
+            73,
+            1160,
+            660.55
+          ]
+        ]
+      },
+      "local": {
+        "start": [
+          360,
+          450
+        ],
+        "intro": [
+          [
+            "tablist",
+            48,
+            160,
+            176,
+            168
+          ],
+          [
+            "tab",
+            32,
+            160,
+            176,
+            32
+          ],
+          [
+            "tab",
+            32,
+            194,
+            176,
+            32
+          ],
+          [
+            "tab",
+            32,
+            228,
+            176,
+            32
+          ],
+          [
+            "tab",
+            32,
+            262,
+            176,
+            32
+          ],
+          [
+            "tab",
+            32,
+            296,
+            176,
+            32
+          ],
+          [
+            "A",
+            32,
+            344,
+            106,
+            28
+          ],
+          [
+            "tabpanel",
+            358.72,
+            132.85,
+            2588.34,
+            1473.9
+          ]
+        ],
+        "settled": [
+          [
+            "tablist",
+            48,
+            160,
+            176,
+            168
+          ],
+          [
+            "tab",
+            48,
+            160,
+            176,
+            32
+          ],
+          [
+            "tab",
+            48,
+            194,
+            176,
+            32
+          ],
+          [
+            "tab",
+            48,
+            228,
+            176,
+            32
+          ],
+          [
+            "tab",
+            48,
+            262,
+            176,
+            32
+          ],
+          [
+            "tab",
+            48,
+            296,
+            176,
+            32
+          ],
+          [
+            "A",
+            48,
+            344,
+            106,
+            28
+          ],
+          [
+            "tabpanel",
+            265,
+            73,
+            1160,
+            660.55
+          ]
+        ]
+      }
+    },
+    "geometry": [
+      [
+        "Pick a screen",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Usage",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Overview",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Workflow Builder",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Run Detail",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Kanban Board",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "All screens",
+        0,
+        0,
+        0.39,
+        0
+      ],
+      [
+        "affectui Search… ⌘K New chat Folders Integrations Pinned Q3 launch messaging ··· ★ Projects Q3 Campa",
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "187": {
+    "url": "https://www.affectui.com/illustrations/voice-capture",
+    "when": "2027-01-01T10:20:26.527Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      520
+    ],
+    "pixelDifference": 5.92,
+    "initialControls": [
+      0,
+      0
+    ],
+    "controls": 0,
+    "maxDelta": 0,
+    "observations": 4,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "time": true,
+      "waveform": true,
+      "keys": true,
+      "pulse": true
+    },
+    "effects": {
+      "public": {
+        "start": [
+          1600,
+          9000
+        ],
+        "waveform": {
+          "pixels": 614,
+          "maxChannelMean": 0.198
+        }
+      },
+      "local": {
+        "start": [
+          80,
+          1600,
+          9000
+        ],
+        "waveform": {
+          "pixels": 3042,
+          "maxChannelMean": 0.852
+        }
+      }
+    },
+    "geometry": []
+  },
+  "188": {
+    "url": "https://www.affectui.com/illustrations/voice-orb",
+    "when": "2027-01-01T10:20:26.527Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      480
+    ],
+    "pixelDifference": 3.26,
+    "initialControls": [
+      6,
+      6
+    ],
+    "controls": 6,
+    "maxDelta": 0.02,
+    "observations": 12,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "center0": "Listening",
+      "center1": "Thinking",
+      "center2": "Speaking",
+      "center3": "Idle",
+      "Listening": "true",
+      "Speaking": "true",
+      "Thinking": "true",
+      "ArrowRight": "Thinking",
+      "Home": "Thinking",
+      "End": "Thinking",
+      "Escape": "Thinking",
+      "motion": true
+    },
+    "effects": {
+      "public": {
+        "start": [
+          360
+        ],
+        "motion": {
+          "pixels": 4567,
+          "maxChannelMean": 0.703
+        }
+      },
+      "local": {
+        "start": [],
+        "motion": {
+          "pixels": 7623,
+          "maxChannelMean": 1.167
+        }
+      }
+    },
+    "geometry": [
+      [
+        "Tap to speak",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "State",
+        0.02,
+        0,
+        -0.02,
+        0
+      ],
+      [
+        "Idle",
+        0.02,
+        0,
+        0,
+        0
+      ],
+      [
+        "Listening",
+        0.02,
+        0,
+        -0.01,
+        0
+      ],
+      [
+        "Thinking",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Speaking",
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "189": {
+    "url": "https://www.affectui.com/illustrations/world-map",
+    "when": "2027-01-01T10:20:28.490Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      520
+    ],
+    "pixelDifference": 5.86,
+    "initialControls": [
+      2,
+      2
+    ],
+    "controls": 2,
+    "maxDelta": 0.06,
+    "observations": 12,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "ArrowDown focus": "Select a continent",
+      "ArrowDown choice": "Continent: Africa",
+      "End focus": "Select a continent",
+      "End choice": "Continent: Oceania",
+      "Home focus": "Select a continent",
+      "Home choice": "Continent: North America",
+      "ArrowUp focus": "Select a continent",
+      "ArrowUp choice": "Continent: North America",
+      "South America": "World map with South America highlighted",
+      "Asia": "World map with Asia highlighted",
+      "Europe": "World map with Europe highlighted",
+      "escape": "Continent: Europe"
+    },
+    "effects": {
+      "public": {
+        "start": [
+          14000
+        ]
+      },
+      "local": {
+        "start": [
+          14000
+        ]
+      }
+    },
+    "geometry": [
+      [
+        "World map with Europe highlighted",
+        0,
+        -0.02,
+        0,
+        0.05
+      ],
+      [
+        "Continent: Europe",
+        0,
+        -0.02,
+        -0.06,
+        -0.03
+      ]
+    ]
+  }
+}
