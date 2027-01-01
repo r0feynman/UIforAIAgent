@@ -5116,7 +5116,7 @@ const reportModels = [
 ];
 const reportTones = ["#007bff", "#0098ff", "#9149eb", "#04bc8a", "#fa5696"];
 const reportRequest = "Prepare the Q4 board report and send it to the board";
-function ReportFlow({ restartChat }) {
+function ReportFlow({ restartChat, restartRef }) {
   const [tick, Tick] = state(0),
     [question, Question] = state(reportRequest),
     [shown, Show] = state(-1),
@@ -5409,7 +5409,7 @@ function ReportFlow({ restartChat }) {
           <button aria-label="History">
             <G n={23} />
           </button>
-          <button aria-label="New chat" onClick={restartChat}>
+          <button ref={restartRef} aria-label="New chat" onClick={restartChat}>
             <G n={16} />
           </button>
         </div>
@@ -11157,7 +11157,7 @@ function ModelPick() {
   );
 }
 
-function ConnectionDemo({ restartChat }) {
+function ConnectionDemo({ restartChat, restartRef }) {
   const [width, resize] = state(380),
     [run, test] = state(0),
     [stage, setStage] = state(-1),
@@ -11358,7 +11358,7 @@ function ConnectionDemo({ restartChat }) {
           <button aria-label="History">
             <G n={16} z={13} />
           </button>
-          <button aria-label="New chat" onClick={restartChat}>
+          <button ref={restartRef} aria-label="New chat" onClick={restartChat}>
             <G n={3} z={13} />
           </button>
         </div>
@@ -22482,7 +22482,7 @@ function WeeklySplitter({
     />
   );
 }
-function WeeklyConversation({ restartChat }) {
+function WeeklyConversation({ restartChat, restartRef }) {
   const [chat, Chat] = state(380),
     [height, Height] = state(252),
     [list, List] = state(232),
@@ -22652,7 +22652,7 @@ function WeeklyConversation({ restartChat }) {
           <button aria-label="History">
             <G n={23} z={14} />
           </button>
-          <button aria-label="New chat" onClick={restartChat}>
+          <button ref={restartRef} aria-label="New chat" onClick={restartChat}>
             <G n={33} z={14} />
           </button>
         </div>
@@ -23080,7 +23080,17 @@ function WeeklyConversation({ restartChat }) {
 
 function ChatSession({ Screen }) {
   const [session, reset] = state(0);
-  return <Screen key={session} restartChat={() => reset((n) => n + 1)} />;
+  const restartRef = useRef<HTMLButtonElement>(null);
+  useLayoutEffect(() => {
+    if (session) restartRef.current?.focus({ preventScroll: true });
+  }, [session]);
+  return (
+    <Screen
+      key={session}
+      restartRef={restartRef}
+      restartChat={() => reset((n) => n + 1)}
+    />
+  );
 }
 
 function Conversation({ i }) {
