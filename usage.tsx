@@ -42,8 +42,7 @@ function UsageChart() {
   const [range, days] = useState(7),
     [point, set] = useState(0),
     [visible, display] = useState(false);
-  const buttons = useRef([]),
-    id = React.useId().replace(/:/g, "");
+  const id = React.useId().replace(/:/g, "");
   const week = range === 7,
     index = Math.min(point, range - 1),
     date = week
@@ -73,17 +72,8 @@ function UsageChart() {
             <button
               key={r}
               role="radio"
-              ref={(n) => (buttons.current[j] = n)}
               aria-checked={range === r}
-              tabIndex={range === r ? 0 : -1}
               onClick={() => choose(j)}
-              onKeyDown={(e) => {
-                if (e.key.startsWith("Arrow")) {
-                  e.preventDefault();
-                  choose(1 - j);
-                  buttons.current[1 - j].focus();
-                }
-              }}
             >
               {r}D
             </button>
@@ -303,6 +293,7 @@ function Wizard() {
     if (!v) return true;
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) {
       fail("That doesn't look like an email address");
+      field.current?.focus();
       return false;
     }
     list((m) => [...new Set([...m, v])]);
@@ -521,6 +512,9 @@ function Wizard() {
             {step === 3 ? "Create workspace" : "Continue"}
           </button>
         </footer>
+        <span aria-live="polite" className="proHidden">
+          {error || "Step " + (step + 1) + " of 4: " + steps[step]}
+        </span>
       </form>
     </div>
   );

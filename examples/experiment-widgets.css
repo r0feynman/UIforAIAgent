@@ -1051,3 +1051,8 @@
 .xu .ewFlow > header button[aria-label="Stop"] {
   width: 63.5px;
 }
+
+/* The transformed extraction view occupies less space than its layout box. */
+.detail .xu .ewExtract {
+  margin-bottom: -40px;
+}
