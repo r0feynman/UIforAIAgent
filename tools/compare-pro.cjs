@@ -75,7 +75,9 @@ function inspect(root) {
         a.effect?.getTiming().duration,
         a.effect?.getTiming().delay,
       ]),
-    error: !!root.querySelector("[data-error]"),
+    error: Array.from(root.querySelectorAll("span[data-error]")).some(
+      (node) => node.textContent.trim() === "예시를 불러오지 못했습니다",
+    ),
   };
 }
 async function capture(p, t, official) {
