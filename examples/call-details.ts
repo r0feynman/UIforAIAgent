@@ -327,7 +327,24 @@ export const callDetails: Array<{
     },
     breakdown: ["Queued", "50ms", "Tool exec", "2.5s"],
   },
-  {},
+  {
+    body: {
+      id: "msg_w17f3a",
+      stop_reason: "end_turn",
+      content:
+        "Invoice totals now round once, after tax – no more cent-off totals on lines with three decimals.",
+      usage: { input_tokens: 7400, output_tokens: 1320 },
+    },
+    breakdown: [
+      "Queued",
+      "80ms",
+      "Waiting (TTFT)",
+      "1.2s",
+      "Streaming",
+      "6.3s",
+    ],
+    summary: "7.4K in · 1.3K out · 209 tok/s",
+  },
   {
     args: { page_id: "77be…0aa", format: "markdown" },
     body: { title: "Changelog template", blocks: 9 },
@@ -384,7 +401,23 @@ export const callDetails: Array<{
     ],
     summary: "8.8K in · 960 out · 199 tok/s",
   },
-  {},
+  {
+    body: {
+      id: "msg_w47f3a",
+      stop_reason: "end_turn",
+      content: "Done – write the help article.",
+      usage: { input_tokens: 9200, output_tokens: 2840 },
+    },
+    breakdown: [
+      "Queued",
+      "80ms",
+      "Waiting (TTFT)",
+      "900ms",
+      "Streaming",
+      "9.2s",
+    ],
+    summary: "9.2K in · 2.8K out · 308 tok/s",
+  },
   {
     args: {
       url: "https://en.wikipedia.org/wiki/Rounding#Rounding_half_to_even",

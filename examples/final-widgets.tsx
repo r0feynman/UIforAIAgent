@@ -265,13 +265,17 @@ export function UsageMeter() {
     </div>
   );
 }
-function useRunClock(period, step = 68) {
+function useRunClock(period, step = 68, loop = true) {
   const [time, tick] = useState(0);
   useEffect(() => {
     const start = performance.now(),
-      id = setInterval(() => tick((performance.now() - start) % period), step);
+      id = setInterval(() => {
+        const elapsed = performance.now() - start;
+        tick(loop ? elapsed % period : Math.min(period, elapsed));
+        if (!loop && elapsed >= period) clearInterval(id);
+      }, step);
     return () => clearInterval(id);
-  }, [period, step]);
+  }, [period, step, loop]);
   return time / 1000;
 }
 const hours = (x) =>
@@ -1161,9 +1165,9 @@ const calls = [
 ];
 const starts = [
   0, 7.6, 8.9, 14.3, 19.1, 19.2, 19.4, 21.1, 21.2, 24.9, 31.4, 37, 37.8, 39.3,
-  51.4, 52.6, 62.8, 66.2, 72.9, 73.8, 83, 84.6, 87, 88.1, 89.9, 91, 90.2, 92.4,
-  97.8, 98.2, 100, 100.2, 100.4, 101.6, 108.1, 109, 109.6, 110.9, 115.4, 119.6,
-  119.9, 120.3, 126, 126.1, 126.4, 126.8, 127.5, 128.6,
+  51.4, 52.6, 62.8, 66.2, 72.9, 73.8, 83, 84.6, 87, 88.1, 89.9, 90.1, 90.2,
+  92.4, 97.8, 98.2, 100, 100.2, 100.4, 101.6, 108.1, 109, 109.6, 110.9, 115.4,
+  119.6, 119.9, 120.3, 126, 126.1, 126.4, 126.8, 127.5, 128.6,
 ];
 const secName = (t) =>
   t < 60 ? Math.round(t) + "s" : seconds(t).replace(" 00s", "");
@@ -1218,8 +1222,7 @@ function callRecord([name, detail, agent, size, span], id, now) {
   };
 }
 const tabs = ["Request", "Response", "Timing", "Retries"];
-function CallDetail({ row, close }) {
-  const [tab, select] = useState(0);
+function CallDetail({ row, close, tab, select }) {
   const { id, name, agent, mode, detail, live, state, code, duration } = row;
   const sample = callDetails[id];
   const request = sample.args || {
@@ -1331,19 +1334,26 @@ function CallDetail({ row, close }) {
               <b>{duration}</b>
             </p>
           </>
+        ) : row.retry ? (
+          <ol>
+            <li>
+              <b>429</b> Too Many Requests – retry after 2s
+              <small>+1m 27s · took 320ms · waited 2.1s</small>
+            </li>
+            <li>
+              <b>200</b> Went through<small>+1m 29s · took 7.6s</small>
+            </li>
+          </ol>
         ) : (
-          <p>
-            {row.retry
-              ? "2 attempts"
-              : "No retries – it went through on the first try."}
-          </p>
+          <p>No retries – it went through on the first try.</p>
         )}
       </div>
     </aside>
   );
 }
 export function ToolCalls() {
-  const t = useRunClock(24 * 3600 * 1000, 80),
+  const [tab, select] = useState(0);
+  const t = useRunClock(49100, 80, false),
     now = Math.min(134.2, 58.2 + t * 1.55),
     live = now < 134.2;
   const [filter, pick] = useState(0),
@@ -1355,13 +1365,9 @@ export function ToolCalls() {
   const drag = useRef(null),
     body = useRef(null),
     refs = useRef([]);
+  const pending = starts.findIndex((start) => start > now);
   const all = calls
-    .slice(
-      0,
-      starts.findIndex((start) => start > now) < 0
-        ? 48
-        : starts.findIndex((start) => start > now),
-    )
+    .slice(0, pending < 0 ? calls.length : pending)
     .map((r, i) => callRecord(r, i, now));
   const test = (r, i) => [true, r.llm, !r.llm, r.fail, r.retry][i];
   const sortKey = (x) =>
@@ -1399,8 +1405,7 @@ export function ToolCalls() {
         : parseFloat(x.data) * 1000)
     );
   }, 0);
-  const total =
-    !search && !filter && !range && !live ? 182.4 : +(tokens / 1000).toFixed(1);
+  const total = +(tokens / 1000).toFixed(1);
   const [period, tick] =
     now < 83 ? [90, 15] : now < 110 ? [120, 20] : [150, 30];
   const low = range ? range[0] : live ? Math.max(0, now - 33.5) : 0,
@@ -1711,7 +1716,9 @@ export function ToolCalls() {
             {!rows.length && <div className="fwEmpty">No calls match</div>}
           </div>
         </div>
-        {selected && <CallDetail row={selected} close={close} />}
+        {selected && (
+          <CallDetail row={selected} close={close} tab={tab} select={select} />
+        )}
         <footer>
           {rows.length}
           {rows.length !== all.length ? "/" + all.length : ""} calls{" "}
