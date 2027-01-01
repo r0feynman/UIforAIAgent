@@ -179,7 +179,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  top: calc(100% + 4px);
+  top: calc(100% - 2px);
   left: 50%;
   transform: translateX(-50%);
   width: 90.35px;
@@ -191,7 +191,7 @@
   transition: opacity 0.16s;
 }
 .proSource:hover footer,
-.proSource:focus-within footer,
+.proExtract:focus-within footer,
 .proExtract:hover footer {
   opacity: 1;
   pointer-events: auto;
