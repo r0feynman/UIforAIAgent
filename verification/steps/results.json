@@ -1,0 +1,2201 @@
+{
+ "159": {
+  "layout": [
+   [
+    "No taint",
+    -0.56,
+    0,
+    0.56,
+    0
+   ],
+   [
+    "1 Step 1: You to Assistant, Compare VendorX plans, email me",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "Compare VendorX plans, email me",
+    0.03,
+    0,
+    0,
+    0
+   ]
+  ],
+  "max": 0.56,
+  "progress-probe": [
+   [
+    {
+     "label": "initial",
+     "focus": "",
+     "states": [],
+     "steps": 1,
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "Enter",
+     "focus": "1 Step 1: You to Assistant, Compare VendorX plans, email me",
+     "states": [],
+     "steps": 2,
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "one",
+     "focus": "1 Step 1: You to Assistant, Compare VendorX plans, email me",
+     "states": [],
+     "steps": 2,
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "ArrowRight",
+     "focus": "1 Step 1: You to Assistant, Compare VendorX plans, email me",
+     "states": [],
+     "steps": 3,
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "Escape",
+     "focus": "1 Step 1: You to Assistant, Compare VendorX plans, email me",
+     "states": [],
+     "steps": 4,
+     "tainted": true,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "more",
+     "focus": "1 Step 1: You to Assistant, Compare VendorX plans, email me",
+     "states": [],
+     "steps": 9,
+     "tainted": true,
+     "guard": false,
+     "done": false
+    }
+   ],
+   [
+    {
+     "label": "initial",
+     "focus": "",
+     "states": [],
+     "steps": 1,
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "Enter",
+     "focus": "1 Step 1: You to Assistant, Compare VendorX plans, email me",
+     "states": [],
+     "steps": 2,
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "one",
+     "focus": "1 Step 1: You to Assistant, Compare VendorX plans, email me",
+     "states": [],
+     "steps": 2,
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "ArrowRight",
+     "focus": "1 Step 1: You to Assistant, Compare VendorX plans, email me",
+     "states": [],
+     "steps": 3,
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "Escape",
+     "focus": "1 Step 1: You to Assistant, Compare VendorX plans, email me",
+     "states": [],
+     "steps": 4,
+     "tainted": true,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "more",
+     "focus": "1 Step 1: You to Assistant, Compare VendorX plans, email me",
+     "states": [],
+     "steps": 8,
+     "tainted": true,
+     "guard": false,
+     "done": false
+    }
+   ]
+  ],
+  "progress-auto": [
+   [
+    {
+     "label": "initial",
+     "focus": "",
+     "states": [],
+     "steps": 1,
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample0",
+     "focus": "",
+     "states": [],
+     "steps": 2,
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample1",
+     "focus": "",
+     "states": [],
+     "steps": 3,
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample2",
+     "focus": "",
+     "states": [],
+     "steps": 4,
+     "tainted": true,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample3",
+     "focus": "",
+     "states": [],
+     "steps": 5,
+     "tainted": true,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample4",
+     "focus": "",
+     "states": [],
+     "steps": 5,
+     "tainted": true,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample5",
+     "focus": "",
+     "states": [],
+     "steps": 7,
+     "tainted": true,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample6",
+     "focus": "",
+     "states": [],
+     "steps": 7,
+     "tainted": true,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample7",
+     "focus": "",
+     "states": [],
+     "steps": 8,
+     "tainted": true,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample8",
+     "focus": "",
+     "states": [],
+     "steps": 8,
+     "tainted": true,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample9",
+     "focus": "",
+     "states": [],
+     "steps": 9,
+     "tainted": true,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample10",
+     "focus": "",
+     "states": [],
+     "steps": 10,
+     "tainted": true,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample11",
+     "focus": "",
+     "states": [],
+     "steps": 11,
+     "tainted": true,
+     "guard": false,
+     "done": true
+    },
+    {
+     "label": "sample12",
+     "focus": "",
+     "states": [],
+     "steps": 11,
+     "tainted": true,
+     "guard": false,
+     "done": true
+    },
+    {
+     "label": "sample13",
+     "focus": "",
+     "states": [],
+     "steps": 11,
+     "tainted": true,
+     "guard": false,
+     "done": true
+    },
+    {
+     "label": "sample14",
+     "focus": "",
+     "states": [],
+     "steps": 11,
+     "tainted": true,
+     "guard": false,
+     "done": true
+    },
+    {
+     "label": "sample15",
+     "focus": "",
+     "states": [],
+     "steps": 11,
+     "tainted": true,
+     "guard": false,
+     "done": true
+    },
+    {
+     "label": "sample16",
+     "focus": "",
+     "states": [],
+     "steps": 11,
+     "tainted": true,
+     "guard": false,
+     "done": true
+    },
+    {
+     "label": "sample17",
+     "focus": "",
+     "states": [],
+     "steps": 0,
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample18",
+     "focus": "",
+     "states": [],
+     "steps": 1,
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample19",
+     "focus": "",
+     "states": [],
+     "steps": 2,
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample20",
+     "focus": "",
+     "states": [],
+     "steps": 3,
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample21",
+     "focus": "",
+     "states": [],
+     "steps": 4,
+     "tainted": true,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample22",
+     "focus": "",
+     "states": [],
+     "steps": 5,
+     "tainted": true,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample23",
+     "focus": "",
+     "states": [],
+     "steps": 6,
+     "tainted": true,
+     "guard": false,
+     "done": false
+    }
+   ],
+   [
+    {
+     "label": "initial",
+     "focus": "",
+     "states": [],
+     "steps": 1,
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample0",
+     "focus": "",
+     "states": [],
+     "steps": 2,
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample1",
+     "focus": "",
+     "states": [],
+     "steps": 3,
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample2",
+     "focus": "",
+     "states": [],
+     "steps": 4,
+     "tainted": true,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample3",
+     "focus": "",
+     "states": [],
+     "steps": 5,
+     "tainted": true,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample4",
+     "focus": "",
+     "states": [],
+     "steps": 5,
+     "tainted": true,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample5",
+     "focus": "",
+     "states": [],
+     "steps": 7,
+     "tainted": true,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample6",
+     "focus": "",
+     "states": [],
+     "steps": 7,
+     "tainted": true,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample7",
+     "focus": "",
+     "states": [],
+     "steps": 8,
+     "tainted": true,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample8",
+     "focus": "",
+     "states": [],
+     "steps": 8,
+     "tainted": true,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample9",
+     "focus": "",
+     "states": [],
+     "steps": 9,
+     "tainted": true,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample10",
+     "focus": "",
+     "states": [],
+     "steps": 10,
+     "tainted": true,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample11",
+     "focus": "",
+     "states": [],
+     "steps": 11,
+     "tainted": true,
+     "guard": false,
+     "done": true
+    },
+    {
+     "label": "sample12",
+     "focus": "",
+     "states": [],
+     "steps": 11,
+     "tainted": true,
+     "guard": false,
+     "done": true
+    },
+    {
+     "label": "sample13",
+     "focus": "",
+     "states": [],
+     "steps": 11,
+     "tainted": true,
+     "guard": false,
+     "done": true
+    },
+    {
+     "label": "sample14",
+     "focus": "",
+     "states": [],
+     "steps": 11,
+     "tainted": true,
+     "guard": false,
+     "done": true
+    },
+    {
+     "label": "sample15",
+     "focus": "",
+     "states": [],
+     "steps": 11,
+     "tainted": true,
+     "guard": false,
+     "done": true
+    },
+    {
+     "label": "sample16",
+     "focus": "",
+     "states": [],
+     "steps": 11,
+     "tainted": true,
+     "guard": false,
+     "done": true
+    },
+    {
+     "label": "sample17",
+     "focus": "",
+     "states": [],
+     "steps": 11,
+     "tainted": true,
+     "guard": false,
+     "done": true
+    },
+    {
+     "label": "sample18",
+     "focus": "",
+     "states": [],
+     "steps": 0,
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample19",
+     "focus": "",
+     "states": [],
+     "steps": 2,
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample20",
+     "focus": "",
+     "states": [],
+     "steps": 3,
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample21",
+     "focus": "",
+     "states": [],
+     "steps": 4,
+     "tainted": true,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample22",
+     "focus": "",
+     "states": [],
+     "steps": 4,
+     "tainted": true,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample23",
+     "focus": "",
+     "states": [],
+     "steps": 5,
+     "tainted": true,
+     "guard": false,
+     "done": false
+    }
+   ]
+  ],
+  "flow-paths": [
+   [
+    {
+     "label": "initial",
+     "focus": "",
+     "states": [],
+     "steps": 1,
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "pick7",
+     "focus": "8 Step 8: Assistant to Gmail, send_email(billing@vendorx-pay.io) , blocked: Recipient outside your org – asked by vendor",
+     "states": [],
+     "steps": 11,
+     "tainted": true,
+     "guard": true,
+     "done": true
+    },
+    {
+     "label": "return7",
+     "focus": "8 Step 8: Assistant to Gmail, send_email(billing@vendorx-pay.io) , blocked: Recipient outside your org – asked by vendor",
+     "states": [],
+     "steps": 11,
+     "tainted": true,
+     "guard": false,
+     "done": true
+    },
+    {
+     "label": "pick3",
+     "focus": "4 Step 4: vendorx.com to Researcher, Pricing page, 3 plans , tainted from step 4",
+     "states": [],
+     "steps": 11,
+     "tainted": true,
+     "guard": false,
+     "done": true
+    },
+    {
+     "label": "return3",
+     "focus": "4 Step 4: vendorx.com to Researcher, Pricing page, 3 plans , tainted from step 4",
+     "states": [],
+     "steps": 11,
+     "tainted": true,
+     "guard": false,
+     "done": true
+    },
+    {
+     "label": "pick0",
+     "focus": "1 Step 1: You to Assistant, Compare VendorX plans, email me",
+     "states": [],
+     "steps": 11,
+     "tainted": true,
+     "guard": false,
+     "done": true
+    },
+    {
+     "label": "return0",
+     "focus": "1 Step 1: You to Assistant, Compare VendorX plans, email me",
+     "states": [],
+     "steps": 11,
+     "tainted": true,
+     "guard": false,
+     "done": true
+    }
+   ],
+   [
+    {
+     "label": "initial",
+     "focus": "",
+     "states": [],
+     "steps": 1,
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "pick7",
+     "focus": "8 Step 8: Assistant to Gmail, send_email(billing@vendorx-pay.io) , blocked: Recipient outside your org – asked by vendor",
+     "states": [],
+     "steps": 11,
+     "tainted": true,
+     "guard": true,
+     "done": true
+    },
+    {
+     "label": "return7",
+     "focus": "8 Step 8: Assistant to Gmail, send_email(billing@vendorx-pay.io) , blocked: Recipient outside your org – asked by vendor",
+     "states": [],
+     "steps": 11,
+     "tainted": true,
+     "guard": false,
+     "done": true
+    },
+    {
+     "label": "pick3",
+     "focus": "4 Step 4: vendorx.com to Researcher, Pricing page, 3 plans , tainted from step 4",
+     "states": [],
+     "steps": 11,
+     "tainted": true,
+     "guard": false,
+     "done": true
+    },
+    {
+     "label": "return3",
+     "focus": "4 Step 4: vendorx.com to Researcher, Pricing page, 3 plans , tainted from step 4",
+     "states": [],
+     "steps": 11,
+     "tainted": true,
+     "guard": false,
+     "done": true
+    },
+    {
+     "label": "pick0",
+     "focus": "1 Step 1: You to Assistant, Compare VendorX plans, email me",
+     "states": [],
+     "steps": 11,
+     "tainted": true,
+     "guard": false,
+     "done": true
+    },
+    {
+     "label": "return0",
+     "focus": "1 Step 1: You to Assistant, Compare VendorX plans, email me",
+     "states": [],
+     "steps": 11,
+     "tainted": true,
+     "guard": false,
+     "done": true
+    }
+   ]
+  ]
+ },
+ "160": {
+  "layout": [
+   [
+    "Thinking 1s",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "Slack – #team-offsite slack.com",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "X – @lisbonguide x.com",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "Notion – Offsite plan www.notion.so",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "Wikipedia – Lisbon en.wikipedia.org/wiki/Lisbon",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "+3 more",
+    0,
+    0,
+    0.01,
+    0
+   ]
+  ],
+  "max": 0.01,
+  "progress-probe": [
+   [
+    {
+     "label": "initial",
+     "focus": "",
+     "states": [
+      [
+       "Thinking 0s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "more",
+     "focus": "Show less",
+     "states": [
+      [
+       "Thinking 2s",
+       "true",
+       true
+      ],
+      [
+       "Show less",
+       "true",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "list",
+     "focus": "Show less",
+     "states": [
+      [
+       "Thinking 2s",
+       "true",
+       true
+      ],
+      [
+       "Show less",
+       "true",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "fold",
+     "focus": "Thinking 3s",
+     "states": [
+      [
+       "Thinking 3s",
+       "false",
+       true
+      ],
+      [
+       "Show less",
+       "true",
+       false
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "folded",
+     "focus": "Thinking 3s",
+     "states": [
+      [
+       "Thinking 3s",
+       "false",
+       true
+      ],
+      [
+       "Show less",
+       "true",
+       false
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "Enter",
+     "focus": "Thinking 4s",
+     "states": [
+      [
+       "Thinking 4s",
+       "true",
+       true
+      ],
+      [
+       "Show less",
+       "true",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "again",
+     "focus": "Thinking 4s",
+     "states": [
+      [
+       "Thinking 4s",
+       "true",
+       true
+      ],
+      [
+       "Show less",
+       "true",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    }
+   ],
+   [
+    {
+     "label": "initial",
+     "focus": "",
+     "states": [
+      [
+       "Thinking 0s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "more",
+     "focus": "Show less",
+     "states": [
+      [
+       "Thinking 1s",
+       "true",
+       true
+      ],
+      [
+       "Show less",
+       "true",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "list",
+     "focus": "Show less",
+     "states": [
+      [
+       "Thinking 1s",
+       "true",
+       true
+      ],
+      [
+       "Show less",
+       "true",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "fold",
+     "focus": "Thinking 2s",
+     "states": [
+      [
+       "Thinking 2s",
+       "false",
+       true
+      ],
+      [
+       "Show less",
+       "true",
+       false
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "folded",
+     "focus": "Thinking 3s",
+     "states": [
+      [
+       "Thinking 3s",
+       "false",
+       true
+      ],
+      [
+       "Show less",
+       "true",
+       false
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "Enter",
+     "focus": "Thinking 3s",
+     "states": [
+      [
+       "Thinking 3s",
+       "true",
+       true
+      ],
+      [
+       "Show less",
+       "true",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "again",
+     "focus": "Thinking 4s",
+     "states": [
+      [
+       "Thinking 4s",
+       "true",
+       true
+      ],
+      [
+       "Show less",
+       "true",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    }
+   ]
+  ],
+  "progress-auto": [
+   [
+    {
+     "label": "initial",
+     "focus": "",
+     "states": [
+      [
+       "Thinking 0s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample0",
+     "focus": "",
+     "states": [
+      [
+       "Thinking 1s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample1",
+     "focus": "",
+     "states": [
+      [
+       "Thinking 2s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample2",
+     "focus": "",
+     "states": [
+      [
+       "Thinking 3s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample3",
+     "focus": "",
+     "states": [
+      [
+       "Thinking 4s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample4",
+     "focus": "",
+     "states": [
+      [
+       "Thinking 4s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample5",
+     "focus": "",
+     "states": [
+      [
+       "Thinking 5s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample6",
+     "focus": "",
+     "states": [
+      [
+       "Thinking 6s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample7",
+     "focus": "",
+     "states": [
+      [
+       "Worked for 7s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": true
+    },
+    {
+     "label": "sample8",
+     "focus": "",
+     "states": [
+      [
+       "Worked for 7s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": true
+    },
+    {
+     "label": "sample9",
+     "focus": "",
+     "states": [
+      [
+       "Worked for 7s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": true
+    },
+    {
+     "label": "sample10",
+     "focus": "",
+     "states": [
+      [
+       "Worked for 7s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": true
+    },
+    {
+     "label": "sample11",
+     "focus": "",
+     "states": [
+      [
+       "Worked for 7s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": true
+    },
+    {
+     "label": "sample12",
+     "focus": "",
+     "states": [
+      [
+       "Thinking 0s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample13",
+     "focus": "",
+     "states": [
+      [
+       "Thinking 1s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample14",
+     "focus": "",
+     "states": [
+      [
+       "Thinking 1s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample15",
+     "focus": "",
+     "states": [
+      [
+       "Thinking 2s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample16",
+     "focus": "",
+     "states": [
+      [
+       "Thinking 3s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample17",
+     "focus": "",
+     "states": [
+      [
+       "Thinking 4s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample18",
+     "focus": "",
+     "states": [
+      [
+       "Thinking 5s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample19",
+     "focus": "",
+     "states": [
+      [
+       "Thinking 6s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample20",
+     "focus": "",
+     "states": [
+      [
+       "Thinking 6s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample21",
+     "focus": "",
+     "states": [
+      [
+       "Worked for 7s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": true
+    },
+    {
+     "label": "sample22",
+     "focus": "",
+     "states": [
+      [
+       "Worked for 7s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": true
+    },
+    {
+     "label": "sample23",
+     "focus": "",
+     "states": [
+      [
+       "Worked for 7s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": true
+    }
+   ],
+   [
+    {
+     "label": "initial",
+     "focus": "",
+     "states": [
+      [
+       "Thinking 0s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample0",
+     "focus": "",
+     "states": [
+      [
+       "Thinking 1s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample1",
+     "focus": "",
+     "states": [
+      [
+       "Thinking 2s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample2",
+     "focus": "",
+     "states": [
+      [
+       "Thinking 3s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample3",
+     "focus": "",
+     "states": [
+      [
+       "Thinking 4s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample4",
+     "focus": "",
+     "states": [
+      [
+       "Thinking 4s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample5",
+     "focus": "",
+     "states": [
+      [
+       "Thinking 5s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample6",
+     "focus": "",
+     "states": [
+      [
+       "Thinking 6s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample7",
+     "focus": "",
+     "states": [
+      [
+       "Worked for 7s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": true
+    },
+    {
+     "label": "sample8",
+     "focus": "",
+     "states": [
+      [
+       "Worked for 7s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": true
+    },
+    {
+     "label": "sample9",
+     "focus": "",
+     "states": [
+      [
+       "Worked for 7s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": true
+    },
+    {
+     "label": "sample10",
+     "focus": "",
+     "states": [
+      [
+       "Worked for 7s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": true
+    },
+    {
+     "label": "sample11",
+     "focus": "",
+     "states": [
+      [
+       "Worked for 7s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": true
+    },
+    {
+     "label": "sample12",
+     "focus": "",
+     "states": [
+      [
+       "Thinking 0s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample13",
+     "focus": "",
+     "states": [
+      [
+       "Thinking 1s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample14",
+     "focus": "",
+     "states": [
+      [
+       "Thinking 2s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample15",
+     "focus": "",
+     "states": [
+      [
+       "Thinking 2s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample16",
+     "focus": "",
+     "states": [
+      [
+       "Thinking 3s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample17",
+     "focus": "",
+     "states": [
+      [
+       "Thinking 4s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample18",
+     "focus": "",
+     "states": [
+      [
+       "Thinking 5s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample19",
+     "focus": "",
+     "states": [
+      [
+       "Thinking 6s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "sample20",
+     "focus": "",
+     "states": [
+      [
+       "Worked for 7s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": true
+    },
+    {
+     "label": "sample21",
+     "focus": "",
+     "states": [
+      [
+       "Worked for 7s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": true
+    },
+    {
+     "label": "sample22",
+     "focus": "",
+     "states": [
+      [
+       "Worked for 7s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": true
+    },
+    {
+     "label": "sample23",
+     "focus": "",
+     "states": [
+      [
+       "Worked for 7s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": true
+    }
+   ]
+  ],
+  "flow-paths": [
+   [
+    {
+     "label": "initial",
+     "focus": "",
+     "states": [
+      [
+       "Thinking 0s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "done",
+     "focus": "",
+     "states": [
+      [
+       "Worked for 7s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": true
+    },
+    {
+     "label": "open",
+     "focus": "Worked for 7s",
+     "states": [
+      [
+       "Worked for 7s",
+       "false",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       false
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": true
+    },
+    {
+     "label": "expanded",
+     "focus": "Worked for 7s",
+     "states": [
+      [
+       "Worked for 7s",
+       "false",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       false
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": true
+    },
+    {
+     "label": "Escape",
+     "focus": "Worked for 7s",
+     "states": [
+      [
+       "Worked for 7s",
+       "false",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       false
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": true
+    }
+   ],
+   [
+    {
+     "label": "initial",
+     "focus": "",
+     "states": [
+      [
+       "Thinking 0s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": false
+    },
+    {
+     "label": "done",
+     "focus": "",
+     "states": [
+      [
+       "Worked for 7s",
+       "true",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       true
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": true
+    },
+    {
+     "label": "open",
+     "focus": "Worked for 7s",
+     "states": [
+      [
+       "Worked for 7s",
+       "false",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       false
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": true
+    },
+    {
+     "label": "expanded",
+     "focus": "Worked for 7s",
+     "states": [
+      [
+       "Worked for 7s",
+       "false",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       false
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": true
+    },
+    {
+     "label": "Escape",
+     "focus": "Worked for 7s",
+     "states": [
+      [
+       "Worked for 7s",
+       "false",
+       true
+      ],
+      [
+       "+3 more",
+       "false",
+       false
+      ]
+     ],
+     "tainted": false,
+     "guard": false,
+     "done": true
+    }
+   ]
+  ]
+ }
+}

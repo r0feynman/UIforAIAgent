@@ -1,0 +1,1638 @@
+{
+  "169": {
+    "url": "https://www.affectui.com/components/tool-calls-network",
+    "when": "2027-01-01T10:41:34.886Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      640
+    ],
+    "pixelDifference": 8.68,
+    "controls": 133,
+    "maxDelta": 0.05,
+    "sample": "16 calls, first billing test at 7.5–7.9 s",
+    "observations": 24,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "16 calls": true,
+      "range": "Time range 0s to 18s – arrows move it, Shift arrows resize it, Escape clears it",
+      "four calls": true,
+      "move": "Time range 2s to 20s – arrows move it, Shift arrows resize it, Escape clears it",
+      "clear": "Timeline – drag to pick a time range, or press an arrow key",
+      "match Planner": true,
+      "clear query": "",
+      "notion request": true,
+      "notion response": true,
+      "remember tab": "true",
+      "request": true,
+      "Response": true,
+      "Timing": true,
+      "Retries": true,
+      "details closed": 0,
+      "filter": "true",
+      "failure": true,
+      "sorted": "descending",
+      "sort reset": "ascending",
+      "second error": true,
+      "retry": true,
+      "finished": true,
+      "48 calls": true,
+      "retry selection": true
+    },
+    "geometry": [
+      [
+        "Show",
+        0,
+        0,
+        -0.05,
+        0
+      ],
+      [
+        "All 16",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "LLM 6",
+        0,
+        0,
+        -0.01,
+        0
+      ],
+      [
+        "Tools 10",
+        -0.02,
+        0,
+        -0.01,
+        0
+      ],
+      [
+        "Errors 0",
+        -0.03,
+        0,
+        -0.01,
+        0
+      ],
+      [
+        "Retries 0",
+        -0.04,
+        0,
+        0,
+        0
+      ],
+      [
+        "Filter calls by name or agent",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Timeline – drag to pick a time range, or press an arrow key",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Ship v2.4 – tool calls",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Name Agent Size Time Waterfall",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Status",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Name",
+        0,
+        0,
+        -0.01,
+        0
+      ],
+      [
+        "Name",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Agent",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "Size",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "Size",
+        0,
+        0,
+        -0.01,
+        0
+      ],
+      [
+        "Time",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "Time",
+        0,
+        0,
+        -0.01,
+        0
+      ],
+      [
+        "Waterfall",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "Waterfall",
+        -0.01,
+        0,
+        -0.01,
+        0
+      ],
+      [
+        "claude-opus-5.5 plan the release Planner 6.1K tok 7.4s notion.fetch_page Release checklist Planner 2",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "claude-opus-5.5 plan the release, LLM call by Planner, Done 200, 7.4s",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "claude-opus-5.5 plan the release",
+        0,
+        0,
+        -0.01,
+        0
+      ],
+      [
+        "Planner",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "6.1K tok",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "7.4s",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "notion.fetch_page Release checklist, Tool call by Planner, Done 200, 1.1s",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "notion.fetch_page Release checklist",
+        0,
+        0,
+        -0.01,
+        0
+      ],
+      [
+        "Planner",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "24.8 KB",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "1.1s",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "claude-opus-5.5 split into tasks, LLM call by Planner, Done 200, 5.2s",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "claude-opus-5.5 split into tasks",
+        0,
+        0,
+        -0.01,
+        0
+      ],
+      [
+        "Planner",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "7.4K tok",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "5.2s",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "gemini-3-pro find the rounding bug, LLM call by Researcher, Done 200, 4.6s",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "gemini-3-pro find the rounding bug",
+        0,
+        0,
+        -0.01,
+        0
+      ],
+      [
+        "Researcher",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "4.4K tok",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "4.6s",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "github.search_code round( in billing/, Tool call by Researcher, Done 200, 1.3s",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "github.search_code round( in billing/",
+        0,
+        0,
+        -0.01,
+        0
+      ],
+      [
+        "Researcher",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "18.4 KB",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "1.3s",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "github.search_code toFixed( in billing/, Tool call by Researcher, Done 200, 1.1s",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "github.search_code toFixed( in billing/",
+        0,
+        0,
+        -0.01,
+        0
+      ],
+      [
+        "Researcher",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "9.6 KB",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "1.1s",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "github.search_code taxRate in billing/, Tool call by Researcher, Done 200, 1.6s",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "github.search_code taxRate in billing/",
+        0,
+        0,
+        -0.01,
+        0
+      ],
+      [
+        "Researcher",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "31.2 KB",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "1.6s",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "notion.fetch_page Billing rules, Tool call by Researcher, Done 200, 1.8s",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "notion.fetch_page Billing rules",
+        0,
+        0,
+        -0.01,
+        0
+      ],
+      [
+        "Researcher",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "142 KB",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "1.8s",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "browser.open stripe.com/docs/currencies, Tool call by Researcher, Done 200, 3.4s",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "browser.open stripe.com/docs/currencies",
+        0,
+        0,
+        -0.01,
+        0
+      ],
+      [
+        "Researcher",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "486 KB",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "3.4s",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "gemini-3-pro summarize the findings, LLM call by Researcher, Done 200, 6.1s",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "gemini-3-pro summarize the findings",
+        0,
+        0,
+        -0.01,
+        0
+      ],
+      [
+        "Researcher",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "13.9K tok",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "6.1s",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "gpt-5.5-codex read billing/totals.ts, LLM call by Coder, Done 200, 5.4s",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "gpt-5.5-codex read billing/totals.ts",
+        0,
+        0,
+        -0.01,
+        0
+      ],
+      [
+        "Coder",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "10K tok",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "5.4s",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "shell.run git checkout -b fix/rounding, Tool call by Coder, Done 200, 600ms",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "shell.run git checkout -b fix/rounding",
+        0,
+        0,
+        -0.01,
+        0
+      ],
+      [
+        "Coder",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "312 B",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "600ms",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "github.search_code callers of lineTotal, Tool call by Coder, Done 200, 1.2s",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "github.search_code callers of lineTotal",
+        0,
+        0,
+        -0.01,
+        0
+      ],
+      [
+        "Coder",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "12.1 KB",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "1.2s",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "gpt-5.5-codex write the fix, LLM call by Coder, Done 200, 12s",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "gpt-5.5-codex write the fix",
+        0,
+        0,
+        -0.01,
+        0
+      ],
+      [
+        "Coder",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "16.3K tok",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "12s",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "shell.run apply patch – 5 files, Tool call by Coder, Done 200, 900ms",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "shell.run apply patch – 5 files",
+        0,
+        0,
+        -0.01,
+        0
+      ],
+      [
+        "Coder",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "1.8 KB",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "900ms",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "shell.run npm test -- billing, Tool call by Test Runner, Running, 7.5s",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "shell.run npm test -- billing",
+        0,
+        0,
+        -0.01,
+        0
+      ],
+      [
+        "Test Runner",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "–",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "7.5s",
+        -0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        -0.01,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "170": {
+    "url": "https://www.affectui.com/components/trace-waterfall",
+    "when": "2027-01-01T10:41:34.887Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      800
+    ],
+    "pixelDifference": 4.03,
+    "controls": 3,
+    "maxDelta": 0,
+    "sample": "two running nodes, orchestrator at 5–7 s",
+    "observations": 18,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "live": true,
+      "first": "Plan the launch",
+      "open": 1,
+      "input": true,
+      "close": 0,
+      "next": "Researcher",
+      "home": "Orchestrator",
+      "collapse": "false",
+      "expand": "true",
+      "details": true,
+      "checkout": true,
+      "retry": true,
+      "ready": true,
+      "duration": true,
+      "cost": true,
+      "tokens": true,
+      "done": true,
+      "loop": true
+    },
+    "geometry": [
+      [
+        "Trace",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Orchestrator, Agent run, Running, 5.1s · $0.08",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Plan the launch, LLM call, Running, 4.2s · $0.08",
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "171": {
+    "url": "https://www.affectui.com/components/trend-chart",
+    "when": "2027-01-01T10:41:36.371Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      560
+    ],
+    "pixelDifference": 5.16,
+    "controls": 15,
+    "maxDelta": 0.47,
+    "observations": 17,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "totals": true,
+      "Line": "Line",
+      "Line checked": "true",
+      "Area": "Area",
+      "Area checked": "true",
+      "Bar": "Bar",
+      "Bar checked": "true",
+      "30D": "30D",
+      "30D checked": "true",
+      "ArrowRight9": [
+        "Sun,Feb8Thisperiod$435Lastperiod$378",
+        "40.3MFeb8",
+        "20.2kFeb8",
+        "$21.58Feb8"
+      ],
+      "ArrowRight10": [
+        "Mon,Feb9Thisperiod$415Lastperiod$343",
+        "36.8MFeb9",
+        "14.6kFeb9",
+        "$28.39Feb9"
+      ],
+      "End11": [
+        "Mon,Mar9Thisperiod$581Lastperiod$448",
+        "53.6MMar9",
+        "24.3kMar9",
+        "$23.90Mar9"
+      ],
+      "Home12": [
+        "Sun,Feb8Thisperiod$435Lastperiod$378",
+        "40.3MFeb8",
+        "20.2kFeb8",
+        "$21.58Feb8"
+      ],
+      "ArrowLeft13": [
+        "Sun,Feb8Thisperiod$435Lastperiod$378",
+        "40.3MFeb8",
+        "20.2kFeb8",
+        "$21.58Feb8"
+      ],
+      "Escape14": [
+        "Sun,Feb8Thisperiod$435Lastperiod$378",
+        "40.3MFeb8",
+        "20.2kFeb8",
+        "$21.58Feb8"
+      ],
+      "7D": true,
+      "sync": true
+    },
+    "geometry": [
+      [
+        "Chart type",
+        -0.02,
+        0,
+        -0.33,
+        0
+      ],
+      [
+        "Line",
+        -0.02,
+        0,
+        -0.08,
+        0
+      ],
+      [
+        "Area",
+        -0.09,
+        0,
+        0.09,
+        0
+      ],
+      [
+        "Bar",
+        0,
+        0,
+        -0.34,
+        0
+      ],
+      [
+        "Range",
+        -0.34,
+        0,
+        0.34,
+        0
+      ],
+      [
+        "7D",
+        -0.34,
+        0,
+        -0.44,
+        0
+      ],
+      [
+        "30D",
+        0.22,
+        0,
+        -0.22,
+        0
+      ],
+      [
+        "AI spend per day – use the arrow keys to read the values",
+        -0.47,
+        0,
+        0.47,
+        0
+      ],
+      [
+        "Tue, Mar 3 This period $435 Last period $378",
+        -0.2,
+        0,
+        0.21,
+        0
+      ],
+      [
+        "Tokens per day – use the arrow keys to read the values",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "40.3M Mar 3",
+        0,
+        0.13,
+        0.05,
+        0
+      ],
+      [
+        "Requests per day – use the arrow keys to read the values",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "20.2k Mar 3",
+        0,
+        -0.15,
+        0.07,
+        0
+      ],
+      [
+        "Cost per 1k requests per day – use the arrow keys to read the values",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "$21.58 Mar 3",
+        0,
+        0,
+        -0.01,
+        0
+      ]
+    ]
+  },
+  "172": {
+    "url": "https://www.affectui.com/components/usage-meter",
+    "when": "2027-01-01T10:41:36.941Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      580
+    ],
+    "pixelDifference": 5.45,
+    "controls": 11,
+    "maxDelta": 0.03,
+    "observations": 15,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "meters": [
+        [
+          "7420",
+          "10000"
+        ],
+        [
+          "8",
+          "10"
+        ],
+        [
+          "3.2",
+          "5"
+        ]
+      ],
+      "available": true,
+      "Chat": true,
+      "API": true,
+      "day1": true,
+      "day2": true,
+      "escape": true,
+      "last period": [
+        [
+          "10000",
+          "10000"
+        ],
+        [
+          "10",
+          "10"
+        ],
+        [
+          "2.9",
+          "5"
+        ]
+      ],
+      "limit": true,
+      "credits": true,
+      "week": "7 days",
+      "week meters": [
+        [
+          "2140",
+          "10000"
+        ],
+        [
+          "8",
+          "10"
+        ],
+        [
+          "3.2",
+          "5"
+        ]
+      ],
+      "7 days": true,
+      "return": "This month",
+      "current": [
+        [
+          "7420",
+          "10000"
+        ],
+        [
+          "8",
+          "10"
+        ],
+        [
+          "3.2",
+          "5"
+        ]
+      ]
+    },
+    "geometry": [
+      [
+        "Period",
+        0.03,
+        0,
+        -0.03,
+        0
+      ],
+      [
+        "This month",
+        0.03,
+        0,
+        -0.01,
+        0
+      ],
+      [
+        "Last month",
+        0.01,
+        0,
+        0,
+        0
+      ],
+      [
+        "7 days",
+        0.01,
+        0,
+        -0.01,
+        0
+      ],
+      [
+        "7,420 of 10,000 credits used – arrow keys read each category",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Acme AI per day, 337 credits on average – arrow keys read each day",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Seats",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Storage",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Projects: 12, unlimited",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Upgrade",
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "173": {
+    "url": "https://www.affectui.com/components/voice-session",
+    "when": "2027-01-01T10:41:38.612Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      640
+    ],
+    "pixelDifference": 4.71,
+    "controls": 10,
+    "maxDelta": 0.59,
+    "observations": 11,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "paused": "Paused",
+      "pressed": "true",
+      "first": "Show transcript",
+      "second": "Noise reduction",
+      "end": "Download recording",
+      "transcript": "false",
+      "budget": true,
+      "return": "Call settings",
+      "continue": true,
+      "reply": true,
+      "barge in": "Listening"
+    },
+    "geometry": [
+      [
+        "Call settings",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Listening",
+        -0.59,
+        0,
+        0,
+        0
+      ],
+      [
+        "625 ms of a 800 ms budget: Endpoint 175 ms, Transcribe 70 ms, Model 220 ms, Voice 115 ms, Network 45",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Endpoint: 175 ms, 28% of the wait",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Transcribe: 70 ms, 11% of the wait",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Model: 220 ms, 35% of the wait",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Voice: 115 ms, 18% of the wait",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Network: 45 ms, 7% of the wait",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Pause",
+        0.09,
+        0,
+        0.27,
+        0
+      ],
+      [
+        "Barge in",
+        0.36,
+        0,
+        -0.36,
+        0
+      ]
+    ]
+  },
+  "174": {
+    "url": "https://www.affectui.com/components/workflow-run-timeline",
+    "when": "2027-01-01T10:41:38.693Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      520
+    ],
+    "pixelDifference": 5.94,
+    "controls": 4,
+    "maxDelta": 0.08,
+    "sample": "10:00–10:09 on day two",
+    "observations": 10,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "initial": 4,
+      "Helix": true,
+      "retry": true,
+      "pinned after Escape": 1,
+      "schedule": true,
+      "approval": true,
+      "crm": true,
+      "complete": 1,
+      "orbit": true,
+      "more": 5
+    },
+    "geometry": [
+      [
+        "Run #1281, Northwind – Running, 02:00 to now",
+        0,
+        0,
+        0.08,
+        0
+      ],
+      [
+        "Run #1282, Helix Labs – Running, 14:00 to now",
+        0,
+        0,
+        0.08,
+        0
+      ],
+      [
+        "Run #1283, Vela Freight – Needs you, 05:30 to now",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Upcoming run, 12 leads – Scheduled, 10:00 to 18:00",
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "175": {
+    "url": "https://www.affectui.com/components/writing-assistant",
+    "when": "2027-01-01T10:41:39.832Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      520
+    ],
+    "pixelDifference": 2.7,
+    "controls": 7,
+    "maxDelta": 0,
+    "observations": 14,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "dictate": true,
+      "cancel": true,
+      "empty": "",
+      "Make it shorter pending": true,
+      "Make it shorter": true,
+      "Fix the tone pending": true,
+      "Fix the tone": true,
+      "Draft a reply pending": true,
+      "Draft a reply": true,
+      "Polish my email pending": true,
+      "Polish my email": true,
+      "line break": "A short draft\n",
+      "focus": "Message",
+      "draft": true
+    },
+    "geometry": [
+      [
+        "New chat",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Polish my email",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Make it shorter",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Fix the tone",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Draft a reply",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Message",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "Dictate",
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  }
+}

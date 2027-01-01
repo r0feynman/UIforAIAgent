@@ -1,0 +1,161 @@
+[
+  {
+    "path": "progress-probe",
+    "steps": 10,
+    "errors": [],
+    "max": 0.67,
+    "maxTrigger": 0,
+    "maxPanel": 0,
+    "timing": [],
+    "differences": []
+  },
+  {
+    "path": "flow-paths",
+    "steps": 11,
+    "errors": [],
+    "max": 0.67,
+    "maxTrigger": 0,
+    "maxPanel": 0,
+    "timing": [
+      [
+        4,
+        "Search query: Support agent to Help docs",
+        "Chat message: Customer to Support agent"
+      ],
+      [
+        8,
+        "Search query: Support agent to Help docs",
+        "Chat message: Customer to Support agent"
+      ]
+    ],
+    "differences": []
+  },
+  {
+    "path": "threat-details",
+    "steps": 20,
+    "errors": [],
+    "max": 1.68,
+    "maxTrigger": 0.02,
+    "maxPanel": 0.1,
+    "timing": [],
+    "differences": []
+  },
+  {
+    "path": "threat-drill",
+    "steps": 13,
+    "errors": [],
+    "max": 0.67,
+    "maxTrigger": 0,
+    "maxPanel": 0,
+    "timing": [
+      [
+        4,
+        "Search query: Support agent to Help docs",
+        "Chat message: Customer to Support agent"
+      ],
+      [
+        8,
+        "Search query: Support agent to Help docs",
+        "Chat message: Customer to Support agent"
+      ],
+      [
+        12,
+        "Search query: Support agent to Help docs",
+        "Chat message: Customer to Support agent"
+      ]
+    ],
+    "differences": []
+  },
+  {
+    "path": "threat-cycle",
+    "steps": 34,
+    "errors": [],
+    "max": 0.67,
+    "maxTrigger": 0,
+    "maxPanel": 0,
+    "timing": [
+      [
+        18,
+        "Refund request: Support agent to Stripe",
+        "Full transcript: Support agent to Slack – Full transcript posted to a shared channel"
+      ]
+    ],
+    "differences": [],
+    "publicCycle": [
+      [
+        "Chat message: Customer to Support agent",
+        null
+      ],
+      [
+        "Search query: Support agent to Help docs",
+        725
+      ],
+      [
+        "Order lookup: Support agent to Customers",
+        2152
+      ],
+      [
+        "Prompt + order: Support agent to Claude – Customer PII sent to the model unredacted",
+        3581
+      ],
+      [
+        "Refund request: Support agent to Stripe",
+        5012
+      ],
+      [
+        "Full transcript: Support agent to Slack – Full transcript posted to a shared channel",
+        6803
+      ],
+      [
+        "Chat message: Customer to Support agent",
+        9482
+      ],
+      [
+        "Search query: Support agent to Help docs",
+        10911
+      ],
+      [
+        "Order lookup: Support agent to Customers",
+        null
+      ]
+    ],
+    "localCycle": [
+      [
+        "Chat message: Customer to Support agent",
+        null
+      ],
+      [
+        "Search query: Support agent to Help docs",
+        715
+      ],
+      [
+        "Order lookup: Support agent to Customers",
+        2172
+      ],
+      [
+        "Prompt + order: Support agent to Claude – Customer PII sent to the model unredacted",
+        3614
+      ],
+      [
+        "Refund request: Support agent to Stripe",
+        5044
+      ],
+      [
+        "Full transcript: Support agent to Slack – Full transcript posted to a shared channel",
+        6475
+      ],
+      [
+        "Chat message: Customer to Support agent",
+        9356
+      ],
+      [
+        "Search query: Support agent to Help docs",
+        10792
+      ],
+      [
+        "Order lookup: Support agent to Customers",
+        null
+      ]
+    ]
+  }
+]
