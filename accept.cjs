@@ -3793,7 +3793,18 @@ const cat = require("./catalog.json");
       await area.press("ArrowDown");
       await area.press("Tab");
       assert.equal(await area.inputValue(), "@Cash runway suffix");
-      assert.equal(await area.evaluate((el) => el.selectionStart), 13);
+      // Mention insertion restores the selection on the next animation frame.
+      assert.deepEqual(
+        await area.evaluate(async (el) => {
+          await new Promise(requestAnimationFrame);
+          return [
+            el.selectionStart,
+            el.selectionEnd,
+            el === document.activeElement,
+          ];
+        }),
+        [13, 13, true],
+      );
       await area.fill("@");
       await area.press("ArrowUp");
       await area.press("Shift+Tab");
