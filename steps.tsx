@@ -58,12 +58,18 @@ function usePlayback(period, enabled = true) {
 function Sequence({ Brand }) {
   const [focus, choose] = useState(-1),
     [hover, over] = useState(-1),
-    [inside, toggle] = useState(false),
+    refs = useRef([]),
     box = useRef(null);
-  const ms = usePlayback(16100, focus < 0 && !inside);
+  const ms = usePlayback(16100);
   const count = [
     320, 1510, 2280, 3060, 3920, 5060, 5640, 7200, 8660, 9460, 10100,
   ].filter((n) => ms >= n).length;
+  useEffect(() => {
+    if (ms === 0) {
+      choose(-1);
+      over(-1);
+    }
+  }, [ms]);
   const active = hover >= 0 ? hover : focus,
     tainted = count >= 4;
   const center = (j) => 94.8 + 133.68 * j;
@@ -88,6 +94,7 @@ function Sequence({ Brand }) {
       onKeyDown={(e) => {
         if (e.key === "Escape") {
           e.stopPropagation();
+          refs.current[focus]?.focus();
           close();
         }
       }}
@@ -123,9 +130,7 @@ function Sequence({ Brand }) {
         ))}
       </section>
       <div
-        onPointerEnter={() => toggle(true)}
         onPointerLeave={() => {
-          toggle(false);
           over(-1);
         }}
       >
@@ -159,7 +164,10 @@ function Sequence({ Brand }) {
               aria-expanded={focus === j}
               onClick={() => choose(focus === j ? -1 : j)}
               onPointerLeave={() => over(-1)}
-              onBlur={close}
+              ref={(el) => (refs.current[j] = el)}
+              onBlur={(e) => {
+                if (!box.current?.contains(e.relatedTarget)) close();
+              }}
               className={risk ? "risk" : ""}
             >
               {j + 1}

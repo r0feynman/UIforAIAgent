@@ -136,6 +136,9 @@ async function capture(p, t, official) {
       await p.waitForTimeout(750);
       await root.getByRole("group", {name: "Review suggestion"}).waitFor({state:"visible", timeout:5000});
       await p.waitForTimeout(180);
+    } else if (t.id === 160 && process.env.SETTLED_SOURCES === "1") {
+      // Let the staggered source chips finish entering before measuring the last chip.
+      await p.waitForTimeout(1350);
     } else if (t.id === 153 && process.env.MANUAL_WEEK === "1") {
       // Compare stationary queue slots separately from the moving overlay.
       await root.getByRole("radio", { name:"Manual" }).click();
