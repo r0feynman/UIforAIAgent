@@ -5,7 +5,7 @@ probe(
       out.series = {};
       for (let count of [7, 30]) {
         await by("radio", count + "D").click();
-        await wait(400);
+        await wait(850);
         const chart = by("group", /^Latency/);
         await chart.focus();
         const samples = (out.series[count] = []);

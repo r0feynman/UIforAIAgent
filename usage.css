@@ -283,3 +283,10 @@
   font-size: 12px;
   color: var(--ink);
 }
+.usLoad {
+  display: block;
+  background: linear-gradient(90deg, #8881, #8882, #8881);
+  border-radius: 6px;
+  margin-top: 10px;
+  height: 52px;
+}

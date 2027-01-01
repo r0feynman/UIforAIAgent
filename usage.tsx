@@ -42,6 +42,9 @@ function UsageChart() {
   const [range, days] = useState(7),
     [point, set] = useState(0),
     [visible, display] = useState(false);
+  const [loading, load] = useState(false);
+  const loadTimer = useRef(null);
+  useEffect(() => () => clearTimeout(loadTimer.current), []);
   const id = React.useId().replace(/:/g, "");
   const week = range === 7,
     index = Math.min(point, range - 1),
@@ -51,6 +54,10 @@ function UsageChart() {
         ? "Feb " + (index + 8)
         : "Mar " + (index - 20);
   function choose(j) {
+    if (range === (j ? 30 : 7)) return;
+    load(true);
+    clearTimeout(loadTimer.current);
+    loadTimer.current = setTimeout(() => load(false), 700);
     days(j ? 30 : 7);
     set(0);
     display(false);
@@ -97,6 +104,15 @@ function UsageChart() {
               bar
                 ? 40 - (32 * numbers[k]) / max
                 : 36 - (32 * (numbers[k] - min)) / (max - min);
+          if (loading)
+            return (
+              <div key={j} className="rvBox">
+                <button aria-label={title + ": loading"}>
+                  {title}
+                  <u className="usLoad" />
+                </button>
+              </div>
+            );
           const path = numbers
             .map((_, k) => (k ? "L" : "M") + x(k) + " " + y(k))
             .join(" ");
