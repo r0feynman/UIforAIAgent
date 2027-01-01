@@ -368,7 +368,10 @@ export function ThreatModel() {
         ))}
         {active < 0 ? (
           <span className="tmAnnouncement" role="status">
-            {flows[pulse].title + ": " + fromTo(flows[pulse], " to ")}
+            {flows[pulse].title +
+              ": " +
+              fromTo(flows[pulse], " to ") +
+              (risk(pulse) ? " – " + flows[pulse].issue : "")}
           </span>
         ) : (
           <div
