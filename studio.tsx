@@ -432,7 +432,7 @@ function AccessMap() {
             />
           </svg>
         ) : id !== -1 ? (
-          <Brand n={id} z={tool ? 10 : 12} />
+          <Brand decorative n={id} z={tool ? 10 : 12} />
         ) : !tool ? (
           <svg
             width="12"
@@ -632,6 +632,7 @@ function AccessMap() {
       className="isDesk acDesk"
       ref={stage}
       onKeyDown={(e) => {
+        if (e.key === "Escape") e.stopPropagation();
         if (e.key === "Escape" && detail >= 0) {
           e.preventDefault();
           e.stopPropagation();
@@ -650,7 +651,7 @@ function AccessMap() {
         <span>{accessRights[agent].length}/9 tools</span>
         <span>· {countText(count)}</span>
       </div>
-      <div className="acAgents" role="tablist">
+      <div className="acAgents" role="tablist" aria-label="Agents">
         {accessNames.map((s, k) => (
           <button
             role="tab"
@@ -679,7 +680,7 @@ function AccessMap() {
           </button>
         ))}
       </div>
-      <div className="acSpace" style={{ height: detail >= 0 ? 312 : 290 }}>
+      <div className="acSpace" role="tabpanel" aria-label={"Tools of "+accessNames[agent]} style={{ height: detail >= 0 ? 312 : 306 }}>
         <div
           className="acMap"
           inert={detail >= 0 || undefined}
@@ -12067,6 +12068,7 @@ import { Outreach } from "./outreach";
 import { Recall } from "./recall";
 import { MergeQueue } from "./merge-queue";
 import { Analytics } from "./analytics";
+import { TokenFlow, TokenForecast } from "./token-charts";
 function Frame({ index, clean, big }) {
   const rec = records[index],
     screen = rec.cat === "screens",
@@ -12079,7 +12081,7 @@ function Frame({ index, clean, big }) {
     32, 33, 34, 35, 36, 39, 40, 43, 45, 46, 47, 49, 50, 51,
     0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 15, 16, 18, 19, 31, 37, 38, 41, 42, 44, 48,
     52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 67, 68, 71, 75, 77, 78, 79, 82, 84, 88, 96, 116,
-    121, 123, 128, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 162, 163, 166, 167, 168,
+    121, 123, 128, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 162, 163, 164, 165, 166, 167, 168,
     171, 173, 175,
   ].includes(index)
     ? 894
@@ -12307,6 +12309,8 @@ export function Preview({ i, clean = true }) {
   if (i === 2 || insightIds.includes(i)) return <AgentInsights i={i} />;
   if (i === 86) return <Confidence Brand={Brand}/>;
   if (i === 175) return <QuillChat />;
+  if (i === 164) return <TokenFlow />;
+  if (i === 165) return <TokenForecast />;
   if (i === 166) return <AccessMap />;
   if (i === 171) return <SpendTrend />;
   if (i === 162) return <ToastDemo />;
@@ -20535,12 +20539,24 @@ function AgentInsights({ i }) {
     </div>
   );
 }
-function useInsightTime(ms, count = 10000) {
+function useInsightTime(ms, count = 10000, first = ms) {
   const [idx, set] = state(0);
   useEffect(() => {
-    const id = setInterval(() => set((t) => (t + 1) % count), ms);
-    return () => clearInterval(id);
-  }, [ms, count]);
+    const step = () => set((t) => (t + 1) % count);
+    if (first === ms) {
+      const id = setInterval(step, ms);
+      return () => clearInterval(id);
+    }
+    let interval;
+    const initial = setTimeout(() => {
+      step();
+      interval = setInterval(step, ms);
+    }, first);
+    return () => {
+      clearTimeout(initial);
+      clearInterval(interval);
+    };
+  }, [ms, count, first]);
   return idx;
 }
 const aiPad = (n) => String(n).padStart(2, "0");
@@ -34846,10 +34862,12 @@ function InsightPlot({ n, all }) {
   const t = useInsightTime(
     dots ? 700 : tokens ? (all ? 2100 : 2200) : all ? 2800 : 2600,
     dots ? 150 : 240,
+    tokens && !all ? 1700 : undefined,
   );
   const [key, K] = state(null),
     [ptr, P] = state(null);
   const selected =
+    ptr && tokens && !all ? ptr :
     ptr && !dots && ptr[0] + ptr[2] < t
       ? key
       : ptr && !dots
@@ -34940,7 +34958,7 @@ function InsightPlot({ n, all }) {
         runs.filter((v) => v > 250).length +
         " over the limit – arrow keys show each one"
       : "Latency by hour, 16 hours – arrow keys show each one";
-  const Dot=all?"span":"i", Bar=all?"span":"div";
+  const Bar=all || tokens ? "span" : "div";
   const bind = {
     role: "group",
     tabIndex: 0,
@@ -34990,7 +35008,7 @@ function InsightPlot({ n, all }) {
               key={t + j}
               className="aiBar"
               style={{
-                left: 40 + j * 16.46,
+                left: (all ? 40 : 38) + j * 16.46,
                 height: Math.min(56, Math.round(v * 0.18)),
                 background: v > 250 ? "#fc398f" : palette[model(j)],
                 opacity: x === j ? 1 : x >= 0 ? 0.2 : j ? 0.75 : 0.35,
@@ -35063,7 +35081,7 @@ function InsightPlot({ n, all }) {
                 const value = amount(j, k),
                   active = x === j && y === k;
                 return (
-                  <Dot className={all?"bhDot":undefined}
+                  <span className="bhDot"
                     key={k + "-" + j}
                     style={{
                       left: 21 + j * 19.23,
@@ -35084,14 +35102,14 @@ function InsightPlot({ n, all }) {
             )
           : Array.from({ length: 16 }, (_, j) => {
               const [, hi, lo] = traffic(j),
-                top = Math.max(16, 101 - hi * 20),
+                top = Math.max(16, 101 - hi * 20 + (all ? Math.max(0, 2.7 - hi) * 4.4 : 0)),
                 height = Math.max(5, 109 - lo * 0.02 - top);
               return (
                 <Bar
                   key={t + j}
                   className="aiBar"
                   style={{
-                    left: 23 + j * 16.87,
+                    left: (all ? 20 : 23) + j * 16.87,
                     top,
                     height,
                     animationDelay: (t + j < 16 ? (t + j) * 30 : 0) + "ms",

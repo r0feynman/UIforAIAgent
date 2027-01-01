@@ -1,0 +1,384 @@
+.xu[data-motion="163"] .aiHistogram .aiBar,
+.xu[data-motion="167"] .aiPlot > .bhDot {
+  cursor: pointer;
+}
+.xu[data-motion="166"] .acAgents {
+  height: 33px;
+  padding-bottom: 4px;
+  margin-top: 9px;
+}
+.xu[data-motion="166"] .acSpace {
+  margin-top: 0;
+}
+.xu[data-motion="166"] .acMap {
+  top: 8px;
+}
+.xu[data-motion="166"] .acSpace:has(.acDetail) {
+  margin-top: 8px;
+}
+.xcomp .xu:is([data-motion="164"], [data-motion="165"]) {
+  padding: 0;
+}
+.xu .tkFlow,
+.xu .tkForecast {
+  font:
+    13px/1.4 Inter,
+    system-ui,
+    sans-serif;
+  letter-spacing: 0;
+  color: #171717;
+  background: #fafafa;
+  & button {
+    display: block;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 6px;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  & button:hover {
+    background-color: #f7f7f7;
+  }
+  & button:focus-visible,
+  & [tabindex]:focus-visible {
+    outline: 2px solid #368aff;
+    outline-offset: 2px;
+  }
+  & i {
+    font-style: normal;
+  }
+  & small {
+    color: #8b8b8b;
+    font-size: 11px;
+  }
+  & > header {
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+  }
+  & > header div {
+    display: flex;
+    gap: 2px;
+    margin-left: auto;
+  }
+  & > header button {
+    color: #909090;
+    font: 500 12px Inter;
+  }
+  & > header button:is([aria-checked="true"], [aria-pressed="true"]) {
+    color: #222;
+    background: #0001;
+  }
+}
+.xu .tkFlow {
+  height: 620px;
+  padding: 61px 85px 36px;
+  & > header {
+    height: 24px;
+    gap: 10px;
+  }
+  & > header span {
+    color: #287bff;
+  }
+  & > header button {
+    width: 57px;
+    height: 24px;
+  }
+  & > header button + button {
+    width: 28px;
+  }
+  & .tkAmount {
+    height: 50px;
+    display: flex;
+    align-items: center;
+    color: #888;
+    font-size: 12px;
+    gap: 4px;
+  }
+  & .tkAmount b {
+    font-size: 22px;
+    font-weight: 500;
+    color: #161616;
+  }
+  & .tkAmount span {
+    margin-left: 4px;
+    color: #626262;
+    padding: 2px 6px;
+    background: #ededed;
+    border-radius: 5px;
+  }
+  & .tkAmount span[data-end="true"] {
+    color: #129858;
+    background: #e4f5eb;
+  }
+  & .tkGraph {
+    height: 449px;
+    position: relative;
+  }
+  & .tkGraph button {
+    position: absolute;
+    text-align: left;
+    border-radius: 9px;
+    background: white;
+    padding: 5px 10px 5px 36px;
+    box-shadow:
+      0 0 0 1px #0001,
+      0 1px 1px #0001;
+    transition:
+      opacity 0.16s,
+      box-shadow 0.16s;
+  }
+  & .tkGraph button[data-dim="true"] {
+    opacity: 0.45;
+  }
+  & .tkGraph button:is(:hover, [aria-expanded="true"]) {
+    box-shadow:
+      0 0 0 1px #0001,
+      0 4px 14px #0001;
+  }
+  & .tkGraph button > i {
+    position: absolute;
+    left: 11px;
+    top: calc(50% - 10px);
+    font-size: 15px;
+    color: var(--accent);
+  }
+  & .tkGraph button:nth-child(n + 8):nth-child(-n + 10) {
+    padding: 8px 12px 8px 44px;
+    font-weight: 500;
+  }
+  & .tkGraph button small {
+    display: block;
+    font-weight: 400;
+  }
+  & .tkGraph button:nth-child(5) small {
+    display: flex;
+    justify-content: space-between;
+  }
+  & footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #919191;
+    font-size: 11px;
+    font-weight: 400;
+    margin-top: 5px;
+  }
+  & footer > span {
+    flex: 1;
+    display: block;
+    height: 4px;
+    border-radius: 3px;
+    background: #eee;
+  }
+  & footer i {
+    height: 100%;
+    display: block;
+    background: var(--accent);
+    border-radius: 3px;
+  }
+  & aside {
+    position: absolute;
+    z-index: 3;
+    width: 256px;
+    height: 210px;
+    border-radius: 14px;
+    background: white;
+    box-shadow:
+      0 0 0 1px #0001,
+      0 9px 24px #0001;
+    padding: 12px;
+    animation: tkReveal 0.18s;
+  }
+  & aside strong {
+    font-weight: 500;
+    font-size: 13px;
+  }
+  & aside section {
+    border-block: 1px solid #eee;
+    padding: 8px 0;
+    margin: 9px 0;
+    display: flex;
+    font-size: 10px;
+    color: #888;
+  }
+  & aside section div {
+    flex: 1;
+  }
+  & aside section b {
+    display: block;
+    font-size: 13px;
+    color: #171717;
+  }
+  & aside > div {
+    font-size: 12px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  & aside > div span {
+    margin-left: auto;
+    color: #8d8d8d;
+  }
+}
+.xu[data-motion="165"] {
+  height: 594px;
+  display: grid;
+  place-items: center;
+}
+.xu .tkForecast {
+  position: relative;
+  width: 568px;
+  height: 482px;
+  background: white;
+  box-shadow:
+    0 0 0 1px #0001,
+    0 1px 3px #0001;
+  border-radius: 13px;
+  & header {
+    position: absolute;
+    left: 18px;
+    top: 14px;
+    right: 14px;
+    font-size: 16px;
+  }
+  & > header button {
+    width: 76px;
+    height: 26px;
+    font-size: 12.5px;
+  }
+  & > header button + button {
+    width: 84px;
+  }
+  & .tkPlot {
+    position: absolute;
+    left: 16px;
+    top: 68px;
+    width: 536px;
+    height: 308px;
+    outline-offset: 2px;
+    border-radius: 10px;
+    cursor: crosshair;
+  }
+  & .tkPlot button {
+    position: absolute;
+    width: 24px;
+    height: 22px;
+    border-radius: 6px;
+    font-size: 16px;
+    box-shadow:
+      0 0 0 1px #0001,
+      0 1px 2px #0002;
+    background: white;
+  }
+  & .tkPlot text {
+    font-size: 11px;
+    fill: #888;
+  }
+  & .tkGrow {
+    animation: tkGrow 2.45s ease-out;
+  }
+  & .tkPopup {
+    position: absolute;
+    z-index: 3;
+    width: 167px;
+    pointer-events: none;
+    background: white;
+    color: #898989;
+    box-shadow:
+      0 0 0 1px #0001,
+      0 5px 13px #0002;
+    border-radius: 9px;
+    padding: 8px 10px;
+    font-size: 11.5px;
+    animation: tkReveal 0.18s;
+  }
+  & .tkPopup b {
+    display: block;
+    font-size: 13px;
+    color: #222;
+    font-weight: 500;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 5px;
+    margin-bottom: 4px;
+  }
+  & .tkPopup small {
+    display: flex;
+    justify-content: space-between;
+  }
+  & .tkPopup span {
+    color: #222;
+  }
+  & footer {
+    display: flex;
+    gap: 8px;
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+  }
+  & footer section {
+    height: 66px;
+    color: #666;
+    font-size: 12px;
+    flex: 1;
+    background: #f7f7f7;
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  & footer section > div {
+    color: #888;
+  }
+  & footer span {
+    padding: 3px 6px;
+    border-radius: 5px;
+    margin-left: 6px;
+    color: #ff5900;
+    background: #ff71001a;
+  }
+  & footer b {
+    font-size: 20px;
+    color: #141414;
+    font-weight: 500;
+  }
+  & footer section:last-child b {
+    color: #ff007e;
+  }
+  & .tkAnnounce {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@keyframes tkGrow {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes tkReveal {
+  from {
+    opacity: 0.2;
+    translate: 0 2px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xu .tkForecast .tkGrow {
+    animation: none;
+  }
+}
+
+.xu[data-motion="163"] .aiHistogram .aiBar {
+  top: auto;
+}
+.xu[data-motion="165"] {
+  background: #fafafa;
+}
