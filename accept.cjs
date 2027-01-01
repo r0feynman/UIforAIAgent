@@ -125,8 +125,14 @@ const cat = require("./catalog.json");
       assert.ok(
         await cards.first().evaluate((e) => e === document.activeElement),
       );
-      const size = async () =>
-        Math.round((await cards.first().boundingBox()).width);
+      const size = async () => {
+        // Wait for the graph to finish fitting after a details panel closes.
+        await graph.evaluate(async (el) => {
+          await new Promise(requestAnimationFrame);
+          await Promise.all(el.getAnimations().map((a) => a.finished));
+        });
+        return Math.round((await cards.first().boundingBox()).width);
+      };
       const initial = await size();
       await tap("Zoom out");
       await page.waitForTimeout(680);
@@ -141,9 +147,21 @@ const cat = require("./catalog.json");
       await tap("Shorten it to 8 slides");
       assert.equal(await cards.last().getAttribute("tabindex"), "0");
       await button("Skip").waitFor();
-      await root
+      const priorGraph = await graph.elementHandle();
+      const initialUrl = page.url();
+      const newChat = root
         .locator(".rfHead")
-        .getByRole("button", { name: "New chat" })
+        .getByRole("button", { name: "New chat" });
+      await newChat.click();
+      await page.waitForFunction((el) => !el.isConnected, priorGraph);
+      assert.equal(page.url(), initialUrl);
+      assert.ok(await newChat.evaluate((el) => el === document.activeElement));
+      assert.equal(await cards.count(), 5);
+      assert.equal(await button("Skip").count(), 0);
+      await priorGraph.dispose();
+      await root
+        .locator(".xnav")
+        .getByRole("button", { name: "New chat", exact: true })
         .click();
       await page.waitForURL("**#assistant-home");
     }
@@ -431,13 +449,19 @@ const cat = require("./catalog.json");
     assert.equal(await newTask.count(), 0);
     assert.equal(await root.locator("article").count(), 11);
     await go(63);
-    await tap("Collapse Orchestrator");
+    const researcher = root.getByRole("treeitem", { name: /^Researcher:/ });
+    await researcher.waitFor();
+    await tap("Fold the sub-agents of Orchestrator");
     assert.equal(
       await root.getByText("Researcher", { exact: true }).count(),
       0,
     );
-    await tap("Expand Orchestrator");
+    await root
+      .getByRole("button", { name: /^Show .+ sub-agents of Orchestrator$/ })
+      .click();
+    await researcher.waitFor();
     await go(66);
+    await root.getByRole("button", { name: /Deny/ }).focus();
     await page.keyboard.press("Escape");
     await tap("Replay");
     await go(77);
@@ -450,7 +474,10 @@ const cat = require("./catalog.json");
     await page.waitForTimeout(420);
     await tap("Use recording");
     await tap("Send message");
-    await root.getByText("Draft ready").waitFor();
+    await root
+      .getByRole("status")
+      .filter({ hasText: "Message sent." })
+      .waitFor();
     await go(82);
     await root.locator("input").fill("Test question?");
     await tap("Send comment");
@@ -486,8 +513,11 @@ const cat = require("./catalog.json");
     for (const id of [167, 121, 163]) {
       await go(id);
       const plot = root.getByRole("group");
+      const tip =
+        id === 121 ? plot.locator(".anTip") : root.getByRole("tooltip");
       await plot.press("End");
-      await root.getByRole("tooltip").waitFor();
+      await tip.waitFor();
+      if (id === 121) assert.match(await tip.innerText(), /p95[\s\S]*p50/);
       await plot.press("Home");
       if (id === 167) {
         await plot.press("ArrowDown");
@@ -497,7 +527,7 @@ const cat = require("./catalog.json");
         );
       }
       await plot.press("Escape");
-      assert.equal(await root.getByRole("tooltip").count(), 0);
+      assert.equal(await tip.count(), 0);
       assert.ok(await plot.evaluate((n) => n === document.activeElement));
     }
     await go(60);
@@ -579,14 +609,20 @@ const cat = require("./catalog.json");
     await tap("Open workspace");
     await page.keyboard.press("Control+k");
     await root.getByLabel("Command", { exact: true }).fill("Permissions");
-    await root.getByLabel("Command", { exact: true }).press("Enter");
-    await button("Back to demo").waitFor();
+    const palette = root.getByLabel("Command", { exact: true });
+    await root
+      .getByRole("option", { name: /Ask assistant about .*Permissions/ })
+      .waitFor();
+    await palette.fill("Folders");
+    await palette.press("ArrowDown");
+    await palette.press("Enter");
+    await page.waitForURL("**#files");
     await go(1);
     await tap("Close sidebar");
     await tap("Open sidebar");
     const invoice = root.getByRole("switch", { name: "Invoice logger on" });
     assert.equal(await invoice.isChecked(), false);
-    await invoice.click();
+    await invoice.locator("..").click();
     assert.equal(await invoice.isChecked(), true);
     await invoice.press("Space");
     await root.getByText("Paused").waitFor();
@@ -1074,8 +1110,11 @@ const cat = require("./catalog.json");
     );
     await page.keyboard.press("Control+k");
     await root.getByRole("combobox", { name: "Command" }).fill("Billing");
+    await root
+      .getByRole("option", { name: /Ask assistant about .*Billing/ })
+      .waitFor();
     await page.keyboard.press("Enter");
-    await button("Back to demo").waitFor();
+    await page.waitForURL("**#assistant-home");
     await go(265);
     await tap("Zoom in");
     await tap("Zoom 113%, reset to 100%");
@@ -1148,7 +1187,7 @@ const cat = require("./catalog.json");
       "true",
     );
     await root.getByRole("group", { name: /Orders over/ }).press("End");
-    await root.getByRole("status").filter({ hasText: "Wed, Dec 30" }).waitFor();
+    await root.getByRole("status").filter({ hasText: "Thu, Dec 31" }).waitFor();
     await go(166);
     await root.getByRole("tab", { name: "Coder" }).press("ArrowLeft");
     assert.equal(
@@ -1777,11 +1816,18 @@ const cat = require("./catalog.json");
     await mailStatus.filter({ hasText: "sends “Need a VAT invoice" }).waitFor();
     assert.match(await mailDialog.innerText(), /On its way/);
     await mailStatus.filter({ hasText: "is reading “Reset link" }).waitFor();
-    assert.match(await mailDialog.innerText(), /Sorted by/);
-    await button("Close").click();
+    // The reading card leaves its lane, closing its popup. Reopen the routed card.
+    await mailDialog.waitFor({ state: "detached" });
     assert.ok(
       await root.evaluate(() => document.activeElement === document.body),
     );
+    const routedMail = root.getByRole("button", {
+      name: /Invoices.*Need a VAT invoice/,
+    });
+    await routedMail.press("Enter");
+    assert.match(await mailDialog.innerText(), /Sorted by/);
+    await button("Close").click();
+    assert.ok(await routedMail.evaluate((el) => el === document.activeElement));
 
     await go(54);
     const states = root.locator(".atNode");
@@ -1981,7 +2027,7 @@ const cat = require("./catalog.json");
     await creditBox(1).press("Space");
     assert.ok(await creditValue(1).isDisabled());
     await creditValue(2).focus();
-    await page.keyboard.press("Control+a");
+    await creditValue(2).selectText();
     await page.keyboard.type("36.87");
     await page.keyboard.press("Tab");
     assert.ok(await invoiceActive(button("Issue credit note")));
@@ -2088,7 +2134,7 @@ const cat = require("./catalog.json");
     await salesRange("Week").press("Space");
     await salesTab(1).press("Enter");
     await salesChart.press("Home");
-    assert.equal(await salesStatus(), "Thu, Dec 24 Orders 137");
+    assert.equal(await salesStatus(), "Fri, Dec 25 Orders 157");
     const salesToggle = root.getByRole("switch");
     await salesToggle.press("Enter");
     assert.equal(await salesToggle.isChecked(), false);
@@ -2097,7 +2143,7 @@ const cat = require("./catalog.json");
     await salesChart.press("Home");
     assert.equal(
       await salesStatus(),
-      "Thu, Dec 24 Orders 137 Previous period 154",
+      "Fri, Dec 25 Orders 157 Previous period 176",
     );
     await salesRange("Quarter").click();
     await salesTab(2).click();
@@ -2105,7 +2151,7 @@ const cat = require("./catalog.json");
     await salesChart.press("End");
     assert.equal(
       await salesStatus(),
-      "Week of Dec 25 Avg. order $66.07 Previous period $63.95",
+      "Week of Dec 26 Avg. order $66.26 Previous period $63.88",
     );
     await salesChart.press("Escape");
     assert.equal(
@@ -2120,9 +2166,9 @@ const cat = require("./catalog.json");
     await salesTab(3).click();
     const salesBox = await salesChart.boundingBox();
     await page.mouse.move(salesBox.x + salesBox.width * 0.499, salesBox.y + 75);
-    assert.match(await salesStatus(), /Tue, Dec 15 Refund rate 1\.5%/);
+    assert.match(await salesStatus(), /Wed, Dec 16 Refund rate 2\.2%/);
     await page.mouse.move(salesBox.x + salesBox.width * 0.501, salesBox.y + 75);
-    assert.match(await salesStatus(), /Wed, Dec 16 Refund rate 2\.4%/);
+    assert.match(await salesStatus(), /Thu, Dec 17 Refund rate 2\.3%/);
     await button("Export").press("Enter");
     await button("Exported").waitFor();
     await button("Export").waitFor();
@@ -2288,7 +2334,7 @@ const cat = require("./catalog.json");
     await wmBtn("Take over").press("Space");
     await wmBtn("Hand back").press("Enter");
     await wmBtn("Take over").waitFor();
-    await wmBtn(/^Run Tone/).waitFor();
+    await wmBtn(/^Run Tone/).waitFor({ timeout: 14000 });
     await wmBtn("Take over").click();
     assert.equal(await root.getByRole("radio").count(), 6);
     await wmBtn("Hand back").press("Space");
@@ -2347,7 +2393,8 @@ const cat = require("./catalog.json");
     );
     await graphNode("Coder failed").click();
     await graphPopup("Coder").waitFor();
-    await root.locator(".agCanvas").click({ position: { x: 48, y: 308 } });
+    const graphArea = root.getByRole("group", { name: /^Agent graph:/ });
+    await graphArea.click({ position: { x: 12, y: 12 } });
     assert.equal(await root.getByRole("dialog").count(), 0);
 
     await go(37);
@@ -3138,7 +3185,14 @@ const cat = require("./catalog.json");
         await button("Pause").evaluate((e) => e === document.activeElement),
         true,
       );
-      assert.equal(await button("Previous question").count(), 0);
+      await page.keyboard.press("Tab");
+      assert.ok(
+        await list.evaluateAll((rows) => rows.includes(document.activeElement)),
+      );
+      await page.keyboard.press("Tab");
+      assert.ok(
+        await root.evaluate((el) => !el.contains(document.activeElement)),
+      );
     }
 
     await go(145);

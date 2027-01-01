@@ -330,8 +330,13 @@ function summarize(report) {
   console.log("4 panels, 72 starting bounds and 332 paired steps checked");
 }
 (async () => {
-  if (process.argv.includes("--summarize"))
-    return summarize(require("../artifacts/shell-workspace.json"));
+  if (process.argv.includes("--summarize")) {
+    const raw = "artifacts/shell-workspace.json";
+    if (!fs.existsSync(raw)) {
+      throw new Error(`Run node tools/shell-workspace.cjs first to collect ${raw}`);
+    }
+    return summarize(JSON.parse(fs.readFileSync(raw, "utf8")));
+  }
   const b = await chromium.launch({
     executablePath: process.env.CHROME_BIN || undefined,
   });

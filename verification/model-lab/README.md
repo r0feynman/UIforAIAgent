@@ -22,3 +22,22 @@ for mode in --reference --local; do
 done
 node tools/model-report.cjs
 ```
+
+## 2027-01-01 #132 키보드 재검
+
+`92598ac`에서 모델 사용량 차트에 한 개의 Tab 진입점을 두었다. Escape로 툴팁을 닫은 뒤 Enter와 Space가 다시 열던 현상도 수정했다. Chromium 149, 1440×900에서 Tokens 탭의 막대 4개를 공개판과 로컬에서 비교했다. 각 입력 후 360ms에 검사했다. 다음 10개 시점의 Tab 진입점, 활성 막대, 툴팁의 공급사 이름이 양쪽에서 일치했다.
+
+|입력|Tab 진입점|포커스가 있는 막대|툴팁|
+|---|---|---|---|
+|처음|Anthropic|없음|없음|
+|Anthropic 클릭|Anthropic|Anthropic|Anthropic|
+|Escape|Anthropic|Anthropic|없음|
+|Enter|Anthropic|Anthropic|없음|
+|→|OpenAI|OpenAI|OpenAI|
+|End|xAI|xAI|xAI|
+|Home|Anthropic|Anthropic|Anthropic|
+|Escape|Anthropic|Anthropic|없음|
+|Space|Anthropic|Anthropic|없음|
+|Tab|Anthropic|없음|없음|
+
+`node accept.cjs`에서 Tokens·Cost·Requests의 공급사별 호버, 클릭, 닫기, Enter, 방향키, Home과 End를 로컬에서 재검한다.

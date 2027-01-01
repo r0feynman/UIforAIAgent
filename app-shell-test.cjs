@@ -61,6 +61,8 @@ async function run(browser) {
     }
     await separator.dblclick();
     await size(home);
+    // Wait for the grip to settle at its reset position before dragging.
+    await separator.hover();
     const b = await separator.boundingBox(),
       x = b.x + b.width / 2,
       y = b.y + 90;

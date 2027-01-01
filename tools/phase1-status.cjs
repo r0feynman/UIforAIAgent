@@ -30,6 +30,16 @@ for (const [i, row] of rows.entries()) {
       "Missing evidence, remaining differences or tested commit #" + i,
     );
   }
+  const passing = grade === "A" || grade === "B";
+  if (passing) {
+    assert(
+      typeof row.checkedAt === "string" &&
+        Number.isFinite(Date.parse(row.checkedAt)) &&
+        Array.isArray(row.reports) &&
+        row.reports.length > 0,
+      "Missing measurement time or supporting reports #" + i,
+    );
+  }
   if (row.checkedAt) {
     const doc = JSON.parse(
       fs.readFileSync(path.resolve(__dirname, "..", evidence), "utf8"),
@@ -46,9 +56,27 @@ for (const [i, row] of rows.entries()) {
       Number.isFinite(doc.pixelDifference) && doc.public && doc.local,
       "Incomplete evidence #" + i,
     );
+    if (passing) {
+      for (const side of ["public", "local"]) {
+        const capture = doc[side];
+        assert(
+          capture.error === false &&
+            Array.isArray(capture.errors) &&
+            !capture.errors.length &&
+            Array.isArray(capture.size) &&
+            capture.size.length === 2 &&
+            capture.size.every((n) => Number.isFinite(n) && n > 0),
+          "Failed or incomplete " + side + " capture #" + i,
+        );
+      }
+    }
     for (const item of row.reports || []) {
       assert(
-        fs.existsSync(path.resolve(__dirname, "..", item)),
+        fs
+          .statSync(path.resolve(__dirname, "..", item), {
+            throwIfNoEntry: false,
+          })
+          ?.isFile(),
         "Missing report " + item,
       );
     }

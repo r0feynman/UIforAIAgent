@@ -37,3 +37,19 @@ node composer-test.cjs ai-chat-agents ai-chat-connection ai-chat-revenue ai-chat
 `node tools/chat-links.cjs`와 `node tools/check-chat-links.cjs`로 [5개 화면의 비교 결과](links.json)를 만든다. 처음에 접힌 사이드바를 열고 각각 중앙점에 적중하는 버튼 37개를 이름으로 연결했다. 위치와 크기 차이는 최대 1.02 CSS px였다. Q3 Campaign을 접었다가 펼치고 프로젝트와 고정 대화의 Options 메뉴를 열고 Escape로 닫았다. 화면당 6개 시점의 포커스·탭·확장 상태·메뉴 문구를 대조했다. 너비 0인 숨은 탭은 제외했다. Section, Project, Copy 하위 메뉴까지 4회 열어 중복 포함 화면당 45개 항목의 순서와 위치를 비교했다. 최대 차이는 1.65px였다. 메뉴의 모든 최종 명령은 실행하지 않았다.
 
 #226은 왼쪽 패널을 열면 양끝 노드가 가려져 66116dd에서 흐름도를 가용 너비에 맞게 축소했다. 펼친 상태의 5개 노드 위치와 크기가 최대 2.20px 이내로 일치했다. 4629365에서 채팅 5개의 접힌 상태를 다시 검사했다.
+
+## 2027-01-01 키보드 재검
+
+`92598ac`에서 계정·워크스페이스 메뉴의 키 처리가 대화 옵션의 방향키를 가로채던 문제를 수정했다. `2bde86e`에서 새 대화를 시작할 때 사라진 헤더 버튼의 포커스를 복원했다. [재검 데이터](keyboard-recheck.json)는 Chromium 149, 1440×900에서 수집했다.
+
+- #226·227·230은 History → Escape → New chat을, #227·230은 분할선 조작과 초기화도 확인했다. 양쪽의 포커스 이름이 각각 4·9·9개 시점에서 일치했다. 수정 전 세 화면의 마지막 포커스 이름은 비어 있었다.
+- #226의 별도 경로에서 Run again → Connect HubSpot → Retry now → Review first → Shorten it to 8 slides를 거쳐 Skip이 보일 때 헤더 New chat을 누르면 양쪽 모두 그래프가 5개 카드로 초기화된다. 사이드바의 New chat은 Assistant Home으로 이동한다.
+- #228·229에서 Q3 launch messaging의 Project·Section과 Q3 Campaign의 Section을 열고 오른쪽 방향키, End, Home, Escape를 사용했다. 24개 시점에서 노출된 선택 항목과 포커스가 같았다. 각 메뉴의 마지막과 첫 항목으로 이동하고 Escape로 원래 옵션 버튼에 복귀했다. 숨겨진 메뉴의 DOM은 비교에서 제외했다.
+
+```sh
+npm run build
+node tools/chat-body.cjs header
+node tools/check-chat-actions.cjs
+```
+
+헤더 기록은 `artifacts/chat-<번호>-header.json`에 저장된다. 메뉴 검사는 화면별 JSON 한 줄을 출력하고 공개판과 로컬이 다르면 실패한다. 헤더의 각 행에는 단계와 포커스 이름을, 메뉴의 각 행에는 부모 항목, 메뉴, 키, 포커스 및 선택 항목 목록을 담았다.

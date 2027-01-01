@@ -12,3 +12,5 @@ node tools/planner-probe.cjs --reference 144 145
 node tools/planner-probe.cjs 144 145
 node tools/rank-report.cjs
 ```
+
+2027-01-01 #144 재검에서 Play로 재개한 후 Tab 한 번으로 목록 행, 두 번째로 미리보기 밖으로 이동하는 경로는 양쪽이 같았다. 재생 중 Previous question의 DOM tabIndex는 공개판 0, 로컬 -1로 다르다. 이 차이와 실제 Tab 이동 결과를 구분한다.
