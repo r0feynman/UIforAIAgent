@@ -12072,6 +12072,7 @@ import { Recall } from "./recall";
 import { MergeQueue } from "./merge-queue";
 import { Analytics } from "./analytics";
 import { TokenFlow, TokenForecast } from "./token-charts";
+import { ThreatModel } from "./threat-model";
 function Frame({ index, clean, big }) {
   const rec = records[index],
     screen = rec.cat === "screens",
@@ -12085,7 +12086,7 @@ function Frame({ index, clean, big }) {
     0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 15, 16, 18, 19, 31, 37, 38, 41, 42, 44, 48,
     52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 67, 68, 71, 75, 77, 78, 79, 82, 84, 88, 96, 116,
     121, 123, 128, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 162, 163, 164, 165, 166, 167, 168,
-    171, 173, 175,
+    161, 171, 173, 175,
   ].includes(index)
     ? 894
     : screen
@@ -12322,6 +12323,7 @@ export function Preview({ i, clean = true }) {
   if (i === 165) return <TokenForecast />;
   if (i === 166) return <AccessMap />;
   if (i === 171) return <SpendTrend />;
+  if (i === 161) return <ThreatModel />;
   if (i === 162) return <ToastDemo />;
   if (i >= 197) return <Screen i={i} />;
   if (i >= 176) return <Art i={i} />;

@@ -60,6 +60,7 @@ write(
     read("blocks-tail.css", "utf8") +
     read("blocks-inspector.css", "utf8") +
     read("token-tools.css", "utf8") +
+    read("threat-model.css", "utf8") +
     read("examples/review-cards.css", "utf8") +
     read("examples/decision-demos.css", "utf8") +
     read("examples/experiment-widgets.css", "utf8") +

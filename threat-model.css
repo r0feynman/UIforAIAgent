@@ -1,0 +1,407 @@
+.xcomp .xu[data-motion="161"] {
+  padding: 0;
+}
+.xu .tmStage {
+  width: 894px;
+  height: 640px;
+  position: relative;
+  background: #fafafa;
+  font:
+    400 9.88px/1.2 Inter,
+    system-ui,
+    sans-serif;
+  letter-spacing: 0;
+  color: #171717;
+  & button {
+    display: block;
+    border: 0;
+    background: none;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: left;
+    padding: 0;
+    margin: 0;
+    color: inherit;
+    cursor: pointer;
+  }
+  & button:focus-visible {
+    outline: 2px solid #368aff;
+    outline-offset: 2px;
+  }
+  & .tmMap {
+    position: absolute;
+    left: 70px;
+    top: 101px;
+    width: 754px;
+    height: 342.42px;
+  }
+  & .tmMap > * {
+    position: absolute;
+    margin-left: -70px;
+    margin-top: -101px;
+  }
+  & .tmZone {
+    left: 352px;
+    top: 103px;
+    background: #f5f5f5;
+    border: 1px solid #eee;
+    width: 190.5px;
+    height: 339px;
+    border-radius: 12px;
+    padding: 6px 9px;
+  }
+  & .tmZone.right {
+    left: 631.5px;
+  }
+  & .tmZone > span {
+    display: inline-block;
+    background: white;
+    border-radius: 4px;
+    padding: 2px 5px;
+    color: #575757;
+    box-shadow: 0 0 0 0.5px #e8e8e8;
+    font-size: 9.1px;
+  }
+  & .tmPaths {
+    max-width: none;
+    max-height: none;
+    left: 0;
+    top: 0;
+    width: 894px;
+    height: 640px;
+    pointer-events: none;
+  }
+  & .tmPass {
+    stroke-dasharray: 95 400;
+    animation: tmPass 1150ms linear infinite;
+  }
+  & .tmCard {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    border-radius: 10px;
+    width: 167.91px;
+    height: 69.14px;
+    background: white;
+    box-shadow:
+      0 1px 2px #0002,
+      0 0 0 0.5px #eee;
+  }
+  & .tmCard.lit {
+    background: linear-gradient(95deg, #e1efff, white 38%);
+  }
+  & .tmCard:hover {
+    box-shadow:
+      0 2px 8px #0001,
+      0 0 0 1px #ddd;
+  }
+  & .tmHeading {
+    display: flex;
+    align-items: center;
+    gap: 8.23px;
+    height: 39.51px;
+    padding: 3.3px 9.88px 0;
+  }
+  & strong,
+  & small {
+    display: block;
+    font-size: 10.7px;
+    line-height: 13.17px;
+    font-weight: 500;
+    color: #0a0a0a;
+  }
+  & small {
+    font-size: 9.88px;
+    font-weight: 400;
+    color: #929292;
+  }
+  & .tmLogo {
+    width: 23.05px;
+    height: 23.05px;
+    border-radius: 7px;
+    background: #fff;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    box-shadow:
+      0 1px 2px #0002,
+      0 0 0 0.5px #eee;
+    color: #555;
+  }
+  & .tmLogo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  & .tmFoot,
+  .tmFacts {
+    display: flex;
+    background: #00000006;
+    box-shadow: inset 0 0 0 0.5px #0000000a;
+    border-radius: 6px;
+    padding: 0 4.94px;
+    margin: 0 4.94px;
+    height: 24.7px;
+    align-items: center;
+    gap: 3.29px;
+    font-size: 9.05px;
+    color: #595959;
+  }
+  & .tmPill {
+    display: block;
+    background: #fff;
+    padding: 0 4.94px;
+    line-height: 14.82px;
+    border-radius: 4px;
+    box-shadow: 0 0 0 0.5px #f0f0f0;
+  }
+  & .tmCount {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    color: #888;
+    margin-left: auto;
+  }
+  & .tmCount:is(.high, .medium) {
+    padding: 1px 4px;
+    border-radius: 4px;
+  }
+  & .tmPort {
+    width: 6.58px;
+    height: 6.58px;
+    border-radius: 50%;
+    position: absolute;
+    background: white;
+    border: 1.3px solid #91c6ff;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: tmPort 1500ms ease-in-out infinite;
+  }
+  & .tmPort.t {
+    top: 0;
+  }
+  & .tmPort.b {
+    top: 100%;
+  }
+  & .tmPort.l {
+    left: 0;
+  }
+  & .tmPort.r {
+    left: 100%;
+  }
+  & .tmPoint {
+    width: 23.05px;
+    height: 23.05px;
+    transform: translate(-50%, -50%);
+  }
+  & .tmBadge {
+    display: grid;
+    place-items: center;
+    background: #efefef;
+    color: #666;
+    border-radius: 7px;
+    height: 23.05px;
+    width: 23.05px;
+  }
+  & .tmEdge[aria-expanded="true"] .tmBadge,
+  & .tmEdge:hover .tmBadge {
+    filter: brightness(0.95);
+  }
+  & .tmEdge.lit .tmBadge:not(.high, .medium) {
+    color: #0788fe;
+    background: #e2f2ff;
+  }
+  & .tmTip {
+    background: #191919;
+    color: white;
+    white-space: nowrap;
+    position: absolute;
+    pointer-events: none;
+    opacity: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 27.15px;
+    line-height: 24.69px;
+    border-radius: 6px;
+    padding: 0 8.77px;
+    font-size: 10.7px;
+    transition:
+      opacity 100ms,
+      transform 100ms;
+  }
+  & .tmEdge[aria-expanded="false"]:is(:hover, :focus-visible) + .tmTip {
+    opacity: 1;
+    transform: translate(-50%, -2.47px);
+    transition-delay: 300ms;
+  }
+  & .tmAnnouncement {
+    left: 0;
+    top: 0;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  & .tmPanel {
+    width: 246.94px;
+    border-radius: 10px;
+    background: white;
+    outline: none;
+    box-shadow:
+      0 10px 24px #0002,
+      0 2px 5px #0001,
+      0 0 0 0.5px #0001;
+    animation: tmPop 180ms ease-out;
+    transform-origin: top center;
+    padding-bottom: 4.94px;
+    z-index: 3;
+  }
+  & .tmPanel .tmHeading {
+    height: 44.45px;
+    padding-top: 0;
+  }
+  & .tmHeading .tmPill {
+    margin-left: auto;
+    color: #565656;
+    font-size: 9.05px;
+    background: #f2f2f2;
+    box-shadow: none;
+  }
+  & .tmFacts {
+    display: block;
+    height: auto;
+    padding: 2.47px 7.4px;
+  }
+  & .tmFacts > div,
+  .tmList > button {
+    display: flex;
+    align-items: center;
+    height: 18.11px;
+    gap: 4.94px;
+    color: #929292;
+  }
+  & .tmFacts span {
+    margin-left: auto;
+    color: #171717;
+  }
+  & .tmFacts .sent {
+    color: #e53612;
+  }
+  & .tmList {
+    margin: 4.94px 4.94px 1.64px;
+  }
+  & .tmList > button {
+    color: #686868;
+    width: 100%;
+    padding: 0 4.94px;
+    border-radius: 5px;
+    height: 21.4px;
+    font-size: 9.46px;
+  }
+  & .tmList .tmBadge {
+    width: 14.82px;
+    height: 14.82px;
+    border-radius: 4px;
+  }
+  & .tmList button:hover {
+    background: #f6f6f6;
+  }
+  & .tmList svg {
+    width: 8.23px;
+    height: 8.23px;
+  }
+  & .tmList button > span:last-child {
+    margin-left: auto;
+    color: #929292;
+  }
+  & .tmIssue,
+  & .tmResolved {
+    display: flex;
+    align-items: flex-start;
+    gap: 4.94px;
+    margin: 4.94px 4.94px 0;
+    padding: 6.58px;
+    border-radius: 6px;
+  }
+  & .tmIssue > svg {
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  & .tmIssue strong,
+  & .tmResolved {
+    font-size: 9.88px;
+    font-weight: 500;
+    line-height: 13.17px;
+  }
+  & .tmIssue div > div {
+    font-size: 9.05px;
+    line-height: 13.17px;
+    color: #666;
+    margin-top: 2.47px;
+  }
+  & .tmFix {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4.94px;
+    margin: 4.94px 4.94px 0;
+    width: 237.06px;
+    height: 23.05px;
+    border-radius: 6px;
+    background: #f7f7f7;
+    box-shadow: inset 0 0 0 0.5px #0001;
+    font-weight: 500;
+  }
+  & .tmFix:hover {
+    background: #f1f1f1;
+  }
+  & .tmResolved {
+    background: #e8f7ee;
+    align-items: center;
+  }
+  & .tmFix svg,
+  & .tmResolved svg {
+    color: #219a66;
+  }
+  & .high {
+    background: #fceae9;
+    color: #e63413;
+  }
+  & .medium,
+  & .tmHeading .medium {
+    background: #fff1e6;
+    color: #d87113;
+  }
+  & .tmPill.pii {
+    background: #198eff1c;
+    color: #0788fe;
+  }
+  & .tmLogo {
+    background: white;
+  }
+}
+@keyframes tmPop {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(-4px);
+  }
+}
+@keyframes tmPort {
+  50% {
+    border-color: #1b8bff;
+  }
+}
+@keyframes tmPass {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: -260;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xu .tmStage :is(.tmPanel, .tmPass, .tmPort) {
+    animation: none;
+  }
+}
