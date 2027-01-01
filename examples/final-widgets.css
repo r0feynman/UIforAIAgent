@@ -1,0 +1,1066 @@
+.xcomp
+  .xu:is(
+    [data-motion="169"],
+    [data-motion="170"],
+    [data-motion="172"],
+    [data-motion="174"]
+  ) {
+  padding: 0;
+}
+.xu .fw {
+  font: 400 13px/18px Inter;
+  letter-spacing: 0;
+  position: relative;
+  padding-top: 1px;
+  color: #222;
+  font-variant-numeric: tabular-nums;
+}
+.xu .fw button {
+  font: inherit;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  box-shadow: none;
+}
+.xu .fw button:hover {
+  background: #00000008;
+}
+.xu .fw :focus-visible {
+  outline: 2px solid #438bff;
+  outline-offset: 2px;
+}
+.fwCard {
+  margin: auto;
+  position: relative;
+  width: 756px;
+  top: calc(50% - 0.5px);
+  transform: translateY(-50%);
+  background: white;
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 1px #0001,
+    0 1px 2px #0001;
+}
+.xu .fw b,
+.xu .fw strong {
+  font-weight: 500;
+  color: #181818;
+}
+.xu .fw small {
+  display: block;
+  font: 400 12px/18px Inter;
+  color: #909090;
+}
+.xu .fw172 {
+  height: 580px;
+}
+.fwUsage {
+  width: 460px;
+  top: 47px;
+  transform: none;
+  padding: 16px 16px 0;
+  border-radius: 12px;
+}
+.fwUsage strong {
+  font-size: 15px;
+  line-height: 22px;
+}
+.fwPeriods {
+  float: right;
+  display: flex;
+  gap: 8px;
+}
+.xu .fwPeriods button,
+.xu .fwUsage footer button {
+  border-radius: 6px;
+  height: 28px;
+  box-shadow: inset 0 0 0 1px #0001;
+  color: #666;
+  font-weight: 500;
+}
+.xu .fwPeriods button[aria-checked="true"] {
+  background: #efefef;
+  color: #222;
+}
+.fwTotal {
+  margin: 14px 0 0;
+  height: 42px;
+  color: #909090;
+  font-size: 12px;
+}
+.fwTotal span {
+  color: #111;
+  font: 500 24px/32px Inter;
+  margin-right: 5px;
+}
+.fwTotal b {
+  float: right;
+  border-radius: 5px;
+  background: #efefef;
+  padding: 1px 6px;
+  margin: 6px 0;
+}
+.fwBar {
+  position: relative;
+  height: 16px;
+  display: flex;
+  align-items: center;
+}
+.fwBar [role="meter"] {
+  width: 100%;
+  height: 8px;
+  display: flex;
+  background: #eee;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.fwBar i {
+  box-shadow: inset -2px 0 white;
+  transition: width 0.42s ease-out;
+  animation: fwGrow 380ms ease-out;
+  transform-origin: 0 0;
+}
+@keyframes fwGrow {
+  from {
+    transform: scaleX(0);
+  }
+}
+.fwUsageTip {
+  position: absolute;
+  bottom: 22px;
+  background: white;
+  padding: 8px 10px;
+  box-shadow: 0 1px 10px #0002;
+  border-radius: 8px;
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.fwTypes {
+  margin: 10px 0 14px;
+}
+.fwTypes > div {
+  display: flex;
+  gap: 10px;
+  height: 32px;
+  align-items: center;
+}
+.fwTypes i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+.fwUsage [data-tone="0"] {
+  background: #3c82f2;
+}
+.fwUsage [data-tone="1"] {
+  background: #7caaf1;
+}
+.fwUsage [data-tone="2"] {
+  background: #a9c7f5;
+}
+.fwUsage [data-tone="3"] {
+  background: #d0dff6;
+}
+.fwTypes b {
+  margin-left: auto;
+}
+.fwTypes span {
+  text-align: right;
+  color: #909090;
+  font-size: 12px;
+  width: 40px;
+}
+.fwAverage {
+  font: 500 10px/18px Inter;
+  color: #909090;
+  letter-spacing: 0.5px;
+}
+.fwAverage span {
+  float: right;
+  font-size: 12px;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+.fwDays {
+  display: flex;
+  gap: 2px;
+  margin-top: 6px;
+  height: 32px;
+  align-items: end;
+}
+.fwDays i {
+  display: block;
+  flex: 1;
+  background: #dfdfdf;
+  border-radius: 2px;
+  animation: fwUp 0.42s;
+  transform-origin: bottom;
+}
+@keyframes fwUp {
+  from {
+    transform: scaleY(0.1);
+  }
+}
+.fwDays i[data-read="true"] {
+  background: #777;
+}
+.fwLimits {
+  margin: 16px 0;
+  border-top: 1px solid #eee;
+  padding-top: 12px;
+  display: flex;
+  gap: 18px;
+  font-size: 12px;
+  color: #8b8b8b;
+}
+.fwLimits > div {
+  flex: 1;
+}
+.fwLimits i {
+  display: inline-block;
+  margin-left: 7px;
+  border-radius: 50%;
+  width: 6px;
+  height: 6px;
+  background: #eeb000;
+}
+.fwLimits > div > div {
+  font-size: 13px;
+  line-height: 20px;
+}
+.fwLimits [role] {
+  height: 4px;
+  margin-top: 6px;
+  background: #eee;
+  border-radius: 3px;
+}
+.fwLimits div[role="img"] {
+  background: repeating-linear-gradient(-45deg, #eee 0 3px, #fff 3px 6px);
+}
+.fwLimits [role="meter"] div {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.42s;
+}
+.fwUsage footer {
+  height: 44px;
+  border-top: 1px solid #eee;
+  margin: 0 -16px;
+  padding: 0 8px 0 16px;
+  color: #909090;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+}
+.xu .fwUsage footer button {
+  font-size: 13px;
+  color: #171717;
+  padding: 0 9px;
+  min-width: 74px;
+  border-radius: 8px;
+}
+.fwSchedule {
+  font-size: 12px;
+  color: #909090;
+  transition: height 0.3s;
+}
+.fwSchedule > b,
+.fwSchedule > i,
+.fwCurrent,
+.fwRunBar,
+.fwSchedule footer,
+.fwRunTip {
+  position: absolute;
+}
+.xu .fwSchedule > b {
+  top: 16px;
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  color: #666;
+}
+.fwSchedule > i {
+  top: 37px;
+  transform: translateX(-50%);
+  font: 400 11px/18px Inter;
+}
+.fwSchedule > i:nth-child(odd):nth-child(-n + 13):after {
+  content: "";
+  position: absolute;
+  top: 18px;
+  height: 280px;
+  left: 50%;
+  border-left: 1px dashed #e6e6e6;
+}
+.fwCurrent {
+  top: 37px;
+  bottom: 37px;
+  width: 1px;
+  background: #cdc3ff;
+}
+.fwCurrent span {
+  position: absolute;
+  transform: translateX(-50%);
+  color: white;
+  background: #292450;
+  padding: 0 6px;
+  border-radius: 5px;
+  font-size: 11px;
+  z-index: 2;
+}
+.fwRunBar > div {
+  top: -21px;
+  position: absolute;
+  white-space: nowrap;
+}
+.xu .fwRunBar > div b {
+  color: #555;
+  margin-right: 5px;
+}
+.fwSchedule em {
+  color: #f80;
+  background: #fff0dd;
+  font: 500 11px/16px Inter;
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin-left: 6px;
+}
+.xu .fwRunBar button {
+  display: block;
+  background: #fff;
+  border-radius: 12px;
+  width: 100%;
+  height: 18px;
+  box-shadow:
+    0 0 0 1px #0001,
+    0 1px 3px #0001;
+}
+.xu .fwRunBar button[data-future="true"] {
+  background: transparent;
+  box-shadow: none;
+}
+.fwRunBar button span {
+  position: relative;
+  display: block;
+  margin-left: 10px;
+  background: repeating-linear-gradient(
+    135deg,
+    #7666ff08 0 5px,
+    #7666ff34 5px 6px
+  );
+  height: 13px;
+  border-radius: 6px;
+  animation: fwShine 2.6s infinite linear;
+}
+.fwRunBar button span:before {
+  content: "";
+  position: absolute;
+  height: 1px;
+  background: linear-gradient(90deg, #9e9ad5, currentColor);
+  top: 6px;
+  left: 0;
+  right: 0;
+}
+.fwRunBar [data-future="true"] span {
+  background: none;
+  border-block: 1px dashed #ddd;
+}
+.fwRunBar [data-future="true"] span:before {
+  background: none;
+  border-top: 1px dotted #aaa;
+}
+.fwRunBar i,
+.fwSchedule footer i,
+.fwRunTip > div > span {
+  width: 5px;
+  height: 5px;
+  display: inline-block;
+  border-radius: 50%;
+  background: white;
+  margin-right: 6px;
+  box-shadow: 0 0 0 1px white;
+}
+.fwRunBar i {
+  position: absolute;
+  top: 4px;
+  margin-left: -2px;
+  animation: fwDot 0.32s;
+}
+.fwRunBar i.fwNow {
+  left: 100%;
+  border: 1px solid currentColor;
+  animation: fwPulse 2.2s infinite;
+}
+@keyframes fwDot {
+  from {
+    transform: scale(0);
+  }
+}
+@keyframes fwShine {
+  to {
+    background-position: 48px 0;
+  }
+}
+@keyframes fwPulse {
+  50% {
+    box-shadow: 0 0 0 7px #ff458517;
+  }
+}
+.xu .fwRunBar small {
+  position: absolute;
+  top: 21px;
+  font-size: 11px;
+  text-align: center;
+}
+.fwSchedule footer {
+  bottom: 0;
+  width: 100%;
+  border-top: 1px solid #eee;
+  display: flex;
+  align-items: center;
+  height: 37px;
+  padding: 0 16px;
+  gap: 12px;
+  color: #666;
+  font-size: 11px;
+}
+.fwSchedule footer span:last-child {
+  margin-left: auto;
+  color: #222;
+}
+.fwRunTip {
+  background: white;
+  pointer-events: none;
+  box-shadow:
+    0 0 0 1px #0001,
+    0 6px 15px #0002;
+  padding: 12px;
+  border-radius: 12px;
+  width: 264px;
+  z-index: 3;
+}
+.fwRunTip header {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+.fwRunTip em {
+  margin-left: auto;
+}
+.fwRunTip > div {
+  color: #222;
+  position: relative;
+  padding-left: 20px;
+  margin-top: 5px;
+}
+.fwRunTip > div span {
+  position: absolute;
+  left: 4px;
+  top: 7px;
+}
+.xu .fwRunTip > div small:first-of-type {
+  float: right;
+}
+.xu .fwRunTip > div small {
+  line-height: 16px;
+  font-size: 11px;
+}
+.xu .fw170 {
+  height: 800px;
+}
+.fwTrace {
+  top: 84px;
+  transform: none;
+  border-radius: 12px;
+  padding-bottom: 18px;
+  overflow: hidden;
+}
+.fwTrace header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #909090;
+  padding: 0 14px 0 20px;
+  height: 45px;
+  border-bottom: 1px solid #eee;
+}
+.fwTrace header i {
+  font-style: normal;
+  color: #3c81ff;
+}
+.fwLive {
+  margin-left: auto;
+  border-radius: 5px;
+  color: #1077e7;
+  background: #e6f4ff;
+  font: 500 12px/20px Inter;
+  padding: 0 7px;
+}
+.fwLive:before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #498efa;
+  margin-right: 5px;
+  animation: fwBlink 1.4s infinite;
+}
+@keyframes fwBlink {
+  50% {
+    opacity: 0.4;
+  }
+}
+.fwStats {
+  display: flex;
+  height: 67px;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+}
+.fwStats > div,
+.fwTrace aside > div span {
+  flex: 1;
+  font: 500 10px/16px Inter;
+  letter-spacing: 0.4px;
+  color: #898989;
+  padding: 0 16px;
+  border-left: 1px solid #eee;
+}
+.fwStats > div:first-child {
+  padding-left: 22px;
+  border: 0;
+}
+.fwStats b,
+.fwTrace aside > div b {
+  display: block;
+  font-size: 15px;
+  line-height: 21px;
+  margin-top: 4px;
+  letter-spacing: 0;
+}
+.fwAxis {
+  height: 30px;
+  padding-left: 16px;
+  border-bottom: 1px solid #eee;
+  color: #888;
+  font: 500 10px/30px Inter;
+}
+.fwAxis span,
+.fwAxis i {
+  position: absolute;
+  top: 112px;
+  bottom: 0;
+  font-size: 12px;
+  padding-left: 5px;
+  border-left: 1px solid #eee;
+  transition: left 0.24s;
+}
+.fwAxis i {
+  border-color: #a5c4ff;
+  height: 30px;
+}
+.fwAxis i:after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  left: -3px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #417dff;
+}
+.fwTree {
+  padding-top: 4px;
+  position: relative;
+}
+.fwTree [role="treeitem"] {
+  position: relative;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  border-radius: 6px;
+  animation: fwEnter 420ms;
+}
+@keyframes fwEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+}
+.fwTree [role="treeitem"]:hover,
+.fwTree [aria-selected="true"] {
+  background: #4988ff0e;
+}
+.fwTree [role="treeitem"] > div:first-child {
+  width: 248px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.fwTree em {
+  font: 400 11px Inter;
+  color: #888;
+}
+.fwTree strong {
+  display: grid;
+  place-items: center;
+  flex: 0 0 20px;
+  height: 20px;
+  box-shadow: 0 0 0 1px #0001;
+  border-radius: 6px;
+}
+.fwTree i {
+  width: 12px;
+  color: #909090;
+  font-style: normal;
+  flex: none;
+  text-align: center;
+}
+.fwTree [role="treeitem"] small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  white-space: nowrap;
+}
+.fwTree u {
+  flex: 0 0 10px;
+  height: 10px;
+  border: 1px solid #bddaff;
+  border-top-color: #3787ff;
+  border-radius: 50%;
+  animation: fwSpinner 0.9s linear infinite;
+}
+@keyframes fwSpinner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.fwSpan {
+  position: absolute;
+  border-radius: 3px;
+  background: #eee9;
+  border: 1px solid #ddd9;
+  height: 14px;
+}
+.fwSpan[data-kind="llm"] {
+  background: #c790ff27;
+  border-color: #c790ff55;
+}
+.fwSpan[data-kind="error"] {
+  background: #f003;
+  border-color: #f005;
+}
+.fwSpan[data-kind="tool"] {
+  background: #89ddff29;
+  border-color: #89ddff66;
+}
+.fwSpan[data-active="true"]:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent, #fff9, transparent);
+  animation: fwShine 1.1s infinite;
+}
+.fwSpan small {
+  position: absolute;
+  left: calc(100% + 6px);
+  top: -3px;
+  color: #676767;
+}
+.fwSpan mark {
+  font-size: 10px;
+  color: #a75c18;
+  background: #fff0d7;
+  margin-left: 5px;
+  padding: 2px;
+}
+.fwTrace aside {
+  position: absolute;
+  left: 256px;
+  width: 320px;
+  border-radius: 12px;
+  padding: 12px;
+  z-index: 2;
+  box-shadow:
+    0 0 0 1px #0001,
+    0 7px 20px #0002;
+  background: white;
+  animation: fwEnter 0.14s;
+  font-size: 12px;
+}
+.fwTrace aside .fwLive,
+.xu .fwTrace aside button {
+  float: right;
+  margin-left: 12px;
+}
+.xu .fwTrace aside button {
+  width: 20px;
+  height: 20px;
+  font-size: 16px;
+}
+.fwTrace aside > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  background: #fafafa;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 8px;
+}
+.fwTrace aside > div span {
+  padding: 0;
+  border: 0;
+}
+.fwTrace aside > div b {
+  font-size: 12px;
+  margin-top: 0;
+}
+.fwTrace aside > small {
+  font-size: 11px;
+  line-height: 18px;
+}
+.xu .fw169 {
+  height: 640px;
+}
+.fwNetwork {
+  height: 519px;
+}
+.fwNetwork > header {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 12px;
+}
+.fwNetwork [role="radiogroup"],
+.fwNetwork label,
+.fwDetail [role="tablist"] {
+  display: flex;
+  gap: 2px;
+  border-radius: 8px;
+  background: #f4f4f4;
+  padding: 2px;
+}
+.xu .fwNetwork [role="radio"],
+.xu .fwNetwork [role="tab"] {
+  height: 24px;
+  font: 500 12px/18px Inter;
+  gap: 5px;
+  color: #666;
+  border-radius: 7px;
+}
+.xu .fwNetwork [aria-checked="true"],
+.xu .fwNetwork [role="tab"][aria-selected="true"] {
+  background: white;
+  box-shadow: 0 1px 2px #0002;
+  color: #222;
+}
+.fwNetwork [role="radio"] span {
+  color: #909090;
+  font-weight: 400;
+}
+.fwNetwork label {
+  width: 240px;
+  padding: 0 4px 0 29px;
+  position: relative;
+}
+.fwNetwork label:before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border: 1px solid #888;
+  border-radius: 50%;
+  position: absolute;
+  left: 10px;
+  top: 8px;
+}
+.fwNetwork label:after {
+  content: "";
+  width: 5px;
+  height: 1px;
+  background: #888;
+  transform: rotate(45deg);
+  position: absolute;
+  left: 19px;
+  top: 19px;
+}
+.xu .fwNetwork input {
+  box-shadow: none;
+  background: transparent;
+  border: none;
+  height: 28px;
+  padding: 0;
+  width: 207px;
+  font: 400 13px Inter;
+}
+.fwTimeline {
+  margin: 0 12px 10px;
+  height: 52px;
+  background: #f7f7f7;
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px #0001;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+.fwTimeline > * {
+  position: absolute;
+  pointer-events: none;
+}
+.fwTimeline span {
+  color: #888;
+  font-size: 11px;
+  line-height: 20px;
+  padding-left: 5px;
+  height: 100%;
+  border-left: 1px solid #0001;
+}
+.fwTimeline i {
+  height: 4px;
+  border-radius: 10px;
+  min-width: 2px;
+}
+.fwTimeline div {
+  height: 100%;
+  background: #00000008;
+  box-shadow: inset 0 0 0 1px #0001;
+  border-radius: 4px;
+}
+.fwTimeline u {
+  height: 100%;
+  width: 1px;
+  background: #4787ff88;
+}
+.fwRange {
+  position: absolute;
+  top: 83px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  background: white;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.xu .fwRange button {
+  color: #1678e7;
+  font-size: 11px;
+}
+.fwNetwork [role="treegrid"] {
+  margin-top: 11px;
+  box-shadow:
+    0 -1px #eee,
+    0 1px #eee;
+  height: 368px;
+}
+.fwNetwork [role="row"] {
+  display: grid;
+  height: 28px;
+  grid-template-columns: 16px 193.64px 116px 64px 52px 231.36px;
+  gap: 10px;
+  padding: 0 10px;
+  color: #676767;
+  font-size: 12px;
+  align-items: center;
+}
+.fwNetwork [role="row"] > div {
+  height: 28px;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  position: relative;
+  gap: 6px;
+}
+.fwNetwork [role="row"] > div:nth-child(4),
+.fwNetwork [role="row"] > div:nth-child(5) {
+  justify-content: flex-end;
+}
+.fwHead {
+  box-shadow: 0 1px #0001;
+}
+.fwNetwork .fwHead [role="columnheader"] {
+  font-weight: 500;
+  color: #8a8a8a;
+}
+.xu .fwHead button {
+  height: 20px;
+  margin: 0 -5px;
+  padding: 0 5px;
+  border-radius: 4px;
+  justify-content: space-between;
+}
+.fwHead i {
+  width: 5px;
+  height: 5px;
+  display: block;
+}
+.fwHead i[data-sort] {
+  transform: rotate(45deg);
+  border-left: 1px solid;
+  border-top: 1px solid;
+}
+.fwHead i[data-sort="-1"] {
+  transform: rotate(225deg);
+}
+.fwNetwork [role="rowgroup"] {
+  height: 340px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.fwNetwork [role="rowgroup"] > [role="row"] {
+  width: 745px;
+  cursor: pointer;
+  animation: fwEnter 0.36s;
+}
+.fwNetwork [role="rowgroup"] > [role="row"]:hover,
+.fwNetwork [role="row"][aria-selected="true"] {
+  background: #00000008;
+}
+.fwNetwork [role="gridcell"]:first-child i {
+  margin: auto;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.fwNetwork [role="gridcell"]:nth-child(2) {
+  font-size: 13px;
+  overflow: hidden;
+  color: #222;
+}
+.fwNetwork [role="gridcell"]:nth-child(2) small {
+  text-overflow: ellipsis;
+  overflow: hidden;
+  min-width: 0;
+}
+.fwNetwork [role="gridcell"]:nth-child(2) i {
+  display: grid;
+  place-items: center;
+  flex: 0 0 18px;
+  height: 18px;
+  box-shadow: inset 0 0 0 1px #0001;
+  border-radius: 6px;
+  font-size: 12px;
+}
+.fwNetwork [data-icon]:after {
+  content: "✳";
+  font-style: normal;
+}
+.fwNetwork [data-icon="github"]:after {
+  content: "◉";
+}
+.fwNetwork [data-icon="notion"]:after {
+  content: "N";
+}
+.fwNetwork [data-icon="browser"]:after {
+  content: "◎";
+  color: #07f;
+}
+.fwNetwork [data-icon="gemini-3-pro"]:after {
+  content: "✦";
+  color: #07f;
+}
+.fwNetwork [data-icon="shell"]:after {
+  content: "▣";
+}
+.fwNetwork [role="gridcell"] em {
+  font-style: normal;
+  color: #e45545;
+  font-size: 11px;
+}
+.fwNetwork [role="gridcell"]:nth-child(3) i {
+  width: 14px;
+  height: 14px;
+  margin-right: 2px;
+  background: radial-gradient(currentColor 1.5px, transparent 1.6px) 0 0/5px 5px;
+}
+.fwNetwork [role="gridcell"]:last-child i {
+  position: absolute;
+  height: 12px;
+  min-width: 2px;
+  border: 1px solid #87b0fa44;
+  border-radius: 3px;
+  animation: fwGrow 0.52s ease-out;
+  transform-origin: left;
+}
+.fwNetwork [role="gridcell"]:last-child i[data-live="true"] {
+  background-image: linear-gradient(90deg, transparent, #2291bb44) !important;
+  animation: fwShine 1.4s infinite;
+}
+.fwNetwork footer {
+  padding: 0 12px;
+  height: 39px;
+  color: #909090;
+  display: flex;
+  font-size: 12px;
+  gap: 14px;
+  align-items: center;
+}
+.fwEmpty {
+  padding: 48px;
+  text-align: center;
+  color: #888;
+}
+.fwDetail {
+  position: absolute;
+  top: 110px;
+  right: 0;
+  width: 440px;
+  background: white;
+  height: 369px;
+  padding: 12px 14px;
+  box-shadow: -8px 0 20px #0001;
+  border-left: 1px solid #eee;
+  animation: fwEnter 0.25s;
+}
+.fwDetail header {
+  color: #898989;
+}
+.xu .fwDetail header button,
+.fwDetail header span,
+.xu .fwDetail pre button,
+.fwDetail p b {
+  float: right;
+}
+.fwDetail header span {
+  background: #e6f7ef;
+  color: #128447;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+.xu .fwDetail header button {
+  margin: 0 4px 0 18px;
+  font-size: 18px;
+  color: #909090;
+}
+.fwDetail [role="tablist"] {
+  margin: 10px 0;
+  width: max-content;
+}
+.xu .fwDetail [role="tab"] {
+  padding: 0 10px;
+}
+.fwDetail pre {
+  font: 12px/18px monospace;
+  padding: 12px;
+  background: #f7f7f7;
+  border-radius: 8px;
+  white-space: pre-wrap;
+  margin: 0;
+}
+.fwDetail [role="tabpanel"] {
+  max-height: 266px;
+  overflow: auto;
+}
+.fwDetail p b {
+  margin-left: auto;
+  float: right;
+}

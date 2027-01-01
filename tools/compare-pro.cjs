@@ -108,7 +108,20 @@ async function capture(p, t, official) {
       e.scrollIntoView({ block: "center", behavior: "instant" });
       await document.fonts.ready;
     });
-    if (t.id === 92 && process.env.MATCH_RUN_COST === "1") {
+    if ([169,170,174].includes(t.id) && process.env.MATCH_TIMELINES === "1") {
+      // Sample a common stage of each live timeline. The clocks keep running.
+      await root.evaluate(async (stage,id) => {
+        const start=performance.now()
+        for (;;) {
+          const label=stage.querySelector(id===169 ? '[role=rowgroup] [role=row]:last-child' : '[role=treeitem]')?.getAttribute('aria-label') || ''
+          if (id===169 ? /Running, 7\.[5-9]s$/.test(label)
+              : id===170 ? /Running, [56]\.\ds/.test(label)
+              : /10:0[0-9]/.test(stage.innerText)) break
+          if(performance.now()-start>4000)throw Error('Timeline sample missed for '+id)
+          await new Promise(requestAnimationFrame)
+        }
+      },t.id);
+    } else if (t.id === 92 && process.env.MATCH_RUN_COST === "1") {
       // Only compare geometry when both previews show the same elapsed time.
       await p.waitForFunction(
         (stage) => stage.querySelector('[role="treeitem"]')?.getAttribute("aria-label")?.endsWith(", 1.4s"),
