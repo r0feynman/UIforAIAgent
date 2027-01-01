@@ -1,0 +1,59 @@
+.xu .plDesk {
+  padding-block: 42px 62px;
+}
+.xu .plDesk .plFold {
+  margin-top: 15px;
+}
+@media (min-width: 1216px) {
+  .detail .stage.custom[data-demo="pricing-plans"]:has(.xbig) {
+    min-height: 520px;
+  }
+}
+.xu .spBoard .spStar {
+  margin-left: 9.5px;
+}
+.xu .spBoard label input {
+  height: 28.5px;
+  margin-left: -3px;
+  flex: 1;
+}
+.xu[data-motion="15"] .draftArea .draftMenu:is(.pop-Add, .pop-models) {
+  padding: 2.85px;
+  max-height: 326.86px;
+  font-size: 12px;
+  & [role="group"] {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  & [role="group"] > small {
+    box-sizing: border-box;
+    padding: 4px 8px;
+    height: 23.07px;
+    font-size: 11px;
+  }
+  & [role="group"] + [role="group"] {
+    margin-top: 3.84px;
+  }
+  & .xbtn.row {
+    min-height: 30.76px;
+    height: 30.76px;
+    padding: 5px 8px;
+  }
+  & .composerLabel {
+    font-size: 12px;
+  }
+  & .composerLabel small {
+    font-size: 11px;
+  }
+}
+.xu[data-motion="15"] .draftArea .draftMenu.pop-models {
+  width: 249.95px;
+  right: 73px;
+  bottom: 37px;
+}
+.xu .wmDesk .wmSteps {
+  width: 40.4px;
+  margin-inline: auto;
+}

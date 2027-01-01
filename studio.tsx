@@ -5063,6 +5063,7 @@ function BillingDemo() {
   );
 }
 
+import { RunInspector } from "./blocks-inspector";
 function Block({ i }) {
   const [v, S] = state(i === 0 ? 2 : i === 7 ? 1 : 0),
     [sel, P] = state(-1),
@@ -5082,16 +5083,7 @@ function Block({ i }) {
   if (i === 5) return <ClientPage />;
   if (i === 6) return <InvoicePaper />;
   if (i === 8) return <LiveSession />;
-  if (i === 16)
-    return (
-      <V>
-        <Numbers
-          labels="Time|Steps|Model|Cost"
-          values="3m 40s|28|Sonnet|$0.48"
-        />
-        <Fan i={16} />
-      </V>
-    );
+  if (i === 16) return <RunInspector />;
   if ([10, 11].includes(i)) return <Mission i={i} />;
   if (i === 13) return <PricingPlans />;
   if (i === 15) return <RevenueConversation />;
@@ -10292,6 +10284,18 @@ function Composer({
       roving = home && ["folder", "apps"].includes(m),
       asList = !roving && ["folder", "models", "policy"].includes(m);
     const activeId = uid + "-" + m;
+    function sections(rows) {
+      if (screen === 15 && m === "models")
+        return <div role="group">{rows}</div>;
+      if (screen === 15 && m === "Add") {
+        const idx = menus.Add.indexOf("Documents");
+        return <>
+          <div role="group" aria-label="Add"><small>Add</small>{rows.slice(0,idx)}</div>
+          <div role="group" aria-label="Plugins">{rows.slice(idx)}</div>
+        </>;
+      }
+      return rows;
+    }
     return (
       <V
         key={m}
@@ -10312,7 +10316,7 @@ function Composer({
           (roving ? " popDirect" : "")
         }
       >
-        {m === "Add" && <small>Add</small>}
+        {screen !== 15 && m === "Add" && <small>Add</small>}
         {m === "apps" && !roving && <small>Apps</small>}
         {m === "policy" && (
           <R c="policyTitle">
@@ -10323,7 +10327,7 @@ function Composer({
             </B>
           </R>
         )}
-        {menus[m].map((s, j) => {
+        {sections(menus[m].map((s, j) => {
           const hint = hints[m]?.[j],
             checked = selected(m, s, j),
             checkbox = m === "apps" || (m === "Add" && s === "Plan mode");
@@ -10395,7 +10399,7 @@ function Composer({
               </B>
             </React.Fragment>
           );
-        })}
+        }))}
       </V>
     );
   }
@@ -12071,7 +12075,7 @@ function Frame({ index, clean, big }) {
     inner = useRef(null);
   const base = index>=176&&index<=189?894:index>=97&&index<=119?894:index>=89&&index<=94?894:[81,83,85,86,87].includes(index)?894:[73,74,76,80].includes(index)?894:index===69 ? 636 : index===70 ? 656 : index===72 ? 796 : index===66 ? 456 : rail ? 760 : index>=20&&index<=30 ? 894 : [
     32, 33, 34, 35, 36, 39, 40, 43, 45, 46, 47, 49, 50, 51,
-    0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 15, 18, 19, 31, 37, 38, 41, 42, 44, 48,
+    0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 15, 16, 18, 19, 31, 37, 38, 41, 42, 44, 48,
     52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 67, 68, 71, 75, 77, 78, 79, 82, 84, 88, 96, 116,
     121, 123, 128, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 155, 162, 163, 166, 167, 168,
     171, 173, 175,
@@ -34141,7 +34145,7 @@ function PricingPlans() {
     e.currentTarget.querySelectorAll("button")[next].focus();
   }
   return (
-    <div className="plDesk">
+    <div className="plDesk" onKeyDown={(e) => { if (e.key === "Escape") e.stopPropagation(); }}>
       <div className="plTitle">Choose your plan</div>
       <div>
         Find the right plan for your team. Start with a 14-day free trial.
@@ -34240,7 +34244,7 @@ function PricingPlans() {
               {open ? "Hide" : "Show"} details
               <i />
             </button>
-            <div className="plDetails" data-open={open}>
+            <div className="plDetails" data-open={open} inert={!open}>
               <div>
                 <div className="plInfo">
                   <div>
@@ -34257,7 +34261,7 @@ function PricingPlans() {
                       {k === 0 || k === 3 ? (
                         <i />
                       ) : (
-                        <Brand n={[0, 12, 4, 0, 19, 15, 3][k]} z={8} />
+                        <Brand decorative n={[0, 12, 4, 0, 19, 15, 3][k]} z={8} />
                       )}
                     </span>
                   ))}
@@ -38231,6 +38235,7 @@ function RevenueConversation({ screen = 15 }) {
   return (
     <div
       className={screen === 15 ? "revPage" : "revPage revDesktop"}
+      onKeyDown={(e) => { if (screen === 15 && e.key === "Escape") e.stopPropagation(); }}
       onPointerDownCapture={cancelAuto}
       onKeyDownCapture={cancelAuto}
     >
@@ -48201,7 +48206,7 @@ function SetupMonitor() {
   const born = useRef(performance.now()),
     entry = useRef(null),
     host = useRef(null);
-  const [now, time] = state(0.26),
+  const [now, time] = state(0),
     [user, take] = state(null),
     [back, hand] = state(null);
   const [company, change] = state(""),
@@ -48253,10 +48258,10 @@ function SetupMonitor() {
         .slice(0, stage + (done ? 1 : 0))
         .map((t) => t + (back?.offset || 0));
   useEffect(() => {
-    const started = performance.now() - now * 1000;
+    const started = performance.now() + 220 - now * 1000;
     born.current = started;
     const timer = setInterval(() => {
-      const n = (performance.now() - born.current) / 1000;
+      const n = Math.max(0, (performance.now() - born.current) / 1000);
       if (n > (doneAt ? Infinity : 12.7 + (back?.offset || 0)) && !manual) {
         born.current = performance.now();
         time(0);
@@ -48377,7 +48382,7 @@ function SetupMonitor() {
         <i className="wmLogo" />
         Setup agent{" "}
         <span>
-          <Brand n={0} z={12} />
+          <Brand decorative n={0} z={12} />
           Opus 5.5
         </span>
         <b
@@ -48405,7 +48410,7 @@ function SetupMonitor() {
         className={"wmPanel wmStage" + stage}
         inert={!control ? true : undefined}
       >
-        <div className="wmSteps">
+        <div className="wmSteps" role="img" aria-label={"Step " + (stage + 1) + " of 3"}>
           {[0, 1, 2].map((n) => (
             <i key={n} data-active={stage >= n} />
           ))}
