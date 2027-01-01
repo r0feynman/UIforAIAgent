@@ -362,3 +362,13 @@
   height: 1px;
   overflow: hidden;
 }
+.schJob:has(.schAction[aria-label^="Open"]) {
+  gap: 0;
+}
+.schJobs [role="status"] {
+  pointer-events: none;
+  clip-path: inset(50%);
+}
+.schCard svg {
+  color: var(--ink);
+}

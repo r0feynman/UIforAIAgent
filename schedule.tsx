@@ -250,7 +250,10 @@ function Background() {
                 );
               })}
               <footer>
-                <button onClick={() => announce("Open Tasks")}>
+                <button
+                  aria-label="Open Tasks"
+                  onClick={() => announce("Open Tasks")}
+                >
                   ☷  Open Tasks<span>›</span>
                 </button>
               </footer>
@@ -411,13 +414,13 @@ function Week({ Brand }) {
     function loop() {
       const next = (fn, ms) => timers.push(setTimeout(fn, ms));
       for (let j = 0; j < 6; j++) {
-        next(() => animate(j), 550 + 900 * j);
+        next(() => animate(j), 980 + 830 * j);
         next(
           () => {
             place((a) => a.map((x, k) => (k === j ? spots[j] : x)));
             animate(-1);
           },
-          1260 + 900 * j,
+          1650 + 830 * j,
         );
       }
       next(() => {
@@ -437,13 +440,15 @@ function Week({ Brand }) {
   function change(v) {
     mode(v);
     close();
-    if (v) place(initial);
+    if (v || auto) place(initial);
     say(v ? "" : "Auto-schedule is done");
   }
   const cards = (k) =>
-    places.flatMap((pos, j) =>
-      pos === k || (j === 0 && pos === 3 && k === 6) ? [j] : [],
-    );
+    places
+      .flatMap((pos, j) =>
+        pos === k || (j === 0 && pos === 3 && k === 6) ? [j] : [],
+      )
+      .sort((a, b) => Number(b >= 6) - Number(a >= 6));
   const weight = (j, k) =>
     j === 0 && places[j] === 3 ? (k === 3 ? 60 : 80) : jobsWeek[j][6];
   const total = (k) => cards(k).reduce((t, j) => t + weight(j, k), 0);
@@ -654,7 +659,16 @@ function Week({ Brand }) {
               {weekdays.map((_, c) => {
                 const k = r * 3 + c;
                 return (
-                  <div role="gridcell" key={k} data-over={hover === k}>
+                  <div
+                    role="gridcell"
+                    aria-label={
+                      cards(k).length
+                        ? undefined
+                        : "0% of the session limit booked"
+                    }
+                    key={k}
+                    data-over={hover === k}
+                  >
                     {cards(k).map((j) => card(j, k))}
                     <div className="schLoad">
                       <div style={{ width: total(k) + "%" }} />

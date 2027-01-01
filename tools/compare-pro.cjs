@@ -121,6 +121,10 @@ async function capture(p, t, official) {
       await p.waitForTimeout(750);
       await root.getByRole("group", {name: "Review suggestion"}).waitFor({state:"visible", timeout:5000});
       await p.waitForTimeout(180);
+    } else if (t.id === 153 && process.env.MANUAL_WEEK === "1") {
+      // Compare stationary queue slots separately from the moving overlay.
+      await root.getByRole("radio", { name:"Manual" }).click();
+      await p.waitForTimeout(750);
     } else await p.waitForTimeout(750);
     // The documentation may move the preview as fonts and content settle.
     // Recenter the page without moving any scrollable area inside the demo.
