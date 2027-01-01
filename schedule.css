@@ -1,0 +1,364 @@
+.schJobs {
+  margin: auto;
+  width: 720px;
+  height: 416px;
+}
+.schBar {
+  display: flex;
+  align-items: center;
+  padding: 0 10px 0 14px;
+  height: 48px;
+  gap: 4px;
+}
+.schBar > span {
+  color: #999;
+}
+.schBar > div {
+  margin-left: auto;
+  position: relative;
+}
+.schTrigger {
+  width: 209.14px;
+  height: 28px;
+  box-shadow: 0 0 0 1px #8882;
+  font-size: 12px !important;
+}
+.schPanel {
+  position: absolute;
+  right: 0;
+  top: 34px;
+  width: 340px;
+  padding: 0 4px 4px;
+  box-shadow:
+    0 0 0 1px #8882,
+    0 14px 27px #0001;
+}
+.schPanel header {
+  height: 32px;
+  color: #898989;
+  font: 500 10px/36px Inter;
+  letter-spacing: 0.5px;
+  padding-left: 8px;
+}
+.schJob {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  height: 52px;
+  padding-right: 6px;
+}
+.schJob > button:first-child {
+  height: 52px;
+  flex: 1;
+  justify-content: flex-start;
+  text-align: left;
+  padding: 0 6px 0 9px;
+  gap: 10px;
+  min-width: 0;
+}
+.schJob i {
+  font: 17px Inter;
+  width: 14px;
+}
+.schJob button div {
+  flex: 1;
+  min-width: 0;
+}
+.schJob small {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #919191;
+}
+.schJob mark {
+  background: #eead001f;
+  color: #a16b00;
+  padding: 0 6px;
+  font-size: 11px;
+  border-radius: 5px;
+}
+.schJob .schAction {
+  height: 28px;
+  color: #929292;
+  font-size: 12px;
+}
+.schAction[aria-label^="Open"] {
+  box-shadow: 0 0 0 1px #8882;
+  color: var(--ink);
+}
+.schPanel footer {
+  border-top: 1px solid #8882;
+  margin-top: 4px;
+  padding-top: 4px;
+}
+.schPanel footer button {
+  height: 32px;
+  width: 100%;
+  justify-content: space-between;
+  padding: 0 9px;
+}
+.schPanel footer span {
+  color: #aaa;
+}
+.schWeek {
+  width: 804px;
+  height: 550px;
+  margin: auto;
+  position: relative;
+  color: #868686 !important;
+}
+.schWeek > header,
+.schWait header {
+  display: flex;
+  align-items: center;
+  height: 28px;
+  font-size: 12px;
+}
+.schWeek > header b {
+  font-size: 15px;
+  margin-right: 5px;
+}
+.schWeek [role="group"] {
+  margin-left: auto;
+  display: flex;
+}
+.schWeek [role="group"] button {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--card);
+  box-shadow: 0 0 0 1px #8882;
+}
+.schWeek [role="group"] button + button {
+  margin-left: -9px;
+}
+.schWeek [role="group"] button[aria-pressed="true"] {
+  outline: 1px solid #478fff;
+  z-index: 1;
+}
+.schWeek > header span {
+  width: 72.79px;
+  text-align: center;
+}
+.schWeek [role="radiogroup"] {
+  display: flex;
+  padding: 2px;
+  background: #8882;
+  border-radius: 8px;
+  width: 132.87px;
+}
+.schWeek [role="radio"] {
+  width: 65.08px;
+  height: 24px;
+}
+.schWeek [role="radio"] + button {
+  width: 63.79px;
+}
+.schWeek [aria-checked="true"] {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 1px 3px #0002;
+}
+.schWeek > section {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+.schWait {
+  background: #8881;
+  border-radius: 14px;
+  padding: 4px;
+  width: 220px;
+  height: 510px;
+}
+.schWait header {
+  height: 34px;
+  padding: 0 8px;
+  font-size: 11.5px;
+}
+.schWait header span {
+  margin-left: auto;
+  background: #8881;
+  padding: 0 6px;
+  border-radius: 5px;
+}
+.schWait p {
+  text-align: center;
+  margin-top: 180px;
+}
+.schWeek [role="grid"] {
+  width: 572px;
+}
+.schWeek [role="row"] {
+  height: 156px;
+  margin-top: 4px;
+  display: grid;
+  grid-template-columns: 34px repeat(3, 1fr);
+  gap: 4px;
+  font-size: 11px;
+}
+.schWeek [role="row"]:first-child {
+  height: 30px;
+  align-items: center;
+  margin: 0;
+}
+.schWeek [role="columnheader"]:first-child {
+  grid-column: 2;
+}
+.schWeek [role="columnheader"],
+.schWeek [role="gridcell"] {
+  border-radius: 8px;
+  background: #8881;
+  box-shadow: inset 0 0 0 1px #8881;
+  min-width: 0;
+}
+.schWeek [role="columnheader"] {
+  height: 26px;
+  font: 500 11px/26px Inter;
+  padding: 0 8px;
+}
+.schWeek [role="rowheader"] {
+  padding-top: 6px;
+  color: #aaa;
+}
+.schWeek [role="gridcell"] {
+  padding: 4px;
+  position: relative;
+}
+.schWeek [role="row"]:nth-child(2) > [role="gridcell"]:nth-child(2):after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  background: #ff5747;
+  height: 2px;
+  left: 0;
+  right: 0;
+}
+.schLoad {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 9px;
+  background: #8881;
+  height: 4px;
+  border-radius: 5px;
+}
+.schLoad div {
+  background: #aaa8;
+  height: 100%;
+  border-radius: 5px;
+}
+.schCard {
+  cursor: pointer;
+  user-select: none;
+  touch-action: none;
+  padding: 6px 7px;
+  height: 64px;
+  border-radius: 8px;
+  font: 10.5px/18px Inter;
+  color: #909090;
+  transition: opacity 0.15s;
+}
+.schCard:hover {
+  box-shadow:
+    0 0 0 1px #7e67f8,
+    0 3px 9px #0001;
+}
+.schCard > div,
+.schCard footer {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.schCard svg {
+  flex: none;
+}
+.schCard b,
+.schCard small {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 11.5px;
+}
+.schCard small {
+  font-size: 10.5px;
+  margin-left: 23px;
+  line-height: 17px;
+}
+.schCard footer {
+  padding-left: 23px;
+  line-height: 16px;
+}
+.schCard footer em {
+  margin-left: auto;
+  font-style: normal;
+  padding: 0 5px;
+  background: #8881;
+  border-radius: 4px;
+}
+.schCard footer span:before {
+  content: "◫";
+  margin-right: 4px;
+}
+.schWait .schCard + .schCard {
+  margin-top: 14px;
+}
+.schWeek [role="gridcell"] .schCard + .schCard {
+  margin-top: 3px;
+}
+.schWeek [data-over="true"] {
+  outline: 2px solid #70a5ff;
+}
+.schFloat {
+  position: absolute;
+  left: 4px;
+  top: 78px;
+  width: 212px;
+  animation: schMove 0.71s ease-in-out both;
+  pointer-events: none;
+  z-index: 4;
+}
+.schFloat .schCard {
+  box-shadow: 0 2px 16px #4522ff20;
+}
+@keyframes schMove {
+  to {
+    transform: translate(var(--dx), var(--dy));
+    width: 167px;
+  }
+}
+.schDetail {
+  position: absolute;
+  width: 264px;
+  padding: 12px;
+  font-size: 12px;
+  pointer-events: none;
+  z-index: 3;
+  box-shadow:
+    0 0 0 1px #ac85ff44,
+    0 9px 28px #864fff26;
+}
+.schDetail p {
+  margin: 7px 0;
+}
+.schDetail div {
+  border-top: 1px solid #8882;
+  display: grid;
+  grid-template-columns: 68px auto;
+  line-height: 20px;
+  padding-top: 6px;
+}
+.schDetail span {
+  color: var(--ink);
+}
+.schDetail small {
+  margin-top: 6px;
+  font-size: 11px;
+}
+.schLive {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
