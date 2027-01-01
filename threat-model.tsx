@@ -190,7 +190,7 @@ export function ThreatModel() {
       if (e.key === "Escape" && !box.current?.contains(e.target as Node)) {
         e.stopPropagation();
         e.preventDefault();
-        close(true);
+        close(e.target === document.body);
       }
     };
     document.addEventListener("keydown", escape, true);
@@ -249,7 +249,7 @@ export function ThreatModel() {
           e.stopPropagation();
           if (active !== -1) {
             e.preventDefault();
-            close(e.target === document.body);
+            close(true);
           }
         }
         if (
