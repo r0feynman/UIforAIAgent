@@ -1,0 +1,10875 @@
+{
+ "152": {
+  "max": 0.02,
+  "layout": [
+   [
+    "Background tasks: 3 running, 1 needs you",
+    -0.02,
+    0,
+    0.01,
+    0
+   ],
+   [
+    "Background tasks",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "Pause Ingest pipeline",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+    0,
+    0,
+    -0.02,
+    0
+   ],
+   [
+    "Open Refund review – needs you",
+    -0.02,
+    0,
+    0.01,
+    0
+   ],
+   [
+    "Weekly report – running. Drafting the summary. 1 of 5 steps",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "Pause Weekly report",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "Resume Dependency upgrade",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "Lead enrichment – running. Loading 420 leads. 0 of 6 steps",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "Pause Lead enrichment",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "Open Tasks",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "",
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "task-check": [
+   [
+    {
+     "label": "initial",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 3 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Drafting the summary. 1 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Loading 420 leads. 0 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "resume",
+     "focus": "Pause Dependency upgrade",
+     "states": [
+      [
+       "Background tasks: 4 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Drafting the summary. 1 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – running. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Pause Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Loading 420 leads. 0 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "row",
+     "focus": "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+     "states": [
+      [
+       "Background tasks: 4 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – running. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Pause Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Loading 420 leads. 0 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "rowinfo",
+     "focus": "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+     "states": [
+      [
+       "Background tasks: 4 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – running. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Pause Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Loading 420 leads. 0 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "Escape",
+     "focus": "Background tasks: 4 running, 1 needs you",
+     "states": [
+      [
+       "Background tasks: 4 running, 1 needs you",
+       "false"
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "Enter",
+     "focus": "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+     "states": [
+      [
+       "Background tasks: 4 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – running. Fixing 3 type errors. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Loading 420 leads. 0 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "list",
+     "focus": "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+     "states": [
+      [
+       "Background tasks: 4 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – running. Fixing 3 type errors. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Loading 420 leads. 0 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "End",
+     "focus": "Lead enrichment – running. Loading 420 leads. 0 of 6 steps",
+     "states": [
+      [
+       "Background tasks: 4 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – running. Fixing 3 type errors. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Loading 420 leads. 0 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "Home",
+     "focus": "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+     "states": [
+      [
+       "Background tasks: 4 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – running. Fixing 3 type errors. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Loading 420 leads. 0 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "ArrowDown",
+     "focus": "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+     "states": [
+      [
+       "Background tasks: 4 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – running. Fixing 3 type errors. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Matching companies. 1 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "Escape",
+     "focus": "Background tasks: 4 running, 1 needs you",
+     "states": [
+      [
+       "Background tasks: 4 running, 1 needs you",
+       "false"
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "Enter",
+     "focus": "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+     "states": [
+      [
+       "Background tasks: 4 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – running. Fixing 3 type errors. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Matching companies. 1 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "Open Tasks",
+     "focus": "Open Tasks",
+     "states": [
+      [
+       "Background tasks: 4 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Writing the index. 3 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – running. Fixing 3 type errors. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Matching companies. 1 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "tasks",
+     "focus": "Open Tasks",
+     "states": [
+      [
+       "Background tasks: 4 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Writing the index. 3 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – running. Fixing 3 type errors. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Matching companies. 1 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    }
+   ],
+   [
+    {
+     "label": "initial",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 3 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Drafting the summary. 1 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Loading 420 leads. 0 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "resume",
+     "focus": "Pause Dependency upgrade",
+     "states": [
+      [
+       "Background tasks: 4 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Drafting the summary. 1 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – running. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Pause Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Loading 420 leads. 0 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "row",
+     "focus": "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+     "states": [
+      [
+       "Background tasks: 4 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – running. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Pause Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Loading 420 leads. 0 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "rowinfo",
+     "focus": "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+     "states": [
+      [
+       "Background tasks: 4 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – running. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Pause Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Loading 420 leads. 0 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "Escape",
+     "focus": "Background tasks: 4 running, 1 needs you",
+     "states": [
+      [
+       "Background tasks: 4 running, 1 needs you",
+       "false"
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "Enter",
+     "focus": "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+     "states": [
+      [
+       "Background tasks: 4 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – running. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Pause Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Matching companies. 1 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "list",
+     "focus": "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+     "states": [
+      [
+       "Background tasks: 4 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – running. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Pause Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Matching companies. 1 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "End",
+     "focus": "Lead enrichment – running. Matching companies. 1 of 6 steps",
+     "states": [
+      [
+       "Background tasks: 4 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – running. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Pause Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Matching companies. 1 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "Home",
+     "focus": "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+     "states": [
+      [
+       "Background tasks: 4 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – running. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Pause Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Matching companies. 1 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "ArrowDown",
+     "focus": "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+     "states": [
+      [
+       "Background tasks: 4 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Writing the index. 3 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – running. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Pause Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Matching companies. 1 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "Escape",
+     "focus": "Background tasks: 4 running, 1 needs you",
+     "states": [
+      [
+       "Background tasks: 4 running, 1 needs you",
+       "false"
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "Enter",
+     "focus": "Ingest pipeline – running. Writing the index. 3 of 4 steps",
+     "states": [
+      [
+       "Background tasks: 4 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Writing the index. 3 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – running. Fixing 3 type errors. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Matching companies. 1 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "Open Tasks",
+     "focus": "Open Tasks",
+     "states": [
+      [
+       "Background tasks: 4 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Writing the index. 3 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – running. Fixing 3 type errors. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Matching companies. 1 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "tasks",
+     "focus": "Open Tasks",
+     "states": [
+      [
+       "Background tasks: 4 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Writing the index. 3 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Checking numbers. 3 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – running. Fixing 3 type errors. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Matching companies. 1 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    }
+   ]
+  ],
+  "review-probe": [
+   [
+    {
+     "label": "initial",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 3 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Drafting the summary. 1 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Loading 420 leads. 0 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "pause",
+     "focus": "Resume Ingest pipeline",
+     "states": [
+      [
+       "Background tasks: 2 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – Paused. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Resume Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Drafting the summary. 1 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Loading 420 leads. 0 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "resume",
+     "focus": "Pause Ingest pipeline",
+     "states": [
+      [
+       "Background tasks: 3 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Drafting the summary. 1 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Matching companies. 1 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "refund",
+     "focus": "Pause Refund review",
+     "states": [
+      [
+       "Background tasks: 4 running",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – running. Checking the order. 1 of 3 steps",
+       null
+      ],
+      [
+       "Pause Refund review",
+       null
+      ],
+      [
+       "Weekly report – running. Drafting the summary. 1 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Matching companies. 1 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "refundinfo",
+     "focus": "Pause Refund review",
+     "states": [
+      [
+       "Background tasks: 4 running",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – running. Checking the order. 1 of 3 steps",
+       null
+      ],
+      [
+       "Pause Refund review",
+       null
+      ],
+      [
+       "Weekly report – running. Drafting the summary. 1 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Matching companies. 1 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "Escape",
+     "focus": "Background tasks: 4 running",
+     "states": [
+      [
+       "Background tasks: 4 running",
+       "false"
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "ArrowDown",
+     "focus": "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+     "states": [
+      [
+       "Background tasks: 4 running",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – running. Checking the order. 1 of 3 steps",
+       null
+      ],
+      [
+       "Pause Refund review",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Matching companies. 1 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "Enter",
+     "focus": "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+     "states": [
+      [
+       "Background tasks: 4 running",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – running. Checking the order. 1 of 3 steps",
+       null
+      ],
+      [
+       "Pause Refund review",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Matching companies. 1 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "task",
+     "focus": "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+     "states": [
+      [
+       "Background tasks: 4 running",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – running. Checking the order. 1 of 3 steps",
+       null
+      ],
+      [
+       "Pause Refund review",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Matching companies. 1 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    }
+   ],
+   [
+    {
+     "label": "initial",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 3 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Drafting the summary. 1 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Loading 420 leads. 0 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "pause",
+     "focus": "Resume Ingest pipeline",
+     "states": [
+      [
+       "Background tasks: 2 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – Paused. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Resume Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Drafting the summary. 1 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Loading 420 leads. 0 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "resume",
+     "focus": "Pause Ingest pipeline",
+     "states": [
+      [
+       "Background tasks: 3 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Loading 420 leads. 0 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "refund",
+     "focus": "Pause Refund review",
+     "states": [
+      [
+       "Background tasks: 4 running",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – running. Checking the order. 1 of 3 steps",
+       null
+      ],
+      [
+       "Pause Refund review",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Matching companies. 1 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "refundinfo",
+     "focus": "Pause Refund review",
+     "states": [
+      [
+       "Background tasks: 4 running",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – running. Checking the order. 1 of 3 steps",
+       null
+      ],
+      [
+       "Pause Refund review",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Matching companies. 1 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "Escape",
+     "focus": "Background tasks: 4 running",
+     "states": [
+      [
+       "Background tasks: 4 running",
+       "false"
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "ArrowDown",
+     "focus": "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+     "states": [
+      [
+       "Background tasks: 4 running",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – running. Checking the order. 1 of 3 steps",
+       null
+      ],
+      [
+       "Pause Refund review",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Matching companies. 1 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "Enter",
+     "focus": "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+     "states": [
+      [
+       "Background tasks: 4 running",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – running. Checking the order. 1 of 3 steps",
+       null
+      ],
+      [
+       "Pause Refund review",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Matching companies. 1 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "task",
+     "focus": "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+     "states": [
+      [
+       "Background tasks: 4 running",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – running. Checking the order. 1 of 3 steps",
+       null
+      ],
+      [
+       "Pause Refund review",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Matching companies. 1 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    }
+   ]
+  ],
+  "schedule-auto": [
+   [
+    {
+     "label": "initial",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 3 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Drafting the summary. 1 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Loading 420 leads. 0 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "tick0",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 3 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Loading 420 leads. 0 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "tick1",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 3 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Loading 420 leads. 0 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "tick2",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 3 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Matching companies. 1 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "tick3",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 3 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Matching companies. 1 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "tick4",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 3 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Writing the index. 3 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Matching companies. 1 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "tick5",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 3 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Writing the index. 3 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Matching companies. 1 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "tick6",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 3 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Writing the index. 3 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Checking numbers. 3 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Matching companies. 1 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "tick7",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 3 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Writing the index. 3 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Checking numbers. 3 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Matching companies. 1 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "tick8",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 3 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Writing the index. 3 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Checking numbers. 3 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Finding titles. 2 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "tick9",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 3 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Writing the index. 3 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Checking numbers. 3 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Finding titles. 2 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "tick10",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 2 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – Done. 4 of 4 steps",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Checking numbers. 3 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Finding titles. 2 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "tick11",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 2 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – Done. 4 of 4 steps",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Checking numbers. 3 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Finding titles. 2 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "tick12",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 1 running, 2 need you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – Done. 4 of 4 steps",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Checking numbers. 3 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – Needs you. Which CRM field gets the score?. 3 of 6 steps",
+       null
+      ],
+      [
+       "Open Lead enrichment – needs you",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "tick13",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 1 running, 2 need you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – Done. 4 of 4 steps",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Formatting the PDF. 4 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – Needs you. Which CRM field gets the score?. 3 of 6 steps",
+       null
+      ],
+      [
+       "Open Lead enrichment – needs you",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "tick14",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 1 running, 2 need you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – Done. 4 of 4 steps",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Formatting the PDF. 4 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – Needs you. Which CRM field gets the score?. 3 of 6 steps",
+       null
+      ],
+      [
+       "Open Lead enrichment – needs you",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "tick15",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 2 need you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – Done. 4 of 4 steps",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – Done. 5 of 5 steps",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – Needs you. Which CRM field gets the score?. 3 of 6 steps",
+       null
+      ],
+      [
+       "Open Lead enrichment – needs you",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "tick16",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 2 need you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – Done. 4 of 4 steps",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – Done. 5 of 5 steps",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – Needs you. Which CRM field gets the score?. 3 of 6 steps",
+       null
+      ],
+      [
+       "Open Lead enrichment – needs you",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "tick17",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 2 need you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – Done. 4 of 4 steps",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – Done. 5 of 5 steps",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – Needs you. Which CRM field gets the score?. 3 of 6 steps",
+       null
+      ],
+      [
+       "Open Lead enrichment – needs you",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "tick18",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 2 need you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – Done. 4 of 4 steps",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – Done. 5 of 5 steps",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – Needs you. Which CRM field gets the score?. 3 of 6 steps",
+       null
+      ],
+      [
+       "Open Lead enrichment – needs you",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "tick19",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 2 need you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – Done. 4 of 4 steps",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – Done. 5 of 5 steps",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – Needs you. Which CRM field gets the score?. 3 of 6 steps",
+       null
+      ],
+      [
+       "Open Lead enrichment – needs you",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "tick20",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 2 need you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – Done. 4 of 4 steps",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – Done. 5 of 5 steps",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – Needs you. Which CRM field gets the score?. 3 of 6 steps",
+       null
+      ],
+      [
+       "Open Lead enrichment – needs you",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "tick21",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 2 need you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – Done. 4 of 4 steps",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – Done. 5 of 5 steps",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – Needs you. Which CRM field gets the score?. 3 of 6 steps",
+       null
+      ],
+      [
+       "Open Lead enrichment – needs you",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    }
+   ],
+   [
+    {
+     "label": "initial",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 3 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Drafting the summary. 1 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Loading 420 leads. 0 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "tick0",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 3 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Drafting the summary. 1 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Loading 420 leads. 0 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "tick1",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 3 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Loading 420 leads. 0 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "tick2",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 3 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Matching companies. 1 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "tick3",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 3 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Matching companies. 1 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "tick4",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 3 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Writing the index. 3 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Matching companies. 1 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "tick5",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 3 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Writing the index. 3 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Matching companies. 1 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "tick6",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 3 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Writing the index. 3 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Checking numbers. 3 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Matching companies. 1 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "tick7",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 3 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Writing the index. 3 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Checking numbers. 3 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Matching companies. 1 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "tick8",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 3 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Writing the index. 3 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Checking numbers. 3 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Finding titles. 2 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "tick9",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 3 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Writing the index. 3 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Checking numbers. 3 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Finding titles. 2 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "tick10",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 2 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – Done. 4 of 4 steps",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Checking numbers. 3 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Finding titles. 2 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "tick11",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 2 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – Done. 4 of 4 steps",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Checking numbers. 3 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Finding titles. 2 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "tick12",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 1 running, 2 need you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – Done. 4 of 4 steps",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Checking numbers. 3 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – Needs you. Which CRM field gets the score?. 3 of 6 steps",
+       null
+      ],
+      [
+       "Open Lead enrichment – needs you",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "tick13",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 1 running, 2 need you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – Done. 4 of 4 steps",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Formatting the PDF. 4 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – Needs you. Which CRM field gets the score?. 3 of 6 steps",
+       null
+      ],
+      [
+       "Open Lead enrichment – needs you",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "tick14",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 1 running, 2 need you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – Done. 4 of 4 steps",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Formatting the PDF. 4 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – Needs you. Which CRM field gets the score?. 3 of 6 steps",
+       null
+      ],
+      [
+       "Open Lead enrichment – needs you",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "tick15",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 1 running, 2 need you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – Done. 4 of 4 steps",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Formatting the PDF. 4 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – Needs you. Which CRM field gets the score?. 3 of 6 steps",
+       null
+      ],
+      [
+       "Open Lead enrichment – needs you",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "tick16",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 2 need you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – Done. 4 of 4 steps",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – Done. 5 of 5 steps",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – Needs you. Which CRM field gets the score?. 3 of 6 steps",
+       null
+      ],
+      [
+       "Open Lead enrichment – needs you",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "tick17",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 2 need you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – Done. 4 of 4 steps",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – Done. 5 of 5 steps",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – Needs you. Which CRM field gets the score?. 3 of 6 steps",
+       null
+      ],
+      [
+       "Open Lead enrichment – needs you",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "tick18",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 2 need you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – Done. 4 of 4 steps",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – Done. 5 of 5 steps",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – Needs you. Which CRM field gets the score?. 3 of 6 steps",
+       null
+      ],
+      [
+       "Open Lead enrichment – needs you",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "tick19",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 2 need you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – Done. 4 of 4 steps",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – Done. 5 of 5 steps",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – Needs you. Which CRM field gets the score?. 3 of 6 steps",
+       null
+      ],
+      [
+       "Open Lead enrichment – needs you",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "tick20",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 2 need you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – Done. 4 of 4 steps",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – Done. 5 of 5 steps",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – Needs you. Which CRM field gets the score?. 3 of 6 steps",
+       null
+      ],
+      [
+       "Open Lead enrichment – needs you",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "tick21",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 2 need you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – Done. 4 of 4 steps",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – Done. 5 of 5 steps",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – Needs you. Which CRM field gets the score?. 3 of 6 steps",
+       null
+      ],
+      [
+       "Open Lead enrichment – needs you",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    }
+   ]
+  ],
+  "schedule-manual": [
+   [
+    {
+     "label": "initial",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 3 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Drafting the summary. 1 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Loading 420 leads. 0 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "refund",
+     "focus": "Refund review – running. Checking the order. 1 of 3 steps",
+     "states": [
+      [
+       "Background tasks: 4 running",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – running. Checking the order. 1 of 3 steps",
+       null
+      ],
+      [
+       "Pause Refund review",
+       null
+      ],
+      [
+       "Weekly report – running. Drafting the summary. 1 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Loading 420 leads. 0 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "opened",
+     "focus": "Refund review – running. Sending the refund. 2 of 3 steps",
+     "states": [
+      [
+       "Background tasks: 4 running",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – running. Sending the refund. 2 of 3 steps",
+       null
+      ],
+      [
+       "Pause Refund review",
+       null
+      ],
+      [
+       "Weekly report – running. Drafting the summary. 1 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Loading 420 leads. 0 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "Tab",
+     "focus": "Pause Refund review",
+     "states": [
+      [
+       "Background tasks: 4 running",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – running. Sending the refund. 2 of 3 steps",
+       null
+      ],
+      [
+       "Pause Refund review",
+       null
+      ],
+      [
+       "Weekly report – running. Drafting the summary. 1 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Loading 420 leads. 0 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "Escape",
+     "focus": "Background tasks: 4 running",
+     "states": [
+      [
+       "Background tasks: 4 running",
+       "false"
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "ArrowUp",
+     "focus": "Lead enrichment – running. Loading 420 leads. 0 of 6 steps",
+     "states": [
+      [
+       "Background tasks: 4 running",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – running. Sending the refund. 2 of 3 steps",
+       null
+      ],
+      [
+       "Pause Refund review",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Loading 420 leads. 0 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "ArrowDown",
+     "focus": "Lead enrichment – running. Loading 420 leads. 0 of 6 steps",
+     "states": [
+      [
+       "Background tasks: 4 running",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – running. Sending the refund. 2 of 3 steps",
+       null
+      ],
+      [
+       "Pause Refund review",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Loading 420 leads. 0 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "End",
+     "focus": "Lead enrichment – running. Loading 420 leads. 0 of 6 steps",
+     "states": [
+      [
+       "Background tasks: 4 running",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – running. Sending the refund. 2 of 3 steps",
+       null
+      ],
+      [
+       "Pause Refund review",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Loading 420 leads. 0 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "Enter",
+     "focus": "Lead enrichment – running. Loading 420 leads. 0 of 6 steps",
+     "states": [
+      [
+       "Background tasks: 4 running",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – running. Sending the refund. 2 of 3 steps",
+       null
+      ],
+      [
+       "Pause Refund review",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Loading 420 leads. 0 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    }
+   ],
+   [
+    {
+     "label": "initial",
+     "focus": "",
+     "states": [
+      [
+       "Background tasks: 3 running, 1 needs you",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – Needs you. Approve a $240 refund to Acme. 1 of 3 steps",
+       null
+      ],
+      [
+       "Open Refund review – needs you",
+       null
+      ],
+      [
+       "Weekly report – running. Drafting the summary. 1 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Loading 420 leads. 0 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "refund",
+     "focus": "Refund review – running. Checking the order. 1 of 3 steps",
+     "states": [
+      [
+       "Background tasks: 4 running",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – running. Checking the order. 1 of 3 steps",
+       null
+      ],
+      [
+       "Pause Refund review",
+       null
+      ],
+      [
+       "Weekly report – running. Drafting the summary. 1 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Loading 420 leads. 0 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "opened",
+     "focus": "Refund review – running. Checking the order. 1 of 3 steps",
+     "states": [
+      [
+       "Background tasks: 4 running",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – running. Checking the order. 1 of 3 steps",
+       null
+      ],
+      [
+       "Pause Refund review",
+       null
+      ],
+      [
+       "Weekly report – running. Drafting the summary. 1 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Loading 420 leads. 0 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "Tab",
+     "focus": "Pause Refund review",
+     "states": [
+      [
+       "Background tasks: 4 running",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – running. Checking the order. 1 of 3 steps",
+       null
+      ],
+      [
+       "Pause Refund review",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Loading 420 leads. 0 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "Escape",
+     "focus": "Background tasks: 4 running",
+     "states": [
+      [
+       "Background tasks: 4 running",
+       "false"
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "ArrowUp",
+     "focus": "Lead enrichment – running. Matching companies. 1 of 6 steps",
+     "states": [
+      [
+       "Background tasks: 4 running",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – running. Checking the order. 1 of 3 steps",
+       null
+      ],
+      [
+       "Pause Refund review",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Matching companies. 1 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "ArrowDown",
+     "focus": "Lead enrichment – running. Matching companies. 1 of 6 steps",
+     "states": [
+      [
+       "Background tasks: 4 running",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – running. Checking the order. 1 of 3 steps",
+       null
+      ],
+      [
+       "Pause Refund review",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Matching companies. 1 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "End",
+     "focus": "Lead enrichment – running. Matching companies. 1 of 6 steps",
+     "states": [
+      [
+       "Background tasks: 4 running",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – running. Checking the order. 1 of 3 steps",
+       null
+      ],
+      [
+       "Pause Refund review",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Matching companies. 1 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    },
+    {
+     "label": "Enter",
+     "focus": "Lead enrichment – running. Matching companies. 1 of 6 steps",
+     "states": [
+      [
+       "Background tasks: 4 running",
+       "true"
+      ],
+      [
+       "Ingest pipeline – running. Embedding chunks. 2 of 4 steps",
+       null
+      ],
+      [
+       "Pause Ingest pipeline",
+       null
+      ],
+      [
+       "Refund review – running. Checking the order. 1 of 3 steps",
+       null
+      ],
+      [
+       "Pause Refund review",
+       null
+      ],
+      [
+       "Weekly report – running. Building 4 charts. 2 of 5 steps",
+       null
+      ],
+      [
+       "Pause Weekly report",
+       null
+      ],
+      [
+       "Dependency upgrade – Paused. Running 212 tests. 1 of 4 steps",
+       null
+      ],
+      [
+       "Resume Dependency upgrade",
+       null
+      ],
+      [
+       "Lead enrichment – running. Matching companies. 1 of 6 steps",
+       null
+      ],
+      [
+       "Pause Lead enrichment",
+       null
+      ],
+      [
+       "Open Tasks",
+       null
+      ]
+     ],
+     "grid": []
+    }
+   ]
+  ]
+ },
+ "153": {
+  "max": 0.02,
+  "layout": [
+   [
+    "Show one agent's tasks",
+    -0.02,
+    0,
+    0,
+    0
+   ],
+   [
+    "Claude Code",
+    -0.02,
+    0,
+    0,
+    0
+   ],
+   [
+    "Codex",
+    -0.02,
+    0,
+    0,
+    0
+   ],
+   [
+    "Gemini CLI",
+    -0.02,
+    0,
+    0,
+    0
+   ],
+   [
+    "Scheduling",
+    -0.01,
+    0,
+    0.02,
+    0
+   ],
+   [
+    "Auto",
+    -0.01,
+    0,
+    0,
+    0
+   ],
+   [
+    "Manual",
+    -0.02,
+    0,
+    0.02,
+    0
+   ],
+   [
+    "Migrate auth to OAuth 2.1 Claude Code · Move every login to PKCE and keep the old tokens working 63 ",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "Public API reference Codex · Every endpoint with a curl and an SDK example 38 52 45%",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "Fix the flaky checkout suite Claude Code · Find why 12 tests fail one run in twenty and fix them 12 ",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "Support themes for October Gemini CLI · Cluster 480 tickets into themes, with quotes for each 480 25",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "Split billing into a service Claude Code · Move invoices, usage and webhooks out of the monolith 112",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "November changelog Gemini CLI · Everything merged since November 1, grouped for skimmers 46 20%",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "This week",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "TUE 27 WED 28 THU 29",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "TUE 27",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "WED 28",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "THU 29",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "07:00 Upgrade to React 19 Claude Code · Bump every package and fix the breaking changes across the a",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "07:00",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "Upgrade to React 19 Claude Code · Bump every package and fix the breaking changes across the app 48 ",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "Upgrade to React 19 Claude Code · Bump every package and fix the breaking changes across the app 48 ",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "Triage 120 open issues Codex · Label, size and route every issue older than 30 days 120 25%",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "Triage 120 open issues Codex · Label, size and route every issue older than 30 days 120 25%",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "Ship the v3.0 release Claude Code · Changelog, migration guide, tags and the npm publish 14 22 60%",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "Ship the v3.0 release Claude Code · Changelog, migration guide, tags and the npm publish 14 22 60%",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "12:00 Q4 metrics report Claude Code · Signups, activation and churn with a one-page summary for the ",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "12:00",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "Q4 metrics report Claude Code · Signups, activation and churn with a one-page summary for the board ",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "Q4 metrics report Claude Code · Signups, activation and churn with a one-page summary for the board ",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "0% of the session limit booked",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "0% of the session limit booked",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "17:00 Rebuild help center search Gemini CLI · Index 340 articles and tune ranking on the top 50 quer",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "17:00",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "0% of the session limit booked",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "Rebuild help center search Gemini CLI · Index 340 articles and tune ranking on the top 50 queries 34",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "Rebuild help center search Gemini CLI · Index 340 articles and tune ranking on the top 50 queries 34",
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "0% of the session limit booked",
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "task-check": [
+   [
+    {
+     "label": "initial",
+     "focus": "",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "true"
+      ],
+      [
+       "Manual",
+       "false"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "manual",
+     "focus": "Manual",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "manualinfo",
+     "focus": "Manual",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "codex",
+     "focus": "Codex",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "true"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "filtered",
+     "focus": "Codex",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "true"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "all",
+     "focus": "Codex",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "react",
+     "focus": "Codex",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "detail",
+     "focus": "Codex",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "Escape",
+     "focus": "Codex",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "ArrowRight",
+     "focus": "Codex",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "ArrowDown",
+     "focus": "Codex",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "Enter",
+     "focus": "Codex",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "true"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "choose",
+     "focus": "Codex",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "true"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    }
+   ],
+   [
+    {
+     "label": "initial",
+     "focus": "",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "true"
+      ],
+      [
+       "Manual",
+       "false"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "manual",
+     "focus": "Manual",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "manualinfo",
+     "focus": "Manual",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "codex",
+     "focus": "Codex",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "true"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "filtered",
+     "focus": "Codex",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "true"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "all",
+     "focus": "Codex",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "react",
+     "focus": "Codex",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "detail",
+     "focus": "Codex",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "Escape",
+     "focus": "Codex",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "ArrowRight",
+     "focus": "Codex",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "ArrowDown",
+     "focus": "Codex",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "Enter",
+     "focus": "Codex",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "true"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "choose",
+     "focus": "Codex",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "true"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    }
+   ]
+  ],
+  "review-probe": [
+   [
+    {
+     "label": "initial",
+     "focus": "",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "true"
+      ],
+      [
+       "Manual",
+       "false"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "Tab",
+     "focus": "Claude Code",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "true"
+      ],
+      [
+       "Manual",
+       "false"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "second",
+     "focus": "Claude Code",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "true"
+      ],
+      [
+       "Manual",
+       "false"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Public API r",
+       498.33,
+       190
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Migrate auth",
+       319,
+       350
+      ],
+      [
+       "Fix the flak",
+       498.33,
+       283
+      ],
+      [
+       "Support them",
+       498.33,
+       350
+      ],
+      [
+       "Migrate auth",
+       319,
+       443
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    }
+   ],
+   [
+    {
+     "label": "initial",
+     "focus": "",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "true"
+      ],
+      [
+       "Manual",
+       "false"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "Tab",
+     "focus": "Claude Code",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "true"
+      ],
+      [
+       "Manual",
+       "false"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "second",
+     "focus": "Claude Code",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "true"
+      ],
+      [
+       "Manual",
+       "false"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Public API r",
+       498.33,
+       190
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Migrate auth",
+       319,
+       350
+      ],
+      [
+       "Fix the flak",
+       498.33,
+       283
+      ],
+      [
+       "Support them",
+       498.33,
+       350
+      ],
+      [
+       "Split billin",
+       677.66,
+       283
+      ],
+      [
+       "Migrate auth",
+       319,
+       443
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    }
+   ]
+  ],
+  "schedule-auto": [
+   [
+    {
+     "label": "initial",
+     "focus": "",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "true"
+      ],
+      [
+       "Manual",
+       "false"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "tick0",
+     "focus": "",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "true"
+      ],
+      [
+       "Manual",
+       "false"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "tick1",
+     "focus": "",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "true"
+      ],
+      [
+       "Manual",
+       "false"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Migrate auth",
+       319,
+       350
+      ],
+      [
+       "Migrate auth",
+       319,
+       443
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "tick2",
+     "focus": "",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "true"
+      ],
+      [
+       "Manual",
+       "false"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Public API r",
+       498.33,
+       190
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Migrate auth",
+       319,
+       350
+      ],
+      [
+       "Fix the flak",
+       498.33,
+       283
+      ],
+      [
+       "Migrate auth",
+       319,
+       443
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "tick3",
+     "focus": "",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "true"
+      ],
+      [
+       "Manual",
+       "false"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Public API r",
+       498.33,
+       190
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Migrate auth",
+       319,
+       350
+      ],
+      [
+       "Fix the flak",
+       498.33,
+       283
+      ],
+      [
+       "Support them",
+       498.33,
+       350
+      ],
+      [
+       "Migrate auth",
+       319,
+       443
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "tick4",
+     "focus": "",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "true"
+      ],
+      [
+       "Manual",
+       "false"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Public API r",
+       498.33,
+       190
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Migrate auth",
+       319,
+       350
+      ],
+      [
+       "Fix the flak",
+       498.33,
+       283
+      ],
+      [
+       "Support them",
+       498.33,
+       350
+      ],
+      [
+       "Split billin",
+       677.66,
+       283
+      ],
+      [
+       "Migrate auth",
+       319,
+       443
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "tick5",
+     "focus": "",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "true"
+      ],
+      [
+       "Manual",
+       "false"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Public API r",
+       498.33,
+       190
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Migrate auth",
+       319,
+       350
+      ],
+      [
+       "Fix the flak",
+       498.33,
+       283
+      ],
+      [
+       "Support them",
+       498.33,
+       350
+      ],
+      [
+       "Split billin",
+       677.66,
+       283
+      ],
+      [
+       "Migrate auth",
+       319,
+       443
+      ],
+      [
+       "November cha",
+       319,
+       510
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "tick6",
+     "focus": "",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "true"
+      ],
+      [
+       "Manual",
+       "false"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Public API r",
+       498.33,
+       190
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Migrate auth",
+       319,
+       350
+      ],
+      [
+       "Fix the flak",
+       498.33,
+       283
+      ],
+      [
+       "Support them",
+       498.33,
+       350
+      ],
+      [
+       "Split billin",
+       677.66,
+       283
+      ],
+      [
+       "Migrate auth",
+       319,
+       443
+      ],
+      [
+       "November cha",
+       319,
+       510
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "tick7",
+     "focus": "",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "true"
+      ],
+      [
+       "Manual",
+       "false"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Public API r",
+       498.33,
+       190
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Migrate auth",
+       319,
+       350
+      ],
+      [
+       "Fix the flak",
+       498.33,
+       283
+      ],
+      [
+       "Support them",
+       498.33,
+       350
+      ],
+      [
+       "Split billin",
+       677.66,
+       283
+      ],
+      [
+       "Migrate auth",
+       319,
+       443
+      ],
+      [
+       "November cha",
+       319,
+       510
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "tick8",
+     "focus": "",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "true"
+      ],
+      [
+       "Manual",
+       "false"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Public API r",
+       498.33,
+       190
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Migrate auth",
+       319,
+       350
+      ],
+      [
+       "Fix the flak",
+       498.33,
+       283
+      ],
+      [
+       "Support them",
+       498.33,
+       350
+      ],
+      [
+       "Split billin",
+       677.66,
+       283
+      ],
+      [
+       "Migrate auth",
+       319,
+       443
+      ],
+      [
+       "November cha",
+       319,
+       510
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "tick9",
+     "focus": "",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "true"
+      ],
+      [
+       "Manual",
+       "false"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "tick10",
+     "focus": "",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "true"
+      ],
+      [
+       "Manual",
+       "false"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    }
+   ],
+   [
+    {
+     "label": "initial",
+     "focus": "",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "true"
+      ],
+      [
+       "Manual",
+       "false"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "tick0",
+     "focus": "",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "true"
+      ],
+      [
+       "Manual",
+       "false"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Migrate auth",
+       319,
+       350
+      ],
+      [
+       "Migrate auth",
+       319,
+       443
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "tick1",
+     "focus": "",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "true"
+      ],
+      [
+       "Manual",
+       "false"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Public API r",
+       498.33,
+       190
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Migrate auth",
+       319,
+       350
+      ],
+      [
+       "Migrate auth",
+       319,
+       443
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "tick2",
+     "focus": "",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "true"
+      ],
+      [
+       "Manual",
+       "false"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Public API r",
+       498.33,
+       190
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Migrate auth",
+       319,
+       350
+      ],
+      [
+       "Fix the flak",
+       498.33,
+       283
+      ],
+      [
+       "Migrate auth",
+       319,
+       443
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "tick3",
+     "focus": "",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "true"
+      ],
+      [
+       "Manual",
+       "false"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Public API r",
+       498.33,
+       190
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Migrate auth",
+       319,
+       350
+      ],
+      [
+       "Fix the flak",
+       498.33,
+       283
+      ],
+      [
+       "Support them",
+       498.33,
+       350
+      ],
+      [
+       "Migrate auth",
+       319,
+       443
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "tick4",
+     "focus": "",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "true"
+      ],
+      [
+       "Manual",
+       "false"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Public API r",
+       498.33,
+       190
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Migrate auth",
+       319,
+       350
+      ],
+      [
+       "Fix the flak",
+       498.33,
+       283
+      ],
+      [
+       "Support them",
+       498.33,
+       350
+      ],
+      [
+       "Split billin",
+       677.66,
+       283
+      ],
+      [
+       "Migrate auth",
+       319,
+       443
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "tick5",
+     "focus": "",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "true"
+      ],
+      [
+       "Manual",
+       "false"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Public API r",
+       498.33,
+       190
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Migrate auth",
+       319,
+       350
+      ],
+      [
+       "Fix the flak",
+       498.33,
+       283
+      ],
+      [
+       "Support them",
+       498.33,
+       350
+      ],
+      [
+       "Split billin",
+       677.66,
+       283
+      ],
+      [
+       "Migrate auth",
+       319,
+       443
+      ],
+      [
+       "November cha",
+       319,
+       510
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "tick6",
+     "focus": "",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "true"
+      ],
+      [
+       "Manual",
+       "false"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Public API r",
+       498.33,
+       190
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Migrate auth",
+       319,
+       350
+      ],
+      [
+       "Fix the flak",
+       498.33,
+       283
+      ],
+      [
+       "Support them",
+       498.33,
+       350
+      ],
+      [
+       "Split billin",
+       677.66,
+       283
+      ],
+      [
+       "Migrate auth",
+       319,
+       443
+      ],
+      [
+       "November cha",
+       319,
+       510
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "tick7",
+     "focus": "",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "true"
+      ],
+      [
+       "Manual",
+       "false"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Public API r",
+       498.33,
+       190
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Migrate auth",
+       319,
+       350
+      ],
+      [
+       "Fix the flak",
+       498.33,
+       283
+      ],
+      [
+       "Support them",
+       498.33,
+       350
+      ],
+      [
+       "Split billin",
+       677.66,
+       283
+      ],
+      [
+       "Migrate auth",
+       319,
+       443
+      ],
+      [
+       "November cha",
+       319,
+       510
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "tick8",
+     "focus": "",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "true"
+      ],
+      [
+       "Manual",
+       "false"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Public API r",
+       498.33,
+       190
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Migrate auth",
+       319,
+       350
+      ],
+      [
+       "Fix the flak",
+       498.33,
+       283
+      ],
+      [
+       "Support them",
+       498.33,
+       350
+      ],
+      [
+       "Split billin",
+       677.66,
+       283
+      ],
+      [
+       "Migrate auth",
+       319,
+       443
+      ],
+      [
+       "November cha",
+       319,
+       510
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "tick9",
+     "focus": "",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "true"
+      ],
+      [
+       "Manual",
+       "false"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "tick10",
+     "focus": "",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "true"
+      ],
+      [
+       "Manual",
+       "false"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    }
+   ]
+  ],
+  "schedule-manual": [
+   [
+    {
+     "label": "initial",
+     "focus": "",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "true"
+      ],
+      [
+       "Manual",
+       "false"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "manual",
+     "focus": "Manual",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "Enter",
+     "focus": "Public API reference Codex · Every endpoint with a curl and an SDK example 38 52 45%",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "selected",
+     "focus": "Public API reference Codex · Every endpoint with a curl and an SDK example 38 52 45%",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "ArrowDown",
+     "focus": "Public API reference Codex · Every endpoint with a curl and an SDK example 38 52 45%",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "ArrowRight",
+     "focus": "Public API reference Codex · Every endpoint with a curl and an SDK example 38 52 45%",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "Enter",
+     "focus": "Public API reference Codex · Every endpoint with a curl and an SDK example 38 52 45%",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "keymove",
+     "focus": "Public API reference Codex · Every endpoint with a curl and an SDK example 38 52 45%",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "Escape",
+     "focus": "Public API reference Codex · Every endpoint with a curl and an SDK example 38 52 45%",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "drag",
+     "focus": "Public API reference Codex · Every endpoint with a curl and an SDK example 38 52 45%",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ],
+      [
+       "Fix the flak",
+       513.53,
+       336.24
+      ]
+     ]
+    },
+    {
+     "label": "drop",
+     "focus": "Public API reference Codex · Every endpoint with a curl and an SDK example 38 52 45%",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Fix the flak",
+       498.36,
+       282.95
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "migrate",
+     "focus": "Public API reference Codex · Every endpoint with a curl and an SDK example 38 52 45%",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Fix the flak",
+       498.33,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "detail",
+     "focus": "Public API reference Codex · Every endpoint with a curl and an SDK example 38 52 45%",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Fix the flak",
+       498.33,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    }
+   ],
+   [
+    {
+     "label": "initial",
+     "focus": "",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "true"
+      ],
+      [
+       "Manual",
+       "false"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "manual",
+     "focus": "Manual",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "Enter",
+     "focus": "Public API reference Codex · Every endpoint with a curl and an SDK example 38 52 45%",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "selected",
+     "focus": "Public API reference Codex · Every endpoint with a curl and an SDK example 38 52 45%",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "ArrowDown",
+     "focus": "Public API reference Codex · Every endpoint with a curl and an SDK example 38 52 45%",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "ArrowRight",
+     "focus": "Public API reference Codex · Every endpoint with a curl and an SDK example 38 52 45%",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "Enter",
+     "focus": "Public API reference Codex · Every endpoint with a curl and an SDK example 38 52 45%",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "keymove",
+     "focus": "Public API reference Codex · Every endpoint with a curl and an SDK example 38 52 45%",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "Escape",
+     "focus": "Public API reference Codex · Every endpoint with a curl and an SDK example 38 52 45%",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "drag",
+     "focus": "Public API reference Codex · Every endpoint with a curl and an SDK example 38 52 45%",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "drop",
+     "focus": "Public API reference Codex · Every endpoint with a curl and an SDK example 38 52 45%",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Fix the flak",
+       498.33,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "migrate",
+     "focus": "Public API reference Codex · Every endpoint with a curl and an SDK example 38 52 45%",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Fix the flak",
+       498.33,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    },
+    {
+     "label": "detail",
+     "focus": "Public API reference Codex · Every endpoint with a curl and an SDK example 38 52 45%",
+     "states": [
+      [
+       "Claude Code",
+       "false"
+      ],
+      [
+       "Codex",
+       "false"
+      ],
+      [
+       "Gemini CLI",
+       "false"
+      ],
+      [
+       "Auto",
+       "false"
+      ],
+      [
+       "Manual",
+       "true"
+      ]
+     ],
+     "grid": [
+      [
+       "Upgrade to R",
+       319,
+       123
+      ],
+      [
+       "Triage 120 o",
+       498.33,
+       123
+      ],
+      [
+       "Ship the v3.",
+       677.66,
+       123
+      ],
+      [
+       "Q4 metrics r",
+       319,
+       283
+      ],
+      [
+       "Fix the flak",
+       498.33,
+       283
+      ],
+      [
+       "Rebuild help",
+       498.33,
+       443
+      ]
+     ]
+    }
+   ]
+  ]
+ }
+}

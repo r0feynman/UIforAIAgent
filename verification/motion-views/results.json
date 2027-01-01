@@ -1,0 +1,373 @@
+{
+  "190": {
+    "url": "https://www.affectui.com/motion/apricot-gradient",
+    "when": "2027-01-01T10:25:01.118Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      520
+    ],
+    "pixelDifference": 63.32,
+    "controls": 0,
+    "maxDelta": 0,
+    "observations": 6,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "width": 894,
+      "height": 520,
+      "pale top": true,
+      "tinted": true,
+      "drifting": true,
+      "continues on hover": true
+    },
+    "effects": {
+      "public": {
+        "start": [],
+        "drifting": {
+          "pixels": 260618,
+          "maxChannelMean": 22.86
+        },
+        "continues on hover": {
+          "pixels": 222703,
+          "maxChannelMean": 19.287
+        }
+      },
+      "local": {
+        "start": [],
+        "drifting": {
+          "pixels": 181831,
+          "maxChannelMean": 12.637
+        },
+        "continues on hover": {
+          "pixels": 156291,
+          "maxChannelMean": 9.801
+        }
+      }
+    },
+    "geometry": []
+  },
+  "191": {
+    "url": "https://www.affectui.com/motion/blur-crossfade",
+    "when": "2027-01-01T10:25:01.118Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      520
+    ],
+    "pixelDifference": 2.69,
+    "controls": 2,
+    "maxDelta": 0.39,
+    "observations": 19,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "width": 894,
+      "height": 520,
+      "initial": true,
+      "pending": "Publishing…",
+      "spinner": [
+        700
+      ],
+      "success": "Published",
+      "Tab": "Next",
+      "Shift+Tab": "Published",
+      "Escape": "Published",
+      "reset": true,
+      "transition to Improved": true,
+      "Improved": true,
+      "focus Improved": "Next",
+      "transition to Fixed": true,
+      "Fixed": true,
+      "focus Fixed": "Next",
+      "transition to Shipped": true,
+      "Shipped": true,
+      "focus Shipped": "Next"
+    },
+    "effects": {
+      "public": {
+        "start": [],
+        "transition to Improved": {
+          "pixels": 14942,
+          "maxChannelMean": 3.396
+        },
+        "transition to Fixed": {
+          "pixels": 14631,
+          "maxChannelMean": 3.172
+        },
+        "transition to Shipped": {
+          "pixels": 11556,
+          "maxChannelMean": 2.509
+        }
+      },
+      "local": {
+        "start": [
+          400
+        ],
+        "transition to Improved": {
+          "pixels": 15371,
+          "maxChannelMean": 3.442
+        },
+        "transition to Fixed": {
+          "pixels": 15422,
+          "maxChannelMean": 3.368
+        },
+        "transition to Shipped": {
+          "pixels": 12236,
+          "maxChannelMean": 2.69
+        }
+      }
+    },
+    "geometry": [
+      [
+        "Publish",
+        0,
+        0.05,
+        0,
+        0
+      ],
+      [
+        "Next",
+        -0.03,
+        0.39,
+        0.03,
+        0
+      ]
+    ]
+  },
+  "192": {
+    "url": "https://www.affectui.com/motion/gradient-floor",
+    "when": "2027-01-01T10:25:01.120Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      520
+    ],
+    "pixelDifference": 35.01,
+    "controls": 0,
+    "maxDelta": 0,
+    "observations": 7,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "width": 894,
+      "height": 520,
+      "pale top": true,
+      "tinted": true,
+      "drifting": true,
+      "continues on hover": true,
+      "drift duration": [
+        2500
+      ]
+    },
+    "effects": {
+      "public": {
+        "start": [
+          2500
+        ],
+        "drifting": {
+          "pixels": 154256,
+          "maxChannelMean": 13.229
+        },
+        "continues on hover": {
+          "pixels": 155254,
+          "maxChannelMean": 12.936
+        }
+      },
+      "local": {
+        "start": [
+          2500
+        ],
+        "drifting": {
+          "pixels": 162664,
+          "maxChannelMean": 10.529
+        },
+        "continues on hover": {
+          "pixels": 162952,
+          "maxChannelMean": 9.751
+        }
+      }
+    },
+    "geometry": []
+  },
+  "194": {
+    "url": "https://www.affectui.com/motion/iris-gradient",
+    "when": "2027-01-01T10:25:02.578Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      520
+    ],
+    "pixelDifference": 54.53,
+    "controls": 0,
+    "maxDelta": 0,
+    "observations": 6,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "width": 894,
+      "height": 520,
+      "pale top": true,
+      "tinted": true,
+      "drifting": true,
+      "continues on hover": true
+    },
+    "effects": {
+      "public": {
+        "start": [],
+        "drifting": {
+          "pixels": 185209,
+          "maxChannelMean": 13.807
+        },
+        "continues on hover": {
+          "pixels": 207161,
+          "maxChannelMean": 12.163
+        }
+      },
+      "local": {
+        "start": [],
+        "drifting": {
+          "pixels": 148367,
+          "maxChannelMean": 8.98
+        },
+        "continues on hover": {
+          "pixels": 117035,
+          "maxChannelMean": 6.698
+        }
+      }
+    },
+    "geometry": []
+  },
+  "195": {
+    "url": "https://www.affectui.com/motion/lagoon-gradient",
+    "when": "2027-01-01T10:25:02.599Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      520
+    ],
+    "pixelDifference": 59.63,
+    "controls": 0,
+    "maxDelta": 0,
+    "observations": 6,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "width": 894,
+      "height": 520,
+      "pale top": true,
+      "tinted": true,
+      "drifting": true,
+      "continues on hover": true
+    },
+    "effects": {
+      "public": {
+        "start": [],
+        "drifting": {
+          "pixels": 208024,
+          "maxChannelMean": 14.225
+        },
+        "continues on hover": {
+          "pixels": 190176,
+          "maxChannelMean": 12.963
+        }
+      },
+      "local": {
+        "start": [],
+        "drifting": {
+          "pixels": 131190,
+          "maxChannelMean": 9.396
+        },
+        "continues on hover": {
+          "pixels": 125524,
+          "maxChannelMean": 8.526
+        }
+      }
+    },
+    "geometry": []
+  },
+  "196": {
+    "url": "https://www.affectui.com/motion/tilt-card",
+    "when": "2027-01-01T10:25:02.859Z",
+    "browser": "149.0.7827.55",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "stage": [
+      894,
+      520
+    ],
+    "pixelDifference": 4.25,
+    "controls": 0,
+    "maxDelta": 0,
+    "observations": 10,
+    "offstageHits": [],
+    "changedLabels": [],
+    "checks": {
+      "4821": true,
+      "width": 894,
+      "height": 520,
+      "affectUI Pro": true,
+      "Alex Morgan": true,
+      "10/26": true,
+      "Move your pointer over the card": true,
+      "tilt": true,
+      "glint": true,
+      "return": true
+    },
+    "effects": {
+      "public": {
+        "start": [],
+        "tilt": {
+          "pixels": 41816,
+          "maxChannelMean": 3.016
+        },
+        "glint": {
+          "pixels": 49597,
+          "maxChannelMean": 4.016
+        },
+        "finish": {
+          "pixels": 0,
+          "maxChannelMean": 0
+        }
+      },
+      "local": {
+        "start": [],
+        "tilt": {
+          "pixels": 56004,
+          "maxChannelMean": 4.04
+        },
+        "glint": {
+          "pixels": 56112,
+          "maxChannelMean": 4.351
+        },
+        "finish": {
+          "pixels": 0,
+          "maxChannelMean": 0
+        }
+      }
+    },
+    "geometry": []
+  }
+}
